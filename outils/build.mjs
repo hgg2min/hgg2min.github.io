@@ -124,9 +124,12 @@ const site = programme.site;
 const tpl = (name, vars) => fs.readFileSync(path.join(TPL, name), 'utf8').replace(/\{\{(\w+)\}\}/g, (_, k) => vars[k] ?? '');
 
 // Fiches : copie d'origine (téléchargement) + version « lecture » avec la barre du site
+const LECTURE_CSS = fs.readFileSync(path.join(ROOT, 'outils', 'assets', 'lecture.css'), 'utf8');
+const LECTURE_JS = fs.readFileSync(path.join(ROOT, 'outils', 'assets', 'lecture.js'), 'utf8');
 const DOCK = (f) => `
 <!-- ajouté par le site -->
 <style>
+${LECTURE_CSS}
 #hgg-dock{position:fixed;right:16px;bottom:16px;z-index:9999;display:flex;gap:6px;padding:6px;
   background:#1C1C1A;border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.25);font:600 13px/1 system-ui,sans-serif}
 #hgg-dock a{color:#fff;text-decoration:none;padding:9px 13px;border-radius:999px;white-space:nowrap;border:0}
@@ -144,6 +147,8 @@ const DOCK = (f) => `
   ${HAS_PDF ? `<a class="dl" href="../telechargements/${pdfName(f.file)}" download="${esc(pdfName(f.file))}" title="Télécharger la fiche en PDF (prête à imprimer)">⬇ PDF</a>` : ''}
   <a class="dl" href="../telechargements/${f.file}" download="${esc(f.file)}" title="Télécharger la fiche en HTML (interactive, s'ouvre dans le navigateur)">⬇ HTML</a>
 </nav>
+<script>
+${LECTURE_JS}</script>
 `;
 const PRINT = '\n<!-- affichage téléphone et mise en page d\'impression ajoutés par le site -->\n<style>\n' + fs.readFileSync(path.join(ROOT, 'outils', 'assets', 'telephone.css'), 'utf8') + fs.readFileSync(path.join(ROOT, 'outils', 'assets', 'impression.css'), 'utf8') + '</style>\n';
 const PRINT_JS = '\n<script>\n' + fs.readFileSync(path.join(ROOT, 'outils', 'assets', 'impression.js'), 'utf8') + '</script>\n';
