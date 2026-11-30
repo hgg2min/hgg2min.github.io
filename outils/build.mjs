@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const COURS = path.join(ROOT, 'cours');
@@ -260,17 +261,80 @@ fs.writeFileSync(path.join(OUT, 'verification.html'), tpl('verification.html', {
 }));
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 
-// PDF de chaque fiche, avec la mise en page d'impression
+// PDF de chaque fiche, avec la mise en page d'impression.
+// Le lexique et l'index du PDF indiquent le numéro de page de chaque entrée :
+// 1er passage pour repérer sur quelle page tombe chaque carte, 2e passage pour écrire « p. N ».
+let HAS_PDFTOTEXT = true;
+try { execFileSync('pdftotext', ['-v'], { stdio: 'ignore' }); } catch { HAS_PDFTOTEXT = false; console.warn('⚠ pdftotext absent : PDF sans numéros de page dans le lexique.'); }
+
+// cibles = toutes les ancres vers lesquelles pointent le lexique et l'index
+const collectTargets = () => {
+  const ids = new Set();
+  document.querySelectorAll('.lexitem a[href^="#"], .idxgrid > div > a[href^="#"]').forEach((a) => ids.add(a.getAttribute('href').slice(1)));
+  return [...ids].filter((id) => document.getElementById(id));
+};
+const placeMarkers = (ids) => {
+  ids.forEach((id, k) => {
+    const el = document.getElementById(id);
+    const m = document.createElement('span');
+    m.className = 'hgg-mark';
+    m.textContent = ` QQ${k}QQ `;
+    m.style.cssText = 'font-size:6px;color:#fff;letter-spacing:0;';
+    el.insertBefore(m, el.firstChild);
+  });
+};
+const writePages = (pages) => {
+  const st = document.createElement('style');
+  st.textContent = '.hgg-pg{font-weight:700;color:#1C1C1A;font-size:7.5pt;white-space:nowrap}.idxgrid .hgg-pg{font-size:8pt}' +
+    '.hgg-pg::before{content:"· ";color:#9A9284;font-weight:400}.lexitem .hgg-pg::before{content:" · "}';
+  document.head.appendChild(st);
+  document.querySelectorAll('.lexitem').forEach((li) => {
+    const a = li.querySelector('a[href^="#"]');
+    const p = a && pages[a.getAttribute('href').slice(1)];
+    if (!p) return;
+    const s = document.createElement('span');
+    s.className = 'hgg-pg';
+    s.textContent = 'p. ' + p;
+    (li.querySelector('.loc') || a).after(s);
+  });
+  document.querySelectorAll('.idxgrid > div').forEach((d) => {
+    const a = d.querySelector(':scope > a[href^="#"]');
+    const p = a && pages[a.getAttribute('href').slice(1)];
+    if (!p) return;
+    const s = document.createElement('span');
+    s.className = 'hgg-pg';
+    s.textContent = ' p. ' + p;
+    d.appendChild(s);
+  });
+};
+
 if (HAS_PDF) {
   const browser = await playwright.chromium.launch();
   const page = await browser.newPage();
+  const tmp = path.join(OUT, '.tmp.pdf');
   for (const f of fiches) {
-    await page.goto(pathToFileURL(path.join(OUT, 'telechargements', f.file)).href, { waitUntil: 'networkidle' });
-    await page.evaluate(() => document.fonts.ready);
-    await page.pdf({ path: path.join(OUT, 'telechargements', pdfName(f.file)), preferCSSPageSize: true, printBackground: true });
+    const url = pathToFileURL(path.join(OUT, 'telechargements', f.file)).href;
+    const out = path.join(OUT, 'telechargements', pdfName(f.file));
+    const load = async () => { await page.goto(url, { waitUntil: 'networkidle' }); await page.evaluate(() => document.fonts.ready); };
+    let pages = null;
+    if (HAS_PDFTOTEXT) {
+      await load();
+      const ids = await page.evaluate(collectTargets);
+      await page.evaluate(placeMarkers, ids);
+      await page.pdf({ path: tmp, preferCSSPageSize: true, printBackground: true });
+      const txt = execFileSync('pdftotext', [tmp, '-'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+      pages = {};
+      txt.split('\f').forEach((pg, n) => { for (const m of pg.matchAll(/QQ(\d+)QQ/g)) pages[ids[+m[1]]] = n + 1; });
+      fs.rmSync(tmp, { force: true });
+      const found = Object.keys(pages).length;
+      if (found < ids.length) console.warn(`⚠ ${f.file} : ${ids.length - found} entrée(s) sans numéro de page`);
+    }
+    await load();
+    if (pages) await page.evaluate(writePages, pages);
+    await page.pdf({ path: out, preferCSSPageSize: true, printBackground: true });
   }
   await browser.close();
-  console.log(`✓ ${fiches.length} PDF généré(s)`);
+  console.log(`✓ ${fiches.length} PDF généré(s)` + (HAS_PDFTOTEXT ? ', avec numéros de page dans le lexique et l\'index' : ''));
 }
 
 console.log(`✓ ${fiches.length} fiche(s), ${lexique.length} entrées de lexique → _site/`);
