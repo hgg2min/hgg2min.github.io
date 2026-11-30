@@ -26,20 +26,29 @@
 .et a{font-weight:700;font-size:16.5px;text-decoration:none}
 .et a:hover{text-decoration:underline}
 .tag{font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;color:#fff;white-space:nowrap}
-.c-notion{background:#1C5FA8}.c-auteur{background:#1E7A4C}.c-echelle{background:#7A4C9C}.c-chiffre{background:#9C7A1E}
+.c-notion{background:#1C5FA8}.c-auteur{background:#1E7A4C}.c-echelle{background:#C23B82}.c-chiffre{background:#9C7A1E}.c-date{background:#B3372C}
+.gtabs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+.gt{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;text-decoration:none;color:#fff!important;padding:6px 12px;border-radius:999px}
+.gt b{background:rgba(255,255,255,.25);padding:0 7px;border-radius:999px;font-size:12.5px}
+.grp{padding-top:22px;scroll-margin-top:60px}
+.gh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.gh h3{font-size:22px;display:flex;align-items:center;gap:10px}
+.gh h3 .tag{font-family:Inter,system-ui,sans-serif;font-size:13px;padding:2px 9px}
+.g-dates .et a{color:#B3372C;font-family:"Source Serif 4",Georgia,serif;font-size:18px}
+.g-chiffres .et a{color:#9C7A1E;font-family:"Source Serif 4",Georgia,serif;font-size:18px}
 .loc{font-size:13px;color:var(--sub);white-space:nowrap}
 .why{margin:5px 0 0;font-size:15px}
 .def{margin:3px 0 0;font-size:14px;color:var(--sub)}
 .def::before{content:"→ "}
 /* mode révision : les explications sont cachées, un appui les dévoile */
-.ess.quizzing .eit{cursor:pointer}
-.ess.quizzing .eit .hide{display:none}
-.ess.quizzing .eit.open .hide{display:block}
-.ess.quizzing .eit:not(.open) .et::after{content:"toucher pour voir";font-size:12px;color:var(--sub);font-style:italic}
-.ess.quizzing .et a{pointer-events:none}
-.ess.quizzing .eit.open .et a{pointer-events:auto}
+.grp.quizzing .eit{cursor:pointer}
+.grp.quizzing .eit .hide{display:none}
+.grp.quizzing .eit.open .hide{display:block}
+.grp.quizzing .eit:not(.open) .et::after{content:"toucher pour voir";font-size:12px;color:var(--sub);font-style:italic}
+.grp.quizzing .et a{pointer-events:none}
+.grp.quizzing .eit.open .et a{pointer-events:auto}
 .score{font-size:14px;color:var(--sub);margin:0 0 6px}
-.ess:not(.quizzing) .score{display:none}
+.grp:not(.quizzing) .score{display:none}
 @media(max-width:600px){.en{font-size:21px}.eit{grid-template-columns:1.9em minmax(0,1fr);gap:9px}}
 </style>
 </head>
@@ -53,7 +62,7 @@
 
 <div class="lhead"><div class="wrap">
   <h1><span>★</span> Les essentiels</h1>
-  <p>Pour chaque chapitre, les 25 notions, événements et acteurs à connaître absolument, dans l'ordre du cours, avec la raison pour laquelle ils comptent. En <b>mode révision</b>, les explications sont cachées : essaie de les retrouver de tête, puis touche une ligne pour vérifier.</p>
+  <p>Pour chaque chapitre, ce qu'il faut connaître absolument : 20 notions, 10 acteurs, 10 dates, 10 chiffres clés et les échelles qui comptent, avec la raison pour laquelle chacun est incontournable. En <b>mode révision</b>, les explications sont cachées : essaie de les retrouver de tête, puis touche une ligne pour vérifier.</p>
 </div></div>
 
 <main class="wrap">
@@ -64,12 +73,10 @@
 
 <script>
 {
-  document.querySelectorAll('.ess').forEach((sec) => {
+  document.querySelectorAll('.grp').forEach((sec) => {
     const btn = sec.querySelector('.quiz');
     const items = sec.querySelectorAll('.eit');
-    const score = document.createElement('p');
-    score.className = 'score';
-    sec.querySelector('.elist').before(score);
+    const score = sec.querySelector('.score');
     const upd = () => { score.textContent = sec.querySelectorAll('.eit.open').length + ' / ' + items.length + ' dévoilés'; };
     btn.addEventListener('click', () => {
       const on = !sec.classList.contains('quizzing');

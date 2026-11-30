@@ -43,8 +43,8 @@ Si tu fais tes fiches avec Claude, demande-lui simplement de « garder exactemen
 Tout est dans le fichier **`programme.json`**. Le plus simple : demande à Claude de le faire pour toi.
 (Exemple : `"nbChapitres": 6` indique que le thème 1 du module 1 compte 6 sous-chapitres.)
 
-## Les 25 essentiels de chaque chapitre
+## L'essentiel de chaque chapitre
 
-La sélection se trouve dans le fichier **`essentiels.json`**. Pour chaque fiche, elle contient la liste des 25 cartes ou acteurs essentiels, avec la raison pour laquelle chacun compte.
-Quand tu ajoutes une nouvelle fiche, demande simplement à Claude : « choisis les 25 essentiels de la fiche X ». Il les ajoutera pour toi.
-Les essentiels apparaissent ensuite automatiquement : page ★ Les essentiels, étoile dans la fiche en ligne, filtre « ★ Essentiels » dans le lexique général.
+La sélection se trouve dans le fichier **`essentiels.json`**. Pour chaque fiche, elle contient **20 notions, 10 acteurs, 10 dates, 10 chiffres clés** et les **échelles** pertinentes, avec la raison pour laquelle chacun compte.
+Quand tu ajoutes une nouvelle fiche, demande simplement à Claude : « choisis l'essentiel de la fiche X ». Il les ajoutera pour toi.
+Les essentiels apparaissent ensuite automatiquement : page ★ Les essentiels, badge dans la fiche en ligne, filtre « ★ Essentiels » dans le lexique général.
