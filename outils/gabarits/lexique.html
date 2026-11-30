@@ -25,6 +25,7 @@
 .count{color:var(--sub);font-size:14px;margin:18px 0 0}
 .letter{font-family:"Source Serif 4",Georgia,serif;font-size:30px;font-weight:700;margin:28px 0 6px;padding-bottom:4px;border-bottom:2px solid var(--ink);scroll-margin-top:60px}
 .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:0 32px}
+.letter.small{font-size:20px;color:var(--sub);border-bottom-width:1px}
 .it{padding:12px 0;border-bottom:1px solid var(--line)}
 .it .t{font-weight:700;font-size:16.5px}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;margin-left:8px;vertical-align:2px;color:#fff;white-space:nowrap}
@@ -92,19 +93,43 @@
     render();
   });
 
+  const card = (e) => `<div class="it"><div class="t">${esc(e.t)}<span class="tag c-${e.c}">${esc(DATA.cats[e.c].label)}</span></div>` +
+    (e.d ? `<p class="d">${esc(e.d)}</p>` : e.v ? `<p class="d">Traité dans : ${esc(e.v)}</p>` : '') +
+    `<div class="o">${e.o.map((o) => `<a href="cours/${encodeURIComponent(o.f)}#${encodeURIComponent(o.a)}">${esc(o.ti)} <span>· ${esc(o.l || o.n)}</span> →</a>`).join('')}</div></div>`;
+
+  // Pertinence : 0 = le terme est exactement la recherche, 1 = il commence par elle,
+  // 2 = tous les mots sont dans le terme, 3 = trouvé seulement dans la définition
+  function score(e, phrase, words) {
+    const t = norm(e.t).replace(/[«»"“”()]/g, '').trim();
+    const parts = t.split(/\s*\/\s*/);
+    if (parts.includes(phrase)) return 0;
+    if (parts.some((p) => p.startsWith(phrase))) return 1;
+    if (words.every((w) => t.includes(w))) return 2;
+    return 3;
+  }
+
   function render() {
-    const words = norm(q.value.trim()).split(/\s+/).filter(Boolean);
+    const phrase = norm(q.value.trim()).replace(/\s+/g, ' ');
+    const words = phrase.split(' ').filter(Boolean);
     const shown = items.filter((e) => (cat === 'tout' || e.c === cat) && words.every((w) => e.k.includes(w)));
     document.getElementById('count').textContent = shown.length + (shown.length > 1 ? ' entrées' : ' entrée');
     if (!shown.length) { list.innerHTML = '<p class="empty">Aucun résultat. Essaie un autre mot ou une autre catégorie.</p>'; document.getElementById('letters').innerHTML = ''; return; }
+    if (words.length) {
+      document.getElementById('letters').innerHTML = '';
+      shown.forEach((e) => { e.s = score(e, phrase, words); });
+      shown.sort((a, b) => a.s - b.s || norm(a.t).localeCompare(norm(b.t), 'fr'));
+      const best = shown.filter((e) => e.s < 3), other = shown.filter((e) => e.s === 3);
+      list.innerHTML =
+        (best.length ? `<h2 class="letter">Termes correspondants</h2><div class="items">${best.map(card).join('')}</div>` : '') +
+        (other.length ? `<h2 class="letter small">Mentionné dans la définition de…</h2><div class="items">${other.map(card).join('')}</div>` : '');
+      return;
+    }
     const groups = {};
     shown.forEach((e) => { (groups[e.L] = groups[e.L] || []).push(e); });
     const Ls = Object.keys(groups).sort((a, b) => (a === '#') - (b === '#') || a.localeCompare(b));
     document.getElementById('letters').innerHTML = Ls.map((L) => `<a href="#L-${L === '#' ? 'num' : L}">${L}</a>`).join('');
     list.innerHTML = Ls.map((L) => `<h2 class="letter" id="L-${L === '#' ? 'num' : L}">${L === '#' ? '0–9' : L}</h2><div class="items">` +
-      groups[L].map((e) => `<div class="it"><div class="t">${esc(e.t)}<span class="tag c-${e.c}">${esc(DATA.cats[e.c].label)}</span></div>` +
-        (e.d ? `<p class="d">${esc(e.d)}</p>` : e.v ? `<p class="d">Traité dans : ${esc(e.v)}</p>` : '') +
-        `<div class="o">${e.o.map((o) => `<a href="cours/${encodeURIComponent(o.f)}#${encodeURIComponent(o.a)}">${esc(o.ti)} <span>· ${esc(o.l || o.n)}</span> →</a>`).join('')}</div></div>`).join('') +
+      groups[L].map(card).join('') +
       '</div>').join('');
   }
   q.addEventListener('input', render);
