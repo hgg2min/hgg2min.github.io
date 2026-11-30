@@ -107,11 +107,14 @@
   var bar = document.querySelector('.topbar');
   if (!bar) return;
   var COLORS = { 'grp-I': '#1E7A4C', 'grp-II': '#1C5FA8', 'grp-III': '#B3372C', 'grp-idx': '#6B6456' };
+  // lexique et index : couleurs du code couleur de la fiche (notion, acteur, chiffre, échelle)
+  var CODE = { '#lex-notions': '#2A9D92', '#acteurs': '#1E7A4C', '#chiffres': '#9C7A1E', '#espaces': '#C23B82' };
   var links = [].slice.call(bar.querySelectorAll('a[href^="#"]'));
   var items = links.map(function (a) {
     var g = a.parentElement && a.parentElement.className;
-    var color = COLORS[g] || '#8A8371';
+    var color = CODE[a.getAttribute('href')] || COLORS[g] || '#8A8371';
     a.style.setProperty('--hgg-on', color);
+    if (CODE[a.getAttribute('href')]) a.style.borderBottomColor = color;
     return { a: a, t: document.getElementById(a.getAttribute('href').slice(1)), color: color };
   }).filter(function (it) { return it.t; });
 
@@ -124,7 +127,9 @@
   // frise de progression colorée par partie, sous la barre
   var prog = document.createElement('div');
   prog.id = 'hgg-prog';
-  prog.innerHTML = '<div class="trk"></div><div class="fill"></div><div class="dot"></div>';
+  prog.innerHTML = '<div class="trk"></div><div class="fill"></div><div class="globe"><svg viewBox="-12 -12 24 24" aria-hidden="true"><circle class="sea" r="10.5"/><g class="mer"></g>' +
+    '<ellipse class="par" rx="10.5" ry="3.6" cy="-5.2"/><line class="par" x1="-10.5" x2="10.5"/><ellipse class="par" rx="10.5" ry="3.6" cy="5.2"/>' +
+    '<circle class="rim" r="10.5"/></svg></div>';
   document.body.appendChild(prog);
 
   function docH() { return Math.max(1, document.documentElement.scrollHeight - window.innerHeight); }
@@ -148,8 +153,16 @@
     items.forEach(function (it, k) { if (it.t.getBoundingClientRect().top <= y) i = k; });
     var p = Math.min(100, Math.max(0, window.scrollY / docH() * 100));
     prog.querySelector('.fill').style.clipPath = 'inset(0 ' + (100 - p) + '% 0 0)';
-    prog.querySelector('.dot').style.left = p + '%';
-    prog.querySelector('.dot').style.background = i >= 0 ? items[i].color : '#8A8371';
+    // le globe avance sur la frise et tourne sur lui-même au fil de la lecture
+    var g = prog.querySelector('.globe');
+    g.style.left = p + '%';
+    g.style.setProperty('--sea', i >= 0 ? items[i].color : '#8A8371');
+    var turn = p / 100 * Math.PI * 6, mer = '';
+    for (var m = 0; m < 4; m++) {
+      var rx = Math.abs(Math.cos(turn + m * Math.PI / 4)) * 10.5;
+      mer += '<ellipse rx="' + rx.toFixed(2) + '" ry="10.5"/>';
+    }
+    g.querySelector('.mer').innerHTML = mer;
     cur.querySelector('.pc').textContent = Math.round(p) + ' %';
     if (i === last) return;
     last = i;
