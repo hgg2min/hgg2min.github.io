@@ -1,0 +1,238 @@
+// Construit le site à partir des fiches du dossier « cours/ » et de « programme.json ».
+// Usage : node outils/build.mjs   → génère le dossier « _site/ »
+// Aucune dépendance : seulement Node.js.
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const COURS = path.join(ROOT, 'cours');
+const OUT = path.join(ROOT, '_site');
+const TPL = path.join(ROOT, 'outils', 'gabarits');
+
+const programme = JSON.parse(fs.readFileSync(path.join(ROOT, 'programme.json'), 'utf8'));
+
+// ---------- utilitaires texte ----------
+const ENT = { nbsp: ' ', ndash: '–', mdash: '—', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'",
+  rarr: '→', larr: '←', hellip: '…', laquo: '«', raquo: '»', middot: '·', eacute: 'é', egrave: 'è',
+  agrave: 'à', ccedil: 'ç', rsquo: '’', lsquo: '‘', times: '×', deg: '°', euro: '€' };
+function decode(s) {
+  return s.replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d))
+    .replace(/&([a-z]+);/gi, (m, n) => ENT[n] ?? m);
+}
+const text = (html) => decode(html.replace(/<[^>]+>/g, '')).replace(/[‑]/g, '-').replace(/\s+/g, ' ').trim();
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+  .replace(/[«»"“”()]/g, '').replace(/[’']/g, "'").replace(/\s+/g, ' ').trim();
+const slug = (s) => norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+// ---------- lecture des fiches ----------
+const FICHE_RE = /^M(\d+)-T(\d+)-C(\d+)-([a-z0-9-]+)\.html$/i;
+const fiches = [];
+const ignores = [];
+
+for (const file of fs.readdirSync(COURS).sort()) {
+  if (!file.toLowerCase().endsWith('.html')) { if (!file.startsWith('.')) ignores.push({ file, raison: "ce n'est pas un fichier .html" }); continue; }
+  const m = file.match(FICHE_RE);
+  if (!m) { ignores.push({ file, raison: 'nom mal formé (attendu : M1-T1-C5-nom-de-la-fiche.html, sans espace ni accent)' }); continue; }
+  const html = fs.readFileSync(path.join(COURS, file), 'utf8');
+  const [, mod, th, ch] = m.map((x, i) => (i > 0 && i < 4 ? +x : x));
+  const h0 = html.match(/<h0[^>]*>([\s\S]*?)<\/h0>/i);
+  const title = html.match(/<title>([\s\S]*?)<\/title>/i);
+  const titre = h0 ? text(h0[1]) : title ? text(title[1]).split(' — ')[0] : file;
+  const tag = html.match(/<p class="tagline">([\s\S]*?)<\/p>/i);
+  const introM = html.match(/<div class="introbox">([\s\S]*?)<\/div>/i);
+  let intro = '';
+  if (introM) {
+    const ps = [...introM[1].matchAll(/<p(?: class="([^"]*)")?>([\s\S]*?)<\/p>/g)].filter((p) => p[1] !== 'introbox-title');
+    intro = ps.map((p) => text(p[2])).join(' ');
+  }
+
+  // Descriptions de l'index (acteurs / chiffres / espaces) : <div id="act-…">…</div> sur une ligne
+  const desc = {};
+  for (const d of html.matchAll(/<div id="((?:act|esp|chf)-[^"]+)">([\s\S]*?)<\/div>\s*\n/g)) {
+    const t = text(d[2]);
+    const i = t.indexOf(' — ');
+    desc[d[1]] = { nom: i > 0 ? t.slice(0, i) : t, texte: i > 0 ? t.slice(i + 3) : '' };
+  }
+  // Cartes du cours : <div class="entry" id="…"><span class="term">…</span> … <li>…</li>
+  const entries = {};
+  for (const e of html.matchAll(/<div class="entry" id="([^"]+)">\s*([\s\S]*?)<ul class="pts">\s*<li>([\s\S]*?)<\/li>/g)) {
+    entries[e[1]] = { titre: text(e[2]), point: text(e[3]) };
+  }
+  // Lexique de la fiche
+  const lex = [];
+  for (const l of html.matchAll(/<div class="lexitem"><a href="#([^"]+)"><span class="lex-(\w+)">([\s\S]*?)<\/span><\/a>\s*(?:<span class="loc">([\s\S]*?)<\/span>)?/g)) {
+    lex.push({ ancre: l[1], cat: l[2], terme: text(l[3]), loc: l[4] ? text(l[4]) : '' });
+  }
+  // Chiffres clés (section #chiffres)
+  for (const [id, d] of Object.entries(desc)) {
+    if (id.startsWith('chf-')) lex.push({ ancre: id, cat: 'chiffre', terme: d.nom, loc: 'Chiffres clés' });
+  }
+  const nbCartes = Object.keys(entries).length;
+  fiches.push({ file, mod, th, ch, slug: m[4], titre, tagline: tag ? text(tag[1]) : '', intro, html, desc, entries, lex, nbCartes });
+}
+
+// ---------- lexique général ----------
+const CATS = {
+  notion: { label: 'Notion', pluriel: 'Notions' },
+  auteur: { label: 'Acteur', pluriel: 'Acteurs & auteurs' },
+  echelle: { label: 'Lieu', pluriel: 'Échelles & lieux' },
+  chiffre: { label: 'Chiffre', pluriel: 'Chiffres clés' },
+};
+const lexMap = new Map();
+for (const f of fiches) {
+  for (const l of f.lex) {
+    const cat = CATS[l.cat] ? l.cat : 'notion';
+    const key = cat + '|' + norm(l.terme);
+    let e = lexMap.get(key);
+    if (!e) {
+      e = { t: l.terme.replace(/^«\s*|\s*»$/g, ''), c: cat, d: '', v: '', o: [] };
+      lexMap.set(key, e);
+    }
+    if (!e.d) {
+      const d = f.desc[l.ancre];
+      const en = f.entries[l.ancre];
+      if (d && d.texte) e.d = d.texte;
+      else if (en) {
+        if (norm(en.titre).startsWith(norm(e.t)) || norm(e.t).startsWith(norm(en.titre))) e.d = en.point;
+        else e.v = en.titre;
+      }
+    }
+    if (!e.o.some((o) => o.f === f.file && o.a === l.ancre)) {
+      e.o.push({ f: f.file, a: l.ancre, l: l.loc, m: f.mod, n: `M${f.mod}·T${f.th}·${f.ch}`, ti: f.titre });
+    }
+  }
+}
+const lexique = [...lexMap.values()].sort((a, b) => norm(a.t).localeCompare(norm(b.t), 'fr'));
+
+// ---------- écriture ----------
+fs.rmSync(OUT, { recursive: true, force: true });
+for (const d of ['', 'cours', 'telechargements', 'assets']) fs.mkdirSync(path.join(OUT, d), { recursive: true });
+for (const a of fs.readdirSync(path.join(ROOT, 'outils', 'assets'))) fs.copyFileSync(path.join(ROOT, 'outils', 'assets', a), path.join(OUT, 'assets', a));
+
+const site = programme.site;
+const tpl = (name, vars) => fs.readFileSync(path.join(TPL, name), 'utf8').replace(/\{\{(\w+)\}\}/g, (_, k) => vars[k] ?? '');
+
+// Fiches : copie d'origine (téléchargement) + version « lecture » avec la barre du site
+const DOCK = (f) => `
+<!-- ajouté par le site -->
+<style>
+#hgg-dock{position:fixed;right:16px;bottom:16px;z-index:9999;display:flex;gap:6px;padding:6px;
+  background:#1C1C1A;border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.25);font:600 13px/1 system-ui,sans-serif}
+#hgg-dock a{color:#fff;text-decoration:none;padding:9px 13px;border-radius:999px;white-space:nowrap;border:0}
+#hgg-dock a:hover{background:rgba(255,255,255,.16)}
+#hgg-dock a.dl{background:#F2C94C;color:#1C1C1A}
+#hgg-dock a.dl:hover{background:#F7D978}
+@media print{#hgg-dock{display:none}}
+@media(max-width:600px){.term,.lexitem,.lexitem a,.lexitem span{white-space:normal!important;overflow-wrap:anywhere}body{padding-bottom:70px}}
+@media(max-width:560px){#hgg-dock{left:12px;right:12px;bottom:12px;justify-content:space-between}#hgg-dock a{padding:9px 10px}}
+</style>
+<nav id="hgg-dock" aria-label="Navigation du site">
+  <a href="../index.html#m${f.mod}" title="Retour à l'accueil">← Accueil</a>
+  <a href="../lexique.html" title="Lexique de toutes les fiches">Lexique général</a>
+  <a class="dl" href="../telechargements/${f.file}" download="${esc(f.file)}" title="Télécharger cette fiche">⬇ Télécharger</a>
+</nav>
+`;
+for (const f of fiches) {
+  fs.copyFileSync(path.join(COURS, f.file), path.join(OUT, 'telechargements', f.file));
+  let h = f.html;
+  if (!/name="viewport"/i.test(h)) h = h.replace(/<meta charset="utf-8">/i, '$&\n<meta name="viewport" content="width=device-width, initial-scale=1">');
+  h = h.includes('</body>') ? h.replace('</body>', DOCK(f) + '</body>') : h + DOCK(f);
+  fs.writeFileSync(path.join(OUT, 'cours', f.file), h);
+}
+
+// Accueil
+const lexCount = (f) => f.lex.filter((l) => l.cat !== 'chiffre').length;
+let modulesHtml = '';
+let navHtml = '';
+for (const mod of programme.modules) {
+  navHtml += `<a href="#m${mod.num}">Module ${mod.num}</a>`;
+  let themesHtml = '';
+  let nbMod = 0;
+  for (const th of mod.themes) {
+    const fs_ = fiches.filter((f) => f.mod === mod.num && f.th === th.num).sort((a, b) => a.ch - b.ch);
+    nbMod += fs_.length;
+    const max = Math.max(th.nbChapitres || 0, ...fs_.map((f) => f.ch), 0);
+    let cards = '';
+    for (let c = 1; c <= max; c++) {
+      const f = fs_.find((x) => x.ch === c);
+      if (f) {
+        cards += `
+        <article class="card">
+          <div class="card-top"><span class="num">${c}${th.nbChapitres ? ` / ${th.nbChapitres}` : ''}</span><span class="badge ok">Prête</span></div>
+          <h4><a href="cours/${f.file}">${esc(f.titre)}</a></h4>
+          <p class="desc">${esc(f.tagline || f.intro.slice(0, 160))}</p>
+          <p class="stats">${f.nbCartes} cartes · ${lexCount(f)} termes au lexique</p>
+          <div class="actions">
+            <a class="btn primary" href="cours/${f.file}">Lire</a>
+            <a class="btn" href="telechargements/${f.file}" download>⬇ Télécharger</a>
+          </div>
+        </article>`;
+      } else {
+        cards += `
+        <div class="card todo">
+          <div class="card-top"><span class="num">${c}${th.nbChapitres ? ` / ${th.nbChapitres}` : ''}</span><span class="badge">À venir</span></div>
+          <h4>Sous-chapitre ${c}</h4>
+          <p class="desc">La fiche apparaîtra ici dès qu'elle sera prête.</p>
+        </div>`;
+      }
+    }
+    if (!max) cards = `<div class="card todo wide"><p class="desc">Aucune fiche pour l'instant.</p></div>`;
+    themesHtml += `
+      <div class="theme" id="m${mod.num}-t${th.num}">
+        <h3><span class="tnum">Thème ${th.num}</span> ${esc(th.titre)}</h3>
+        ${th.points?.length ? `<details class="points"><summary>Au programme officiel</summary><ul>${th.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></details>` : ''}
+        <div class="grid">${cards}</div>
+      </div>`;
+  }
+  modulesHtml += `
+    <section class="module m${mod.num}" id="m${mod.num}">
+      <div class="mhead"><span class="mnum">Module ${mod.num}</span><span class="mcount">${nbMod} fiche${nbMod > 1 ? 's' : ''}</span></div>
+      <h2>${esc(mod.titre)}</h2>
+      ${themesHtml}
+    </section>`;
+}
+// Carte d'avancement : une rangée par module, un groupe de cases par thème
+let progress = '';
+for (const mod of programme.modules) {
+  const groups = mod.themes.map((th) => {
+    const fs_ = fiches.filter((f) => f.mod === mod.num && f.th === th.num);
+    const n = Math.max(th.nbChapitres || th.points?.length || 1, ...fs_.map((f) => f.ch));
+    let cells = '';
+    for (let c = 1; c <= n; c++) {
+      const f = fs_.find((x) => x.ch === c);
+      cells += f ? `<a href="cours/${f.file}" title="Thème ${th.num} · n°${c} : ${esc(f.titre)}" aria-label="${esc(f.titre)}"></a>`
+        : `<span title="Thème ${th.num} · n°${c} : à venir"></span>`;
+    }
+    return `<div class="cells" title="Thème ${th.num} : ${esc(th.titre)}">${cells}</div>`;
+  }).join('');
+  const nb = fiches.filter((f) => f.mod === mod.num).length;
+  progress += `<div class="maprow m${mod.num}"><a class="lab" href="#m${mod.num}">Module ${mod.num}<small>${nb} fiche${nb > 1 ? 's' : ''}</small></a><div class="themes">${groups}</div></div>`;
+}
+const nbTermes = lexique.filter((e) => e.c !== 'chiffre').length;
+fs.writeFileSync(path.join(OUT, 'index.html'), tpl('accueil.html', {
+  TITRE: esc(site.titre), SOUSTITRE: esc(site.sousTitre), NAV: navHtml, MODULES: modulesHtml, PROGRESS: progress,
+  NBFICHES: fiches.length, NBTERMES: nbTermes, NBCHIFFRES: lexique.length - nbTermes,
+}));
+
+// Lexique
+fs.writeFileSync(path.join(OUT, 'lexique.html'), tpl('lexique.html', {
+  TITRE: esc(site.titre), NBTERMES: lexique.length,
+  DATA: JSON.stringify({ cats: CATS, items: lexique }).replace(/</g, '\\u003c'),
+}));
+
+// Page de vérification (pour l'auteur du site)
+const rows = fiches.map((f) => `<tr><td>${esc(f.file)}</td><td>Module ${f.mod} · Thème ${f.th} · n°${f.ch}</td><td>${esc(f.titre)}</td><td>${f.nbCartes}</td><td>${f.lex.length}</td></tr>`).join('');
+const bad = ignores.map((i) => `<li><b>${esc(i.file)}</b> — ${esc(i.raison)}</li>`).join('');
+fs.writeFileSync(path.join(OUT, 'verification.html'), tpl('verification.html', {
+  TITRE: esc(site.titre), ROWS: rows || '<tr><td colspan="5">Aucune fiche trouvée.</td></tr>',
+  IGNORES: bad ? `<div class="alert"><h2>⚠ Fichiers ignorés</h2><ul>${bad}</ul><p>Renomme-les selon le modèle pour qu'ils apparaissent sur le site.</p></div>` : '<p class="ok">✓ Tous les fichiers du dossier « cours » sont bien reconnus.</p>',
+  DATE: new Date().toLocaleString('fr-FR', { timeZone: 'Europe/Paris' }),
+}));
+fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
+
+console.log(`✓ ${fiches.length} fiche(s), ${lexique.length} entrées de lexique → _site/`);
+for (const i of ignores) console.warn(`⚠ Ignoré : ${i.file} — ${i.raison}`);

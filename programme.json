@@ -1,0 +1,123 @@
+{
+  "site": {
+    "titre": "L'HGG en un peu plus de 2 min",
+    "sousTitre": "Fiches de révision d'histoire, géographie et géopolitique du monde contemporain — prépa ECG"
+  },
+  "modules": [
+    {
+      "num": 1,
+      "titre": "Les grandes mutations du monde de 1913 à nos jours",
+      "themes": [
+        {
+          "num": 1,
+          "titre": "Panorama géopolitique du monde de 1913 à la fin de la guerre froide",
+          "nbChapitres": 6,
+          "points": [
+            "Géopolitique et relations internationales : une introduction",
+            "Tableaux géopolitiques du monde en 1913, 1939 et en 1945",
+            "Géopolitique de la guerre froide, de la décolonisation et des conflits jusqu'aux années 1990"
+          ]
+        },
+        {
+          "num": 2,
+          "titre": "Le monde depuis les années 1990 : entre ruptures et recompositions géopolitiques",
+          "points": [
+            "Tableau géopolitique du monde à la fin de la guerre froide",
+            "Le monde actuel : ordre et désordre, émergences et rééquilibrages, espaces de paix et espaces de guerres",
+            "La gouvernance mondiale : crises et redéfinitions"
+          ]
+        },
+        {
+          "num": 3,
+          "titre": "L'économie mondiale d'un siècle à l'autre",
+          "points": [
+            "La croissance et le développement : une introduction",
+            "Économie, croissance et sociétés dans les pays occidentaux de 1913 à 1945",
+            "Les modèles de croissance de 1945 à nos jours"
+          ]
+        }
+      ]
+    },
+    {
+      "num": 2,
+      "titre": "La mondialisation contemporaine, rapports de force et enjeux",
+      "themes": [
+        {
+          "num": 1,
+          "titre": "La mondialisation : acteurs, dynamiques et espaces",
+          "points": [
+            "La mondialisation : une introduction",
+            "Les acteurs et leurs stratégies",
+            "Nouvelles frontières, nouveaux territoires et limites de la mondialisation"
+          ]
+        },
+        {
+          "num": 2,
+          "titre": "Les défis du développement et les enjeux du monde durable",
+          "points": [
+            "Les défis géopolitiques et géoéconomiques du développement durable",
+            "Les ressources, un enjeu stratégique",
+            "Les défis géopolitiques et géoéconomiques du changement climatique"
+          ]
+        },
+        {
+          "num": 3,
+          "titre": "La France, une puissance en mutations depuis les années 1990",
+          "points": [
+            "La France : un modèle entre héritages, crises et transformations face à la mondialisation",
+            "La France : une puissance européenne",
+            "La France : une puissance mondiale et maritime"
+          ]
+        }
+      ]
+    },
+    {
+      "num": 3,
+      "titre": "Géodynamique de l'Union européenne, de l'Afrique, du Proche et du Moyen-Orient",
+      "themes": [
+        {
+          "num": 1,
+          "titre": "L'Union européenne, l'Europe et le monde",
+          "points": [
+            "L'Union européenne et ses territoires : intégrations et fragmentations",
+            "L'Union européenne et son voisinage proche : la Russie et l'espace méditerranéen",
+            "L'Union européenne dans le monde"
+          ]
+        },
+        {
+          "num": 2,
+          "titre": "Le continent africain, le Proche et le Moyen-Orient",
+          "points": [
+            "États et territoires, cultures et sociétés",
+            "Le développement : politiques et enjeux",
+            "Géopolitique du continent africain, du Proche et du Moyen-Orient"
+          ]
+        }
+      ]
+    },
+    {
+      "num": 4,
+      "titre": "Géodynamique continentale des Amériques et de l'Asie",
+      "themes": [
+        {
+          "num": 1,
+          "titre": "Les Amériques",
+          "points": [
+            "Géopolitique des Amériques",
+            "Les États-Unis : société, politique et puissance à l'époque contemporaine",
+            "L'Amérique latine : émergences et crises"
+          ]
+        },
+        {
+          "num": 2,
+          "titre": "L'Asie",
+          "points": [
+            "Géopolitique d'une région multipolaire",
+            "Les espaces asiatiques dans la mondialisation",
+            "Deux géants asiatiques : la Chine, puissance mondiale, l'Inde, puissance émergente"
+          ]
+        }
+      ]
+    }
+  ]
+}

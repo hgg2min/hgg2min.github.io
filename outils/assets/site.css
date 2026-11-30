@@ -1,0 +1,110 @@
+/* VOICE everyday : un outil de révision de prépa, net et dense
+   IDEA le classeur de l'année : le programme officiel découpé en intercalaires colorés par module
+   PICTURE la carte du programme : chaque thème est une rangée de cases, une case pleine = une fiche prête
+   COLOUR papier blanc, encre #1C1C1A, quatre couleurs de module reprises des fiches (vert, bleu, violet, rouge)
+   TYPE Source Serif 4 pour les titres (comme le portail d'origine) + Inter pour le texte (comme les fiches)
+   LAYOUT laptop : titre + recherche à gauche, carte du programme à droite ; téléphone : titre, carte, recherche, modules */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#121211);--bg2:light-dark(#F6F4EF,#1B1A18);--ink:light-dark(#1C1C1A,#EDEBE6);
+  --sub:light-dark(#625C50,#A8A297);--line:light-dark(#E4E0D8,#2E2C28);--card:light-dark(#ffffff,#1B1A18);
+  --m1:light-dark(#1E7A4C,#4CC28A);--m2:light-dark(#1C5FA8,#6AA7EC);--m3:light-dark(#7A4C9C,#B88BDB);--m4:light-dark(#B3372C,#EB7A6E);
+  --gold:light-dark(#F2C94C,#F2C94C);--empty:light-dark(#ECE9E2,#2A2825)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+
+/* barre du haut */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#1C1C1A;color:#fff}
+.top .wrap{display:flex;align-items:center;gap:6px;min-height:52px;flex-wrap:wrap}
+.top .logo{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:17px;text-decoration:none;margin-right:auto;white-space:nowrap}
+.top .logo span{color:var(--gold)}
+.top nav{display:flex;gap:2px;flex-wrap:wrap}
+.top nav a{text-decoration:none;font-size:14px;padding:6px 10px;border-radius:6px;opacity:.85;white-space:nowrap}
+.top nav a:hover,.top nav a.on{opacity:1;background:rgba(255,255,255,.14)}
+
+/* en-tête de l'accueil */
+.hero{padding-block:clamp(28px,4vw,56px);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:start}
+.hero h1{font-size:clamp(34px,4.6vw,52px);font-weight:700}
+.hero h1 em{font-style:normal;color:var(--m1)}
+.hero p.lead{color:var(--sub);font-size:17px;margin:14px 0 22px;max-width:34em}
+.figures{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:22px}
+.figures div{font-size:14px;color:var(--sub)}
+.figures b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:34px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.search{display:flex;gap:8px;max-width:30em}
+.search input{flex:1;font:16px Inter,system-ui,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.search input:focus{outline:none;border-color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 14px Inter,system-ui,sans-serif;padding:10px 14px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.primary:hover{opacity:.88}
+
+/* carte du programme */
+.map{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.map h2{font-size:18px;margin-bottom:12px}
+.maprow{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.maprow:first-of-type{border-top:0}
+.maprow .lab{font-weight:700;font-size:14px;text-decoration:none}
+.maprow .lab small{display:block;font-weight:500;color:var(--sub);font-size:13px}
+.themes{display:flex;gap:14px;flex-wrap:wrap}
+.cells{display:flex;gap:3px}
+.cells a,.cells span{display:block;width:22px;height:30px;border-radius:4px;background:var(--empty)}
+.cells a{background:var(--c)}
+.cells a:hover{outline:2px solid var(--ink);outline-offset:1px}
+.maplegend{display:flex;gap:16px;font-size:13px;color:var(--sub);margin-top:12px;flex-wrap:wrap}
+.maplegend i{display:inline-block;width:12px;height:16px;border-radius:3px;vertical-align:-3px;margin-right:6px;background:var(--empty)}
+.maplegend i.full{background:var(--m1)}
+
+/* modules */
+.module{padding-block:clamp(32px,4vw,56px);border-bottom:1px solid var(--line);scroll-margin-top:52px}
+.m1{--c:var(--m1)}.m2{--c:var(--m2)}.m3{--c:var(--m3)}.m4{--c:var(--m4)}
+.mhead{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.mnum{background:var(--c);color:var(--bg);font-weight:700;font-size:14px;padding:4px 11px;border-radius:6px}
+.mcount{color:var(--sub);font-size:14px}
+.module h2{font-size:clamp(26px,3vw,34px);margin-bottom:8px;max-width:28em}
+.theme{margin-top:28px;scroll-margin-top:64px}
+.theme h3{font-size:21px;font-weight:600;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.tnum{font-family:Inter,system-ui,sans-serif;font-size:14px;font-weight:700;color:var(--c);white-space:nowrap}
+.points{margin:8px 0 0;font-size:14px;color:var(--sub)}
+.points summary{cursor:pointer;width:max-content;max-width:100%}
+.points ul{margin:6px 0 0;padding-left:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:14px}
+.card{border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:16px 18px;background:var(--card);display:flex;flex-direction:column;gap:6px}
+.card.todo{border-top-color:var(--empty);border-style:dashed;border-top-style:solid;background:transparent}
+.card.wide{grid-column:1/-1}
+.card-top{display:flex;justify-content:space-between;align-items:center}
+.num{font-weight:700;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+.badge{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--empty);color:var(--sub)}
+.badge.ok{background:var(--c);color:var(--bg)}
+.card h4{margin:2px 0 0;font-family:"Source Serif 4",Georgia,serif;font-size:20px;line-height:1.2;letter-spacing:-.01em}
+.card h4 a{text-decoration:none}
+.card h4 a:hover{text-decoration:underline}
+.card.todo h4{color:var(--sub)}
+.card .desc{margin:0;font-size:14px;color:var(--sub)}
+.card .stats{margin:0;font-size:13px;color:var(--sub)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+
+footer{padding-block:32px;color:var(--sub);font-size:14px}
+footer a{color:var(--sub)}
+
+@media(max-width:860px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero .map{order:2}
+  .hero .intro{order:1}
+}
+@media(max-width:600px){
+  .top .logo{font-size:16px}
+  .maprow{grid-template-columns:minmax(0,1fr)}
+  .cells a,.cells span{width:18px;height:26px}
+  .search{flex-wrap:wrap}
+  .search input{flex:1 1 100%}
+  .search .btn{flex:1}
+  .figures{gap:20px}
+  .figures b{font-size:28px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

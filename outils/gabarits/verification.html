@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vérification — {{TITRE}}</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+main{padding-block:32px}
+h1{font-size:34px;margin-bottom:6px}
+.scroll{overflow-x:auto;margin-top:18px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:700}
+.ok{color:var(--m1);font-weight:600}
+.alert{border:2px solid var(--m4);border-radius:12px;padding:6px 18px;margin-top:18px}
+.alert h2{font-size:20px;color:var(--m4);margin-top:10px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="index.html">L'HGG <span>en un peu plus de 2 min</span></a><nav><a href="index.html">Accueil</a></nav></div></header>
+<main class="wrap">
+  <h1>Vérification du site</h1>
+  <p style="color:var(--sub)">Dernière mise à jour : {{DATE}}. Cette page sert à vérifier que toutes tes fiches ont bien été reconnues.</p>
+  {{IGNORES}}
+  <div class="scroll"><table>
+    <thead><tr><th>Fichier</th><th>Place dans le programme</th><th>Titre lu dans la fiche</th><th>Cartes</th><th>Entrées de lexique</th></tr></thead>
+    <tbody>{{ROWS}}</tbody>
+  </table></div>
+</main>
+</body>
+</html>

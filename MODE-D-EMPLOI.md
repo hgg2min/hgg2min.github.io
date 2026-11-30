@@ -1,0 +1,43 @@
+# Mode d'emploi — L'HGG en un peu plus de 2 min
+
+Tu n'as jamais besoin de toucher au code. Tout se fait depuis le site de GitHub, dans ton navigateur.
+
+## Ajouter une nouvelle fiche
+
+1. **Nomme ton fichier** selon ce modèle :
+
+   ```
+   M1-T1-C5-guerre-froide.html
+   ```
+
+   - `M1` = module 1
+   - `T1` = thème 1
+   - `C5` = sous-chapitre n°5
+   - `guerre-froide` = un nom court de ton choix, **en minuscules, sans espace ni accent** (utilise des tirets `-`)
+
+2. Va sur la page de ton dépôt GitHub, ouvre le dossier **`cours`**.
+3. Clique sur **Add file → Upload files** (en haut à droite).
+4. **Glisse ton fichier** dans la zone, puis clique sur le bouton vert **Commit changes** en bas.
+5. Attends **1 à 2 minutes** : le site se met à jour tout seul. La fiche apparaît sur l'accueil, et son lexique rejoint le lexique général.
+
+## Remplacer une fiche (après l'avoir améliorée)
+
+Même chose : dépose le nouveau fichier **avec exactement le même nom** dans `cours`. GitHub remplace l'ancien.
+
+## Vérifier que tout va bien
+
+Ouvre la page **`/verification.html`** de ton site (ajoute `verification.html` à la fin de l'adresse).
+Elle liste toutes les fiches reconnues, et te signale en rouge les fichiers mal nommés.
+
+## Pour que le lexique général fonctionne
+
+Garde le même modèle de fiche que la Guerre froide :
+- le lexique en haut (Notions / Auteurs / Échelles & lieux), chaque terme étant un lien vers sa carte ;
+- les sections Acteurs, Chiffres clés et Échelles & espaces en bas.
+
+Si tu fais tes fiches avec Claude, demande-lui simplement de « garder exactement la même structure que la fiche Guerre froide ».
+
+## Changer un titre, le nombre de sous-chapitres d'un thème…
+
+Tout est dans le fichier **`programme.json`**. Le plus simple : demande à Claude de le faire pour toi.
+(Exemple : `"nbChapitres": 6` indique que le thème 1 du module 1 compte 6 sous-chapitres.)

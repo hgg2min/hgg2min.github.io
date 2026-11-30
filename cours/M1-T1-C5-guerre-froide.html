@@ -1,0 +1,1712 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>La Guerre froide (1945-1991) — Fiches cartes</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1C1C1A; --paper:#fff;
+  --cyan:#A9E4DC; --tag:#B3372C; --person:#1E7A4C; --place:#C23B82; --gold:#9C7A1E;
+  --bullet:#B9B2A4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:#FAF9F6}
+a{color:inherit}
+a.autolink{text-decoration:none;border-bottom:1px dotted currentColor;cursor:pointer}
+a.autolink:hover{border-bottom-style:solid}
+:target{animation:flash-highlight 1.8s ease}
+@keyframes flash-highlight{from{background:#FFF1B8}to{background:transparent}}
+
+/* ---- top bar / sommaire ---- */
+.topbar{position:sticky;top:0;z-index:50;background:#1C1C1A;color:#fff;padding:10px 24px;
+  display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:13px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.topbar b{font-size:14px;margin-right:10px;white-space:nowrap}
+.topbar a{opacity:.82;text-decoration:none;padding:3px 7px;border-radius:5px;white-space:nowrap}
+.topbar a:hover{opacity:1;background:rgba(255,255,255,.12)}
+.topbar .grp-I a{border-bottom:2px solid #3FAE7A}
+.topbar .grp-II a{border-bottom:2px solid #3F84C8}
+.topbar .grp-III a{border-bottom:2px solid #D9594A}
+.topbar .grp-idx a{border-bottom:2px solid #9A9284}
+
+.page{max-width:min(1680px,94vw);margin:0 auto;padding:44px 48px 120px}
+
+.masthead{text-align:center;padding:10px 0 34px;border-bottom:3px solid #1C1C1A;margin-bottom:30px}
+.masthead h0{display:block;font-size:36px;font-weight:800;margin:0 0 6px}
+.masthead p{margin:0;color:#6b6456;font-size:14px}
+.masthead .tagline{font-style:italic}
+.introbox{max-width:680px;margin:18px auto 0;text-align:left;background:#F3F1EC;
+  border:1px solid #E4E0D8;border-left:4px solid #5B564C;border-radius:10px;
+  padding:16px 20px;font-size:13.3px;line-height:1.56;color:#3A362E}
+.introbox-title{margin:0 0 8px;font-size:11px;font-weight:800;text-transform:uppercase;
+  letter-spacing:.5px;color:#5B564C}
+.introbox p{margin:0 0 9px;color:inherit;font-size:inherit}
+.introbox p:last-child{margin-bottom:0}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;margin-top:16px;font-size:12.5px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:13px;height:13px;border-radius:3px;display:inline-block}
+
+/* ---- part banners (solid I=green II=blue III=red, index=neutral) ---- */
+.partband{color:#fff;font-weight:800;font-size:29px;padding:18px 26px;border-radius:12px;margin:50px 0 24px;letter-spacing:.2px}
+.partband .sub{display:block;font-size:14.5px;font-weight:500;opacity:.88;margin-top:5px;border:none;padding:0;margin-left:0}
+.idxband{background:#5B564C}
+
+/* ---- subpart header (pastel tint of the part's color) ---- */
+.hdr{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:#9A9284;margin:0 0 4px}
+.rule{height:3px;background:var(--accent);margin-bottom:10px;border-radius:2px}
+h1{font-size:28px;margin:0 0 8px;color:var(--accent);background:var(--accent-soft);
+   padding:11px 19px;border-radius:11px;display:inline-block}
+.sub2{font-size:18px;color:#6b6456;margin:0 0 16px;max-width:1150px}
+
+/* ---- numbered sub-section wash (used inside Part I) ---- */
+.wash{background:var(--accent-soft);border-radius:8px;padding:2px 16px;margin-bottom:4px}
+h2{font-size:21px;margin:28px 0 4px;color:var(--accent);opacity:.85}
+
+/* ---- notion entries ---- */
+.entry{font-size:21px;line-height:1.48;padding:12px 0;max-width:1150px}
+.term{font-weight:700;border-radius:4px;padding:1px 8px;background:var(--cyan);
+  font-size:23px;display:inline-block;margin-bottom:5px}
+.entry > .term{font-size:28px;padding:2px 12px;margin-bottom:9px;letter-spacing:.1px}
+.date{font-weight:700;color:var(--tag)}
+.person{font-weight:600;color:var(--person)}
+.place{font-weight:600;color:var(--place)}
+.chiffre{font-weight:700;color:var(--gold)}
+.sub{margin:8px 0 0 28px;padding:7px 0 7px 20px;border-left:3px solid #D8D2C6}
+.divider{height:1px;background:#E4E0D8;margin:0}
+
+/* ---- key-point bullet lists (muted, non-distracting) ---- */
+.pts{margin:2px 0 0 0;padding-left:17px}
+.pts li{margin:2px 0}
+.pts li::marker{color:var(--bullet)}
+
+/* ---- plan ultra détaillé : arbre façon "arborescence de code" ---- */
+.progtree{font-family:'SF Mono','Consolas','Menlo',monospace;font-size:12.3px;line-height:1.62;
+  background:#20201D;color:#E8E4DA;border-radius:12px;padding:20px 22px;overflow-x:auto;
+  white-space:pre;box-shadow:inset 0 0 0 1px #3A3832}
+.tnode{white-space:pre}
+.tconn{color:#6B6456;white-space:pre}
+.tlabel{color:#E8E4DA;white-space:normal}
+.tlabel a{color:inherit;text-decoration:none;border-bottom:1px dotted #8A8371}
+.tlabel a:hover{border-bottom-style:solid;border-bottom-color:currentColor}
+.tnode.nd-part .tlabel{font-weight:800;font-size:13.5px;letter-spacing:.2px}
+.tnode.nd-part{margin-top:10px}
+.tnode.nd-sub .tlabel{font-weight:700}
+.tnode.nd-sec .tlabel{font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.4px;opacity:.85}
+.tnode.nd-entry .tlabel{font-weight:400;color:#C9C4B6}
+@media (max-width:640px){.progtree{font-size:10.8px;padding:14px 10px}}
+
+/* ---- lexique alphabétique : style "index de concordance", dense et sobre ---- */
+.lexcompact{font-size:14.5px}
+.lexcols{column-width:300px;column-gap:38px;column-fill:auto}
+.lexletter{font-size:15px;font-weight:800;color:#1C1C1A;background:none;display:block;
+  padding:0;margin:16px 0 3px;break-inside:avoid;break-after:avoid-column}
+.lexletter:first-child{margin-top:0}
+.lexitem{break-inside:avoid;display:block;padding:1px 0 1px 15px;text-indent:-15px;
+  line-height:1.5}
+.lexitem a{text-decoration:none}
+.lexitem a:hover .term-lex,.lexitem a:hover .person{text-decoration:underline}
+.lexitem::before{content:"–\00a0";color:#9A9284}
+.term-lex{font-weight:700;color:#0F7A82}
+.lexitem .loc{font-size:11.5px;color:#9A9284;white-space:nowrap}
+.lex-notion{font-weight:700;color:#1C5FA8}
+.lex-auteur{font-weight:600;color:#1E7A4C}
+.lex-echelle{font-weight:600;color:#7A4C9C}
+.lex-chiffre{font-weight:700;color:#B8911F}
+
+/* ---- grands titres de catégorie du lexique (et de l'index) ---- */
+.biglex,.idxh1biglex{font-size:34px;font-weight:800;margin:4px 0 14px;padding-bottom:8px;
+  border-bottom:4px solid currentColor;display:inline-block;letter-spacing:.2px;background:none}
+#lex-notions,#lex-auteurs,#lex-echelles{margin-bottom:10px}
+
+/* ---- index / glossary sections ---- */
+.idxh1{background:none;color:#1C1C1A;padding:0;font-size:22px;margin:0 0 4px}
+.idxgrp{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:#8A8371;
+  margin:26px 0 8px;padding-bottom:4px;border-bottom:1px solid #E4E0D8}
+.idxgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px 28px;font-size:13.5px;line-height:1.4}
+@media (min-width:1050px){.idxgrid{grid-template-columns:1fr 1fr 1fr}}
+@media (min-width:1500px){.idxgrid{grid-template-columns:1fr 1fr 1fr 1fr}}
+.idxgrid div{padding:3px 0}
+.idxgrid a{text-decoration:none}
+.idxgrid a:hover .person,.idxgrid a:hover .place,.idxgrid a:hover .chiffre{text-decoration:underline}
+
+@media print{
+  .topbar{display:none}
+  .page{padding:0 8px;max-width:none}
+  .entry{page-break-inside:avoid}
+  .partband{page-break-before:always;margin-top:0}
+}
+@media (max-width:640px){
+  .idxgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <b>Guerre froide — sommaire</b>
+  <span class="grp-idx"><a href="#lex-notions">Lexique</a></span>
+  <a href="#intro">Introduction</a>
+  <span class="grp-I"><a href="#I-A">I.A</a> <a href="#I-B">I.B</a> <a href="#I-C">I.C</a></span>
+  <span class="grp-II"><a href="#II-A">II.A</a> <a href="#II-B">II.B</a> <a href="#II-C">II.C</a> <a href="#II-D">II.D</a></span>
+  <span class="grp-III"><a href="#III-A">III.A</a> <a href="#III-B">III.B</a></span>
+  <span class="grp-idx"><a href="#acteurs">Acteurs</a> <a href="#chiffres">Chiffres</a> <a href="#espaces">Échelles</a></span>
+</nav>
+
+<div class="page">
+
+  <div class="masthead">
+    <h0>La Guerre froide (1945&ndash;1991)</h0>
+    <p class="tagline">Fiches cartes de révision &mdash; organisées selon le plan du cours, en points clés</p>
+    <div class="introbox">
+      <p class="introbox-title">Ce que pose l'introduction du cours</p>
+      <p>La «&nbsp;guerre froide&nbsp;» (terme repris en 1947) désigne l'affrontement total &mdash; idéologique, économique, culturel &mdash; de deux blocs qui ne s'affrontent jamais militairement, le nucléaire rendant la destruction mutuelle assurée&nbsp;: un «&nbsp;équilibre de la terreur&nbsp;» où la paix tient à la peur plus qu'à la confiance. Mais ce cadre bipolaire se heurte vite à ses limites &mdash; Chine, non-alignement, Tiers Monde &mdash; d'où la question qui traverse tout le cours&nbsp;: jusqu'où la seule grille Est&ndash;Ouest suffit-elle à expliquer la période&nbsp;?</p>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--cyan)"></i>notion</span>
+      <span><i style="background:var(--tag)"></i>date / événement-repère</span>
+      <span><i style="background:var(--person)"></i>acteur (pays, personne, organisation, opinion)</span>
+      <span><i style="background:var(--place)"></i>échelle / espace</span>
+      <span><i style="background:var(--gold)"></i>chiffre clé</span>
+    </div>
+  </div>
+
+
+<div class="partband idxband">Lexique alphabétique
+    <span class="sub">Nom ou notion &rarr; son emplacement dans le dossier. Cliquez pour y aller directement ; pour les portraits complets des acteurs, les chiffres clés et les descriptions détaillées, voir plus bas les sections Acteurs / Chiffres / Échelles.</span>
+</div>
+
+<section id="lex-notions">
+<h1 class="biglex" style="color:#1C5FA8;border-color:#1C5FA8">Notions</h1>
+<div class="sub2">111 notions et concepts du cours, classés A à Z.</div>
+<div class="lexcompact"><div class="lexcols">
+<div class="lexletter">A</div>
+<div class="lexitem"><a href="#acceleration-histoire"><span class="lex-notion">Accélération de l'histoire</span></a> <span class="loc">I.C.3</span></div>
+<div class="lexitem"><a href="#acceleration-histoire"><span class="lex-notion">« Accélération de l'histoire »</span></a> <span class="loc">I.C.3</span></div>
+<div class="lexitem"><a href="#propagande"><span class="lex-notion">Accords Blum-Byrnes</span></a> <span class="loc">II.C</span></div>
+<div class="lexitem"><a href="#detente"><span class="lex-notion">Accords d'Helsinki / CSCE</span></a> <span class="loc">I.B.3</span></div>
+<div class="lexitem"><a href="#american-way-of-life"><span class="lex-notion">American Way of Life</span></a> <span class="loc">II.A</span></div>
+<div class="lexitem"><a href="#arme-petroliere"><span class="lex-notion">Arme pétrolière / embargo</span></a> <span class="loc">III.B</span></div>
+<div class="lexitem"><a href="#asean"><span class="lex-notion">ASEAN</span></a> <span class="loc">III.A</span></div>
+<div class="lexletter">B</div>
+<div class="lexitem"><a href="#cuba"><span class="lex-notion">Baie des Cochons</span></a> <span class="loc">I.B.2</span></div>
+<div class="lexitem"><a href="#bipolarite"><span class="lex-notion">Bipolarité / « deux Grands »</span></a> <span class="loc">Intro</span></div>
+<div class="lexitem"><a href="#blocus-berlin"><span class="lex-notion">Blocus de Berlin / pont aérien</span></a> <span class="loc">I.A.2</span></div>
+<div class="lexletter">C</div>
+<div class="lexitem"><a href="#onu"><span class="lex-notion">Casques bleus</span></a> <span class="loc">III.A</span></div>
+<div class="lexitem"><a href="#reunification"><span class="lex-notion">CEI</span></a> <span class="loc">I.C.3</span></div>
+<div class="lexitem"><a href="#panislamisme"><span class="lex-notion">Chiisme révolutionnaire</span></a> <span class="loc">III.B</span></div>
+<div class="lexitem"><a href="#chocs-petroliers"><span class="lex-notion">Chocs pétroliers</span></a> <span class="loc">III.B</span></div>
+<div class="lexitem"><a href="#propagande"><span class="lex-notion">« Compagnons de route »</span></a> <span class="loc">II.C</span></div>
+<div class="lexitem"><a href="#condominium"><span class="lex-notion">Condominium américano-soviétique</span></a> <span class="loc">Intro</span></div>
+<div class="lexitem"><a href="#est-ouest-nord-sud"><span class="lex-notion">Conflit Est-Ouest / Nord-Sud / « Ouest-Sud »</span></a> <span class="loc">Intro</span></div>
+<div class="lexitem"><a href="#conflits-procuration"><span class="lex-notion">Conflits par procuration</span></a> <span class="loc">Intro</span></div>
+<div class="lexitem"><a href="#droits-civiques"><span class="lex-notion">Contre-modèle américain / « nouvelle gauche »</span></a> <span class="loc">II.A</span></div>
+<div class="lexitem"><a href="#oua"><span class="lex-notion">Conventions de Lomé</span></a> <span class="loc">III.A</span></div>
+<div class="lexitem"><a href="#democraties-populaires"><span class="lex-notion">Coup de Prague</span></a> <span class="loc">I.A.2</span></div>
+<div class="lexitem"><a href="#suez"><span class="lex-notion">Crise de Suez</span></a> <span class="loc">I.B.2</span></div>
+<div class="lexitem"><a href="#guerre-fraiche"><span class="lex-notion">Crise des euromissiles</span></a> <span class="loc">I.C.1</span></div>
+<div class="lexitem"><a href="#cuba"><span class="lex-notion">Crise des fusées de Cuba</span></a> <span class="loc">I.B.2</span></div>
+<div class="lexletter">D</div>
+<div class="lexitem"><a href="#degel"><span class="lex-notion">Dégel</span></a> <span class="loc">I.B.1</span></div>
+<div class="lexitem"><a href="#rideau-fer"><span class="lex-notion">Démantèlement du Rideau de fer</span></a> <span class="loc">I.C.3</span></div>
+<div class="lexitem"><a href="#democraties-populaires"><span class="lex-notion">Démocraties populaires</span></a> <span class="loc">I.A.2</span></div>
+<div class="lexitem"><a href="#destalinisation"><span class="lex-notion">Déstalinisation / rapport secret</span></a> <span class="loc">I.B.1</span></div>
+<div class="lexitem"><a href="#detente"><span class="lex-notion">Détente</span></a> <span class="loc">I.B.3</span></div>
+<div class="lexitem"><a href="#destalinisation"><span class="lex-notion">Dissidence</span></a> <span class="loc">I.B.1</span></div>
+<div class="lexitem"><a href="#equilibre-terreur"><span class="lex-notion">Dissuasion nucléaire</span></a> <span class="loc">Intro</span></div>
+<div class="lexitem"><a href="#doctrine-brejnev"><span class="lex-notion">Doctrine Brejnev</span></a> <span class="loc">I.C.2</span></div>
+<div class="lexitem"><a href="#doctrine-gaulliste"><span class="lex-notion">Doctrine gaulliste</span></a> <span class="loc">II.C</span></div>
+<div class="lexitem"><a href="#jdanov"><span class="lex-notion">Doctrine Jdanov</span></a> <span class="loc">I.A.1</span></div>
+<div class="lexitem"><a href="#truman"><span class="lex-notion">Doctrine Truman / Containment</span></a> <span class="loc">I.A.1</span></div>
+<div class="lexitem"><a href="#marshall"><span class="lex-notion">Dollar gap</span></a> <span class="loc">I.A.1</span></div>
+<div class="lexitem"><a href="#dragons-asiatiques"><span class="lex-notion">« Dragons » asiatiques</span></a> <span class="loc">III.A</span></div>
+<div class="lexitem"><a href="#onu"><span class="lex-notion">Droit de la mer</span></a> <span class="loc">III.A</span></div>
+<div class="lexitem"><a href="#droits-civiques"><span class="lex-notion">Droits civiques / question raciale</span></a> <span class="loc">II.A</span></div>
+<div class="lexletter">E</div>
+<div class="lexitem"><a href="#conflits-procuration"><span class="lex-notion">Écocide</span></a> <span class="loc">Intro</span></div>
+<div class="lexitem"><a href="#equilibre-terreur"><span class="lex-notion">Équilibre de la terreur</span></a> <span class="loc">Intro</span></div>
+<div class="lexletter">F</div>
+<div class="lexitem"><a href="#apres-1991"><span class="lex-notion">« Fin de l'histoire »</span></a> <span class="loc">II.C</span></div>
+<div class="lexitem"><a href="#chocs-petroliers"><span class="lex-notion">Food power</span></a> <span class="loc">III.B</span></div>
+<div class="lexletter">G</div>
+<div class="lexitem"><a href="#ids"><span class="lex-notion">Gérontocratie</span></a> <span class="loc">I.C.2</span></div>
+<div class="lexitem"><a href="#zone-influence"><span class="lex-notion">Glacis protecteur</span></a> <span class="loc">Intro</span></div>
+<div class="lexitem"><a href="#perestroika"><span class="lex-notion">Glasnost</span></a> <span class="loc">I.C.3</span></div>
+<div class="lexitem"><a href="#ostpolitik"><span class="lex-notion">Grundvertrag</span></a> <span class="loc">I.B.3</span></div>
+<div class="lexitem"><a href="#conflits-procuration"><span class="lex-notion">Guerre asymétrique</span></a> <span class="loc">Intro</span></div>
+<div class="lexitem"><a href="#guerre-afghanistan"><span class="lex-notion">Guerre d'Afghanistan</span></a> <span class="loc">II.D</span></div>
+<div class="lexitem"><a href="#guerre-coree"><span class="lex-notion">Guerre de Corée</span></a> <span class="loc">II.D</span></div>
+<div class="lexitem"><a href="#guerre-vietnam"><span class="lex-notion">Guerre du Vietnam</span></a> <span class="loc">II.D</span></div>
+<div class="lexitem"><a href="#guerre-fraiche"><span class="lex-notion">Guerre fraîche / « paix tiède »</span></a> <span class="loc">I.C.1</span></div>
+<div class="lexitem"><a href="#guerre-froide"><span class="lex-notion">Guerre froide</span></a> <span class="loc">Intro</span></div>
+<div class="lexletter">H</div>
+<div class="lexitem"><a href="#apres-1991"><span class="lex-notion">« Hyperpuissance » / « Fin de l'histoire » / Pax americana</span></a> <span class="loc">II.C</span></div>
+<div class="lexletter">I</div>
+<div class="lexitem"><a href="#ids"><span class="lex-notion">Initiative de défense stratégique</span></a> <span class="loc">I.C.2</span></div>
+<div class="lexitem"><a href="#onu"><span class="lex-notion">Institutions spécialisées de l'ONU</span></a> <span class="loc">III.A</span></div>
+<div class="lexitem"><a href="#destalinisation"><span class="lex-notion">Insurrection hongroise</span></a> <span class="loc">I.B.1</span></div>
+<div class="lexitem"><a href="#olp"><span class="lex-notion">Intifada</span></a> <span class="loc">III.B</span></div>
+<div class="lexitem"><a href="#truman"><span class="lex-notion">Isolationnisme / Interventionnisme</span></a> <span class="loc">I.A.1</span></div>
+<div class="lexletter">K</div>
+<div class="lexitem"><a href="#jdanov"><span class="lex-notion">Kominform</span></a> <span class="loc">I.A.1</span></div>
+<div class="lexletter">L</div>
+<div class="lexitem"><a href="#sovietisme"><span class="lex-notion">Libermanisme</span></a> <span class="loc">II.B</span></div>
+<div class="lexletter">M</div>
+<div class="lexitem"><a href="#maccarthysme"><span class="lex-notion">Maccarthysme</span></a> <span class="loc">II.A</span></div>
+<div class="lexitem"><a href="#perestroika"><span class="lex-notion">« Maison commune européenne »</span></a> <span class="loc">I.C.3</span></div>
+<div class="lexitem"><a href="#maoisme"><span class="lex-notion">Maoïsme</span></a> <span class="loc">II.B</span></div>
+<div class="lexitem"><a href="#multilateralisme"><span class="lex-notion">Multilatéralisme / gouvernance mondiale</span></a> <span class="loc">Intro</span></div>
+<div class="lexitem"><a href="#mur-berlin"><span class="lex-notion">Mur de Berlin</span></a> <span class="loc">I.B.2</span></div>
+<div class="lexletter">N</div>
+<div class="lexitem"><a href="#non-alignement"><span class="lex-notion">Non-alignement / neutralisme actif</span></a> <span class="loc">Intro</span></div>
+<div class="lexletter">O</div>
+<div class="lexitem"><a href="#olp"><span class="lex-notion">OLP</span></a> <span class="loc">III.B</span></div>
+<div class="lexitem"><a href="#onu"><span class="lex-notion">ONU</span></a> <span class="loc">III.A</span></div>
+<div class="lexitem"><a href="#opep"><span class="lex-notion">OPEP</span></a> <span class="loc">III.B</span></div>
+<div class="lexitem"><a href="#ostpolitik"><span class="lex-notion">Ostpolitik</span></a> <span class="loc">I.B.3</span></div>
+<div class="lexitem"><a href="#otan"><span class="lex-notion">OTAN</span></a> <span class="loc">I.A.2</span></div>
+<div class="lexitem"><a href="#oua"><span class="lex-notion">OUA</span></a> <span class="loc">III.A</span></div>
+<div class="lexletter">P</div>
+<div class="lexitem"><a href="#otan"><span class="lex-notion">Pacte de Varsovie</span></a> <span class="loc">I.A.2</span></div>
+<div class="lexitem"><a href="#pactomanie"><span class="lex-notion">Pactomanie</span></a> <span class="loc">II.C</span></div>
+<div class="lexitem"><a href="#conflits-procuration"><span class="lex-notion">Paix blanche</span></a> <span class="loc">Intro</span></div>
+<div class="lexitem"><a href="#guerre-froide"><span class="lex-notion">« paix impossible, guerre improbable »</span></a> <span class="loc">Intro</span></div>
+<div class="lexitem"><a href="#panarabisme"><span class="lex-notion">Panarabisme / nassérisme / baasisme</span></a> <span class="loc">III.B</span></div>
+<div class="lexitem"><a href="#panislamisme"><span class="lex-notion">Panislamisme / Islam politique / wahhabisme / Frères musulmans</span></a> <span class="loc">III.B</span></div>
+<div class="lexitem"><a href="#apres-1991"><span class="lex-notion">Pax americana</span></a> <span class="loc">II.C</span></div>
+<div class="lexitem"><a href="#perestroika"><span class="lex-notion">Perestroïka</span></a> <span class="loc">I.C.3</span></div>
+<div class="lexitem"><a href="#marshall"><span class="lex-notion">Plan Marshall</span></a> <span class="loc">I.A.1</span></div>
+<div class="lexitem"><a href="#onu"><span class="lex-notion">PMA</span></a> <span class="loc">III.A</span></div>
+<div class="lexitem"><a href="#pactomanie"><span class="lex-notion">Politique de la chaise vide</span></a> <span class="loc">II.C</span></div>
+<div class="lexitem"><a href="#normalisation"><span class="lex-notion">Printemps de Prague</span></a> <span class="loc">II.B</span></div>
+<div class="lexitem"><a href="#propagande"><span class="lex-notion">Propagande</span></a> <span class="loc">II.C</span></div>
+<div class="lexletter">R</div>
+<div class="lexitem"><a href="#realpolitik"><span class="lex-notion">Realpolitik vs politique « morale »</span></a> <span class="loc">I.B.3</span></div>
+<div class="lexitem"><a href="#olp"><span class="lex-notion">Résolution 242 de l'ONU</span></a> <span class="loc">III.B</span></div>
+<div class="lexitem"><a href="#truman"><span class="lex-notion">Résolution Vandenberg</span></a> <span class="loc">I.A.1</span></div>
+<div class="lexitem"><a href="#reunification"><span class="lex-notion">Réunification allemande</span></a> <span class="loc">I.C.3</span></div>
+<div class="lexitem"><a href="#rideau-fer"><span class="lex-notion">Rideau de fer</span></a> <span class="loc">I.C.3</span></div>
+<div class="lexitem"><a href="#cuba"><span class="lex-notion">Roll Back / « risque calculé »</span></a> <span class="loc">I.B.2</span></div>
+<div class="lexitem"><a href="#rupture-sino-sovietique"><span class="lex-notion">Rupture sino-soviétique</span></a> <span class="loc">II.B</span></div>
+<div class="lexletter">S</div>
+<div class="lexitem"><a href="#detente"><span class="lex-notion">SALT I&amp;II / START I&amp;II</span></a> <span class="loc">I.B.3</span></div>
+<div class="lexitem"><a href="#conflits-procuration"><span class="lex-notion">Schéma « crise, escalade, détente »</span></a> <span class="loc">Intro</span></div>
+<div class="lexitem"><a href="#societe-consommation"><span class="lex-notion">Self-made-man / rêve américain / « Nouvelle Frontière »</span></a> <span class="loc">II.A</span></div>
+<div class="lexitem"><a href="#societe-consommation"><span class="lex-notion">Société de consommation / d'abondance</span></a> <span class="loc">II.A</span></div>
+<div class="lexitem"><a href="#societe-consommation"><span class="lex-notion">Soft power et culture de masse</span></a> <span class="loc">II.A</span></div>
+<div class="lexitem"><a href="#solidarnosc"><span class="lex-notion">Solidarnosc</span></a> <span class="loc">I.C.2</span></div>
+<div class="lexitem"><a href="#sovietisme"><span class="lex-notion">Soviétisme / centralisme démocratique</span></a> <span class="loc">II.B</span></div>
+<div class="lexitem"><a href="#spoutnik"><span class="lex-notion">Spoutnik</span></a> <span class="loc">I.B.2</span></div>
+<div class="lexitem"><a href="#droits-civiques"><span class="lex-notion">Syndrome vietnamien</span></a> <span class="loc">II.A</span></div>
+<div class="lexletter">T</div>
+<div class="lexitem"><a href="#cuba"><span class="lex-notion">« Téléphone rouge »</span></a> <span class="loc">I.B.2</span></div>
+<div class="lexitem"><a href="#pactomanie"><span class="lex-notion">Théorie des dominos</span></a> <span class="loc">II.C</span></div>
+<div class="lexitem"><a href="#tiers-monde"><span class="lex-notion">Tiers Monde</span></a> <span class="loc">Intro</span></div>
+<div class="lexitem"><a href="#titisme"><span class="lex-notion">Titisme</span></a> <span class="loc">II.B</span></div>
+<div class="lexitem"><a href="#totalitarisme"><span class="lex-notion">Totalitarisme</span></a> <span class="loc">II.C</span></div>
+<div class="lexitem"><a href="#rupture-sino-sovietique"><span class="lex-notion">Trotskisme</span></a> <span class="loc">II.B</span></div>
+<div class="lexletter">V</div>
+<div class="lexitem"><a href="#watergate"><span class="lex-notion">Vietnamisation</span></a> <span class="loc">II.A</span></div>
+<div class="lexletter">W</div>
+<div class="lexitem"><a href="#watergate"><span class="lex-notion">Watergate</span></a> <span class="loc">II.A</span></div>
+<div class="lexletter">Z</div>
+<div class="lexitem"><a href="#zone-influence"><span class="lex-notion">Zone d'influence / « chasse gardée »</span></a> <span class="loc">Intro</span></div>
+</div></div>
+</section>
+
+<section id="lex-auteurs">
+<h1 class="biglex" style="color:#1E7A4C;border-color:#1E7A4C">Auteurs</h1>
+<div class="sub2">61 acteurs — dirigeants, penseurs, organisations — classés A à Z.</div>
+<div class="lexcompact"><div class="lexcols">
+<div class="lexletter">A</div>
+<div class="lexitem"><a href="#act-albert-camus"><span class="lex-auteur">Albert Camus</span></a> <span class="loc">Historiens</span></div>
+<div class="lexitem"><a href="#act-albert-soboul"><span class="lex-auteur">Albert Soboul</span></a> <span class="loc">Historiens</span></div>
+<div class="lexitem"><a href="#act-alfred-sauvy"><span class="lex-auteur">Alfred Sauvy</span></a> <span class="loc">Historiens</span></div>
+<div class="lexitem"><a href="#act-andre-fontaine"><span class="lex-auteur">André Fontaine</span></a> <span class="loc">Historiens</span></div>
+<div class="lexitem"><a href="#act-andre-glucksmann"><span class="lex-auteur">André Glucksmann</span></a> <span class="loc">Historiens</span></div>
+<div class="lexitem"><a href="#act-andrei-gromyko"><span class="lex-auteur">Andreï Gromyko</span></a> <span class="loc">Dir. soviétiques</span></div>
+<div class="lexitem"><a href="#act-andropov-tchernenko"><span class="lex-auteur">Andropov / Tchernenko</span></a> <span class="loc">Dir. soviétiques</span></div>
+<div class="lexitem"><a href="#act-artur-london"><span class="lex-auteur">Artur London</span></a> <span class="loc">Dissidents</span></div>
+<div class="lexletter">B</div>
+<div class="lexitem"><a href="#guerre-froide"><span class="lex-auteur">Bernard Baruch</span></a> <span class="loc">Intro</span></div>
+<div class="lexitem"><a href="#act-brejnev"><span class="lex-auteur">Brejnev</span></a> <span class="loc">Dir. soviétiques</span></div>
+<div class="lexletter">C</div>
+<div class="lexitem"><a href="#act-carter"><span class="lex-auteur">Carter</span></a> <span class="loc">Prés. US</span></div>
+<div class="lexitem"><a href="#act-castro"><span class="lex-auteur">Castro</span></a> <span class="loc">Dir. Europe/MO/TM</span></div>
+<div class="lexitem"><a href="#act-cia"><span class="lex-auteur">CIA</span></a> <span class="loc">Organisations</span></div>
+<div class="lexletter">D</div>
+<div class="lexitem"><a href="#act-daniel-halevy"><span class="lex-auteur">Daniel Halévy</span></a> <span class="loc">Historiens</span></div>
+<div class="lexitem"><a href="#act-de-gaulle"><span class="lex-auteur">de Gaulle</span></a> <span class="loc">Dir. Europe/MO/TM</span></div>
+<div class="lexletter">F</div>
+<div class="lexitem"><a href="#act-fedayin"><span class="lex-auteur">Fedayin</span></a> <span class="loc">Organisations</span></div>
+<div class="lexitem"><a href="#act-federico-romero"><span class="lex-auteur">Federico Romero</span></a> <span class="loc">Historiens</span></div>
+<div class="lexitem"><a href="#act-francis-fukuyama"><span class="lex-auteur">Francis Fukuyama</span></a> <span class="loc">Historiens</span></div>
+<div class="lexitem"><a href="#act-francois-furet"><span class="lex-auteur">François Furet</span></a> <span class="loc">Historiens</span></div>
+<div class="lexletter">G</div>
+<div class="lexitem"><a href="#act-george-kennan"><span class="lex-auteur">George Kennan</span></a> <span class="loc">Prés. US</span></div>
+<div class="lexitem"><a href="#act-george-marshall"><span class="lex-auteur">George Marshall</span></a> <span class="loc">Prés. US</span></div>
+<div class="lexitem"><a href="#act-gorbatchev"><span class="lex-auteur">Gorbatchev</span></a> <span class="loc">Dir. soviétiques</span></div>
+<div class="lexletter">H</div>
+<div class="lexitem"><a href="#act-hannah-arendt"><span class="lex-auteur">Hannah Arendt</span></a> <span class="loc">Historiens</span></div>
+<div class="lexitem"><a href="#act-helmut-kohl"><span class="lex-auteur">Helmut Kohl</span></a> <span class="loc">Dir. Europe/MO/TM</span></div>
+<div class="lexitem"><a href="#act-hubert-vedrine"><span class="lex-auteur">Hubert Védrine</span></a> <span class="loc">Historiens</span></div>
+<div class="lexletter">I</div>
+<div class="lexitem"><a href="#act-ian-fleming-john-le-carre"><span class="lex-auteur">Ian Fleming / John Le Carré</span></a> <span class="loc">Culture</span></div>
+<div class="lexitem"><a href="#degel"><span class="lex-auteur">Ilya Ehrenbourg</span></a> <span class="loc">I.B.1</span></div>
+<div class="lexitem"><a href="#act-imre-nagy"><span class="lex-auteur">Imre Nagy</span></a> <span class="loc">Dir. Europe/MO/TM</span></div>
+<div class="lexletter">J</div>
+<div class="lexitem"><a href="#act-j-f-soulet"><span class="lex-auteur">J.-F. Soulet</span></a> <span class="loc">Historiens</span></div>
+<div class="lexitem"><a href="#act-jaruzelski"><span class="lex-auteur">Jaruzelski</span></a> <span class="loc">Dir. soviétiques</span></div>
+<div class="lexitem"><a href="#act-jean-luc-godard"><span class="lex-auteur">Jean-Luc Godard</span></a> <span class="loc">Culture</span></div>
+<div class="lexitem"><a href="#act-jean-paul-ii"><span class="lex-auteur">Jean-Paul II</span></a> <span class="loc">Dir. Europe/MO/TM</span></div>
+<div class="lexitem"><a href="#act-jean-paul-sartre"><span class="lex-auteur">Jean-Paul Sartre</span></a> <span class="loc">Historiens</span></div>
+<div class="lexitem"><a href="#act-john-foster-dulles"><span class="lex-auteur">John Foster Dulles</span></a> <span class="loc">Prés. US</span></div>
+<div class="lexitem"><a href="#act-john-k-galbraith"><span class="lex-auteur">John K. Galbraith</span></a> <span class="loc">Historiens</span></div>
+<div class="lexitem"><a href="#act-joseph-mccarthy"><span class="lex-auteur">Joseph McCarthy</span></a> <span class="loc">Prés. US</span></div>
+<div class="lexitem"><a href="#guerre-froide"><span class="lex-auteur">Juan Manuel d'Espagne</span></a> <span class="loc">Intro</span></div>
+<div class="lexletter">K</div>
+<div class="lexitem"><a href="#act-kennedy"><span class="lex-auteur">Kennedy</span></a> <span class="loc">Prés. US</span></div>
+<div class="lexitem"><a href="#act-khrouchtchev"><span class="lex-auteur">Khrouchtchev</span></a> <span class="loc">Dir. soviétiques</span></div>
+<div class="lexitem"><a href="#act-kissinger"><span class="lex-auteur">Kissinger</span></a> <span class="loc">Prés. US</span></div>
+<div class="lexletter">M</div>
+<div class="lexitem"><a href="#guerre-coree"><span class="lex-auteur">MacArthur</span></a> <span class="loc">II.D</span></div>
+<div class="lexitem"><a href="#act-martin-luther-king"><span class="lex-auteur">Martin Luther King</span></a> <span class="loc">Prés. US</span></div>
+<div class="lexletter">N</div>
+<div class="lexitem"><a href="#act-nasser"><span class="lex-auteur">Nasser</span></a> <span class="loc">Dir. Europe/MO/TM</span></div>
+<div class="lexitem"><a href="#act-nixon"><span class="lex-auteur">Nixon</span></a> <span class="loc">Prés. US</span></div>
+<div class="lexletter">O</div>
+<div class="lexitem"><a href="#act-olympio"><span class="lex-auteur">Olympio</span></a> <span class="loc">Dir. Europe/MO/TM</span></div>
+<div class="lexletter">P</div>
+<div class="lexitem"><a href="#act-parti-baas"><span class="lex-auteur">Parti Baas</span></a> <span class="loc">Organisations</span></div>
+<div class="lexitem"><a href="#act-pasternak"><span class="lex-auteur">Pasternak</span></a> <span class="loc">Dissidents</span></div>
+<div class="lexletter">R</div>
+<div class="lexitem"><a href="#act-raymond-aron"><span class="lex-auteur">Raymond Aron</span></a> <span class="loc">Historiens</span></div>
+<div class="lexitem"><a href="#act-reagan"><span class="lex-auteur">Reagan</span></a> <span class="loc">Prés. US</span></div>
+<div class="lexletter">S</div>
+<div class="lexitem"><a href="#act-sakharov"><span class="lex-auteur">Sakharov</span></a> <span class="loc">Dissidents</span></div>
+<div class="lexitem"><a href="#act-salvador-allende"><span class="lex-auteur">Salvador Allende</span></a> <span class="loc">Dir. Europe/MO/TM</span></div>
+<div class="lexitem"><a href="#act-simone-de-beauvoir"><span class="lex-auteur">Simone de Beauvoir</span></a> <span class="loc">Historiens</span></div>
+<div class="lexitem"><a href="#act-soljenitsyne"><span class="lex-auteur">Soljenitsyne</span></a> <span class="loc">Dissidents</span></div>
+<div class="lexitem"><a href="#act-staline"><span class="lex-auteur">Staline</span></a> <span class="loc">Dir. soviétiques</span></div>
+<div class="lexitem"><a href="#act-stanley-kubrick"><span class="lex-auteur">Stanley Kubrick</span></a> <span class="loc">Culture</span></div>
+<div class="lexletter">T</div>
+<div class="lexitem"><a href="#act-tito"><span class="lex-auteur">Tito</span></a> <span class="loc">Dir. Europe/MO/TM</span></div>
+<div class="lexitem"><a href="#act-truman"><span class="lex-auteur">Truman</span></a> <span class="loc">Prés. US</span></div>
+<div class="lexletter">W</div>
+<div class="lexitem"><a href="#guerre-froide"><span class="lex-auteur">Walter Lippmann</span></a> <span class="loc">Intro</span></div>
+<div class="lexitem"><a href="#act-walter-ulbricht"><span class="lex-auteur">Walter Ulbricht</span></a> <span class="loc">Dir. Europe/MO/TM</span></div>
+<div class="lexitem"><a href="#act-willy-brandt"><span class="lex-auteur">Willy Brandt</span></a> <span class="loc">Dir. Europe/MO/TM</span></div>
+<div class="lexletter">Y</div>
+<div class="lexitem"><a href="#act-yasser-arafat"><span class="lex-auteur">Yasser Arafat</span></a> <span class="loc">Dir. Europe/MO/TM</span></div>
+</div></div>
+</section>
+
+<section id="lex-echelles">
+<h1 class="biglex" style="color:#7A4C9C;border-color:#7A4C9C">Échelles &amp; lieux</h1>
+<div class="sub2">24 espaces et échelles géographiques, classés A à Z.</div>
+<div class="lexcompact"><div class="lexcols">
+<div class="lexletter">A</div>
+<div class="lexitem"><a href="#esp-afghanistan"><span class="lex-echelle">Afghanistan</span></a> <span class="loc">Asie</span></div>
+<div class="lexitem"><a href="#esp-afrique"><span class="lex-echelle">Afrique</span></a> <span class="loc">Afrique</span></div>
+<div class="lexitem"><a href="#esp-allemagne-berlin"><span class="lex-echelle">Allemagne / Berlin</span></a> <span class="loc">Europe</span></div>
+<div class="lexitem"><a href="#esp-amerique-latine"><span class="lex-echelle">Amérique latine</span></a> <span class="loc">Am. latine</span></div>
+<div class="lexitem"><a href="#esp-angola-ethiopie-mozambique-somalie-eryth"><span class="lex-echelle">Angola, Éthiopie, Mozambique, Somalie, Érythrée, Libye</span></a> <span class="loc">Afrique</span></div>
+<div class="lexitem"><a href="#esp-asie-du-sud-est"><span class="lex-echelle">Asie du Sud-Est</span></a> <span class="loc">Asie</span></div>
+<div class="lexletter">C</div>
+<div class="lexitem"><a href="#esp-chine"><span class="lex-echelle">Chine</span></a> <span class="loc">Asie</span></div>
+<div class="lexitem"><a href="#esp-conventions-de-lome"><span class="lex-echelle">Conventions de Lomé</span></a> <span class="loc">Afrique</span></div>
+<div class="lexitem"><a href="#esp-coree"><span class="lex-echelle">Corée</span></a> <span class="loc">Asie</span></div>
+<div class="lexitem"><a href="#esp-cuba"><span class="lex-echelle">Cuba</span></a> <span class="loc">Am. latine</span></div>
+<div class="lexletter">D</div>
+<div class="lexitem"><a href="#esp-dragons-asiatiques"><span class="lex-echelle">« Dragons » asiatiques</span></a> <span class="loc">Asie</span></div>
+<div class="lexletter">E</div>
+<div class="lexitem"><a href="#esp-egypte-syrie-irak-jordanie-arabie-saoudi"><span class="lex-echelle">Égypte, Syrie, Irak, Jordanie, Arabie saoudite, Liban, Iran</span></a> <span class="loc">Moyen-Orient</span></div>
+<div class="lexitem"><a href="#esp-europe-occidentale-japon"><span class="lex-echelle">Europe occidentale / Japon</span></a> <span class="loc">Europe</span></div>
+<div class="lexletter">I</div>
+<div class="lexitem"><a href="#esp-israel-palestine-cisjordanie-gaza-golan-"><span class="lex-echelle">Israël / Palestine / Cisjordanie / Gaza / Golan / Sinaï</span></a> <span class="loc">Moyen-Orient</span></div>
+<div class="lexletter">J</div>
+<div class="lexitem"><a href="#esp-japon"><span class="lex-echelle">Japon</span></a> <span class="loc">Asie</span></div>
+<div class="lexletter">L</div>
+<div class="lexitem"><a href="#esp-liban"><span class="lex-echelle">Liban</span></a> <span class="loc">Moyen-Orient</span></div>
+<div class="lexitem"><a href="#esp-ligue-arabe"><span class="lex-echelle">Ligue arabe</span></a> <span class="loc">Moyen-Orient</span></div>
+<div class="lexletter">M</div>
+<div class="lexitem"><a href="#esp-moyen-orient"><span class="lex-echelle">Moyen-Orient</span></a> <span class="loc">Moyen-Orient</span></div>
+<div class="lexletter">O</div>
+<div class="lexitem"><a href="#esp-oea"><span class="lex-echelle">OEA (1948) / Pacte de Rio (1947)</span></a> <span class="loc">Am. latine</span></div>
+<div class="lexitem"><a href="#esp-opep-opaep"><span class="lex-echelle">OPEP / OPAEP</span></a> <span class="loc">Moyen-Orient</span></div>
+<div class="lexitem"><a href="#esp-oua"><span class="lex-echelle">OUA</span></a> <span class="loc">Afrique</span></div>
+<div class="lexletter">P</div>
+<div class="lexitem"><a href="#esp-pologne-hongrie-tchecoslovaquie"><span class="lex-echelle">Pologne, Hongrie, Tchécoslovaquie</span></a> <span class="loc">Europe</span></div>
+<div class="lexletter">R</div>
+<div class="lexitem"><a href="#esp-rideau-de-fer"><span class="lex-echelle">Rideau de fer</span></a> <span class="loc">Europe</span></div>
+<div class="lexletter">V</div>
+<div class="lexitem"><a href="#esp-vietnam-indochine-cambodge"><span class="lex-echelle">Vietnam / Indochine / Cambodge</span></a> <span class="loc">Asie</span></div>
+</div></div>
+</section>
+
+
+  <section id="intro" style="--accent:#6B6456;--accent-soft:#EFEDE7">
+  <div class="hdr">Guerre froide (1945&ndash;1991) &middot; Introduction</div>
+  <div class="rule"></div>
+  <h1>Cadre général et périodisation</h1>
+  <div class="sub2">Les notions transversales qui servent de socle avant d'entrer dans le plan du cours (I, II, III).</div>
+
+  <div class="entry" id="guerre-froide">
+    <span class="term">Guerre froide</span>
+    <ul class="pts">
+      <li>affrontement <span class="person">USA</span>&nbsp;/&nbsp;<span class="person">URSS</span>, <span class="date">1945&#8209;1991</span></li>
+      <li>opposition totale (idées, diplomatie, économie, culture) mais pas d'affrontement armé direct &mdash; nucléaire = suicidaire pour les deux</li>
+      <li>expression ancienne&nbsp;: déjà employée au <span class="date">XIV<sup>e</sup>&nbsp;siècle</span> par <span class="person">Juan Manuel d'Espagne</span>, pour un conflit en <span class="place">Andalousie</span> ni déclaré ni conclu par traité</li>
+      <li>reprise en <span class="date">1947</span> par <span class="person">Bernard Baruch</span> et <span class="person">Walter Lippmann</span> pour la rupture de l'alliance anti-Hitler</li>
+      <li>bornes débattues&nbsp;: <span class="date">1947&#8209;1962</span> (sens strict) / <span class="date">1945&#8209;1991</span> (sens large, retenu ici) / <span class="date">1917&#8209;1991</span> pour <span class="person">André Fontaine</span> (<i>Histoire de la guerre froide</i>, <span class="date">1965&#8209;1967</span>), origine&nbsp;: révolution bolchevique</li>
+    </ul>
+    <div class="sub">
+      <span class="person">Federico Romero</span> (<i>Cold War Historiography at the Crossroads</i>, <span class="date">2014</span>)
+      <ul class="pts">
+        <li>«&nbsp;antagonisme enraciné dans des idéologies irréconciliables, structuré autour d'une partition géographique et d'une dissuasion stratégique, disputé dans une pluralité de sphères&nbsp;»</li>
+        <li>= 2 visions du monde incompatibles + monde coupé en deux + paix tenue par la peur + combat sur tous les terrains (pas que militaire)</li>
+      </ul>
+    </div>
+    <div class="sub">
+      <span class="person">Raymond Aron</span> (<i>Paix et guerre entre les nations</i>, <span class="date">1962</span>)
+      <ul class="pts">
+        <li>«&nbsp;<span class="term">paix impossible, guerre improbable</span>&nbsp;» («&nbsp;paix belliqueuse&nbsp;»)</li>
+        <li>paix impossible&nbsp;: haine idéologique réciproque, «&nbsp;ni indifférence ni neutralité&nbsp;»</li>
+        <li>guerre improbable&nbsp;: trop destructrice pour les deux</li>
+      </ul>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="bipolarite">
+    <span class="term">Bipolarité&nbsp;/&nbsp;«&nbsp;deux Grands&nbsp;»</span>
+    <ul class="pts">
+      <li>dès <span class="date">1945</span>, monde organisé autour de 2 superpuissances rivales&nbsp;: <span class="person">USA</span> / <span class="person">URSS</span></li>
+      <li>schéma incomplet&nbsp;: <span class="date">1947&#8209;1991</span>, d'autres acteurs pèsent aussi&nbsp;: <span class="person">Chine</span>, <span class="person">France</span> gaullienne, <span class="person">OUA</span>, <span class="person">ASEAN</span>, <span class="person">Ligue arabe</span> (détail Partie&nbsp;III)</li>
+    </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="equilibre-terreur">
+    <span class="term">Équilibre de la terreur</span>
+    <ul class="pts">
+      <li>les deux camps nucléarisés &rarr; aucun n'ose attaquer en premier (riposte assurée)</li>
+      <li>paix maintenue par la peur réciproque, pas par la confiance</li>
+      <li><span class="person">URSS</span> = 2<sup>e</sup>&nbsp;puissance nucléaire (<span class="date">sept.&nbsp;1949</span>)</li>
+      <li>bombe H&nbsp;: <span class="person">USA</span> <span class="date">1952</span>, <span class="person">URSS</span> <span class="date">1953</span></li>
+    </ul>
+    <div class="sub">
+      <span class="term">Dissuasion nucléaire</span> (arme de menace, pas d'emploi)
+      <ul class="pts">
+        <li><span class="date">guerre de Corée</span>&nbsp;: <span class="person">MacArthur</span> propose la bombe A contre la <span class="person">Chine</span></li>
+        <li>aussitôt limogé par <span class="person">Truman</span></li>
+        <li>règle fixée&nbsp;: dissuader, jamais employer</li>
+      </ul>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="multilateralisme">
+    <span class="term">Multilatéralisme&nbsp;/&nbsp;gouvernance mondiale</span>
+    <ul class="pts">
+      <li><span class="person">ONU</span> (<span class="date">1945</span>)&nbsp;: régler les désaccords par le dialogue, ne pas revivre l'échec de la <span class="person">SDN</span></li>
+      <li>en pratique&nbsp;: vœu pieux &mdash; Guerre froide + refus de souveraineté partagée = blocage</li>
+    </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="conflits-procuration">
+    <span class="term">Conflits par procuration</span>
+    <ul class="pts">
+      <li>au lieu de s'affronter frontalement, les <span class="person">deux Grands</span> financent/arment chacun un camp dans des conflits locaux</li>
+      <li>jamais leurs soldats directement l'un contre l'autre</li>
+      <li>ex.&nbsp;: <span class="date">Corée</span>, <span class="date">Vietnam</span>, <span class="date">Afghanistan</span> (détail Partie&nbsp;II.D)</li>
+    </ul>
+    <div class="sub">
+      <span class="term">Schéma «&nbsp;crise, escalade, détente&nbsp;»</span>
+      <ul class="pts">
+        <li>tension &rarr; escalade &rarr; recul/négociation</li>
+        <li>vu au <span class="date">blocus de Berlin (1948&#8209;49)</span> et à <span class="date">Cuba (1962)</span></li>
+      </ul>
+    </div>
+    <div class="sub">
+      <span class="term">Guerre asymétrique</span>
+      <ul class="pts">
+        <li>armée moderne vs guérilla légère</li>
+        <li><span class="date">Corée</span> prouve que la guérilla tient tête &mdash; confirmé en <span class="place">Indochine</span>, <span class="place">Algérie</span></li>
+      </ul>
+    </div>
+    <div class="sub">
+      <span class="term">Paix blanche</span>
+      <ul class="pts">
+        <li><span class="date">guerre de Corée</span> &rarr; simple armistice (<span class="date">juillet&nbsp;1953</span>), pas de traité</li>
+        <li>les 2 Corées toujours techniquement en guerre</li>
+      </ul>
+    </div>
+    <div class="sub">
+      <span class="term">Écocide</span>
+      <ul class="pts">
+        <li>destruction volontaire de l'environnement comme arme</li>
+        <li>défoliants/napalm, <span class="date">guerre du Vietnam</span> = premier écocide de l'histoire</li>
+      </ul>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="est-ouest-nord-sud">
+    <span class="term">Conflit Est-Ouest&nbsp;/&nbsp;Nord-Sud&nbsp;/&nbsp;«&nbsp;Ouest-Sud&nbsp;»</span>
+    <ul class="pts">
+      <li>dès le <span class="date">choc pétrolier de 1973</span>&nbsp;: pays pauvres du Sud réclament un rééquilibrage face au Nord riche</li>
+      <li>nouvelle fracture (riches/pauvres) en plus de l'ancienne (Est/Ouest)</li>
+      <li>«&nbsp;Ouest-Sud&nbsp;» = variante quand ce sont les pays arabo-musulmans face à l'Occident</li>
+    </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="tiers-monde">
+    <span class="term">Tiers Monde</span>
+    <ul class="pts">
+      <li>pays récemment décolonisés ou en voie de l'être</li>
+      <li>refusent de choisir un camp, profitent de la rivalité USA-URSS</li>
+      <li>terme calqué sur «&nbsp;tiers état&nbsp;» par <span class="person">Alfred Sauvy</span> (<i>L'Observateur</i>, <span class="date">14&nbsp;août&nbsp;1952</span>)</li>
+      <li>comme en <span class="date">1789</span>&nbsp;: ne compte pour rien, mais aspire à se faire entendre</li>
+    </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="non-alignement">
+    <span class="term">Non-alignement&nbsp;/&nbsp;neutralisme actif</span>
+    <ul class="pts">
+      <li>refus de rallier un bloc, tout en profitant de la rivalité des deux Grands</li>
+      <li>acte fondateur&nbsp;: conférence de <span class="place">Bandung</span> (<span class="place">Java, Indonésie</span>), <span class="date">1955</span></li>
+      <li><span class="person">RAU</span> (Égypte-Syrie) = championne du «&nbsp;neutralisme actif&nbsp;» après <span class="date">1958</span></li>
+    </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="zone-influence">
+    <span class="term">Zone d'influence&nbsp;/&nbsp;«&nbsp;chasse gardée&nbsp;»</span>
+    <ul class="pts">
+      <li>région où une grande puissance impose sa domination, tolère mal un rival sur place</li>
+      <li>ex.&nbsp;: <span class="place">Amérique latine</span>, pré carré des <span class="person">États-Unis</span> depuis le <span class="date">XIX<sup>e</sup>&nbsp;s.</span></li>
+    </ul>
+    <div class="sub">
+      <span class="term">Glacis protecteur</span>
+      <ul class="pts">
+        <li>équivalent soviétique&nbsp;: zone tampon contrôlée par l'<span class="person">URSS</span></li>
+        <li><span class="place">Europe de l'Est</span>, puis <span class="person">Afghanistan</span> dès <span class="date">1979</span></li>
+        <li>but&nbsp;: tenir les adversaires à distance des frontières</li>
+      </ul>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="condominium">
+    <span class="term">Condominium américano-soviétique</span>
+    <ul class="pts">
+      <li>ennemis officiels, mais accord tacite vers <span class="date">1962&#8209;1975</span>&nbsp;: aucune crise locale ne doit faire imploser son propre camp</li>
+      <li>ex.&nbsp;: arrêt forcé ensemble de la <span class="date">guerre du Vietnam</span></li>
+      <li>ex.&nbsp;: acceptation tacite de la Normalisation en Tchécoslovaquie après <span class="date">1968</span> (Partie&nbsp;II.B)</li>
+      <li>pas une alliance officielle&nbsp;: un accord de fait entre rivaux</li>
+    </ul>
+  </div>
+
+  </section>
+
+<div class="partband" style="background:#1E7A4C">I. L'opposition de deux blocs</div>
+
+  <section id="I-A" style="--accent:#1E7A4C;--accent-soft:#D9EFE3">
+  <div class="hdr">I. L'opposition de deux blocs &middot; A</div>
+  <div class="rule"></div>
+  <h1>A. La «&nbsp;Guerre froide&nbsp;» (1945&ndash;1953)</h1>
+  <div class="sub2">Comment la méfiance entre alliés de 1945 se transforme, en quelques années, en affrontement organisé et durable.</div>
+
+  <div class="wash"><h2>1. La formalisation&nbsp;: l'année 1947</h2></div>
+
+  <div class="entry" id="truman">
+    <span class="term">Doctrine Truman&nbsp;/&nbsp;Containment</span>
+    <ul class="pts">
+      <li>discours de <span class="person">Truman</span> au Congrès, <span class="date">12&nbsp;mars&nbsp;1947</span></li>
+      <li>soutien financier/militaire à tout «&nbsp;peuple libre&nbsp;» menacé par le communisme</li>
+      <li>logique&nbsp;: misère = terreau du totalitarisme &rarr; aide économique = rempart</li>
+      <li><i>containment</i> = «&nbsp;endiguement&nbsp;» de l'expansion communiste</li>
+    </ul>
+    <div class="sub">
+      <span class="term">Isolationnisme&nbsp;/&nbsp;Interventionnisme</span>
+      <ul class="pts">
+        <li>rupture historique de la politique étrangère américaine</li>
+        <li>doctrine Monroe (<span class="date">1823</span>)&nbsp;: non-ingérence mutuelle Europe/Amérique</li>
+        <li>brève entorse en <span class="date">1917&#8209;1918</span>, puis isolationnisme à nouveau&nbsp;: refus de la <span class="person">SDN</span>, «&nbsp;Neutrality Acts&nbsp;» (<span class="date">années&nbsp;1930</span>)</li>
+        <li>Pearl Harbor force l'entrée en guerre ; dès <span class="date">1945</span>&nbsp;: 1<sup>er</sup>&nbsp;engagement durable hors continent (containment de <span class="person">George Kennan</span>, plan Marshall, résolution Vandenberg)</li>
+      </ul>
+    </div>
+    <div class="sub">
+      <span class="term">Résolution Vandenberg</span> (<span class="date">11&nbsp;juin&nbsp;1948</span>)
+      <ul class="pts">
+        <li>1<sup>re</sup>&nbsp;autorisation d'alliances militaires US en temps de paix, hors Amérique</li>
+        <li>sans elle, pas d'<span class="person">OTAN</span> l'année suivante</li>
+      </ul>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="marshall">
+    <span class="term">Plan Marshall</span> (European Recovery Program, <span class="date">5&nbsp;juin&nbsp;1947</span>)
+    <ul class="pts">
+      <li>aide économique massive (<span class="chiffre">90&nbsp;%</span> en dons), portée par <span class="person">George Marshall</span></li>
+      <li>but&nbsp;: relancer l'Europe, débouché pour les produits américains</li>
+      <li><span class="person">URSS</span> refuse + veto aux pays de l'Est tentés (dont la <span class="person">Tchécoslovaquie</span>)</li>
+      <li>devient une ligne de fracture entre les deux Europes</li>
+    </ul>
+    <div class="sub">
+      <span class="term">Dollar gap</span>
+      <ul class="pts">
+        <li>l'Europe ruinée manque de dollars pour importer depuis les USA</li>
+      </ul>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="jdanov">
+    <span class="term">Doctrine Jdanov</span> («&nbsp;deux camps&nbsp;», fin <span class="date">sept.&nbsp;1947</span>)
+    <ul class="pts">
+      <li>réponse soviétique, réunion en <span class="person">Pologne</span></li>
+      <li>monde coupé en deux&nbsp;: camp «&nbsp;impérialiste&nbsp;» (<span class="person">USA</span>) vs «&nbsp;anti-impérialiste&nbsp;» (<span class="person">URSS</span>)</li>
+      <li>appel des partis communistes à résister à l'Occident</li>
+    </ul>
+    <div class="sub">
+      <span class="term">Kominform</span> (<span class="date">1947&ndash;1956</span>)
+      <ul class="pts">
+        <li>outil d'application&nbsp;: coordonne 9&nbsp;partis communistes (7&nbsp;Est, 2&nbsp;Ouest&nbsp;: FR, IT)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="divider"></div>
+
+  <div class="wash"><h2>2. Les raidissements (1948&ndash;1953)</h2></div>
+
+  <div class="entry" id="democraties-populaires">
+    <span class="term">Démocraties populaires</span>
+    <ul class="pts">
+      <li>régimes satellites d'Europe de l'Est, alignés de force sur l'URSS</li>
+      <li>parti unique + économie planifiée</li>
+    </ul>
+    <div class="sub">
+      <span class="term">Coup de Prague</span> (<span class="date">février&nbsp;1948</span>)
+      <ul class="pts">
+        <li>manifestations ouvrières communistes &rarr; démission forcée des ministres «&nbsp;bourgeois&nbsp;»</li>
+        <li>symbole de la soviétisation forcée, choque l'opinion occidentale</li>
+      </ul>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="blocus-berlin">
+    <span class="term">Blocus de Berlin&nbsp;/&nbsp;pont aérien</span> (<span class="date">25&nbsp;juin&nbsp;1948&ndash;12&nbsp;mai&nbsp;1949</span>)
+    <ul class="pts">
+      <li><span class="person">Staline</span> coupe les routes vers <span class="place">Berlin-Ouest</span>, contre le nouveau Deutsche Mark (<span class="date">1<sup>er</sup>&nbsp;janv.&nbsp;1949</span>)</li>
+      <li>but&nbsp;: forcer l'évacuation occidentale de la ville</li>
+      <li>réplique&nbsp;: pont aérien &mdash; avion toutes les <span class="chiffre">2&nbsp;min</span>, <span class="chiffre">300&nbsp;t</span> de charbon/jour</li>
+      <li><span class="person">Staline</span> cède en <span class="date">mai&nbsp;1949</span> &rarr; 1<sup>re</sup>&nbsp;crise de la Guerre froide, victoire occidentale sans un coup de feu</li>
+    </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="otan">
+    <span class="term">OTAN</span> (<span class="date">4&nbsp;avril&nbsp;1949</span>, <span class="place">Washington</span>)
+    <ul class="pts">
+      <li>alliance militaire occidentale face à l'URSS</li>
+      <li>rendue possible par la résolution Vandenberg</li>
+    </ul>
+    <div class="sub">
+      <span class="term">Pacte de Varsovie</span> (<span class="date">1955&ndash;1991</span>)
+      <ul class="pts">
+        <li>réplique de l'Est, calquée sur l'OTAN mais plus centralisée (Moscou)</li>
+        <li>dissous par <span class="person">Gorbatchev</span> en <span class="date">1991</span></li>
+      </ul>
+    </div>
+  </div>
+
+  </section>
+
+  <section id="I-B" style="--accent:#1E7A4C;--accent-soft:#D9EFE3">
+  <div class="hdr">I. L'opposition de deux blocs &middot; B</div>
+  <div class="rule"></div>
+  <h1>B. De la coexistence pacifique à la détente (1953&ndash;1962)</h1>
+  <div class="sub2">La mort de Staline ouvre une période plus souple, ponctuée de crises graves — jusqu'à l'accord, après la peur de Cuba, pour vraiment se parler.</div>
+
+  <div class="wash"><h2>1. Une déstalinisation réelle mais limitée</h2></div>
+
+  <div class="entry" id="destalinisation">
+    <span class="term">Déstalinisation&nbsp;/&nbsp;rapport secret</span> (XX<sup>e</sup>&nbsp;Congrès du PCUS, <span class="date">février&nbsp;1956</span>)
+    <ul class="pts">
+      <li><span class="person">Khrouchtchev</span> dénonce les crimes de <span class="person">Staline</span> et le culte de la personnalité</li>
+      <li>effet&nbsp;: vague d'espoir/contestation dans les démocraties populaires</li>
+      <li>vite réprimée, en <span class="person">Pologne</span> comme en <span class="person">Hongrie</span></li>
+    </ul>
+    <div class="sub">
+      <span class="term">Dissidence</span> (<span class="person">Soljenitsyne</span>, <span class="person">Sakharov</span>, <span class="person">Pasternak</span>)
+      <ul class="pts">
+        <li>critique ouverte du régime par des intellectuels, au risque de la prison/exil</li>
+      </ul>
+    </div>
+    <div class="sub">
+      <span class="term">Insurrection hongroise</span> (<span class="date">1956</span>)
+      <ul class="pts">
+        <li><span class="person">Imre Nagy</span>, premier ministre, tente de sortir du pacte de Varsovie</li>
+        <li>Moscou réprime en quelques jours ; <span class="person">Imre Nagy</span> exécuté en <span class="date">1958</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="degel">
+    <span class="term">Dégel</span>
+    <ul class="pts">
+      <li>détente relative post-stalinienne, après <span class="date">1953</span></li>
+      <li>du titre d'un roman d'<span class="person">Ilya Ehrenbourg</span></li>
+    </ul>
+  </div>
+  <div class="divider"></div>
+  <div class="divider"></div>
+
+  <div class="wash"><h2>2. De Suez à Cuba&nbsp;: un équilibre fragile</h2></div>
+
+  <div class="entry" id="suez">
+    <span class="term">Crise de Suez</span> (<span class="date">1956</span>)
+    <ul class="pts">
+      <li><span class="person">Nasser</span> nationalise le canal de <span class="place">Suez</span></li>
+      <li><span class="person">Israël</span>, <span class="person">France</span>, <span class="person">Royaume-Uni</span> interviennent&nbsp;: succès militaire, déroute diplomatique (retrait imposé par les <span class="person">deux Grands</span>)</li>
+    </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="mur-berlin">
+    <span class="term">Mur de Berlin</span> (<span class="date">12&#8209;13&nbsp;août&nbsp;1961</span>)
+    <ul class="pts">
+      <li>érigé par <span class="person">Walter Ulbricht</span> (soutien <span class="person">Khrouchtchev</span>)</li>
+      <li>but&nbsp;: stopper l'exode Est&rarr;Ouest</li>
+      <li>chute le <span class="date">9&nbsp;novembre&nbsp;1989</span> &mdash; fin du communisme en Europe</li>
+    </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="spoutnik">
+    <span class="term">Spoutnik</span> (<span class="date">octobre&nbsp;1957</span>)
+    <ul class="pts">
+      <li>1<sup>er</sup>&nbsp;satellite artificiel, lancé par l'<span class="person">URSS</span></li>
+      <li>choc psychologique aux USA &rarr; course à l'espace</li>
+    </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="cuba">
+    <span class="term">Crise des fusées de Cuba</span> (<span class="date">octobre&nbsp;1962</span>)
+    <ul class="pts">
+      <li>point le plus dangereux de la Guerre froide</li>
+      <li>U-2 américain repère, le <span class="date">14&nbsp;oct.</span>, des missiles soviétiques à <span class="person">Cuba</span></li>
+      <li><span class="person">Kennedy</span> choisit le semi-blocus naval plutôt que la frappe</li>
+      <li>retrait soviétique le <span class="date">28&nbsp;oct.&nbsp;1962</span>, contre retrait discret des missiles US en <span class="person">Turquie</span></li>
+      <li>confirme l'efficacité de la dissuasion</li>
+    </ul>
+    <div class="sub">
+      <span class="term">Baie des Cochons</span> (<span class="date">17&#8209;19&nbsp;avril&nbsp;1961</span>)
+      <ul class="pts">
+        <li>~<span class="chiffre">1&nbsp;400</span> exilés cubains, formés par la <span class="person">CIA</span>, débarquent pour renverser <span class="person">Castro</span></li>
+        <li>échec en 3&nbsp;jours &rarr; prestige de <span class="person">Castro</span> renforcé, Cuba se rapproche de l'<span class="person">URSS</span></li>
+      </ul>
+    </div>
+    <div class="sub">
+      <span class="term">«&nbsp;Téléphone rouge&nbsp;»</span>
+      <ul class="pts">
+        <li>ligne télex directe Maison-Blanche&#8209;Kremlin, pour éviter tout malentendu futur</li>
+      </ul>
+    </div>
+    <div class="sub">
+      <span class="term">Roll Back&nbsp;/&nbsp;«&nbsp;risque calculé&nbsp;»</span>
+      <ul class="pts">
+        <li>stratégie de <span class="person">John Foster Dulles</span> (<span class="date">années&nbsp;1950</span>)&nbsp;: pousser jusqu'au bord du conflit pour refouler le communisme</li>
+      </ul>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="divider"></div>
+
+  <div class="wash"><h2>3. La «&nbsp;détente&nbsp;», pour quoi faire&nbsp;? L'affrontement par d'autres moyens (1962&ndash;1975)</h2></div>
+
+  <div class="entry" id="detente">
+    <span class="term">Détente</span> (<span class="date">1962&#8209;1975</span>)
+    <ul class="pts">
+      <li>après la peur de Cuba&nbsp;: accords multiples (spatial, armement, commerce)</li>
+      <li>«&nbsp;âge d'or&nbsp;»&nbsp;: <span class="date">1969&#8209;1975</span></li>
+    </ul>
+    <div class="sub">
+      <span class="term">SALT&nbsp;I&amp;II&nbsp;/&nbsp;START&nbsp;I&amp;II</span>
+      <ul class="pts">
+        <li><i>limitation</i> des armements (négociée <span class="date">1967</span>, conclue <span class="date">1972</span>)</li>
+        <li>puis <i>réduction</i> (<span class="date">1991/1993</span>)</li>
+      </ul>
+    </div>
+    <div class="sub">
+      <span class="term">Accords d'Helsinki&nbsp;/&nbsp;CSCE</span> (<span class="date">1<sup>er</sup>&nbsp;août&nbsp;1975</span>)
+      <ul class="pts">
+        <li>reconnaissance des frontières de 1945 (dont la RDA) + coopération</li>
+        <li>volet droits de l'Homme («&nbsp;3<sup>e</sup>&nbsp;corbeille&nbsp;») se retourne contre l'<span class="person">URSS</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="ostpolitik">
+    <span class="term">Ostpolitik</span> (dès <span class="date">1969</span>)
+    <ul class="pts">
+      <li>ouverture vers l'Est par le chancelier <span class="person">Willy Brandt</span></li>
+    </ul>
+    <div class="sub">
+      <span class="term">Grundvertrag</span> (<span class="date">21&nbsp;déc.&nbsp;1972</span>)
+      <ul class="pts">
+        <li><span class="person">RFA</span>/<span class="person">RDA</span> se reconnaissent mutuellement &rarr; admission commune à l'<span class="person">ONU</span> (<span class="date">1973</span>)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="realpolitik">
+    <span class="term">Realpolitik vs politique «&nbsp;morale&nbsp;»</span>
+    <ul class="pts">
+      <li><span class="person">Kissinger</span> (<span class="date">1973&#8209;1977</span>)&nbsp;: intérêts et rapports de force</li>
+      <li><span class="person">Carter</span> (dès <span class="date">1977</span>)&nbsp;: droits de l'Homme</li>
+    </ul>
+  </div>
+
+  </section>
+
+  <section id="I-C" style="--accent:#1E7A4C;--accent-soft:#D9EFE3">
+  <div class="hdr">I. L'opposition de deux blocs &middot; C</div>
+  <div class="rule"></div>
+  <h1>C. De la guerre fraîche à la chute du Mur (1975&ndash;1989)</h1>
+  <div class="sub2">La détente s'épuise, la course aux armements repart — jusqu'à ce que Gorbatchev, en voulant sauver le communisme, précipite sa chute.</div>
+
+  <div class="wash"><h2>1. Un retour aux fondamentaux du conflit</h2></div>
+
+  <div class="entry" id="guerre-fraiche">
+    <span class="term">Guerre fraîche&nbsp;/&nbsp;«&nbsp;paix tiède&nbsp;»</span>
+    <ul class="pts">
+      <li>retour des tensions après <span class="date">1975</span></li>
+      <li>Sénat US refuse de ratifier SALT&nbsp;II &rarr; reprise de la course aux armements</li>
+    </ul>
+    <div class="sub">
+      <span class="term">Crise des euromissiles</span> (SS-20&nbsp;/&nbsp;Pershing&nbsp;II)
+      <ul class="pts">
+        <li><span class="person">URSS</span> déploie des fusées moyenne portée dès <span class="date">1977</span></li>
+        <li><span class="person">USA</span> répliquent (Pershing&nbsp;II) malgré les pacifistes ouest-allemands</li>
+      </ul>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="divider"></div>
+
+  <div class="wash"><h2>2. La course en avant&nbsp;: vers une perte des repères</h2></div>
+
+  <div class="entry" id="ids">
+    <span class="term">Initiative de défense stratégique</span> (IDS&nbsp;/&nbsp;«&nbsp;Guerre des étoiles&nbsp;», <span class="date">1983</span>)
+    <ul class="pts">
+      <li>projet de bouclier antimissile spatial de <span class="person">Reagan</span></li>
+      <li>n'aboutit jamais techniquement</li>
+      <li>épuise financièrement l'<span class="person">URSS</span>, qui tente de suivre</li>
+    </ul>
+    <div class="sub">
+      <span class="term">Gérontocratie</span>
+      <ul class="pts">
+        <li>dirigeants vieillissants&nbsp;: fin <span class="person">Brejnev</span>, <span class="person">Andropov</span>, <span class="person">Tchernenko</span></li>
+        <li>jusqu'à <span class="person">Gorbatchev</span>, plus jeune, en <span class="date">1985</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="doctrine-brejnev">
+    <span class="term">Doctrine Brejnev</span> (souveraineté limitée) et son abandon
+    <ul class="pts">
+      <li>justifiait l'intervention militaire soviétique en cas de sortie du bloc</li>
+      <li>appliquée en <span class="person">Hongrie</span> (<span class="date">1956</span>), <span class="person">Tchécoslovaquie</span> (<span class="date">1968</span>)</li>
+      <li>abandon par <span class="person">Gorbatchev</span> &rarr; ouvre la voie aux révolutions de <span class="date">1989</span></li>
+    </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="solidarnosc">
+    <span class="term">Solidarnosc</span>
+    <ul class="pts">
+      <li>syndicat polonais indépendant, ~<span class="chiffre">10&nbsp;millions</span> d'adhérents</li>
+      <li>soutenu par <span class="person">Jean-Paul&nbsp;II</span></li>
+      <li>écrasé par l'état de guerre du général <span class="person">Jaruzelski</span>, fin <span class="date">1981</span></li>
+    </ul>
+  </div>
+  <div class="divider"></div>
+  <div class="divider"></div>
+
+  <div class="wash"><h2>3. L'«&nbsp;accélération de l'histoire&nbsp;»&nbsp;: vers la fin du monde bipolaire (1985&ndash;1991)</h2></div>
+
+  <div class="entry" id="perestroika">
+    <span class="term">Perestroïka</span> («&nbsp;restructuration&nbsp;») / <span class="term">Glasnost</span> («&nbsp;transparence&nbsp;»), dès <span class="date">1985</span>
+    <ul class="pts">
+      <li>réformes de <span class="person">Gorbatchev</span> pour sauver le communisme de l'intérieur</li>
+      <li>crimes staliniens enfin reconnus</li>
+      <li>libère une contestation qu'il ne contrôle plus</li>
+    </ul>
+    <div class="sub">
+      <span class="term">«&nbsp;Maison commune européenne&nbsp;»</span>
+      <ul class="pts">
+        <li>dialogue paneuropéen proposé par <span class="person">Gorbatchev</span>, si abandon US de l'IDS</li>
+      </ul>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="rideau-fer">
+    <span class="term">Démantèlement du Rideau de fer</span> / «&nbsp;Révolution de velours&nbsp;» (<span class="date">1989</span>)
+    <ul class="pts">
+      <li>effondrement en chaîne des régimes de l'Est</li>
+      <li><span class="person">Hongrie</span>, <span class="person">RDA</span>, <span class="person">Tchécoslovaquie</span> (dès <span class="date">17&nbsp;nov.</span>), <span class="person">Roumanie</span></li>
+    </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="reunification">
+    <span class="term">Réunification allemande</span> (<span class="date">3&nbsp;octobre&nbsp;1990</span>)
+    <ul class="pts">
+      <li>initiative du chancelier <span class="person">Helmut Kohl</span>, accélérée par l'effondrement de la RDA</li>
+      <li>slogans&nbsp;: «&nbsp;Wir sind das Volk&nbsp;» (contestation) &rarr; «&nbsp;Wir sind ein Volk&nbsp;» (réunification)</li>
+    </ul>
+    <div class="sub">
+      <span class="term">CEI</span> (<span class="date">décembre&nbsp;1991</span>)
+      <ul class="pts">
+        <li>succède à l'<span class="person">URSS</span> après démission de <span class="person">Gorbatchev</span> (<span class="date">25&nbsp;déc.&nbsp;1991</span>)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="acceleration-histoire">
+    <span class="term">«&nbsp;Accélération de l'histoire&nbsp;»</span>
+    <ul class="pts">
+      <li><span class="person">Daniel Halévy</span>, <i>Essai sur l'accélération de l'histoire</i>, <span class="date">1948</span></li>
+      <li>reprise pour l'effondrement éclair entre <span class="date">1985</span> et <span class="date">1991</span></li>
+    </ul>
+  </div>
+
+  </section>
+
+<div class="partband" style="background:#1C5FA8">II. La concurrence de deux modèles</div>
+
+  <section id="II-A" style="--accent:#1C5FA8;--accent-soft:#DCE8F7">
+  <div class="hdr">II. La concurrence de deux modèles &middot; A</div>
+  <div class="rule"></div>
+  <h1>A. Le modèle américain&nbsp;: rayonnement et contestations</h1>
+  <div class="sub2">Les deux Grands ne s'affrontent pas que militairement — chacun veut convaincre le monde que son modèle de société est le meilleur.</div>
+
+  <div class="entry" id="american-way-of-life">
+    <span class="term">American Way of Life</span>
+    <ul class="pts">
+      <li>image idéalisée du mode de vie américain, exportée dans le monde</li>
+      <li>confort, biens de consommation, maison, voiture</li>
+      <li>le gaspillage = preuve de réussite économique</li>
+    </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="societe-consommation">
+    <span class="term">Société de consommation&nbsp;/&nbsp;d'abondance</span>
+    <ul class="pts">
+      <li>triomphe du modèle US, <span class="date">années&nbsp;1950</span>&#8209;début <span class="date">1960</span></li>
+    </ul>
+    <div class="sub">
+      <span class="term">Self-made-man&nbsp;/&nbsp;rêve américain&nbsp;/&nbsp;«&nbsp;Nouvelle Frontière&nbsp;»</span>
+      <ul class="pts">
+        <li>mythe de la réussite par le seul mérite, sans classes sociales (démenti par la question raciale, ci-dessous)</li>
+        <li>«&nbsp;Nouvelle Frontière&nbsp;» = slogan de <span class="person">Kennedy</span>, <span class="date">1960</span></li>
+      </ul>
+    </div>
+    <div class="sub">
+      <span class="term">Soft power et culture de masse</span> (Hollywood, rock) <span class="term">/&nbsp;«&nbsp;Cocacolonisation&nbsp;»</span>
+      <ul class="pts">
+        <li>influence par la culture plutôt que la force</li>
+        <li>«&nbsp;Cocacolonisation&nbsp;» = néologisme de <i>L'Humanité</i>, <span class="date">1949</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="maccarthysme">
+    <span class="term">Maccarthysme</span> («&nbsp;chasse aux sorcières&nbsp;»)
+    <ul class="pts">
+      <li>répression anticommuniste de <span class="person">Joseph McCarthy</span>, dès <span class="date">1950</span> (après <span class="date">1947</span>)</li>
+      <li>accusations sans preuve, carrières brisées (Hollywood)</li>
+    </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="droits-civiques">
+    <span class="term">Droits civiques&nbsp;/&nbsp;question raciale</span>
+    <ul class="pts">
+      <li>contestation interne majeure du modèle US</li>
+      <li>ségrégation persistante malgré les 1<sup>res</sup>&nbsp;mesures de <span class="date">1954</span></li>
+    </ul>
+    <div class="sub">
+      <span class="term">Contre-modèle américain&nbsp;/&nbsp;«&nbsp;nouvelle gauche&nbsp;»</span>
+      <ul class="pts">
+        <li>mouvement pacifiste né à Berkeley, <span class="date">années&nbsp;1960</span></li>
+      </ul>
+    </div>
+    <div class="sub">
+      <span class="term">Syndrome vietnamien</span>
+      <ul class="pts">
+        <li>traumatisme durable &rarr; réticence à toute nouvelle intervention directe</li>
+      </ul>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="watergate">
+    <span class="term">Watergate</span> (<span class="date">1972&#8209;1974</span>)
+    <ul class="pts">
+      <li>scandale d'espionnage &rarr; démission de <span class="person">Nixon</span> (<span class="date">1974</span>)</li>
+    </ul>
+    <div class="sub">
+      <span class="term">Vietnamisation</span>
+      <ul class="pts">
+        <li>retrait progressif US, combat transféré aux forces sud-vietnamiennes</li>
+        <li>prépare la défaite de <span class="date">1975</span></li>
+      </ul>
+    </div>
+  </div>
+
+  </section>
+
+  <section id="II-B" style="--accent:#1C5FA8;--accent-soft:#DCE8F7">
+  <div class="hdr">II. La concurrence de deux modèles &middot; B</div>
+  <div class="rule"></div>
+  <h1>B. Le modèle soviétique&nbsp;: une alternative revendiquée, puis fracturée</h1>
+  <div class="sub2">En face, un modèle opposé — mais loin d'être uniforme, il se fissure vite en variantes rivales.</div>
+
+  <div class="entry" id="sovietisme">
+    <span class="term">Soviétisme&nbsp;/&nbsp;centralisme démocratique</span>
+    <ul class="pts">
+      <li>économie planifiée, pas de marché libre</li>
+      <li>monopole politique du parti communiste</li>
+    </ul>
+    <div class="sub">
+      <span class="term">Libermanisme</span> (<span class="date">1962</span>)
+      <ul class="pts">
+        <li>réhabilitation partielle du profit comme moteur d'entreprise</li>
+      </ul>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="normalisation">
+    <span class="term">Printemps de Prague</span> (<span class="date">1968</span>) <span class="term">/&nbsp;Normalisation</span>
+    <ul class="pts">
+      <li>«&nbsp;socialisme à visage humain&nbsp;» en <span class="person">Tchécoslovaquie</span></li>
+      <li>écrasé par le <span class="date">pacte de Varsovie</span></li>
+      <li>«&nbsp;Normalisation&nbsp;» = retour brutal à l'orthodoxie communiste</li>
+    </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="titisme">
+    <span class="term">Titisme</span>
+    <ul class="pts">
+      <li>1<sup>re</sup>&nbsp;déviation du modèle soviétique, <span class="person">Tito</span> (Yougoslavie), dès <span class="date">1945</span></li>
+      <li>devient une insulte pour tout communiste jugé pas assez aligné sur Moscou</li>
+    </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="maoisme">
+    <span class="term">Maoïsme</span> («&nbsp;mille et un communismes&nbsp;», <span class="person">J.-F.&nbsp;Soulet</span>)
+    <ul class="pts">
+      <li>après la rupture sino-soviétique, la <span class="person">Chine</span> = modèle alternatif</li>
+      <li>plus «&nbsp;un&nbsp;» communisme, mais plusieurs voies rivales</li>
+    </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="rupture-sino-sovietique">
+    <span class="term">Rupture sino-soviétique</span> (<span class="date">1962</span>)
+    <ul class="pts">
+      <li>Pékin reproche à Moscou sa coexistence pacifique, jugée trop conciliante</li>
+      <li>le bloc communiste est lui aussi divisé</li>
+    </ul>
+    <div class="sub">
+      <span class="term">Trotskisme</span>
+      <ul class="pts">
+        <li>courant concurrent du soviétisme, influent en Europe vers <span class="date">1968</span></li>
+      </ul>
+    </div>
+  </div>
+
+  </section>
+
+  <section id="II-C" style="--accent:#1C5FA8;--accent-soft:#DCE8F7">
+  <div class="hdr">II. La concurrence de deux modèles &middot; C</div>
+  <div class="rule"></div>
+  <h1>C. Le jeu des tiers&nbsp;: alliances, discours et grandes théories</h1>
+  <div class="sub2">Autour des deux modèles, chaque camp construit sa propagande, ses alliances et ses grilles de lecture du monde.</div>
+
+  <div class="entry" id="propagande">
+    <span class="term">Propagande</span> (radio, presse, affiches, cinéma)
+    <ul class="pts">
+      <li>outils de la bataille des idées plutôt que des armes</li>
+    </ul>
+    <div class="sub">
+      <span class="term">Accords Blum-Byrnes</span> (<span class="date">mai&nbsp;1946</span>)
+      <ul class="pts">
+        <li>aide US à la <span class="person">France</span>, conditionnée à la diffusion de films hollywoodiens</li>
+      </ul>
+    </div>
+    <div class="sub">
+      <span class="term">«&nbsp;Compagnons de route&nbsp;»</span>
+      <ul class="pts">
+        <li>intellectuels proches du communisme, dominent le débat français pendant ~30&nbsp;ans</li>
+        <li>déclin dès le milieu des <span class="date">années&nbsp;1970</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="doctrine-gaulliste">
+    <span class="term">Doctrine gaulliste</span>
+    <ul class="pts">
+      <li>troisième voie du général <span class="person">de Gaulle</span>&nbsp;: égal à égal avec les USA</li>
+      <li>retrait du commandement intégré de l'<span class="person">OTAN</span> (<span class="date">1966</span>)</li>
+      <li>Europe «&nbsp;de l'Atlantique à l'Oural&nbsp;» + contestation de Bretton Woods</li>
+    </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="pactomanie">
+    <span class="term">Pactomanie</span>
+    <ul class="pts">
+      <li>après <span class="date">Bandung (1955)</span>, réplique par alliances militaires</li>
+      <li>Ouest&nbsp;: ANZUS, OTASE, pacte de Bagdad, pacte de Rio, OEA</li>
+      <li>Est&nbsp;: CAEM, pacte de Varsovie</li>
+    </ul>
+    <div class="sub">
+      <span class="term">Théorie des dominos</span>
+      <ul class="pts">
+        <li>1&nbsp;pays communiste &rarr; chute mécanique des voisins (justifie l'engagement US au <span class="date">Vietnam</span>)</li>
+      </ul>
+    </div>
+    <div class="sub">
+      <span class="term">Politique de la chaise vide</span>
+      <ul class="pts">
+        <li>boycott par l'Est des organisations jugées pro-occidentales (FMI, BIRD, GATT)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="totalitarisme">
+    <span class="term">Totalitarisme</span>
+    <ul class="pts">
+      <li><span class="person">Hannah Arendt</span>, <i>Origins of Totalitarianism</i>, <span class="date">1951</span> (trad. FR <span class="date">1972&#8209;1982</span>)</li>
+      <li>État contrôlant tous les aspects de la vie, y compris les consciences</li>
+      <li>diffusé en <span class="person">France</span> fin <span class="date">années&nbsp;1970</span> (nouveaux philosophes), surtout contre l'URSS</li>
+    </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="apres-1991">
+    <span class="term">«&nbsp;Hyperpuissance&nbsp;»&nbsp;/&nbsp;«&nbsp;Fin de l'histoire&nbsp;»&nbsp;/&nbsp;Pax americana</span>
+    <ul class="pts">
+      <li>3&nbsp;façons de qualifier le monde post-<span class="date">1991</span>, à une seule superpuissance</li>
+    </ul>
+    <div class="sub">
+      <span class="term">«&nbsp;Hyperpuissance&nbsp;»</span> (<span class="person">Hubert Védrine</span>, <span class="date">1999</span>)
+      <ul class="pts">
+        <li>plus juste que «&nbsp;superpuissance&nbsp;», trop militaire/guerre froide</li>
+      </ul>
+    </div>
+    <div class="sub">
+      <span class="term">«&nbsp;Fin de l'histoire&nbsp;»</span> (<span class="person">Francis Fukuyama</span>, article <span class="date">1989</span>, livre <span class="date">1992</span>)
+      <ul class="pts">
+        <li>démocratie libérale = forme ultime de gouvernement</li>
+      </ul>
+    </div>
+    <div class="sub">
+      <span class="term">Pax americana</span>
+      <ul class="pts">
+        <li>hégémonie US comparée à l'Empire romain &mdash; question ouverte, clôt le cours</li>
+      </ul>
+    </div>
+  </div>
+
+  </section>
+
+  <section id="II-D" style="--accent:#1C5FA8;--accent-soft:#DCE8F7">
+  <div class="hdr">II. La concurrence de deux modèles &middot; D</div>
+  <div class="rule"></div>
+  <h1>D. Les grands points chauds de la confrontation Est-Ouest</h1>
+  <div class="sub2">Trois guerres «&nbsp;par procuration&nbsp;» (Introduction) où les deux modèles s'affrontent par pays interposés.</div>
+
+  <div class="entry" id="guerre-coree">
+    <span class="term">Guerre de Corée</span> (<span class="date">1950&#8209;1953</span>)
+    <ul class="pts">
+      <li>1<sup>er</sup>&nbsp;conflit armé majeur de la Guerre froide</li>
+      <li><span class="person">Corée du Nord</span> envahit la <span class="person">Corée du Sud</span> (<span class="date">juin&nbsp;1950</span>)</li>
+      <li><span class="person">ONU</span> intervient sous commandement US (<span class="person">MacArthur</span>), puis la <span class="person">Chine</span> entre en jeu</li>
+      <li>armistice <span class="date">1953</span>&nbsp;: ligne au 38<sup>e</sup>&nbsp;parallèle, jamais de traité de paix</li>
+    </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="guerre-vietnam">
+    <span class="term">Guerre du Vietnam</span>
+    <ul class="pts">
+      <li>intervention US massive dès <span class="date">1965</span>, par peur de la théorie des dominos</li>
+      <li>enlisement, contestation interne (syndrome vietnamien)</li>
+      <li>retrait par les accords de Paris (<span class="date">1973</span>), chute de <span class="place">Saïgon</span> (<span class="date">1975</span>)</li>
+    </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="guerre-afghanistan">
+    <span class="term">Guerre d'Afghanistan</span> (<span class="date">1979&#8209;1989</span>)
+    <ul class="pts">
+      <li><span class="person">URSS</span> envahit pour sauver un régime communiste menacé (<span class="date">déc.&nbsp;1979</span>)</li>
+      <li>résistance des moudjahidines, armés par <span class="person">CIA</span>/<span class="person">Pakistan</span>/<span class="person">Arabie saoudite</span></li>
+      <li>«&nbsp;Vietnam soviétique&nbsp;» &mdash; retrait <span class="date">1989</span>, épuise l'URSS</li>
+    </ul>
+  </div>
+
+  </section>
+
+<div class="partband" style="background:#B3372C">III. Les autres acteurs des relations internationales et le Moyen-Orient</div>
+
+  <section id="III-A" style="--accent:#B3372C;--accent-soft:#FBE2DE">
+  <div class="hdr">III. Les autres acteurs des relations internationales et le Moyen-Orient &middot; A</div>
+  <div class="rule"></div>
+  <h1>A. Les acteurs institutionnels mondiaux et régionaux</h1>
+  <div class="sub2">La Guerre froide ne se joue pas qu'entre les deux Grands — organisations internationales et régionales tentent d'exister en dehors des blocs.</div>
+
+  <div class="entry" id="onu">
+    <span class="term">ONU</span> (<span class="date">1945</span>)
+    <ul class="pts">
+      <li>succède à la <span class="person">SDN</span></li>
+      <li>Conseil de sécurité&nbsp;: 5&nbsp;membres permanents, droit de veto</li>
+      <li>Assemblée générale&nbsp;: 1&nbsp;État = 1&nbsp;voix</li>
+      <li>veto = paralysie fréquente &rarr; «&nbsp;Machin&nbsp;» selon <span class="person">de Gaulle</span> (<span class="place">Nantes</span>, <span class="date">10&nbsp;sept.&nbsp;1960</span>)</li>
+    </ul>
+    <div class="sub">
+      <span class="term">Casques bleus</span>
+      <ul class="pts">
+        <li>forces d'interposition&nbsp;: <span class="date">Suez (1956)</span>, <span class="date">Congo (1960&#8209;64)</span>, <span class="date">Chypre (dès 1964)</span>, Moyen-Orient</li>
+        <li>prix Nobel de la paix <span class="date">1988</span></li>
+      </ul>
+    </div>
+    <div class="sub">
+      <span class="term">Institutions spécialisées de l'ONU</span> (FMI, BIRD, OMS, UNESCO)
+      <ul class="pts">
+        <li>profitent surtout à l'Occident &rarr; boycott de l'Est (chaise vide)</li>
+      </ul>
+      <div class="sub" style="margin-left:8px">
+        <span class="term">PMA</span>
+        <ul class="pts"><li>catégorie créée en <span class="date">1981</span>, pays les plus pauvres</li></ul>
+      </div>
+      <div class="sub" style="margin-left:8px">
+        <span class="term">Droit de la mer</span> (<span class="date">1982</span>)
+        <ul class="pts"><li>règles communes sur les espaces maritimes</li></ul>
+      </div>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="asean">
+    <span class="term">ASEAN</span> (<span class="date">août&nbsp;1967</span>)
+    <ul class="pts">
+      <li>association régionale fondée sur le neutralisme</li>
+      <li>rapprochement avec les <span class="person">USA</span> via la guerre du Vietnam</li>
+    </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="dragons-asiatiques">
+    <span class="term">«&nbsp;Dragons&nbsp;» asiatiques</span>
+    <ul class="pts">
+      <li><span class="person">Corée du Sud</span>, <span class="person">Taïwan</span>, <span class="person">Singapour</span>, <span class="place">Hong Kong</span></li>
+      <li>concurrents du <span class="person">Japon</span> dès les <span class="date">années&nbsp;1970&#8209;80</span></li>
+    </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="oua">
+    <span class="term">OUA</span> (<span class="date">1963</span>)
+    <ul class="pts">
+      <li>censée fédérer les États africains indépendants</li>
+      <li>paralysée par les méfiances internes (assassinat d'<span class="person">Olympio</span>, conflits frontaliers)</li>
+    </ul>
+    <div class="sub">
+      <span class="term">Conventions de Lomé</span> (<span class="date">1975, 1979, 1984, 1990</span>)
+      <ul class="pts">
+        <li>accords <span class="person">CEE</span>/<span class="person">ACP</span> pour rééquilibrer Nord-Sud</li>
+      </ul>
+    </div>
+  </div>
+
+  </section>
+
+  <section id="III-B" style="--accent:#B3372C;--accent-soft:#FBE2DE">
+  <div class="hdr">III. Les autres acteurs des relations internationales et le Moyen-Orient &middot; B</div>
+  <div class="rule"></div>
+  <h1>B. Le Moyen-Orient, nouvelle ligne de fracture</h1>
+  <div class="sub2">Dès les années 1970, le Moyen-Orient pèse sur l'économie mondiale et développe ses propres idéologies, indépendamment des deux blocs.</div>
+
+  <div class="entry" id="opep">
+    <span class="term">OPEP</span> (<span class="date">1960</span>) <span class="term">/&nbsp;OPAEP</span> (<span class="date">1968</span>)
+    <ul class="pts">
+      <li>pays exportateurs de pétrole, puis pays arabes exportateurs</li>
+      <li>outil de l'«&nbsp;arme pétrolière&nbsp;»</li>
+    </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="arme-petroliere">
+    <span class="term">Arme pétrolière&nbsp;/&nbsp;embargo</span>
+    <ul class="pts">
+      <li>le pétrole comme levier de pression politique</li>
+      <li>démontré au <span class="date">choc de 1973</span>, en représailles au soutien occidental à <span class="person">Israël</span> (<span class="date">guerre du Kippour</span>)</li>
+    </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="chocs-petroliers">
+    <span class="term">Chocs pétroliers</span> (<span class="date">1973</span>, <span class="date">1979</span>) et <span class="term">contre-choc</span> (<span class="date">1982&#8209;1986</span>)
+    <ul class="pts">
+      <li>hausses liées au <span class="date">Kippour (1973)</span> et à la <span class="date">révolution iranienne (1979)</span></li>
+      <li>contre-choc des <span class="date">années&nbsp;1980</span>&nbsp;: prive l'<span class="person">URSS</span> de devises</li>
+    </ul>
+    <div class="sub">
+      <span class="term">Food power</span>
+      <ul class="pts">
+        <li>l'aide alimentaire comme levier US, en miroir de l'arme pétrolière</li>
+      </ul>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="panarabisme">
+    <span class="term">Panarabisme&nbsp;/&nbsp;nassérisme&nbsp;/&nbsp;baasisme</span>
+    <ul class="pts">
+      <li>unifier le monde arabe au-delà des frontières coloniales</li>
+      <li><span class="person">Nasser</span> (Égypte), <span class="person">parti Baas</span> (Syrie/Irak)</li>
+      <li>affaiblis par la défaite de la <span class="date">guerre des Six-Jours (1967)</span></li>
+    </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="panislamisme">
+    <span class="term">Panislamisme&nbsp;/&nbsp;Islam politique&nbsp;/&nbsp;wahhabisme&nbsp;/&nbsp;Frères musulmans</span>
+    <ul class="pts">
+      <li>renouveau de l'islam, <span class="date">années&nbsp;70</span></li>
+      <li>recul de l'arabisme laïque</li>
+      <li>pas d'unité nation arabe &rarr; unité communautés croyantes</li>
+    </ul>
+    <div class="sub">
+      <span class="term">Chiisme révolutionnaire</span>
+      <ul class="pts">
+        <li>né en <span class="person">Iran</span> puis <span class="person">Irak</span>, bouscule l'islam sunnite</li>
+      </ul>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="olp">
+    <span class="term">OLP</span> (Organisation de libération de la Palestine) <span class="term">/&nbsp;fedayin</span>
+    <ul class="pts">
+      <li>organisation politique portant la cause palestinienne</li>
+      <li>les <span class="person">fedayin</span> (combattants) = bras armé</li>
+      <li>abandon progressif de la violence dès <span class="date">1974</span>, vers + de diplomatie</li>
+    </ul>
+    <div class="sub">
+      <span class="term">Intifada</span> («&nbsp;guerre des pierres&nbsp;», <span class="date">1987</span>)
+      <ul class="pts">
+        <li>soulèvement populaire à <span class="place">Gaza</span>/<span class="place">Cisjordanie</span>, porté par les civils</li>
+      </ul>
+    </div>
+    <div class="sub">
+      <span class="term">Résolution 242 de l'ONU</span>
+      <ul class="pts">
+        <li>après la <span class="date">guerre des Six-Jours (1967)</span>&nbsp;: retrait israélien des territoires occupés</li>
+        <li>ambiguïté FR/EN volontaire &rarr; alimente le conflit encore aujourd'hui</li>
+      </ul>
+    </div>
+  </div>
+
+  </section>
+
+ <div class="partband idxband">Index de révision
+    <span class="sub">Acteurs, chiffres clés et échelles/espaces du cours — cliquez un nom pour revenir à sa fiche. Basé sur votre synthèse « Guerre froide 1945-1991 ».</span>
+</div>
+<section id="acteurs">
+<h1 class="idxh1biglex" style="color:#1E7A4C;border-color:#1E7A4C">Acteurs</h1>
+<div class="sub2">Qui ils étaient réellement — fonction, titre, rôle — avant le détail des événements auxquels ils sont associés dans le corps du cours.</div>
+<h3 class="idxgrp">Présidents &amp; dirigeants américains</h3>
+<div class="idxgrid">
+<div id="act-truman"><a href="#truman"><span class="person">Truman</span></a> — président des États-Unis (1945-1953) ; lance la doctrine du containment dans son discours du 12 mars 1947, matrice de toute la politique étrangère américaine de la Guerre froide.</div>
+<div id="act-george-marshall"><a href="#marshall"><span class="person">George Marshall</span></a> — secrétaire d'État de Truman ; porte le plan d'aide économique à l'Europe (European Recovery Program, 1947) qui porte son nom.</div>
+<div id="act-george-kennan"><a href="#truman"><span class="person">George Kennan</span></a> — diplomate américain, théoricien du containment ; inspire la doctrine Truman depuis son poste à l'ambassade de Moscou.</div>
+<div id="act-john-foster-dulles"><a href="#cuba"><span class="person">John Foster Dulles</span></a> — secrétaire d'État d'Eisenhower ; théorise le Roll Back (refoulement) et la diplomatie du « risque calculé » jusqu'au « bord du gouffre ».</div>
+<div id="act-joseph-mccarthy"><a href="#maccarthysme"><span class="person">Joseph McCarthy</span></a> — sénateur républicain du Wisconsin ; incarne le maccarthysme (« chasse aux sorcières ») à partir de 1950, contribue à la victoire d'Eisenhower (1952) qui met fin à ses activités en 1953.</div>
+<div id="act-kennedy"><a href="#cuba"><span class="person">Kennedy</span></a> — président américain (1961-1963) ; gère la crise des missiles de Cuba (1962), lance le slogan de la « Nouvelle Frontière ».</div>
+<div id="act-nixon"><a href="#watergate"><span class="person">Nixon</span></a> — président américain (1969-1974) ; mène la Vietnamisation et la Realpolitik avec Kissinger, démissionne après le scandale du Watergate (1974).</div>
+<div id="act-kissinger"><a href="#realpolitik"><span class="person">Kissinger</span></a> — secrétaire d'État de Nixon puis Ford (1973-1977) ; incarne la Realpolitik, supplantée par la diplomatie « morale » de Carter à partir de 1977.</div>
+<div id="act-carter"><a href="#realpolitik"><span class="person">Carter</span></a> — président américain (1977-1981) ; lie la poursuite de la détente au respect soviétique des droits de l'Homme, reçoit des dissidents, décrète l'embargo céréalier de 1979 et le boycott des JO de Moscou (1980).</div>
+<div id="act-reagan"><a href="#ids"><span class="person">Reagan</span></a> — président américain (1981-1989) ; lance l'Initiative de défense stratégique (« Guerre des étoiles », 1983), relance la course aux armements pour épuiser financièrement l'URSS.</div>
+<div id="act-martin-luther-king"><span class="person">Martin Luther King</span> — pasteur noir américain, figure de la lutte pacifique pour les droits civiques ; assassiné en 1968.</div>
+</div>
+<h3 class="idxgrp">Dirigeants &amp; diplomates soviétiques</h3>
+<div class="idxgrid">
+<div id="act-staline"><a href="#blocus-berlin"><span class="person">Staline</span></a> — dirigeant soviétique jusqu'à sa mort en 1953 ; impose le blocus de Berlin, culte de la personnalité érigé en système de pouvoir.</div>
+<div id="act-khrouchtchev"><a href="#destalinisation"><span class="person">Khrouchtchev</span></a> — Premier secrétaire du PCUS (1953-1964) ; lit le rapport secret de dénonciation du stalinisme (1956), gère la crise de Cuba, promet en 1959 aux Américains que « leurs petits-enfants vivront sous le communisme ».</div>
+<div id="act-andrei-gromyko"><span class="person">Andreï Gromyko</span> — ministre soviétique des Affaires étrangères de 1957 à 1985 ; mène une diplomatie active en Afrique et en Amérique latine.</div>
+<div id="act-brejnev"><a href="#ids"><span class="person">Brejnev</span></a> — dirigeant soviétique de 1964 à 1982 ; donne son nom à la doctrine de « souveraineté limitée » justifiant l'intervention dans les pays satellites.</div>
+<div id="act-andropov-tchernenko"><a href="#ids"><span class="person">Andropov / Tchernenko</span></a> — dirigeants soviétiques vieillissants qui se succèdent brièvement entre Brejnev et Gorbatchev (gérontocratie).</div>
+<div id="act-gorbatchev"><a href="#perestroika"><span class="person">Gorbatchev</span></a> — dernier dirigeant de l'URSS (1985-1991) ; lance la perestroïka et la glasnost pour réformer le communisme de l'intérieur, abandonne la doctrine Brejnev, démissionne le 25 décembre 1991.</div>
+<div id="act-jaruzelski"><a href="#solidarnosc"><span class="person">Jaruzelski</span></a> — général polonais, chef de l'État de 1981 à 1989 ; écrase le syndicat Solidarnosc en décrétant l'état de guerre fin 1981.</div>
+</div>
+<h3 class="idxgrp">Dirigeants européens, moyen-orientaux &amp; tiers-mondistes</h3>
+<div class="idxgrid">
+<div id="act-walter-ulbricht"><a href="#mur-berlin"><span class="person">Walter Ulbricht</span></a> — dirigeant est-allemand ; fait ériger le Mur de Berlin en 1961 avec le soutien de Khrouchtchev.</div>
+<div id="act-willy-brandt"><a href="#ostpolitik"><span class="person">Willy Brandt</span></a> — bourgmestre de Berlin-Ouest (appelle les Occidentaux à réagir à la construction du Mur) puis chancelier ouest-allemand à partir de 1969 ; initiateur de l'Ostpolitik et du Grundvertrag.</div>
+<div id="act-helmut-kohl"><a href="#reunification"><span class="person">Helmut Kohl</span></a> — chancelier ouest-allemand ; mène la réunification allemande le 3 octobre 1990.</div>
+<div id="act-jean-paul-ii"><a href="#solidarnosc"><span class="person">Jean-Paul II</span></a> — pape polonais ; apporte un soutien moral décisif au syndicat Solidarnosc face au régime communiste.</div>
+<div id="act-imre-nagy"><a href="#destalinisation"><span class="person">Imre Nagy</span></a> — Premier ministre hongrois ; tente de sortir du pacte de Varsovie lors de l'insurrection de 1956, exécuté en 1958.</div>
+<div id="act-de-gaulle"><a href="#doctrine-gaulliste"><span class="person">de Gaulle</span></a> — président français (1958-1969) ; défend un « partnership d'égal à égal » face aux États-Unis, refuse la Communauté atlantique de Kennedy (1962), quitte le commandement intégré de l'OTAN (1966), dénonce Bretton Woods et qualifie l'ONU de « Machin » (1960).</div>
+<div id="act-tito"><a href="#titisme"><span class="person">Tito</span></a> — dirigeant yougoslave ; rompt avec Moscou dès 1945, donne son nom au titisme, première déviation du modèle soviétique.</div>
+<div id="act-castro"><a href="#cuba"><span class="person">Castro</span></a> — dirigeant cubain depuis 1959 ; cible de la tentative de débarquement de la Baie des Cochons (1961), rapproche Cuba de l'URSS après la crise de 1962.</div>
+<div id="act-salvador-allende"><span class="person">Salvador Allende</span> — président chilien élu sur un programme socialiste ; renversé par le coup d'État du général Pinochet, soutenu par la CIA (11 septembre 1973).</div>
+<div id="act-nasser"><a href="#suez"><span class="person">Nasser</span></a> — président égyptien ; nationalise le canal de Suez en 1956, figure de proue du nassérisme et du panarabisme.</div>
+<div id="act-olympio"><a href="#oua"><span class="person">Olympio</span></a> — premier président togolais ; son assassinat en 1963 illustre l'incapacité de l'OUA à prévenir les coups d'État.</div>
+<div id="act-yasser-arafat"><a href="#olp"><span class="person">Yasser Arafat</span></a> — leader de l'OLP ; prend la parole à l'ONU au nom des Palestiniens (1974), proclame l'indépendance de l'État de Palestine en 1988 en reconnaissant implicitement l'existence d'Israël.</div>
+</div>
+<h3 class="idxgrp">Dissidents &amp; témoins du bloc communiste</h3>
+<div class="idxgrid">
+<div id="act-soljenitsyne"><a href="#destalinisation"><span class="person">Soljenitsyne</span></a> — écrivain soviétique, prix Nobel de littérature 1970 ; publie <i>L'Archipel du Goulag</i> à Paris en 1974, réquisitoire sans appel contre le système soviétique, expulsé d'URSS.</div>
+<div id="act-sakharov"><a href="#destalinisation"><span class="person">Sakharov</span></a> — physicien soviétique, militant du désarmement et des droits de l'Homme ; prix Nobel de la paix 1975, empêché de se rendre à Stockholm, assignation à résidence levée en 1989.</div>
+<div id="act-pasternak"><a href="#destalinisation"><span class="person">Pasternak</span></a> — écrivain soviétique ; auteur du <i>Docteur Jivago</i> (1957, immense succès en Occident), empêché de recevoir son prix Nobel en 1958.</div>
+<div id="act-artur-london"><span class="person">Artur London</span> — ancien cadre communiste tchécoslovaque, victime des procès staliniens ; raconte son calvaire dans <i>L'Aveu</i> (1968), adapté au cinéma par Costa-Gavras (1970).</div>
+</div>
+<h3 class="idxgrp">Historiens, théoriciens &amp; intellectuels cités</h3>
+<div class="idxgrid">
+<div id="act-raymond-aron"><a href="#guerre-froide"><span class="person">Raymond Aron</span></a> — philosophe et sociologue français ; forge la formule « paix impossible, guerre improbable » / « paix belliqueuse », voix discordante face à l'hégémonie intellectuelle marxisante en France.</div>
+<div id="act-federico-romero"><a href="#guerre-froide"><span class="person">Federico Romero</span></a> — historien contemporain ; propose une définition académique de référence de la Guerre froide (<i>Cold War Historiography at the Crossroads</i>, 2014).</div>
+<div id="act-andre-fontaine"><a href="#guerre-froide"><span class="person">André Fontaine</span></a> — journaliste et historien français ; fait remonter l'origine de la Guerre froide à 1917 (révolution bolchevique) plutôt qu'à 1945, et la considère close le 25 décembre 1991.</div>
+<div id="act-hannah-arendt"><a href="#totalitarisme"><span class="person">Hannah Arendt</span></a> — philosophe d'origine allemande ; théorise le totalitarisme dans <i>Les Origines du totalitarisme</i> (1951), diffusée en France à la fin des années 1970.</div>
+<div id="act-francis-fukuyama"><a href="#apres-1991"><span class="person">Francis Fukuyama</span></a> — politologue américain ; théorise la « fin de l'histoire » (1989 puis 1992), victoire définitive supposée de la démocratie libérale.</div>
+<div id="act-hubert-vedrine"><a href="#apres-1991"><span class="person">Hubert Védrine</span></a> — diplomate et historien français ; forge le terme « hyperpuissance » pour désigner les États-Unis après 1991.</div>
+<div id="act-daniel-halevy"><a href="#acceleration-histoire"><span class="person">Daniel Halévy</span></a> — historien français ; auteur en 1948 de la formule « accélération de l'histoire », reprise par les historiens pour qualifier 1985-1991.</div>
+<div id="act-j-f-soulet"><a href="#maoisme"><span class="person">J.-F. Soulet</span></a> — historien ; formule l'expression des « mille et un communismes » pour décrire la pluralisation du modèle communiste après la rupture sino-soviétique.</div>
+<div id="act-alfred-sauvy"><a href="#tiers-monde"><span class="person">Alfred Sauvy</span></a> — démographe français ; invente l'expression « Tiers Monde », calquée sur « tiers état », dans <i>L'Observateur</i> du 14 août 1952.</div>
+<div id="act-jean-paul-sartre"><span class="person">Jean-Paul Sartre</span> — philosophe ; dirige la revue <i>Les Temps modernes</i>, qui donne le ton du débat intellectuel français dans les années 1950-1960, cosigne en 1979 avec Raymond Aron une campagne commune en faveur des boat people fuyant le régime communiste vietnamien.</div>
+<div id="act-albert-camus"><span class="person">Albert Camus</span> — écrivain et philosophe français ; voix discordante, aux côtés de Raymond Aron, face à l'hégémonie intellectuelle marxisante.</div>
+<div id="act-albert-soboul"><span class="person">Albert Soboul</span> — historien, « maître à penser » de la Révolution française ; illustre l'influence de la méthodologie marxiste dans les sciences humaines et sociales françaises.</div>
+<div id="act-andre-glucksmann"><span class="person">André Glucksmann</span> — figure des « nouveaux philosophes » ; publie <i>La Cuisinière et le Mangeur d'hommes</i> (1975), critique du marxisme.</div>
+<div id="act-francois-furet"><span class="person">François Furet</span> — historien ; <i>Penser la Révolution française</i> (1978) et <i>Le Passé d'une illusion</i> (1995) illustrent le recul de la grille de lecture marxiste à la fin des années 1970.</div>
+<div id="act-john-k-galbraith"><span class="person">John K. Galbraith</span> — économiste américain ; décrit en 1961 les États-Unis comme le lieu d'une « grande croissance », d'« une abondance sans précédent ».</div>
+<div id="act-simone-de-beauvoir"><span class="person">Simone de Beauvoir</span> — écrivaine française ; écrit dans <i>La Force des choses</i> (1963) que « l'Amérique [...] c'était l'avenir en marche », témoignant de la fascination occidentale pour le modèle américain.</div>
+</div>
+<h3 class="idxgrp">Culture &amp; fiction de la Guerre froide</h3>
+<div class="idxgrid">
+<div id="act-jean-luc-godard"><span class="person">Jean-Luc Godard</span> — cinéaste français de la Nouvelle Vague ; son film <i>La Chinoise</i> (1967) symbolise l'attrait du maoïsme en Europe en 1968.</div>
+<div id="act-stanley-kubrick"><span class="person">Stanley Kubrick</span> — cinéaste américain installé au Royaume-Uni (1961-1999) ; <i>Docteur Folamour</i> (1964) permet aux Américains de rire d'eux-mêmes et de la dissuasion nucléaire.</div>
+<div id="act-ian-fleming-john-le-carre"><span class="person">Ian Fleming / John Le Carré</span> — romanciers britanniques d'espionnage dont les héros (James Bond, etc.) sont adaptés au cinéma (<i>L'Homme qui venait du froid</i>, Martin Ritt, 1965, d'après Le Carré).</div>
+</div>
+<h3 class="idxgrp">Organisations &amp; acteurs non étatiques</h3>
+<div class="idxgrid">
+<div id="act-cia"><a href="#cuba"><span class="person">CIA</span></a> — agence de renseignement américaine ; organise la Baie des Cochons (1961), soutient le coup d'État de Pinochet (1973) et les moudjahidines afghans.</div>
+<div id="act-fedayin"><a href="#olp"><span class="person">Fedayin</span></a> — combattants armés de l'OLP, bras armé de la cause palestinienne.</div>
+<div id="act-parti-baas"><a href="#panarabisme"><span class="person">Parti Baas</span></a> — parti unique panarabe au pouvoir en Syrie et en Irak, porteur du baasisme.</div>
+</div>
+</section>
+<section id="chiffres">
+<h1 class="idxh1biglex" style="color:#B8911F;border-color:#B8911F">Chiffres clés</h1>
+<h3 class="idxgrp">Europe &amp; les deux blocs</h3>
+<div class="idxgrid">
+<div id="chf-13-md"><a href="#marshall"><span class="chiffre">13 Md$</span></a> — aide du plan Marshall versée à l'Europe occidentale en 4 ans (1948-1952), dont <span class="chiffre">90 %</span> de dons ; principaux bénéficiaires : Royaume-Uni (~25 %), France (20 %), RFA et Italie (~10 % chacune)</div>
+<div id="chf-38"><a href="#democraties-populaires"><span class="chiffre">38 %</span></a> — voix obtenues par le Parti communiste tchécoslovaque aux législatives de mai 1946, base du Coup de Prague (1948)</div>
+<div id="chf-25"><a href="#propagande"><span class="chiffre">~25 %</span></a> — suffrages obtenus par les PC français et italien dans l'immédiat après-guerre</div>
+<div id="chf-400-avions-jour"><a href="#blocus-berlin"><span class="chiffre">400 avions/jour</span></a> — rythme du pont aérien de Berlin (1948-1949), livrant plus de 2 millions de tonnes de ravitaillement</div>
+<div id="chf-2-5-millions"><a href="#mur-berlin"><span class="chiffre">2,5 millions</span></a> — Allemands de l'Est passés à l'Ouest via Berlin entre 1949 et la construction du Mur (1961)</div>
+<div id="chf-25-000-morts-150-000-exiles"><a href="#destalinisation"><span class="chiffre">25 000 morts / 150 000 exilés</span></a> — bilan de l'écrasement de l'insurrection hongroise (novembre 1956)</div>
+<div id="chf-114-69-30"><a href="#onu"><span class="chiffre">114 / 69 / 30</span></a> — nombre de vétos opposés au Conseil de sécurité de l'ONU entre 1945 et 1989 : URSS / États-Unis / Royaume-Uni</div>
+<div id="chf-500"><a href="#detente"><span class="chiffre">+500 %</span></a> — croissance des échanges commerciaux Est-Ouest entre 1971 et 1976</div>
+<div id="chf-35-etats"><a href="#detente"><span class="chiffre">35 États</span></a> — signataires des accords d'Helsinki (1<sup>er</sup> août 1975)</div>
+<div id="chf-300-md"><a href="#guerre-fraiche"><span class="chiffre">300 Md$</span></a> — dépenses militaires mondiales en 1981 (plus de 450 milliards $, soit plus de 2 millions de dollars par minute)</div>
+<div id="chf-26-md"><a href="#ids"><span class="chiffre">26 Md$</span></a> — budget alloué par Reagan à l'Initiative de défense stratégique (1983)</div>
+<div id="chf-10-millions"><a href="#solidarnosc"><span class="chiffre">10 millions</span></a> — adhérents du syndicat polonais Solidarnosc (début des années 1980)</div>
+<div id="chf-300-000"><a href="#guerre-fraiche"><span class="chiffre">300 000</span></a> — manifestants pacifistes mobilisés à Bonn contre les euromissiles (1981)</div>
+<div id="chf-500-000-hommes"><a href="#perestroika"><span class="chiffre">500 000 hommes</span></a> — réduction unilatérale des troupes soviétiques en Europe de l'Est, annoncée par Gorbatchev à l'ONU (1988)</div>
+<div id="chf-25-30"><a href="#detente"><span class="chiffre">25-30 %</span></a> — réduction des arsenaux stratégiques prévue par le traité START (juillet 1991, missiles de plus de 5 500 km)</div>
+</div>
+<h3 class="idxgrp">Modèle américain &amp; soft power</h3>
+<div class="idxgrid">
+<div id="chf-50-des-biens-mondiaux-pour-6-de-la-popul"><a href="#societe-consommation"><span class="chiffre">50 % des biens mondiaux pour 6 % de la population</span></a> — production américaine en 1955</div>
+<div id="chf-25-2"><a href="#societe-consommation"><span class="chiffre">+25 %</span></a> — croissance du PNB américain entre 1953 et 1963</div>
+<div id="chf-3"><a href="#american-way-of-life"><span class="chiffre">3</span></a> — prix Nobel de littérature américains entre 1950 et 1962 (Faulkner, Hemingway, Steinbeck)</div>
+<div id="chf-70"><a href="#societe-consommation"><span class="chiffre">~70 %</span></a> — part des entrées en salle détenue par les films américains en France dans les années 1980</div>
+<div id="chf-550-000-hommes"><a href="#guerre-vietnam"><span class="chiffre">550 000 hommes</span></a> — effectif maximal des troupes américaines au Vietnam (pic de 1968)</div>
+</div>
+<h3 class="idxgrp">Chocs pétroliers &amp; Moyen-Orient</h3>
+<div class="idxgrid">
+<div id="chf-3-12-1974-34-1979-1981"><a href="#chocs-petroliers"><span class="chiffre">3 $ → 12 $ (1974) → 34 $ (1979-1981)</span></a> — évolution du prix du baril de pétrole lors des deux chocs pétroliers</div>
+<div id="chf-469-mt-1949-2-334-mt-1970"><a href="#chocs-petroliers"><span class="chiffre">469 Mt (1949) → 2 334 Mt (1970)</span></a> — consommation mondiale de pétrole</div>
+<div id="chf-1-1-md-1970-27-8-md-1974"><a href="#opep"><span class="chiffre">1,1 Md$ (1970) → 27,8 Md$ (1974)</span></a> — revenus pétroliers de l'Arabie saoudite</div>
+<div id="chf-70-000-hommes"><span class="chiffre">70 000 hommes</span> — effectif de Tsahal lors de la guerre israélo-arabe de 1948-1949</div>
+<div id="chf-914-000"><span class="chiffre">914 000</span> — réfugiés palestiniens recensés en 1950</div>
+<div id="chf-20-000-km2-102-000-km2"><a href="#olp"><span class="chiffre">20 000 km² → 102 000 km²</span></a> — extension du territoire israélien à l'issue de la guerre des Six-Jours (1967)</div>
+<div id="chf-68-000-hommes-1-3-de-l-armee"><a href="#panarabisme"><span class="chiffre">68 000 hommes (1/3 de l'armée)</span></a> — troupes égyptiennes engagées au Yémen en 1966</div>
+<div id="chf-3-000-1977-44-000-1984"><a href="#olp"><span class="chiffre">3 000 (1977) → 44 000 (1984)</span></a> — colons israéliens en Cisjordanie et à Gaza</div>
+<div id="chf-24-10-8"><a href="#panislamisme"><span class="chiffre">24 % / 10,8 %</span></a> — part de la production pétrolière régionale de l'Iran et de l'Irak en 1978, à la veille de leur guerre</div>
+<div id="chf-800-000-victimes"><a href="#panislamisme"><span class="chiffre">800 000 victimes</span></a> — bilan de la guerre Iran-Irak (1980-1988), sans changement territorial</div>
+</div>
+<h3 class="idxgrp">Autres conflits &amp; coopération Nord-Sud</h3>
+<div class="idxgrid">
+<div id="chf-90-000-hommes"><a href="#guerre-afghanistan"><span class="chiffre">~90 000 hommes</span></a> — effectif de l'Armée rouge engagé en Afghanistan (1979-1989)</div>
+<div id="chf-1-400"><a href="#cuba"><span class="chiffre">1 400</span></a> — exilés cubains débarqués à la Baie des Cochons</div>
+<div id="chf-46-a-70"><span class="chiffre">46 à 70</span> — pays ACP signataires des conventions de Lomé (1975-1990)</div>
+<div id="chf-20"><span class="chiffre">~20</span> — pays latino-américains liés aux USA par le Pacte de Rio (1947)</div>
+</div>
+</section>
+<section id="espaces">
+<h1 class="idxh1biglex" style="color:#7A4C9C;border-color:#7A4C9C">Échelles &amp; espaces</h1>
+<div class="sub2">Ce que chaque territoire est réellement, et le rôle géopolitique qu'il joue dans le conflit — pas seulement les dates qui s'y rattachent.</div>
+<h3 class="idxgrp">Europe, ligne de fracture principale</h3>
+<div class="idxgrid">
+<div id="esp-allemagne-berlin"><a href="#blocus-berlin"><span class="place">Allemagne / Berlin</span></a> — pays divisé en RFA (23 mai 1949) et RDA (7 octobre 1949) ; Berlin, bien qu'enchâssée en RDA, reste elle-même divisée en secteurs occidentaux et soviétique (blocus 1948-49, Mur 1961-1989) — le marqueur territorial le plus durable de la coupure Est-Ouest, réunifiée le 3 octobre 1990.</div>
+<div id="esp-rideau-de-fer"><a href="#rideau-fer"><span class="place">Rideau de fer</span></a> — ligne de séparation idéologique et militaire entre l'Europe occidentale (OTAN, CEE) et l'Europe orientale (Pacte de Varsovie, CAEM), démantelée à partir de mai 1989 avec l'ouverture de la frontière hongro-autrichienne.</div>
+<div id="esp-pologne-hongrie-tchecoslovaquie"><a href="#normalisation"><span class="place">Pologne, Hongrie, Tchécoslovaquie</span></a> — les « points chauds » récurrents du bloc de l'Est : insurrection hongroise (1956), Printemps de Prague (1968), crise Solidarnosc en Pologne (1980-1983).</div>
+<div id="esp-europe-occidentale-japon"><a href="#marshall"><span class="place">Europe occidentale / Japon</span></a> — avec l'Amérique du Nord, les seules zones à connaître une véritable « après-guerre » pacifique et prospère dès 1945, grâce au plan Marshall et à la réintégration dans la communauté internationale après la guerre de Corée.</div>
+</div>
+<h3 class="idxgrp">Asie</h3>
+<div class="idxgrid">
+<div id="esp-coree"><a href="#guerre-coree"><span class="place">Corée</span></a> — péninsule divisée au 38<sup>e</sup> parallèle (ligne de partage de 1945, confirmée par l'armistice de 1953) ; Nord occupé par les Soviétiques, Sud par les Américains.</div>
+<div id="esp-chine"><a href="#rupture-sino-sovietique"><span class="place">Chine</span></a> — bascule communiste en 1949, alliée de l'URSS jusqu'à la rupture de 1962, devient un modèle alternatif de communisme et de non-alignement dès la conférence de Bandung (1955).</div>
+<div id="esp-vietnam-indochine-cambodge"><a href="#guerre-vietnam"><span class="place">Vietnam / Indochine / Cambodge</span></a> — guerre d'Indochine puis guerre du Vietnam (17<sup>e</sup> parallèle, régime de Ngo Dinh Diem au Sud) ; la « vietnamisation » du conflit permet la prise de pouvoir des Khmers rouges au Cambodge en 1975.</div>
+<div id="esp-afghanistan"><a href="#guerre-afghanistan"><span class="place">Afghanistan</span></a> — partie du « glacis protecteur » soviétique ; envahi par l'Armée rouge le 27 décembre 1979, résistance des moudjahidines soutenue par la CIA, retrait soviétique en janvier 1989.</div>
+<div id="esp-japon"><a href="#dragons-asiatiques"><span class="place">Japon</span></a> — libéré de l'administration américaine en 1950 en échange de l'installation de bases militaires ; « sentinelle du monde libre » en Asie.</div>
+<div id="esp-asie-du-sud-est"><a href="#asean"><span class="place">Asie du Sud-Est</span></a> — région fédérée par l'ASEAN (Indonésie, Malaisie, Philippines, Thaïlande, Singapour, 1967), rapprochée des États-Unis par la guerre du Vietnam ; guérillas communistes en Malaisie, Thaïlande et aux Philippines freinant son intégration économique.</div>
+<div id="esp-dragons-asiatiques"><a href="#dragons-asiatiques"><span class="place">« Dragons » asiatiques</span></a> — Corée du Sud, Taïwan, Singapour et Hong Kong, concurrents économiques croissants du Japon à partir de la fin des années 1960.</div>
+</div>
+<h3 class="idxgrp">Amérique latine</h3>
+<div class="idxgrid">
+<div id="esp-amerique-latine"><a href="#zone-influence"><span class="place">Amérique latine</span></a> — « chasse gardée » des États-Unis depuis le XIX<sup>e</sup> siècle, contestée par des guérillas marxisantes (Cuba, Pérou, Bolivie) que Washington réprime via des régimes alliés (coup d'État de Pinochet au Chili, 1973).</div>
+<div id="esp-cuba"><a href="#cuba"><span class="place">Cuba</span></a> — allié soviétique installé aux portes des États-Unis depuis 1961, site de la crise des fusées (1962), point culminant de la Guerre froide.</div>
+<div id="esp-oea"><span class="place">OEA</span> (1948) <span class="place">/ Pacte de Rio</span> (1947) — l'organisation régionale qui coordonne la condamnation du communisme en Amérique latine, et l'accord militaire qui renforce les liens entre les États-Unis et une vingtaine de pays latino-américains.</div>
+</div>
+<h3 class="idxgrp">Afrique</h3>
+<div class="idxgrid">
+<div id="esp-afrique"><span class="place">Afrique</span> — terrain de concurrence croissante entre les deux Grands dans les années 1970 : intervention militaire, pactomanie, propagande, intervention économique (food power côté américain).</div>
+<div id="esp-angola-ethiopie-mozambique-somalie-eryth"><span class="place">Angola, Éthiopie, Mozambique, Somalie, Érythrée, Libye</span> — pays « socialisants » ou guérillas y recevant des soutiens soviétiques, l'Éthiopie via l'intermédiaire des Cubains.</div>
+<div id="esp-oua"><a href="#oua"><span class="place">OUA</span></a> — Organisation de l'Unité africaine (1963), censée fédérer les États indépendants mais paralysée par les méfiances réciproques (non-respect du non-alignement), incapable d'empêcher coups d'État et conflits frontaliers (Maroc/Mauritanie, Maroc/Algérie, Biafra).</div>
+<div id="esp-conventions-de-lome"><a href="#oua"><span class="place">Conventions de Lomé</span></a> — accords entre la CEE et les pays d'Afrique, des Caraïbes et du Pacifique (1975-1990) visant un rééquilibrage Nord-Sud.</div>
+</div>
+<h3 class="idxgrp">Moyen-Orient (distinct du Proche-Orient, qui exclut l'Iran)</h3>
+<div class="idxgrid">
+<div id="esp-moyen-orient"><span class="place">Moyen-Orient</span> — zone échappant en partie à la logique bipolaire, marquée par une tension originale et permanente : conflit israélo-arabe, unité contestée du monde arabe, rôle central de l'Iran, convoitises des grandes puissances pour ses ressources et ses voies de commerce.</div>
+<div id="esp-israel-palestine-cisjordanie-gaza-golan-"><a href="#olp"><span class="place">Israël / Palestine / Cisjordanie / Gaza / Golan / Sinaï</span></a> — territoires en jeu lors des guerres de 1948-49, 1956 (Suez), 1967 (Six-Jours), 1973 (Kippour) et 1982 (Liban), avec une colonisation croissante des territoires occupés.</div>
+<div id="esp-egypte-syrie-irak-jordanie-arabie-saoudi"><a href="#panarabisme"><span class="place">Égypte, Syrie, Irak, Jordanie, Arabie saoudite, Liban, Iran</span></a> — les principaux acteurs étatiques de la région, en rivalité de leadership (nassérisme égyptien contre baasisme irako-syrien contre wahhabisme saoudien).</div>
+<div id="esp-ligue-arabe"><span class="place">Ligue arabe</span> — fédération des nations arabes du Maroc à la Syrie, fondée en 1945 et minée par des divergences de Guerre froide (alliances URSS/USA) et sociales (socialisme contre wahhabisme).</div>
+<div id="esp-liban"><span class="place">Liban</span> — théâtre d'une guerre civile (1975-1989) et d'interventions régionales croisées (Syrie, Israël, Iran), marquée par le massacre de Sabra et Chatila (1982).</div>
+<div id="esp-opep-opaep"><a href="#opep"><span class="place">OPEP / OPAEP</span></a> — organisations regroupant les pays exportateurs de pétrole (1960) puis les pays arabes exportateurs (1968), leviers économiques de l'arme pétrolière ; l'Arabie saoudite y joue un rôle modérateur face à l'Iran ou à la Libye.</div>
+</div>
+</section>
+
+  </div>
+
+<script>
+(function(){
+  var indexSections = ['acteurs','chiffres','espaces'];
+  var nameMap = {};
+  var counter = 0;
+
+  function normalize(s){
+    return s.replace(/ /g,' ').replace(/\s+/g,' ').trim();
+  }
+
+  // 1) Give every index entry a stable id, and record every name/place/figure
+  //    it contains so body mentions can link back to it.
+  indexSections.forEach(function(secId){
+    var sec = document.getElementById(secId);
+    if(!sec) return;
+    var divs = sec.querySelectorAll('.idxgrid > div');
+    divs.forEach(function(div){
+      if(!div.id){
+        div.id = 'idx-' + (counter++);
+      }
+      var spans = div.querySelectorAll('span.person, span.place, span.chiffre');
+      spans.forEach(function(span){
+        var key = normalize(span.textContent);
+        if(key && !(key in nameMap)){
+          nameMap[key] = div.id;
+        }
+      });
+    });
+  });
+
+  // 2) Walk every other person/place/chiffre mention in the document and,
+  //    where its text matches an index entry, wrap it in a link to that entry.
+  var candidates = document.querySelectorAll('span.person, span.place, span.chiffre');
+  candidates.forEach(function(span){
+    if(span.closest('#acteurs, #chiffres, #espaces')) return;
+    if(span.closest('a')) return;
+    var key = normalize(span.textContent);
+    var targetId = nameMap[key];
+    if(targetId){
+      var a = document.createElement('a');
+      a.href = '#' + targetId;
+      a.className = 'autolink';
+      span.parentNode.insertBefore(a, span);
+      a.appendChild(span);
+    }
+  });
+})();
+
+// 3) Make every in-page link land in the middle of the screen instead of
+//    jumping to the very top (where the sticky nav bar can hide/cut it off).
+(function(){
+  function centerOn(id, smooth){
+    if(!id) return;
+    var el = document.getElementById(id);
+    if(!el) return;
+    el.scrollIntoView({behavior: smooth ? 'smooth' : 'auto', block: 'center'});
+  }
+
+  // Let the browser follow the link normally (so the URL hash really changes
+  // and the native :target CSS flash-highlight still fires), then nudge the
+  // scroll position to the middle of the screen right after.
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a[href^="#"]');
+    if(!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if(!id) return;
+    if(!document.getElementById(id)) return;
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){ centerOn(id, true); });
+    });
+  });
+
+  // Direct load / refresh on a URL that already has a hash.
+  if(window.location.hash){
+    window.addEventListener('load', function(){
+      setTimeout(function(){ centerOn(window.location.hash.slice(1), false); }, 50);
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

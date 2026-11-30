@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>{{TITRE}}</title>
+<meta name="description" content="{{SOUSTITRE}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html">L'HGG <span>en un peu plus de 2 min</span></a>
+    <nav>{{NAV}}<a href="lexique.html">Lexique</a></nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="intro">
+      <h1>{{TITRE}}</h1>
+      <p class="lead">{{SOUSTITRE}}. Toutes les fiches à lire en ligne ou à télécharger, reliées par un lexique commun.</p>
+      <div class="figures">
+        <div><b>{{NBFICHES}}</b>fiche(s) prête(s)</div>
+        <div><b>{{NBTERMES}}</b>termes au lexique</div>
+        <div><b>{{NBCHIFFRES}}</b>chiffres clés</div>
+      </div>
+      <form class="search" action="lexique.html" method="get" role="search">
+        <label for="q" hidden>Chercher dans le lexique</label>
+        <input id="q" name="q" type="search" placeholder="Une notion, un acteur, un lieu…" autocomplete="off">
+        <button class="btn primary" type="submit">Chercher</button>
+      </form>
+    </div>
+    <div class="map">
+      <h2>Avancement du programme</h2>
+      {{PROGRESS}}
+      <div class="maplegend"><span><i class="full"></i>fiche prête (cliquer pour l'ouvrir)</span><span><i></i>à venir</span></div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+{{MODULES}}
+</main>
+
+<footer class="wrap">
+  Programme officiel de géopolitique (HGG, ECG). Fiches rédigées pour les révisions personnelles. <a href="lexique.html">Lexique général</a>
+</footer>
+
+</body>
+</html>
