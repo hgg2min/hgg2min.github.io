@@ -1,0 +1,58 @@
+/* Mise en page d'impression (A4), ajoutée automatiquement à chaque fiche par le site.
+   Objectifs : texte à taille papier, couleurs conservées, aucune carte coupée en deux,
+   lexique en colonnes qui remplissent les pages. */
+@page{size:A4;margin:13mm 12mm 15mm}
+@page{@bottom-right{content:counter(page) " / " counter(pages);font:9pt Inter,system-ui,sans-serif;color:#8A8371}}
+
+@media print{
+  html,body{background:#fff!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important;box-shadow:none!important}
+  .topbar,#hgg-dock{display:none!important}
+  .page{max-width:none!important;padding:0!important;margin:0!important}
+  a.autolink{border-bottom:0!important}
+
+  /* en-tête de la fiche */
+  .masthead{padding:0 0 5mm;margin-bottom:5mm;border-bottom-width:2px}
+  .masthead h0{font-size:22pt}
+  .masthead p{font-size:10pt}
+  .introbox{max-width:none;font-size:9.5pt;padding:3mm 4mm}
+  .legend{font-size:8.5pt;margin-top:3mm}
+
+  /* bandeaux de partie : chaque grande partie commence sur une nouvelle page */
+  .partband{font-size:16pt;padding:3mm 5mm;margin:0 0 4mm;border-radius:6px;break-before:page;break-after:avoid}
+  .masthead + .partband{break-before:auto}
+  .partband .sub{font-size:9.5pt}
+  .hdr{font-size:8pt;break-after:avoid}
+  .rule{height:2px;margin-bottom:2mm;break-after:avoid}
+  h1{font-size:15pt;padding:1.5mm 4mm;border-radius:6px;break-after:avoid}
+  .sub2{font-size:10pt;margin-bottom:3mm;break-after:avoid}
+  .wash{padding:0 3mm;break-after:avoid}
+  h2{font-size:12pt;margin:4mm 0 1mm;break-after:avoid}
+
+  /* cartes : jamais coupées */
+  .entry{font-size:10.5pt;line-height:1.4;padding:2.2mm 0;max-width:none;break-inside:avoid}
+  .term{font-size:11pt;padding:0 2mm;margin-bottom:1mm}
+  .entry > .term{font-size:12.5pt;padding:.5mm 3mm;margin-bottom:1.5mm}
+  .sub{margin:1.5mm 0 0 5mm;padding:1mm 0 1mm 3.5mm;break-inside:avoid}
+  .pts li{break-inside:avoid}
+
+  /* lexique : 3 colonnes équilibrées qui s'enchaînent de page en page */
+  #lex-notions,#lex-auteurs,#lex-echelles{margin:0 0 5mm}
+  .biglex,.idxh1biglex{font-size:15pt;margin:0 0 2.5mm;padding-bottom:1mm;border-bottom-width:2px;break-after:avoid}
+  .lexcompact{font-size:8.6pt}
+  .lexcols{column-count:3;column-width:auto;column-gap:7mm;column-fill:balance}
+  .lexletter{font-size:9.5pt;margin:2mm 0 .5mm;break-after:avoid}
+  .lexitem{line-height:1.35;break-inside:avoid}
+  .lexitem .loc{font-size:7.5pt}
+
+  /* index (acteurs, chiffres, espaces) */
+  .idxgrp{font-size:8.5pt;margin:4mm 0 1.5mm;break-after:avoid}
+  .idxgrid{grid-template-columns:1fr 1fr 1fr!important;gap:1mm 5mm;font-size:8.6pt;line-height:1.35}
+  .idxgrid div{padding:.5mm 0;break-inside:avoid}
+
+  /* plan détaillé : version claire, lignes qui reviennent à la ligne */
+  .progtree{background:#fff!important;color:#1C1C1A!important;border:1px solid #D8D2C6;box-shadow:none;
+    font-size:8pt;white-space:pre-wrap;overflow:visible;padding:3mm}
+  .tlabel,.tnode.nd-entry .tlabel{color:#1C1C1A!important}
+  .tconn{color:#9A9284!important}
+}

@@ -136,9 +136,11 @@ const DOCK = (f) => `
   <a class="dl" href="../telechargements/${f.file}" download="${esc(f.file)}" title="Télécharger cette fiche">⬇ Télécharger</a>
 </nav>
 `;
+const PRINT = '\n<!-- mise en page d\'impression ajoutée par le site -->\n<style>\n' + fs.readFileSync(path.join(ROOT, 'outils', 'assets', 'impression.css'), 'utf8') + '</style>\n';
+const withPrint = (h) => (h.includes('</head>') ? h.replace('</head>', PRINT + '</head>') : PRINT + h);
 for (const f of fiches) {
-  fs.copyFileSync(path.join(COURS, f.file), path.join(OUT, 'telechargements', f.file));
-  let h = f.html;
+  fs.writeFileSync(path.join(OUT, 'telechargements', f.file), withPrint(f.html));
+  let h = withPrint(f.html);
   if (!/name="viewport"/i.test(h)) h = h.replace(/<meta charset="utf-8">/i, '$&\n<meta name="viewport" content="width=device-width, initial-scale=1">');
   h = h.includes('</body>') ? h.replace('</body>', DOCK(f) + '</body>') : h + DOCK(f);
   fs.writeFileSync(path.join(OUT, 'cours', f.file), h);
