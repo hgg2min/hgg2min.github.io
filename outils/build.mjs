@@ -135,7 +135,7 @@ const DOCK = (f) => `
 #hgg-dock a.dl + a.dl{margin-left:-2px}
 #hgg-dock a.dl:hover{background:#F7D978}
 @media print{#hgg-dock{display:none}}
-@media(max-width:600px){.term,.lexitem,.lexitem a,.lexitem span{white-space:normal!important;overflow-wrap:anywhere}body{padding-bottom:70px}}
+@media(max-width:640px){#hgg-dock{font-size:12px;padding:5px}#hgg-dock a{padding:8px 9px}}
 @media(max-width:560px){#hgg-dock{left:12px;right:12px;bottom:12px;justify-content:space-between}#hgg-dock a{padding:9px 10px}}
 </style>
 <nav id="hgg-dock" aria-label="Navigation du site">
@@ -145,16 +145,16 @@ const DOCK = (f) => `
   <a class="dl" href="../telechargements/${f.file}" download="${esc(f.file)}" title="Télécharger la fiche en HTML (interactive, s'ouvre dans le navigateur)">⬇ HTML</a>
 </nav>
 `;
-const PRINT = '\n<!-- mise en page d\'impression ajoutée par le site -->\n<style>\n' + fs.readFileSync(path.join(ROOT, 'outils', 'assets', 'impression.css'), 'utf8') + '</style>\n';
+const PRINT = '\n<!-- affichage téléphone et mise en page d\'impression ajoutés par le site -->\n<style>\n' + fs.readFileSync(path.join(ROOT, 'outils', 'assets', 'telephone.css'), 'utf8') + fs.readFileSync(path.join(ROOT, 'outils', 'assets', 'impression.css'), 'utf8') + '</style>\n';
 const PRINT_JS = '\n<script>\n' + fs.readFileSync(path.join(ROOT, 'outils', 'assets', 'impression.js'), 'utf8') + '</script>\n';
 const withPrint = (h) => {
+  if (!/name="viewport"/i.test(h)) h = h.replace(/<meta charset="utf-8">/i, '$&\n<meta name="viewport" content="width=device-width, initial-scale=1">');
   h = h.includes('</head>') ? h.replace('</head>', PRINT + '</head>') : PRINT + h;
   return h.includes('</body>') ? h.replace('</body>', PRINT_JS + '</body>') : h + PRINT_JS;
 };
 for (const f of fiches) {
   fs.writeFileSync(path.join(OUT, 'telechargements', f.file), withPrint(f.html));
   let h = withPrint(f.html);
-  if (!/name="viewport"/i.test(h)) h = h.replace(/<meta charset="utf-8">/i, '$&\n<meta name="viewport" content="width=device-width, initial-scale=1">');
   h = h.includes('</body>') ? h.replace('</body>', DOCK(f) + '</body>') : h + DOCK(f);
   fs.writeFileSync(path.join(OUT, 'cours', f.file), h);
 }
