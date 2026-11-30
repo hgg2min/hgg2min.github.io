@@ -137,7 +137,11 @@ const DOCK = (f) => `
 </nav>
 `;
 const PRINT = '\n<!-- mise en page d\'impression ajoutée par le site -->\n<style>\n' + fs.readFileSync(path.join(ROOT, 'outils', 'assets', 'impression.css'), 'utf8') + '</style>\n';
-const withPrint = (h) => (h.includes('</head>') ? h.replace('</head>', PRINT + '</head>') : PRINT + h);
+const PRINT_JS = '\n<script>\n' + fs.readFileSync(path.join(ROOT, 'outils', 'assets', 'impression.js'), 'utf8') + '</script>\n';
+const withPrint = (h) => {
+  h = h.includes('</head>') ? h.replace('</head>', PRINT + '</head>') : PRINT + h;
+  return h.includes('</body>') ? h.replace('</body>', PRINT_JS + '</body>') : h + PRINT_JS;
+};
 for (const f of fiches) {
   fs.writeFileSync(path.join(OUT, 'telechargements', f.file), withPrint(f.html));
   let h = withPrint(f.html);

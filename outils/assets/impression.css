@@ -38,6 +38,10 @@
   .wash{padding:0 3mm;break-after:avoid}
   h2{font-size:12pt;margin:4mm 0 1mm;break-after:avoid}
 
+  /* titres toujours collés à leur première carte */
+  .hgg-keep{break-inside:avoid}
+  .hgg-keep > .partband{margin-top:4mm}
+
   /* cartes : jamais coupées */
   .entry{font-size:9.8pt;line-height:1.3;padding:1.3mm 0;max-width:none;break-inside:avoid}
   .term{font-size:11pt;padding:0 2mm;margin-bottom:1mm}
