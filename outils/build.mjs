@@ -1,6 +1,6 @@
-// Construit le site à partir des fiches du dossier « cours/ » et de « programme.json ».
+// Construit le site à partir des fiches du dossier « cours/ », de « programme.json » et de « essentiels.json ».
 // Usage : node outils/build.mjs   → génère le dossier « _site/ »
-// Aucune dépendance : seulement Node.js.
+// Les PDF demandent en plus Playwright (Chromium) et pdftotext ; sans eux, le reste du site est construit quand même.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -35,7 +35,6 @@ const text = (html) => decode(html.replace(/<[^>]+>/g, '')).replace(/[‑]/g, '-
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
   .replace(/[«»"“”()]/g, '').replace(/[’']/g, "'").replace(/\s+/g, ' ').trim();
-const slug = (s) => norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 // ---------- lecture des fiches ----------
 const FICHE_RE = /^M(\d+)-T(\d+)-C(\d+)-([a-z0-9-]+)\.html$/i;
@@ -146,7 +145,7 @@ for (const f of fiches) {
       }
     }
     if (!e.o.some((o) => o.f === f.file && o.a === l.ancre)) {
-      e.o.push({ f: f.file, a: l.ancre, l: l.loc, m: f.mod, n: `M${f.mod}·T${f.th}·${f.ch}`, ti: f.titre });
+      e.o.push({ f: f.file, a: l.ancre, l: l.loc, n: `M${f.mod}·T${f.th}·${f.ch}`, ti: f.titre });
     }
   }
 }
@@ -154,56 +153,40 @@ const lexique = [...lexMap.values()].sort((a, b) => norm(a.t).localeCompare(norm
 
 // ---------- écriture ----------
 fs.rmSync(OUT, { recursive: true, force: true });
-for (const d of ['', 'cours', 'telechargements', 'assets']) fs.mkdirSync(path.join(OUT, d), { recursive: true });
-for (const a of fs.readdirSync(path.join(ROOT, 'outils', 'assets'))) fs.copyFileSync(path.join(ROOT, 'outils', 'assets', a), path.join(OUT, 'assets', a));
+for (const d of ['cours', 'telechargements', 'assets']) fs.mkdirSync(path.join(OUT, d), { recursive: true });
+const ASSETS = path.join(ROOT, 'outils', 'assets');
+const asset = (name) => fs.readFileSync(path.join(ASSETS, name), 'utf8');
+fs.copyFileSync(path.join(ASSETS, 'site.css'), path.join(OUT, 'assets', 'site.css'));
 
 const site = programme.site;
 // Numéro de version de la feuille de style : force les navigateurs à recharger la nouvelle version
-const CSS_V = createHash('sha1').update(fs.readFileSync(path.join(ROOT, 'outils', 'assets', 'site.css'))).digest('hex').slice(0, 8);
+const CSS_V = createHash('sha1').update(asset('site.css')).digest('hex').slice(0, 8);
 const tpl = (name, vars) => fs.readFileSync(path.join(TPL, name), 'utf8')
   .replace(/\{\{(\w+)\}\}/g, (_, k) => vars[k] ?? '')
   .replace('href="assets/site.css"', `href="assets/site.css?v=${CSS_V}"`);
 
-// Fiches : copie d'origine (téléchargement) + version « lecture » avec la barre du site
-const LECTURE_CSS = fs.readFileSync(path.join(ROOT, 'outils', 'assets', 'lecture.css'), 'utf8');
-const LECTURE_JS = fs.readFileSync(path.join(ROOT, 'outils', 'assets', 'lecture.js'), 'utf8');
-const DOCK = (f) => `
-<!-- ajouté par le site -->
-<style>
-${LECTURE_CSS}
-#hgg-dock{position:fixed;right:16px;bottom:16px;z-index:9999;display:flex;gap:6px;padding:6px;
-  background:#1C1C1A;border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.25);font:600 13px/1 system-ui,sans-serif}
-#hgg-dock a{color:#fff;text-decoration:none;padding:9px 13px;border-radius:999px;white-space:nowrap;border:0}
-#hgg-dock a:hover{background:rgba(255,255,255,.16)}
-#hgg-dock a.dl{background:#F2C94C;color:#1C1C1A}
-#hgg-dock a.dl + a.dl{margin-left:-2px}
-#hgg-dock a.dl:hover{background:#F7D978}
-@media print{#hgg-dock{display:none}}
-@media(max-width:640px){#hgg-dock{font-size:12px;padding:5px}#hgg-dock a{padding:8px 9px}}
-@media(max-width:560px){#hgg-dock{left:12px;right:12px;bottom:12px;justify-content:space-between}#hgg-dock a{padding:9px 10px}}
-</style>
+// Fiches : version « téléchargement » (fiche d'origine + affichage téléphone + mise en page d'impression)
+// et version « lecture en ligne » (la même + barres de navigation, fiches des noms, essentiels)
+const PRINT_CSS = `\n<style>\n${asset('telephone.css')}${asset('impression.css')}</style>\n`;
+const PRINT_JS = `\n<script>\n${asset('impression.js')}</script>\n`;
+const withPrint = (h) => {
+  if (!/name="viewport"/i.test(h)) h = h.replace(/<meta charset="utf-8">/i, '$&\n<meta name="viewport" content="width=device-width, initial-scale=1">');
+  return h.replace('</head>', PRINT_CSS + '</head>').replace('</body>', PRINT_JS + '</body>');
+};
+const READ = `<style>\n${asset('lecture.css')}</style>\n<script>\n${asset('lecture.js')}</script>\n`;
+const dock = (f) => `
 <nav id="hgg-dock" aria-label="Navigation du site" data-ess="${f.essCount ? `../essentiel.html#f-${f.slug}` : ''}">
   <a href="../index.html#m${f.mod}" title="Retour à l'accueil">← Accueil</a>
   <a href="../lexique.html" title="Lexique de toutes les fiches">Lexique général</a>
-  ${HAS_PDF ? `<a class="dl" href="../telechargements/${pdfName(f.file)}" download="${esc(pdfName(f.file))}" title="Télécharger la fiche en PDF (prête à imprimer)">⬇ PDF</a>` : ''}
-  <a class="dl" href="../telechargements/${f.file}" download="${esc(f.file)}" title="Télécharger la fiche en HTML (interactive, s'ouvre dans le navigateur)">⬇ HTML</a>
+  ${HAS_PDF ? `<a class="dl" href="../telechargements/${pdfName(f.file)}" download title="Télécharger la fiche en PDF (prête à imprimer)">⬇ PDF</a>` : ''}
+  <a class="dl" href="../telechargements/${f.file}" download title="Télécharger la fiche en HTML (interactive, s'ouvre dans le navigateur)">⬇ HTML</a>
 </nav>
 <script>window.HGG_ESS = ${JSON.stringify([...f.essIds])};</script>
-<script>
-${LECTURE_JS}</script>
-`;
-const PRINT = '\n<!-- affichage téléphone et mise en page d\'impression ajoutés par le site -->\n<style>\n' + fs.readFileSync(path.join(ROOT, 'outils', 'assets', 'telephone.css'), 'utf8') + fs.readFileSync(path.join(ROOT, 'outils', 'assets', 'impression.css'), 'utf8') + '</style>\n';
-const PRINT_JS = '\n<script>\n' + fs.readFileSync(path.join(ROOT, 'outils', 'assets', 'impression.js'), 'utf8') + '</script>\n';
-const withPrint = (h) => {
-  if (!/name="viewport"/i.test(h)) h = h.replace(/<meta charset="utf-8">/i, '$&\n<meta name="viewport" content="width=device-width, initial-scale=1">');
-  h = h.includes('</head>') ? h.replace('</head>', PRINT + '</head>') : PRINT + h;
-  return h.includes('</body>') ? h.replace('</body>', PRINT_JS + '</body>') : h + PRINT_JS;
-};
+${READ}`;
 for (const f of fiches) {
-  fs.writeFileSync(path.join(OUT, 'telechargements', f.file), withPrint(f.html));
-  let h = withPrint(f.html);
-  h = h.includes('</body>') ? h.replace('</body>', DOCK(f) + '</body>') : h + DOCK(f);
-  fs.writeFileSync(path.join(OUT, 'cours', f.file), h);
+  const h = withPrint(f.html);
+  fs.writeFileSync(path.join(OUT, 'telechargements', f.file), h);
+  fs.writeFileSync(path.join(OUT, 'cours', f.file), h.replace('</body>', dock(f) + '</body>'));
 }
 
 // Accueil
@@ -326,7 +309,6 @@ fs.writeFileSync(path.join(OUT, 'verification.html'), tpl('verification.html', {
   IGNORES: bad ? `<div class="alert"><h2>⚠ Fichiers ignorés</h2><ul>${bad}</ul><p>Renomme-les selon le modèle pour qu'ils apparaissent sur le site.</p></div>` : '<p class="ok">✓ Tous les fichiers du dossier « cours » sont bien reconnus.</p>',
   DATE: new Date().toLocaleString('fr-FR', { timeZone: 'Europe/Paris' }),
 }));
-fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 
 // PDF de chaque fiche, avec la mise en page d'impression.
 // Le lexique et l'index du PDF indiquent le numéro de page de chaque entrée :
@@ -344,7 +326,6 @@ const placeMarkers = (ids) => {
   ids.forEach((id, k) => {
     const el = document.getElementById(id);
     const m = document.createElement('span');
-    m.className = 'hgg-mark';
     m.textContent = ` QQ${k}QQ `;
     m.style.cssText = 'font-size:6px;color:#fff;letter-spacing:0;';
     el.insertBefore(m, el.firstChild);

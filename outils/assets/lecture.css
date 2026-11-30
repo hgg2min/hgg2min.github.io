@@ -1,18 +1,34 @@
-/* Lecture en ligne : fiches des noms + barre du haut qui suit la lecture */
+/* Lecture en ligne : barre de navigation du bas, barre du haut, frise, badges, fiches des noms */
+
+/* ---- barre du bas : accueil, lexique, téléchargements ---- */
+#hgg-dock{position:fixed;right:16px;bottom:16px;z-index:9999;display:flex;gap:6px;padding:6px;
+  background:#1C1C1A;border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.25);font:600 13px/1 system-ui,sans-serif}
+#hgg-dock a{color:#fff;text-decoration:none;padding:9px 13px;border-radius:999px;white-space:nowrap}
+#hgg-dock a:hover{background:rgba(255,255,255,.16)}
+#hgg-dock a.dl{background:#F2C94C;color:#1C1C1A}
+#hgg-dock a.dl:hover{background:#F7D978}
 
 /* ---- barre du haut ---- */
 .topbar a{transition:background .25s,color .25s}
 .topbar a.hgg-on{background:var(--hgg-on)!important;color:#fff!important;opacity:1!important;font-weight:700;border-bottom-color:transparent!important;
   box-shadow:0 0 0 2px rgba(255,255,255,.18)}
 .topbar a.hgg-bump{animation:hgg-bump .4s ease}
-@keyframes hgg-bump{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes hgg-bump{40%{transform:scale(1.18)}}
 .hgg-cur{display:none;flex:1 1 0;min-width:140px;justify-content:flex-end;margin-left:auto;padding-left:14px;align-items:center;gap:8px;white-space:nowrap;font-size:12.5px}
 .hgg-cur i{flex:none;width:9px;height:9px;border-radius:50%;transition:background .3s}
 .hgg-cur .ti{overflow:hidden;text-overflow:ellipsis;opacity:.85}
 .hgg-cur .pc{flex:none;font-weight:700;font-size:11.5px;background:rgba(255,255,255,.14);padding:2px 8px;border-radius:999px;font-variant-numeric:tabular-nums}
 @media screen and (min-width:1100px){.hgg-cur{display:flex}}
 
-/* frise de progression colorée par partie */
+/* icônes Accueil, Lexique général et Essentiels, toujours visibles à gauche */
+.hgg-home{display:inline-flex;gap:2px;flex:none;position:sticky;left:0;z-index:2;background:#1C1C1A;padding-right:8px;margin-right:4px;
+  border-right:1px solid rgba(255,255,255,.18)}
+.topbar .hgg-home a{display:inline-flex;align-items:center;justify-content:center;width:30px;height:28px;padding:0;border:0!important;opacity:.85;border-radius:7px}
+.topbar .hgg-home a:hover{opacity:1;background:rgba(255,255,255,.16)}
+.hgg-home svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hgg-home .ess svg{stroke:#FFD84D}
+
+/* frise de progression colorée par partie, sous la barre */
 #hgg-prog{position:fixed;left:0;right:0;top:var(--hgg-bar-h,40px);height:5px;z-index:51;pointer-events:none}
 #hgg-prog .trk,#hgg-prog .fill{position:absolute;inset:0}
 #hgg-prog span{position:absolute;top:0;bottom:0;border-left:2px solid #FAF9F6}
@@ -21,37 +37,18 @@
 #hgg-prog .dot{position:absolute;top:-4px;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;border:2px solid #fff;
   box-shadow:0 1px 4px rgba(0,0,0,.35);transition:background .3s}
 
-/* icônes Accueil et Lexique général, toujours visibles à gauche */
-.hgg-home{display:inline-flex;gap:2px;flex:none;position:sticky;left:0;z-index:2;background:#1C1C1A;padding-right:8px;margin-right:4px;
-  border-right:1px solid rgba(255,255,255,.18)}
-.topbar .hgg-home a{display:inline-flex;align-items:center;justify-content:center;width:30px;height:28px;padding:0;border:0!important;opacity:.85;border-radius:7px}
-.topbar .hgg-home a:hover{opacity:1;background:rgba(255,255,255,.16)}
-.hgg-home svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-@media screen and (max-width:640px){.topbar{padding-left:0!important}.hgg-home{padding-left:8px}.topbar .hgg-home a{width:28px;height:26px}.hgg-home svg{width:17px;height:17px}}
-
-/* pendant le zoom à deux doigts */
-.hgg-zoomed{position:fixed!important;top:0!important;left:0!important;right:auto!important;bottom:auto!important;transform-origin:0 0!important;will-change:transform}
-
-@media (prefers-reduced-motion:reduce){.topbar a.hgg-bump{animation:none}}
-
-/* ---- essentiels ---- */
+/* ---- badge « Essentiel » ---- */
 .hgg-star{display:inline-block;vertical-align:middle;margin-left:8px;font:700 12px/1 Inter,system-ui,sans-serif;color:#1C1C1A!important;background:#FFE58A;
-  border:1px solid #E0A800;padding:4px 8px;border-radius:999px;text-decoration:none!important;border-bottom:1px solid #E0A800!important}
+  border:1px solid #E0A800!important;padding:4px 8px;border-radius:999px;text-decoration:none!important}
 .hgg-star:hover{background:#FFD84D}
-.hgg-home a[title^="Les essentiels"] svg{stroke:#FFD84D}
-@media screen and (max-width:640px){.hgg-star{font-size:10.5px;padding:3px 6px;margin-left:5px}}
-@media print{.hgg-star{display:none}}
 
-/* ---- noms cliquables ---- */
-a.autolink,a.hgg-name{cursor:pointer}
-a.hgg-name{text-decoration:none}
-
-/* ---- fenêtre d'un nom ---- */
+/* ---- fiche d'un nom ---- */
+a.autolink{cursor:pointer}
 #hgg-pop{position:fixed;z-index:10000;width:min(360px,calc(100vw - 24px));background:#fff;color:#1C1C1A;
-  border:1px solid #E4E0D8;border-radius:12px;box-shadow:0 12px 36px rgba(0,0,0,.18);
-  font:14px/1.5 Inter,system-ui,sans-serif;padding:14px 16px 12px;border-top:5px solid var(--hgg-c,#1E7A4C)}
+  border:1px solid #E4E0D8;border-top:5px solid var(--hgg-c);border-radius:12px;box-shadow:0 12px 36px rgba(0,0,0,.18);
+  font:14px/1.5 Inter,system-ui,sans-serif;padding:14px 16px 12px}
 #hgg-pop[hidden]{display:none}
-#hgg-pop .k{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--hgg-c,#1E7A4C);margin:0 0 2px}
+#hgg-pop .k{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--hgg-c);margin:0 0 2px}
 #hgg-pop .n{font-size:18px;font-weight:800;margin:0 26px 6px 0;line-height:1.25}
 #hgg-pop .d{margin:0 0 10px;color:#3A362E}
 #hgg-pop .acts{display:flex;gap:8px;flex-wrap:wrap}
@@ -60,10 +57,22 @@ a.hgg-name{text-decoration:none}
 #hgg-pop .x{position:absolute;top:8px;right:8px;width:30px;height:30px;border:0;background:none;font-size:20px;line-height:1;cursor:pointer;color:#6B6456;border-radius:6px}
 #hgg-pop .x:hover{background:#F1EFE9}
 
-/* sur téléphone : panneau en bas de l'écran */
+/* ---- pendant le zoom à deux doigts (positionné par le script) ---- */
+.hgg-zoomed{position:fixed!important;top:0!important;left:0!important;right:auto!important;bottom:auto!important;transform-origin:0 0!important;will-change:transform}
+
+/* ---- téléphone ---- */
 @media screen and (max-width:640px){
+  #hgg-dock{left:12px;right:12px;bottom:12px;justify-content:space-between;padding:5px;font-size:12px}
+  #hgg-dock a{padding:8px 9px}
+  .topbar{padding-left:0!important}
+  .hgg-home{padding-left:8px}
+  .topbar .hgg-home a{width:28px;height:26px}
+  .hgg-home svg{width:17px;height:17px}
+  .hgg-star{font-size:10.5px;padding:3px 6px;margin-left:5px}
   #hgg-pop{left:8px;right:8px;top:auto;bottom:8px;width:auto;font-size:13.5px;border-radius:14px;
     padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px))}
   #hgg-pop .n{font-size:17px}
 }
-@media print{#hgg-pop,.hgg-cur,#hgg-prog{display:none!important}}
+
+@media (prefers-reduced-motion:reduce){.topbar a.hgg-bump{animation:none}}
+@media print{#hgg-dock,#hgg-pop,#hgg-prog,.hgg-cur,.hgg-star{display:none!important}}
