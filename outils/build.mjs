@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
+import { createHash } from 'node:crypto';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const COURS = path.join(ROOT, 'cours');
@@ -121,7 +122,11 @@ for (const d of ['', 'cours', 'telechargements', 'assets']) fs.mkdirSync(path.jo
 for (const a of fs.readdirSync(path.join(ROOT, 'outils', 'assets'))) fs.copyFileSync(path.join(ROOT, 'outils', 'assets', a), path.join(OUT, 'assets', a));
 
 const site = programme.site;
-const tpl = (name, vars) => fs.readFileSync(path.join(TPL, name), 'utf8').replace(/\{\{(\w+)\}\}/g, (_, k) => vars[k] ?? '');
+// Numéro de version de la feuille de style : force les navigateurs à recharger la nouvelle version
+const CSS_V = createHash('sha1').update(fs.readFileSync(path.join(ROOT, 'outils', 'assets', 'site.css'))).digest('hex').slice(0, 8);
+const tpl = (name, vars) => fs.readFileSync(path.join(TPL, name), 'utf8')
+  .replace(/\{\{(\w+)\}\}/g, (_, k) => vars[k] ?? '')
+  .replace('href="assets/site.css"', `href="assets/site.css?v=${CSS_V}"`);
 
 // Fiches : copie d'origine (téléchargement) + version « lecture » avec la barre du site
 const LECTURE_CSS = fs.readFileSync(path.join(ROOT, 'outils', 'assets', 'lecture.css'), 'utf8');
