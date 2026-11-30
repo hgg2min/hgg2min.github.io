@@ -118,6 +118,19 @@
     return { a: a, t: document.getElementById(a.getAttribute('href').slice(1)), color: color };
   }).filter(function (it) { return it.t; });
 
+  // icônes Accueil et Lexique général en haut à gauche (mêmes liens que la barre du bas)
+  var dockLinks = document.querySelectorAll('#hgg-dock a');
+  if (dockLinks.length >= 2) {
+    var home = document.createElement('span');
+    home.className = 'hgg-home';
+    home.innerHTML =
+      '<a href="' + esc(dockLinks[0].getAttribute('href')) + '" title="Accueil du site" aria-label="Accueil du site">' +
+        '<svg viewBox="0 0 24 24"><path d="M3 11.2 12 4l9 7.2"/><path d="M5.5 9.6V20h4.8v-5.6h3.4V20h4.8V9.6"/></svg></a>' +
+      '<a href="' + esc(dockLinks[1].getAttribute('href')) + '" title="Lexique général" aria-label="Lexique général">' +
+        '<svg viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/><path d="M6.5 8h2.5M6.5 11h2.5M15 8h2.5M15 11h2.5"/></svg></a>';
+    bar.insertBefore(home, bar.firstChild);
+  }
+
   // titre de la partie en cours + pourcentage (grand écran)
   var cur = document.createElement('span');
   cur.className = 'hgg-cur';
@@ -127,9 +140,7 @@
   // frise de progression colorée par partie, sous la barre
   var prog = document.createElement('div');
   prog.id = 'hgg-prog';
-  prog.innerHTML = '<div class="trk"></div><div class="fill"></div><div class="globe"><svg viewBox="-12 -12 24 24" aria-hidden="true"><circle class="sea" r="10.5"/><g class="mer"></g>' +
-    '<ellipse class="par" rx="10.5" ry="3.6" cy="-5.2"/><line class="par" x1="-10.5" x2="10.5"/><ellipse class="par" rx="10.5" ry="3.6" cy="5.2"/>' +
-    '<circle class="rim" r="10.5"/></svg></div>';
+  prog.innerHTML = '<div class="trk"></div><div class="fill"></div><div class="dot"></div>';
   document.body.appendChild(prog);
 
   function docH() { return Math.max(1, document.documentElement.scrollHeight - window.innerHeight); }
@@ -153,16 +164,9 @@
     items.forEach(function (it, k) { if (it.t.getBoundingClientRect().top <= y) i = k; });
     var p = Math.min(100, Math.max(0, window.scrollY / docH() * 100));
     prog.querySelector('.fill').style.clipPath = 'inset(0 ' + (100 - p) + '% 0 0)';
-    // le globe avance sur la frise et tourne sur lui-même au fil de la lecture
-    var g = prog.querySelector('.globe');
-    g.style.left = p + '%';
-    g.style.setProperty('--sea', i >= 0 ? items[i].color : '#8A8371');
-    var turn = p / 100 * Math.PI * 6, mer = '';
-    for (var m = 0; m < 4; m++) {
-      var rx = Math.abs(Math.cos(turn + m * Math.PI / 4)) * 10.5;
-      mer += '<ellipse rx="' + rx.toFixed(2) + '" ry="10.5"/>';
-    }
-    g.querySelector('.mer').innerHTML = mer;
+    var dot = prog.querySelector('.dot');
+    dot.style.left = p + '%';
+    dot.style.background = i >= 0 ? items[i].color : '#8A8371';
     cur.querySelector('.pc').textContent = Math.round(p) + ' %';
     if (i === last) return;
     last = i;
