@@ -54,6 +54,7 @@
     pop.hidden = false;
     opener = anchor;
     place();
+    if (window.hggZoomSync) window.hggZoomSync();
     pop.querySelector('.x').focus({ preventScroll: true });
     return true;
   }
@@ -141,4 +142,66 @@
   }, { passive: true });
   window.addEventListener('resize', update);
   update();
+})();
+
+// ---------- zoom à deux doigts : la barre du haut et la barre de téléchargement restent en place ----------
+(function () {
+  var vv = window.visualViewport;
+  if (!vv) return;
+  var bar = document.querySelector('.topbar');
+  var dock = document.getElementById('hgg-dock');
+  var spacer = document.createElement('div');
+  var zoomed = false;
+
+  function reset() {
+    [bar, dock, document.getElementById('hgg-pop')].forEach(function (el) {
+      if (!el) return;
+      el.style.position = el.style.top = el.style.left = el.style.right = el.style.bottom = '';
+      el.style.width = el.style.transform = el.style.transformOrigin = '';
+    });
+    if (spacer.parentNode) spacer.parentNode.removeChild(spacer);
+    zoomed = false;
+  }
+
+  function sync() {
+    var s = vv.scale;
+    if (s <= 1.02) { if (zoomed) reset(); return; }
+    var W = document.documentElement.clientWidth;
+    var k = 1 / s;
+    if (bar) {
+      if (!zoomed) {
+        spacer.style.height = bar.offsetHeight + 'px';
+        bar.parentNode.insertBefore(spacer, bar);
+      }
+      bar.style.position = 'fixed';
+      bar.style.top = '0'; bar.style.left = '0'; bar.style.right = 'auto'; bar.style.bottom = 'auto';
+      bar.style.width = W + 'px';
+      bar.style.transformOrigin = '0 0';
+      bar.style.transform = 'translate(' + vv.offsetLeft + 'px,' + vv.offsetTop + 'px) scale(' + k + ')';
+    }
+    if (dock) {
+      var phone = W <= 640;
+      dock.style.top = '0'; dock.style.left = '0'; dock.style.right = 'auto'; dock.style.bottom = 'auto';
+      dock.style.width = phone ? (W - 24) + 'px' : '';
+      dock.style.transformOrigin = '0 0';
+      var w = dock.offsetWidth * k, h = dock.offsetHeight * k, m = (phone ? 12 : 16) * k;
+      var x = phone ? vv.offsetLeft + m : vv.offsetLeft + vv.width - w - m;
+      var y = vv.offsetTop + vv.height - h - m;
+      dock.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + k + ')';
+    }
+    var pop = document.getElementById('hgg-pop');
+    if (pop && !pop.hidden && W <= 640) {
+      pop.style.top = '0'; pop.style.left = '0'; pop.style.right = 'auto'; pop.style.bottom = 'auto';
+      pop.style.width = (W - 16) + 'px';
+      pop.style.transformOrigin = '0 0';
+      var ph = pop.offsetHeight * k;
+      pop.style.transform = 'translate(' + (vv.offsetLeft + 8 * k) + 'px,' + (vv.offsetTop + vv.height - ph - 8 * k) + 'px) scale(' + k + ')';
+    }
+    zoomed = true;
+  }
+  window.hggZoomSync = sync;
+
+  vv.addEventListener('resize', sync);
+  vv.addEventListener('scroll', sync);
+  window.addEventListener('scroll', sync, { passive: true });
 })();

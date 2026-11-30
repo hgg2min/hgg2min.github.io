@@ -26,7 +26,7 @@ a.hgg-name{text-decoration:none}
 
 /* sur téléphone : panneau en bas de l'écran */
 @media screen and (max-width:640px){
-  #hgg-pop{left:8px!important;right:8px;top:auto!important;bottom:8px;width:auto;font-size:13.5px;border-radius:14px;
+  #hgg-pop{left:8px;right:8px;top:auto;bottom:8px;width:auto;font-size:13.5px;border-radius:14px;
     padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px))}
   #hgg-pop .n{font-size:17px}
 }
