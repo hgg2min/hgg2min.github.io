@@ -4,12 +4,19 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createRequire } from 'node:module';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const COURS = path.join(ROOT, 'cours');
 const OUT = path.join(ROOT, '_site');
 const TPL = path.join(ROOT, 'outils', 'gabarits');
+
+// Générateur de PDF (navigateur Chromium via Playwright) : facultatif en local, toujours présent en ligne
+let playwright = null;
+try { playwright = createRequire(import.meta.url)('playwright'); } catch { console.warn('⚠ Playwright absent : les PDF ne seront pas générés.'); }
+const HAS_PDF = !!playwright;
+const pdfName = (file) => file.replace(/\.html$/i, '.pdf');
 
 const programme = JSON.parse(fs.readFileSync(path.join(ROOT, 'programme.json'), 'utf8'));
 
@@ -125,6 +132,7 @@ const DOCK = (f) => `
 #hgg-dock a{color:#fff;text-decoration:none;padding:9px 13px;border-radius:999px;white-space:nowrap;border:0}
 #hgg-dock a:hover{background:rgba(255,255,255,.16)}
 #hgg-dock a.dl{background:#F2C94C;color:#1C1C1A}
+#hgg-dock a.dl + a.dl{margin-left:-2px}
 #hgg-dock a.dl:hover{background:#F7D978}
 @media print{#hgg-dock{display:none}}
 @media(max-width:600px){.term,.lexitem,.lexitem a,.lexitem span{white-space:normal!important;overflow-wrap:anywhere}body{padding-bottom:70px}}
@@ -133,7 +141,8 @@ const DOCK = (f) => `
 <nav id="hgg-dock" aria-label="Navigation du site">
   <a href="../index.html#m${f.mod}" title="Retour à l'accueil">← Accueil</a>
   <a href="../lexique.html" title="Lexique de toutes les fiches">Lexique général</a>
-  <a class="dl" href="../telechargements/${f.file}" download="${esc(f.file)}" title="Télécharger cette fiche">⬇ Télécharger</a>
+  ${HAS_PDF ? `<a class="dl" href="../telechargements/${pdfName(f.file)}" download="${esc(pdfName(f.file))}" title="Télécharger la fiche en PDF (prête à imprimer)">⬇ PDF</a>` : ''}
+  <a class="dl" href="../telechargements/${f.file}" download="${esc(f.file)}" title="Télécharger la fiche en HTML (interactive, s'ouvre dans le navigateur)">⬇ HTML</a>
 </nav>
 `;
 const PRINT = '\n<!-- mise en page d\'impression ajoutée par le site -->\n<style>\n' + fs.readFileSync(path.join(ROOT, 'outils', 'assets', 'impression.css'), 'utf8') + '</style>\n';
@@ -174,7 +183,8 @@ for (const mod of programme.modules) {
           <p class="stats">${f.nbCartes} cartes · ${lexCount(f)} termes au lexique</p>
           <div class="actions">
             <a class="btn primary" href="cours/${f.file}">Lire</a>
-            <a class="btn" href="telechargements/${f.file}" download>⬇ Télécharger</a>
+            ${HAS_PDF ? `<a class="btn" href="telechargements/${pdfName(f.file)}" download title="Prête à imprimer">⬇ PDF</a>` : ''}
+            <a class="btn" href="telechargements/${f.file}" download title="Interactive, s'ouvre dans le navigateur">⬇ HTML</a>
           </div>
         </article>`;
       } else {
@@ -239,6 +249,19 @@ fs.writeFileSync(path.join(OUT, 'verification.html'), tpl('verification.html', {
   DATE: new Date().toLocaleString('fr-FR', { timeZone: 'Europe/Paris' }),
 }));
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
+
+// PDF de chaque fiche, avec la mise en page d'impression
+if (HAS_PDF) {
+  const browser = await playwright.chromium.launch();
+  const page = await browser.newPage();
+  for (const f of fiches) {
+    await page.goto(pathToFileURL(path.join(OUT, 'telechargements', f.file)).href, { waitUntil: 'networkidle' });
+    await page.evaluate(() => document.fonts.ready);
+    await page.pdf({ path: path.join(OUT, 'telechargements', pdfName(f.file)), preferCSSPageSize: true, printBackground: true });
+  }
+  await browser.close();
+  console.log(`✓ ${fiches.length} PDF généré(s)`);
+}
 
 console.log(`✓ ${fiches.length} fiche(s), ${lexique.length} entrées de lexique → _site/`);
 for (const i of ignores) console.warn(`⚠ Ignoré : ${i.file} — ${i.raison}`);

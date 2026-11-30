@@ -18,7 +18,8 @@ Tu n'as jamais besoin de toucher au code. Tout se fait depuis le site de GitHub,
 2. Va sur la page de ton dépôt GitHub, ouvre le dossier **`cours`**.
 3. Clique sur **Add file → Upload files** (en haut à droite).
 4. **Glisse ton fichier** dans la zone, puis clique sur le bouton vert **Commit changes** en bas.
-5. Attends **1 à 2 minutes** : le site se met à jour tout seul. La fiche apparaît sur l'accueil, et son lexique rejoint le lexique général.
+5. Attends **2 à 3 minutes** : le site se met à jour tout seul. La fiche apparaît sur l'accueil, son lexique rejoint le lexique général,
+   et sa **version PDF** (prête à imprimer) est créée automatiquement. Tu n'as jamais besoin de faire le PDF toi-même.
 
 ## Remplacer une fiche (après l'avoir améliorée)
 
