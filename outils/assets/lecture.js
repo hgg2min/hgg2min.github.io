@@ -128,8 +128,28 @@
         '<svg viewBox="0 0 24 24"><path d="M3 11.2 12 4l9 7.2"/><path d="M5.5 9.6V20h4.8v-5.6h3.4V20h4.8V9.6"/></svg></a>' +
       '<a href="' + esc(dockLinks[1].getAttribute('href')) + '" title="Lexique général" aria-label="Lexique général">' +
         '<svg viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/><path d="M6.5 8h2.5M6.5 11h2.5M15 8h2.5M15 11h2.5"/></svg></a>';
+    var essUrl = document.getElementById('hgg-dock').getAttribute('data-ess');
+    if (essUrl) {
+      home.insertAdjacentHTML('beforeend', '<a href="' + esc(essUrl) + '" title="Les essentiels du chapitre" aria-label="Les essentiels du chapitre">' +
+        '<svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></a>');
+    }
     bar.insertBefore(home, bar.firstChild);
   }
+
+  // étoile sur les cartes et les portraits qui font partie des essentiels
+  (window.HGG_ESS || []).forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.classList.add('hgg-ess');
+    var b = document.createElement('a');
+    b.className = 'hgg-star';
+    b.href = essUrlOf();
+    b.title = 'Un des essentiels du chapitre';
+    b.textContent = '★ Essentiel';
+    var term = el.querySelector(':scope > .term') || el.querySelector(':scope > a');
+    if (term) term.after(b);
+  });
+  function essUrlOf() { var d = document.getElementById('hgg-dock'); return (d && d.getAttribute('data-ess')) || '#'; }
 
   // titre de la partie en cours + pourcentage (grand écran)
   var cur = document.createElement('span');

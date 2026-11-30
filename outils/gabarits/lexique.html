@@ -28,6 +28,7 @@
 .letter.small{font-size:20px;color:var(--sub);border-bottom-width:1px}
 .it{padding:12px 0;border-bottom:1px solid var(--line)}
 .it .t{font-weight:700;font-size:16.5px}
+.st{color:#E0A800;margin-right:5px}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;margin-left:8px;vertical-align:2px;color:#fff;white-space:nowrap}
 .c-notion{background:#1C5FA8}.c-auteur{background:#1E7A4C}.c-echelle{background:#7A4C9C}.c-chiffre{background:#9C7A1E}
 .it .d{margin:4px 0 0;font-size:14.5px;color:var(--sub)}
@@ -42,7 +43,7 @@
 
 <header class="top">
   <div class="wrap">
-    <span class="icons"><a href="index.html" title="Accueil du site" aria-label="Accueil du site"><svg viewBox="0 0 24 24"><path d="M3 11.2 12 4l9 7.2"/><path d="M5.5 9.6V20h4.8v-5.6h3.4V20h4.8V9.6"/></svg></a><a href="lexique.html" title="Lexique général" aria-label="Lexique général"><svg viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/><path d="M6.5 8h2.5M6.5 11h2.5M15 8h2.5M15 11h2.5"/></svg></a></span><a class="logo" href="index.html">L'HGG <span>en un peu plus de 2 min</span></a>
+    <span class="icons"><a href="index.html" title="Accueil du site" aria-label="Accueil du site"><svg viewBox="0 0 24 24"><path d="M3 11.2 12 4l9 7.2"/><path d="M5.5 9.6V20h4.8v-5.6h3.4V20h4.8V9.6"/></svg></a><a href="lexique.html" title="Lexique général" aria-label="Lexique général"><svg viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/><path d="M6.5 8h2.5M6.5 11h2.5M15 8h2.5M15 11h2.5"/></svg></a><a href="essentiel.html" title="Les essentiels" aria-label="Les essentiels"><svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></a></span><a class="logo" href="index.html">L'HGG <span>en un peu plus de 2 min</span></a>
   </div>
 </header>
 
@@ -83,7 +84,8 @@
   const catsEl = document.getElementById('cats');
   const counts = { tout: items.length };
   items.forEach((e) => { counts[e.c] = (counts[e.c] || 0) + 1; });
-  const catList = [['tout', 'Tout']].concat(Object.entries(DATA.cats).filter(([k]) => counts[k]).map(([k, v]) => [k, v.pluriel]));
+  counts.ess = items.filter((e) => e.s).length;
+  const catList = [['tout', 'Tout']].concat(counts.ess ? [['ess', '★ Essentiels']] : []).concat(Object.entries(DATA.cats).filter(([k]) => counts[k]).map(([k, v]) => [k, v.pluriel]));
   catsEl.innerHTML = catList.map(([k, l]) => `<button class="chip" type="button" data-c="${k}" aria-pressed="${k === cat}">${esc(l)}<small>${counts[k]}</small></button>`).join('');
   catsEl.addEventListener('click', (ev) => {
     const b = ev.target.closest('.chip'); if (!b) return;
@@ -92,7 +94,7 @@
     render();
   });
 
-  const card = (e) => `<div class="it"><div class="t">${esc(e.t)}<span class="tag c-${e.c}">${esc(DATA.cats[e.c].label)}</span></div>` +
+  const card = (e) => `<div class="it${e.s ? ' star' : ''}"><div class="t">${e.s ? '<span class="st" title="Un des essentiels du chapitre">★</span>' : ''}${esc(e.t)}<span class="tag c-${e.c}">${esc(DATA.cats[e.c].label)}</span></div>` +
     (e.d ? `<p class="d">${esc(e.d)}</p>` : e.v ? `<p class="d">Traité dans : ${esc(e.v)}</p>` : '') +
     `<div class="o">${e.o.map((o) => `<a href="cours/${encodeURIComponent(o.f)}#${encodeURIComponent(o.a)}">${esc(o.ti)} <span>· ${esc(o.l || o.n)}</span> →</a>`).join('')}</div></div>`;
 
@@ -110,7 +112,7 @@
   function render() {
     const phrase = norm(q.value.trim()).replace(/\s+/g, ' ');
     const words = phrase.split(' ').filter(Boolean);
-    const shown = items.filter((e) => (cat === 'tout' || e.c === cat) && words.every((w) => e.k.includes(w)));
+    const shown = items.filter((e) => (cat === 'tout' || e.c === cat || (cat === 'ess' && e.s)) && words.every((w) => e.k.includes(w)));
     document.getElementById('count').textContent = shown.length + (shown.length > 1 ? ' entrées' : ' entrée');
     if (!shown.length) { list.innerHTML = '<p class="empty">Aucun résultat. Essaie un autre mot ou une autre catégorie.</p>'; document.getElementById('letters').innerHTML = ''; return; }
     if (words.length) {

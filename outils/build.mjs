@@ -84,6 +84,21 @@ for (const file of fs.readdirSync(COURS).sort()) {
   fiches.push({ file, mod, th, ch, slug: m[4], titre, tagline: tag ? text(tag[1]) : '', intro, html, desc, entries, lex, nbCartes });
 }
 
+// ---------- les essentiels de chaque fiche (essentiels.json) ----------
+let essentiels = {};
+try { essentiels = JSON.parse(fs.readFileSync(path.join(ROOT, 'essentiels.json'), 'utf8')); } catch { console.warn('⚠ essentiels.json absent ou illisible'); }
+for (const f of fiches) {
+  f.ess = [];
+  for (const it of essentiels[f.file] || []) {
+    const en = f.entries[it.id], d = f.desc[it.id];
+    const lx = f.lex.find((l) => l.ancre === it.id);
+    if (en) f.ess.push({ id: it.id, pourquoi: it.pourquoi, titre: en.titre, cat: 'notion', def: en.point, loc: lx ? lx.loc : '' });
+    else if (d) f.ess.push({ id: it.id, pourquoi: it.pourquoi, titre: d.nom, cat: it.id.startsWith('act-') ? 'auteur' : it.id.startsWith('esp-') ? 'echelle' : 'chiffre', def: d.texte, loc: '' });
+    else console.warn(`⚠ Essentiel introuvable dans ${f.file} : ${it.id}`);
+  }
+  f.essIds = new Set(f.ess.map((e) => e.id));
+}
+
 // ---------- lexique général ----------
 const CATS = {
   notion: { label: 'Notion', pluriel: 'Notions' },
@@ -100,6 +115,10 @@ for (const f of fiches) {
     if (!e) {
       e = { t: l.terme.replace(/^«\s*|\s*»$/g, ''), c: cat, d: '', v: '', o: [] };
       lexMap.set(key, e);
+    }
+    if (f.essIds.has(l.ancre)) {
+      const en = f.entries[l.ancre];
+      if (!en || norm(en.titre).startsWith(norm(e.t)) || norm(e.t).startsWith(norm(en.titre))) e.s = 1;
     }
     if (!e.d) {
       const d = f.desc[l.ancre];
@@ -147,12 +166,13 @@ ${LECTURE_CSS}
 @media(max-width:640px){#hgg-dock{font-size:12px;padding:5px}#hgg-dock a{padding:8px 9px}}
 @media(max-width:560px){#hgg-dock{left:12px;right:12px;bottom:12px;justify-content:space-between}#hgg-dock a{padding:9px 10px}}
 </style>
-<nav id="hgg-dock" aria-label="Navigation du site">
+<nav id="hgg-dock" aria-label="Navigation du site" data-ess="${f.ess.length ? `../essentiel.html#f-${f.slug}` : ''}">
   <a href="../index.html#m${f.mod}" title="Retour à l'accueil">← Accueil</a>
   <a href="../lexique.html" title="Lexique de toutes les fiches">Lexique général</a>
   ${HAS_PDF ? `<a class="dl" href="../telechargements/${pdfName(f.file)}" download="${esc(pdfName(f.file))}" title="Télécharger la fiche en PDF (prête à imprimer)">⬇ PDF</a>` : ''}
   <a class="dl" href="../telechargements/${f.file}" download="${esc(f.file)}" title="Télécharger la fiche en HTML (interactive, s'ouvre dans le navigateur)">⬇ HTML</a>
 </nav>
+<script>window.HGG_ESS = ${JSON.stringify(f.ess.map((e) => e.id))};</script>
 <script>
 ${LECTURE_JS}</script>
 `;
@@ -192,6 +212,7 @@ for (const mod of programme.modules) {
           <h4><a href="cours/${f.file}">${esc(f.titre)}</a></h4>
           <p class="desc">${esc(f.tagline || f.intro.slice(0, 160))}</p>
           <p class="stats">${f.nbCartes} cartes · ${lexCount(f)} termes au lexique</p>
+          ${f.ess.length ? `<a class="ess-link" href="essentiel.html#f-${f.slug}">★ Les ${f.ess.length} essentiels du chapitre</a>` : ''}
           <div class="actions">
             <a class="btn primary" href="cours/${f.file}">Lire</a>
             ${HAS_PDF ? `<a class="btn" href="telechargements/${pdfName(f.file)}" download title="Prête à imprimer">⬇ PDF</a>` : ''}
@@ -249,6 +270,29 @@ fs.writeFileSync(path.join(OUT, 'index.html'), tpl('accueil.html', {
 fs.writeFileSync(path.join(OUT, 'lexique.html'), tpl('lexique.html', {
   TITRE: esc(site.titre), NBTERMES: lexique.length,
   DATA: JSON.stringify({ cats: CATS, items: lexique }).replace(/</g, '\\u003c'),
+}));
+
+// Les essentiels
+const CAT_LABEL = { notion: 'Notion', auteur: 'Acteur', echelle: 'Lieu', chiffre: 'Chiffre' };
+let essHtml = '';
+for (const f of [...fiches].sort((a, b) => a.mod - b.mod || a.th - b.th || a.ch - b.ch)) {
+  if (!f.ess.length) continue;
+  essHtml += `
+  <section class="ess m${f.mod}" id="f-${f.slug}">
+    <div class="ehead">
+      <div><p class="where">Module ${f.mod} · Thème ${f.th} · n°${f.ch}</p><h2>${esc(f.titre)}</h2></div>
+      <div class="etools"><button class="btn quiz" type="button" aria-pressed="false">Mode révision</button><a class="btn" href="cours/${f.file}">Lire la fiche</a></div>
+    </div>
+    <ol class="elist">${f.ess.map((e, k) => `
+      <li class="eit"><span class="en">${k + 1}</span><div class="eb">
+        <div class="et"><a href="cours/${f.file}#${e.id}">${esc(e.titre)}</a><span class="tag c-${e.cat}">${CAT_LABEL[e.cat]}</span>${e.loc ? `<span class="loc">${esc(e.loc)}</span>` : ''}</div>
+        <div class="hide"><p class="why">${esc(e.pourquoi)}</p>${e.def ? `<p class="def">${esc(e.def)}</p>` : ''}</div>
+      </div></li>`).join('')}
+    </ol>
+  </section>`;
+}
+fs.writeFileSync(path.join(OUT, 'essentiel.html'), tpl('essentiel.html', {
+  TITRE: esc(site.titre), CONTENU: essHtml || '<p class="empty">Aucun essentiel pour l\'instant.</p>',
 }));
 
 // Page de vérification (pour l'auteur du site)

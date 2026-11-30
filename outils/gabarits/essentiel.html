@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Les essentiels — {{TITRE}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.lhead{padding-block:clamp(24px,3vw,44px) 18px;border-bottom:1px solid var(--line)}
+.lhead h1{font-size:clamp(32px,4vw,46px)}
+.lhead h1 span{color:#E0A800}
+.lhead p{color:var(--sub);margin:8px 0 0;max-width:46em}
+.ess{padding-block:28px 36px;border-bottom:1px solid var(--line);scroll-margin-top:60px}
+.ehead{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.where{margin:0 0 4px;font-size:14px;font-weight:700;color:var(--c)}
+.ehead h2{font-size:clamp(24px,3vw,32px)}
+.etools{display:flex;gap:8px;flex-wrap:wrap}
+.quiz[aria-pressed=true]{background:#E0A800;border-color:#E0A800;color:#1C1C1A}
+.elist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:0 36px}
+.eit{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.en{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:26px;line-height:1;color:var(--c);text-align:right;font-variant-numeric:tabular-nums}
+.et{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.et a{font-weight:700;font-size:16.5px;text-decoration:none}
+.et a:hover{text-decoration:underline}
+.tag{font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;color:#fff;white-space:nowrap}
+.c-notion{background:#1C5FA8}.c-auteur{background:#1E7A4C}.c-echelle{background:#7A4C9C}.c-chiffre{background:#9C7A1E}
+.loc{font-size:13px;color:var(--sub);white-space:nowrap}
+.why{margin:5px 0 0;font-size:15px}
+.def{margin:3px 0 0;font-size:14px;color:var(--sub)}
+.def::before{content:"→ "}
+/* mode révision : les explications sont cachées, un appui les dévoile */
+.ess.quizzing .eit{cursor:pointer}
+.ess.quizzing .eit .hide{display:none}
+.ess.quizzing .eit.open .hide{display:block}
+.ess.quizzing .eit:not(.open) .et::after{content:"toucher pour voir";font-size:12px;color:var(--sub);font-style:italic}
+.ess.quizzing .et a{pointer-events:none}
+.ess.quizzing .eit.open .et a{pointer-events:auto}
+.score{font-size:14px;color:var(--sub);margin:0 0 6px}
+.ess:not(.quizzing) .score{display:none}
+@media(max-width:600px){.en{font-size:21px}.eit{grid-template-columns:1.9em minmax(0,1fr);gap:9px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <span class="icons"><a href="index.html" title="Accueil du site" aria-label="Accueil du site"><svg viewBox="0 0 24 24"><path d="M3 11.2 12 4l9 7.2"/><path d="M5.5 9.6V20h4.8v-5.6h3.4V20h4.8V9.6"/></svg></a><a href="lexique.html" title="Lexique général" aria-label="Lexique général"><svg viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/><path d="M6.5 8h2.5M6.5 11h2.5M15 8h2.5M15 11h2.5"/></svg></a><a href="essentiel.html" title="Les essentiels" aria-label="Les essentiels"><svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></a></span><a class="logo" href="index.html">L'HGG <span>en un peu plus de 2 min</span></a>
+  </div>
+</header>
+
+<div class="lhead"><div class="wrap">
+  <h1><span>★</span> Les essentiels</h1>
+  <p>Pour chaque chapitre, les 25 notions, événements et acteurs à connaître absolument, dans l'ordre du cours, avec la raison pour laquelle ils comptent. En <b>mode révision</b>, les explications sont cachées : essaie de les retrouver de tête, puis touche une ligne pour vérifier.</p>
+</div></div>
+
+<main class="wrap">
+{{CONTENU}}
+</main>
+
+<footer class="wrap"><a href="index.html">← Retour à l'accueil</a></footer>
+
+<script>
+{
+  document.querySelectorAll('.ess').forEach((sec) => {
+    const btn = sec.querySelector('.quiz');
+    const items = sec.querySelectorAll('.eit');
+    const score = document.createElement('p');
+    score.className = 'score';
+    sec.querySelector('.elist').before(score);
+    const upd = () => { score.textContent = sec.querySelectorAll('.eit.open').length + ' / ' + items.length + ' dévoilés'; };
+    btn.addEventListener('click', () => {
+      const on = !sec.classList.contains('quizzing');
+      sec.classList.toggle('quizzing', on);
+      btn.setAttribute('aria-pressed', on);
+      btn.textContent = on ? 'Tout afficher' : 'Mode révision';
+      items.forEach((i) => i.classList.remove('open'));
+      upd();
+    });
+    items.forEach((i) => i.addEventListener('click', () => {
+      if (!sec.classList.contains('quizzing') || i.classList.contains('open')) return;
+      i.classList.add('open');
+      upd();
+    }));
+  });
+}
+</script>
+</body>
+</html>

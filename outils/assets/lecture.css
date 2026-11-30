@@ -34,6 +34,14 @@
 
 @media (prefers-reduced-motion:reduce){.topbar a.hgg-bump{animation:none}}
 
+/* ---- essentiels ---- */
+.hgg-star{display:inline-block;vertical-align:middle;margin-left:8px;font:700 12px/1 Inter,system-ui,sans-serif;color:#1C1C1A!important;background:#FFE58A;
+  border:1px solid #E0A800;padding:4px 8px;border-radius:999px;text-decoration:none!important;border-bottom:1px solid #E0A800!important}
+.hgg-star:hover{background:#FFD84D}
+.hgg-home a[title^="Les essentiels"] svg{stroke:#FFD84D}
+@media screen and (max-width:640px){.hgg-star{font-size:10.5px;padding:3px 6px;margin-left:5px}}
+@media print{.hgg-star{display:none}}
+
 /* ---- noms cliquables ---- */
 a.autolink,a.hgg-name{cursor:pointer}
 a.hgg-name{text-decoration:none}

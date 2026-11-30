@@ -1,0 +1,30 @@
+{
+  "_aide": "Pour chaque fiche : la liste de ses 25 essentiels, dans l'ordre du cours. « id » = l'identifiant de la carte (ou du portrait act-…) dans la fiche ; « pourquoi » = pourquoi c'est incontournable.",
+  "M1-T1-C5-guerre-froide.html": [
+    { "id": "guerre-froide", "pourquoi": "Le cœur du chapitre : savoir définir le terme, ses bornes (1947-1962 / 1945-1991) et citer Aron, « paix impossible, guerre improbable »." },
+    { "id": "bipolarite", "pourquoi": "La structure du monde de 1947 à 1991 : deux superpuissances, deux blocs, et ses limites." },
+    { "id": "equilibre-terreur", "pourquoi": "Explique pourquoi la guerre reste « froide » : la dissuasion nucléaire empêche l'affrontement direct." },
+    { "id": "truman", "pourquoi": "Mars 1947 : l'acte de naissance de la Guerre froide côté américain, le containment." },
+    { "id": "marshall", "pourquoi": "L'arme économique du containment : 13 Md$ pour ancrer l'Europe de l'Ouest dans le camp américain." },
+    { "id": "jdanov", "pourquoi": "La réponse soviétique de 1947 : le monde coupé en « deux camps »." },
+    { "id": "blocus-berlin", "pourquoi": "Première grande crise (1948-1949), qui mène à la division de l'Allemagne." },
+    { "id": "otan", "pourquoi": "La militarisation des blocs : OTAN (1949) contre Pacte de Varsovie (1955)." },
+    { "id": "guerre-coree", "pourquoi": "Premier conflit armé de la Guerre froide (1950-1953) et modèle du conflit par procuration." },
+    { "id": "destalinisation", "pourquoi": "Le tournant de 1956 : la fin du stalinisme, mais une répression qui montre les limites (Budapest)." },
+    { "id": "mur-berlin", "pourquoi": "Le symbole de la division de l'Europe, de 1961 à sa chute le 9 novembre 1989." },
+    { "id": "cuba", "pourquoi": "1962, le moment où le monde frôle la guerre nucléaire, et qui ouvre la détente." },
+    { "id": "tiers-monde", "pourquoi": "Le troisième acteur (A. Sauvy, 1952) : la décolonisation sort la Guerre froide du face-à-face Est-Ouest." },
+    { "id": "non-alignement", "pourquoi": "Bandung (1955) et Belgrade (1961) : refuser de choisir entre les deux blocs." },
+    { "id": "rupture-sino-sovietique", "pourquoi": "Le bloc communiste se fracture : la Chine devient un modèle concurrent de l'URSS." },
+    { "id": "guerre-vietnam", "pourquoi": "L'enlisement américain et la contestation interne : la puissance des États-Unis a ses limites." },
+    { "id": "detente", "pourquoi": "1962-1975 : l'affrontement continue autrement (SALT, Helsinki)." },
+    { "id": "guerre-fraiche", "pourquoi": "Le retour des tensions à partir de 1975 : euromissiles, Afghanistan, Reagan." },
+    { "id": "guerre-afghanistan", "pourquoi": "Le « Vietnam soviétique » (1979-1989), qui épuise l'URSS." },
+    { "id": "perestroika", "pourquoi": "Les réformes de Gorbatchev (avec la glasnost), qui précipitent la fin du système." },
+    { "id": "rideau-fer", "pourquoi": "1989, l'effondrement des démocraties populaires." },
+    { "id": "reunification", "pourquoi": "La fin de la Guerre froide : réunification allemande (1990) et disparition de l'URSS (décembre 1991)." },
+    { "id": "act-staline", "pourquoi": "Le dirigeant soviétique de l'après-guerre : soviétisation de l'Europe de l'Est, blocus de Berlin." },
+    { "id": "act-khrouchtchev", "pourquoi": "Déstalinisation, coexistence pacifique, Mur de Berlin et crise de Cuba." },
+    { "id": "act-gorbatchev", "pourquoi": "Le dernier dirigeant de l'URSS : il réforme le système, abandonne la doctrine Brejnev et démissionne en 1991." }
+  ]
+}
