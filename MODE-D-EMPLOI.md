@@ -78,7 +78,7 @@ Pour corriger ou compléter l'une de ces fiches (par exemple avec tes notes manu
 
 ## Exercices
 Page **Exercices** (icône crayon dans la barre du haut) :
-- **Page blanche** : choisis un chapitre et un sujet (ou 🎲 Au hasard), lance le chrono, écris tout ce que tu sais puis clique sur **Corriger**. Chaque carte du cours devient un sujet. La correction est automatique : elle cherche dans ta réponse les dates, acteurs, lieux, chiffres et notions de la carte, et vérifie que ton vocabulaire est bien celui du sujet (cohérence). Elle donne une note sur 20 et écrit **en rouge les éléments manquants**. Elle ne juge pas la qualité du raisonnement.
+- **Page blanche** : choisis un chapitre et un sujet (ou 🎲 Au hasard), lance le chrono, écris tout ce que tu sais puis clique sur **Corriger**. Chaque carte du cours devient un sujet. La correction automatique cherche dans ta réponse les dates, acteurs, lieux, chiffres et notions de la carte. Elle comprend les synonymes (USA = États-Unis = Américains, URSS = Soviétiques, OTAN = Alliance atlantique…), les mots de la même famille (communisme / communiste) et pardonne les fautes de frappe (Kenan → Kennan). Elle donne un crédit partiel (orange, « à préciser ») pour une date sans le jour, une année à un an près ou un chiffre approximatif, signale les dates qui ne collent pas au sujet, mesure la cohérence de ton vocabulaire et l'argumentation (connecteurs logiques). Note sur 20, **éléments manquants en rouge**. Elle ne juge pas la justesse du raisonnement.
 - **Défi du jour** : 10 questions à choix multiple tirées des flashcards, les mêmes pour tout le monde le même jour. Les 4 propositions sont volontairement proches (mêmes phrases avec des dates ou des chiffres légèrement changés, ou réponses de même forme). Tant que le défi du jour n'est pas fait, un bouton rouge **Défi du jour** s'affiche en haut de l'accueil ; il disparaît une fois le défi réalisé. Le score du premier essai est gardé, avec la série de jours d'affilée (synchronisée si tu es connecté).
 Les sujets se mettent à jour tout seuls quand tu ajoutes ou modifies une fiche.
 
@@ -95,4 +95,12 @@ Sur téléphone, l'accueil va droit au but (l'explication est sur l'écran de l'
 - **Sur ordinateur** : mini-jeu obligatoire. Pilote l'avion avec **Z Q S D** (ou W A S D, ou les flèches) : il se retourne quand il recule et crache des flammes quand il avance. **Espace** tire, **Maj** donne un boost (1 seconde, rechargement de 4 secondes, jauge BOOST en haut à gauche). Touche **3 fois** la cible, qui accélère à chaque touche. Pas d'accès au site sans réussir.
 - **Sur téléphone et tablette** : glisse le curseur jusqu'au bout.
 L'écran n'apparaît qu'une fois par visite (jusqu'à la fermeture de l'onglet).
+
+## Placer : frise et carte
+Page **Placer** (dans Outils de révision), séries de 10 notées sur 20, filtrables par chapitre :
+- **Frise chronologique** : un événement s'affiche, clique ou glisse sur la frise pour choisir l'année (− / + ou les flèches du clavier pour ajuster). 10 points si l'année est exacte, 2 de moins par année d'écart. Les événements déjà placés restent sur la frise.
+- **Carte, conflits et lieux** : clique à l'endroit de l'événement. Tous les points si tu es dans la zone verte, puis de moins en moins selon la distance.
+- **Carte, organisations** : clique sur les pays membres pour les colorier. Un État de l'époque formé de plusieurs pays actuels (URSS, Tchécoslovaquie, Autriche-Hongrie…) se sélectionne d'un coup. Correction : trouvés en vert, manquants en rouge, en trop en orange.
+- Zoom avec + / −, la molette ou deux doigts ; déplace la carte en la faisant glisser.
+Les événements, lieux et organisations sont dans **`placer.json`** (un par ligne, rattachés à un chapitre). Le fond de carte (frontières actuelles, Natural Earth) est dans `outils/carte/monde.json`.
 

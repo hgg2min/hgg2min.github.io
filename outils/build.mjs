@@ -189,6 +189,7 @@ const NAV_DATA = {
     { href: 'essentiel.html', t: "L'essentiel", i: 'star' },
     { href: 'revision.html', t: 'Flashcards', i: 'target' },
     { href: 'exercices.html', t: 'Exercices (page blanche, défi du jour)', i: 'pen' },
+    { href: 'placer.html', t: 'Placer (frise et carte)', i: 'globe' },
     { href: 'carte-mentale.html', t: 'Cartes mentales', i: 'map' },
   ],
   outils: [{ href: 'verification.html', t: 'Vérification des fiches', i: 'check' }],
@@ -344,6 +345,29 @@ fs.writeFileSync(path.join(OUT, 'revision.html'), tpl('revision.html', {
     cards: ordered.flatMap((f) => f.ess.filter((g) => FLASH.includes(g.k)).flatMap((g) => g.items.map((it, i) => ({ id: `${f.file}#${g.k}#${i}`, f: f.file, a: it.id, type: g.k, q: it.q, r: it.r })))),
   }).replace(/</g, '\\u003c'),
 }));
+
+// Placer : frise chronologique et carte (données dans placer.json, fond de carte dans outils/carte/monde.json)
+{
+  const P = JSON.parse(fs.readFileSync(path.join(ROOT, 'placer.json'), 'utf8'));
+  const MAP = JSON.parse(fs.readFileSync(path.join(path.dirname(TPL), 'carte', 'monde.json'), 'utf8'));
+  const ids = new Set(MAP.countries.map((c) => c.id));
+  const usedIds = new Set(P.organisations.flatMap((o) => [...o.pays, ...(o.option || [])]).flatMap((k) => P.blocs[k] || [k]));
+  const ficheOf = (c) => (ordered.find((f) => f.file.startsWith(c)) || {}).file;
+  const keep = (x) => { const f = ficheOf(x.c); if (!f) console.warn(`⚠ placer.json : chapitre ${x.c} introuvable (${x.t})`); return f; };
+  for (const o of P.organisations) for (const k of [...o.pays, ...(o.option || [])]) if (!P.blocs[k] && !ids.has(k)) console.warn(`⚠ placer.json : pays ${k} absent de la carte (${o.t})`);
+  fs.writeFileSync(path.join(OUT, 'placer.html'), tpl('placer.html', {
+    TITRE: esc(site.titre),
+    DATA: JSON.stringify({
+      fiches: ordered.map((f) => ({ file: f.file, t: f.court, n: f.ch })),
+      frise: P.frise.filter(keep).map((x) => ({ f: ficheOf(x.c), t: x.t, y: x.y })),
+      points: P.points.filter(keep).map((x) => ({ f: ficheOf(x.c), t: x.t, lat: x.lat, lon: x.lon, r: x.r || 300 })),
+      orgs: P.organisations.filter(keep).map((x) => ({ f: ficheOf(x.c), t: x.t, pays: x.pays, option: x.option || [] })),
+      blocs: P.blocs,
+      // petits pays : un rond cliquable seulement s'ils servent dans un exercice (Luxembourg, Singapour…)
+      map: { w: MAP.w, h: MAP.h, latT: MAP.latT, countries: MAP.countries.map((c) => (c.dot && !usedIds.has(c.id) ? { id: c.id, n: c.n, d: c.d } : c)) },
+    }).replace(/</g, '\\u003c'),
+  }));
+}
 
 // Outils de révision : page de choix
 fs.writeFileSync(path.join(OUT, 'reviser.html'), tpl('reviser.html', { TITRE: esc(site.titre) }));

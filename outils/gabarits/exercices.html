@@ -44,6 +44,9 @@ textarea:focus{outline:none;border-color:var(--ink)}
 .miss li{margin:3px 0}
 .red{color:#C62828;font-weight:600}
 .green{color:#1E7A4C;font-weight:600}
+.orange{color:#C2410C;font-weight:600}
+.miss small{color:var(--sub)}
+.mark.warn{background:color-mix(in srgb,#C2410C 22%,transparent)}
 .mark{background:color-mix(in srgb,#1E7A4C 18%,transparent);border-radius:3px;padding:0 2px}
 .yours{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--bg2);font-size:15px;line-height:1.6;white-space:pre-wrap}
 .ref{margin-top:14px;font-size:14px;color:var(--sub)}
@@ -164,27 +167,101 @@ textarea:focus{outline:none;border-color:var(--ink)}
   answer.addEventListener('input', count);
 
   // ---------- correcteur automatique ----------
-  // 1) repère dans la réponse les éléments de la carte (dates, acteurs, lieux, chiffres, notions) ;
-  // 2) mesure si le vocabulaire de la réponse est celui du sujet (cohérence) ;
-  // 3) donne une note sur 20 et liste en rouge ce qui manque.
-  const STOP = new Set('alors aussi autre autres avant avec avoir bien cette celle celui ceux chez comme dans depuis donc elle elles entre fait faire leur leurs mais meme moins notamment nous pour plus quand quel quelle sans selon sont sous tout tous toute toutes tres vers etre etat etats premier premiere deux trois apres pendant contre ainsi encore entre lors dont ont qui que'.split(' '));
-  const words = (t) => norm(t).split(' ').filter((w) => w.length > 3 && !STOP.has(w) && !/^\d+$/.test(w));
-  const nums = (t) => (t.match(/\d[\d ,.]*/g) || []).map((n) => n.replace(/[ ,.]/g, '')).filter((n) => n.length);
-  function found(kind, el, ans, ansWords) {
-    const e = norm(el);
-    if (!e) return false;
-    if (ans.includes(e)) return true;
-    if (kind === 'date' || kind === 'chiffre') {
-      const ns = nums(el), an = nums(ans);
-      if (ns.length) return ns.every((n) => an.includes(n) || ans.replace(/ /g, '').includes(n));
+  // 1) repère dans la réponse les éléments de la carte (dates, acteurs, lieux, chiffres, notions), avec crédit partiel ;
+  //    il comprend les synonymes (USA = États-Unis = Américains), les mots de la même famille (communisme / communiste)
+  //    et pardonne les fautes de frappe (Kenan → Kennan) ;
+  // 2) mesure si le vocabulaire de la réponse est celui du sujet (cohérence) et si elle argumente (connecteurs logiques) ;
+  // 3) signale les dates qui ne collent pas au sujet ;
+  // 4) donne une note sur 20, écrit en rouge ce qui manque et en orange ce qui est à préciser.
+  const STOP = new Set('alors aussi autre autres avant avec avoir bien cette celle celui ceux chez comme dans depuis donc elle elles entre fait faire leur leurs mais meme moins notamment nous pour plus quand quel quelle sans selon sont sous tout tous toute toutes tres vers etre premier premiere deux trois apres pendant contre ainsi encore lors dont ont qui que fois tant peut part'.split(' '));
+  // synonymes : chaque groupe est ramené à un même mot-clé
+  const ALIAS = [
+    ['kkusa', 'etats unis d amerique', 'etats unis', 'usa', 'eua', 'americains', 'americaines', 'americaine', 'americain'],
+    ['kkurss', 'union des republiques socialistes sovietiques', 'union sovietique', 'urss', 'sovietiques', 'sovietique'],
+    ['kkru', 'royaume uni', 'grande bretagne', 'britanniques', 'britannique', 'angleterre', 'anglais'],
+    ['kkrfa', 'republique federale d allemagne', 'allemagne de l ouest', 'rfa'],
+    ['kkrda', 'republique democratique allemande', 'allemagne de l est', 'rda'],
+    ['kkonu', 'organisation des nations unies', 'nations unies', 'onu'],
+    ['kksdn', 'societe des nations', 'sdn'],
+    ['kkotan', 'organisation du traite de l atlantique nord', 'alliance atlantique', 'otan', 'nato'],
+    ['kkcee', 'communaute economique europeenne', 'marche commun', 'cee'],
+    ['kkchine', 'republique populaire de chine', 'rpc', 'chinois', 'chinoise', 'chinoises', 'chine'],
+    ['kkjapon', 'japonais', 'japonaise', 'japon'],
+    ['kkfrance', 'francais', 'francaise', 'francaises', 'france'],
+    ['kkallemagne', 'allemands', 'allemande', 'allemandes', 'allemand', 'allemagne', 'reich'],
+    ['kkisrael', 'israeliens', 'israelienne', 'israelien', 'israel', 'etat hebreu'],
+    ['kkegypte', 'egyptiens', 'egyptienne', 'egyptien', 'egypte'],
+    ['kkvietnam', 'viet nam', 'vietnamiens', 'vietnamien', 'vietnam'],
+    ['kkitalie', 'italiens', 'italienne', 'italien', 'italie'],
+    ['kkalgerie', 'algeriens', 'algerienne', 'algerien', 'algerie'],
+    ['kkinde', 'indiens', 'indienne', 'indien', 'inde'],
+    ['kkcoree', 'coreens', 'coreenne', 'coreen', 'coree'],
+    ['kkguerrefroide', 'guerre froide'],
+    ['kkpremiereguerre', 'premiere guerre mondiale', '1re guerre mondiale', 'grande guerre', '1gm', 'pgm'],
+    ['kksecondeguerre', 'seconde guerre mondiale', 'deuxieme guerre mondiale', '2e guerre mondiale', '2gm', 'sgm'],
+  ].map(([k, ...ph]) => [k, ph.sort((x, y) => y.length - x.length)]);
+  const ALIAS_RE = ALIAS.map(([k, ph]) => [k, new RegExp('(^| )(' + ph.map((x) => x.replace(/ /g, ' ')).join('|') + ')(?= |$)', 'g')]);
+  const alias = (t) => { let x = ' ' + t + ' '; for (const [k, re] of ALIAS_RE) x = x.replace(re, '$1' + k); return x.replace(/\s+/g, ' ').trim(); };
+  // racine simple : « communisme », « communiste », « communistes » → « commun »
+  const SUF = ['issements', 'issement', 'ements', 'ement', 'ations', 'ation', 'iques', 'ique', 'istes', 'iste', 'ismes', 'isme', 'iennes', 'ienne', 'iens', 'ien', 'euses', 'euse', 'eurs', 'eur', 'ees', 'ee', 'es', 's', 'x', 'e'];
+  const stem = (w) => { if (w.startsWith('kk') || w.length <= 4) return w; for (const f of SUF) if (w.endsWith(f) && w.length - f.length >= 4) return w.slice(0, -f.length); return w; };
+  const toks = (t) => alias(norm(t)).split(' ').filter((w) => (w.length > 3 || w.startsWith('kk')) && !STOP.has(w) && !/^\d/.test(w)).map(stem);
+  // fautes de frappe : distance d'édition (1 erreur pour 5 lettres et plus, 2 pour 8 et plus)
+  function lev(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i]; let best = i;
+      for (let j = 1; j <= b.length; j++) { cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); best = Math.min(best, cur[j]); }
+      if (best > max) return max + 1;
+      prev = cur;
     }
-    // un nom ou une notion : assez de mots significatifs présents (le nom propre suffit pour une personne)
-    const ws = e.split(' ').filter((w) => w.length > 2 && !STOP.has(w));
-    if (!ws.length) return false;
-    if (kind === 'person' || kind === 'place') return ws.some((w) => w.length > 3 && ansWords.has(w));
-    const hit = ws.filter((w) => ansWords.has(w) || [...ansWords].some((a) => a.length > 4 && (a.startsWith(w.slice(0, 5)) || w.startsWith(a.slice(0, 5))))).length;
-    return hit / ws.length >= 0.6;
+    return prev[b.length];
   }
+  const near = (w, set) => { if (set.has(w)) return true; if (w.startsWith('kk')) return false; const m = w.length >= 8 ? 2 : w.length >= 5 ? 1 : 0; if (!m) return false; for (const x of set) if (!x.startsWith('kk') && lev(w, x, m) <= m) return true; return false; };
+  // nombres : « 12,5 millions » → 12.5 ; « 450 000 » → 450000
+  const numsOf = (t) => (t.match(/\d+(?:[   ]\d{3})*(?:[,.]\d+)?/g) || []).map((n) => parseFloat(n.replace(/[   ]/g, '').replace(',', '.')));
+  const yearsOf = (t) => (t.match(/\b(1[5-9]\d\d|20[0-4]\d)\b/g) || []).map(Number);
+  const MONTHS = 'janvier fevrier mars avril mai juin juillet aout septembre octobre novembre decembre'.split(' ');
+  // crédit d'un élément : 1 = trouvé, entre 0 et 1 = à préciser, 0 = manquant ; « why » explique le crédit partiel
+  function credit(kind, el, A) {
+    const e = norm(el);
+    if (!e) return { c: 0 };
+    if (A.text.includes(' ' + e + ' ')) return { c: 1 };
+    if (kind === 'date') {
+      const ys = yearsOf(el), decade = /annees? (\d{4})/.test(e);
+      if (ys.length) {
+        if (decade) return A.years.some((y) => y >= ys[0] && y < ys[0] + 10) ? { c: 1 } : { c: 0 };
+        const got = ys.filter((y) => A.years.includes(y)).length;
+        if (got === ys.length) {
+          const month = MONTHS.find((m) => e.includes(m));
+          if (month && !A.text.includes(month)) return { c: 0.75, why: 'précise le jour et le mois' };
+          return { c: 1 };
+        }
+        if (got) return { c: 0.6, why: 'il manque une des années' };
+        if (ys.some((y) => A.years.some((z) => Math.abs(z - y) === 1))) return { c: 0.3, why: 'à un an près : vérifie l\'année' };
+        return { c: 0 };
+      }
+    }
+    if (kind === 'chiffre') {
+      const ns = numsOf(el).filter((n) => !(n >= 1500 && n <= 2050 && Number.isInteger(n))).slice(0, 3);
+      if (ns.length) {
+        let sum = 0, approx = false;
+        for (const n of ns) {
+          const best = Math.min(...A.nums.map((x) => Math.abs(x - n) / Math.max(1e-9, n)), 9);
+          if (best <= 0.02) sum += 1; else if (best <= 0.12) { sum += 0.8; approx = true; } else if (best <= 0.3) { sum += 0.4; approx = true; }
+        }
+        const c = sum / ns.length;
+        return c >= 0.99 ? { c: 1 } : c > 0 ? { c, why: approx ? 'chiffre approximatif' : 'chiffre incomplet' } : { c: 0 };
+      }
+    }
+    const ws = toks(el);
+    if (!ws.length) return { c: 0 };
+    if (kind === 'person' || kind === 'place') return ws.some((w) => (w.length > 3 || w.startsWith('kk')) && near(w, A.toks)) ? { c: 1 } : { c: 0 };
+    const r = ws.filter((w) => near(w, A.toks)).length / ws.length;
+    return r >= 0.6 ? { c: 1 } : r >= 0.34 ? { c: 0.5, why: 'notion incomplète' } : { c: 0 };
+  }
+  const CONNECT = ['car', 'donc', 'ainsi', 'en effet', 'alors que', 'cependant', 'pourtant', 'puisque', 'c est pourquoi', 'consequence', 'consequences', 'cause', 'causes', 'afin', 'grace a', 'malgre', 'par consequent', 'tandis que', 'mais', 'd abord', 'ensuite', 'enfin', 'en outre', 'notamment', 'a l inverse', 'face a', 'en reaction', 'ce qui'];
   const LABELS = { date: 'Dates', person: 'Acteurs', place: 'Lieux', chiffre: 'Chiffres', term: 'Notions' };
   const WEIGHT = { date: 1.3, chiffre: 1.2, person: 1, place: 0.8, term: 1 };
   function correct() {
@@ -193,46 +270,67 @@ textarea:focus{outline:none;border-color:var(--ink)}
     const box = document.getElementById('grade');
     if (norm(raw).split(' ').filter(Boolean).length < 5) { box.innerHTML = '<div class="grade"><p class="red">Écris au moins quelques phrases avant de demander la correction.</p></div>'; return; }
     stop();
-    const ans = ' ' + norm(raw) + ' ', ansWords = new Set(words(raw));
-    const res = {}, missing = {}, hits = [];
+    const A = { text: ' ' + norm(raw) + ' ', toks: new Set(toks(raw)), years: yearsOf(raw), nums: numsOf(raw) };
+    A.text = ' ' + alias(A.text.trim()) + ' ' + norm(raw) + ' ';
+    const res = {}, missing = {}, partial = [], hits = [];
     let got = 0, total = 0;
     for (const [kind, list] of Object.entries(sujet.k)) {
       const uniq = [...new Set(list)];
       res[kind] = [0, uniq.length];
       for (const el of uniq) {
         total += WEIGHT[kind];
-        if (found(kind, el, ans, ansWords)) { got += WEIGHT[kind]; res[kind][0]++; hits.push(el); }
+        const { c, why } = credit(kind, el, A);
+        got += WEIGHT[kind] * c;
+        res[kind][0] += c;
+        if (c >= 1) hits.push(el);
+        else if (c > 0) partial.push([kind, el, why]);
         else (missing[kind] = missing[kind] || []).push(el);
       }
     }
     const coverage = total ? got / total : 0;
-    // cohérence : part du vocabulaire important de la carte retrouvée dans la réponse, et part de la réponse qui parle du sujet
-    const ref = new Set(words(sujet.t + ' ' + sujet.txt));
-    const common = [...ansWords].filter((w) => ref.has(w) || [...ref].some((r) => r.length > 5 && w.length > 5 && r.slice(0, 6) === w.slice(0, 6)));
-    const recall = Math.min(1, common.length / Math.min(ref.size, 30));
-    const precision = ansWords.size ? common.length / ansWords.size : 0;
+    // cohérence : vocabulaire du sujet retrouvé dans la réponse, et part de la réponse qui parle du sujet
+    const ref = new Set(toks(sujet.t + ' ' + sujet.txt));
+    const common = [...A.toks].filter((w) => near(w, ref));
+    const recall = Math.min(1, common.length / Math.min(ref.size, 28));
+    const precision = A.toks.size ? common.length / A.toks.size : 0;
     const coherence = Math.min(1, 0.65 * recall + 0.35 * precision * 1.5);
+    // argumentation : connecteurs logiques variés
+    const nConn = CONNECT.filter((c) => A.text.includes(' ' + c + ' ')).length;
+    const argu = Math.min(1, nConn / 4);
+    // dates douteuses : années éloignées de toutes celles du cours sur ce sujet
+    const refYears = yearsOf(sujet.t + ' ' + sujet.txt);
+    const doubtful = refYears.length ? [...new Set(A.years)].filter((y) => refYears.every((r) => Math.abs(r - y) > 12)) : [];
     const nWords = norm(raw).split(' ').length;
-    let note = 20 * (0.7 * coverage + 0.3 * coherence);
+    let note = 20 * (0.62 * coverage + 0.25 * coherence + 0.13 * argu) - Math.min(2, doubtful.length * 0.5);
     if (nWords < 25) note = Math.min(note, 10);   // réponse trop courte
     const offTopic = coherence < 0.12 && coverage < 0.15;
     if (offTopic) note = Math.min(note, 4);
     note = Math.max(0, Math.min(20, Math.round(note * 2) / 2));
     const verdict = offTopic ? 'Hors sujet : ta réponse ne parle presque pas de ce sujet.' : note >= 16 ? 'Excellent : l\'essentiel y est.' : note >= 12 ? 'Bien : il manque encore quelques éléments.' : note >= 8 ? 'Moyen : relis la carte et complète les éléments en rouge.' : 'Insuffisant : la plupart des éléments attendus manquent.';
-    // ta réponse avec les éléments reconnus surlignés
-    let shown = esc(raw);
-    const marks = [...new Set([...common, ...hits.flatMap((h) => words(h))])].sort((a, b) => b.length - a.length);
-    for (const w of marks.slice(0, 80)) shown = shown.replace(new RegExp(`(^|[^\\p{L}])(${w.split('').map((c) => '[' + c + c.toUpperCase() + (({ a: 'àâä', e: 'éèêë', i: 'îï', o: 'ôö', u: 'ùûü', c: 'ç' })[c] || '') + ']').join('')}\\p{L}*)`, 'gu'), '$1<span class="mark">$2</span>');
+    // ta réponse : mots reconnus surlignés en vert, dates douteuses en orange
+    const okToks = new Set([...common, ...hits.flatMap((h) => toks(h))]);
+    const okNums = new Set(A.nums.filter((n) => [...hits, ...partial.map((p) => p[1])].some((h) => numsOf(h).includes(n))));
+    const shown = raw.split(/([\p{L}\d][\p{L}\d’'-]*)/u).map((part, i) => {
+      if (i % 2 === 0) return esc(part);
+      if (/^\d/.test(part)) { const n = parseFloat(part.replace(',', '.')); return doubtful.includes(n) ? `<span class="mark warn">${esc(part)}</span>` : okNums.has(n) ? `<span class="mark">${esc(part)}</span>` : esc(part); }
+      const t = toks(part)[0];
+      return t && okToks.has(t) ? `<span class="mark">${esc(part)}</span>` : esc(part);
+    }).join('');
     const color = note >= 12 ? '#1E7A4C' : note >= 8 ? '#C2410C' : '#C62828';
+    const bar = (label, v) => `<span>${label}</span><span class="bar"><i style="width:${Math.round(v * 100)}%;background:${v >= 0.6 ? '#1E7A4C' : v >= 0.3 ? '#C2410C' : '#C62828'}"></i></span>`;
     box.innerHTML = `<div class="grade">
       <div class="note"><b style="color:${color}">${String(note).replace('.', ',')}<small> / 20</small></b><p>${verdict}</p></div>
-      <div class="bars">${Object.entries(res).filter(([, v]) => v[1]).map(([k, [a, b]]) => `<span>${LABELS[k]}</span><span class="bar"><i style="width:${a / b * 100}%;background:${a / b >= 0.6 ? '#1E7A4C' : a / b >= 0.3 ? '#C2410C' : '#C62828'}"></i></span><span>${a} / ${b}</span>`).join('')}
-        <span>Cohérence</span><span class="bar"><i style="width:${Math.round(coherence * 100)}%;background:${coherence >= 0.5 ? '#1E7A4C' : coherence >= 0.25 ? '#C2410C' : '#C62828'}"></i></span><span>${Math.round(coherence * 100)} %</span></div>
+      <div class="bars">${Object.entries(res).filter(([, v]) => v[1]).map(([k, [a, b]]) => bar(LABELS[k], a / b) + `<span>${String(Math.round(a * 10) / 10).replace('.', ',')} / ${b}</span>`).join('')}
+        ${bar('Cohérence', coherence)}<span>${Math.round(coherence * 100)} %</span>
+        ${bar('Argumentation', argu)}<span>${nConn} connecteur${nConn > 1 ? 's' : ''}</span></div>
       ${Object.keys(missing).length ? `<div class="miss"><h3 class="red">Éléments manquants</h3><ul>${Object.entries(missing).map(([k, l]) => `<li><b>${LABELS[k]} :</b> <span class="red">${l.map(esc).join(' · ')}</span></li>`).join('')}</ul></div>` : '<p class="green" style="margin-top:12px">Aucun élément important ne manque !</p>'}
+      ${partial.length ? `<div class="miss"><h3 class="orange">À préciser</h3><ul>${partial.map(([k, el, why]) => `<li><span class="orange">${esc(el)}</span> <small>(${esc(why)})</small></li>`).join('')}</ul></div>` : ''}
+      ${doubtful.length ? `<p class="orange" style="margin:10px 0 0">Dates à vérifier : ${doubtful.join(', ')}, elles ne correspondent à aucune date du cours sur ce sujet.</p>` : ''}
       ${hits.length ? `<p class="green" style="margin:10px 0 0">Bien retrouvé : ${[...new Set(hits)].map(esc).join(' · ')}</p>` : ''}
+      ${nConn < 2 ? '<p class="disc" style="margin-top:8px">Conseil : relie tes idées avec des connecteurs (car, donc, en effet, alors que, par conséquent…) pour montrer les causes et les conséquences.</p>' : ''}
       <div class="yours">${shown}</div>
       <details class="ref"><summary>Voir la carte du cours</summary><p>${esc(sujet.txt)}</p><p><a href="cours/${encodeURIComponent(sujet.f)}#${encodeURIComponent(sujet.a)}">Ouvrir la carte dans la fiche →</a></p></details>
-      <p class="disc">Correction automatique : elle repère les éléments attendus et le vocabulaire du sujet, mais ne juge pas la qualité du raisonnement.</p>
+      <p class="disc">Correction automatique : elle repère les éléments attendus (avec synonymes et fautes de frappe), le vocabulaire du sujet et les connecteurs logiques, mais ne juge pas la justesse du raisonnement.</p>
     </div>`;
     box.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }

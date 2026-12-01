@@ -120,6 +120,8 @@
     const cur = t && t.closest('.ess');
     pick.hidden = !!cur;
     secs.forEach((sec) => { sec.hidden = sec !== cur; });
+    window.HGG_SUB = cur ? { t: cur.querySelector('h2').textContent.split(' :')[0], back: () => { location.hash = ''; } } : null;
+    dispatchEvent(new Event('hgg-sub'));
     if (!cur || t === cur) scrollTo(0, 0);
     else t.scrollIntoView();
   }

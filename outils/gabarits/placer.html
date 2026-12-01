@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Placer — {{TITRE}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.lhead{padding-block:clamp(22px,3vw,38px) 0;border-bottom:1px solid var(--line)}
+.lhead h1{font-size:clamp(32px,4vw,46px)}
+.lhead p{color:var(--sub);margin:8px 0 14px;max-width:46em}
+.tabs{display:flex;gap:4px}
+.tabs a{font-weight:600;font-size:15px;text-decoration:none;padding:10px 14px;border-bottom:3px solid transparent;color:var(--sub)}
+.tabs a[aria-current=true]{color:var(--ink);border-bottom-color:#0F7A82}
+main{padding-block:20px 48px}
+.pane[hidden]{display:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);max-width:100%}
+.prog{margin-left:auto;font:700 14px Inter,system-ui,sans-serif;color:var(--sub);font-variant-numeric:tabular-nums}
+.ask{padding:16px 18px;border-radius:14px;background:#1C1C1A;color:#fff;margin-bottom:14px}
+.ask small{display:block;font-size:12.5px;opacity:.7;margin-bottom:3px}
+.ask b{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(21px,2.8vw,27px);line-height:1.2}
+.ask .how{display:block;font-size:13.5px;opacity:.8;margin-top:6px}
+.act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.res{font-size:15px;font-weight:600}
+.ok{color:#1E7A4C}.ko{color:#C62828}.mid{color:#C2410C}
+.end{text-align:center;padding:26px 10px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.end b{font-family:"Source Serif 4",Georgia,serif;font-size:56px}
+.recap{text-align:left;max-width:640px;margin:14px auto 0;padding:0;list-style:none}
+.recap li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+/* frise */
+.frise{position:relative;height:150px;margin:6px 6px 0;touch-action:none;cursor:pointer;user-select:none}
+.frise .axis{position:absolute;left:0;right:0;top:92px;height:4px;border-radius:2px;background:var(--ink)}
+.frise .tick{position:absolute;top:88px;width:1px;height:12px;background:var(--ink)}
+.frise .tick.big{top:84px;height:20px;width:2px}
+.frise .lab{position:absolute;top:108px;transform:translateX(-50%);font:600 12px Inter,system-ui,sans-serif;color:var(--sub)}
+.frise .done{position:absolute;top:86px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#0F7A82;opacity:.45}
+.frise .done span{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;color:var(--sub);display:none}
+.frise .done:hover span{display:block}
+.frise .cur{position:absolute;top:24px;width:2px;height:74px;margin-left:-1px;background:#B3372C}
+.frise .cur b{position:absolute;top:-22px;left:50%;transform:translateX(-50%);padding:2px 8px;border-radius:999px;background:#B3372C;color:#fff;font:700 14px Inter,system-ui,sans-serif}
+.frise .cur::after{content:"";position:absolute;bottom:-4px;left:-5px;width:12px;height:12px;border-radius:50%;background:#B3372C}
+.frise .good{position:absolute;top:24px;width:2px;height:74px;margin-left:-1px;background:#1E7A4C}
+.frise .good b{position:absolute;top:-22px;left:50%;transform:translateX(-50%);padding:2px 8px;border-radius:999px;background:#1E7A4C;color:#fff;font:700 14px Inter,system-ui,sans-serif;white-space:nowrap}
+.frise .good::after{content:"";position:absolute;bottom:-4px;left:-5px;width:12px;height:12px;border-radius:50%;background:#1E7A4C}
+.frise.shown .cur b{top:-22px;transform:translateX(-50%) translateY(26px)}
+.fine{display:flex;align-items:center;gap:8px}
+.fine button{width:40px;height:36px;font:700 17px Inter,system-ui,sans-serif;border-radius:9px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.yr{font:700 26px "Source Serif 4",Georgia,serif;min-width:3em;text-align:center;font-variant-numeric:tabular-nums}
+.keys{font-size:12.5px;color:var(--sub)}
+/* carte */
+.mapbox{position:relative;max-width:calc((100vh - 230px) * 2.06);min-width:min(100%,320px);margin:0 auto;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#CFE3EE}
+[data-theme=dark] .mapbox{background:#1B2A36}
+.mapbox svg{display:block;width:100%;height:auto;aspect-ratio:1000/486;touch-action:none;cursor:crosshair;user-select:none}
+.mapbox .c{fill:#EDE8DC;stroke:#9A927F;stroke-width:.6;vector-effect:non-scaling-stroke}
+[data-theme=dark] .mapbox .c{fill:#3A3832;stroke:#6B6456}
+.mapbox.org .c{cursor:pointer}
+.mapbox.org .c:hover{fill:#DCD3BE}
+[data-theme=dark] .mapbox.org .c:hover{fill:#4A4740}
+.mapbox .c.sel{fill:#0F7A82}
+.mapbox .c.good{fill:#1E7A4C}.mapbox .c.miss{fill:#C62828}.mapbox .c.bad{fill:#E08A3C}
+.mapbox .dot.c{stroke-width:1.4}
+.mapbox .pin{fill:#B3372C;stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}
+.mapbox .true{fill:#1E7A4C;stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}
+.mapbox .ring{fill:rgba(30,122,76,.15);stroke:#1E7A4C;stroke-dasharray:4 3;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.mapbox .link{stroke:#B3372C;stroke-width:2;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 18px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.tip{position:absolute;left:10px;bottom:10px;padding:5px 10px;border-radius:8px;background:rgba(28,28,26,.82);color:#fff;font:600 13px Inter,system-ui,sans-serif;pointer-events:none}
+.tip:empty{display:none}
+.lists{margin-top:12px;font-size:14.5px;line-height:1.6}
+.credit{font-size:11.5px;color:var(--sub);margin-top:8px}
+@media (hover:none){.keys{display:none}}
+@media(max-width:600px){.frise{height:140px}.frise .lab{font-size:10.5px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html">L'HGG <span>en un peu plus de 2 min</span></a>
+  </div>
+</header>
+
+<div class="lhead"><div class="wrap">
+  <h1>Placer</h1>
+  <p>Se repérer dans le temps et dans l'espace : <b>dater</b> un événement sur une frise chronologique, <b>situer</b> un conflit ou une conférence d'un point sur la carte, et <b>colorier</b> les pays membres d'une organisation. Séries de 10, notées sur 20.</p>
+  <nav class="tabs"><a href="#frise" data-t="frise">Frise chronologique</a><a href="#carte" data-t="carte">Carte</a></nav>
+</div></div>
+
+<main class="wrap">
+  <div class="row">
+    <label for="ch" hidden>Chapitre</label><select id="ch"></select>
+    <label for="kind" hidden>Type</label><select id="kind"><option value="all">Points et organisations</option><option value="points">Conflits et lieux (un point)</option><option value="orgs">Organisations (sélectionner des pays)</option></select>
+    <span class="prog" id="prog"></span>
+  </div>
+  <section class="pane" id="p-frise"></section>
+  <section class="pane" id="p-carte"></section>
+</main>
+
+<script id="data" type="application/json">{{DATA}}</script>
+<script>
+{
+  const DATA = JSON.parse(document.getElementById('data').textContent);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fiche = Object.fromEntries(DATA.fiches.map((f) => [f.file, f]));
+  const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const N = 10;
+  const ch = document.getElementById('ch'), kind = document.getElementById('kind'), prog = document.getElementById('prog');
+  const used = new Set([...DATA.frise, ...DATA.points, ...DATA.orgs].map((x) => x.f));
+  ch.innerHTML = '<option value="">Tous les chapitres</option>' + DATA.fiches.filter((f) => used.has(f.file)).map((f) => `<option value="${f.file}">${f.n}. ${esc(f.t)}</option>`).join('');
+  const inCh = (x) => !ch.value || x.f === ch.value;
+  const where = (x) => fiche[x.f] ? `${fiche[x.f].n}. ${fiche[x.f].t}` : '';
+  function endScreen(pane, items, again) {
+    const tot = items.reduce((a, x) => a + x.pts, 0), note = Math.round(tot / (items.length * 10) * 40) / 2;
+    pane.innerHTML = `<div class="end"><b>${String(note).replace('.', ',')}<small style="font-size:24px;color:var(--sub)"> / 20</small></b>` +
+      `<p>${note >= 16 ? 'Excellent repérage !' : note >= 12 ? 'Bien : encore quelques confusions.' : note >= 8 ? 'Moyen : revois les éléments en rouge.' : 'À retravailler : refais une série.'}</p>` +
+      `<ul class="recap">${items.map((x) => `<li><span>${esc(x.t)}</span><b class="${x.pts >= 8 ? 'ok' : x.pts >= 4 ? 'mid' : 'ko'}">${x.pts}/10</b></li>`).join('')}</ul>` +
+      `<div class="act" style="justify-content:center"><button class="btn primary" type="button" id="again">Nouvelle série</button></div></div>`;
+    pane.querySelector('#again').addEventListener('click', again);
+    prog.textContent = '';
+  }
+
+  // ======================= FRISE CHRONOLOGIQUE =======================
+  const fp = document.getElementById('p-frise');
+  let FQ = [], fi = 0, fdone = [], fyear = 0, fshown = false, fr = [1860, 2000];
+  function friseStart() {
+    const pool = DATA.frise.filter(inCh);
+    FQ = shuffle(pool).slice(0, N);
+    fi = 0; fdone = [];
+    const ys = pool.map((x) => x.y);
+    fr = [Math.floor((Math.min(...ys) - 6) / 10) * 10, Math.ceil((Math.max(...ys) + 6) / 10) * 10];
+    friseAsk();
+  }
+  const pos = (y) => (y - fr[0]) / (fr[1] - fr[0]) * 100;
+  function friseAxis() {
+    const span = fr[1] - fr[0], step = span > 80 ? 10 : 5, lab = span > 80 ? 20 : 10;
+    let h = '<div class="axis"></div>';
+    for (let y = fr[0]; y <= fr[1]; y += step) h += `<div class="tick${y % lab === 0 ? ' big' : ''}" style="left:${pos(y)}%"></div>` + (y % lab === 0 ? `<div class="lab" style="left:${pos(y)}%">${y}</div>` : '');
+    h += fdone.map((x) => `<div class="done" style="left:${pos(x.y)}%"><span>${x.y} · ${esc(x.t)}</span></div>`).join('');
+    return h;
+  }
+  function friseAsk() {
+    if (fi >= FQ.length) { endScreen(fp, fdone, friseStart); return; }
+    const q = FQ[fi];
+    fshown = false;
+    fyear = Math.round((fr[0] + fr[1]) / 2);
+    prog.textContent = `${fi + 1} / ${FQ.length}`;
+    fp.innerHTML = `<div class="ask"><small>${esc(where(q))}</small><b>${esc(q.t)}</b><span class="how">Clique ou glisse sur la frise pour choisir l'année, ajuste avec − / +, puis valide.</span></div>` +
+      `<div class="frise" id="fz">${friseAxis()}<div class="cur" id="cur"><b></b></div></div>` +
+      `<div class="act"><div class="fine"><button type="button" data-d="-1" aria-label="Un an plus tôt">−</button><span class="yr" id="yr"></span><button type="button" data-d="1" aria-label="Un an plus tard">+</button></div>` +
+      `<button class="btn primary" type="button" id="ok">Valider</button><span class="res" id="res"></span></div>` +
+      `<p class="keys">Clavier : ← → un an, Maj + ← → dix ans, Entrée pour valider.</p>`;
+    setYear(fyear);
+    const fz = fp.querySelector('#fz');
+    let drag = false;
+    const fromX = (e) => { const r = fz.getBoundingClientRect(); return Math.round(fr[0] + Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * (fr[1] - fr[0])); };
+    fz.addEventListener('pointerdown', (e) => { if (fshown) return; drag = true; fz.setPointerCapture(e.pointerId); setYear(fromX(e)); });
+    fz.addEventListener('pointermove', (e) => { if (drag && !fshown) setYear(fromX(e)); });
+    fz.addEventListener('pointerup', () => { drag = false; });
+    fp.querySelectorAll('[data-d]').forEach((b) => b.addEventListener('click', () => !fshown && setYear(fyear + +b.dataset.d)));
+    fp.querySelector('#ok').addEventListener('click', friseCheck);
+  }
+  function setYear(y) {
+    fyear = Math.max(fr[0], Math.min(fr[1], y));
+    const cur = fp.querySelector('#cur');
+    cur.style.left = pos(fyear) + '%';
+    cur.querySelector('b').textContent = fyear;
+    fp.querySelector('#yr').textContent = fyear;
+  }
+  function friseCheck() {
+    if (fshown) { fi++; friseAsk(); return; }
+    fshown = true;
+    const q = FQ[fi], d = Math.abs(fyear - q.y), pts = Math.max(0, 10 - 2 * d);
+    fdone.push({ t: q.t, y: q.y, pts });
+    const fz = fp.querySelector('#fz');
+    fz.classList.add('shown');
+    if (d) fz.insertAdjacentHTML('beforeend', `<div class="good" style="left:${pos(q.y)}%"><b>${q.y}</b></div>`);
+    else fz.querySelector('#cur').style.background = '#1E7A4C';
+    fp.querySelector('#res').innerHTML = d === 0 ? `<span class="ok">Exact : ${q.y} ! +10</span>` : `<span class="${d <= 2 ? 'mid' : 'ko'}">C'était ${q.y} : ${d} an${d > 1 ? 's' : ''} d'écart. +${pts}</span>`;
+    fp.querySelector('#ok').textContent = fi + 1 < FQ.length ? 'Suivant →' : 'Voir le résultat';
+  }
+  addEventListener('keydown', (e) => {
+    if (tab !== 'frise' || !fp.querySelector('#fz') || e.target.closest('select')) return;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { if (fshown) return; e.preventDefault(); setYear(fyear + (e.key === 'ArrowLeft' ? -1 : 1) * (e.shiftKey ? 10 : 1)); }
+    if (e.key === 'Enter') { e.preventDefault(); friseCheck(); }
+  });
+
+  // ======================= CARTE =======================
+  const cp = document.getElementById('p-carte');
+  const M = DATA.map, W = M.w, H = M.h;
+  const my = (lat) => 1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * lat * Math.PI / 180));
+  const K = W / (2 * Math.PI), Y0 = my(M.latT);
+  const toXY = (lat, lon) => [(lon + 180) / 360 * W, (Y0 - my(lat)) * K];
+  const toLL = (x, y) => [(2.5 * Math.atan(Math.exp((Y0 - y / K) / 1.25)) - 0.625 * Math.PI) * 180 / Math.PI, x / W * 360 - 180];
+  const km = (a, b) => { const R = 6371, r = Math.PI / 180, dl = (b[0] - a[0]) * r, dn = (b[1] - a[1]) * r; const h = Math.sin(dl / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dn / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+  const NAME = Object.fromEntries(M.countries.map((c) => [c.id, c.n]));
+  const mapSvg = `<svg id="map" viewBox="0 0 ${W} ${H}" role="img" aria-label="Carte du monde"><rect x="-2000" y="-2000" width="5000" height="5000" fill="transparent"/>` +
+    M.countries.map((c) => `<path class="c" data-id="${esc(c.id)}" d="${c.d}"/>` + (c.dot ? `<circle class="c dot" data-id="${esc(c.id)}" cx="${c.dot[0]}" cy="${c.dot[1]}" r="2.2"/>` : '')).join('') + '<g id="over"></g></svg>';
+  let CQ = [], ci = 0, cdone = [], cshown = false, pin = null, sel = new Set(), vb = [0, 0, W, H];
+  // une organisation : ses membres requis, regroupés en « unités » (un bloc comme l'URSS compte pour un)
+  function orgUnits(o) {
+    return o.pays.map((p) => DATA.blocs[p] ? { n: p, ids: DATA.blocs[p] } : { n: NAME[p] || p, ids: [p] });
+  }
+  function carteStart() {
+    const pts = DATA.points.filter(inCh).map((x) => ({ ...x, type: 'point' }));
+    const orgs = DATA.orgs.filter(inCh).map((x) => ({ ...x, type: 'org' }));
+    const pool = kind.value === 'points' ? pts : kind.value === 'orgs' ? orgs : pts.concat(orgs);
+    CQ = shuffle(pool).slice(0, N); ci = 0; cdone = [];
+    if (!CQ.length) { cp.innerHTML = '<p>Aucun élément de ce type pour ce chapitre : choisis un autre chapitre ou un autre type.</p>'; prog.textContent = ''; return; }
+    carteAsk();
+  }
+  function carteAsk() {
+    if (ci >= CQ.length) { endScreen(cp, cdone, carteStart); return; }
+    const q = CQ[ci];
+    cshown = false; pin = null; sel = new Set(); vb = [0, 0, W, H];
+    prog.textContent = `${ci + 1} / ${CQ.length}`;
+    cp.innerHTML = `<div class="ask"><small>${esc(where(q))}</small><b>${esc(q.t)}</b><span class="how">${q.type === 'point'
+      ? 'Clique sur la carte à l\'endroit de l\'événement, puis valide. Zoome avec + / − ou la molette, déplace la carte en la faisant glisser.'
+      : 'Clique sur les pays membres pour les colorier (un État de l\'époque comme l\'URSS se sélectionne d\'un coup), puis valide.'}</span></div>` +
+      `<div class="mapbox${q.type === 'org' ? ' org' : ''}" id="mb">${mapSvg}<div class="zoom"><button type="button" data-z="1.6" aria-label="Zoomer">+</button><button type="button" data-z="0.625" aria-label="Dézoomer">−</button><button type="button" data-z="0" aria-label="Vue entière">⟲</button></div><div class="tip" id="tip"></div></div>` +
+      `<div class="act"><button class="btn primary" type="button" id="ok">Valider</button><span class="res" id="res">${q.type === 'org' ? '0 pays sélectionné' : ''}</span></div><div class="lists" id="lists"></div>` +
+      '<p class="credit">Fond de carte : Natural Earth (frontières actuelles).</p>';
+    mapEvents(q);
+    cp.querySelector('#ok').addEventListener('click', carteCheck);
+  }
+  function setVB() { cp.querySelector('#map').setAttribute('viewBox', vb.map((v) => v.toFixed(2)).join(' ')); scalePins(); }
+  function zoomAt(f, cx, cy) {
+    const nw = Math.max(W / 14, Math.min(W, vb[2] / f)), nh = nw * H / W, k = nw / vb[2];
+    vb = [cx - (cx - vb[0]) * k, cy - (cy - vb[1]) * k, nw, nh];
+    vb[0] = Math.max(-W * 0.05, Math.min(W * 1.05 - nw, vb[0])); vb[1] = Math.max(-H * 0.05, Math.min(H * 1.05 - nh, vb[1]));
+    setVB();
+  }
+  function scalePins() { const s = vb[2] / W; cp.querySelectorAll('#over circle.pin, #over circle.true').forEach((c) => c.setAttribute('r', 6 * s)); }
+  function mapEvents(q) {
+    const svg = cp.querySelector('#map'), tip = cp.querySelector('#tip');
+    const pt = (e) => { const r = svg.getBoundingClientRect(); return [vb[0] + (e.clientX - r.left) / r.width * vb[2], vb[1] + (e.clientY - r.top) / r.height * vb[3]]; };
+    const ptrs = new Map(); let start = null, moved = false, pinch = 0;
+    svg.addEventListener('pointerdown', (e) => { svg.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]); start = { x: e.clientX, y: e.clientY, vb: vb.slice() }; moved = false; if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); } });
+    svg.addEventListener('pointermove', (e) => {
+      const c = e.target.closest && e.target.closest('.c');
+      tip.textContent = c && (q.type === 'org' || cshown) ? NAME[c.dataset.id] || '' : '';
+      if (!ptrs.has(e.pointerId)) return;
+      ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+      if (ptrs.size === 2) {
+        const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+        if (pinch) { const m = pt({ clientX: (a[0] + b[0]) / 2, clientY: (a[1] + b[1]) / 2 }); zoomAt(d / pinch, m[0], m[1]); }
+        pinch = d; moved = true; return;
+      }
+      if (!start) return;
+      const dx = e.clientX - start.x, dy = e.clientY - start.y;
+      if (!moved && Math.hypot(dx, dy) < 6) return;
+      moved = true;
+      const r = svg.getBoundingClientRect();
+      vb[0] = start.vb[0] - dx / r.width * vb[2]; vb[1] = start.vb[1] - dy / r.height * vb[3];
+      setVB();
+    });
+    const up = (e) => {
+      const was = ptrs.has(e.pointerId); ptrs.delete(e.pointerId);
+      if (ptrs.size) return;
+      pinch = 0;
+      if (!was || moved || cshown || e.type === 'pointercancel') { start = null; return; }
+      start = null;
+      if (q.type === 'point') {
+        pin = pt(e);
+        cp.querySelector('#over').innerHTML = `<circle class="pin" cx="${pin[0]}" cy="${pin[1]}" r="6"/>`;
+        scalePins();
+      } else {
+        const c = e.target.closest && e.target.closest('.c');
+        if (!c) return;
+        const unit = orgBlock(q, c.dataset.id), on = !unit.every((id) => sel.has(id));
+        unit.forEach((id) => (on ? sel.add(id) : sel.delete(id)));
+        paintSel();
+      }
+    };
+    svg.addEventListener('pointerup', up);
+    svg.addEventListener('pointercancel', up);
+    svg.addEventListener('wheel', (e) => { e.preventDefault(); const m = pt(e); zoomAt(e.deltaY < 0 ? 1.25 : 0.8, m[0], m[1]); }, { passive: false });
+    cp.querySelectorAll('[data-z]').forEach((b) => b.addEventListener('click', () => { const z = +b.dataset.z; if (!z) { vb = [0, 0, W, H]; setVB(); } else zoomAt(z, vb[0] + vb[2] / 2, vb[1] + vb[3] / 2); }));
+  }
+  // un clic sur un pays qui faisait partie d'un État de l'époque (selon la question) sélectionne tout l'État
+  function orgBlock(q, id) {
+    for (const p of [...q.pays, ...(q.option || [])]) { const b = DATA.blocs[p]; if (b && b.includes(id)) return b; }
+    return [id];
+  }
+  function paintSel() {
+    cp.querySelectorAll('#map .c').forEach((el) => el.classList.toggle('sel', sel.has(el.dataset.id)));
+    const units = new Set([...sel].map((id) => { const b = Object.entries(DATA.blocs).find(([n, ids]) => ids.includes(id) && CQ[ci].pays.concat(CQ[ci].option || []).includes(n)); return b ? b[0] : id; }));
+    cp.querySelector('#res').textContent = `${units.size} pays sélectionné${units.size > 1 ? 's' : ''}`;
+  }
+  function carteCheck() {
+    if (cshown) { ci++; carteAsk(); return; }
+    const q = CQ[ci];
+    if (q.type === 'point' && !pin) { cp.querySelector('#res').innerHTML = '<span class="mid">Clique d\'abord sur la carte.</span>'; return; }
+    cshown = true;
+    let pts = 0, html = '';
+    if (q.type === 'point') {
+      const truth = toXY(q.lat, q.lon), d = km(toLL(pin[0], pin[1]), [q.lat, q.lon]);
+      pts = d <= q.r ? 10 : Math.max(0, Math.round(10 * (1 - (d - q.r) / 2000)));
+      const rr = q.r / 111 * K * Math.PI / 180;   // tolérance (≈ en px)
+      cp.querySelector('#over').innerHTML = `<circle class="ring" cx="${truth[0]}" cy="${truth[1]}" r="${Math.max(3, rr)}"/><line class="link" x1="${pin[0]}" y1="${pin[1]}" x2="${truth[0]}" y2="${truth[1]}"/>` +
+        `<circle class="pin" cx="${pin[0]}" cy="${pin[1]}" r="6"/><circle class="true" cx="${truth[0]}" cy="${truth[1]}" r="6"/>`;
+      scalePins();
+      html = pts === 10 ? `<span class="ok">Bien placé (à ${Math.round(d)} km) ! +10</span>` : `<span class="${pts >= 5 ? 'mid' : 'ko'}">À ${Math.round(d).toLocaleString('fr-FR')} km du bon endroit (point vert). +${pts}</span>`;
+      // recadre pour voir les deux points
+      const x0 = Math.min(pin[0], truth[0]), x1 = Math.max(pin[0], truth[0]), y0 = Math.min(pin[1], truth[1]), y1 = Math.max(pin[1], truth[1]);
+      const w = Math.min(W, Math.max(W / 8, (x1 - x0) * 1.8, (y1 - y0) * 1.8 * W / H));
+      vb = [(x0 + x1) / 2 - w / 2, (y0 + y1) / 2 - w * H / W / 2, w, w * H / W]; setVB();
+    } else {
+      const units = orgUnits(q), opt = new Set((q.option || []).flatMap((p) => DATA.blocs[p] || [p]));
+      const need = new Set(units.flatMap((u) => u.ids));
+      const good = units.filter((u) => u.ids.every((id) => sel.has(id)));
+      const missing = units.filter((u) => !u.ids.every((id) => sel.has(id)));
+      const wrongIds = [...sel].filter((id) => !need.has(id) && !opt.has(id));
+      pts = Math.max(0, Math.round(10 * (good.length - 0.5 * wrongIds.length) / units.length));
+      cp.querySelectorAll('#map .c').forEach((el) => {
+        const id = el.dataset.id; el.classList.remove('sel');
+        if (need.has(id)) el.classList.add(sel.has(id) ? 'good' : 'miss');
+        else if (sel.has(id) && !opt.has(id)) el.classList.add('bad');
+        else if (sel.has(id)) el.classList.add('sel');
+      });
+      html = `<span class="${pts >= 8 ? 'ok' : pts >= 4 ? 'mid' : 'ko'}">${good.length} / ${units.length} membres trouvés${wrongIds.length ? `, ${wrongIds.length} en trop` : ''}. +${pts}</span>`;
+      cp.querySelector('#lists').innerHTML =
+        (good.length ? `<div><b class="ok">Trouvés :</b> ${good.map((u) => esc(u.n)).join(' · ')}</div>` : '') +
+        (missing.length ? `<div><b class="ko">Manquants :</b> <span class="ko">${missing.map((u) => esc(u.n)).join(' · ')}</span></div>` : '') +
+        (wrongIds.length ? `<div><b class="mid">En trop :</b> <span class="mid">${wrongIds.map((id) => esc(NAME[id] || id)).join(' · ')}</span></div>` : '');
+    }
+    cdone.push({ t: q.t, pts });
+    cp.querySelector('#res').innerHTML = html;
+    cp.querySelector('#ok').textContent = ci + 1 < CQ.length ? 'Suivant →' : 'Voir le résultat';
+  }
+
+  // ======================= onglets =======================
+  let tab = 'frise';
+  function route() {
+    tab = location.hash === '#carte' ? 'carte' : 'frise';
+    document.querySelectorAll('.tabs a').forEach((a) => a.setAttribute('aria-current', a.dataset.t === tab));
+    fp.hidden = tab !== 'frise'; cp.hidden = tab !== 'carte';
+    kind.hidden = tab !== 'carte';
+    (tab === 'frise' ? friseStart : carteStart)();
+  }
+  ch.addEventListener('change', route);
+  kind.addEventListener('change', route);
+  addEventListener('hashchange', route);
+  route();
+}
+</script>
+</body>
+</html>
