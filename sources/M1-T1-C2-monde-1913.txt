@@ -33,6 +33,8 @@ intro: La Première Guerre mondiale surprend un monde qui se croit en paix : l'E
 @Poids démographique de l'Europe
 - {c:26 %} de la population mondiale (Russie comprise), contre {c:22 %} un siècle plus tôt (≈ {c:10 %} aujourd'hui)
 - cause principale : la baisse de la mortalité
+  @Transition démographique
+  - passage de forte natalité / forte mortalité à faible natalité / faible mortalité ; l'Europe est en pleine transition
 - première manifestation de l'« ordre européen »
 
 @Émigration de masse || (3^{e} vague, {d:1895-1913})
@@ -65,6 +67,10 @@ intro: La Première Guerre mondiale surprend un monde qui se croit en paix : l'E
 - Europe industrielle / reste du monde fournisseur de produits bruts
 - souveraineté théoriquement maintenue mais conditions commerciales et financières imposées
 - {l:Amérique latine}, {l:Proche-Orient}… et surtout la {l:Chine}
+  @Loi des avantages comparatifs || ({p:David Ricardo})
+  - chaque pays a intérêt à se spécialiser là où il est relativement le plus efficace : justification libérale de la DIT
+  @Économie-monde
+  - espace économique organisé autour d'un centre ({l:Londres}) et de périphéries dominées
 
 @Statut semi-colonial de la Chine || (politique du *break up*)
 - amorcée par la guerre sino-japonaise ({d:1894-1895})
@@ -147,6 +153,7 @@ intro: La Première Guerre mondiale surprend un monde qui se croit en paix : l'E
 @Système d'alliances
 - système eurocentré : {p:États-Unis} isolationnistes, {p:Japon} limité à l'Extrême-Orient
 - deux réseaux antagonistes inégalement contraignants
+- héritage du « {t:concert des nations européennes} » ({d:1815}) et de l'équilibre des puissances voulu par {p:Bismarck}
   @Triplice || ({d:1882})
   - {p:Allemagne}, {p:Autriche-Hongrie}, {p:Italie}
   @Triple-Entente || ({d:1907})
@@ -160,6 +167,7 @@ intro: La Première Guerre mondiale surprend un monde qui se croit en paix : l'E
 - écoles d'ingénieurs, universités, laboratoires attirent les étudiants du monde entier ({p:Institut Pasteur})
 - {d:1901-1913} : aucun prix Nobel scientifique n'échappe à l'Europe ({p:Pierre et Marie Curie}, {p:Pavlov}, {p:Koch}…)
 - l'Américain {p:Edison} présenté comme un simple « bricoleur de génie »
+- {p:Albert Einstein} (relativité, {d:1905}), {p:Marie Curie} (Nobel {d:1903} et {d:1911}) ; {p:Henry Dunant}, 1^{er} Nobel de la paix ({d:1901})
 
 ### 2. Les révolutions artistiques
 
@@ -169,6 +177,9 @@ intro: La Première Guerre mondiale surprend un monde qui se croit en paix : l'E
 - agences de presse européennes ({p:Reuters}, {p:Havas}) diffusent la vision européenne du monde
   @Avant-gardes
   - peinture, musique, architecture : {l:Paris} et {l:Vienne} capitales de la modernité (cubisme, Stravinsky…)
+  @Futurisme et Sécession
+  - futurisme italien ({p:Marinetti}, {d:1909}) : culte de la vitesse, de la machine et de la guerre
+  - Sécession viennoise ({p:Klimt}, {d:1897}) : rupture avec l'art académique
 
 @Mission civilisatrice
 - conviction de la prééminence de la civilisation européenne, industrielle et « moderne »
@@ -199,6 +210,8 @@ intro: La Première Guerre mondiale surprend un monde qui se croit en paix : l'E
   @Sea power
   - {p:Alfred T. Mahan} (*The Influence of Sea Power upon History*, {d:1890}) : la puissance passe par la mer
   - flotte US : 3^{e} mondiale en {d:1900}, 2^{e} en {d:1908}
+  @Manifest Destiny
+  - « destinée manifeste » : mission providentielle des États-Unis à s'étendre et à diffuser leur modèle
   @Porte ouverte
   - {p:John Hay} en {l:Chine} ; avoirs américains ×10 en Amérique latine ({d:1897-1914}) → esquisse d'une « zone dollar »
 
@@ -232,16 +245,19 @@ intro: La Première Guerre mondiale surprend un monde qui se croit en paix : l'E
 
 ## B. Des revendications protéiformes | La domination européenne suscite des contestations, en Europe comme dans le monde dominé.
 
-### 1. En Europe
+### 1. En Occident : le réveil des travailleurs
 
 @Mouvement ouvrier
 - nouvelle classe ouvrière, plus jeune, féminisée, immigrée, « en miettes » (électricité, taylorisme)
 - grèves spontanées puis syndicats : {c:4,1 millions} de syndiqués britanniques ({d:1914}), CGT {c:700 000}
-- {t:Trade-Unions}, {t:CGT} ({d:1895}), essor du socialisme (Internationale)
+- {t:Trade-Unions}, {t:CGT} ({d:1895}), essor du socialisme (II^{e} Internationale, {d:1889})
+  @Le communisme, avenir de l'humanité ?
+  - le marxisme promet la révolution prolétarienne ; débat entre réformistes et révolutionnaires
+  - la révolution russe de {d:1905} contre {p:Nicolas II} en est une première répétition
   @Malaise agricole
   - les agriculteurs européens peinent à trouver des débouchés et à se moderniser
 
-### 2. Dans le monde dominé
+### 2. Dans le monde dominé : les premiers mouvements indépendantistes
 
 @Nationalismes du monde dominé
 - la colonisation crée aussi des conditions de démarrage (transports, irrigation, industrie)
@@ -276,13 +292,25 @@ intro: La Première Guerre mondiale surprend un monde qui se croit en paix : l'E
 - nihilisme et « volonté de puissance » ({p:Nietzsche}, la « mort de Dieu »)
 
 @Poudrière des Balkans
-- la {t:question d'Orient} provoque crises et guerres depuis un siècle (guerre de Crimée)
+- la {t:question d'Orient} : le partage des dépouilles de l'{l:Empire ottoman} ({p:Abdulhamid II}) provoque crises et guerres depuis un siècle
 - longtemps contenue… jusqu'aux guerres balkaniques ({d:1912-1913})
+- {d:28 juin 1914} : assassinat de l'archiduc {p:François-Ferdinand} à {l:Sarajevo}
+
+@Nationalismes européens
+- nationalisme d'existence (peuples sans État : Polonais, Tchèques, Slaves du Sud) / nationalisme de puissance (grandes puissances)
+- « roman national » enseigné à l'école : patriotisme des masses
+  @Panslavisme et pangermanisme
+  - la {p:Russie} se veut protectrice des Slaves ({l:Serbie}) ; le pangermanisme rêve d'une {t:Mitteleuropa} dominée par l'Allemagne
+  @Irrédentisme
+  - revendication des « terres irrédentes » : Italiens du Trentin et de Trieste, Français pour l'{l:Alsace-Lorraine}
+  @Empires multinationaux fragiles
+  - Autriche-Hongrie de {p:François-Joseph I^{er}}, Russie de {p:Nicolas II}, Empire ottoman
 
 @Engrenage des alliances
 - la course aux armements ne suffit pas : c'est la conjoncture mondiale qui entraîne la guerre
 - trois facteurs : situation internationale fluide, préparatifs militaires conjoints, ralliement britannique
 - {p:Grande-Bretagne} dans le camp antiallemand ({d:1903-1907}) malgré le « Grand Jeu » avec la Russie
+- en France, {p:Raymond Poincaré} (président en {d:1913}) incarne la fermeté face à l'Allemagne
   @Weltpolitik
   - {p:Guillaume II} réclame « une place au soleil » ; flotte allemande contre le *two-power standard*
   @Doctrine Monroe
@@ -306,12 +334,22 @@ intro: La Première Guerre mondiale surprend un monde qui se croit en paix : l'E
 ! Joseph Conrad | mission-civilisatrice | romancier ; *Au cœur des ténèbres* ({d:1899}) dénonce les atrocités coloniales au Congo.
 ! Kipling | mission-civilisatrice | écrivain britannique, prix Nobel ; chantre du « fardeau de l'homme blanc ».
 %% Dirigeants | Dirigeants
+! Bismarck | systeme-d-alliances | chancelier allemand ({d:1871-1890}), artisan de la Triplice et de l'équilibre européen.
+! François-Joseph Ier | nationalismes-europeens | empereur d'Autriche-Hongrie ({d:1848-1916}), à la tête d'un empire multinational fragile.
+! François-Ferdinand | poudriere-des-balkans | héritier d'Autriche-Hongrie, assassiné à Sarajevo le {d:28 juin 1914}.
+! Nicolas II | nationalismes-europeens | dernier tsar de Russie ({d:1894-1917}), protecteur des Slaves des Balkans.
+! Raymond Poincaré | engrenage-des-alliances | président de la République française à partir de {d:1913}.
+! Abdulhamid II | poudriere-des-balkans | sultan ottoman ({d:1876-1909}), absolutiste, renversé par les Jeunes-Turcs.
 ! Theodore Roosevelt | imperialisme-americain | président des États-Unis ({d:1901-1909}) ; *big stick* et diplomatie du dollar dans la Caraïbe, progressisme à l'intérieur.
 ! Woodrow Wilson | progressisme | président des États-Unis à partir de {d:1913} ; poursuit les réformes progressistes.
 ! Mutsu Hito | ere-meiji | empereur du Japon ({d:1867-1912}) ; proclame l'ère Meiji et la modernisation du pays.
 ! Guillaume II | engrenage-des-alliances | empereur allemand ; mène la *Weltpolitik* et réclame « une place au soleil ».
 ! Jules Ferry | mission-civilisatrice | homme d'État français ; théorise le devoir des « races supérieures » de civiliser.
 ! Sun Yat-sen | democratie-liberale | révolutionnaire chinois ; « triple démisme » : indépendance, souveraineté, bien-être du peuple.
+! Albert Einstein | suprematie-scientifique | physicien, théorie de la relativité ({d:1905}).
+! Marie Curie | suprematie-scientifique | physicienne et chimiste, deux fois prix Nobel ({d:1903}, {d:1911}).
+! Henry Dunant | suprematie-scientifique | fondateur de la Croix-Rouge, premier prix Nobel de la paix ({d:1901}).
+! Jacques Marseille | pacte-colonial | historien ; *Empire colonial et capitalisme français* : l'empire, « bonne affaire » pour certaines branches.
 %% Économie & entreprises | Économie
 ! Frederick Taylor | premiere-puissance-industrielle | ingénieur américain ; organisation scientifique du travail ({d:1911}).
 ! Henry Ford | premiere-puissance-industrielle | industriel américain ; fordisme et production de masse de la Ford T.
@@ -348,4 +386,6 @@ intro: La Première Guerre mondiale surprend un monde qui se croit en paix : l'E
 ! Amérique latine | marges-de-l-industrialisation | espace d'exportation de produits bruts, chasse gardée croissante des États-Unis.
 ! Inde | nationalismes-du-monde-domine | joyau de l'empire britannique ; naissance du nationalisme indien.
 ! Balkans | poudriere-des-balkans | « poudrière de l'Europe », cœur de la question d'Orient.
+! Sarajevo | poudriere-des-balkans | capitale de la Bosnie annexée par l'Autriche, lieu de l'attentat du {d:28 juin 1914}.
+! Alsace-Lorraine | nationalismes-europeens | « provinces perdues » par la France en {d:1871}, objet de l'irrédentisme français.
 ! Pays neufs | emigration-de-masse | États-Unis, Canada, Argentine, Australie : terres d'immigration européenne.

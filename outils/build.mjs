@@ -80,7 +80,9 @@ for (const file of fs.readdirSync(COURS).sort()) {
     if (id.startsWith('chf-')) lex.push({ ancre: id, cat: 'chiffre', terme: d.nom, loc: 'Chiffres clés' });
   }
   const nbCartes = Object.keys(entries).length;
-  fiches.push({ file, mod, th, ch, slug: m[4], titre, tagline: tag ? text(tag[1]) : '', intro, html, desc, entries, lex, nbCartes });
+  // titre court pour les étiquettes (lexique) : la partie avant « : »
+  const court = titre.split(' : ')[0];
+  fiches.push({ file, mod, th, ch, slug: m[4], titre, court, tagline: tag ? text(tag[1]) : '', intro, html, desc, entries, lex, nbCartes });
 }
 
 // ---------- les essentiels de chaque fiche (essentiels.json) ----------
@@ -145,7 +147,7 @@ for (const f of fiches) {
       }
     }
     if (!e.o.some((o) => o.f === f.file && o.a === l.ancre)) {
-      e.o.push({ f: f.file, a: l.ancre, l: l.loc, n: `M${f.mod}·T${f.th}·${f.ch}`, ti: f.titre });
+      e.o.push({ f: f.file, a: l.ancre, l: l.loc, n: `M${f.mod}·T${f.th}·${f.ch}`, ti: f.court });
     }
   }
 }

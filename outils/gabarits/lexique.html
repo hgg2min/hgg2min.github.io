@@ -33,9 +33,9 @@
 .c-notion{background:#1C5FA8}.c-auteur{background:#1E7A4C}.c-echelle{background:#7A4C9C}.c-chiffre{background:#9C7A1E}
 .it .d{margin:4px 0 0;font-size:14.5px;color:var(--sub)}
 .it .o{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px}
-.it .o a{font-size:13px;font-weight:600;text-decoration:none;padding:3px 9px;border-radius:6px;background:var(--bg2);border:1px solid var(--line);white-space:nowrap}
+.it .o a{font-size:13px;font-weight:600;text-decoration:none;padding:3px 9px;border-radius:6px;background:var(--bg2);border:1px solid var(--line);max-width:100%;overflow-wrap:anywhere}
 .it .o a:hover{border-color:var(--ink)}
-.it .o a span{font-weight:500;color:var(--sub)}
+.it .o a span{font-weight:500;color:var(--sub);white-space:nowrap}
 .empty{padding:40px 0;color:var(--sub)}
 </style>
 </head>
@@ -117,9 +117,9 @@
     if (!shown.length) { list.innerHTML = '<p class="empty">Aucun résultat. Essaie un autre mot ou une autre catégorie.</p>'; document.getElementById('letters').innerHTML = ''; return; }
     if (words.length) {
       document.getElementById('letters').innerHTML = '';
-      shown.forEach((e) => { e.s = score(e, phrase, words); });
-      shown.sort((a, b) => a.s - b.s || norm(a.t).localeCompare(norm(b.t), 'fr'));
-      const best = shown.filter((e) => e.s < 3), other = shown.filter((e) => e.s === 3);
+      shown.forEach((e) => { e.sc = score(e, phrase, words); });
+      shown.sort((a, b) => a.sc - b.sc || norm(a.t).localeCompare(norm(b.t), 'fr'));
+      const best = shown.filter((e) => e.sc < 3), other = shown.filter((e) => e.sc === 3);
       list.innerHTML =
         (best.length ? `<h2 class="letter">Termes correspondants</h2><div class="items">${best.map(card).join('')}</div>` : '') +
         (other.length ? `<h2 class="letter small">Mentionné dans la définition de…</h2><div class="items">${other.map(card).join('')}</div>` : '');

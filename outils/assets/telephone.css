@@ -1,5 +1,8 @@
 /* Affichage sur téléphone, ajouté automatiquement à chaque fiche par le site.
    Sur ordinateur, rien ne change. Le zoom à deux doigts reste possible. */
+
+/* tous écrans : les longs noms et titres reviennent à la ligne au lieu de déborder */
+.lexitem a,.term,h1{overflow-wrap:anywhere}
 @media screen and (max-width:640px){
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
