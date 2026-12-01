@@ -351,6 +351,38 @@ fs.writeFileSync(path.join(OUT, 'revision.html'), tpl('revision.html', {
   const P = JSON.parse(fs.readFileSync(path.join(ROOT, 'placer.json'), 'utf8'));
   const MAP = JSON.parse(fs.readFileSync(path.join(path.dirname(TPL), 'carte', 'monde.json'), 'utf8'));
   const ids = new Set(MAP.countries.map((c) => c.id));
+  // Article de la fiche lié à chaque élément (affiché après la réponse) : choisi automatiquement
+  // d'après les mots du titre, ou imposé avec « a » (ancre de la carte) dans placer.json.
+  const STOPW = new Set('les des une dans pour par sur aux avec de du la le et en au l d un est son ses'.split(' '));
+  const toks = (t) => text(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').split(' ').filter((w) => w.length > 2 && !STOPW.has(w) && !/^\d+$/.test(w)).map((w) => w.replace(/(es|s|x|e)$/, ''));
+  const blocks = {};
+  for (const f of ordered) blocks[f.file] = f.html.split('<div class="entry" id="').slice(1).map((b) => {
+    const id = b.slice(0, b.indexOf('"'));
+    const body = b.slice(0, b.search(/<div class="divider">|<\/section>/) >>> 0 || undefined);
+    const lis = [...body.replace(/<div class="sub">[\s\S]*?<\/div>/g, '').matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1].replace(/<\/?a\b[^>]*>/g, '').replace(/\s+/g, ' ').trim()).slice(0, 8);
+    const en = f.entries[id] || {};
+    return { id, titre: en.titre || id, lis, tt: new Set(toks(en.titre || '')), tx: new Set(toks(body)), years: new Set((text(body).match(/\b1[5-9]\d\d|20[0-4]\d\b/g) || []).map(Number)) };
+  });
+  const article = (x, file) => {
+    const list = blocks[file] || [];
+    let best = null, bs = 0;
+    if (x.a === '-') return null;
+    if (x.a) {
+      const [pre, id] = x.a.includes('#') ? x.a.split('#') : [x.c, x.a];
+      const ff = ordered.find((g) => g.file.startsWith(pre));
+      best = ff && (blocks[ff.file] || []).find((b) => b.id === id);
+      if (!best) { console.warn(`⚠ placer.json : article ${x.a} introuvable (${x.t})`); return null; }
+      file = ff.file;
+    } else for (const b of list) {
+      const it = toks(x.t.replace(/\(.*?\)/g, ''));
+      let sc = 0;
+      for (const w of it) { if (b.tt.has(w)) sc += 3; else if (b.tx.has(w)) sc += 0.6; }
+      if (x.y && b.years.has(x.y)) sc += 1;
+      if (sc > bs) { bs = sc; best = b; }
+    }
+    if (!best || (!x.a && bs < 3)) return null;
+    return { f: file, a: best.id, t: best.titre, l: best.lis };
+  };
   const usedIds = new Set(P.organisations.flatMap((o) => [...o.pays, ...(o.option || [])]).flatMap((k) => P.blocs[k] || [k]));
   const ficheOf = (c) => (ordered.find((f) => f.file.startsWith(c)) || {}).file;
   const keep = (x) => { const f = ficheOf(x.c); if (!f) console.warn(`⚠ placer.json : chapitre ${x.c} introuvable (${x.t})`); return f; };
@@ -359,9 +391,9 @@ fs.writeFileSync(path.join(OUT, 'revision.html'), tpl('revision.html', {
     TITRE: esc(site.titre),
     DATA: JSON.stringify({
       fiches: ordered.map((f) => ({ file: f.file, t: f.court, n: f.ch })),
-      frise: P.frise.filter(keep).map((x) => ({ f: ficheOf(x.c), t: x.t, y: x.y, m: x.m || 0, d: x.d || 0 })),
-      points: P.points.filter(keep).map((x) => ({ f: ficheOf(x.c), t: x.t, lat: x.lat, lon: x.lon, r: x.r || 300 })),
-      orgs: P.organisations.filter(keep).map((x) => ({ f: ficheOf(x.c), t: x.t, pays: x.pays, option: x.option || [] })),
+      frise: P.frise.filter(keep).map((x) => ({ f: ficheOf(x.c), t: x.t, y: x.y, m: x.m || 0, d: x.d || 0, art: article(x, ficheOf(x.c)) })),
+      points: P.points.filter(keep).map((x) => ({ f: ficheOf(x.c), t: x.t, lat: x.lat, lon: x.lon, r: x.r || 300, art: article(x, ficheOf(x.c)) })),
+      orgs: P.organisations.filter(keep).map((x) => ({ f: ficheOf(x.c), t: x.t, pays: x.pays, option: x.option || [], art: article(x, ficheOf(x.c)) })),
       blocs: P.blocs,
       // petits pays : un rond cliquable seulement s'ils servent dans un exercice (Luxembourg, Singapour…)
       map: { w: MAP.w, h: MAP.h, latT: MAP.latT, countries: MAP.countries.map((c) => (c.dot && !usedIds.has(c.id) ? { id: c.id, n: c.n, d: c.d } : c)) },
