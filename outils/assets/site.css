@@ -88,8 +88,6 @@ h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;letter-spacing:-.02em;line-h
 .card .stats{margin:0;font-size:13px;color:var(--sub)}
 .ess-link{display:inline-block;width:max-content;max-width:100%;font-size:13.5px;font-weight:700;text-decoration:none;color:var(--ink);background:light-dark(#FFF4CC,#3A3220);border:1px solid light-dark(#F2C94C,#6B5A2A);padding:4px 10px;border-radius:999px;margin-top:4px}
 .ess-link:hover{border-color:var(--ink)}
-.card .links{display:flex;flex-wrap:wrap;gap:6px}
-.ess-link.time{background:light-dark(#E3F1F2,#1D3436);border-color:light-dark(#8CC5CA,#2F5A5E)}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:8px}
 .actions .primary{grid-column:1/-1}
 
