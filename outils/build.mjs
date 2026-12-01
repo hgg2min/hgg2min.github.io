@@ -192,14 +192,6 @@ const NAV_DATA = {
     { href: 'carte-mentale.html', t: 'Cartes mentales', i: 'map' },
   ],
   outils: [{ href: 'verification.html', t: 'Vérification des fiches', i: 'check' }],
-  modules: programme.modules.map((mod) => ({
-    num: mod.num, titre: mod.titre, c: MOD_COLORS[(mod.num - 1) % MOD_COLORS.length],
-    themes: mod.themes.map((th) => ({
-      num: th.num, titre: th.titre, total: th.nbChapitres || 0,
-      fiches: fiches.filter((f) => f.mod === mod.num && f.th === th.num).sort((a, b) => a.ch - b.ch)
-        .map((f) => ({ href: `cours/${f.file}`, n: f.ch, t: f.court })),
-    })).filter((th) => th.fiches.length),
-  })).filter((m) => m.themes.length),
 };
 const NAV = (base, here) => `<script>window.HGG_NAV = ${JSON.stringify(NAV_DATA).replace(/</g, '\\u003c')}; window.HGG_BASE = '${base}'; window.HGG_HERE = '${here}';</script>\n<script>\n${asset('nav.js')}</script>\n<script type="module">\n${asset('sync.js')}</script>\n`;
 const tpl = (name, vars, here = name === 'accueil.html' ? 'index.html' : name) => fs.readFileSync(path.join(TPL, name), 'utf8')
@@ -218,8 +210,6 @@ const withPrint = (h) => {
 const READ = `<style>\n${asset('lecture.css')}</style>\n<script>\n${asset('lecture.js')}</script>\n`;
 const dock = (f) => `
 <nav id="hgg-dock" aria-label="Navigation du site">
-  <a href="../index.html#m${f.mod}" title="Retour à l'accueil">← Accueil</a>
-  <a href="../lexique.html" title="Lexique de toutes les fiches">Lexique général</a>
   ${HAS_PDF ? `<a class="dl" href="../telechargements/${pdfName(f.file)}" download title="Télécharger la fiche en PDF (prête à imprimer)">⬇ PDF</a>` : ''}
   <a class="dl" href="../telechargements/${f.file}" download title="Télécharger la fiche en HTML (interactive, s'ouvre dans le navigateur)">⬇ HTML</a>
 </nav>
@@ -305,7 +295,7 @@ const nbTermes = lexique.filter((e) => e.c !== 'chiffre').length;
 fs.writeFileSync(path.join(OUT, 'index.html'), tpl('accueil.html', {
   TITRE: esc(site.titre), SOUSTITRE: esc(site.sousTitre), NAV: navHtml, MODULES: modulesHtml, PROGRESS: progress,
   NBFICHES: fiches.length, NBTERMES: nbTermes, NBCHIFFRES: lexique.length - nbTermes,
-  CONCOURS: esc(site.concours || '04-12'),
+  DEBUT: esc(site.debutPrepa || ''), CONCOURS: esc(site.concours || ''),
 }));
 
 // Lexique

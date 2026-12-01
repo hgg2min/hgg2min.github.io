@@ -28,15 +28,29 @@
 .cal{margin-top:16px}
 .cal h2{font-size:18px;margin-bottom:12px}
 .side{min-width:0;order:2}
+.pocket{display:none}
+/* téléphone : on va droit au but (l'explication est sur l'écran de l'avion) */
+@media(max-width:700px){
+  .hero{padding-top:18px}
+  .hero .intro>h1,.hero .intro>.lead,.hero .intro>.figures{display:none}
+  .pocket{display:block;margin:0 0 8px;font:700 13px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.7px;color:var(--sub)}
+  .hero .search input{font-size:17px;padding:14px 16px}
+  .side{display:flex;flex-direction:column}
+  .side .cal{order:-1;margin:0 0 16px}
+}
 .cal .stats{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 12px;font-size:13px;color:var(--sub)}
 .cal .stats b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:26px;line-height:1.05;color:var(--ink);font-variant-numeric:tabular-nums}
-.cal .grid{display:grid;grid-auto-flow:column;grid-template-rows:auto repeat(7,auto);gap:3px}
-.cal .grid i{aspect-ratio:1;border-radius:2.5px;background:var(--empty);min-width:0}
+.cal .yr{margin:12px 0 4px;font-size:12px;font-weight:700;color:var(--sub)}
+.cal .grid{display:grid;grid-auto-flow:column;grid-template-rows:auto repeat(7,auto);gap:2px}
+.cal .grid i{aspect-ratio:1;border-radius:2px;background:var(--empty);min-width:0}
 .cal .grid i.x{background:none}
 .cal .grid i.done{background:#1E7A4C}
 .cal .grid i.week{background:#6BBF8E}
 .cal .grid i.today{background:#B3372C;box-shadow:0 0 0 2px color-mix(in srgb,#B3372C 30%,transparent)}
 .cal .grid i.end{background:#F2C94C}
+.cal .weeks{display:grid;grid-template-columns:repeat(auto-fill,minmax(13px,1fr));gap:3px}
+.cal .weeks i{aspect-ratio:1;border-radius:3px;background:var(--empty)}
+.cal .weeks i.done{background:#1E7A4C}.cal .weeks i.today{background:#B3372C}.cal .weeks i.end{background:#F2C94C}
 .cal .grid span{font-size:10px;color:var(--sub);white-space:nowrap;overflow:visible;height:13px;line-height:13px}
 .cal .bar{height:7px;border-radius:4px;background:var(--empty);margin-top:12px;overflow:hidden}
 .cal .bar i{display:block;height:100%;background:linear-gradient(90deg,#1E7A4C,#6BBF8E)}
@@ -176,7 +190,6 @@
 <header class="top">
   <div class="wrap">
     <a class="logo" href="index.html">L'HGG <span>en un peu plus de 2 min</span></a>
-    <nav>{{NAV}}</nav>
   </div>
 </header>
 
@@ -190,6 +203,7 @@
         <div><b>{{NBTERMES}}</b>termes au lexique</div>
         <div><b>{{NBCHIFFRES}}</b>chiffres clés</div>
       </div>
+      <p class="pocket">Dictionnaire de poche</p>
       <form class="search" action="lexique.html" method="get" role="search">
         <label for="q" hidden>Chercher dans le lexique</label>
         <input id="q" name="q" type="search" placeholder="Une notion, un acteur, un lieu…" autocomplete="off">
@@ -215,52 +229,72 @@
       {{PROGRESS}}
       <div class="maplegend"><span><i class="full"></i>fiche prête (cliquer pour l'ouvrir)</span><span><i></i>à venir</span></div>
     </div>
-    <div class="map cal" id="cal" data-concours="{{CONCOURS}}"></div>
+    <div class="map cal" id="cal" data-debut="{{DEBUT}}" data-concours="{{CONCOURS}}"></div>
     </div>
   </div>
 </section>
 
 <script>
 {
-  // Calendrier de la prépa : du 1er septembre de l'année scolaire jusqu'au concours (date dans programme.json, « concours » : mois-jour).
-  // Il se met à jour tout seul chaque jour.
+  // Calendrier de la prépa : du début de la prépa (1re année) jusqu'au concours (2e année).
+  // Dates dans programme.json (« debutPrepa », « concours »). Il se met à jour tout seul chaque jour.
   const box = document.getElementById('cal');
-  const [cm, cd] = box.dataset.concours.split('-').map(Number);
+  const ymd = (t) => { const [y, m, d] = t.split('-').map(Number); return new Date(y, m - 1, d); };
   const now = new Date(); now.setHours(0, 0, 0, 0);
-  let y = now.getFullYear();
-  if (now < new Date(y, 8, 1)) y--;                 // avant septembre : année scolaire commencée l'an dernier
-  const start = new Date(y, 8, 1), end = new Date(y + 1, cm - 1, cd);
+  const start = ymd(box.dataset.debut), end = ymd(box.dataset.concours);
   const DAY = 864e5, days = (a, b) => Math.round((b - a) / DAY);
-  const total = days(start, end), done = Math.min(total, Math.max(0, days(start, now)));
-  const monday = new Date(start); monday.setDate(start.getDate() - ((start.getDay() + 6) % 7));   // colonnes = semaines du lundi au dimanche
-  const thisMonday = new Date(now); thisMonday.setDate(now.getDate() - ((now.getDay() + 6) % 7));
-  const nbWeeks = Math.ceil((days(monday, end) + 1) / 7);
+  const mondayOf = (d) => { const m = new Date(d); m.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return m; };
+  const thisMonday = mondayOf(now);
   const MONTHS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
-  let cells = '', lastMonth = -1;
-  for (let w = 0; w < nbWeeks; w++) {
-    const first = new Date(monday); first.setDate(monday.getDate() + w * 7);
-    const m = new Date(Math.max(first, start)).getMonth();
-    cells += `<span>${m !== lastMonth ? MONTHS[m] : ''}</span>`;   // nom du mois au-dessus de sa première semaine
-    lastMonth = m;
-    for (let d = 0; d < 7; d++) {
-      const day = new Date(first); day.setDate(first.getDate() + d);
-      let c = 'x';
-      if (day >= start && day <= end) {
-        if (+day === +end) c = 'end';
-        else if (+day === +now) c = 'today';
-        else if (day < now) c = first < thisMonday ? 'done' : 'week';   // semaines finies en vert foncé, semaine en cours en vert clair
-        else c = '';
+  // une grille par année : une colonne par semaine (lundi → dimanche), une case par jour
+  function grid(from, to) {
+    const monday = mondayOf(from), nbWeeks = Math.ceil((days(monday, to) + 1) / 7);
+    if (box.clientWidth < 560) {
+      // petit écran : une case par semaine
+      let cells = '';
+      for (let w = 0; w < nbWeeks; w++) {
+        const first = new Date(monday); first.setDate(monday.getDate() + w * 7);
+        const last = new Date(first); last.setDate(first.getDate() + 6);
+        const c = last >= end && first <= end ? 'end' : +first === +thisMonday ? 'today' : first < thisMonday ? 'done' : '';
+        cells += `<i class="${c}" title="semaine du ${first.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}"></i>`;
       }
-      cells += `<i class="${c}" title="${day.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}${c === 'end' ? ' : concours' : ''}"></i>`;
+      return `<div class="weeks">${cells}</div>`;
     }
+    let cells = '', lastMonth = -1;
+    for (let w = 0; w < nbWeeks; w++) {
+      const first = new Date(monday); first.setDate(monday.getDate() + w * 7);
+      const m = new Date(Math.max(first, from)).getMonth();
+      cells += `<span>${m !== lastMonth ? MONTHS[m] : ''}</span>`;   // nom du mois au-dessus de sa première semaine
+      lastMonth = m;
+      for (let d = 0; d < 7; d++) {
+        const day = new Date(first); day.setDate(first.getDate() + d);
+        let c = 'x';
+        if (day >= from && day <= to) {
+          if (+day === +end) c = 'end';
+          else if (+day === +now) c = 'today';
+          else if (day < now) c = first < thisMonday ? 'done' : 'week';   // semaines finies en vert foncé, semaine en cours en vert clair
+          else c = '';
+        }
+        cells += `<i class="${c}" title="${day.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}${c === 'end' ? ' : concours' : ''}"></i>`;
+      }
+    }
+    return `<div class="grid" style="grid-template-columns:repeat(${nbWeeks},minmax(0,1fr))">${cells}</div>`;
   }
-  const weeksDone = Math.max(0, Math.floor(days(monday, thisMonday) / 7));
-  const left = Math.max(0, days(now, end));
-  box.innerHTML = `<h2>Ma prépa, jour après jour</h2>
-    <div class="stats"><div><b>${weeksDone}</b>semaine${weeksDone > 1 ? 's' : ''} faite${weeksDone > 1 ? 's' : ''}</div><div><b>${Math.max(0, nbWeeks - weeksDone)}</b>semaines restantes</div><div><b>J-${left}</b>avant le concours (${end.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })})</div></div>
-    <div class="grid" style="grid-template-columns:repeat(${nbWeeks},minmax(0,1fr))">${cells}</div>
+  const y2 = new Date(start.getFullYear() + 1, start.getMonth(), start.getDate());   // rentrée de 2e année
+  const endY1 = new Date(y2); endY1.setDate(y2.getDate() - 1);
+  const total = days(start, end), done = Math.min(total, Math.max(0, days(start, now)));
+  const allWeeks = Math.ceil((days(mondayOf(start), end) + 1) / 7);
+  const weeksDone = Math.max(0, Math.min(allWeeks, Math.floor(days(mondayOf(start), thisMonday) / 7)));
+  const year = now < y2 ? 1 : 2, left = Math.max(0, days(now, end));
+  const draw = () => box.innerHTML = `<h2>Ma prépa, jour après jour</h2>
+    <div class="stats"><div><b>${year === 1 ? '1re' : '2e'}</b>année</div><div><b>${weeksDone}</b>semaine${weeksDone > 1 ? 's' : ''} faite${weeksDone > 1 ? 's' : ''}</div><div><b>${allWeeks - weeksDone}</b>semaines restantes</div><div><b>J-${left}</b>avant le concours (${end.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })})</div></div>
+    <p class="yr">1re année · ${start.getFullYear()}-${start.getFullYear() + 1}</p>${grid(start, endY1)}
+    <p class="yr">2e année · ${y2.getFullYear()}-${y2.getFullYear() + 1} · concours</p>${grid(y2, end)}
     <div class="bar" title="${Math.round(done / total * 100)} % du chemin"><i style="width:${done / total * 100}%"></i></div>
-    <div class="maplegend"><span><i style="background:#1E7A4C"></i>semaine faite</span><span><i style="background:#6BBF8E"></i>semaine en cours</span><span><i style="background:#B3372C"></i>aujourd'hui</span><span><i style="background:#F2C94C"></i>concours</span></div>`;
+    <div class="maplegend"><span><i style="background:#1E7A4C"></i>semaine faite</span>${box.clientWidth < 560 ? '<span><i style="background:#B3372C"></i>cette semaine</span>' : `<span><i style="background:#6BBF8E"></i>semaine en cours</span><span><i style="background:#B3372C"></i>aujourd'hui</span>`}<span><i style="background:#F2C94C"></i>concours</span></div>`;
+  draw();
+  let wide = box.clientWidth >= 560;
+  addEventListener('resize', () => { if ((box.clientWidth >= 560) !== wide) { wide = !wide; draw(); } });
 }
 </script>
 

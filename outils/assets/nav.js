@@ -1,4 +1,4 @@
-// Menu latéral (☰ en haut à gauche) : pages du site, fiches par module et thème,
+// Menu latéral (☰ en haut à gauche) : réglages, pages du site en détail,
 // et, dans une fiche, le plan de la fiche. Raccourcis fixes à côté du bouton : accueil, lexique, outils de révision.
 // Le plan du site (window.HGG_NAV) est écrit dans chaque page par outils/build.mjs.
 (function () {
@@ -15,6 +15,7 @@
     pen: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>',
     map: '<circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5.5" r="2"/><circle cx="19.5" cy="5.5" r="2"/><circle cx="4.5" cy="18.5" r="2"/><circle cx="19.5" cy="18.5" r="2"/><path d="M6 7l3.6 3M18 7l-3.6 3M6 17l3.6-3M18 17l-3.6-3"/>',
     tools: '<path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.6c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3V11"/><path d="M21.5 9v5"/>',
+    gear: '<circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.7 7.7 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.7 7.7 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.7 7.7 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.7 7.7 0 0 0 2.6-1.5l2.4 1 2-3.4z"/>',
     check: '<path d="M5 12.5 10 17 19 7.5"/>'
   };
   function svg(name) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[name] + '</svg>'; }
@@ -37,8 +38,21 @@
       'box-shadow:6px 0 32px rgba(0,0,0,.22);transform:translateX(-105%);transition:transform .25s ease;font:14px/1.45 Inter,system-ui,sans-serif}' +
     '.hgg-drawer.on{transform:none}' +
     '.hgg-drawer .dh{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;padding:0 10px 0 18px;background:#1C1C1A;color:#fff}' +
-    '.hgg-drawer .dh b{font:700 17px/1.2 "Source Serif 4",Georgia,serif}' +
-    '.hgg-drawer .dh b span{color:#F2C94C}' +
+    '.hgg-drawer .set{display:inline-flex;align-items:center;gap:8px;border:0;background:none;color:#fff;font:600 14px Inter,system-ui,sans-serif;padding:7px 10px 7px 6px;margin-left:-8px;border-radius:8px;cursor:pointer;opacity:.9}' +
+    '.hgg-drawer .set:hover,.hgg-drawer .set[aria-expanded=true]{opacity:1;background:rgba(255,255,255,.16)}' +
+    '.hgg-drawer .set svg{transition:transform .4s}.hgg-drawer .set[aria-expanded=true] svg{transform:rotate(60deg)}' +
+    '.hgg-drawer .sets{flex:none;padding:12px 18px 14px;border-bottom:1px solid #E4E0D8;background:#F1EFE9}' +
+    '.hgg-drawer .sets[hidden]{display:none}' +
+    '.hgg-drawer .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#E4E0D8;border-radius:9px;padding:3px}' +
+    '.hgg-drawer .seg button{font:600 13px Inter,system-ui,sans-serif;border:0;border-radius:7px;padding:8px 4px;background:none;color:#1C1C1A;cursor:pointer}' +
+    '.hgg-drawer .seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18)}' +
+    '[data-theme=dark] .hgg-drawer .sets{background:#1E1D1B;border-color:#2E2C28}' +
+    '[data-theme=dark] .hgg-drawer .seg{background:#2A2825}[data-theme=dark] .hgg-drawer .seg button{color:#EDEBE6}[data-theme=dark] .hgg-drawer .seg button[aria-pressed=true]{background:#3A3833}' +
+    // fil d'Ariane
+    '.hgg-crumb{display:inline-flex;align-items:center;gap:8px;min-width:0;padding-left:12px;border-left:1px solid rgba(255,255,255,.18);font:500 14px Inter,system-ui,sans-serif;white-space:nowrap}' +
+    '.hgg-crumb a{color:#fff;opacity:.75;text-decoration:none}.hgg-crumb a:hover{opacity:1;text-decoration:underline}' +
+    '.hgg-crumb i{font-style:normal;opacity:.5}.hgg-crumb b{font-weight:600;color:#F2C94C}' +
+    '@media(max-width:640px){.hgg-crumb{display:none}}' +
     '.hgg-drawer .x{display:inline-flex;border:0;background:none;color:#fff;cursor:pointer;padding:6px;border-radius:7px;opacity:.85}' +
     '.hgg-drawer .x:hover{opacity:1;background:rgba(255,255,255,.16)}' +
     '.hgg-drawer .db{flex:1;overflow-y:auto;padding:6px 0 calc(24px + env(safe-area-inset-bottom,0px))}' +
@@ -48,18 +62,8 @@
     '.hgg-drawer a{color:inherit;text-decoration:none}' +
     '.hgg-drawer .pg{display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:8px;font-weight:600}' +
     '.hgg-drawer .pg.sub{margin-left:18px;padding-block:6px;font-weight:500;font-size:13.5px}' +
-    '.hgg-drawer .pg:hover,.hgg-drawer .fi:hover,.hgg-drawer .pt:hover{background:#F1EFE9}' +
+    '.hgg-drawer .pg:hover,.hgg-drawer .pt:hover{background:#F1EFE9}' +
     '.hgg-drawer .here{background:#EFEDE7;box-shadow:inset 3px 0 0 #1C1C1A}' +
-    // modules et fiches, comme sur l'accueil
-    '.hgg-drawer .mh{display:flex;align-items:center;gap:8px;margin:2px 4px 4px}' +
-    '.hgg-drawer .mnum{color:#fff;font-weight:700;font-size:12.5px;padding:3px 9px;border-radius:6px}' +
-    '.hgg-drawer .mt{margin:0 4px 8px;font:600 15px/1.25 "Source Serif 4",Georgia,serif}' +
-    '.hgg-drawer .th{margin:10px 4px 4px;font-size:12px;font-weight:700}' +
-    '.hgg-drawer .th span{display:block;font-weight:500;color:#6B6456}' +
-    '.hgg-drawer .fi{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;padding:7px 10px;border-radius:8px}' +
-    '.hgg-drawer .fi b{font:700 12px/1 Inter,system-ui,sans-serif;color:#6B6456;font-variant-numeric:tabular-nums;min-width:2.6em}' +
-    '.hgg-drawer .fi span{font:600 15px/1.25 "Source Serif 4",Georgia,serif}' +
-    '.hgg-drawer .fi.here{box-shadow:inset 3px 0 0 var(--c)}' +
     // plan de la fiche ouverte
     '.hgg-drawer .pt{display:block;padding:5px 10px;border-radius:7px;font-size:13.5px;color:#3A362E}' +
     '.hgg-drawer .pt.band{margin-top:6px;font-weight:700;color:#fff;border-radius:6px;padding:6px 10px}' +
@@ -69,12 +73,11 @@
     '[data-theme=dark] .hgg-drawer{background:#141413;color:#EDEBE6}' +
     '[data-theme=dark] .hgg-drawer .sec{border-color:#2E2C28}' +
     '[data-theme=dark] .hgg-drawer .lab{color:#8A8371}' +
-    '[data-theme=dark] .hgg-drawer .th span,[data-theme=dark] .hgg-drawer .fi b{color:#A8A297}' +
+    
     '[data-theme=dark] .hgg-drawer .pt{color:#D6D1C6}' +
     '[data-theme=dark] .hgg-drawer .pt.band{color:#fff}' +
-    '[data-theme=dark] .hgg-drawer .pg:hover,[data-theme=dark] .hgg-drawer .fi:hover,[data-theme=dark] .hgg-drawer .pt:hover,[data-theme=dark] .hgg-drawer .here{background:#232220}' +
+    '[data-theme=dark] .hgg-drawer .pg:hover,[data-theme=dark] .hgg-drawer .pt:hover,[data-theme=dark] .hgg-drawer .here{background:#232220}' +
     '[data-theme=dark] .hgg-drawer .here{box-shadow:inset 3px 0 0 #EDEBE6}' +
-    '[data-theme=dark] .hgg-drawer .fi.here{box-shadow:inset 3px 0 0 var(--c)}' +
     // mention discrète en bas à droite de toutes les pages
     '.hgg-credit{position:fixed;right:10px;bottom:3px;z-index:9998;font:500 11px/1.2 Inter,system-ui,sans-serif;color:currentColor;opacity:.35;pointer-events:none;' +
       'padding-bottom:env(safe-area-inset-bottom,0px)}' +
@@ -126,18 +129,22 @@
       '</span>');
     burger = host.querySelector('.hgg-burger');
 
-    var html = '<div class="dh"><b>L\'HGG <span>en un peu plus de 2 min</span></b><button class="x" type="button" aria-label="Fermer le menu">' + svg('close') + '</button></div><div class="db">';
+    // fil d'Ariane : où suis-je ? (Outils de révision › Flashcards)
+    var logo = host.querySelector('.logo');
+    if (logo) {
+      var trail = [], rev = NAV.pages.filter(function (p) { return p.href === 'reviser.html'; })[0];
+      var mine = NAV.pages.concat(NAV.revision || [], NAV.outils || []).filter(function (p) { return p.href === HERE; })[0];
+      if (inRev && rev) trail.push('<a href="' + esc(BASE + rev.href) + '">' + esc(rev.t) + '</a>');
+      if (mine && HERE !== 'index.html') trail.push('<b>' + esc(mine.t.replace(/ \(.*\)$/, '')) + '</b>');
+      if (trail.length) logo.insertAdjacentHTML('afterend', '<span class="hgg-crumb">' + trail.join('<i>›</i>') + '</span>');
+    }
+
+    var html = '<div class="dh"><button class="set" type="button" aria-expanded="false">' + svg('gear') + 'Réglages</button><button class="x" type="button" aria-label="Fermer le menu">' + svg('close') + '</button></div>' +
+      '<div class="sets" hidden><p class="lab">Apparence</p><div class="seg"><button type="button" data-t="light">☀ Jour</button><button type="button" data-t="dark">☾ Nuit</button><button type="button" data-t="auto">Auto</button></div></div>' +
+      '<div class="db">';
     html += plan();
     html += '<div class="sec">' + NAV.pages.map(function (p) { return link(p.href, 'pg', svg(p.i) + esc(p.t)); }).join('') +
       (NAV.revision || []).map(function (p) { return link(p.href, 'pg sub', svg(p.i) + esc(p.t)); }).join('') + '</div>';
-    NAV.modules.forEach(function (m) {
-      html += '<div class="sec" style="--c:' + m.c + '"><div class="mh"><span class="mnum" style="background:' + m.c + '">Module ' + m.num + '</span></div><p class="mt">' + esc(m.titre) + '</p>';
-      m.themes.forEach(function (th) {
-        html += '<p class="th" style="color:' + m.c + '">Thème ' + th.num + '<span>' + esc(th.titre) + '</span></p>' +
-          th.fiches.map(function (f) { return link(f.href, 'fi', '<b>' + f.n + (th.total ? ' / ' + th.total : '') + '</b><span>' + esc(f.t) + '</span>'); }).join('');
-      });
-      html += '</div>';
-    });
     html += '<div class="sec">' + NAV.outils.map(function (p) { return link(p.href, 'pg', svg(p.i) + esc(p.t)); }).join('') + '</div></div>';
 
     veil = document.createElement('div');
@@ -153,6 +160,12 @@
     burger.addEventListener('click', function (e) { e.stopPropagation(); open(); });
     veil.addEventListener('click', close);
     drawer.querySelector('.x').addEventListener('click', close);
+    // réglages dans le menu (mêmes que la roue crantée)
+    var sets = drawer.querySelector('.sets'), setBtn = drawer.querySelector('.set');
+    function markTheme() { var t = window.HGG_THEME ? window.HGG_THEME.get() : 'light'; sets.querySelectorAll('[data-t]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.t === t); }); }
+    setBtn.addEventListener('click', function () { sets.hidden = !sets.hidden; setBtn.setAttribute('aria-expanded', !sets.hidden); markTheme(); });
+    sets.addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (b && window.HGG_THEME) { window.HGG_THEME.set(b.dataset.t); markTheme(); } });
+    window.addEventListener('hgg-sync', markTheme);
     drawer.addEventListener('click', function (e) { if (e.target.closest('a[href^="#"]')) close(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   });

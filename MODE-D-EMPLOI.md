@@ -57,8 +57,8 @@ Pour corriger ou compléter l'une de ces fiches (par exemple avec tes notes manu
 
 ## Menu
 
-- **☰ en haut à gauche** : ouvre le menu du site. Dans une fiche, il affiche d'abord le **plan de la fiche** (parties et sous-parties, lexique, index), puis les pages du site et toutes les fiches par module et thème.
-- À côté du ☰, trois raccourcis : accueil, lexique général, outils de révision. La roue crantée (jour / nuit) est en haut à droite.
+- **☰ en haut à gauche** : ouvre le menu du site. En haut, **⚙ Réglages** (jour / nuit / auto). Dans une fiche, il affiche ensuite le **plan de la fiche** (parties et sous-parties, lexique, index), puis les pages du site en détail (accueil, lexique, outils de révision et chacun de leurs outils). Les fiches se trouvent sur l'accueil.
+- À côté du ☰, trois raccourcis, identiques sur toutes les pages : accueil, lexique général, outils de révision. Après le titre, le **fil d'Ariane** indique où tu es (ex. « Outils de révision › Flashcards »). La roue crantée (jour / nuit) est en haut à droite.
 
 ## Réviser : flashcards
 
@@ -86,5 +86,7 @@ Les sujets se mettent à jour tout seuls quand tu ajoutes ou modifies une fiche.
 En haut à gauche : ☰ menu, accueil, lexique, et la toque **Outils de révision**, qui ouvre la page où l'on choisit son exercice : page blanche (texte), flashcards, carte mentale, plus le défi du jour et L'essentiel.
 
 ## Calendrier de la prépa (accueil)
-Une case par jour, du 1er septembre jusqu'au concours : semaines faites en vert foncé, semaine en cours en vert clair, aujourd'hui en rouge, concours en jaune. Il avance tout seul. La date du concours est dans **`programme.json`**, ligne `"concours": "04-12"` (mois-jour) : change-la quand la date officielle est connue.
+Du début de la prépa (1re année) jusqu'au concours (2e année), une grille par année : une case par jour sur ordinateur, une case par semaine sur téléphone. Semaines faites en vert foncé, semaine en cours en vert clair, aujourd'hui en rouge, concours en jaune. Il avance tout seul. Les dates sont dans **`programme.json`** : `"debutPrepa": "2026-09-01"` et `"concours": "2028-04-12"` (année-mois-jour). Change la date du concours quand la date officielle est connue.
 
+## Accueil sur téléphone
+Sur téléphone, l'accueil va droit au but (l'explication est sur l'écran de l'avion) : le **dictionnaire de poche** (recherche dans le lexique), les outils de révision, le calendrier, l'avancement du programme, puis tous les chapitres.
