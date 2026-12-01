@@ -4,29 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<title>Les essentiels — {{TITRE}}</title>
+<title>L'essentiel — {{TITRE}}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <style>
 .lhead{padding-block:clamp(24px,3vw,44px) 18px;border-bottom:1px solid var(--line)}
 .lhead h1{font-size:clamp(32px,4vw,46px)}
-.lhead h1 span{color:#E0A800}
+.lhead h1 span{color:#B3372C}
 .lhead p{color:var(--sub);margin:8px 0 0;max-width:46em}
 .ess{padding-block:28px 36px;border-bottom:1px solid var(--line);scroll-margin-top:60px}
 .ehead{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:14px}
 .where{margin:0 0 4px;font-size:14px;font-weight:700;color:var(--c)}
 .ehead h2{font-size:clamp(24px,3vw,32px)}
 .etools{display:flex;gap:8px;flex-wrap:wrap}
-.quiz[aria-pressed=true]{background:#E0A800;border-color:#E0A800;color:#1C1C1A}
+.quiz[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
 .elist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:0 36px}
 .eit{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.en{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:26px;line-height:1;color:var(--c);text-align:right;font-variant-numeric:tabular-nums}
+.en{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:26px;line-height:1;color:var(--g);text-align:right;font-variant-numeric:tabular-nums}
 .et{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
 .et a{font-weight:700;font-size:16.5px;text-decoration:none}
 .et a:hover{text-decoration:underline}
-.tag{font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;color:#fff;white-space:nowrap}
-.c-notion{background:#1C5FA8}.c-auteur{background:#1E7A4C}.c-echelle{background:#C23B82}.c-chiffre{background:#9C7A1E}.c-date{background:#B3372C}
+.tag{font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;color:#fff;white-space:nowrap;background:var(--g)}
 .gtabs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
 .gt{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;text-decoration:none;color:#fff!important;padding:6px 12px;border-radius:999px}
 .gt b{background:rgba(255,255,255,.25);padding:0 7px;border-radius:999px;font-size:12.5px}
@@ -34,12 +33,10 @@
 .gh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
 .gh h3{font-size:22px;display:flex;align-items:center;gap:10px}
 .gh h3 .tag{font-family:Inter,system-ui,sans-serif;font-size:13px;padding:2px 9px}
-.g-dates .et a{color:#B3372C;font-family:"Source Serif 4",Georgia,serif;font-size:18px}
-.g-chiffres .et a{color:#9C7A1E;font-family:"Source Serif 4",Georgia,serif;font-size:18px}
 .loc{font-size:13px;color:var(--sub);white-space:nowrap}
-.why{margin:5px 0 0;font-size:15px}
-.def{margin:3px 0 0;font-size:14px;color:var(--sub)}
-.def::before{content:"→ "}
+.ans{margin:5px 0 0;font-size:15.5px;font-weight:600;color:var(--g)}
+.ans::before{content:"→ "}
+.why{margin:3px 0 0;font-size:14px;color:var(--sub)}
 /* mode révision : les explications sont cachées, un appui les dévoile */
 .grp.quizzing .eit{cursor:pointer}
 .grp.quizzing .eit .hide{display:none}
@@ -61,8 +58,8 @@
 </header>
 
 <div class="lhead"><div class="wrap">
-  <h1><span>★</span> Les essentiels</h1>
-  <p>Pour chaque chapitre, ce qu'il faut connaître absolument : 20 notions, 10 acteurs, 10 dates, 10 chiffres clés et les échelles qui comptent, avec la raison pour laquelle chacun est incontournable. En <b>mode révision</b>, les explications sont cachées : essaie de les retrouver de tête, puis touche une ligne pour vérifier.</p>
+  <h1><span>◎</span> L'essentiel</h1>
+  <p>Pour chaque chapitre, les éléments les plus importants, rangés par type : citations, définitions, auteurs et œuvres, notions, acteurs, dates, chiffres et lieux. Ce sont ceux qu'il faut savoir restituer en devoir ; ils alimentent aussi les flashcards. En <b>mode révision</b>, les réponses sont cachées : retrouve-les de tête, puis touche une ligne pour vérifier.</p>
 </div></div>
 
 <main class="wrap">
@@ -72,6 +69,18 @@
 <footer class="wrap"><a href="index.html">← Retour à l'accueil</a></footer>
 
 <script>
+{
+  // tes ajouts personnels (cible ◎ dans les fiches) apparaissent à la fin de chaque chapitre
+  let perso = [];
+  try { perso = JSON.parse(localStorage.getItem('hgg-pc-perso')) || []; } catch (e) {}
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  document.querySelectorAll('.ess[data-file]').forEach((sec) => {
+    const mine = perso.filter((p) => p.f === sec.dataset.file);
+    if (!mine.length) return;
+    sec.insertAdjacentHTML('beforeend', `<div class="grp" style="--g:#1C1C1A"><div class="gh"><h3><span class="tag">${mine.length}</span> Mes ajouts</h3><button class="btn quiz" type="button" aria-pressed="false">Mode révision</button></div><p class="score"></p><ol class="elist">` +
+      mine.map((p, k) => `<li class="eit"><span class="en">${k + 1}</span><div class="eb"><div class="et"><a href="cours/${encodeURIComponent(p.f)}#${encodeURIComponent(p.a)}">${esc(p.q)}</a></div><div class="hide"><p class="ans">${esc(p.r)}</p></div></div></li>`).join('') + '</ol></div>');
+  });
+}
 {
   document.querySelectorAll('.grp').forEach((sec) => {
     const btn = sec.querySelector('.quiz');

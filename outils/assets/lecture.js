@@ -1,10 +1,9 @@
 // Lecture en ligne (ajoutée aux fiches du site, absente des fichiers téléchargés) :
-// fiches des noms, badges « Essentiel », barre du haut qui suit la lecture,
+// fiches des noms, cibles « l'essentiel », barre du haut qui suit la lecture,
 // barres qui restent en place pendant le zoom à deux doigts.
 (function () {
   var dock = document.getElementById('hgg-dock');
   var bar = document.querySelector('.topbar');
-  var essUrl = dock.getAttribute('data-ess');
 
   function txt(el) { return el.textContent.replace(/\s+/g, ' ').trim(); }
   function esc(s) { return s.replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -27,7 +26,7 @@
     var el = document.getElementById(id), kind = KINDS[id.split('-')[0]];
     if (!el || !kind) return false;
     var copy = el.cloneNode(true);
-    copy.querySelectorAll('.hgg-star').forEach(function (s) { s.remove(); });
+    copy.querySelectorAll('.hgg-target').forEach(function (s) { s.remove(); });
     var full = txt(copy), cut = full.indexOf(' — ');
     var card = el.querySelector('a[href^="#"]');
     var name = cut > 0 ? full.slice(0, cut) : full;
@@ -86,24 +85,16 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
   window.addEventListener('scroll', function () { if (!pop.hidden) place(); }, { passive: true });
 
-  // ---------- badges « Essentiel » ----------
-  (window.HGG_ESS || []).forEach(function (id) {
-    var el = document.getElementById(id);
-    var target = el && el.querySelector(':scope > .term, :scope > a, :scope > span');
-    if (!target) return;
-    target.insertAdjacentHTML('afterend', '<a class="hgg-star" href="' + esc(essUrl) + '" title="Un des essentiels du chapitre">★ Essentiel</a>');
-  });
-
-  // ---------- par cœur : une cible sur chaque carte et chaque encadré ----------
-  // Cible pleine (rouge) = élément à savoir par cœur : sélection du site ou ajout personnel.
+  // ---------- l'essentiel : une cible sur chaque carte et chaque encadré ----------
+  // Cible pleine (rouge) = fait partie de l'essentiel : sélection du site ou ajout personnel.
   // Un appui l'ajoute ou le retire (les retraits de la sélection du site sont mémorisés à part).
-  var PC = window.HGG_PC || { file: '', ids: {} };
+  var PC = window.HGG_ESS || { file: '', ids: [] };
   function load(k) { try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return []; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   document.querySelectorAll('.entry > .term, .entry .sub > .term').forEach(function (term) {
     var block = term.parentElement, card = term.closest('.entry');
     var key = card.id + '|' + txt(term);
-    var site = block === card && PC.ids[card.id] ? PC.file + '#' + card.id : null;   // sélection du site (cartes)
+    var site = block === card && PC.ids.indexOf(card.id) >= 0 ? PC.file + '#' + card.id : null;   // sélection du site (cartes)
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'hgg-target';
@@ -115,8 +106,8 @@
     function mark() {
       var v = on();
       b.setAttribute('aria-pressed', v);
-      b.title = v ? 'À savoir par cœur (appuie pour retirer)' : 'Ajouter à mes éléments « par cœur »';
-      b.setAttribute('aria-label', (v ? 'Retirer de' : 'Ajouter à') + ' « par cœur » : ' + txt(term));
+      b.title = v ? "Fait partie de l'essentiel (appuie pour retirer)" : "Ajouter à mon essentiel";
+      b.setAttribute('aria-label', (v ? 'Retirer de' : 'Ajouter à') + " l'essentiel : " + txt(term));
     }
     b.addEventListener('click', function (e) {
       e.preventDefault();
@@ -131,7 +122,7 @@
           var pts = [].map.call(block.querySelectorAll(':scope > .pts > li'), txt).join(' ; ');
           // recto = l'en-tête (terme + date, auteur…), sans les points, encadrés ni badges
           var head = block.cloneNode(true);
-          head.querySelectorAll('.pts, .sub, .hgg-target, .hgg-star').forEach(function (x) { x.remove(); });
+          head.querySelectorAll('.pts, .sub, .hgg-target').forEach(function (x) { x.remove(); });
           list.push({ k: key, f: PC.file, a: card.id, q: txt(head), r: pts, d: Date.now() });
         }
         save('hgg-pc-perso', list);

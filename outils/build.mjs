@@ -1,4 +1,4 @@
-// Construit le site à partir des fiches du dossier « cours/ », de « programme.json » et de « essentiels.json ».
+// Construit le site à partir des fiches du dossier « cours/ », de « programme.json » et de « essentiel.json ».
 // Usage : node outils/build.mjs   → génère le dossier « _site/ »
 // Les PDF demandent en plus Playwright (Chromium) et pdftotext ; sans eux, le reste du site est construit quand même.
 
@@ -85,48 +85,44 @@ for (const file of fs.readdirSync(COURS).sort()) {
   fiches.push({ file, mod, th, ch, slug: m[4], titre, court, tagline: tag ? text(tag[1]) : '', intro, html, desc, entries, lex, nbCartes });
 }
 
-// ---------- les essentiels de chaque fiche (essentiels.json) ----------
-let essentiels = {};
-try { essentiels = JSON.parse(fs.readFileSync(path.join(ROOT, 'essentiels.json'), 'utf8')); } catch { console.warn('⚠ essentiels.json absent ou illisible'); }
+// ---------- l'essentiel de chaque chapitre (essentiel.json) ----------
+// Une seule catégorie : les éléments les plus importants, rangés par type.
+// Chaque élément devient une flashcard : recto « q », verso « r » (écrits dans le fichier, ou tirés de la fiche).
+let essentiel = {};
+try { essentiel = JSON.parse(fs.readFileSync(path.join(ROOT, 'essentiel.json'), 'utf8')); } catch { console.warn('⚠ essentiel.json absent ou illisible'); }
 const ESS_GROUPS = [
-  { k: 'notions', label: 'Notions', cat: 'notion' },
-  { k: 'acteurs', label: 'Acteurs', cat: 'auteur' },
-  { k: 'dates', label: 'Dates', cat: 'date' },
-  { k: 'chiffres', label: 'Chiffres clés', cat: 'chiffre' },
-  { k: 'echelles', label: 'Échelles & espaces', cat: 'echelle' },
+  { k: 'citations', label: 'Citations', c: '#B3372C' },
+  { k: 'definitions', label: 'Définitions', c: '#1C5FA8' },
+  { k: 'oeuvres', label: 'Auteurs & œuvres', c: '#7A4C9C' },
+  { k: 'notions', label: 'Notions', c: '#0F7A82' },
+  { k: 'acteurs', label: 'Acteurs', c: '#1E7A4C' },
+  { k: 'dates', label: 'Dates', c: '#C2410C' },
+  { k: 'chiffres', label: 'Chiffres clés', c: '#9C7A1E' },
+  { k: 'echelles', label: 'Échelles & lieux', c: '#C23B82' },
 ];
 for (const f of fiches) {
-  const src = essentiels[f.file] || {};
-  f.ess = [];       // [{ k, label, cat, items: [...] }]
+  const src = essentiel[f.file] || {};
+  f.ess = [];
   f.essIds = new Set();
   for (const g of ESS_GROUPS) {
     const items = [];
     for (const it of src[g.k] || []) {
       const en = f.entries[it.id], d = f.desc[it.id];
-      const lx = f.lex.find((l) => l.ancre === it.id);
-      const loc = lx && /^(Intro|I|II|III|IV)/.test(lx.loc) ? lx.loc : '';
       if (!en && !d) { console.warn(`⚠ Essentiel introuvable dans ${f.file} : ${it.id}`); continue; }
-      if (g.k === 'dates') items.push({ id: it.id, titre: it.date, sous: it.quoi, def: '', pourquoi: it.pourquoi || '', loc });
-      else if (en) items.push({ id: it.id, titre: en.titre, def: en.point, pourquoi: it.pourquoi || '', loc });
-      else items.push({ id: it.id, titre: d.nom, def: d.texte, pourquoi: it.pourquoi || '', loc: '' });
-      if (g.k !== 'dates') f.essIds.add(it.id);
+      let q = it.q, r = it.r;
+      if (!q) {
+        if (en) { q = en.titre; r = en.point; }
+        else if (it.id.startsWith('chf-')) { q = d.texte; r = d.nom; }   // chiffre : on part du sens, on retrouve le chiffre
+        else { q = d.nom; r = d.texte; }
+      }
+      const lx = f.lex.find((l) => l.ancre === it.id);
+      const loc = lx && /^(Intro|I|II|III|IV|V)/.test(lx.loc) ? lx.loc : '';
+      items.push({ id: it.id, q, r, w: it.pourquoi || '', loc });
+      f.essIds.add(it.id);
     }
     if (items.length) f.ess.push({ ...g, items });
   }
   f.essCount = f.ess.reduce((n, g) => n + g.items.length, 0);
-}
-
-// ---------- éléments à connaître par cœur (par-coeur.json) ----------
-let parCoeur = {};
-try { parCoeur = JSON.parse(fs.readFileSync(path.join(ROOT, 'par-coeur.json'), 'utf8')); } catch { console.warn('⚠ par-coeur.json absent ou illisible'); }
-for (const f of fiches) {
-  f.pc = (parCoeur[f.file] || []).filter((it) => {
-    if (f.entries[it.id]) return true;
-    console.warn(`⚠ Par cœur introuvable dans ${f.file} : ${it.id}`);
-    return false;
-  });
-  f.pcIds = {};
-  for (const it of f.pc) f.pcIds[it.id] = (f.pcIds[it.id] || 0) + 1;
 }
 
 // ---------- lexique général ----------
@@ -183,7 +179,7 @@ const NAV_DATA = {
   pages: [
     { href: 'index.html', t: 'Accueil', i: 'home' },
     { href: 'lexique.html', t: 'Lexique général', i: 'book' },
-    { href: 'essentiel.html', t: 'Les essentiels', i: 'star' },
+    { href: 'essentiel.html', t: "L'essentiel", i: 'star' },
     { href: 'revision.html', t: 'Réviser', i: 'target' },
   ],
   outils: [{ href: 'verification.html', t: 'Vérification des fiches', i: 'check' }],
@@ -212,13 +208,13 @@ const withPrint = (h) => {
 };
 const READ = `<style>\n${asset('lecture.css')}</style>\n<script>\n${asset('lecture.js')}</script>\n`;
 const dock = (f) => `
-<nav id="hgg-dock" aria-label="Navigation du site" data-ess="${f.essCount ? `../essentiel.html#f-${f.slug}` : ''}">
+<nav id="hgg-dock" aria-label="Navigation du site">
   <a href="../index.html#m${f.mod}" title="Retour à l'accueil">← Accueil</a>
   <a href="../lexique.html" title="Lexique de toutes les fiches">Lexique général</a>
   ${HAS_PDF ? `<a class="dl" href="../telechargements/${pdfName(f.file)}" download title="Télécharger la fiche en PDF (prête à imprimer)">⬇ PDF</a>` : ''}
   <a class="dl" href="../telechargements/${f.file}" download title="Télécharger la fiche en HTML (interactive, s'ouvre dans le navigateur)">⬇ HTML</a>
 </nav>
-<script>window.HGG_ESS = ${JSON.stringify([...f.essIds])}; window.HGG_PC = ${JSON.stringify({ file: f.file, ids: f.pcIds })};</script>
+<script>window.HGG_ESS = ${JSON.stringify({ file: f.file, ids: [...f.essIds].filter((id) => f.entries[id]) })};</script>
 ${READ}`;
 for (const f of fiches) {
   const h = withPrint(f.html);
@@ -248,7 +244,7 @@ for (const mod of programme.modules) {
           <h4><a href="cours/${f.file}">${esc(f.titre)}</a></h4>
           <p class="desc">${esc(f.tagline || f.intro.slice(0, 160))}</p>
           <p class="stats">${f.nbCartes} cartes · ${lexCount(f)} termes au lexique</p>
-          ${f.essCount ? `<a class="ess-link" href="essentiel.html#f-${f.slug}">★ L'essentiel du chapitre (${f.essCount})</a>` : ''}
+          ${f.essCount ? `<a class="ess-link" href="essentiel.html#f-${f.slug}">◎ L'essentiel du chapitre (${f.essCount})</a>` : ''}
           <div class="actions">
             <a class="btn primary" href="cours/${f.file}">Lire</a>
             ${HAS_PDF ? `<a class="btn" href="telechargements/${pdfName(f.file)}" download title="Prête à imprimer">⬇ PDF</a>` : ''}
@@ -308,27 +304,27 @@ fs.writeFileSync(path.join(OUT, 'lexique.html'), tpl('lexique.html', {
   DATA: JSON.stringify({ cats: CATS, items: lexique }).replace(/</g, '\\u003c'),
 }));
 
-// Les essentiels
+// L'essentiel : chaque chapitre, ses éléments rangés par type, avec un mode révision
 let essHtml = '';
 for (const f of [...fiches].sort((a, b) => a.mod - b.mod || a.th - b.th || a.ch - b.ch)) {
   if (!f.essCount) continue;
-  const tabs = f.ess.map((g) => `<a href="#f-${f.slug}-${g.k}" class="gt c-${g.cat}">${g.label} <b>${g.items.length}</b></a>`).join('');
+  const tabs = f.ess.map((g) => `<a href="#f-${f.slug}-${g.k}" class="gt" style="background:${g.c}">${g.label} <b>${g.items.length}</b></a>`).join('');
   const groups = f.ess.map((g) => `
-    <div class="grp" id="f-${f.slug}-${g.k}">
-      <div class="gh"><h3><span class="tag c-${g.cat}">${g.items.length}</span> ${g.label}</h3><button class="btn quiz" type="button" aria-pressed="false">Mode révision</button></div>
+    <div class="grp" id="f-${f.slug}-${g.k}" style="--g:${g.c}">
+      <div class="gh"><h3><span class="tag">${g.items.length}</span> ${g.label}</h3><button class="btn quiz" type="button" aria-pressed="false">Mode révision</button></div>
       <p class="score"></p>
-      <ol class="elist g-${g.k}">${g.items.map((e, k) => `
+      <ol class="elist">${g.items.map((e, k) => `
         <li class="eit"><span class="en">${k + 1}</span><div class="eb">
-          <div class="et"><a href="cours/${f.file}#${e.id}">${esc(e.titre)}</a>${e.loc ? `<span class="loc">${esc(e.loc)}</span>` : ''}</div>
-          <div class="hide">${e.sous ? `<p class="why">${esc(e.sous)}</p>` : ''}${e.pourquoi ? `<p class="why">${esc(e.pourquoi)}</p>` : ''}${e.def ? `<p class="def">${esc(e.def)}</p>` : ''}</div>
+          <div class="et"><a href="cours/${f.file}#${e.id}">${esc(e.q)}</a>${e.loc ? `<span class="loc">${esc(e.loc)}</span>` : ''}</div>
+          <div class="hide"><p class="ans">${esc(e.r)}</p>${e.w ? `<p class="why">${esc(e.w)}</p>` : ''}</div>
         </div></li>`).join('')}
       </ol>
     </div>`).join('');
   essHtml += `
-  <section class="ess m${f.mod}" id="f-${f.slug}">
+  <section class="ess m${f.mod}" id="f-${f.slug}" data-file="${f.file}">
     <div class="ehead">
       <div><p class="where">Module ${f.mod} · Thème ${f.th} · n°${f.ch}</p><h2>${esc(f.titre)}</h2></div>
-      <div class="etools"><a class="btn" href="cours/${f.file}">Lire la fiche</a></div>
+      <div class="etools"><a class="btn" href="revision.html">◎ Flashcards</a><a class="btn" href="cours/${f.file}">Lire la fiche</a></div>
     </div>
     <nav class="gtabs">${tabs}</nav>
     ${groups}
@@ -338,13 +334,14 @@ fs.writeFileSync(path.join(OUT, 'essentiel.html'), tpl('essentiel.html', {
   TITRE: esc(site.titre), CONTENU: essHtml || '<p class="empty">Aucun essentiel pour l\'instant.</p>',
 }));
 
-// Espace révision : flashcards (répétition espacée façon Anki) et liste « par cœur »
+// Espace révision : flashcards (répétition espacée façon Anki) sur l'essentiel de chaque chapitre
 const ordered = [...fiches].sort((a, b) => a.mod - b.mod || a.th - b.th || a.ch - b.ch);
 fs.writeFileSync(path.join(OUT, 'revision.html'), tpl('revision.html', {
   TITRE: esc(site.titre),
   DATA: JSON.stringify({
     fiches: ordered.map((f) => ({ file: f.file, t: f.court, n: f.ch, m: f.mod, th: f.th })),
-    cards: ordered.flatMap((f) => f.pc.map((it, i) => ({ id: `${f.file}#${i}`, f: f.file, a: it.id, type: it.type, q: it.q, r: it.r }))),
+    groups: Object.fromEntries(ESS_GROUPS.map((g) => [g.k, { t: g.label, c: g.c }])),
+    cards: ordered.flatMap((f) => f.ess.flatMap((g) => g.items.map((it, i) => ({ id: `${f.file}#${g.k}#${i}`, f: f.file, a: it.id, type: g.k, q: it.q, r: it.r })))),
   }).replace(/</g, '\\u003c'),
 }));
 

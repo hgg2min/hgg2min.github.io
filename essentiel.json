@@ -1,0 +1,1067 @@
+{
+ "_aide": "L'essentiel de chaque chapitre, en une seule catégorie. Groupes : citations, definitions, oeuvres (auteur + œuvre + date), notions, acteurs, dates, chiffres, echelles. Pour citations / définitions / œuvres / dates / chiffres : « id » = carte, « q » = question (recto), « r » = réponse exacte (verso). Pour notions / acteurs / echelles (et chiffres de l'index) : « id » seul ; le recto et le verso sont tirés de la fiche (titre et définition, ou portrait de l'index). « pourquoi » (facultatif) dit pourquoi c'est important.",
+ "M1-T1-C1-geopolitique.html": {
+  "citations": [
+   {
+    "id": "geopolitique",
+    "q": "« La politique de toutes les puissances est dans leur géographie » : qui ?",
+    "r": "Napoléon Ier"
+   },
+   {
+    "id": "heartland",
+    "q": "Citation de Mackinder sur le Heartland",
+    "r": "« Qui contrôle le cœur du monde contrôle l'île mondiale ; qui contrôle l'île mondiale commande le monde » (1919) – théorie de 1904"
+   },
+   {
+    "id": "rimland",
+    "q": "Citation de Spykman sur le Rimland",
+    "r": "« Qui contrôle le Rimland tient l'Eurasie ; qui tient l'Eurasie contrôle le destin du monde »"
+   },
+   {
+    "id": "histoire-et-geographie",
+    "q": "Élisée Reclus : la géographie, c'est…",
+    "r": "« L'Histoire dans l'espace, de même que l'Histoire est la Géographie dans le temps »"
+   },
+   {
+    "id": "constructivisme",
+    "q": "Formule de Wendt (1992)",
+    "r": "« L'anarchie est ce que les États en font » (Anarchy is what states make of it)"
+   }
+  ],
+  "definitions": [
+   {
+    "id": "geopolitique",
+    "q": "Définition de la géopolitique selon Yves Lacoste",
+    "r": "« Tout ce qui concerne les rivalités de pouvoirs ou d'influences sur des territoires et les populations qui y vivent » (Y. Lacoste, 2008)"
+   },
+   {
+    "id": "kjellen",
+    "q": "Définition de la géopolitique selon Rudolf Kjellén (1899)",
+    "r": "« La science de l'État en tant qu'organisme géographique, tel qu'il se manifeste dans l'espace »"
+   },
+   {
+    "id": "critiques-de-la-geopolitik",
+    "q": "Le possibilisme (Vidal de la Blache)",
+    "r": "La nature offre des possibilités et des limites, mais l'homme choisit son mode d'action (≠ déterminisme)"
+   }
+  ],
+  "oeuvres": [
+   {
+    "id": "anthropogeographie",
+    "q": "Ratzel : ouvrage et notion clés",
+    "r": "Géographie politique (1897) ; Der Lebensraum (1901) → l'« espace vital »"
+   },
+   {
+    "id": "sea-power",
+    "q": "Mahan : ouvrage et date",
+    "r": "L'Influence de la puissance maritime dans l'histoire (The Influence of Sea Power upon History), 1890"
+   },
+   {
+    "id": "puissance",
+    "q": "Nye : notion et date",
+    "r": "Hard power / soft power, Bound to Lead (1990) ; smart power : S. Nossel (2004)"
+   },
+   {
+    "id": "choc-des-civilisations",
+    "q": "Huntington : thèse, article et livre",
+    "r": "« Choc des civilisations » : article Foreign Affairs 1993, livre 1996"
+   },
+   {
+    "id": "fin-de-l-histoire",
+    "q": "Fukuyama : thèse et dates",
+    "r": "« La fin de l'histoire » : article 1989, livre The End of History and the Last Man 1992"
+   },
+   {
+    "id": "renouveau-de-la-geopolitique",
+    "q": "Lacoste : ouvrage, revue et date",
+    "r": "La géographie, ça sert d'abord à faire la guerre (1976) ; revue Hérodote (1976)"
+   }
+  ],
+  "notions": [
+   {
+    "id": "geopolitique"
+   },
+   {
+    "id": "relations-internationales"
+   },
+   {
+    "id": "puissance"
+   },
+   {
+    "id": "anthropogeographie"
+   },
+   {
+    "id": "heartland"
+   },
+   {
+    "id": "rimland"
+   },
+   {
+    "id": "realisme"
+   },
+   {
+    "id": "liberalisme"
+   },
+   {
+    "id": "constructivisme"
+   },
+   {
+    "id": "demarche-geopolitique"
+   }
+  ],
+  "acteurs": [
+   {
+    "id": "act-yves-lacoste"
+   },
+   {
+    "id": "act-friedrich-ratzel"
+   },
+   {
+    "id": "act-halford-mackinder"
+   },
+   {
+    "id": "act-nicholas-spykman"
+   },
+   {
+    "id": "act-alfred-t-mahan"
+   },
+   {
+    "id": "act-raymond-aron"
+   },
+   {
+    "id": "act-joseph-nye"
+   },
+   {
+    "id": "act-samuel-huntington"
+   }
+  ],
+  "dates": [
+   {
+    "id": "premier-usage-du-mot",
+    "q": "Qui emploie le premier le mot « géopolitique », et quand ?",
+    "r": "Leibniz, 1679"
+   }
+  ],
+  "echelles": [
+   {
+    "id": "esp-heartland"
+   },
+   {
+    "id": "esp-rimland"
+   },
+   {
+    "id": "esp-crimee"
+   }
+  ]
+ },
+ "M1-T1-C2-monde-1913.html": {
+  "citations": [
+   {
+    "id": "mission-civilisatrice",
+    "q": "« Le fardeau de l'homme blanc » : qui ?",
+    "r": "Rudyard Kipling"
+   },
+   {
+    "id": "engrenage-des-alliances",
+    "q": "Guillaume II réclame…",
+    "r": "« Une place au soleil » (Weltpolitik)"
+   }
+  ],
+  "definitions": [
+   {
+    "id": "premiere-mondialisation",
+    "q": "Qui parle de « première mondialisation » et pour quelle période ?",
+    "r": "Suzanne Berger, pour 1870-1914"
+   }
+  ],
+  "oeuvres": [
+   {
+    "id": "fin-de-la-civilisation-du-xixe-siecle",
+    "q": "Hobsbawm : ouvrage cité en introduction et thèse",
+    "r": "L'Âge des extrêmes : la Grande Guerre marque « l'effondrement de la civilisation (occidentale) du XIXe siècle »"
+   },
+   {
+    "id": "fin-de-la-civilisation-du-xixe-siecle",
+    "q": "Christopher Clark : image et date",
+    "r": "Les « somnambules » (2013)"
+   },
+   {
+    "id": "imperialisme-americain",
+    "q": "Mahan : ouvrage et date",
+    "r": "The Influence of Sea Power upon History, 1890"
+   }
+  ],
+  "notions": [
+   {
+    "id": "premiere-mondialisation"
+   },
+   {
+    "id": "belle-epoque"
+   },
+   {
+    "id": "second-age-colonial"
+   },
+   {
+    "id": "dit"
+   },
+   {
+    "id": "statut-semi-colonial-de-la-chine"
+   },
+   {
+    "id": "gold-standard"
+   },
+   {
+    "id": "systeme-d-alliances"
+   },
+   {
+    "id": "imperialisme-americain"
+   },
+   {
+    "id": "ere-meiji"
+   },
+   {
+    "id": "nationalismes-europeens"
+   },
+   {
+    "id": "engrenage-des-alliances"
+   }
+  ],
+  "acteurs": [
+   {
+    "id": "act-eric-hobsbawm"
+   },
+   {
+    "id": "act-suzanne-berger"
+   },
+   {
+    "id": "act-guillaume-ii"
+   },
+   {
+    "id": "act-theodore-roosevelt"
+   },
+   {
+    "id": "act-bismarck"
+   },
+   {
+    "id": "act-francois-ferdinand"
+   },
+   {
+    "id": "act-mutsu-hito"
+   },
+   {
+    "id": "act-jules-ferry"
+   }
+  ],
+  "dates": [
+   {
+    "id": "systeme-d-alliances",
+    "q": "Triplice et Triple-Entente : dates et membres",
+    "r": "Triplice 1882 (Allemagne, Autriche-Hongrie, Italie) ; Triple-Entente 1907 (France, Grande-Bretagne, Russie)"
+   },
+   {
+    "id": "ere-meiji",
+    "q": "Début de l'ère Meiji et empereur",
+    "r": "1868, Mutsu Hito"
+   },
+   {
+    "id": "poudriere-des-balkans",
+    "q": "Attentat de Sarajevo : date et victime",
+    "r": "28 juin 1914, l'archiduc François-Ferdinand"
+   }
+  ],
+  "chiffres": [
+   {
+    "id": "poids-demographique-de-l-europe",
+    "q": "Part de l'Europe dans la population mondiale vers 1913",
+    "r": "26 % (Russie comprise), contre 22 % un siècle plus tôt"
+   },
+   {
+    "id": "emigration-de-masse",
+    "q": "Nombre d'Européens partis définitivement entre 1905 et 1913",
+    "r": "12,5 millions"
+   },
+   {
+    "id": "revolution-des-transports-et-des-communications",
+    "q": "Part européenne de la flotte de commerce mondiale ; part britannique des câbles sous-marins",
+    "r": "83 % ; 62 % des 450 000 km de câbles"
+   },
+   {
+    "id": "exportation-de-capitaux",
+    "q": "Capitaux exportés dans le monde en 1914 et part de l'Europe",
+    "r": "200 milliards de francs, dont les 9/10e par l'Europe"
+   },
+   {
+    "id": "gold-standard",
+    "q": "Part du stock d'or mondial détenue par l'Europe",
+    "r": "Plus de 60 %"
+   },
+   {
+    "id": "premiere-puissance-industrielle",
+    "q": "Part des États-Unis dans la production industrielle mondiale en 1914",
+    "r": "35,8 % (Allemagne 15,7 %, Angleterre 14 %, France 6,4 %)"
+   }
+  ],
+  "echelles": [
+   {
+    "id": "esp-londres"
+   },
+   {
+    "id": "esp-balkans"
+   },
+   {
+    "id": "esp-chine"
+   },
+   {
+    "id": "esp-inde"
+   }
+  ]
+ },
+ "M1-T1-C3-monde-1939.html": {
+  "citations": [
+   {
+    "id": "declin-de-l-europe",
+    "q": "« Nous autres civilisations, nous savons maintenant que nous sommes mortelles » : qui, quand ?",
+    "r": "Paul Valéry, 1919"
+   }
+  ],
+  "definitions": [
+   {
+    "id": "brutalisation",
+    "q": "« Brutalisation » : auteur et sens",
+    "r": "George Mosse : la violence de guerre imprègne durablement les sociétés européennes"
+   }
+  ],
+  "oeuvres": [
+   {
+    "id": "declin-de-l-europe",
+    "q": "Spengler et Demangeon : ouvrages",
+    "r": "Spengler, Le Déclin de l'Occident (1918-1922) ; Demangeon, Le Déclin de l'Europe (1920)"
+   },
+   {
+    "id": "question-des-reparations",
+    "q": "Keynes contre Versailles : ouvrage et date",
+    "r": "Les Conséquences économiques de la paix (1919) : une paix « carthaginoise »"
+   }
+  ],
+  "notions": [
+   {
+    "id": "traite-de-versailles"
+   },
+   {
+    "id": "revisionnisme"
+   },
+   {
+    "id": "revolution-russe"
+   },
+   {
+    "id": "sdn"
+   },
+   {
+    "id": "brutalisation"
+   },
+   {
+    "id": "grande-depression"
+   },
+   {
+    "id": "politiques-de-lutte-contre-la-crise"
+   },
+   {
+    "id": "fascisme"
+   },
+   {
+    "id": "nazisme"
+   },
+   {
+    "id": "totalitarisme"
+   },
+   {
+    "id": "accords-de-munich"
+   }
+  ],
+  "acteurs": [
+   {
+    "id": "act-woodrow-wilson"
+   },
+   {
+    "id": "act-lenine"
+   },
+   {
+    "id": "act-staline"
+   },
+   {
+    "id": "act-mussolini"
+   },
+   {
+    "id": "act-hitler"
+   },
+   {
+    "id": "act-john-maynard-keynes"
+   },
+   {
+    "id": "act-franklin-d-roosevelt"
+   },
+   {
+    "id": "act-neville-chamberlain"
+   }
+  ],
+  "dates": [
+   {
+    "id": "traite-de-versailles",
+    "q": "Date de signature du traité de Versailles",
+    "r": "28 juin 1919"
+   },
+   {
+    "id": "conference-de-la-paix",
+    "q": "Quatorze Points de Wilson : date",
+    "r": "Janvier 1918"
+   },
+   {
+    "id": "sdn",
+    "q": "SDN : date de création et siège",
+    "r": "1920, Genève"
+   },
+   {
+    "id": "esprit-de-locarno",
+    "q": "Locarno et pacte Briand-Kellogg : dates",
+    "r": "Locarno 1925 ; Briand-Kellogg 1928"
+   },
+   {
+    "id": "krach-de-wall-street",
+    "q": "Le « jeudi noir »",
+    "r": "24 octobre 1929"
+   },
+   {
+    "id": "nazisme",
+    "q": "Hitler chancelier",
+    "r": "30 janvier 1933"
+   },
+   {
+    "id": "accords-de-munich",
+    "q": "Accords de Munich : date et signataires occidentaux",
+    "r": "Septembre 1938 ; Chamberlain et Daladier"
+   },
+   {
+    "id": "pacte-germano-sovietique",
+    "q": "Pacte germano-soviétique",
+    "r": "23 août 1939"
+   }
+  ],
+  "chiffres": [
+   {
+    "id": "traite-de-versailles",
+    "q": "Montant des réparations fixé en 1921",
+    "r": "132 milliards de marks-or"
+   },
+   {
+    "id": "hyperinflation-allemande",
+    "q": "Valeur du dollar en marks le 15 novembre 1923",
+    "r": "4 200 milliards de marks"
+   },
+   {
+    "id": "grande-depression",
+    "q": "Recul de la production mondiale 1929-1932 ; chômeurs dans le monde",
+    "r": "-40 % ; 30 millions"
+   }
+  ],
+  "echelles": [
+   {
+    "id": "esp-rhenanie"
+   },
+   {
+    "id": "esp-sudetes"
+   },
+   {
+    "id": "esp-pologne"
+   },
+   {
+    "id": "esp-mandchourie"
+   }
+  ]
+ },
+ "M1-T1-C4-monde-1945.html": {
+  "citations": [
+   {
+    "id": "un-monde-oeuvre-de-hitler",
+    "q": "« Le monde d'aujourd'hui […] est l'œuvre de Hitler » : qui, quand ?",
+    "r": "Sebastian Haffner, 1978"
+   },
+   {
+    "id": "desarroi-moral",
+    "q": "Camus, Combat, 8 août 1945 : formule clé",
+    "r": "« La civilisation mécanique vient de parvenir à son dernier degré de sauvagerie » ; choisir « entre l'enfer et la raison »"
+   }
+  ],
+  "definitions": [
+   {
+    "id": "proces-de-nuremberg",
+    "q": "Qui forge « génocide » et « crime contre l'humanité » ?",
+    "r": "Génocide : Raphaël Lemkin (1944) ; crime contre l'humanité : Hersch Lauterpacht"
+   },
+   {
+    "id": "onu",
+    "q": "Membres permanents du Conseil de sécurité",
+    "r": "États-Unis, URSS, Royaume-Uni, France, Chine (droit de veto)"
+   }
+  ],
+  "notions": [
+   {
+    "id": "guerre-ideologique"
+   },
+   {
+    "id": "capitulation-sans-conditions"
+   },
+   {
+    "id": "bilan-humain"
+   },
+   {
+    "id": "proces-de-nuremberg"
+   },
+   {
+    "id": "bretton-woods"
+   },
+   {
+    "id": "conference-de-yalta"
+   },
+   {
+    "id": "conference-de-potsdam"
+   },
+   {
+    "id": "glissement-de-la-pologne-vers-l-ouest"
+   },
+   {
+    "id": "onu"
+   },
+   {
+    "id": "ebranlement-des-empires"
+   }
+  ],
+  "acteurs": [
+   {
+    "id": "act-roosevelt"
+   },
+   {
+    "id": "act-churchill"
+   },
+   {
+    "id": "act-staline"
+   },
+   {
+    "id": "act-truman"
+   },
+   {
+    "id": "act-raphael-lemkin"
+   },
+   {
+    "id": "act-albert-camus"
+   },
+   {
+    "id": "act-ho-chi-minh"
+   }
+  ],
+  "dates": [
+   {
+    "id": "proces-de-nuremberg",
+    "q": "Procès de Nuremberg : dates et condamnations à mort",
+    "r": "1945-1946 ; 12 dignitaires condamnés à mort"
+   },
+   {
+    "id": "bretton-woods",
+    "q": "Conférence de Bretton Woods",
+    "r": "Juillet 1944 : dollar convertible en or, FMI et Banque mondiale"
+   },
+   {
+    "id": "charte-de-l-atlantique",
+    "q": "Charte de l'Atlantique : date et signataires",
+    "r": "Août 1941, Roosevelt et Churchill"
+   },
+   {
+    "id": "conference-de-yalta",
+    "q": "Conférence de Yalta",
+    "r": "Février 1945"
+   },
+   {
+    "id": "conference-de-potsdam",
+    "q": "Conférence de Potsdam et participants",
+    "r": "Juillet 1945 : Staline, Churchill puis Attlee, Truman"
+   },
+   {
+    "id": "onu",
+    "q": "Fondation de l'ONU : date, lieu, membres",
+    "r": "25 juin 1945, San Francisco, 46 pays membres d'emblée"
+   },
+   {
+    "id": "institutions-specialisees",
+    "q": "Déclaration universelle des droits de l'homme",
+    "r": "1948, René Cassin"
+   }
+  ],
+  "chiffres": [
+   {
+    "id": "bilan-humain",
+    "q": "Bilan humain de la Seconde Guerre mondiale",
+    "r": "≈ 72,7 millions de morts, dont 47,5 millions de civils et ≈ 5,8 millions de victimes de génocide"
+   },
+   {
+    "id": "bilan-humain",
+    "q": "Part de la population tuée : URSS et Allemagne",
+    "r": "URSS 13,7 % ; Allemagne 10,5 %"
+   },
+   {
+    "id": "hyperpuissance-economique-americaine",
+    "q": "Part de l'or mondial détenue par les États-Unis en 1945",
+    "r": "Près de 80 %"
+   },
+   {
+    "id": "glissement-de-la-pologne-vers-l-ouest",
+    "q": "Territoire perdu par l'Allemagne",
+    "r": "Plus de 100 000 km², près d'1/4 de sa superficie de 1937"
+   }
+  ],
+  "echelles": [
+   {
+    "id": "esp-berlin"
+   },
+   {
+    "id": "esp-yalta"
+   },
+   {
+    "id": "esp-hiroshima-et-nagasaki"
+   },
+   {
+    "id": "esp-coree"
+   }
+  ]
+ },
+ "M1-T1-C5-guerre-froide.html": {
+  "citations": [
+   {
+    "id": "guerre-froide",
+    "q": "Formule de Raymond Aron sur la Guerre froide (1962)",
+    "r": "« Paix impossible, guerre improbable »"
+   },
+   {
+    "id": "tiers-monde",
+    "q": "Sauvy (1952) : le Tiers-Monde…",
+    "r": "« ignoré, exploité, méprisé comme le Tiers-État, veut, lui aussi, être quelque chose »"
+   }
+  ],
+  "definitions": [
+   {
+    "id": "guerre-froide",
+    "q": "Définition de la Guerre froide selon Federico Romero (2014)",
+    "r": "« Antagonisme enraciné dans des idéologies irréconciliables, structuré autour d'une partition géographique et d'une dissuasion stratégique, disputé dans une pluralité de sphères »"
+   }
+  ],
+  "oeuvres": [
+   {
+    "id": "guerre-froide",
+    "q": "André Fontaine : ouvrage et bornes proposées",
+    "r": "Histoire de la guerre froide (1965-1967) : 1917-1991"
+   },
+   {
+    "id": "acceleration-histoire",
+    "q": "« Accélération de l'histoire » : auteur et date",
+    "r": "Daniel Halévy, Essai sur l'accélération de l'histoire (1948)"
+   }
+  ],
+  "notions": [
+   {
+    "id": "guerre-froide",
+    "pourquoi": "Le cœur du chapitre : savoir définir le terme, ses bornes (1947-1962 / 1945-1991) et citer Aron, « paix impossible, guerre improbable »."
+   },
+   {
+    "id": "bipolarite",
+    "pourquoi": "La structure du monde de 1947 à 1991 : deux superpuissances, deux blocs, et ses limites."
+   },
+   {
+    "id": "equilibre-terreur",
+    "pourquoi": "Explique pourquoi la guerre reste « froide » : la dissuasion nucléaire empêche l'affrontement direct."
+   },
+   {
+    "id": "conflits-procuration",
+    "pourquoi": "La forme réelle des affrontements : les deux Grands s'opposent par pays interposés (Corée, Vietnam, Afghanistan)."
+   },
+   {
+    "id": "zone-influence",
+    "pourquoi": "Chaque Grand protège sa « chasse gardée » : Europe de l'Est pour l'URSS, Amérique latine pour les États-Unis."
+   },
+   {
+    "id": "truman",
+    "pourquoi": "Le containment, matrice de toute la politique américaine de la période."
+   },
+   {
+    "id": "marshall",
+    "pourquoi": "L'arme économique du containment : ancrer l'Europe de l'Ouest dans le camp américain."
+   },
+   {
+    "id": "jdanov",
+    "pourquoi": "La réponse soviétique de 1947 : le monde coupé en « deux camps »."
+   },
+   {
+    "id": "democraties-populaires",
+    "pourquoi": "La soviétisation de l'Europe de l'Est, du Coup de Prague au glacis soviétique."
+   },
+   {
+    "id": "destalinisation",
+    "pourquoi": "Le tournant de 1956 : la fin du stalinisme, mais une répression qui montre ses limites (Budapest)."
+   },
+   {
+    "id": "detente",
+    "pourquoi": "1962-1975 : l'affrontement continue autrement (SALT, Helsinki)."
+   },
+   {
+    "id": "guerre-fraiche",
+    "pourquoi": "Le retour des tensions à partir de 1975 : euromissiles, Afghanistan, Reagan."
+   },
+   {
+    "id": "doctrine-brejnev",
+    "pourquoi": "La « souveraineté limitée » des pays satellites ; son abandon par Gorbatchev ouvre 1989."
+   },
+   {
+    "id": "perestroika",
+    "pourquoi": "Les réformes de Gorbatchev (avec la glasnost), qui précipitent la fin du système."
+   },
+   {
+    "id": "tiers-monde",
+    "pourquoi": "Le troisième acteur (A. Sauvy, 1952) : la décolonisation sort la Guerre froide du face-à-face Est-Ouest."
+   },
+   {
+    "id": "non-alignement",
+    "pourquoi": "Bandung (1955) et Belgrade (1961) : refuser de choisir entre les deux blocs."
+   },
+   {
+    "id": "american-way-of-life",
+    "pourquoi": "Le soft power américain : un modèle de société qui séduit au-delà des armes."
+   },
+   {
+    "id": "sovietisme",
+    "pourquoi": "Le modèle opposé : plan, parti unique, centralisme démocratique."
+   },
+   {
+    "id": "totalitarisme",
+    "pourquoi": "La grille de lecture d'H. Arendt (1951), au cœur du débat intellectuel de la Guerre froide."
+   },
+   {
+    "id": "rupture-sino-sovietique",
+    "pourquoi": "Le bloc communiste se fracture : la Chine devient un modèle concurrent de l'URSS."
+   }
+  ],
+  "acteurs": [
+   {
+    "id": "act-truman",
+    "pourquoi": "Lance le containment en 1947."
+   },
+   {
+    "id": "act-staline",
+    "pourquoi": "Soviétise l'Europe de l'Est et provoque le blocus de Berlin."
+   },
+   {
+    "id": "act-khrouchtchev",
+    "pourquoi": "Déstalinisation, coexistence pacifique, Mur de Berlin et crise de Cuba."
+   },
+   {
+    "id": "act-kennedy",
+    "pourquoi": "Gère la crise de Cuba, le sommet de la Guerre froide."
+   },
+   {
+    "id": "act-kissinger",
+    "pourquoi": "L'homme de la Realpolitik et de la détente."
+   },
+   {
+    "id": "act-brejnev",
+    "pourquoi": "Doctrine de la souveraineté limitée et stagnation de l'URSS."
+   },
+   {
+    "id": "act-reagan",
+    "pourquoi": "Relance la course aux armements (IDS) pour épuiser l'URSS."
+   },
+   {
+    "id": "act-gorbatchev",
+    "pourquoi": "Réforme le système, abandonne la doctrine Brejnev, dernier dirigeant de l'URSS."
+   },
+   {
+    "id": "act-de-gaulle",
+    "pourquoi": "La voie française : indépendance nationale au sein du camp occidental."
+   },
+   {
+    "id": "act-raymond-aron",
+    "pourquoi": "L'auteur à citer en introduction : « paix impossible, guerre improbable »."
+   }
+  ],
+  "dates": [
+   {
+    "id": "truman",
+    "q": "Doctrine Truman : naissance du containment",
+    "r": "12 mars 1947"
+   },
+   {
+    "id": "blocus-berlin",
+    "q": "Blocus de Berlin et pont aérien",
+    "r": "1948-1949"
+   },
+   {
+    "id": "guerre-coree",
+    "q": "Guerre de Corée, premier conflit armé de la Guerre froide",
+    "r": "1950-1953"
+   },
+   {
+    "id": "destalinisation",
+    "q": "XXe Congrès du PCUS : rapport secret de Khrouchtchev",
+    "r": "février 1956"
+   },
+   {
+    "id": "mur-berlin",
+    "q": "Construction du Mur de Berlin",
+    "r": "12-13 août 1961"
+   },
+   {
+    "id": "cuba",
+    "q": "Crise des fusées de Cuba",
+    "r": "octobre 1962"
+   },
+   {
+    "id": "guerre-afghanistan",
+    "q": "Invasion soviétique de l'Afghanistan",
+    "r": "décembre 1979"
+   },
+   {
+    "id": "mur-berlin",
+    "q": "Chute du Mur de Berlin",
+    "r": "9 novembre 1989"
+   },
+   {
+    "id": "reunification",
+    "q": "Réunification allemande",
+    "r": "3 octobre 1990"
+   },
+   {
+    "id": "reunification",
+    "q": "Démission de Gorbatchev, fin de l'URSS",
+    "r": "25 décembre 1991"
+   }
+  ],
+  "chiffres": [
+   {
+    "id": "chf-13-md"
+   },
+   {
+    "id": "chf-400-avions-jour"
+   },
+   {
+    "id": "chf-2-5-millions"
+   },
+   {
+    "id": "chf-25-000-morts-150-000-exiles"
+   },
+   {
+    "id": "chf-50-des-biens-mondiaux-pour-6-de-la-popul"
+   },
+   {
+    "id": "chf-550-000-hommes"
+   },
+   {
+    "id": "chf-35-etats"
+   },
+   {
+    "id": "chf-3-12-1974-34-1979-1981"
+   },
+   {
+    "id": "chf-114-69-30"
+   },
+   {
+    "id": "chf-500-000-hommes"
+   },
+   {
+    "id": "onu",
+    "q": "Vétos au Conseil de sécurité 1945-1989 : URSS / États-Unis / Royaume-Uni",
+    "r": "114 / 69 / 30"
+   }
+  ],
+  "echelles": [
+   {
+    "id": "esp-allemagne-berlin"
+   },
+   {
+    "id": "esp-rideau-de-fer"
+   },
+   {
+    "id": "esp-pologne-hongrie-tchecoslovaquie"
+   },
+   {
+    "id": "esp-coree"
+   },
+   {
+    "id": "esp-chine"
+   },
+   {
+    "id": "esp-vietnam-indochine-cambodge"
+   },
+   {
+    "id": "esp-cuba"
+   },
+   {
+    "id": "esp-afghanistan"
+   },
+   {
+    "id": "esp-moyen-orient"
+   }
+  ]
+ },
+ "M1-T1-C6-decolonisation.html": {
+  "citations": [
+   {
+    "id": "tiers-monde",
+    "q": "Sauvy, L'Observateur, 14 août 1952 : citation clé",
+    "r": "« Ce Tiers-Monde ignoré, exploité, méprisé comme le Tiers-État, veut, lui aussi, être quelque chose »"
+   },
+   {
+    "id": "economies-extraverties",
+    "q": "Sauvy : les pays sous-développés ont…",
+    "r": "« notre mortalité en 1914 et notre natalité du XVIIIe siècle »"
+   },
+   {
+    "id": "tricontinentale",
+    "q": "Che Guevara à la Tricontinentale (La Havane, 1966)",
+    "r": "« Deux, trois, plusieurs Vietnam »"
+   },
+   {
+    "id": "neocolonialisme",
+    "q": "René Dumont sur le néocolonialisme",
+    "r": "« Le néocolonialisme pourrait bientôt s'appeler Eurafrique »"
+   }
+  ],
+  "definitions": [
+   {
+    "id": "conference-de-bandung",
+    "q": "Trois des dix principes de Bandung",
+    "r": "Souveraineté et intégrité territoriale ; égalité des races et des nations ; non-ingérence (et règlement pacifique des conflits)"
+   }
+  ],
+  "notions": [
+   {
+    "id": "decolonisation"
+   },
+   {
+    "id": "affaiblissement-des-metropoles"
+   },
+   {
+    "id": "anticolonialisme-international"
+   },
+   {
+    "id": "partition-de-l-inde"
+   },
+   {
+    "id": "guerre-d-indochine"
+   },
+   {
+    "id": "afrique-du-nord"
+   },
+   {
+    "id": "afrique-subsaharienne"
+   },
+   {
+    "id": "tiers-monde"
+   },
+   {
+    "id": "conference-de-bandung"
+   },
+   {
+    "id": "non-alignement"
+   },
+   {
+    "id": "neocolonialisme"
+   }
+  ],
+  "acteurs": [
+   {
+    "id": "act-gandhi"
+   },
+   {
+    "id": "act-nehru"
+   },
+   {
+    "id": "act-ho-chi-minh"
+   },
+   {
+    "id": "act-nasser"
+   },
+   {
+    "id": "act-kwame-nkrumah"
+   },
+   {
+    "id": "act-alfred-sauvy"
+   },
+   {
+    "id": "act-tito"
+   }
+  ],
+  "dates": [
+   {
+    "id": "partition-de-l-inde",
+    "q": "Indépendance et partition de l'Inde",
+    "r": "1947 : Inde et Pakistan"
+   },
+   {
+    "id": "indonesie",
+    "q": "Indépendance de l'Indonésie : proclamation et reconnaissance",
+    "r": "Proclamée en 1945 par Soekarno, reconnue par les Pays-Bas en 1949"
+   },
+   {
+    "id": "guerre-d-indochine",
+    "q": "Guerre d'Indochine et Diên Biên Phu",
+    "r": "1946-1954 ; Diên Biên Phu, mai 1954 ; accords de Genève (17e parallèle)"
+   },
+   {
+    "id": "conference-de-bandung",
+    "q": "Conférence de Bandung : dates",
+    "r": "18-24 avril 1955"
+   },
+   {
+    "id": "non-alignement",
+    "q": "Conférence de Belgrade (non-alignés)",
+    "r": "Septembre 1961 : Tito, Nehru, Nasser"
+   },
+   {
+    "id": "afrique-du-nord",
+    "q": "Indépendance de l'Algérie et accords",
+    "r": "Accords d'Évian, mars 1962 ; indépendance le 5 juillet 1962"
+   },
+   {
+    "id": "afrique-subsaharienne",
+    "q": "Ghana et « année de l'Afrique »",
+    "r": "Ghana 1957 (Nkrumah) ; 1960 : 17 indépendances"
+   },
+   {
+    "id": "organisations-du-tiers-monde",
+    "q": "OPEP, Groupe des 77, CNUCED",
+    "r": "OPEP 1960 ; Groupe des 77 et CNUCED 1964"
+   }
+  ],
+  "chiffres": [
+   {
+    "id": "conventions-de-lome",
+    "q": "Conventions de Lomé : date et signataires",
+    "r": "1975, 46 pays ACP (70 en 1990)"
+   },
+   {
+    "id": "aide-au-developpement",
+    "q": "Origine de l'aide au Tiers-monde 1945-1970",
+    "r": "90 % occidentale, 10 % des pays de l'Est"
+   }
+  ],
+  "echelles": [
+   {
+    "id": "esp-inde-et-pakistan"
+   },
+   {
+    "id": "esp-dien-bien-phu"
+   },
+   {
+    "id": "esp-bandung"
+   },
+   {
+    "id": "esp-algerie"
+   }
+  ]
+ }
+}

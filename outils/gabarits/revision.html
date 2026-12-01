@@ -13,9 +13,6 @@
 .lhead h1{font-size:clamp(32px,4vw,46px)}
 .lhead h1 span{color:#B3372C}
 .lhead p{color:var(--sub);margin:8px 0 16px;max-width:46em}
-.tabs{display:flex;gap:4px}
-.tabs a{font-weight:600;font-size:15px;text-decoration:none;padding:10px 14px;border-bottom:3px solid transparent;color:var(--sub)}
-.tabs a[aria-current=true]{color:var(--ink);border-bottom-color:#B3372C}
 main{padding-block:24px 40px}
 .pane[hidden]{display:none}
 /* choix du paquet */
@@ -32,7 +29,6 @@ main{padding-block:24px 40px}
 .sbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
 .flash{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:clamp(20px,4vw,36px);min-height:260px;display:flex;flex-direction:column;gap:14px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
 .flash .ty{align-self:flex-start;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#fff;padding:3px 9px;border-radius:999px}
-.ty.citation{background:#B3372C}.ty.definition{background:#1C5FA8}.ty.oeuvre{background:#7A4C9C}.ty.date{background:#C2410C}.ty.chiffre{background:#9C7A1E}.ty.perso{background:#1C1C1A}
 .flash .q{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(21px,3vw,27px);line-height:1.3;margin:0}
 .flash .r{border-top:2px dashed var(--line);padding-top:14px;font-size:17px;line-height:1.5;margin:0}
 .flash .src{font-size:13px;color:var(--sub)}
@@ -49,16 +45,7 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
 .done{text-align:center;padding:40px 10px}
 .done h2{font-size:28px;margin-bottom:8px}
 .keys{font-size:12.5px;color:var(--sub);text-align:center;margin-top:10px}
-/* liste par cœur */
-.pcf{margin-top:26px}
-.pcf h2{font-size:22px;margin-bottom:4px}
-.pci{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
-.pci .ty{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#fff;padding:2px 8px;border-radius:999px;white-space:nowrap;margin-top:3px}
-.pci .q{font-weight:700}
-.pci .r{color:var(--sub);font-size:14.5px;margin-top:2px}
-.pci a.go{font-size:13px;white-space:nowrap;color:var(--sub)}
-.pci button{border:0;background:none;color:var(--sub);cursor:pointer;font-size:13px;text-decoration:underline}
-@media(max-width:600px){.ans{grid-template-columns:repeat(2,minmax(0,1fr))}.pci{grid-template-columns:minmax(0,1fr) auto}.pci .ty{grid-column:1/-1;justify-self:start}}
+@media(max-width:600px){.ans{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -71,13 +58,12 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
 
 <div class="lhead"><div class="wrap">
   <h1><span>◎</span> Réviser</h1>
-  <p>Les éléments à restituer mot pour mot en devoir, appris par répétition espacée (même méthode qu'Anki) : une carte réussie revient de plus en plus tard, une carte ratée revient tout de suite. Ta progression est enregistrée dans ce navigateur.</p>
-  <nav class="tabs"><a href="#flashcards" data-t="flashcards">Flashcards</a><a href="#par-coeur" data-t="par-coeur">À savoir par cœur</a></nav>
+  <p>Les flashcards de <a href="essentiel.html">l'essentiel</a> de chaque chapitre, apprises par répétition espacée (même méthode qu'Anki) : une carte réussie revient de plus en plus tard, une carte ratée revient tout de suite.</p>
+
 </div></div>
 
 <main class="wrap">
   <section class="pane" id="p-flashcards"></section>
-  <section class="pane" id="p-par-coeur"></section>
 </main>
 
 <footer class="wrap"><a href="index.html">← Retour à l'accueil</a></footer>
@@ -87,7 +73,7 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
 {
   const DATA = JSON.parse(document.getElementById('data').textContent);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const TYPES = { citation: 'Citation', definition: 'Définition', oeuvre: 'Auteur & œuvre', date: 'Date', chiffre: 'Chiffre', perso: 'Ajouté par toi' };
+  const TYPES = { ...DATA.groups, perso: { t: 'Ajouté par toi', c: '#1C1C1A' } };
   const COLORS = ['#1E7A4C', '#1C5FA8', '#7A4C9C', '#B3372C'];
   const fiche = Object.fromEntries(DATA.fiches.map((f) => [f.file, f]));
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
@@ -183,7 +169,7 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
     }
     const f = fiche[card.f];
     pane.innerHTML = '<div class="study">' + head +
-      `<div class="flash"><span class="ty ${card.type}">${TYPES[card.type]}</span><p class="q">${esc(card.q)}</p><div id="back"></div>` +
+      `<div class="flash"><span class="ty" style="background:${TYPES[card.type].c}">${TYPES[card.type].t}</span><p class="q">${esc(card.q)}</p><div id="back"></div>` +
       `<p class="src">${f.n}. ${esc(f.t)} · <a href="cours/${encodeURIComponent(card.f)}#${encodeURIComponent(card.a)}">voir la carte</a></p></div>` +
       '<div id="act"><button class="show" type="button" data-show>Afficher la réponse <kbd>espace</kbd></button></div><p class="keys">Clavier : espace pour retourner la carte ; ← Q à revoir · ↓ S difficile · → D correct · ↑ Z facile</p></div>';
   }
@@ -223,34 +209,7 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
     else if (k) { e.preventDefault(); shown ? answer(k) : reveal(); }
   });
 
-  // ---------- liste « par cœur » ----------
-  const list = document.getElementById('p-par-coeur');
-  function renderList() {
-    const cards = allCards();
-    list.innerHTML = DATA.fiches.map((f) => {
-      const cs = cards.filter((c) => c.f === f.file);
-      if (!cs.length) return '';
-      return `<div class="pcf"><h2>${f.n}. ${esc(f.t)}</h2>` + cs.map((c) =>
-        `<div class="pci"><span class="ty ${c.type}">${TYPES[c.type]}</span><div><div class="q">${esc(c.q)}</div><div class="r">${esc(c.r)}</div></div>` +
-        `<div>${c.k ? `<button type="button" data-del="${esc(c.k)}">retirer</button> · ` : ''}<a class="go" href="cours/${encodeURIComponent(c.f)}#${encodeURIComponent(c.a)}">carte →</a></div></div>`).join('') + '</div>';
-    }).join('') + '<p class="note">Pour ajouter un élément, appuie sur la cible ◎ à côté du titre d\'une carte ou d\'un encadré dans une fiche.</p>';
-  }
-  list.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-del]');
-    if (!b) return;
-    save('hgg-pc-perso', load('hgg-pc-perso', []).filter((p) => p.k !== b.dataset.del));
-    renderList();
-  });
-
-  // ---------- onglets ----------
-  function route() {
-    const t = location.hash === '#par-coeur' ? 'par-coeur' : 'flashcards';
-    document.querySelectorAll('.tabs a').forEach((a) => a.setAttribute('aria-current', a.dataset.t === t));
-    document.getElementById('p-flashcards').hidden = t !== 'flashcards';
-    document.getElementById('p-par-coeur').hidden = t !== 'par-coeur';
-    if (t === 'par-coeur') renderList(); else { card = null; decks(); }
-  }
-  window.addEventListener('hashchange', route);
+  function route() { card = null; decks(); }
   // progression reçue d'un autre appareil : on recharge, sauf au milieu d'une carte
   window.addEventListener('hgg-sync', () => { SRS = load('hgg-srs', {}); if (!card) route(); });
   route();

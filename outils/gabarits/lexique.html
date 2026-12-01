@@ -28,7 +28,7 @@
 .letter.small{font-size:20px;color:var(--sub);border-bottom-width:1px}
 .it{padding:12px 0;border-bottom:1px solid var(--line)}
 .it .t{font-weight:700;font-size:16.5px}
-.st{color:#E0A800;margin-right:5px}
+.st{color:#B3372C;margin-right:5px}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;margin-left:8px;vertical-align:2px;color:#fff;white-space:nowrap}
 .c-notion{background:#1C5FA8}.c-auteur{background:#1E7A4C}.c-echelle{background:#7A4C9C}.c-chiffre{background:#9C7A1E}
 .it .d{margin:4px 0 0;font-size:14.5px;color:var(--sub)}
@@ -85,7 +85,7 @@
   const counts = { tout: items.length };
   items.forEach((e) => { counts[e.c] = (counts[e.c] || 0) + 1; });
   counts.ess = items.filter((e) => e.s).length;
-  const catList = [['tout', 'Tout']].concat(counts.ess ? [['ess', '★ Essentiels']] : []).concat(Object.entries(DATA.cats).filter(([k]) => counts[k]).map(([k, v]) => [k, v.pluriel]));
+  const catList = [['tout', 'Tout']].concat(counts.ess ? [['ess', "◎ L'essentiel"]] : []).concat(Object.entries(DATA.cats).filter(([k]) => counts[k]).map(([k, v]) => [k, v.pluriel]));
   catsEl.innerHTML = catList.map(([k, l]) => `<button class="chip" type="button" data-c="${k}" aria-pressed="${k === cat}">${esc(l)}<small>${counts[k]}</small></button>`).join('');
   catsEl.addEventListener('click', (ev) => {
     const b = ev.target.closest('.chip'); if (!b) return;
@@ -94,7 +94,7 @@
     render();
   });
 
-  const card = (e) => `<div class="it${e.s ? ' star' : ''}"><div class="t">${e.s ? '<span class="st" title="Un des essentiels du chapitre">★</span>' : ''}${esc(e.t)}<span class="tag c-${e.c}">${esc(DATA.cats[e.c].label)}</span></div>` +
+  const card = (e) => `<div class="it${e.s ? ' star' : ''}"><div class="t">${e.s ? '<span class="st" title="Fait partie de l\'essentiel du chapitre">◎</span>' : ''}${esc(e.t)}<span class="tag c-${e.c}">${esc(DATA.cats[e.c].label)}</span></div>` +
     (e.d ? `<p class="d">${esc(e.d)}</p>` : e.v ? `<p class="d">Traité dans : ${esc(e.v)}</p>` : '') +
     `<div class="o">${e.o.map((o) => `<a href="cours/${encodeURIComponent(o.f)}#${encodeURIComponent(o.a)}">${esc(o.ti)} <span>· ${esc(o.l || o.n)}</span> →</a>`).join('')}</div></div>`;
 

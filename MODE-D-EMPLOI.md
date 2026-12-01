@@ -45,9 +45,8 @@ Tout est dans le fichier **`programme.json`**. Le plus simple : demande à Claud
 
 ## L'essentiel de chaque chapitre
 
-La sélection se trouve dans le fichier **`essentiels.json`**. Pour chaque fiche, elle contient **20 notions, 10 acteurs, 10 dates, 10 chiffres clés** et les **échelles** pertinentes, avec la raison pour laquelle chacun compte.
-Quand tu ajoutes une nouvelle fiche, demande simplement à Claude : « choisis l'essentiel de la fiche X ». Il les ajoutera pour toi.
-Les essentiels apparaissent ensuite automatiquement : page ★ Les essentiels, badge dans la fiche en ligne, filtre « ★ Essentiels » dans le lexique général.
+Une seule catégorie regroupe les éléments les plus importants de chaque chapitre, rangés par type : **citations, définitions, auteurs & œuvres, notions, acteurs, dates, chiffres, lieux**. La sélection est dans **`essentiel.json`** ; demande à Claude pour la modifier.
+On la retrouve sur la page **◎ L'essentiel** (avec un mode révision), dans les **flashcards**, dans le filtre « ◎ L'essentiel » du lexique général, et dans les fiches : la **cible ◎** à côté du titre d'une carte est pleine et rouge quand elle fait partie de l'essentiel.
 
 ## Les fiches générées (dossier `sources`)
 
@@ -59,11 +58,11 @@ Pour corriger ou compléter l'une de ces fiches (par exemple avec tes notes manu
 - **☰ en haut à gauche** : ouvre le menu du site. Dans une fiche, il affiche d'abord le **plan de la fiche** (parties et sous-parties, lexique, index), puis les pages du site et toutes les fiches par module et thème.
 - À côté du ☰, trois raccourcis : accueil, lexique général, essentiels. La roue crantée (jour / nuit) est en haut à droite.
 
-## Réviser : par cœur et flashcards
+## Réviser : flashcards
 
-- **Cible ◎** à côté du titre de chaque carte et encadré : **pleine et rouge** = à savoir par cœur (sélection du site, 15 par fiche, dans **`par-coeur.json`**, ou ajout personnel). Un appui l'ajoute ou la retire ; tes choix sont enregistrés dans ton navigateur et repris dans la liste et les flashcards.
+- **Cible ◎** à côté du titre de chaque carte et encadré : un appui l'ajoute à **ton** essentiel (ou retire un élément de la sélection). Tes ajouts apparaissent dans « Mes ajouts » sur la page L'essentiel et dans les flashcards.
 - **Écran d'entrée** : à la première visite (une fois par session), on fait glisser le curseur (ou on maintient la barre espace) pour que l'avion tire sur la cible et ouvre le site.
-- **Espace révision** (bouton sur l'accueil, ou ◎ dans la barre) : flashcards avec la répétition espacée d'Anki (espace = retourner ; ← Q à revoir, ↓ S difficile, → D correct, ↑ Z facile ; 20 nouvelles cartes par jour) et l'onglet « À savoir par cœur ».
+- **Flashcards** (bouton sur l'accueil, ou ◎ dans la barre) : répétition espacée d'Anki (espace = retourner ; ← Q à revoir, ↓ S difficile, → D correct, ↑ Z facile ; 20 nouvelles cartes par jour).
 
 ## Synchronisation entre appareils (Firebase)
 

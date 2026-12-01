@@ -1,4 +1,4 @@
-/* Lecture en ligne : barre de navigation du bas, barre du haut, frise, badges, fiches des noms */
+/* Lecture en ligne : barre de navigation du bas, barre du haut, frise de progression, cibles « l'essentiel », fiches des noms */
 
 /* ---- barre du bas : accueil, lexique, téléchargements ---- */
 #hgg-dock{position:fixed;right:16px;bottom:16px;z-index:9999;display:flex;gap:6px;padding:6px;
@@ -37,12 +37,7 @@
 #hgg-prog .dot{position:absolute;top:-4px;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;border:2px solid #fff;
   box-shadow:0 1px 4px rgba(0,0,0,.35);transition:background .3s}
 
-/* ---- badge « Essentiel » ---- */
-.hgg-star{display:inline-block;vertical-align:middle;margin-left:8px;font:700 12px/1 Inter,system-ui,sans-serif;color:#1C1C1A!important;background:#FFE58A;
-  border:1px solid #E0A800!important;padding:4px 8px;border-radius:999px;text-decoration:none!important}
-.hgg-star:hover{background:#FFD84D}
-
-/* ---- par cœur : cible (pleine et rouge = à savoir par cœur) ---- */
+/* ---- l'essentiel : cible (pleine et rouge = fait partie de l'essentiel) ---- */
 .hgg-target{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:26px;height:26px;margin-left:6px;padding:0;
   border:1.5px solid #D8D2C6;border-radius:50%;background:none;color:#B9B2A4;font:600 15px/1 Inter,system-ui,sans-serif;cursor:pointer;opacity:.55;transition:opacity .15s}
 .entry:hover .hgg-target,.hgg-target:focus-visible,.hgg-target[aria-pressed=true]{opacity:1}
@@ -73,7 +68,6 @@ a.autolink{cursor:pointer}
   #hgg-dock{left:12px;right:12px;bottom:12px;justify-content:space-between;padding:5px;font-size:12px}
   #hgg-dock a{padding:8px 9px}
   .topbar .hgg-nav{padding-left:6px}
-  .hgg-star{font-size:10.5px;padding:3px 6px;margin-left:5px}
   .hgg-target{width:22px;height:22px;font-size:13px;opacity:.8}
   #hgg-pop{left:8px;right:8px;top:auto;bottom:8px;width:auto;font-size:13.5px;border-radius:14px;
     padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px))}
@@ -81,7 +75,7 @@ a.autolink{cursor:pointer}
 }
 
 @media (prefers-reduced-motion:reduce){.topbar a.hgg-bump{animation:none}}
-@media print{#hgg-dock,#hgg-pop,#hgg-prog,.hgg-cur,.hgg-star,.hgg-target{display:none!important}}
+@media print{#hgg-dock,#hgg-pop,#hgg-prog,.hgg-cur,.hgg-target{display:none!important}}
 
 /* ---- mode nuit (menu Paramètres) ---- */
 html[data-theme=dark]{color-scheme:dark;--cyan:#1E4E4A;--tag:#F0857A;--person:#5CC58F;--place:#E683BA;--gold:#E0BE5A;--bullet:#5B564C}
