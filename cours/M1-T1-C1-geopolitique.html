@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Géopolitique et géopolitologues : une introduction — Fiches cartes</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1C1C1A; --paper:#fff;
+  --cyan:#A9E4DC; --tag:#B3372C; --person:#1E7A4C; --place:#C23B82; --gold:#9C7A1E;
+  --bullet:#B9B2A4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:#FAF9F6}
+a{color:inherit}
+a.autolink{text-decoration:none;border-bottom:1px dotted currentColor;cursor:pointer}
+a.autolink:hover{border-bottom-style:solid}
+:target{animation:flash-highlight 1.8s ease}
+@keyframes flash-highlight{from{background:#FFF1B8}to{background:transparent}}
+
+/* ---- top bar / sommaire ---- */
+.topbar{position:sticky;top:0;z-index:50;background:#1C1C1A;color:#fff;padding:10px 24px;
+  display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:13px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.topbar b{font-size:14px;margin-right:10px;white-space:nowrap}
+.topbar a{opacity:.82;text-decoration:none;padding:3px 7px;border-radius:5px;white-space:nowrap}
+.topbar a:hover{opacity:1;background:rgba(255,255,255,.12)}
+.topbar .grp-I a{border-bottom:2px solid #3FAE7A}
+.topbar .grp-II a{border-bottom:2px solid #3F84C8}
+.topbar .grp-III a{border-bottom:2px solid #D9594A}
+.topbar .grp-IV a{border-bottom:2px solid #A87BC9}
+.topbar .grp-idx a{border-bottom:2px solid #9A9284}
+
+.page{max-width:min(1680px,94vw);margin:0 auto;padding:44px 48px 120px}
+
+.masthead{text-align:center;padding:10px 0 34px;border-bottom:3px solid #1C1C1A;margin-bottom:30px}
+.masthead h0{display:block;font-size:36px;font-weight:800;margin:0 0 6px}
+.masthead p{margin:0;color:#6b6456;font-size:14px}
+.masthead .tagline{font-style:italic}
+.introbox{max-width:680px;margin:18px auto 0;text-align:left;background:#F3F1EC;
+  border:1px solid #E4E0D8;border-left:4px solid #5B564C;border-radius:10px;
+  padding:16px 20px;font-size:13.3px;line-height:1.56;color:#3A362E}
+.introbox-title{margin:0 0 8px;font-size:11px;font-weight:800;text-transform:uppercase;
+  letter-spacing:.5px;color:#5B564C}
+.introbox p{margin:0 0 9px;color:inherit;font-size:inherit}
+.introbox p:last-child{margin-bottom:0}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;margin-top:16px;font-size:12.5px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:13px;height:13px;border-radius:3px;display:inline-block}
+
+/* ---- part banners (solid I=green II=blue III=red, index=neutral) ---- */
+.partband{color:#fff;font-weight:800;font-size:29px;padding:18px 26px;border-radius:12px;margin:50px 0 24px;letter-spacing:.2px}
+.partband .sub{display:block;font-size:14.5px;font-weight:500;opacity:.88;margin-top:5px;border:none;padding:0;margin-left:0}
+.idxband{background:#5B564C}
+
+/* ---- subpart header (pastel tint of the part's color) ---- */
+.hdr{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:#9A9284;margin:0 0 4px}
+.rule{height:3px;background:var(--accent);margin-bottom:10px;border-radius:2px}
+h1{font-size:28px;margin:0 0 8px;color:var(--accent);background:var(--accent-soft);
+   padding:11px 19px;border-radius:11px;display:inline-block}
+.sub2{font-size:18px;color:#6b6456;margin:0 0 16px;max-width:1150px}
+
+/* ---- numbered sub-section wash (used inside Part I) ---- */
+.wash{background:var(--accent-soft);border-radius:8px;padding:2px 16px;margin-bottom:4px}
+h2{font-size:21px;margin:28px 0 4px;color:var(--accent);opacity:.85}
+
+/* ---- notion entries ---- */
+.entry{font-size:21px;line-height:1.48;padding:12px 0;max-width:1150px}
+.term{font-weight:700;border-radius:4px;padding:1px 8px;background:var(--cyan);
+  font-size:23px;display:inline-block;margin-bottom:5px}
+.entry > .term{font-size:28px;padding:2px 12px;margin-bottom:9px;letter-spacing:.1px}
+.date{font-weight:700;color:var(--tag)}
+.person{font-weight:600;color:var(--person)}
+.place{font-weight:600;color:var(--place)}
+.chiffre{font-weight:700;color:var(--gold)}
+.sub{margin:8px 0 0 28px;padding:7px 0 7px 20px;border-left:3px solid #D8D2C6}
+.divider{height:1px;background:#E4E0D8;margin:0}
+
+/* ---- key-point bullet lists (muted, non-distracting) ---- */
+.pts{margin:2px 0 0 0;padding-left:17px}
+.pts li{margin:2px 0}
+.pts li::marker{color:var(--bullet)}
+
+/* ---- plan ultra détaillé : arbre façon "arborescence de code" ---- */
+.progtree{font-family:'SF Mono','Consolas','Menlo',monospace;font-size:12.3px;line-height:1.62;
+  background:#20201D;color:#E8E4DA;border-radius:12px;padding:20px 22px;overflow-x:auto;
+  white-space:pre;box-shadow:inset 0 0 0 1px #3A3832}
+.tnode{white-space:pre}
+.tconn{color:#6B6456;white-space:pre}
+.tlabel{color:#E8E4DA;white-space:normal}
+.tlabel a{color:inherit;text-decoration:none;border-bottom:1px dotted #8A8371}
+.tlabel a:hover{border-bottom-style:solid;border-bottom-color:currentColor}
+.tnode.nd-part .tlabel{font-weight:800;font-size:13.5px;letter-spacing:.2px}
+.tnode.nd-part{margin-top:10px}
+.tnode.nd-sub .tlabel{font-weight:700}
+.tnode.nd-sec .tlabel{font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.4px;opacity:.85}
+.tnode.nd-entry .tlabel{font-weight:400;color:#C9C4B6}
+@media (max-width:640px){.progtree{font-size:10.8px;padding:14px 10px}}
+
+/* ---- lexique alphabétique : style "index de concordance", dense et sobre ---- */
+.lexcompact{font-size:14.5px}
+.lexcols{column-width:300px;column-gap:38px;column-fill:auto}
+.lexletter{font-size:15px;font-weight:800;color:#1C1C1A;background:none;display:block;
+  padding:0;margin:16px 0 3px;break-inside:avoid;break-after:avoid-column}
+.lexletter:first-child{margin-top:0}
+.lexitem{break-inside:avoid;display:block;padding:1px 0 1px 15px;text-indent:-15px;
+  line-height:1.5}
+.lexitem a{text-decoration:none}
+.lexitem a:hover .term-lex,.lexitem a:hover .person{text-decoration:underline}
+.lexitem::before{content:"–\00a0";color:#9A9284}
+.term-lex{font-weight:700;color:#0F7A82}
+.lexitem .loc{font-size:11.5px;color:#9A9284;white-space:nowrap}
+.lex-notion{font-weight:700;color:#1C5FA8}
+.lex-auteur{font-weight:600;color:#1E7A4C}
+.lex-echelle{font-weight:600;color:#7A4C9C}
+.lex-chiffre{font-weight:700;color:#B8911F}
+
+/* ---- grands titres de catégorie du lexique (et de l'index) ---- */
+.biglex,.idxh1biglex{font-size:34px;font-weight:800;margin:4px 0 14px;padding-bottom:8px;
+  border-bottom:4px solid currentColor;display:inline-block;letter-spacing:.2px;background:none}
+#lex-notions,#lex-auteurs,#lex-echelles{margin-bottom:10px}
+
+/* ---- index / glossary sections ---- */
+.idxh1{background:none;color:#1C1C1A;padding:0;font-size:22px;margin:0 0 4px}
+.idxgrp{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:#8A8371;
+  margin:26px 0 8px;padding-bottom:4px;border-bottom:1px solid #E4E0D8}
+.idxgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px 28px;font-size:13.5px;line-height:1.4}
+@media (min-width:1050px){.idxgrid{grid-template-columns:1fr 1fr 1fr}}
+@media (min-width:1500px){.idxgrid{grid-template-columns:1fr 1fr 1fr 1fr}}
+.idxgrid div{padding:3px 0}
+.idxgrid a{text-decoration:none}
+.idxgrid a:hover .person,.idxgrid a:hover .place,.idxgrid a:hover .chiffre{text-decoration:underline}
+
+@media print{
+  .topbar{display:none}
+  .page{padding:0 8px;max-width:none}
+  .entry{page-break-inside:avoid}
+  .partband{page-break-before:always;margin-top:0}
+}
+@media (max-width:640px){
+  .idxgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <b>Géopolitique — sommaire</b>
+  <span class="grp-idx"><a href="#lex-notions">Lexique</a></span>
+  <a href="#intro">Introduction</a>
+  <span class="grp-I"><a href="#I-A">I.A</a> <a href="#I-B">I.B</a> <a href="#I-C">I.C</a></span>
+  <span class="grp-II"><a href="#II-A">II.A</a> <a href="#II-B">II.B</a></span>
+  <span class="grp-idx"><a href="#acteurs">Acteurs</a> <a href="#espaces">Échelles</a></span>
+</nav>
+
+<div class="page">
+
+  <div class="masthead">
+    <h0>Géopolitique et géopolitologues&nbsp;: une introduction</h0>
+    <p class="tagline">Fiches cartes de révision — organisées selon le plan du cours, en points clés</p>
+    <div class="introbox">
+      <p class="introbox-title">Ce que pose l'introduction du cours</p>
+      <p>Fiche d'introduction au module (version légère, à compléter avec le cours). La géopolitique étudie les rivalités de pouvoir sur des territoires, à toutes les échelles, et les représentations qui les justifient. Née à la fin du XIX<sup>e</sup> siècle en Europe, longtemps discréditée par son usage nazi, elle renaît en France avec <span class="person">Yves Lacoste</span> dans les années <span class="date">1970</span>. Quels outils et quels auteurs pour lire le monde de <span class="date">1913</span> à nos jours&nbsp;?</p>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--cyan)"></i>notion</span>
+      <span><i style="background:var(--tag)"></i>date / événement-repère</span>
+      <span><i style="background:var(--person)"></i>acteur (pays, personne, organisation, opinion)</span>
+      <span><i style="background:var(--place)"></i>échelle / espace</span>
+      <span><i style="background:var(--gold)"></i>chiffre clé</span>
+    </div>
+  </div>
+
+
+<div class="partband idxband">Lexique alphabétique
+    <span class="sub">Nom ou notion &rarr; son emplacement dans le dossier. Cliquez pour y aller directement ; pour les portraits complets des acteurs, les chiffres clés et les descriptions détaillées, voir plus bas les sections Acteurs / Chiffres / Échelles.</span>
+</div>
+
+<section id="lex-notions">
+<h1 class="biglex" style="color:#1C5FA8;border-color:#1C5FA8">Notions</h1>
+<div class="sub2">20 notions et concepts du cours, classés A à Z.</div>
+<div class="lexcompact"><div class="lexcols">
+<div class="lexletter">A</div>
+<div class="lexitem"><a href="#acteurs-non-etatiques"><span class="lex-notion">Acteurs non étatiques</span></a> <span class="loc">II.B</span></div>
+<div class="lexletter">C</div>
+<div class="lexitem"><a href="#choc-des-civilisations"><span class="lex-notion">Choc des civilisations</span></a> <span class="loc">II.A</span></div>
+<div class="lexletter">E</div>
+<div class="lexitem"><a href="#echelles-d-analyse"><span class="lex-notion">Échelles d'analyse</span></a> <span class="loc">Intro</span></div>
+<div class="lexitem"><a href="#ecole-vidalienne"><span class="lex-notion">École vidalienne</span></a> <span class="loc">I.C</span></div>
+<div class="lexitem"><a href="#espace-vital"><span class="lex-notion">Espace vital</span></a> <span class="loc">I.A</span></div>
+<div class="lexletter">F</div>
+<div class="lexitem"><a href="#fin-de-l-histoire"><span class="lex-notion">Fin de l'histoire</span></a> <span class="loc">II.A</span></div>
+<div class="lexletter">G</div>
+<div class="lexitem"><a href="#geopolitique"><span class="lex-notion">Géoéconomie</span></a> <span class="loc">Intro</span></div>
+<div class="lexitem"><a href="#geopolitik-allemande"><span class="lex-notion">Geopolitik allemande</span></a> <span class="loc">I.A</span></div>
+<div class="lexitem"><a href="#geopolitique"><span class="lex-notion">Géopolitique</span></a> <span class="loc">Intro</span></div>
+<div class="lexitem"><a href="#geopolitique"><span class="lex-notion">Géostratégie</span></a> <span class="loc">Intro</span></div>
+<div class="lexitem"><a href="#grand-echiquier"><span class="lex-notion">Grand échiquier</span></a> <span class="loc">II.A</span></div>
+<div class="lexletter">H</div>
+<div class="lexitem"><a href="#puissance"><span class="lex-notion">Hard power et soft power</span></a> <span class="loc">Intro</span></div>
+<div class="lexitem"><a href="#heartland"><span class="lex-notion">Heartland</span></a> <span class="loc">I.A</span></div>
+<div class="lexletter">P</div>
+<div class="lexitem"><a href="#puissance"><span class="lex-notion">Puissance</span></a> <span class="loc">Intro</span></div>
+<div class="lexletter">R</div>
+<div class="lexitem"><a href="#relations-internationales"><span class="lex-notion">Relations internationales</span></a> <span class="loc">Intro</span></div>
+<div class="lexitem"><a href="#renouveau-de-la-geopolitique"><span class="lex-notion">Renouveau de la géopolitique</span></a> <span class="loc">I.C</span></div>
+<div class="lexitem"><a href="#representations"><span class="lex-notion">Représentations</span></a> <span class="loc">II.B</span></div>
+<div class="lexitem"><a href="#rimland"><span class="lex-notion">Rimland</span></a> <span class="loc">I.B</span></div>
+<div class="lexletter">S</div>
+<div class="lexitem"><a href="#sea-power"><span class="lex-notion">Sea power</span></a> <span class="loc">I.B</span></div>
+<div class="lexletter">T</div>
+<div class="lexitem"><a href="#territoire-et-frontiere"><span class="lex-notion">Territoire et frontière</span></a> <span class="loc">Intro</span></div>
+</div></div>
+</section>
+
+<section id="lex-auteurs">
+<h1 class="biglex" style="color:#1E7A4C;border-color:#1E7A4C">Auteurs</h1>
+<div class="sub2">14 acteurs — dirigeants, penseurs, organisations — classés A à Z.</div>
+<div class="lexcompact"><div class="lexcols">
+<div class="lexletter">A</div>
+<div class="lexitem"><a href="#act-alfred-t-mahan"><span class="lex-auteur">Alfred T. Mahan</span></a> <span class="loc">Fondateurs</span></div>
+<div class="lexletter">F</div>
+<div class="lexitem"><a href="#act-francis-fukuyama"><span class="lex-auteur">Francis Fukuyama</span></a> <span class="loc">Contemporains</span></div>
+<div class="lexitem"><a href="#act-friedrich-ratzel"><span class="lex-auteur">Friedrich Ratzel</span></a> <span class="loc">Fondateurs</span></div>
+<div class="lexletter">H</div>
+<div class="lexitem"><a href="#act-halford-mackinder"><span class="lex-auteur">Halford Mackinder</span></a> <span class="loc">Fondateurs</span></div>
+<div class="lexletter">J</div>
+<div class="lexitem"><a href="#act-joseph-nye"><span class="lex-auteur">Joseph Nye</span></a> <span class="loc">Contemporains</span></div>
+<div class="lexletter">K</div>
+<div class="lexitem"><a href="#act-karl-haushofer"><span class="lex-auteur">Karl Haushofer</span></a> <span class="loc">Fondateurs</span></div>
+<div class="lexletter">M</div>
+<div class="lexitem"><a href="#act-michel-foucher"><span class="lex-auteur">Michel Foucher</span></a> <span class="loc">France</span></div>
+<div class="lexletter">N</div>
+<div class="lexitem"><a href="#act-nicholas-spykman"><span class="lex-auteur">Nicholas Spykman</span></a> <span class="loc">Fondateurs</span></div>
+<div class="lexletter">P</div>
+<div class="lexitem"><a href="#act-paul-vidal-de-la-blache"><span class="lex-auteur">Paul Vidal de la Blache</span></a> <span class="loc">France</span></div>
+<div class="lexletter">R</div>
+<div class="lexitem"><a href="#act-raymond-aron"><span class="lex-auteur">Raymond Aron</span></a> <span class="loc">France</span></div>
+<div class="lexitem"><a href="#act-rudolf-kjellen"><span class="lex-auteur">Rudolf Kjellén</span></a> <span class="loc">Fondateurs</span></div>
+<div class="lexletter">S</div>
+<div class="lexitem"><a href="#act-samuel-huntington"><span class="lex-auteur">Samuel Huntington</span></a> <span class="loc">Contemporains</span></div>
+<div class="lexletter">Y</div>
+<div class="lexitem"><a href="#act-yves-lacoste"><span class="lex-auteur">Yves Lacoste</span></a> <span class="loc">France</span></div>
+<div class="lexletter">Z</div>
+<div class="lexitem"><a href="#act-zbigniew-brzezinski"><span class="lex-auteur">Zbigniew Brzezinski</span></a> <span class="loc">Contemporains</span></div>
+</div></div>
+</section>
+
+<section id="lex-echelles">
+<h1 class="biglex" style="color:#7A4C9C;border-color:#7A4C9C">Échelles &amp; lieux</h1>
+<div class="sub2">3 espaces et échelles géographiques, classés A à Z.</div>
+<div class="lexcompact"><div class="lexcols">
+<div class="lexletter">E</div>
+<div class="lexitem"><a href="#esp-eurasie"><span class="lex-echelle">Eurasie</span></a> <span class="loc">Théories</span></div>
+<div class="lexletter">H</div>
+<div class="lexitem"><a href="#esp-heartland"><span class="lex-echelle">Heartland</span></a> <span class="loc">Théories</span></div>
+<div class="lexletter">R</div>
+<div class="lexitem"><a href="#esp-rimland"><span class="lex-echelle">Rimland</span></a> <span class="loc">Théories</span></div>
+</div></div>
+</section>
+
+
+  <section id="intro" style="--accent:#6B6456;--accent-soft:#EFEDE7">
+  <div class="hdr">Géopolitique · Introduction</div>
+  <div class="rule"></div>
+  <h1>Définir les mots</h1>
+  <div class="sub2">Le vocabulaire de base de toute copie de géopolitique.</div>
+
+  <div class="entry" id="geopolitique">
+    <span class="term">Géopolitique</span>
+      <ul class="pts">
+        <li>étude des rivalités de pouvoirs ou d'influence sur des territoires (<span class="person">Yves Lacoste</span>)</li>
+        <li>prend en compte acteurs, échelles, ressources et représentations</li>
+        <li>terme forgé par le Suédois <span class="person">Rudolf Kjellén</span> (<span class="date">1899</span>)</li>
+      </ul>
+      <div class="sub">
+        <span class="term">Géostratégie</span>
+        <ul class="pts">
+          <li>dimension militaire&nbsp;: bases, routes, détroits, dissuasion</li>
+        </ul>
+      </div>
+      <div class="sub">
+        <span class="term">Géoéconomie</span>
+        <ul class="pts">
+          <li>la puissance par l'économie&nbsp;: marchés, ressources, normes, sanctions</li>
+        </ul>
+      </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="relations-internationales">
+    <span class="term">Relations internationales</span>
+      <ul class="pts">
+        <li>rapports entre États, mais aussi organisations internationales, firmes, ONG, opinions</li>
+        <li>deux grandes écoles&nbsp;: réalisme (rapports de force entre États) et libéralisme (coopération, interdépendance)</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="puissance">
+    <span class="term">Puissance</span>
+      <ul class="pts">
+        <li>capacité à imposer sa volonté aux autres (<span class="person">Raymond Aron</span>, <i>Paix et guerre entre les nations</i>, <span class="date">1962</span>)</li>
+        <li>attributs&nbsp;: territoire, population, économie, armée, diplomatie, culture</li>
+      </ul>
+      <div class="sub">
+        <span class="term">Hard power et soft power</span>
+        <ul class="pts">
+          <li>contrainte (armée, économie) / attraction (culture, valeurs)&nbsp;: notion de <span class="person">Joseph Nye</span> (<span class="date">1990</span>)</li>
+          <li><i>smart power</i>&nbsp;: combinaison des deux</li>
+        </ul>
+      </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="territoire-et-frontiere">
+    <span class="term">Territoire et frontière</span>
+      <ul class="pts">
+        <li>territoire = espace approprié et contrôlé par un groupe ou un État</li>
+        <li>frontière = limite de souveraineté, ligne de contact ou de fracture</li>
+        <li>«&nbsp;fronts et frontières&nbsp;» (<span class="person">Michel Foucher</span>, <span class="date">1988</span>)</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="echelles-d-analyse">
+    <span class="term">Échelles d'analyse</span>
+      <ul class="pts">
+        <li>locale, régionale, nationale, mondiale&nbsp;: articuler les échelles</li>
+        <li>toujours croiser acteurs, intérêts et représentations</li>
+      </ul>
+  </div>
+
+  </section>
+
+<div class="partband" style="background:#1E7A4C">I. Les pères fondateurs de la géopolitique</div>
+
+  <section id="I-A" style="--accent:#1E7A4C;--accent-soft:#D9EFE3">
+  <div class="hdr">I. Les pères fondateurs de la géopolitique · A</div>
+  <div class="rule"></div>
+  <h1>A. Penser la puissance continentale</h1>
+  <div class="sub2">Une géopolitique née dans l'Allemagne impériale et l'Angleterre victorienne.</div>
+
+  <div class="entry" id="espace-vital">
+    <span class="term">Espace vital</span> (<i>Lebensraum</i>, <span class="person">Friedrich Ratzel</span>)
+      <ul class="pts">
+        <li><i>Politische Geographie</i> (<span class="date">1897</span>)&nbsp;: l'État comme organisme vivant qui a besoin d'espace</li>
+        <li>récupéré et dévoyé par la géopolitique nazie</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="heartland">
+    <span class="term">Heartland</span> (<span class="person">Halford Mackinder</span>, <span class="date">1904</span>)
+      <ul class="pts">
+        <li>«&nbsp;Qui contrôle l'Europe de l'Est contrôle le Heartland&nbsp;; qui contrôle le Heartland contrôle l'île mondiale…&nbsp;»</li>
+        <li>le cœur de l'Eurasie est la clé de la domination mondiale</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="geopolitik-allemande">
+    <span class="term">Geopolitik allemande</span> (<span class="person">Karl Haushofer</span>)
+      <ul class="pts">
+        <li>revue <i>Zeitschrift für Geopolitik</i> (<span class="date">1924</span>)</li>
+        <li>au service du révisionnisme puis du nazisme → discrédit durable du mot après <span class="date">1945</span></li>
+      </ul>
+  </div>
+
+  </section>
+
+  <section id="I-B" style="--accent:#1E7A4C;--accent-soft:#D9EFE3">
+  <div class="hdr">I. Les pères fondateurs de la géopolitique · B</div>
+  <div class="rule"></div>
+  <h1>B. Penser la puissance maritime et l'encerclement</h1>
+  <div class="sub2">La réponse anglo-saxonne.</div>
+
+  <div class="entry" id="sea-power">
+    <span class="term">Sea power</span> (<span class="person">Alfred T. Mahan</span>, <span class="date">1890</span>)
+      <ul class="pts">
+        <li>la maîtrise des mers fait la puissance (modèle britannique)</li>
+        <li>inspire la construction de la flotte américaine</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="rimland">
+    <span class="term">Rimland</span> (<span class="person">Nicholas Spykman</span>, <span class="date">1942</span>)
+      <ul class="pts">
+        <li>les «&nbsp;terres bordières&nbsp;» de l'Eurasie sont la clé</li>
+        <li>inspire le <span class="term">containment</span> américain pendant la Guerre froide</li>
+      </ul>
+  </div>
+
+  </section>
+
+  <section id="I-C" style="--accent:#1E7A4C;--accent-soft:#D9EFE3">
+  <div class="hdr">I. Les pères fondateurs de la géopolitique · C</div>
+  <div class="rule"></div>
+  <h1>C. L'école française</h1>
+  <div class="sub2">Une géographie d'abord méfiante envers la géopolitique.</div>
+
+  <div class="entry" id="ecole-vidalienne">
+    <span class="term">École vidalienne</span> (<span class="person">Paul Vidal de la Blache</span>)
+      <ul class="pts">
+        <li>géographie régionale&nbsp;; <i>La France de l'Est</i> (<span class="date">1917</span>) répond aux thèses allemandes</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="renouveau-de-la-geopolitique">
+    <span class="term">Renouveau de la géopolitique</span> (<span class="person">Yves Lacoste</span>)
+      <ul class="pts">
+        <li><i>La géographie, ça sert d'abord à faire la guerre</i> (<span class="date">1976</span>)&nbsp;; revue <span class="term">Hérodote</span></li>
+        <li>place centrale des représentations et des conflits de territoires</li>
+      </ul>
+  </div>
+
+  </section>
+
+<div class="partband" style="background:#1C5FA8">II. Les grilles de lecture contemporaines</div>
+
+  <section id="II-A" style="--accent:#1C5FA8;--accent-soft:#DCE8F7">
+  <div class="hdr">II. Les grilles de lecture contemporaines · A</div>
+  <div class="rule"></div>
+  <h1>A. Après la Guerre froide</h1>
+  <div class="sub2">Quelles lectures du monde après 1991&nbsp;?</div>
+
+  <div class="entry" id="fin-de-l-histoire">
+    <span class="term">Fin de l'histoire</span> (<span class="person">Francis Fukuyama</span>, <span class="date">1989&#8209;1992</span>)
+      <ul class="pts">
+        <li>triomphe de la démocratie libérale et du marché après la chute de l'URSS</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="choc-des-civilisations">
+    <span class="term">Choc des civilisations</span> (<span class="person">Samuel Huntington</span>, <span class="date">1993&#8209;1996</span>)
+      <ul class="pts">
+        <li>les conflits futurs opposeront des aires de civilisation plus que des idéologies</li>
+        <li>thèse très discutée (essentialisme)</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="grand-echiquier">
+    <span class="term">Grand échiquier</span> (<span class="person">Zbigniew Brzezinski</span>, <span class="date">1997</span>)
+      <ul class="pts">
+        <li>l'Eurasie reste le cœur du jeu&nbsp;: la puissance américaine doit y empêcher l'émergence d'un rival</li>
+      </ul>
+  </div>
+
+  </section>
+
+  <section id="II-B" style="--accent:#1C5FA8;--accent-soft:#DCE8F7">
+  <div class="hdr">II. Les grilles de lecture contemporaines · B</div>
+  <div class="rule"></div>
+  <h1>B. Des acteurs et des outils renouvelés</h1>
+  <div class="sub2">La géopolitique ne se limite plus aux États.</div>
+
+  <div class="entry" id="acteurs-non-etatiques">
+    <span class="term">Acteurs non étatiques</span>
+      <ul class="pts">
+        <li>organisations internationales, firmes transnationales, ONG, groupes armés, opinions publiques</li>
+        <li>interdépendance et gouvernance mondiale</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="representations">
+    <span class="term">Représentations</span>
+      <ul class="pts">
+        <li>cartes, discours, mémoires&nbsp;: chaque acteur justifie ses revendications par des représentations</li>
+        <li>la carte n'est jamais neutre («&nbsp;les cartes mentent&nbsp;»)</li>
+      </ul>
+  </div>
+
+  </section>
+
+ <div class="partband idxband">Index de révision
+    <span class="sub">Acteurs, chiffres clés et échelles/espaces du cours — cliquez un nom pour revenir à sa fiche.</span>
+</div>
+<section id="acteurs">
+<h1 class="idxh1biglex" style="color:#1E7A4C;border-color:#1E7A4C">Acteurs</h1>
+<div class="sub2">Les géopolitologues et penseurs à citer dans une copie.</div>
+<h3 class="idxgrp">Fondateurs</h3>
+<div class="idxgrid">
+<div id="act-rudolf-kjellen"><a href="#geopolitique"><span class="person">Rudolf Kjellén</span></a> — politiste suédois, invente le mot «&nbsp;géopolitique&nbsp;» (<span class="date">1899</span>).</div>
+<div id="act-friedrich-ratzel"><a href="#espace-vital"><span class="person">Friedrich Ratzel</span></a> — géographe allemand&nbsp;; l'État comme organisme ayant besoin d'«&nbsp;espace vital&nbsp;».</div>
+<div id="act-halford-mackinder"><a href="#heartland"><span class="person">Halford Mackinder</span></a> — géographe britannique&nbsp;; théorie du Heartland (<span class="date">1904</span>).</div>
+<div id="act-alfred-t-mahan"><a href="#sea-power"><span class="person">Alfred T. Mahan</span></a> — officier américain, théoricien de la puissance maritime (<span class="date">1890</span>).</div>
+<div id="act-karl-haushofer"><a href="#geopolitik-allemande"><span class="person">Karl Haushofer</span></a> — géographe et général allemand&nbsp;; géopolitique au service du révisionnisme.</div>
+<div id="act-nicholas-spykman"><a href="#rimland"><span class="person">Nicholas Spykman</span></a> — politiste américain&nbsp;; théorie du Rimland (<span class="date">1942</span>).</div>
+</div>
+<h3 class="idxgrp">École française</h3>
+<div class="idxgrid">
+<div id="act-paul-vidal-de-la-blache"><a href="#ecole-vidalienne"><span class="person">Paul Vidal de la Blache</span></a> — fondateur de l'école française de géographie.</div>
+<div id="act-yves-lacoste"><a href="#renouveau-de-la-geopolitique"><span class="person">Yves Lacoste</span></a> — géographe, fondateur de la revue <i>Hérodote</i> (<span class="date">1976</span>).</div>
+<div id="act-michel-foucher"><a href="#territoire-et-frontiere"><span class="person">Michel Foucher</span></a> — géographe et diplomate, spécialiste des frontières.</div>
+<div id="act-raymond-aron"><a href="#puissance"><span class="person">Raymond Aron</span></a> — philosophe et sociologue&nbsp;; <i>Paix et guerre entre les nations</i> (<span class="date">1962</span>).</div>
+</div>
+<h3 class="idxgrp">Lectures contemporaines</h3>
+<div class="idxgrid">
+<div id="act-joseph-nye"><a href="#puissance"><span class="person">Joseph Nye</span></a> — politiste américain&nbsp;; invente la notion de <i>soft power</i> (<span class="date">1990</span>).</div>
+<div id="act-francis-fukuyama"><a href="#fin-de-l-histoire"><span class="person">Francis Fukuyama</span></a> — politiste américain&nbsp;; «&nbsp;fin de l'histoire&nbsp;».</div>
+<div id="act-samuel-huntington"><a href="#choc-des-civilisations"><span class="person">Samuel Huntington</span></a> — politiste américain&nbsp;; «&nbsp;choc des civilisations&nbsp;».</div>
+<div id="act-zbigniew-brzezinski"><a href="#grand-echiquier"><span class="person">Zbigniew Brzezinski</span></a> — conseiller de Carter&nbsp;; <i>Le Grand Échiquier</i> (<span class="date">1997</span>).</div>
+</div>
+</section>
+
+<section id="espaces">
+<h1 class="idxh1biglex" style="color:#7A4C9C;border-color:#7A4C9C">Échelles &amp; espaces</h1>
+<div class="sub2">Les espaces-clés des théories géopolitiques.</div>
+<h3 class="idxgrp">Théories</h3>
+<div class="idxgrid">
+<div id="esp-heartland"><a href="#heartland"><span class="place">Heartland</span></a> — cœur de l'Eurasie (Russie, Asie centrale), pivot du monde selon Mackinder.</div>
+<div id="esp-rimland"><a href="#rimland"><span class="place">Rimland</span></a> — bordure de l'Eurasie (Europe de l'Ouest, Moyen-Orient, Asie du Sud et de l'Est), clé selon Spykman.</div>
+<div id="esp-eurasie"><a href="#grand-echiquier"><span class="place">Eurasie</span></a> — «&nbsp;grand échiquier&nbsp;» où se joue la primauté mondiale selon Brzezinski.</div>
+</div>
+</section>
+
+</div>
+
+<script>
+(function(){
+  var indexSections = ['acteurs','chiffres','espaces'];
+  var nameMap = {};
+  var counter = 0;
+
+  function normalize(s){
+    return s.replace(/ /g,' ').replace(/\s+/g,' ').trim();
+  }
+
+  // 1) Give every index entry a stable id, and record every name/place/figure
+  //    it contains so body mentions can link back to it.
+  indexSections.forEach(function(secId){
+    var sec = document.getElementById(secId);
+    if(!sec) return;
+    var divs = sec.querySelectorAll('.idxgrid > div');
+    divs.forEach(function(div){
+      if(!div.id){
+        div.id = 'idx-' + (counter++);
+      }
+      var spans = div.querySelectorAll('span.person, span.place, span.chiffre');
+      spans.forEach(function(span){
+        var key = normalize(span.textContent);
+        if(key && !(key in nameMap)){
+          nameMap[key] = div.id;
+        }
+      });
+    });
+  });
+
+  // 2) Walk every other person/place/chiffre mention in the document and,
+  //    where its text matches an index entry, wrap it in a link to that entry.
+  var candidates = document.querySelectorAll('span.person, span.place, span.chiffre');
+  candidates.forEach(function(span){
+    if(span.closest('#acteurs, #chiffres, #espaces')) return;
+    if(span.closest('a')) return;
+    var key = normalize(span.textContent);
+    var targetId = nameMap[key];
+    if(targetId){
+      var a = document.createElement('a');
+      a.href = '#' + targetId;
+      a.className = 'autolink';
+      span.parentNode.insertBefore(a, span);
+      a.appendChild(span);
+    }
+  });
+})();
+
+// 3) Make every in-page link land in the middle of the screen instead of
+//    jumping to the very top (where the sticky nav bar can hide/cut it off).
+(function(){
+  function centerOn(id, smooth){
+    if(!id) return;
+    var el = document.getElementById(id);
+    if(!el) return;
+    el.scrollIntoView({behavior: smooth ? 'smooth' : 'auto', block: 'center'});
+  }
+
+  // Let the browser follow the link normally (so the URL hash really changes
+  // and the native :target CSS flash-highlight still fires), then nudge the
+  // scroll position to the middle of the screen right after.
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a[href^="#"]');
+    if(!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if(!id) return;
+    if(!document.getElementById(id)) return;
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){ centerOn(id, true); });
+    });
+  });
+
+  // Direct load / refresh on a URL that already has a hash.
+  if(window.location.hash){
+    window.addEventListener('load', function(){
+      setTimeout(function(){ centerOn(window.location.hash.slice(1), false); }, 50);
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le monde en 1945 : comment (se) reconstruire ? — Fiches cartes</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1C1C1A; --paper:#fff;
+  --cyan:#A9E4DC; --tag:#B3372C; --person:#1E7A4C; --place:#C23B82; --gold:#9C7A1E;
+  --bullet:#B9B2A4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:#FAF9F6}
+a{color:inherit}
+a.autolink{text-decoration:none;border-bottom:1px dotted currentColor;cursor:pointer}
+a.autolink:hover{border-bottom-style:solid}
+:target{animation:flash-highlight 1.8s ease}
+@keyframes flash-highlight{from{background:#FFF1B8}to{background:transparent}}
+
+/* ---- top bar / sommaire ---- */
+.topbar{position:sticky;top:0;z-index:50;background:#1C1C1A;color:#fff;padding:10px 24px;
+  display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:13px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.topbar b{font-size:14px;margin-right:10px;white-space:nowrap}
+.topbar a{opacity:.82;text-decoration:none;padding:3px 7px;border-radius:5px;white-space:nowrap}
+.topbar a:hover{opacity:1;background:rgba(255,255,255,.12)}
+.topbar .grp-I a{border-bottom:2px solid #3FAE7A}
+.topbar .grp-II a{border-bottom:2px solid #3F84C8}
+.topbar .grp-III a{border-bottom:2px solid #D9594A}
+.topbar .grp-IV a{border-bottom:2px solid #A87BC9}
+.topbar .grp-idx a{border-bottom:2px solid #9A9284}
+
+.page{max-width:min(1680px,94vw);margin:0 auto;padding:44px 48px 120px}
+
+.masthead{text-align:center;padding:10px 0 34px;border-bottom:3px solid #1C1C1A;margin-bottom:30px}
+.masthead h0{display:block;font-size:36px;font-weight:800;margin:0 0 6px}
+.masthead p{margin:0;color:#6b6456;font-size:14px}
+.masthead .tagline{font-style:italic}
+.introbox{max-width:680px;margin:18px auto 0;text-align:left;background:#F3F1EC;
+  border:1px solid #E4E0D8;border-left:4px solid #5B564C;border-radius:10px;
+  padding:16px 20px;font-size:13.3px;line-height:1.56;color:#3A362E}
+.introbox-title{margin:0 0 8px;font-size:11px;font-weight:800;text-transform:uppercase;
+  letter-spacing:.5px;color:#5B564C}
+.introbox p{margin:0 0 9px;color:inherit;font-size:inherit}
+.introbox p:last-child{margin-bottom:0}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;margin-top:16px;font-size:12.5px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:13px;height:13px;border-radius:3px;display:inline-block}
+
+/* ---- part banners (solid I=green II=blue III=red, index=neutral) ---- */
+.partband{color:#fff;font-weight:800;font-size:29px;padding:18px 26px;border-radius:12px;margin:50px 0 24px;letter-spacing:.2px}
+.partband .sub{display:block;font-size:14.5px;font-weight:500;opacity:.88;margin-top:5px;border:none;padding:0;margin-left:0}
+.idxband{background:#5B564C}
+
+/* ---- subpart header (pastel tint of the part's color) ---- */
+.hdr{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:#9A9284;margin:0 0 4px}
+.rule{height:3px;background:var(--accent);margin-bottom:10px;border-radius:2px}
+h1{font-size:28px;margin:0 0 8px;color:var(--accent);background:var(--accent-soft);
+   padding:11px 19px;border-radius:11px;display:inline-block}
+.sub2{font-size:18px;color:#6b6456;margin:0 0 16px;max-width:1150px}
+
+/* ---- numbered sub-section wash (used inside Part I) ---- */
+.wash{background:var(--accent-soft);border-radius:8px;padding:2px 16px;margin-bottom:4px}
+h2{font-size:21px;margin:28px 0 4px;color:var(--accent);opacity:.85}
+
+/* ---- notion entries ---- */
+.entry{font-size:21px;line-height:1.48;padding:12px 0;max-width:1150px}
+.term{font-weight:700;border-radius:4px;padding:1px 8px;background:var(--cyan);
+  font-size:23px;display:inline-block;margin-bottom:5px}
+.entry > .term{font-size:28px;padding:2px 12px;margin-bottom:9px;letter-spacing:.1px}
+.date{font-weight:700;color:var(--tag)}
+.person{font-weight:600;color:var(--person)}
+.place{font-weight:600;color:var(--place)}
+.chiffre{font-weight:700;color:var(--gold)}
+.sub{margin:8px 0 0 28px;padding:7px 0 7px 20px;border-left:3px solid #D8D2C6}
+.divider{height:1px;background:#E4E0D8;margin:0}
+
+/* ---- key-point bullet lists (muted, non-distracting) ---- */
+.pts{margin:2px 0 0 0;padding-left:17px}
+.pts li{margin:2px 0}
+.pts li::marker{color:var(--bullet)}
+
+/* ---- plan ultra détaillé : arbre façon "arborescence de code" ---- */
+.progtree{font-family:'SF Mono','Consolas','Menlo',monospace;font-size:12.3px;line-height:1.62;
+  background:#20201D;color:#E8E4DA;border-radius:12px;padding:20px 22px;overflow-x:auto;
+  white-space:pre;box-shadow:inset 0 0 0 1px #3A3832}
+.tnode{white-space:pre}
+.tconn{color:#6B6456;white-space:pre}
+.tlabel{color:#E8E4DA;white-space:normal}
+.tlabel a{color:inherit;text-decoration:none;border-bottom:1px dotted #8A8371}
+.tlabel a:hover{border-bottom-style:solid;border-bottom-color:currentColor}
+.tnode.nd-part .tlabel{font-weight:800;font-size:13.5px;letter-spacing:.2px}
+.tnode.nd-part{margin-top:10px}
+.tnode.nd-sub .tlabel{font-weight:700}
+.tnode.nd-sec .tlabel{font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.4px;opacity:.85}
+.tnode.nd-entry .tlabel{font-weight:400;color:#C9C4B6}
+@media (max-width:640px){.progtree{font-size:10.8px;padding:14px 10px}}
+
+/* ---- lexique alphabétique : style "index de concordance", dense et sobre ---- */
+.lexcompact{font-size:14.5px}
+.lexcols{column-width:300px;column-gap:38px;column-fill:auto}
+.lexletter{font-size:15px;font-weight:800;color:#1C1C1A;background:none;display:block;
+  padding:0;margin:16px 0 3px;break-inside:avoid;break-after:avoid-column}
+.lexletter:first-child{margin-top:0}
+.lexitem{break-inside:avoid;display:block;padding:1px 0 1px 15px;text-indent:-15px;
+  line-height:1.5}
+.lexitem a{text-decoration:none}
+.lexitem a:hover .term-lex,.lexitem a:hover .person{text-decoration:underline}
+.lexitem::before{content:"–\00a0";color:#9A9284}
+.term-lex{font-weight:700;color:#0F7A82}
+.lexitem .loc{font-size:11.5px;color:#9A9284;white-space:nowrap}
+.lex-notion{font-weight:700;color:#1C5FA8}
+.lex-auteur{font-weight:600;color:#1E7A4C}
+.lex-echelle{font-weight:600;color:#7A4C9C}
+.lex-chiffre{font-weight:700;color:#B8911F}
+
+/* ---- grands titres de catégorie du lexique (et de l'index) ---- */
+.biglex,.idxh1biglex{font-size:34px;font-weight:800;margin:4px 0 14px;padding-bottom:8px;
+  border-bottom:4px solid currentColor;display:inline-block;letter-spacing:.2px;background:none}
+#lex-notions,#lex-auteurs,#lex-echelles{margin-bottom:10px}
+
+/* ---- index / glossary sections ---- */
+.idxh1{background:none;color:#1C1C1A;padding:0;font-size:22px;margin:0 0 4px}
+.idxgrp{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:#8A8371;
+  margin:26px 0 8px;padding-bottom:4px;border-bottom:1px solid #E4E0D8}
+.idxgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px 28px;font-size:13.5px;line-height:1.4}
+@media (min-width:1050px){.idxgrid{grid-template-columns:1fr 1fr 1fr}}
+@media (min-width:1500px){.idxgrid{grid-template-columns:1fr 1fr 1fr 1fr}}
+.idxgrid div{padding:3px 0}
+.idxgrid a{text-decoration:none}
+.idxgrid a:hover .person,.idxgrid a:hover .place,.idxgrid a:hover .chiffre{text-decoration:underline}
+
+@media print{
+  .topbar{display:none}
+  .page{padding:0 8px;max-width:none}
+  .entry{page-break-inside:avoid}
+  .partband{page-break-before:always;margin-top:0}
+}
+@media (max-width:640px){
+  .idxgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <b>Monde en 1945 — sommaire</b>
+  <span class="grp-idx"><a href="#lex-notions">Lexique</a></span>
+  <a href="#intro">Introduction</a>
+  <span class="grp-I"><a href="#I-A">I.A</a> <a href="#I-B">I.B</a></span>
+  <span class="grp-II"><a href="#II-A">II.A</a> <a href="#II-B">II.B</a> <a href="#II-C">II.C</a></span>
+  <span class="grp-III"><a href="#III-A">III.A</a> <a href="#III-B">III.B</a> <a href="#III-C">III.C</a></span>
+  <span class="grp-idx"><a href="#acteurs">Acteurs</a> <a href="#chiffres">Chiffres</a> <a href="#espaces">Échelles</a></span>
+</nav>
+
+<div class="page">
+
+  <div class="masthead">
+    <h0>Le monde en 1945&nbsp;: comment (se) reconstruire&nbsp;?</h0>
+    <p class="tagline">Fiches cartes de révision — organisées selon le plan du cours, en points clés</p>
+    <div class="introbox">
+      <p class="introbox-title">Ce que pose l'introduction du cours</p>
+      <p>Un monde «&nbsp;polytraumatisé&nbsp;» mais convaincu que rien ne peut redevenir «&nbsp;comme avant&nbsp;»&nbsp;: <span class="date">1945</span> est à la fois la figure inverse et l'accomplissement de <span class="date">1918</span>. À une guerre idéologique doit correspondre une victoire idéologique&nbsp;: nul armistice, nul traité avec les responsables, mais une capitulation sans conditions et la volonté de fonder durablement la démocratie. Ce monde de <span class="date">1945</span> s'achève en <span class="date">1947</span>&nbsp;: comment se reconstruire après un tel bilan, et la paix sera-t-elle enfin organisée&nbsp;?</p>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--cyan)"></i>notion</span>
+      <span><i style="background:var(--tag)"></i>date / événement-repère</span>
+      <span><i style="background:var(--person)"></i>acteur (pays, personne, organisation, opinion)</span>
+      <span><i style="background:var(--place)"></i>échelle / espace</span>
+      <span><i style="background:var(--gold)"></i>chiffre clé</span>
+    </div>
+  </div>
+
+
+<div class="partband idxband">Lexique alphabétique
+    <span class="sub">Nom ou notion &rarr; son emplacement dans le dossier. Cliquez pour y aller directement ; pour les portraits complets des acteurs, les chiffres clés et les descriptions détaillées, voir plus bas les sections Acteurs / Chiffres / Échelles.</span>
+</div>
+
+<section id="lex-notions">
+<h1 class="biglex" style="color:#1C5FA8;border-color:#1C5FA8">Notions</h1>
+<div class="sub2">37 notions et concepts du cours, classés A à Z.</div>
+<div class="lexcompact"><div class="lexcols">
+<div class="lexletter">B</div>
+<div class="lexitem"><a href="#bilan-humain"><span class="lex-notion">Bilan humain</span></a> <span class="loc">I.A.1</span></div>
+<div class="lexitem"><a href="#bilan-humain"><span class="lex-notion">Bombardements</span></a> <span class="loc">I.A.1</span></div>
+<div class="lexitem"><a href="#bretton-woods"><span class="lex-notion">Bretton Woods</span></a> <span class="loc">I.B</span></div>
+<div class="lexletter">C</div>
+<div class="lexitem"><a href="#capitulation-sans-conditions"><span class="lex-notion">Capitulation sans conditions</span></a> <span class="loc">Intro</span></div>
+<div class="lexitem"><a href="#charte-de-l-atlantique"><span class="lex-notion">Charte de l'Atlantique</span></a> <span class="loc">II.A</span></div>
+<div class="lexitem"><a href="#conference-de-potsdam"><span class="lex-notion">Conférence de Potsdam</span></a> <span class="loc">II.A</span></div>
+<div class="lexitem"><a href="#conference-de-teheran"><span class="lex-notion">Conférence de Téhéran</span></a> <span class="loc">II.A</span></div>
+<div class="lexitem"><a href="#conference-de-yalta"><span class="lex-notion">Conférence de Yalta</span></a> <span class="loc">II.A</span></div>
+<div class="lexitem"><a href="#onu"><span class="lex-notion">Conseil de sécurité</span></a> <span class="loc">III.B</span></div>
+<div class="lexitem"><a href="#course-a-l-europe"><span class="lex-notion">Course à l'Europe</span></a> <span class="loc">II.B</span></div>
+<div class="lexitem"><a href="#proces-de-nuremberg"><span class="lex-notion">Crime contre l'humanité</span></a> <span class="loc">I.A.2</span></div>
+<div class="lexletter">D</div>
+<div class="lexitem"><a href="#decouverte-des-camps"><span class="lex-notion">Découverte des camps</span></a> <span class="loc">I.A.2</span></div>
+<div class="lexitem"><a href="#democraties-a-reconstruire"><span class="lex-notion">Démocraties à reconstruire</span></a> <span class="loc">II.B</span></div>
+<div class="lexitem"><a href="#denazification"><span class="lex-notion">Dénazification</span></a> <span class="loc">I.A.2</span></div>
+<div class="lexitem"><a href="#desarroi-moral"><span class="lex-notion">« Dernier degré de sauvagerie »</span></a> <span class="loc">I.A.2</span></div>
+<div class="lexitem"><a href="#desarroi-moral"><span class="lex-notion">Désarroi moral</span></a> <span class="loc">I.A.2</span></div>
+<div class="lexitem"><a href="#destructions-materielles"><span class="lex-notion">Destructions matérielles</span></a> <span class="loc">I.A.1</span></div>
+<div class="lexletter">E</div>
+<div class="lexitem"><a href="#ebranlement-des-empires"><span class="lex-notion">Ébranlement des empires</span></a> <span class="loc">II.C</span></div>
+<div class="lexitem"><a href="#espoirs-de-1945"><span class="lex-notion">Espoirs de 1945</span></a> <span class="loc">III.C</span></div>
+<div class="lexletter">G</div>
+<div class="lexitem"><a href="#genese-des-nations-unies"><span class="lex-notion">Genèse des Nations unies</span></a> <span class="loc">III.A</span></div>
+<div class="lexitem"><a href="#proces-de-nuremberg"><span class="lex-notion">Génocide</span></a> <span class="loc">I.A.2</span></div>
+<div class="lexitem"><a href="#glissement-de-la-pologne-vers-l-ouest"><span class="lex-notion">Glissement de la Pologne vers l'Ouest</span></a> <span class="loc">II.C</span></div>
+<div class="lexitem"><a href="#guerre-ideologique"><span class="lex-notion">Guerre idéologique</span></a> <span class="loc">Intro</span></div>
+<div class="lexletter">H</div>
+<div class="lexitem"><a href="#bilan-humain"><span class="lex-notion">Hiroshima et Nagasaki</span></a> <span class="loc">I.A.1</span></div>
+<div class="lexitem"><a href="#hyperpuissance-economique-americaine"><span class="lex-notion">Hyperpuissance économique américaine</span></a> <span class="loc">I.B</span></div>
+<div class="lexletter">I</div>
+<div class="lexitem"><a href="#institutions-specialisees"><span class="lex-notion">Institutions spécialisées</span></a> <span class="loc">III.C</span></div>
+<div class="lexletter">M</div>
+<div class="lexitem"><a href="#maintien-de-la-paix"><span class="lex-notion">Maintien de la paix</span></a> <span class="loc">III.C</span></div>
+<div class="lexitem"><a href="#moment-1945-1947"><span class="lex-notion">Moment 1945-1947</span></a> <span class="loc">Intro</span></div>
+<div class="lexletter">O</div>
+<div class="lexitem"><a href="#onu"><span class="lex-notion">ONU</span></a> <span class="loc">III.B</span></div>
+<div class="lexletter">P</div>
+<div class="lexitem"><a href="#pays-enrichis-par-la-guerre"><span class="lex-notion">Pays enrichis par la guerre</span></a> <span class="loc">I.B</span></div>
+<div class="lexitem"><a href="#bilan-humain"><span class="lex-notion">Personnes déplacées</span></a> <span class="loc">I.A.1</span></div>
+<div class="lexitem"><a href="#proces-de-nuremberg"><span class="lex-notion">Procès de Nuremberg</span></a> <span class="loc">I.A.2</span></div>
+<div class="lexletter">R</div>
+<div class="lexitem"><a href="#recompositions-en-asie"><span class="lex-notion">Recompositions en Asie</span></a> <span class="loc">II.C</span></div>
+<div class="lexletter">S</div>
+<div class="lexitem"><a href="#onu"><span class="lex-notion">Secrétaire général</span></a> <span class="loc">III.B</span></div>
+<div class="lexletter">T</div>
+<div class="lexitem"><a href="#traites-de-paris"><span class="lex-notion">Traités de Paris</span></a> <span class="loc">II.C</span></div>
+<div class="lexletter">U</div>
+<div class="lexitem"><a href="#unrra"><span class="lex-notion">UNRRA</span></a> <span class="loc">I.B</span></div>
+<div class="lexletter">V</div>
+<div class="lexitem"><a href="#democraties-a-reconstruire"><span class="lex-notion">Vers les démocraties populaires</span></a> <span class="loc">II.B</span></div>
+</div></div>
+</section>
+
+<section id="lex-auteurs">
+<h1 class="biglex" style="color:#1E7A4C;border-color:#1E7A4C">Auteurs</h1>
+<div class="sub2">15 acteurs — dirigeants, penseurs, organisations — classés A à Z.</div>
+<div class="lexcompact"><div class="lexcols">
+<div class="lexletter">A</div>
+<div class="lexitem"><a href="#act-albert-camus"><span class="lex-auteur">Albert Camus</span></a> <span class="loc">Penseurs</span></div>
+<div class="lexletter">C</div>
+<div class="lexitem"><a href="#act-churchill"><span class="lex-auteur">Churchill</span></a> <span class="loc">Dirigeants</span></div>
+<div class="lexitem"><a href="#act-clement-attlee"><span class="lex-auteur">Clement Attlee</span></a> <span class="loc">Dirigeants</span></div>
+<div class="lexletter">G</div>
+<div class="lexitem"><a href="#act-goring"><span class="lex-auteur">Göring</span></a> <span class="loc">Accusés</span></div>
+<div class="lexletter">H</div>
+<div class="lexitem"><a href="#act-hersch-lauterpacht"><span class="lex-auteur">Hersch Lauterpacht</span></a> <span class="loc">Penseurs</span></div>
+<div class="lexitem"><a href="#act-ho-chi-minh"><span class="lex-auteur">Hô Chi Minh</span></a> <span class="loc">Dirigeants</span></div>
+<div class="lexletter">J</div>
+<div class="lexitem"><a href="#act-jean-paul-sartre"><span class="lex-auteur">Jean-Paul Sartre</span></a> <span class="loc">Penseurs</span></div>
+<div class="lexletter">K</div>
+<div class="lexitem"><a href="#act-karl-polanyi"><span class="lex-auteur">Karl Polanyi</span></a> <span class="loc">Penseurs</span></div>
+<div class="lexletter">M</div>
+<div class="lexitem"><a href="#act-macarthur"><span class="lex-auteur">MacArthur</span></a> <span class="loc">Dirigeants</span></div>
+<div class="lexletter">R</div>
+<div class="lexitem"><a href="#act-raphael-lemkin"><span class="lex-auteur">Raphaël Lemkin</span></a> <span class="loc">Penseurs</span></div>
+<div class="lexitem"><a href="#act-rene-cassin"><span class="lex-auteur">René Cassin</span></a> <span class="loc">Penseurs</span></div>
+<div class="lexitem"><a href="#act-roosevelt"><span class="lex-auteur">Roosevelt</span></a> <span class="loc">Dirigeants</span></div>
+<div class="lexletter">S</div>
+<div class="lexitem"><a href="#act-soekarno"><span class="lex-auteur">Soekarno</span></a> <span class="loc">Dirigeants</span></div>
+<div class="lexitem"><a href="#act-staline"><span class="lex-auteur">Staline</span></a> <span class="loc">Dirigeants</span></div>
+<div class="lexletter">T</div>
+<div class="lexitem"><a href="#act-truman"><span class="lex-auteur">Truman</span></a> <span class="loc">Dirigeants</span></div>
+</div></div>
+</section>
+
+<section id="lex-echelles">
+<h1 class="biglex" style="color:#7A4C9C;border-color:#7A4C9C">Échelles &amp; lieux</h1>
+<div class="sub2">7 espaces et échelles géographiques, classés A à Z.</div>
+<div class="lexcompact"><div class="lexcols">
+<div class="lexletter">B</div>
+<div class="lexitem"><a href="#esp-berlin"><span class="lex-echelle">Berlin</span></a> <span class="loc">Europe</span></div>
+<div class="lexletter">C</div>
+<div class="lexitem"><a href="#esp-coree"><span class="lex-echelle">Corée</span></a> <span class="loc">Asie</span></div>
+<div class="lexletter">H</div>
+<div class="lexitem"><a href="#esp-hiroshima-et-nagasaki"><span class="lex-echelle">Hiroshima et Nagasaki</span></a> <span class="loc">Asie</span></div>
+<div class="lexletter">N</div>
+<div class="lexitem"><a href="#esp-nuremberg"><span class="lex-echelle">Nuremberg</span></a> <span class="loc">Europe</span></div>
+<div class="lexletter">P</div>
+<div class="lexitem"><a href="#esp-pologne"><span class="lex-echelle">Pologne</span></a> <span class="loc">Europe</span></div>
+<div class="lexletter">S</div>
+<div class="lexitem"><a href="#esp-san-francisco"><span class="lex-echelle">San Francisco</span></a> <span class="loc">Asie</span></div>
+<div class="lexletter">Y</div>
+<div class="lexitem"><a href="#esp-yalta"><span class="lex-echelle">Yalta</span></a> <span class="loc">Europe</span></div>
+</div></div>
+</section>
+
+
+  <section id="intro" style="--accent:#6B6456;--accent-soft:#EFEDE7">
+  <div class="hdr">Monde en 1945 · Introduction</div>
+  <div class="rule"></div>
+  <h1>Cadre général et grilles de lecture</h1>
+  <div class="sub2">Ce qui distingue 1945 de 1918, avant d'entrer dans le plan du cours (I, II, III).</div>
+
+  <div class="entry" id="guerre-ideologique">
+    <span class="term">Guerre idéologique</span> (<span class="date">1939&#8209;1945</span>)
+      <ul class="pts">
+        <li>la 1<sup>re</sup> Guerre mondiale, «&nbsp;dernière guerre du XIX<sup>e</sup> siècle&nbsp;», opposait des États et des dynasties</li>
+        <li>la 2<sup>de</sup> est un choc entre deux systèmes qui se livrent une lutte à mort</li>
+        <li>victoire des <span class="term">Nations unies</span> = condamnation du fascisme et du nazisme</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="capitulation-sans-conditions">
+    <span class="term">Capitulation sans conditions</span>
+      <ul class="pts">
+        <li><span class="person">Allemagne</span> (<span class="date">8 mai 1945</span>), <span class="person">Japon</span> (<span class="date">2 septembre 1945</span>)&nbsp;: pas de négociation avec une idéologie condamnée</li>
+        <li><span class="place">Berlin</span> découpé en <span class="chiffre">4 secteurs</span> d'occupation</li>
+        <li>le général <span class="person">MacArthur</span> (SCAP) devient «&nbsp;vice-empereur&nbsp;» du <span class="place">Japon</span></li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="moment-1945-1947">
+    <span class="term">Moment 1945-1947</span>
+      <ul class="pts">
+        <li>point nodal où se rejoignent idées neuves et espérances anciennes, hommes de la guerre et personnages installés</li>
+        <li>impossible à lire en simple termes de rupture</li>
+      </ul>
+  </div>
+
+  </section>
+
+<div class="partband" style="background:#1E7A4C">I. Le bilan de la guerre</div>
+
+  <section id="I-A" style="--accent:#1E7A4C;--accent-soft:#D9EFE3">
+  <div class="hdr">I. Le bilan de la guerre · A</div>
+  <div class="rule"></div>
+  <h1>A. Le traumatisme</h1>
+  <div class="sub2">Des pertes sans commune mesure avec 1914-1918, et un choc moral sans précédent.</div>
+
+  <div class="wash"><h2>1. Les chiffres…</h2></div>
+
+  <div class="entry" id="bilan-humain">
+    <span class="term">Bilan humain</span>
+      <ul class="pts">
+        <li>plus de <span class="chiffre">47 millions</span> de morts selon les estimations du cours, dont près de <span class="chiffre">6 millions</span> de victimes de génocide</li>
+        <li>fait nouveau&nbsp;: les civils sont les principales victimes (2/3 des morts soviétiques, Polonais, Juifs)</li>
+        <li>pertes rapportées à la population&nbsp;: <span class="chiffre">13,7 %</span> en <span class="person">URSS</span>, <span class="chiffre">10,5 %</span> en <span class="person">Allemagne</span>, 1,35 % en France</li>
+      </ul>
+      <div class="sub">
+        <span class="term">Bombardements</span>
+        <ul class="pts">
+          <li><span class="place">Varsovie</span>, <span class="place">Rotterdam</span>, bataille d'Angleterre, <span class="place">Coventry</span> (<span class="date">1940</span>), <span class="place">Hambourg</span> (<span class="date">1943</span>), <span class="place">Dresde</span> (<span class="date">février 1945</span>)</li>
+        </ul>
+      </div>
+      <div class="sub">
+        <span class="term">Hiroshima et Nagasaki</span> (<span class="date">6 et 9 août 1945</span>)
+        <ul class="pts">
+          <li>premières bombes atomiques&nbsp;; le Japon paraît anéanti</li>
+        </ul>
+      </div>
+      <div class="sub">
+        <span class="term">Personnes déplacées</span>
+        <ul class="pts">
+          <li>déportations, représailles, transferts de population&nbsp;: une dizaine de millions de personnes</li>
+        </ul>
+      </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="destructions-materielles">
+    <span class="term">Destructions matérielles</span>
+      <ul class="pts">
+        <li>maximum en Europe orientale&nbsp;: la <span class="place">Pologne</span> perd les 4/5<sup>e</sup> de son potentiel industriel</li>
+        <li><span class="place">Ukraine</span> et <span class="place">Biélorussie</span> ravagées par la «&nbsp;terre brûlée&nbsp;»&nbsp;; <span class="place">Allemagne</span> couverte de ruines</li>
+        <li><span class="person">France</span>&nbsp;: potentiel industriel tombé à <span class="chiffre">40 %</span> de son niveau de <span class="date">1939</span></li>
+        <li>Asie&nbsp;: <span class="place">Chine</span> en guerre depuis <span class="date">1937</span>, économies coloniales désorganisées (<span class="place">Indochine</span>, <span class="place">Indonésie</span>)</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="wash"><h2>2. Le choc moral</h2></div>
+
+  <div class="entry" id="decouverte-des-camps">
+    <span class="term">Découverte des camps</span>
+      <ul class="pts">
+        <li>horreur des camps de concentration et d'extermination</li>
+        <li>coup fatal à l'idée de dignité humaine&nbsp;; rares résistants allemands (la Rose blanche)</li>
+        <li>l'Autriche et la Pologne se disent «&nbsp;victimes&nbsp;» malgré la participation d'une partie de leur population</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="denazification">
+    <span class="term">Dénazification</span>
+      <ul class="pts">
+        <li><span class="chiffre">6 millions</span> de suspects soumis à des questionnaires&nbsp;; 600 000 privés temporairement de droits civiques</li>
+        <li>question de la responsabilité collective de l'Allemagne</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="proces-de-nuremberg">
+    <span class="term">Procès de Nuremberg</span> (<span class="date">1945&#8209;1946</span>)
+      <ul class="pts">
+        <li><span class="chiffre">12 dignitaires</span> condamnés à mort (<span class="person">Göring</span>, <span class="person">Ribbentrop</span>, <span class="person">Keitel</span>…)</li>
+        <li>symbole&nbsp;: la ville des parades du III<sup>e</sup> Reich&nbsp;; d'autres procès suivent (5 000 accusés)</li>
+        <li>limites&nbsp;: crimes soviétiques et bombardements anglo-saxons non jugés&nbsp;; procès de Tokyo (<span class="date">1948</span>) moins marquants</li>
+      </ul>
+      <div class="sub">
+        <span class="term">Crime contre l'humanité</span>
+        <ul class="pts">
+          <li>notion forgée par <span class="person">Hersch Lauterpacht</span>&nbsp;; imprescriptible (<span class="date">1968</span>)</li>
+        </ul>
+      </div>
+      <div class="sub">
+        <span class="term">Génocide</span>
+        <ul class="pts">
+          <li>mot forgé en <span class="date">1944</span> par <span class="person">Raphaël Lemkin</span>&nbsp;: rompre le «&nbsp;terrifiant secret&nbsp;»</li>
+        </ul>
+      </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="desarroi-moral">
+    <span class="term">Désarroi moral</span>
+      <ul class="pts">
+        <li>engagement et responsabilité&nbsp;: existentialisme (<span class="person">Sartre</span>)&nbsp;; «&nbsp;nous avons joué, j'ai perdu&nbsp;» (<span class="person">Drieu la Rochelle</span>)</li>
+        <li>néoréalisme de <span class="person">Rossellini</span> (<i>Rome ville ouverte</i>, <span class="date">1945</span>&nbsp;; <i>Allemagne année zéro</i>, <span class="date">1948</span>)</li>
+        <li>pas d'«&nbsp;années folles&nbsp;» comme en <span class="date">1918</span>, malgré la liberté retrouvée (jazz à Saint-Germain-des-Prés)</li>
+      </ul>
+      <div class="sub">
+        <span class="term">«&nbsp;Dernier degré de sauvagerie&nbsp;»</span>
+        <ul class="pts">
+          <li>éditorial de <span class="person">Albert Camus</span> (<i>Combat</i>, <span class="date">8 août 1945</span>)&nbsp;: choisir «&nbsp;entre l'enfer et la raison&nbsp;»</li>
+        </ul>
+      </div>
+  </div>
+
+  </section>
+
+  <section id="I-B" style="--accent:#1E7A4C;--accent-soft:#D9EFE3">
+  <div class="hdr">I. Le bilan de la guerre · B</div>
+  <div class="rule"></div>
+  <h1>B. Bilan économique&nbsp;: l'espoir malgré tout&nbsp;?</h1>
+  <div class="sub2">L'Europe, la Chine et le Japon sont ruinés… mais d'autres ont profité du conflit.</div>
+
+  <div class="entry" id="pays-enrichis-par-la-guerre">
+    <span class="term">Pays enrichis par la guerre</span>
+      <ul class="pts">
+        <li><span class="person">France</span> et <span class="person">Royaume-Uni</span> liquident leurs avoirs extérieurs pour payer leurs dettes</li>
+        <li>industrialisation accélérée du <span class="place">Brésil</span> et de l'<span class="place">Argentine</span></li>
+        <li><span class="place">Canada</span>&nbsp;: 2<sup>e</sup> industrie de l'aluminium du monde&nbsp;; l'industrie = ¾ du revenu national en <span class="date">1943</span></li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="hyperpuissance-economique-americaine">
+    <span class="term">Hyperpuissance économique américaine</span>
+      <ul class="pts">
+        <li>production industrielle ×2 entre <span class="date">1939</span> et <span class="date">1945</span>&nbsp;; revenu national <span class="chiffre">+75 %</span></li>
+        <li>chômage&nbsp;: de 9 millions à 0&nbsp;; excédent commercial de 11 Md$</li>
+        <li>près de <span class="chiffre">80 %</span> de l'or mondial</li>
+        <li>pour éviter une crise de reconversion, les <span class="person">États-Unis</span> participent à la reconstruction européenne</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="unrra">
+    <span class="term">UNRRA</span> (<span class="date">1943</span>)
+      <ul class="pts">
+        <li>aide aux victimes de la guerre (hors Allemagne et Japon), financée aux ¾ par les États-Unis</li>
+        <li>40 % des secours vers l'Europe centrale et orientale, 25 % vers l'Europe occidentale</li>
+        <li>l'<span class="person">URSS</span> impose de lourdes réparations aux pays vaincus et occupés</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="bretton-woods">
+    <span class="term">Bretton Woods</span> (<span class="date">juillet 1944</span>)
+      <ul class="pts">
+        <li>remise en ordre du système monétaire international</li>
+        <li>dollar seul convertible en or&nbsp;; création du <span class="term">FMI</span> et de la Banque mondiale</li>
+        <li>renforce la prédominance des États-Unis</li>
+      </ul>
+  </div>
+
+  </section>
+
+<div class="partband" style="background:#1C5FA8">II. La paix inachevée</div>
+
+  <section id="II-A" style="--accent:#1C5FA8;--accent-soft:#DCE8F7">
+  <div class="hdr">II. La paix inachevée · A</div>
+  <div class="rule"></div>
+  <h1>A. Les négociations</h1>
+  <div class="sub2">Des conférences entre Alliés qui n'aboutissent à aucun traité global.</div>
+
+  <div class="entry" id="charte-de-l-atlantique">
+    <span class="term">Charte de l'Atlantique</span> (<span class="date">août 1941</span>)
+      <ul class="pts">
+        <li><span class="person">Roosevelt</span> et <span class="person">Churchill</span>&nbsp;: pas d'agrandissement territorial, droit des peuples, sécurité collective</li>
+        <li><span class="person">Staline</span> veut démembrer l'Allemagne et récupérer les territoires perdus après <span class="date">1917</span></li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="conference-de-teheran">
+    <span class="term">Conférence de Téhéran</span> (<span class="date">décembre 1943</span>)
+      <ul class="pts">
+        <li>première réunion des «&nbsp;Trois Grands&nbsp;»&nbsp;: l'Allemagne et l'ouverture d'un second front</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="conference-de-yalta">
+    <span class="term">Conférence de Yalta</span> (<span class="date">février 1945</span>)
+      <ul class="pts">
+        <li>«&nbsp;Déclaration sur l'Europe libérée&nbsp;»&nbsp;: élections libres</li>
+        <li>zones d'occupation en Allemagne (dont une pour la <span class="person">France</span>)&nbsp;; Pologne déplacée vers l'Ouest</li>
+        <li>aucun accord précis</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="conference-de-potsdam">
+    <span class="term">Conférence de Potsdam</span> (<span class="date">juillet 1945</span>)
+      <ul class="pts">
+        <li><span class="person">Staline</span>, <span class="person">Churchill</span> puis <span class="person">Attlee</span>, <span class="person">Truman</span></li>
+        <li>démilitarisation, dénazification, démocratisation de l'Allemagne</li>
+        <li>frontière polonaise toujours pas définie</li>
+      </ul>
+  </div>
+
+  </section>
+
+  <section id="II-B" style="--accent:#1C5FA8;--accent-soft:#DCE8F7">
+  <div class="hdr">II. La paix inachevée · B</div>
+  <div class="rule"></div>
+  <h1>B. La coupure de l'Europe</h1>
+  <div class="sub2">La nouvelle carte exprime d'abord le droit du vainqueur.</div>
+
+  <div class="entry" id="course-a-l-europe">
+    <span class="term">Course à l'Europe</span>
+      <ul class="pts">
+        <li>derniers mois de guerre&nbsp;: course entre Soviétiques et Anglo-Américains</li>
+        <li>Armée rouge en <span class="place">Pologne</span>, Allemagne orientale, <span class="place">Hongrie</span>, <span class="place">Roumanie</span>, <span class="place">Bulgarie</span>, à <span class="place">Vienne</span> et <span class="place">Prague</span></li>
+        <li>Anglo-Américains en Europe occidentale, Italie, Allemagne de l'Ouest, Grèce</li>
+        <li><span class="place">Allemagne</span> et <span class="place">Autriche</span> de fait coupées en deux</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="democraties-a-reconstruire">
+    <span class="term">Démocraties à reconstruire</span>
+      <ul class="pts">
+        <li>effondrement des dictatures (sauf <span class="place">Espagne</span> et <span class="place">Portugal</span>)</li>
+        <li>difficile sans tradition démocratique (Italie, Hongrie)&nbsp;; réformes agraires en Europe centrale</li>
+        <li>place des communistes&nbsp;: <span class="term">CNR</span> et GPRF en France&nbsp;; fin de la monarchie italienne (<span class="date">1946</span>)</li>
+      </ul>
+      <div class="sub">
+        <span class="term">Vers les démocraties populaires</span>
+        <ul class="pts">
+          <li>à l'Est, l'Armée rouge consolide l'influence communiste&nbsp;: «&nbsp;fronts patriotiques&nbsp;», ministères clés</li>
+        </ul>
+      </div>
+  </div>
+
+  </section>
+
+  <section id="II-C" style="--accent:#1C5FA8;--accent-soft:#DCE8F7">
+  <div class="hdr">II. La paix inachevée · C</div>
+  <div class="rule"></div>
+  <h1>C. Les remaniements territoriaux</h1>
+  <div class="sub2">Des frontières fixées par les rapports de force de 1945.</div>
+
+  <div class="entry" id="traites-de-paris">
+    <span class="term">Traités de Paris</span> (<span class="date">10 février 1947</span>)
+      <ul class="pts">
+        <li>avec l'Italie, la Roumanie, la Hongrie, la Bulgarie et la Finlande</li>
+        <li>traité avec l'Autriche en <span class="date">1955</span>&nbsp;; question allemande éludée jusqu'en <span class="date">1990</span></li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="glissement-de-la-pologne-vers-l-ouest">
+    <span class="term">Glissement de la Pologne vers l'Ouest</span>
+      <ul class="pts">
+        <li>l'<span class="person">Allemagne</span> perd plus de <span class="chiffre">100 000 km²</span>, près d'¼ de son territoire de <span class="date">1937</span></li>
+        <li>la <span class="place">Pologne</span> rend à l'URSS ses conquêtes de <span class="date">1921</span> mais gagne <span class="place">Poméranie</span>, <span class="place">Silésie</span>, une partie de la Prusse orientale</li>
+        <li>l'<span class="person">URSS</span> récupère les pays baltes et la Bessarabie, annexe <span class="place">Kaliningrad</span></li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="recompositions-en-asie">
+    <span class="term">Recompositions en Asie</span>
+      <ul class="pts">
+        <li><span class="place">Corée</span> coupée au <span class="place">38<sup>e</span> parallèle</sup>&nbsp;; <span class="place">Formose</span> rendue à la Chine</li>
+        <li>l'URSS annexe le sud de Sakhaline et les Kouriles</li>
+        <li>les <span class="person">États-Unis</span> occupent le <span class="place">Japon</span> et lui imposent une constitution (paix de San Francisco, <span class="date">1951</span>)</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="ebranlement-des-empires">
+    <span class="term">Ébranlement des empires</span>
+      <ul class="pts">
+        <li>l'<span class="person">Italie</span> perd ses colonies&nbsp;; indépendance du <span class="place">Liban</span> (<span class="date">1944</span>) et de la <span class="place">Syrie</span> (<span class="date">1946</span>)</li>
+        <li><span class="place">Palestine</span>&nbsp;: naissance d'<span class="person">Israël</span> en <span class="date">1948</span></li>
+        <li><span class="date">2 septembre 1945</span>&nbsp;: <span class="person">Hô Chi Minh</span> proclame l'indépendance du Vietnam&nbsp;; <span class="person">Soekarno</span> en Indonésie</li>
+      </ul>
+  </div>
+
+  </section>
+
+<div class="partband" style="background:#B3372C">III. L'ONU&nbsp;: l'espoir d'un monde réellement nouveau</div>
+
+  <section id="III-A" style="--accent:#B3372C;--accent-soft:#FBE2DE">
+  <div class="hdr">III. L'ONU&nbsp;: l'espoir d'un monde réellement nouveau · A</div>
+  <div class="rule"></div>
+  <h1>A. Vers une nouvelle organisation internationale</h1>
+  <div class="sub2">Parachever le processus de 1919 en tirant les leçons de l'échec de la SDN.</div>
+
+  <div class="entry" id="genese-des-nations-unies">
+    <span class="term">Genèse des Nations unies</span>
+      <ul class="pts">
+        <li>déclaration des Nations unies (<span class="date">1<sup>er</span> janvier 1942</sup>) signée par les pays en guerre contre l'Axe</li>
+        <li>conférence de Moscou (<span class="date">1943</span>), conférence de Dumbarton Oaks (<span class="date">octobre 1944</span>)</li>
+        <li>à <span class="place">Yalta</span>&nbsp;: la <span class="person">Chine</span> et la <span class="person">France</span> membres permanents&nbsp;; règle de l'unanimité = droit de veto</li>
+      </ul>
+  </div>
+
+  </section>
+
+  <section id="III-B" style="--accent:#B3372C;--accent-soft:#FBE2DE">
+  <div class="hdr">III. L'ONU&nbsp;: l'espoir d'un monde réellement nouveau · B</div>
+  <div class="rule"></div>
+  <h1>B. L'ONU</h1>
+  <div class="sub2">Une organisation réaliste, fondée sur l'entente des grandes puissances.</div>
+
+  <div class="entry" id="onu">
+    <span class="term">ONU</span> (<span class="date">25 juin 1945</span>, <span class="place">San Francisco</span>)
+      <ul class="pts">
+        <li>Charte des Nations unies&nbsp;; <span class="chiffre">46 pays</span> membres d'emblée (vaincus écartés)</li>
+        <li>missions&nbsp;: paix et sécurité, développement économique, droits de l'homme</li>
+        <li>Assemblée générale&nbsp;: un État = une voix, mais simples recommandations</li>
+      </ul>
+      <div class="sub">
+        <span class="term">Conseil de sécurité</span>
+        <ul class="pts">
+          <li>5 membres permanents avec droit de veto (États-Unis, URSS, Royaume-Uni, France, Chine)</li>
+          <li>sans veto le système ne peut exister&nbsp;; avec, il est sujet aux blocages</li>
+        </ul>
+      </div>
+      <div class="sub">
+        <span class="term">Secrétaire général</span>
+        <ul class="pts">
+          <li>nommé par l'Assemblée sur recommandation du Conseil&nbsp;: doit avoir l'aval des cinq Grands</li>
+        </ul>
+      </div>
+  </div>
+
+  </section>
+
+  <section id="III-C" style="--accent:#B3372C;--accent-soft:#FBE2DE">
+  <div class="hdr">III. L'ONU&nbsp;: l'espoir d'un monde réellement nouveau · C</div>
+  <div class="rule"></div>
+  <h1>C. La coopération internationale</h1>
+  <div class="sub2">Un lien maintenu entre les deux Grands et un réseau d'institutions.</div>
+
+  <div class="entry" id="maintien-de-la-paix">
+    <span class="term">Maintien de la paix</span>
+      <ul class="pts">
+        <li>sanctions morales, économiques, militaires (futurs «&nbsp;casques bleus&nbsp;»), commission du désarmement</li>
+        <li>maintient un lien entre États-Unis et URSS… et devient le lieu de leurs affrontements</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="institutions-specialisees">
+    <span class="term">Institutions spécialisées</span>
+      <ul class="pts">
+        <li><span class="term">OIT</span>, <span class="term">OMS</span>, <span class="term">UNESCO</span>, FMI&nbsp;; plus tard PNUD, CNUCED, HCR</li>
+        <li><span class="term">Déclaration universelle des droits de l'homme</span> (<span class="date">1948</span>, <span class="person">René Cassin</span>)</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="espoirs-de-1945">
+    <span class="term">Espoirs de 1945</span>
+      <ul class="pts">
+        <li><i>La Grande Transformation</i> (<span class="person">Karl Polanyi</span>)&nbsp;; plan <span class="term">Beveridge</span> en Grande-Bretagne&nbsp;; programme du <span class="term">CNR</span> en France</li>
+        <li>volonté de «&nbsp;tourner la page&nbsp;»&nbsp;: <span class="person">Clement Attlee</span> remplace <span class="person">Churchill</span> (<span class="date">26 juillet 1945</span>)</li>
+      </ul>
+  </div>
+
+  </section>
+
+ <div class="partband idxband">Index de révision
+    <span class="sub">Acteurs, chiffres clés et échelles/espaces du cours — cliquez un nom pour revenir à sa fiche.</span>
+</div>
+<section id="acteurs">
+<h1 class="idxh1biglex" style="color:#1E7A4C;border-color:#1E7A4C">Acteurs</h1>
+<div class="sub2">Qui ils étaient réellement — fonction, rôle — avant le détail des événements auxquels ils sont associés dans le cours.</div>
+<h3 class="idxgrp">Les «&nbsp;Trois Grands&nbsp;» et leurs successeurs</h3>
+<div class="idxgrid">
+<div id="act-roosevelt"><a href="#charte-de-l-atlantique"><span class="person">Roosevelt</span></a> — président des États-Unis (<span class="date">1933&#8209;1945</span>)&nbsp;; Charte de l'Atlantique, Téhéran, Yalta&nbsp;; meurt en avril <span class="date">1945</span>.</div>
+<div id="act-churchill"><a href="#charte-de-l-atlantique"><span class="person">Churchill</span></a> — Premier ministre britannique (<span class="date">1940&#8209;1945</span>), battu par les travaillistes en juillet <span class="date">1945</span>.</div>
+<div id="act-staline"><a href="#conference-de-yalta"><span class="person">Staline</span></a> — maître de l'URSS&nbsp;; obtient à Yalta et Potsdam la reconnaissance de sa zone d'influence.</div>
+<div id="act-truman"><a href="#conference-de-potsdam"><span class="person">Truman</span></a> — président des États-Unis après la mort de Roosevelt (<span class="date">avril 1945</span>)&nbsp;; présent à Potsdam.</div>
+<div id="act-clement-attlee"><a href="#espoirs-de-1945"><span class="person">Clement Attlee</span></a> — travailliste, Premier ministre britannique en juillet <span class="date">1945</span>&nbsp;; fonde l'État-providence.</div>
+<div id="act-macarthur"><a href="#capitulation-sans-conditions"><span class="person">MacArthur</span></a> — général américain, commandant suprême des forces alliées au Japon (SCAP).</div>
+<div id="act-ho-chi-minh"><a href="#ebranlement-des-empires"><span class="person">Hô Chi Minh</span></a> — dirigeant communiste vietnamien&nbsp;; proclame l'indépendance le <span class="date">2 septembre 1945</span>.</div>
+<div id="act-soekarno"><a href="#ebranlement-des-empires"><span class="person">Soekarno</span></a> — nationaliste indonésien&nbsp;; proclame l'indépendance en <span class="date">août 1945</span>.</div>
+</div>
+<h3 class="idxgrp">Juristes et penseurs</h3>
+<div class="idxgrid">
+<div id="act-raphael-lemkin"><a href="#proces-de-nuremberg"><span class="person">Raphaël Lemkin</span></a> — juriste d'origine polonaise&nbsp;; invente le mot «&nbsp;génocide&nbsp;» (<span class="date">1944</span>).</div>
+<div id="act-hersch-lauterpacht"><a href="#proces-de-nuremberg"><span class="person">Hersch Lauterpacht</span></a> — juriste&nbsp;; forge la notion de «&nbsp;crime contre l'humanité&nbsp;».</div>
+<div id="act-rene-cassin"><a href="#institutions-specialisees"><span class="person">René Cassin</span></a> — juriste français, principal rédacteur de la Déclaration universelle (<span class="date">1948</span>).</div>
+<div id="act-albert-camus"><a href="#desarroi-moral"><span class="person">Albert Camus</span></a> — écrivain, éditorialiste de <i>Combat</i>&nbsp;; dénonce la bombe atomique le <span class="date">8 août 1945</span>.</div>
+<div id="act-jean-paul-sartre"><a href="#desarroi-moral"><span class="person">Jean-Paul Sartre</span></a> — philosophe de l'existentialisme et de l'engagement.</div>
+<div id="act-karl-polanyi"><a href="#espoirs-de-1945"><span class="person">Karl Polanyi</span></a> — économiste&nbsp;; <i>La Grande Transformation</i> (<span class="date">1944</span>), critique du marché autorégulateur.</div>
+</div>
+<h3 class="idxgrp">Accusés</h3>
+<div class="idxgrid">
+<div id="act-goring"><a href="#proces-de-nuremberg"><span class="person">Göring</span></a> — n°2 du régime nazi, condamné à mort à Nuremberg (suicide avant l'exécution).</div>
+</div>
+</section>
+
+<section id="chiffres">
+<h1 class="idxh1biglex" style="color:#B8911F;border-color:#B8911F">Chiffres clés</h1>
+<div class="sub2">Les ordres de grandeur du bilan de la guerre et de la reconstruction.</div>
+<h3 class="idxgrp">Bilan de la guerre</h3>
+<div class="idxgrid">
+<div id="chf-47-millions"><a href="#bilan-humain"><span class="chiffre">47 millions</span></a> — morts de la Seconde Guerre mondiale selon les estimations du cours, majoritairement civils.</div>
+<div id="chf-6-millions"><a href="#bilan-humain"><span class="chiffre">6 millions</span></a> — victimes de génocide, dont l'extermination des Juifs d'Europe.</div>
+<div id="chf-13-7"><a href="#bilan-humain"><span class="chiffre">13,7 %</span></a> — part de la population soviétique tuée pendant la guerre.</div>
+<div id="chf-40"><a href="#destructions-materielles"><span class="chiffre">40 %</span></a> — niveau du potentiel industriel français en <span class="date">1945</span> par rapport à <span class="date">1939</span>.</div>
+<div id="chf-100-000-km"><a href="#glissement-de-la-pologne-vers-l-ouest"><span class="chiffre">100 000 km²</span></a> — territoire perdu par l'Allemagne (près d'¼ de sa superficie de <span class="date">1937</span>).</div>
+</div>
+<h3 class="idxgrp">Reconstruction</h3>
+<div class="idxgrid">
+<div id="chf-80"><a href="#hyperpuissance-economique-americaine"><span class="chiffre">80 %</span></a> — part de l'or mondial détenue par les États-Unis en <span class="date">1945</span>.</div>
+<div id="chf-75"><a href="#hyperpuissance-economique-americaine"><span class="chiffre">+75 %</span></a> — hausse du revenu national américain pendant la guerre.</div>
+<div id="chf-46-pays"><a href="#onu"><span class="chiffre">46 pays</span></a> — membres fondateurs de l'ONU à San Francisco.</div>
+</div>
+</section>
+
+<section id="espaces">
+<h1 class="idxh1biglex" style="color:#7A4C9C;border-color:#7A4C9C">Échelles &amp; espaces</h1>
+<div class="sub2">Ce que chaque espace représente dans le monde de 1945.</div>
+<h3 class="idxgrp">Europe</h3>
+<div class="idxgrid">
+<div id="esp-berlin"><a href="#capitulation-sans-conditions"><span class="place">Berlin</span></a> — capitale du Reich, découpée en 4 secteurs d'occupation.</div>
+<div id="esp-pologne"><a href="#glissement-de-la-pologne-vers-l-ouest"><span class="place">Pologne</span></a> — pays martyr, «&nbsp;déplacé&nbsp;» vers l'Ouest par les vainqueurs.</div>
+<div id="esp-nuremberg"><a href="#proces-de-nuremberg"><span class="place">Nuremberg</span></a> — ville des parades nazies, choisie pour juger les dignitaires du régime.</div>
+<div id="esp-yalta"><a href="#conference-de-yalta"><span class="place">Yalta</span></a> — station de Crimée où se réunissent les Trois Grands en février <span class="date">1945</span>.</div>
+</div>
+<h3 class="idxgrp">Asie &amp; Pacifique</h3>
+<div class="idxgrid">
+<div id="esp-hiroshima-et-nagasaki"><a href="#bilan-humain"><span class="place">Hiroshima et Nagasaki</span></a> — villes japonaises détruites par les bombes atomiques des 6 et 9 août <span class="date">1945</span>.</div>
+<div id="esp-coree"><a href="#recompositions-en-asie"><span class="place">Corée</span></a> — péninsule coupée au 38<sup>e</sup> parallèle entre Soviétiques et Américains.</div>
+<div id="esp-san-francisco"><a href="#onu"><span class="place">San Francisco</span></a> — ville de fondation de l'ONU (<span class="date">juin 1945</span>).</div>
+</div>
+</section>
+
+</div>
+
+<script>
+(function(){
+  var indexSections = ['acteurs','chiffres','espaces'];
+  var nameMap = {};
+  var counter = 0;
+
+  function normalize(s){
+    return s.replace(/ /g,' ').replace(/\s+/g,' ').trim();
+  }
+
+  // 1) Give every index entry a stable id, and record every name/place/figure
+  //    it contains so body mentions can link back to it.
+  indexSections.forEach(function(secId){
+    var sec = document.getElementById(secId);
+    if(!sec) return;
+    var divs = sec.querySelectorAll('.idxgrid > div');
+    divs.forEach(function(div){
+      if(!div.id){
+        div.id = 'idx-' + (counter++);
+      }
+      var spans = div.querySelectorAll('span.person, span.place, span.chiffre');
+      spans.forEach(function(span){
+        var key = normalize(span.textContent);
+        if(key && !(key in nameMap)){
+          nameMap[key] = div.id;
+        }
+      });
+    });
+  });
+
+  // 2) Walk every other person/place/chiffre mention in the document and,
+  //    where its text matches an index entry, wrap it in a link to that entry.
+  var candidates = document.querySelectorAll('span.person, span.place, span.chiffre');
+  candidates.forEach(function(span){
+    if(span.closest('#acteurs, #chiffres, #espaces')) return;
+    if(span.closest('a')) return;
+    var key = normalize(span.textContent);
+    var targetId = nameMap[key];
+    if(targetId){
+      var a = document.createElement('a');
+      a.href = '#' + targetId;
+      a.className = 'autolink';
+      span.parentNode.insertBefore(a, span);
+      a.appendChild(span);
+    }
+  });
+})();
+
+// 3) Make every in-page link land in the middle of the screen instead of
+//    jumping to the very top (where the sticky nav bar can hide/cut it off).
+(function(){
+  function centerOn(id, smooth){
+    if(!id) return;
+    var el = document.getElementById(id);
+    if(!el) return;
+    el.scrollIntoView({behavior: smooth ? 'smooth' : 'auto', block: 'center'});
+  }
+
+  // Let the browser follow the link normally (so the URL hash really changes
+  // and the native :target CSS flash-highlight still fires), then nudge the
+  // scroll position to the middle of the screen right after.
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a[href^="#"]');
+    if(!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if(!id) return;
+    if(!document.getElementById(id)) return;
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){ centerOn(id, true); });
+    });
+  });
+
+  // Direct load / refresh on a URL that already has a hash.
+  if(window.location.hash){
+    window.addEventListener('load', function(){
+      setTimeout(function(){ centerOn(window.location.hash.slice(1), false); }, 50);
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

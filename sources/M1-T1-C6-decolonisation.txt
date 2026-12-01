@@ -1,0 +1,117 @@
+titre: La décolonisation et l'émergence du Tiers Monde (1945 – années 1990)
+court: Décolonisation
+intro: Fiche en version légère (à compléter avec le cours). En {d:1945}, les empires coloniaux semblent intacts ; trente ans plus tard, ils ont presque tous disparu. La décolonisation transforme la carte du monde (d'une cinquantaine d'États membres de l'ONU en {d:1945} à plus de {c:150} en {d:1980}), fait naître le {t:Tiers Monde} et le non-alignement, mais laisse aussi des conflits durables. Comment et pourquoi les empires s'effondrent-ils, et que deviennent les nouveaux États ?
+
+# Introduction | Cadre général | Les notions qui servent de socle avant d'entrer dans le plan.
+
+@Décolonisation
+- processus par lequel les colonies accèdent à l'indépendance
+- négociée ou conquise par la guerre ; essentiellement entre {d:1945} et {d:1975}
+- deux grandes vagues : Asie ({d:1945-1954}), Afrique ({d:1956-1975})
+
+@Facteurs de la décolonisation
+- affaiblissement des métropoles européennes après {d:1945}
+- Charte de l'Atlantique ({d:1941}) et Charte de l'ONU : droit des peuples à disposer d'eux-mêmes
+- deux Grands hostiles aux empires coloniaux (pour des raisons différentes)
+- maturation des nationalismes et des élites formées en métropole
+
+# I. La première vague : l'Asie
+
+## A. Décolonisations négociées et guerres d'indépendance | L'Asie ouvre la voie.
+
+@Indépendance de l'Inde || ({d:1947})
+- lutte non violente de {p:Gandhi} et du {p:Parti du Congrès} ({p:Nehru})
+- partition sanglante entre {l:Inde} et {l:Pakistan} : 1 million de morts, 15 millions de réfugiés
+  @Cachemire
+  - territoire disputé depuis {d:1947}, cause de plusieurs guerres indo-pakistanaises
+
+@Indonésie || ({d:1945-1949})
+- indépendance proclamée par {p:Soekarno} en {d:1945}, reconnue par les {p:Pays-Bas} en {d:1949}
+
+@Guerre d'Indochine || ({d:1946-1954})
+- le {p:Viet Minh} de {p:Hô Chi Minh} contre la {p:France}
+- défaite française à {l:Diên Biên Phu} ({d:mai 1954}) ; accords de Genève : Vietnam coupé au 17^{e} parallèle
+
+## B. Le réveil des peuples colonisés | Le Tiers Monde s'organise.
+
+@Conférence de Bandung || ({d:avril 1955})
+- 29 pays d'Asie et d'Afrique ({p:Nehru}, {p:Nasser}, {p:Zhou Enlai}, {p:Soekarno})
+- condamnation du colonialisme, affirmation du Tiers Monde sur la scène internationale
+
+@Tiers Monde || ({p:Alfred Sauvy}, {d:1952})
+- par analogie avec le Tiers-État : « ignoré, exploité, méprisé »
+- pays pauvres, majoritairement anciennes colonies
+
+# II. La seconde vague : l'Afrique
+
+## A. L'Afrique du Nord et la crise de Suez | Des indépendances arrachées.
+
+@Crise de Suez || ({d:1956})
+- {p:Nasser} nationalise le canal ; expédition franco-britannique stoppée par les deux Grands
+- fin des puissances coloniales comme puissances mondiales
+
+@Guerre d'Algérie || ({d:1954-1962})
+- insurrection du {p:FLN} ({d:1^{er} novembre 1954}) ; guerre longue et violente
+- accords d'Évian ({d:mars 1962}) ; départ d'environ 1 million de pieds-noirs
+- indépendances négociées du {l:Maroc} et de la {l:Tunisie} ({d:1956})
+
+## B. L'Afrique subsaharienne | 1960, « l'année de l'Afrique ».
+
+@Indépendances africaines
+- {l:Ghana} de {p:Kwame Nkrumah}, premier État d'Afrique noire indépendant ({d:1957})
+- {d:1960} : 17 indépendances, dont la plupart des colonies françaises
+- résolution 1514 de l'ONU ({d:décembre 1960}) : condamnation du colonialisme
+  @Crise du Congo || ({d:1960-1965})
+  - indépendance belge improvisée, sécession du Katanga, assassinat de {p:Lumumba} ({d:1961})
+  @Mau Mau
+  - révolte au {l:Kenya} ({d:1952-1956}) violemment réprimée par les Britanniques
+
+@Fin des derniers empires
+- colonies portugaises ({l:Angola}, {l:Mozambique}) indépendantes après la révolution des Œillets ({d:1974-1975})
+- Rhodésie → {l:Zimbabwe} ({d:1980})
+- {l:Afrique du Sud} : fin de l'{t:apartheid} ({d:1991}), {p:Nelson Mandela} président en {d:1994}
+
+# III. Les nouveaux États dans le monde
+
+## A. Le Tiers Monde sur la scène internationale | De la solidarité politique aux revendications économiques.
+
+@Non-alignement || ({l:Belgrade}, {d:1961})
+- {p:Tito}, {p:Nehru}, {p:Nasser} : refuser de choisir entre les deux blocs
+
+@Revendications économiques
+- {t:Groupe des 77} ({d:1964}), CNUCED : « trade, not aid »
+- Nouvel ordre économique international (NOEI, {d:1974})
+
+## B. Des indépendances inachevées | Héritages coloniaux et conflits.
+
+@Néocolonialisme
+- dépendance économique, monétaire (franc CFA) et militaire des anciennes métropoles
+- « Françafrique » : réseaux d'influence français en Afrique
+
+@Conflits post-coloniaux
+- frontières héritées de la colonisation, intangibles ({p:OUA}, {d:1964})
+- guerres civiles et sécessions : {l:Biafra} ({d:1967-1970}), {l:Bangladesh} ({d:1971})
+- instrumentalisation par les deux Grands pendant la Guerre froide (Angola, Éthiopie)
+
+% acteurs | Les figures des indépendances et du Tiers Monde.
+%% Leaders des indépendances | Leaders
+! Gandhi | independance-de-l-inde | leader de l'indépendance indienne par la non-violence ; assassiné en {d:1948}.
+! Nehru | independance-de-l-inde | premier Premier ministre de l'Inde ({d:1947-1964}), figure du non-alignement.
+! Hô Chi Minh | guerre-d-indochine | dirigeant communiste vietnamien, vainqueur de la France.
+! Soekarno | indonesie | père de l'indépendance indonésienne, hôte de la conférence de Bandung.
+! Nasser | crise-de-suez | président égyptien ; nationalise le canal de Suez, figure du panarabisme.
+! Kwame Nkrumah | independances-africaines | père de l'indépendance du Ghana, chantre du panafricanisme.
+! Lumumba | independances-africaines | Premier ministre du Congo indépendant, assassiné en {d:1961}.
+! Nelson Mandela | fin-des-derniers-empires | figure de la lutte contre l'apartheid, président de l'Afrique du Sud ({d:1994}).
+! Tito | non-alignement | dirigeant yougoslave, co-fondateur du mouvement des non-alignés.
+%% Mouvements et penseurs | Mouvements
+! FLN | guerre-d-algerie | Front de libération nationale algérien, mène la guerre d'indépendance.
+! Alfred Sauvy | tiers-monde | démographe français ; invente l'expression « Tiers Monde » ({d:1952}).
+
+% espaces | Les espaces-clés de la décolonisation.
+%% Lieux | Lieux
+! Diên Biên Phu | guerre-d-indochine | cuvette du Tonkin où l'armée française est vaincue en {d:1954}.
+! Bandung | conference-de-bandung | ville indonésienne, symbole de l'entrée du Tiers Monde sur la scène mondiale.
+! Algérie | guerre-d-algerie | colonie de peuplement française, indépendante en {d:1962} après huit ans de guerre.
+! Cachemire | independance-de-l-inde | région disputée entre l'Inde et le Pakistan depuis {d:1947}.
+! Congo | independances-africaines | ex-colonie belge, symbole d'une décolonisation chaotique.

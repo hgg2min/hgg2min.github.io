@@ -1,0 +1,227 @@
+titre: Le monde en 1945 : comment (se) reconstruire ?
+court: Monde en 1945
+intro: Un monde « polytraumatisé » mais convaincu que rien ne peut redevenir « comme avant » : {d:1945} est à la fois la figure inverse et l'accomplissement de {d:1918}. À une guerre idéologique doit correspondre une victoire idéologique : nul armistice, nul traité avec les responsables, mais une capitulation sans conditions et la volonté de fonder durablement la démocratie. Ce monde de {d:1945} s'achève en {d:1947} : comment se reconstruire après un tel bilan, et la paix sera-t-elle enfin organisée ?
+
+# Introduction | Cadre général et grilles de lecture | Ce qui distingue 1945 de 1918, avant d'entrer dans le plan du cours (I, II, III).
+
+@Guerre idéologique || ({d:1939-1945})
+- la 1^{re} Guerre mondiale, « dernière guerre du XIX^{e} siècle », opposait des États et des dynasties
+- la 2^{de} est un choc entre deux systèmes qui se livrent une lutte à mort
+- victoire des {t:Nations unies} = condamnation du fascisme et du nazisme
+
+@Capitulation sans conditions
+- {p:Allemagne} ({d:8 mai 1945}), {p:Japon} ({d:2 septembre 1945}) : pas de négociation avec une idéologie condamnée
+- {l:Berlin} découpé en {c:4 secteurs} d'occupation
+- le général {p:MacArthur} (SCAP) devient « vice-empereur » du {l:Japon}
+
+@Moment 1945-1947
+- point nodal où se rejoignent idées neuves et espérances anciennes, hommes de la guerre et personnages installés
+- impossible à lire en simple termes de rupture
+
+# I. Le bilan de la guerre
+
+## A. Le traumatisme | Des pertes sans commune mesure avec 1914-1918, et un choc moral sans précédent.
+
+### 1. Les chiffres…
+
+@Bilan humain
+- plus de {c:47 millions} de morts selon les estimations du cours, dont près de {c:6 millions} de victimes de génocide
+- fait nouveau : les civils sont les principales victimes (2/3 des morts soviétiques, Polonais, Juifs)
+- pertes rapportées à la population : {c:13,7 %} en {p:URSS}, {c:10,5 %} en {p:Allemagne}, 1,35 % en France
+  @Bombardements
+  - {l:Varsovie}, {l:Rotterdam}, bataille d'Angleterre, {l:Coventry} ({d:1940}), {l:Hambourg} ({d:1943}), {l:Dresde} ({d:février 1945})
+  @Hiroshima et Nagasaki || ({d:6 et 9 août 1945})
+  - premières bombes atomiques ; le Japon paraît anéanti
+  @Personnes déplacées
+  - déportations, représailles, transferts de population : une dizaine de millions de personnes
+
+@Destructions matérielles
+- maximum en Europe orientale : la {l:Pologne} perd les 4/5^{e} de son potentiel industriel
+- {l:Ukraine} et {l:Biélorussie} ravagées par la « terre brûlée » ; {l:Allemagne} couverte de ruines
+- {p:France} : potentiel industriel tombé à {c:40 %} de son niveau de {d:1939}
+- Asie : {l:Chine} en guerre depuis {d:1937}, économies coloniales désorganisées ({l:Indochine}, {l:Indonésie})
+
+### 2. Le choc moral
+
+@Découverte des camps
+- horreur des camps de concentration et d'extermination
+- coup fatal à l'idée de dignité humaine ; rares résistants allemands (la Rose blanche)
+- l'Autriche et la Pologne se disent « victimes » malgré la participation d'une partie de leur population
+
+@Dénazification
+- {c:6 millions} de suspects soumis à des questionnaires ; 600 000 privés temporairement de droits civiques
+- question de la responsabilité collective de l'Allemagne
+
+@Procès de Nuremberg || ({d:1945-1946})
+- {c:12 dignitaires} condamnés à mort ({p:Göring}, {p:Ribbentrop}, {p:Keitel}…)
+- symbole : la ville des parades du III^{e} Reich ; d'autres procès suivent (5 000 accusés)
+- limites : crimes soviétiques et bombardements anglo-saxons non jugés ; procès de Tokyo ({d:1948}) moins marquants
+  @Crime contre l'humanité
+  - notion forgée par {p:Hersch Lauterpacht} ; imprescriptible ({d:1968})
+  @Génocide
+  - mot forgé en {d:1944} par {p:Raphaël Lemkin} : rompre le « terrifiant secret »
+
+@Désarroi moral
+- engagement et responsabilité : existentialisme ({p:Sartre}) ; « nous avons joué, j'ai perdu » ({p:Drieu la Rochelle})
+- néoréalisme de {p:Rossellini} (*Rome ville ouverte*, {d:1945} ; *Allemagne année zéro*, {d:1948})
+- pas d'« années folles » comme en {d:1918}, malgré la liberté retrouvée (jazz à Saint-Germain-des-Prés)
+  @« Dernier degré de sauvagerie »
+  - éditorial de {p:Albert Camus} (*Combat*, {d:8 août 1945}) : choisir « entre l'enfer et la raison »
+
+## B. Bilan économique : l'espoir malgré tout ? | L'Europe, la Chine et le Japon sont ruinés… mais d'autres ont profité du conflit.
+
+@Pays enrichis par la guerre
+- {p:France} et {p:Royaume-Uni} liquident leurs avoirs extérieurs pour payer leurs dettes
+- industrialisation accélérée du {l:Brésil} et de l'{l:Argentine}
+- {l:Canada} : 2^{e} industrie de l'aluminium du monde ; l'industrie = ¾ du revenu national en {d:1943}
+
+@Hyperpuissance économique américaine
+- production industrielle ×2 entre {d:1939} et {d:1945} ; revenu national {c:+75 %}
+- chômage : de 9 millions à 0 ; excédent commercial de 11 Md$
+- près de {c:80 %} de l'or mondial
+- pour éviter une crise de reconversion, les {p:États-Unis} participent à la reconstruction européenne
+
+@UNRRA || ({d:1943})
+- aide aux victimes de la guerre (hors Allemagne et Japon), financée aux ¾ par les États-Unis
+- 40 % des secours vers l'Europe centrale et orientale, 25 % vers l'Europe occidentale
+- l'{p:URSS} impose de lourdes réparations aux pays vaincus et occupés
+
+@Bretton Woods || ({d:juillet 1944})
+- remise en ordre du système monétaire international
+- dollar seul convertible en or ; création du {t:FMI} et de la Banque mondiale
+- renforce la prédominance des États-Unis
+
+# II. La paix inachevée
+
+## A. Les négociations | Des conférences entre Alliés qui n'aboutissent à aucun traité global.
+
+@Charte de l'Atlantique || ({d:août 1941})
+- {p:Roosevelt} et {p:Churchill} : pas d'agrandissement territorial, droit des peuples, sécurité collective
+- {p:Staline} veut démembrer l'Allemagne et récupérer les territoires perdus après {d:1917}
+
+@Conférence de Téhéran || ({d:décembre 1943})
+- première réunion des « Trois Grands » : l'Allemagne et l'ouverture d'un second front
+
+@Conférence de Yalta || ({d:février 1945})
+- « Déclaration sur l'Europe libérée » : élections libres
+- zones d'occupation en Allemagne (dont une pour la {p:France}) ; Pologne déplacée vers l'Ouest
+- aucun accord précis
+
+@Conférence de Potsdam || ({d:juillet 1945})
+- {p:Staline}, {p:Churchill} puis {p:Attlee}, {p:Truman}
+- démilitarisation, dénazification, démocratisation de l'Allemagne
+- frontière polonaise toujours pas définie
+
+## B. La coupure de l'Europe | La nouvelle carte exprime d'abord le droit du vainqueur.
+
+@Course à l'Europe
+- derniers mois de guerre : course entre Soviétiques et Anglo-Américains
+- Armée rouge en {l:Pologne}, Allemagne orientale, {l:Hongrie}, {l:Roumanie}, {l:Bulgarie}, à {l:Vienne} et {l:Prague}
+- Anglo-Américains en Europe occidentale, Italie, Allemagne de l'Ouest, Grèce
+- {l:Allemagne} et {l:Autriche} de fait coupées en deux
+
+@Démocraties à reconstruire
+- effondrement des dictatures (sauf {l:Espagne} et {l:Portugal})
+- difficile sans tradition démocratique (Italie, Hongrie) ; réformes agraires en Europe centrale
+- place des communistes : {t:CNR} et GPRF en France ; fin de la monarchie italienne ({d:1946})
+  @Vers les démocraties populaires
+  - à l'Est, l'Armée rouge consolide l'influence communiste : « fronts patriotiques », ministères clés
+
+## C. Les remaniements territoriaux | Des frontières fixées par les rapports de force de 1945.
+
+@Traités de Paris || ({d:10 février 1947})
+- avec l'Italie, la Roumanie, la Hongrie, la Bulgarie et la Finlande
+- traité avec l'Autriche en {d:1955} ; question allemande éludée jusqu'en {d:1990}
+
+@Glissement de la Pologne vers l'Ouest
+- l'{p:Allemagne} perd plus de {c:100 000 km²}, près d'¼ de son territoire de {d:1937}
+- la {l:Pologne} rend à l'URSS ses conquêtes de {d:1921} mais gagne {l:Poméranie}, {l:Silésie}, une partie de la Prusse orientale
+- l'{p:URSS} récupère les pays baltes et la Bessarabie, annexe {l:Kaliningrad}
+
+@Recompositions en Asie
+- {l:Corée} coupée au {l:38^{e} parallèle} ; {l:Formose} rendue à la Chine
+- l'URSS annexe le sud de Sakhaline et les Kouriles
+- les {p:États-Unis} occupent le {l:Japon} et lui imposent une constitution (paix de San Francisco, {d:1951})
+
+@Ébranlement des empires
+- l'{p:Italie} perd ses colonies ; indépendance du {l:Liban} ({d:1944}) et de la {l:Syrie} ({d:1946})
+- {l:Palestine} : naissance d'{p:Israël} en {d:1948}
+- {d:2 septembre 1945} : {p:Hô Chi Minh} proclame l'indépendance du Vietnam ; {p:Soekarno} en Indonésie
+
+# III. L'ONU : l'espoir d'un monde réellement nouveau
+
+## A. Vers une nouvelle organisation internationale | Parachever le processus de 1919 en tirant les leçons de l'échec de la SDN.
+
+@Genèse des Nations unies
+- déclaration des Nations unies ({d:1^{er} janvier 1942}) signée par les pays en guerre contre l'Axe
+- conférence de Moscou ({d:1943}), conférence de Dumbarton Oaks ({d:octobre 1944})
+- à {l:Yalta} : la {p:Chine} et la {p:France} membres permanents ; règle de l'unanimité = droit de veto
+
+## B. L'ONU | Une organisation réaliste, fondée sur l'entente des grandes puissances.
+
+@ONU || ({d:25 juin 1945}, {l:San Francisco})
+- Charte des Nations unies ; {c:46 pays} membres d'emblée (vaincus écartés)
+- missions : paix et sécurité, développement économique, droits de l'homme
+- Assemblée générale : un État = une voix, mais simples recommandations
+  @Conseil de sécurité
+  - 5 membres permanents avec droit de veto (États-Unis, URSS, Royaume-Uni, France, Chine)
+  - sans veto le système ne peut exister ; avec, il est sujet aux blocages
+  @Secrétaire général
+  - nommé par l'Assemblée sur recommandation du Conseil : doit avoir l'aval des cinq Grands
+
+## C. La coopération internationale | Un lien maintenu entre les deux Grands et un réseau d'institutions.
+
+@Maintien de la paix
+- sanctions morales, économiques, militaires (futurs « casques bleus »), commission du désarmement
+- maintient un lien entre États-Unis et URSS… et devient le lieu de leurs affrontements
+
+@Institutions spécialisées
+- {t:OIT}, {t:OMS}, {t:UNESCO}, FMI ; plus tard PNUD, CNUCED, HCR
+- {t:Déclaration universelle des droits de l'homme} ({d:1948}, {p:René Cassin})
+
+@Espoirs de 1945
+- *La Grande Transformation* ({p:Karl Polanyi}) ; plan {t:Beveridge} en Grande-Bretagne ; programme du {t:CNR} en France
+- volonté de « tourner la page » : {p:Clement Attlee} remplace {p:Churchill} ({d:26 juillet 1945})
+
+% acteurs | Qui ils étaient réellement — fonction, rôle — avant le détail des événements auxquels ils sont associés dans le cours.
+%% Les « Trois Grands » et leurs successeurs | Dirigeants
+! Roosevelt | charte-de-l-atlantique | président des États-Unis ({d:1933-1945}) ; Charte de l'Atlantique, Téhéran, Yalta ; meurt en avril {d:1945}.
+! Churchill | charte-de-l-atlantique | Premier ministre britannique ({d:1940-1945}), battu par les travaillistes en juillet {d:1945}.
+! Staline | conference-de-yalta | maître de l'URSS ; obtient à Yalta et Potsdam la reconnaissance de sa zone d'influence.
+! Truman | conference-de-potsdam | président des États-Unis après la mort de Roosevelt ({d:avril 1945}) ; présent à Potsdam.
+! Clement Attlee | espoirs-de-1945 | travailliste, Premier ministre britannique en juillet {d:1945} ; fonde l'État-providence.
+! MacArthur | capitulation-sans-conditions | général américain, commandant suprême des forces alliées au Japon (SCAP).
+! Hô Chi Minh | ebranlement-des-empires | dirigeant communiste vietnamien ; proclame l'indépendance le {d:2 septembre 1945}.
+! Soekarno | ebranlement-des-empires | nationaliste indonésien ; proclame l'indépendance en {d:août 1945}.
+%% Juristes et penseurs | Penseurs
+! Raphaël Lemkin | proces-de-nuremberg | juriste d'origine polonaise ; invente le mot « génocide » ({d:1944}).
+! Hersch Lauterpacht | proces-de-nuremberg | juriste ; forge la notion de « crime contre l'humanité ».
+! René Cassin | institutions-specialisees | juriste français, principal rédacteur de la Déclaration universelle ({d:1948}).
+! Albert Camus | desarroi-moral | écrivain, éditorialiste de *Combat* ; dénonce la bombe atomique le {d:8 août 1945}.
+! Jean-Paul Sartre | desarroi-moral | philosophe de l'existentialisme et de l'engagement.
+! Karl Polanyi | espoirs-de-1945 | économiste ; *La Grande Transformation* ({d:1944}), critique du marché autorégulateur.
+%% Accusés | Accusés
+! Göring | proces-de-nuremberg | n°2 du régime nazi, condamné à mort à Nuremberg (suicide avant l'exécution).
+
+% chiffres | Les ordres de grandeur du bilan de la guerre et de la reconstruction.
+%% Bilan de la guerre | Bilan
+! 47 millions | bilan-humain | morts de la Seconde Guerre mondiale selon les estimations du cours, majoritairement civils.
+! 6 millions | bilan-humain | victimes de génocide, dont l'extermination des Juifs d'Europe.
+! 13,7 % | bilan-humain | part de la population soviétique tuée pendant la guerre.
+! 40 % | destructions-materielles | niveau du potentiel industriel français en {d:1945} par rapport à {d:1939}.
+! 100 000 km² | glissement-de-la-pologne-vers-l-ouest | territoire perdu par l'Allemagne (près d'¼ de sa superficie de {d:1937}).
+%% Reconstruction | Reconstruction
+! 80 % | hyperpuissance-economique-americaine | part de l'or mondial détenue par les États-Unis en {d:1945}.
+! +75 % | hyperpuissance-economique-americaine | hausse du revenu national américain pendant la guerre.
+! 46 pays | onu | membres fondateurs de l'ONU à San Francisco.
+
+% espaces | Ce que chaque espace représente dans le monde de 1945.
+%% Europe | Europe
+! Berlin | capitulation-sans-conditions | capitale du Reich, découpée en 4 secteurs d'occupation.
+! Pologne | glissement-de-la-pologne-vers-l-ouest | pays martyr, « déplacé » vers l'Ouest par les vainqueurs.
+! Nuremberg | proces-de-nuremberg | ville des parades nazies, choisie pour juger les dignitaires du régime.
+! Yalta | conference-de-yalta | station de Crimée où se réunissent les Trois Grands en février {d:1945}.
+%% Asie & Pacifique | Asie
+! Hiroshima et Nagasaki | bilan-humain | villes japonaises détruites par les bombes atomiques des 6 et 9 août {d:1945}.
+! Corée | recompositions-en-asie | péninsule coupée au 38^{e} parallèle entre Soviétiques et Américains.
+! San Francisco | onu | ville de fondation de l'ONU ({d:juin 1945}).

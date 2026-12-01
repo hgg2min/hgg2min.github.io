@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La décolonisation et l'émergence du Tiers Monde (1945 – années 1990) — Fiches cartes</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1C1C1A; --paper:#fff;
+  --cyan:#A9E4DC; --tag:#B3372C; --person:#1E7A4C; --place:#C23B82; --gold:#9C7A1E;
+  --bullet:#B9B2A4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:#FAF9F6}
+a{color:inherit}
+a.autolink{text-decoration:none;border-bottom:1px dotted currentColor;cursor:pointer}
+a.autolink:hover{border-bottom-style:solid}
+:target{animation:flash-highlight 1.8s ease}
+@keyframes flash-highlight{from{background:#FFF1B8}to{background:transparent}}
+
+/* ---- top bar / sommaire ---- */
+.topbar{position:sticky;top:0;z-index:50;background:#1C1C1A;color:#fff;padding:10px 24px;
+  display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:13px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.topbar b{font-size:14px;margin-right:10px;white-space:nowrap}
+.topbar a{opacity:.82;text-decoration:none;padding:3px 7px;border-radius:5px;white-space:nowrap}
+.topbar a:hover{opacity:1;background:rgba(255,255,255,.12)}
+.topbar .grp-I a{border-bottom:2px solid #3FAE7A}
+.topbar .grp-II a{border-bottom:2px solid #3F84C8}
+.topbar .grp-III a{border-bottom:2px solid #D9594A}
+.topbar .grp-IV a{border-bottom:2px solid #A87BC9}
+.topbar .grp-idx a{border-bottom:2px solid #9A9284}
+
+.page{max-width:min(1680px,94vw);margin:0 auto;padding:44px 48px 120px}
+
+.masthead{text-align:center;padding:10px 0 34px;border-bottom:3px solid #1C1C1A;margin-bottom:30px}
+.masthead h0{display:block;font-size:36px;font-weight:800;margin:0 0 6px}
+.masthead p{margin:0;color:#6b6456;font-size:14px}
+.masthead .tagline{font-style:italic}
+.introbox{max-width:680px;margin:18px auto 0;text-align:left;background:#F3F1EC;
+  border:1px solid #E4E0D8;border-left:4px solid #5B564C;border-radius:10px;
+  padding:16px 20px;font-size:13.3px;line-height:1.56;color:#3A362E}
+.introbox-title{margin:0 0 8px;font-size:11px;font-weight:800;text-transform:uppercase;
+  letter-spacing:.5px;color:#5B564C}
+.introbox p{margin:0 0 9px;color:inherit;font-size:inherit}
+.introbox p:last-child{margin-bottom:0}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;margin-top:16px;font-size:12.5px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:13px;height:13px;border-radius:3px;display:inline-block}
+
+/* ---- part banners (solid I=green II=blue III=red, index=neutral) ---- */
+.partband{color:#fff;font-weight:800;font-size:29px;padding:18px 26px;border-radius:12px;margin:50px 0 24px;letter-spacing:.2px}
+.partband .sub{display:block;font-size:14.5px;font-weight:500;opacity:.88;margin-top:5px;border:none;padding:0;margin-left:0}
+.idxband{background:#5B564C}
+
+/* ---- subpart header (pastel tint of the part's color) ---- */
+.hdr{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:#9A9284;margin:0 0 4px}
+.rule{height:3px;background:var(--accent);margin-bottom:10px;border-radius:2px}
+h1{font-size:28px;margin:0 0 8px;color:var(--accent);background:var(--accent-soft);
+   padding:11px 19px;border-radius:11px;display:inline-block}
+.sub2{font-size:18px;color:#6b6456;margin:0 0 16px;max-width:1150px}
+
+/* ---- numbered sub-section wash (used inside Part I) ---- */
+.wash{background:var(--accent-soft);border-radius:8px;padding:2px 16px;margin-bottom:4px}
+h2{font-size:21px;margin:28px 0 4px;color:var(--accent);opacity:.85}
+
+/* ---- notion entries ---- */
+.entry{font-size:21px;line-height:1.48;padding:12px 0;max-width:1150px}
+.term{font-weight:700;border-radius:4px;padding:1px 8px;background:var(--cyan);
+  font-size:23px;display:inline-block;margin-bottom:5px}
+.entry > .term{font-size:28px;padding:2px 12px;margin-bottom:9px;letter-spacing:.1px}
+.date{font-weight:700;color:var(--tag)}
+.person{font-weight:600;color:var(--person)}
+.place{font-weight:600;color:var(--place)}
+.chiffre{font-weight:700;color:var(--gold)}
+.sub{margin:8px 0 0 28px;padding:7px 0 7px 20px;border-left:3px solid #D8D2C6}
+.divider{height:1px;background:#E4E0D8;margin:0}
+
+/* ---- key-point bullet lists (muted, non-distracting) ---- */
+.pts{margin:2px 0 0 0;padding-left:17px}
+.pts li{margin:2px 0}
+.pts li::marker{color:var(--bullet)}
+
+/* ---- plan ultra détaillé : arbre façon "arborescence de code" ---- */
+.progtree{font-family:'SF Mono','Consolas','Menlo',monospace;font-size:12.3px;line-height:1.62;
+  background:#20201D;color:#E8E4DA;border-radius:12px;padding:20px 22px;overflow-x:auto;
+  white-space:pre;box-shadow:inset 0 0 0 1px #3A3832}
+.tnode{white-space:pre}
+.tconn{color:#6B6456;white-space:pre}
+.tlabel{color:#E8E4DA;white-space:normal}
+.tlabel a{color:inherit;text-decoration:none;border-bottom:1px dotted #8A8371}
+.tlabel a:hover{border-bottom-style:solid;border-bottom-color:currentColor}
+.tnode.nd-part .tlabel{font-weight:800;font-size:13.5px;letter-spacing:.2px}
+.tnode.nd-part{margin-top:10px}
+.tnode.nd-sub .tlabel{font-weight:700}
+.tnode.nd-sec .tlabel{font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.4px;opacity:.85}
+.tnode.nd-entry .tlabel{font-weight:400;color:#C9C4B6}
+@media (max-width:640px){.progtree{font-size:10.8px;padding:14px 10px}}
+
+/* ---- lexique alphabétique : style "index de concordance", dense et sobre ---- */
+.lexcompact{font-size:14.5px}
+.lexcols{column-width:300px;column-gap:38px;column-fill:auto}
+.lexletter{font-size:15px;font-weight:800;color:#1C1C1A;background:none;display:block;
+  padding:0;margin:16px 0 3px;break-inside:avoid;break-after:avoid-column}
+.lexletter:first-child{margin-top:0}
+.lexitem{break-inside:avoid;display:block;padding:1px 0 1px 15px;text-indent:-15px;
+  line-height:1.5}
+.lexitem a{text-decoration:none}
+.lexitem a:hover .term-lex,.lexitem a:hover .person{text-decoration:underline}
+.lexitem::before{content:"–\00a0";color:#9A9284}
+.term-lex{font-weight:700;color:#0F7A82}
+.lexitem .loc{font-size:11.5px;color:#9A9284;white-space:nowrap}
+.lex-notion{font-weight:700;color:#1C5FA8}
+.lex-auteur{font-weight:600;color:#1E7A4C}
+.lex-echelle{font-weight:600;color:#7A4C9C}
+.lex-chiffre{font-weight:700;color:#B8911F}
+
+/* ---- grands titres de catégorie du lexique (et de l'index) ---- */
+.biglex,.idxh1biglex{font-size:34px;font-weight:800;margin:4px 0 14px;padding-bottom:8px;
+  border-bottom:4px solid currentColor;display:inline-block;letter-spacing:.2px;background:none}
+#lex-notions,#lex-auteurs,#lex-echelles{margin-bottom:10px}
+
+/* ---- index / glossary sections ---- */
+.idxh1{background:none;color:#1C1C1A;padding:0;font-size:22px;margin:0 0 4px}
+.idxgrp{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:#8A8371;
+  margin:26px 0 8px;padding-bottom:4px;border-bottom:1px solid #E4E0D8}
+.idxgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px 28px;font-size:13.5px;line-height:1.4}
+@media (min-width:1050px){.idxgrid{grid-template-columns:1fr 1fr 1fr}}
+@media (min-width:1500px){.idxgrid{grid-template-columns:1fr 1fr 1fr 1fr}}
+.idxgrid div{padding:3px 0}
+.idxgrid a{text-decoration:none}
+.idxgrid a:hover .person,.idxgrid a:hover .place,.idxgrid a:hover .chiffre{text-decoration:underline}
+
+@media print{
+  .topbar{display:none}
+  .page{padding:0 8px;max-width:none}
+  .entry{page-break-inside:avoid}
+  .partband{page-break-before:always;margin-top:0}
+}
+@media (max-width:640px){
+  .idxgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <b>Décolonisation — sommaire</b>
+  <span class="grp-idx"><a href="#lex-notions">Lexique</a></span>
+  <a href="#intro">Introduction</a>
+  <span class="grp-I"><a href="#I-A">I.A</a> <a href="#I-B">I.B</a></span>
+  <span class="grp-II"><a href="#II-A">II.A</a> <a href="#II-B">II.B</a></span>
+  <span class="grp-III"><a href="#III-A">III.A</a> <a href="#III-B">III.B</a></span>
+  <span class="grp-idx"><a href="#acteurs">Acteurs</a> <a href="#espaces">Échelles</a></span>
+</nav>
+
+<div class="page">
+
+  <div class="masthead">
+    <h0>La décolonisation et l'émergence du Tiers Monde (1945 – années 1990)</h0>
+    <p class="tagline">Fiches cartes de révision — organisées selon le plan du cours, en points clés</p>
+    <div class="introbox">
+      <p class="introbox-title">Ce que pose l'introduction du cours</p>
+      <p>Fiche en version légère (à compléter avec le cours). En <span class="date">1945</span>, les empires coloniaux semblent intacts&nbsp;; trente ans plus tard, ils ont presque tous disparu. La décolonisation transforme la carte du monde (d'une cinquantaine d'États membres de l'ONU en <span class="date">1945</span> à plus de <span class="chiffre">150</span> en <span class="date">1980</span>), fait naître le <span class="term">Tiers Monde</span> et le non-alignement, mais laisse aussi des conflits durables. Comment et pourquoi les empires s'effondrent-ils, et que deviennent les nouveaux États&nbsp;?</p>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--cyan)"></i>notion</span>
+      <span><i style="background:var(--tag)"></i>date / événement-repère</span>
+      <span><i style="background:var(--person)"></i>acteur (pays, personne, organisation, opinion)</span>
+      <span><i style="background:var(--place)"></i>échelle / espace</span>
+      <span><i style="background:var(--gold)"></i>chiffre clé</span>
+    </div>
+  </div>
+
+
+<div class="partband idxband">Lexique alphabétique
+    <span class="sub">Nom ou notion &rarr; son emplacement dans le dossier. Cliquez pour y aller directement ; pour les portraits complets des acteurs, les chiffres clés et les descriptions détaillées, voir plus bas les sections Acteurs / Chiffres / Échelles.</span>
+</div>
+
+<section id="lex-notions">
+<h1 class="biglex" style="color:#1C5FA8;border-color:#1C5FA8">Notions</h1>
+<div class="sub2">18 notions et concepts du cours, classés A à Z.</div>
+<div class="lexcompact"><div class="lexcols">
+<div class="lexletter">C</div>
+<div class="lexitem"><a href="#independance-de-l-inde"><span class="lex-notion">Cachemire</span></a> <span class="loc">I.A</span></div>
+<div class="lexitem"><a href="#conference-de-bandung"><span class="lex-notion">Conférence de Bandung</span></a> <span class="loc">I.B</span></div>
+<div class="lexitem"><a href="#conflits-post-coloniaux"><span class="lex-notion">Conflits post-coloniaux</span></a> <span class="loc">III.B</span></div>
+<div class="lexitem"><a href="#crise-de-suez"><span class="lex-notion">Crise de Suez</span></a> <span class="loc">II.A</span></div>
+<div class="lexitem"><a href="#independances-africaines"><span class="lex-notion">Crise du Congo</span></a> <span class="loc">II.B</span></div>
+<div class="lexletter">D</div>
+<div class="lexitem"><a href="#decolonisation"><span class="lex-notion">Décolonisation</span></a> <span class="loc">Intro</span></div>
+<div class="lexletter">F</div>
+<div class="lexitem"><a href="#facteurs-de-la-decolonisation"><span class="lex-notion">Facteurs de la décolonisation</span></a> <span class="loc">Intro</span></div>
+<div class="lexitem"><a href="#fin-des-derniers-empires"><span class="lex-notion">Fin des derniers empires</span></a> <span class="loc">II.B</span></div>
+<div class="lexletter">G</div>
+<div class="lexitem"><a href="#guerre-d-algerie"><span class="lex-notion">Guerre d'Algérie</span></a> <span class="loc">II.A</span></div>
+<div class="lexitem"><a href="#guerre-d-indochine"><span class="lex-notion">Guerre d'Indochine</span></a> <span class="loc">I.A</span></div>
+<div class="lexletter">I</div>
+<div class="lexitem"><a href="#independance-de-l-inde"><span class="lex-notion">Indépendance de l'Inde</span></a> <span class="loc">I.A</span></div>
+<div class="lexitem"><a href="#independances-africaines"><span class="lex-notion">Indépendances africaines</span></a> <span class="loc">II.B</span></div>
+<div class="lexitem"><a href="#indonesie"><span class="lex-notion">Indonésie</span></a> <span class="loc">I.A</span></div>
+<div class="lexletter">M</div>
+<div class="lexitem"><a href="#independances-africaines"><span class="lex-notion">Mau Mau</span></a> <span class="loc">II.B</span></div>
+<div class="lexletter">N</div>
+<div class="lexitem"><a href="#neocolonialisme"><span class="lex-notion">Néocolonialisme</span></a> <span class="loc">III.B</span></div>
+<div class="lexitem"><a href="#non-alignement"><span class="lex-notion">Non-alignement</span></a> <span class="loc">III.A</span></div>
+<div class="lexletter">R</div>
+<div class="lexitem"><a href="#revendications-economiques"><span class="lex-notion">Revendications économiques</span></a> <span class="loc">III.A</span></div>
+<div class="lexletter">T</div>
+<div class="lexitem"><a href="#tiers-monde"><span class="lex-notion">Tiers Monde</span></a> <span class="loc">I.B</span></div>
+</div></div>
+</section>
+
+<section id="lex-auteurs">
+<h1 class="biglex" style="color:#1E7A4C;border-color:#1E7A4C">Auteurs</h1>
+<div class="sub2">11 acteurs — dirigeants, penseurs, organisations — classés A à Z.</div>
+<div class="lexcompact"><div class="lexcols">
+<div class="lexletter">A</div>
+<div class="lexitem"><a href="#act-alfred-sauvy"><span class="lex-auteur">Alfred Sauvy</span></a> <span class="loc">Mouvements</span></div>
+<div class="lexletter">F</div>
+<div class="lexitem"><a href="#act-fln"><span class="lex-auteur">FLN</span></a> <span class="loc">Mouvements</span></div>
+<div class="lexletter">G</div>
+<div class="lexitem"><a href="#act-gandhi"><span class="lex-auteur">Gandhi</span></a> <span class="loc">Leaders</span></div>
+<div class="lexletter">H</div>
+<div class="lexitem"><a href="#act-ho-chi-minh"><span class="lex-auteur">Hô Chi Minh</span></a> <span class="loc">Leaders</span></div>
+<div class="lexletter">K</div>
+<div class="lexitem"><a href="#act-kwame-nkrumah"><span class="lex-auteur">Kwame Nkrumah</span></a> <span class="loc">Leaders</span></div>
+<div class="lexletter">L</div>
+<div class="lexitem"><a href="#act-lumumba"><span class="lex-auteur">Lumumba</span></a> <span class="loc">Leaders</span></div>
+<div class="lexletter">N</div>
+<div class="lexitem"><a href="#act-nasser"><span class="lex-auteur">Nasser</span></a> <span class="loc">Leaders</span></div>
+<div class="lexitem"><a href="#act-nehru"><span class="lex-auteur">Nehru</span></a> <span class="loc">Leaders</span></div>
+<div class="lexitem"><a href="#act-nelson-mandela"><span class="lex-auteur">Nelson Mandela</span></a> <span class="loc">Leaders</span></div>
+<div class="lexletter">S</div>
+<div class="lexitem"><a href="#act-soekarno"><span class="lex-auteur">Soekarno</span></a> <span class="loc">Leaders</span></div>
+<div class="lexletter">T</div>
+<div class="lexitem"><a href="#act-tito"><span class="lex-auteur">Tito</span></a> <span class="loc">Leaders</span></div>
+</div></div>
+</section>
+
+<section id="lex-echelles">
+<h1 class="biglex" style="color:#7A4C9C;border-color:#7A4C9C">Échelles &amp; lieux</h1>
+<div class="sub2">5 espaces et échelles géographiques, classés A à Z.</div>
+<div class="lexcompact"><div class="lexcols">
+<div class="lexletter">A</div>
+<div class="lexitem"><a href="#esp-algerie"><span class="lex-echelle">Algérie</span></a> <span class="loc">Lieux</span></div>
+<div class="lexletter">B</div>
+<div class="lexitem"><a href="#esp-bandung"><span class="lex-echelle">Bandung</span></a> <span class="loc">Lieux</span></div>
+<div class="lexletter">C</div>
+<div class="lexitem"><a href="#esp-cachemire"><span class="lex-echelle">Cachemire</span></a> <span class="loc">Lieux</span></div>
+<div class="lexitem"><a href="#esp-congo"><span class="lex-echelle">Congo</span></a> <span class="loc">Lieux</span></div>
+<div class="lexletter">D</div>
+<div class="lexitem"><a href="#esp-dien-bien-phu"><span class="lex-echelle">Diên Biên Phu</span></a> <span class="loc">Lieux</span></div>
+</div></div>
+</section>
+
+
+  <section id="intro" style="--accent:#6B6456;--accent-soft:#EFEDE7">
+  <div class="hdr">Décolonisation · Introduction</div>
+  <div class="rule"></div>
+  <h1>Cadre général</h1>
+  <div class="sub2">Les notions qui servent de socle avant d'entrer dans le plan.</div>
+
+  <div class="entry" id="decolonisation">
+    <span class="term">Décolonisation</span>
+      <ul class="pts">
+        <li>processus par lequel les colonies accèdent à l'indépendance</li>
+        <li>négociée ou conquise par la guerre&nbsp;; essentiellement entre <span class="date">1945</span> et <span class="date">1975</span></li>
+        <li>deux grandes vagues&nbsp;: Asie (<span class="date">1945&#8209;1954</span>), Afrique (<span class="date">1956&#8209;1975</span>)</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="facteurs-de-la-decolonisation">
+    <span class="term">Facteurs de la décolonisation</span>
+      <ul class="pts">
+        <li>affaiblissement des métropoles européennes après <span class="date">1945</span></li>
+        <li>Charte de l'Atlantique (<span class="date">1941</span>) et Charte de l'ONU&nbsp;: droit des peuples à disposer d'eux-mêmes</li>
+        <li>deux Grands hostiles aux empires coloniaux (pour des raisons différentes)</li>
+        <li>maturation des nationalismes et des élites formées en métropole</li>
+      </ul>
+  </div>
+
+  </section>
+
+<div class="partband" style="background:#1E7A4C">I. La première vague&nbsp;: l'Asie</div>
+
+  <section id="I-A" style="--accent:#1E7A4C;--accent-soft:#D9EFE3">
+  <div class="hdr">I. La première vague&nbsp;: l'Asie · A</div>
+  <div class="rule"></div>
+  <h1>A. Décolonisations négociées et guerres d'indépendance</h1>
+  <div class="sub2">L'Asie ouvre la voie.</div>
+
+  <div class="entry" id="independance-de-l-inde">
+    <span class="term">Indépendance de l'Inde</span> (<span class="date">1947</span>)
+      <ul class="pts">
+        <li>lutte non violente de <span class="person">Gandhi</span> et du <span class="person">Parti du Congrès</span> (<span class="person">Nehru</span>)</li>
+        <li>partition sanglante entre <span class="place">Inde</span> et <span class="place">Pakistan</span>&nbsp;: 1 million de morts, 15 millions de réfugiés</li>
+      </ul>
+      <div class="sub">
+        <span class="term">Cachemire</span>
+        <ul class="pts">
+          <li>territoire disputé depuis <span class="date">1947</span>, cause de plusieurs guerres indo-pakistanaises</li>
+        </ul>
+      </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="indonesie">
+    <span class="term">Indonésie</span> (<span class="date">1945&#8209;1949</span>)
+      <ul class="pts">
+        <li>indépendance proclamée par <span class="person">Soekarno</span> en <span class="date">1945</span>, reconnue par les <span class="person">Pays-Bas</span> en <span class="date">1949</span></li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="guerre-d-indochine">
+    <span class="term">Guerre d'Indochine</span> (<span class="date">1946&#8209;1954</span>)
+      <ul class="pts">
+        <li>le <span class="person">Viet Minh</span> de <span class="person">Hô Chi Minh</span> contre la <span class="person">France</span></li>
+        <li>défaite française à <span class="place">Diên Biên Phu</span> (<span class="date">mai 1954</span>)&nbsp;; accords de Genève&nbsp;: Vietnam coupé au 17<sup>e</sup> parallèle</li>
+      </ul>
+  </div>
+
+  </section>
+
+  <section id="I-B" style="--accent:#1E7A4C;--accent-soft:#D9EFE3">
+  <div class="hdr">I. La première vague&nbsp;: l'Asie · B</div>
+  <div class="rule"></div>
+  <h1>B. Le réveil des peuples colonisés</h1>
+  <div class="sub2">Le Tiers Monde s'organise.</div>
+
+  <div class="entry" id="conference-de-bandung">
+    <span class="term">Conférence de Bandung</span> (<span class="date">avril 1955</span>)
+      <ul class="pts">
+        <li>29 pays d'Asie et d'Afrique (<span class="person">Nehru</span>, <span class="person">Nasser</span>, <span class="person">Zhou Enlai</span>, <span class="person">Soekarno</span>)</li>
+        <li>condamnation du colonialisme, affirmation du Tiers Monde sur la scène internationale</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="tiers-monde">
+    <span class="term">Tiers Monde</span> (<span class="person">Alfred Sauvy</span>, <span class="date">1952</span>)
+      <ul class="pts">
+        <li>par analogie avec le Tiers-État&nbsp;: «&nbsp;ignoré, exploité, méprisé&nbsp;»</li>
+        <li>pays pauvres, majoritairement anciennes colonies</li>
+      </ul>
+  </div>
+
+  </section>
+
+<div class="partband" style="background:#1C5FA8">II. La seconde vague&nbsp;: l'Afrique</div>
+
+  <section id="II-A" style="--accent:#1C5FA8;--accent-soft:#DCE8F7">
+  <div class="hdr">II. La seconde vague&nbsp;: l'Afrique · A</div>
+  <div class="rule"></div>
+  <h1>A. L'Afrique du Nord et la crise de Suez</h1>
+  <div class="sub2">Des indépendances arrachées.</div>
+
+  <div class="entry" id="crise-de-suez">
+    <span class="term">Crise de Suez</span> (<span class="date">1956</span>)
+      <ul class="pts">
+        <li><span class="person">Nasser</span> nationalise le canal&nbsp;; expédition franco-britannique stoppée par les deux Grands</li>
+        <li>fin des puissances coloniales comme puissances mondiales</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="guerre-d-algerie">
+    <span class="term">Guerre d'Algérie</span> (<span class="date">1954&#8209;1962</span>)
+      <ul class="pts">
+        <li>insurrection du <span class="person">FLN</span> (<span class="date">1<sup>er</span> novembre 1954</sup>)&nbsp;; guerre longue et violente</li>
+        <li>accords d'Évian (<span class="date">mars 1962</span>)&nbsp;; départ d'environ 1 million de pieds-noirs</li>
+        <li>indépendances négociées du <span class="place">Maroc</span> et de la <span class="place">Tunisie</span> (<span class="date">1956</span>)</li>
+      </ul>
+  </div>
+
+  </section>
+
+  <section id="II-B" style="--accent:#1C5FA8;--accent-soft:#DCE8F7">
+  <div class="hdr">II. La seconde vague&nbsp;: l'Afrique · B</div>
+  <div class="rule"></div>
+  <h1>B. L'Afrique subsaharienne</h1>
+  <div class="sub2">1960, «&nbsp;l'année de l'Afrique&nbsp;».</div>
+
+  <div class="entry" id="independances-africaines">
+    <span class="term">Indépendances africaines</span>
+      <ul class="pts">
+        <li><span class="place">Ghana</span> de <span class="person">Kwame Nkrumah</span>, premier État d'Afrique noire indépendant (<span class="date">1957</span>)</li>
+        <li><span class="date">1960</span>&nbsp;: 17 indépendances, dont la plupart des colonies françaises</li>
+        <li>résolution 1514 de l'ONU (<span class="date">décembre 1960</span>)&nbsp;: condamnation du colonialisme</li>
+      </ul>
+      <div class="sub">
+        <span class="term">Crise du Congo</span> (<span class="date">1960&#8209;1965</span>)
+        <ul class="pts">
+          <li>indépendance belge improvisée, sécession du Katanga, assassinat de <span class="person">Lumumba</span> (<span class="date">1961</span>)</li>
+        </ul>
+      </div>
+      <div class="sub">
+        <span class="term">Mau Mau</span>
+        <ul class="pts">
+          <li>révolte au <span class="place">Kenya</span> (<span class="date">1952&#8209;1956</span>) violemment réprimée par les Britanniques</li>
+        </ul>
+      </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="fin-des-derniers-empires">
+    <span class="term">Fin des derniers empires</span>
+      <ul class="pts">
+        <li>colonies portugaises (<span class="place">Angola</span>, <span class="place">Mozambique</span>) indépendantes après la révolution des Œillets (<span class="date">1974&#8209;1975</span>)</li>
+        <li>Rhodésie → <span class="place">Zimbabwe</span> (<span class="date">1980</span>)</li>
+        <li><span class="place">Afrique du Sud</span>&nbsp;: fin de l'<span class="term">apartheid</span> (<span class="date">1991</span>), <span class="person">Nelson Mandela</span> président en <span class="date">1994</span></li>
+      </ul>
+  </div>
+
+  </section>
+
+<div class="partband" style="background:#B3372C">III. Les nouveaux États dans le monde</div>
+
+  <section id="III-A" style="--accent:#B3372C;--accent-soft:#FBE2DE">
+  <div class="hdr">III. Les nouveaux États dans le monde · A</div>
+  <div class="rule"></div>
+  <h1>A. Le Tiers Monde sur la scène internationale</h1>
+  <div class="sub2">De la solidarité politique aux revendications économiques.</div>
+
+  <div class="entry" id="non-alignement">
+    <span class="term">Non-alignement</span> (<span class="place">Belgrade</span>, <span class="date">1961</span>)
+      <ul class="pts">
+        <li><span class="person">Tito</span>, <span class="person">Nehru</span>, <span class="person">Nasser</span>&nbsp;: refuser de choisir entre les deux blocs</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="revendications-economiques">
+    <span class="term">Revendications économiques</span>
+      <ul class="pts">
+        <li><span class="term">Groupe des 77</span> (<span class="date">1964</span>), CNUCED&nbsp;: «&nbsp;trade, not aid&nbsp;»</li>
+        <li>Nouvel ordre économique international (NOEI, <span class="date">1974</span>)</li>
+      </ul>
+  </div>
+
+  </section>
+
+  <section id="III-B" style="--accent:#B3372C;--accent-soft:#FBE2DE">
+  <div class="hdr">III. Les nouveaux États dans le monde · B</div>
+  <div class="rule"></div>
+  <h1>B. Des indépendances inachevées</h1>
+  <div class="sub2">Héritages coloniaux et conflits.</div>
+
+  <div class="entry" id="neocolonialisme">
+    <span class="term">Néocolonialisme</span>
+      <ul class="pts">
+        <li>dépendance économique, monétaire (franc CFA) et militaire des anciennes métropoles</li>
+        <li>«&nbsp;Françafrique&nbsp;»&nbsp;: réseaux d'influence français en Afrique</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="conflits-post-coloniaux">
+    <span class="term">Conflits post-coloniaux</span>
+      <ul class="pts">
+        <li>frontières héritées de la colonisation, intangibles (<span class="person">OUA</span>, <span class="date">1964</span>)</li>
+        <li>guerres civiles et sécessions&nbsp;: <span class="place">Biafra</span> (<span class="date">1967&#8209;1970</span>), <span class="place">Bangladesh</span> (<span class="date">1971</span>)</li>
+        <li>instrumentalisation par les deux Grands pendant la Guerre froide (Angola, Éthiopie)</li>
+      </ul>
+  </div>
+
+  </section>
+
+ <div class="partband idxband">Index de révision
+    <span class="sub">Acteurs, chiffres clés et échelles/espaces du cours — cliquez un nom pour revenir à sa fiche.</span>
+</div>
+<section id="acteurs">
+<h1 class="idxh1biglex" style="color:#1E7A4C;border-color:#1E7A4C">Acteurs</h1>
+<div class="sub2">Les figures des indépendances et du Tiers Monde.</div>
+<h3 class="idxgrp">Leaders des indépendances</h3>
+<div class="idxgrid">
+<div id="act-gandhi"><a href="#independance-de-l-inde"><span class="person">Gandhi</span></a> — leader de l'indépendance indienne par la non-violence&nbsp;; assassiné en <span class="date">1948</span>.</div>
+<div id="act-nehru"><a href="#independance-de-l-inde"><span class="person">Nehru</span></a> — premier Premier ministre de l'Inde (<span class="date">1947&#8209;1964</span>), figure du non-alignement.</div>
+<div id="act-ho-chi-minh"><a href="#guerre-d-indochine"><span class="person">Hô Chi Minh</span></a> — dirigeant communiste vietnamien, vainqueur de la France.</div>
+<div id="act-soekarno"><a href="#indonesie"><span class="person">Soekarno</span></a> — père de l'indépendance indonésienne, hôte de la conférence de Bandung.</div>
+<div id="act-nasser"><a href="#crise-de-suez"><span class="person">Nasser</span></a> — président égyptien&nbsp;; nationalise le canal de Suez, figure du panarabisme.</div>
+<div id="act-kwame-nkrumah"><a href="#independances-africaines"><span class="person">Kwame Nkrumah</span></a> — père de l'indépendance du Ghana, chantre du panafricanisme.</div>
+<div id="act-lumumba"><a href="#independances-africaines"><span class="person">Lumumba</span></a> — Premier ministre du Congo indépendant, assassiné en <span class="date">1961</span>.</div>
+<div id="act-nelson-mandela"><a href="#fin-des-derniers-empires"><span class="person">Nelson Mandela</span></a> — figure de la lutte contre l'apartheid, président de l'Afrique du Sud (<span class="date">1994</span>).</div>
+<div id="act-tito"><a href="#non-alignement"><span class="person">Tito</span></a> — dirigeant yougoslave, co-fondateur du mouvement des non-alignés.</div>
+</div>
+<h3 class="idxgrp">Mouvements et penseurs</h3>
+<div class="idxgrid">
+<div id="act-fln"><a href="#guerre-d-algerie"><span class="person">FLN</span></a> — Front de libération nationale algérien, mène la guerre d'indépendance.</div>
+<div id="act-alfred-sauvy"><a href="#tiers-monde"><span class="person">Alfred Sauvy</span></a> — démographe français&nbsp;; invente l'expression «&nbsp;Tiers Monde&nbsp;» (<span class="date">1952</span>).</div>
+</div>
+</section>
+
+<section id="espaces">
+<h1 class="idxh1biglex" style="color:#7A4C9C;border-color:#7A4C9C">Échelles &amp; espaces</h1>
+<div class="sub2">Les espaces-clés de la décolonisation.</div>
+<h3 class="idxgrp">Lieux</h3>
+<div class="idxgrid">
+<div id="esp-dien-bien-phu"><a href="#guerre-d-indochine"><span class="place">Diên Biên Phu</span></a> — cuvette du Tonkin où l'armée française est vaincue en <span class="date">1954</span>.</div>
+<div id="esp-bandung"><a href="#conference-de-bandung"><span class="place">Bandung</span></a> — ville indonésienne, symbole de l'entrée du Tiers Monde sur la scène mondiale.</div>
+<div id="esp-algerie"><a href="#guerre-d-algerie"><span class="place">Algérie</span></a> — colonie de peuplement française, indépendante en <span class="date">1962</span> après huit ans de guerre.</div>
+<div id="esp-cachemire"><a href="#independance-de-l-inde"><span class="place">Cachemire</span></a> — région disputée entre l'Inde et le Pakistan depuis <span class="date">1947</span>.</div>
+<div id="esp-congo"><a href="#independances-africaines"><span class="place">Congo</span></a> — ex-colonie belge, symbole d'une décolonisation chaotique.</div>
+</div>
+</section>
+
+</div>
+
+<script>
+(function(){
+  var indexSections = ['acteurs','chiffres','espaces'];
+  var nameMap = {};
+  var counter = 0;
+
+  function normalize(s){
+    return s.replace(/ /g,' ').replace(/\s+/g,' ').trim();
+  }
+
+  // 1) Give every index entry a stable id, and record every name/place/figure
+  //    it contains so body mentions can link back to it.
+  indexSections.forEach(function(secId){
+    var sec = document.getElementById(secId);
+    if(!sec) return;
+    var divs = sec.querySelectorAll('.idxgrid > div');
+    divs.forEach(function(div){
+      if(!div.id){
+        div.id = 'idx-' + (counter++);
+      }
+      var spans = div.querySelectorAll('span.person, span.place, span.chiffre');
+      spans.forEach(function(span){
+        var key = normalize(span.textContent);
+        if(key && !(key in nameMap)){
+          nameMap[key] = div.id;
+        }
+      });
+    });
+  });
+
+  // 2) Walk every other person/place/chiffre mention in the document and,
+  //    where its text matches an index entry, wrap it in a link to that entry.
+  var candidates = document.querySelectorAll('span.person, span.place, span.chiffre');
+  candidates.forEach(function(span){
+    if(span.closest('#acteurs, #chiffres, #espaces')) return;
+    if(span.closest('a')) return;
+    var key = normalize(span.textContent);
+    var targetId = nameMap[key];
+    if(targetId){
+      var a = document.createElement('a');
+      a.href = '#' + targetId;
+      a.className = 'autolink';
+      span.parentNode.insertBefore(a, span);
+      a.appendChild(span);
+    }
+  });
+})();
+
+// 3) Make every in-page link land in the middle of the screen instead of
+//    jumping to the very top (where the sticky nav bar can hide/cut it off).
+(function(){
+  function centerOn(id, smooth){
+    if(!id) return;
+    var el = document.getElementById(id);
+    if(!el) return;
+    el.scrollIntoView({behavior: smooth ? 'smooth' : 'auto', block: 'center'});
+  }
+
+  // Let the browser follow the link normally (so the URL hash really changes
+  // and the native :target CSS flash-highlight still fires), then nudge the
+  // scroll position to the middle of the screen right after.
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a[href^="#"]');
+    if(!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if(!id) return;
+    if(!document.getElementById(id)) return;
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){ centerOn(id, true); });
+    });
+  });
+
+  // Direct load / refresh on a URL that already has a hash.
+  if(window.location.hash){
+    window.addEventListener('load', function(){
+      setTimeout(function(){ centerOn(window.location.hash.slice(1), false); }, 50);
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

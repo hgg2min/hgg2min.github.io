@@ -48,3 +48,8 @@ Tout est dans le fichier **`programme.json`**. Le plus simple : demande à Claud
 La sélection se trouve dans le fichier **`essentiels.json`**. Pour chaque fiche, elle contient **20 notions, 10 acteurs, 10 dates, 10 chiffres clés** et les **échelles** pertinentes, avec la raison pour laquelle chacun compte.
 Quand tu ajoutes une nouvelle fiche, demande simplement à Claude : « choisis l'essentiel de la fiche X ». Il les ajoutera pour toi.
 Les essentiels apparaissent ensuite automatiquement : page ★ Les essentiels, badge dans la fiche en ligne, filtre « ★ Essentiels » dans le lexique général.
+
+## Les fiches générées (dossier `sources`)
+
+Les fiches n°1, 2, 3, 4 et 6 du thème 1 sont produites à partir d'un fichier texte simple, rangé dans le dossier **`sources`**. Le programme `outils/fiche.mjs` le transforme en fiche HTML dans la même présentation que la fiche Guerre froide : lexique et index sont créés automatiquement.
+Pour corriger ou compléter l'une de ces fiches (par exemple avec tes notes manuscrites), le plus simple est de demander à Claude : « ajoute à la fiche 1939 telle notion dans telle partie ».
