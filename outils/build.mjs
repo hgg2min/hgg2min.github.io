@@ -333,8 +333,8 @@ const placeMarkers = (ids) => {
 };
 const writePages = (pages) => {
   const st = document.createElement('style');
-  st.textContent = '.hgg-pg{font-weight:700;color:#1C1C1A;font-size:7.5pt;white-space:nowrap}.idxgrid .hgg-pg{font-size:7.5pt;font-weight:500;color:#B8B1A3;margin-left:4px}' +
-    '.hgg-pg::before{content:"· ";color:#9A9284;font-weight:400}.lexitem .hgg-pg::before{content:" · "}';
+  st.textContent = '.hgg-pg{font-weight:500;color:#B8B1A3;font-size:7pt;white-space:nowrap}' +
+    '.lexitem .hgg-pg::before{content:" · "}.idxgrid .hgg-pg{font-size:7.5pt;margin-left:4px}';
   document.head.appendChild(st);
   document.querySelectorAll('.lexitem').forEach((li) => {
     const a = li.querySelector('a[href^="#"]');
