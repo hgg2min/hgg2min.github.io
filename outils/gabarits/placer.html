@@ -170,6 +170,34 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
   const inCh = (x) => !ch.value || x.f === ch.value;
   const where = (x) => fiche[x.f] ? `${fiche[x.f].n}. ${fiche[x.f].t}` : '';
 
+  // ======================= répétition espacée (comme Anki) =======================
+  // Un élément raté (frise : mauvaise année ; carte : moins de 8/10) revient le lendemain ; réussi ensuite, il revient de plus en plus tard
+  // (1 j → 3 j → 7 j → 16 j…, facteur 2,5). Un nouvel échec le fait repartir à 1 jour. Journée qui commence à 4 h, comme les flashcards.
+  const SRS = 'hgg-placer-srs', DAY = 864e5;
+  const today0 = () => { const d = new Date(); if (d.getHours() < 4) d.setDate(d.getDate() - 1); d.setHours(4, 0, 0, 0); return d.getTime(); };
+  const keyOf = (q) => (q.type === 'point' ? 'p:' : q.type === 'org' ? 'o:' : 'f:') + q.t;
+  const srs = () => load(SRS, {});
+  const isDue = (q) => { const s = srs()[keyOf(q)]; return !!s && s.due <= today0() + DAY - 1; };
+  const dueCount = (list) => list.filter(isDue).length;
+  // série : d'abord les éléments à revoir aujourd'hui, complétée au hasard
+  const pickSeries = (pool) => { const due = shuffle(pool.filter(isDue)).slice(0, N); const rest = shuffle(pool.filter((q) => !due.includes(q))).slice(0, N - due.length); return shuffle(due.concat(rest)); };
+  function schedule(q, ok) {
+    const all = srs(), k = keyOf(q), cur = all[k];
+    let msg = '';
+    if (!ok) {
+      all[k] = { ivl: 1, ease: Math.max(1.3, (cur ? cur.ease : 2.5) - 0.2), due: today0() + DAY, lapses: (cur ? cur.lapses : 0) + 1 };
+      msg = '🔁 à revoir demain';
+    } else if (cur) {
+      const ivl = cur.ivl <= 1 ? 3 : Math.round(cur.ivl * cur.ease);
+      all[k] = { ...cur, ivl, due: today0() + ivl * DAY };
+      msg = `🔁 réussi : prochaine révision dans ${ivl} jours`;
+    }
+    save(SRS, all);
+    return msg;
+  }
+  const dueBox = document.createElement('p');
+  dueBox.className = 'lvl due-info';
+
   // ======================= joueurs (1 à 4 sur le même écran) =======================
   const PCOL = ['#B3372C', '#1C5FA8', '#1E7A4C', '#7A4C9C'];
   let nPlayers = 1, names = load('hgg-placer-noms', ['Joueur 1', 'Joueur 2', 'Joueur 3', 'Joueur 4']);
@@ -190,6 +218,7 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
       if (G.i >= G.Q.length) { finish(); return; }
       prog.textContent = `${G.i + 1} / ${G.Q.length}`;
       opts.ask(G.Q[G.i], G.P.length > 1 ? G.P[G.turn] : null);
+      if (G.P.length === 1 && isDue(G.Q[G.i])) pane.querySelector('.ask small').insertAdjacentHTML('beforeend', ' · <span style="color:#F2C94C;font-weight:700">🔁 révision programmée</span>');
     };
     G.answer = (a) => {
       G.ans[G.turn] = a;
@@ -212,6 +241,11 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
       ok.textContent = G.i + 1 < G.Q.length ? 'Suivant →' : 'Voir le résultat';
       ok.onclick = () => { G.i++; G.turn = 0; G.ans = []; G.ask(); };
       G.revealed = true;
+      // seul : on programme la prochaine révision de cet élément
+      if (G.P.length === 1) {
+        const r0 = res.per[0], msg = schedule(G.Q[G.i], opts.kind === 'frise' ? r0.err === 0 : r0.pts >= 8);
+        if (msg) pane.querySelector('#res').insertAdjacentHTML('beforeend', `<br><small class="lvl">${msg}</small>`);
+      }
       // l'article de la fiche correspondant à l'événement, au milieu de l'écran
       const art = G.Q[G.i].art;
       if (art) setTimeout(() => showArticle(art), 700);
@@ -276,7 +310,7 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
     const ys = pool.map((x) => x.y);
     base = [Math.floor((Math.min(...ys) - 6) / 10) * 10, Math.ceil((Math.max(...ys) + 6) / 10) * 10];
     done = [];
-    FG = Game(fp, { kind: 'frise', questions: shuffle(pool).slice(0, N), ask: friseAsk, reveal: friseReveal, restart: friseStart });
+    FG = Game(fp, { kind: 'frise', questions: pickSeries(pool.map((x) => ({ ...x, type: 'frise' }))), ask: friseAsk, reveal: friseReveal, restart: friseStart });
     FG.ask();
   }
   function axis() {
@@ -404,7 +438,7 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
     const orgs = DATA.orgs.filter(inCh).map((x) => ({ ...x, type: 'org' }));
     const pool = kind.value === 'points' ? pts : kind.value === 'orgs' ? orgs : pts.concat(orgs);
     if (!pool.length) { cp.innerHTML = '<p>Aucun élément de ce type pour ce chapitre : choisis un autre chapitre ou un autre type.</p>'; prog.textContent = ''; return; }
-    CG = Game(cp, { kind: 'carte', questions: shuffle(pool).slice(0, N), ask: carteAsk, reveal: carteReveal, restart: carteStart });
+    CG = Game(cp, { kind: 'carte', questions: pickSeries(pool), ask: carteAsk, reveal: carteReveal, restart: carteStart });
     CG.ask();
   }
   function carteAsk(q, player) {
@@ -572,6 +606,15 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
     }
   }
 
+  function showDue() {
+    if (tab === 'classement') { dueBox.remove(); return; }
+    const pool = tab === 'frise' ? DATA.frise.filter(inCh).map((x) => ({ ...x, type: 'frise' }))
+      : DATA.points.filter(inCh).map((x) => ({ ...x, type: 'point' })).concat(DATA.orgs.filter(inCh).map((x) => ({ ...x, type: 'org' })));
+    const n = dueCount(pool), pre = tab === 'frise' ? ['f'] : ['p', 'o'], all = Object.keys(srs()).filter((k) => pre.includes(k[0])).length;
+    dueBox.innerHTML = n ? `🔁 <b>${n}</b> élément${n > 1 ? 's' : ''} raté${n > 1 ? 's' : ''} à revoir aujourd'hui : ${n > 1 ? 'ils passent' : 'il passe'} en premier dans la série.` : all ? `🔁 Rien à revoir aujourd'hui (${all} élément${all > 1 ? 's' : ''} en répétition espacée).` : '';
+    pbox.after(dueBox);
+  }
+
   // ======================= onglets =======================
   let tab = 'frise';
   function route() {
@@ -581,6 +624,7 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
     kind.hidden = tab !== 'carte';
     document.getElementById('opts').hidden = pbox.hidden = tab === 'classement';
     (tab === 'frise' ? friseStart : tab === 'carte' ? carteStart : board)();
+    showDue();
   }
   ch.addEventListener('change', route);
   kind.addEventListener('change', route);
