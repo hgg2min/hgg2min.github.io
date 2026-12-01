@@ -171,8 +171,11 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
   const where = (x) => fiche[x.f] ? `${fiche[x.f].n}. ${fiche[x.f].t}` : '';
 
   // ======================= répétition espacée (comme Anki) =======================
-  // Un élément raté (frise : mauvaise année ; carte : moins de 8/10) revient le lendemain ; réussi ensuite, il revient de plus en plus tard
-  // (1 j → 3 j → 7 j → 16 j…, facteur 2,5). Un nouvel échec le fait repartir à 1 jour. Journée qui commence à 4 h, comme les flashcards.
+  // Chaque élément joué seul est programmé :
+  //  - raté (frise : mauvaise année ; carte : moins de 8/10) → revient le lendemain ;
+  //  - réussi à moitié (frise : bonne année mais pas le mois ; carte : 8 ou 9/10) → dans 2 jours ;
+  //  - réussi en entier (frise : année et mois, ou année seule si le mois n'est pas demandé ; carte : 10/10) → dans 4 jours ;
+  //  - réussi de nouveau : l'écart s'allonge (× 2,5 en entier, × 1,5 à moitié). Journée qui commence à 4 h, comme les flashcards.
   const SRS = 'hgg-placer-srs', DAY = 864e5;
   const today0 = () => { const d = new Date(); if (d.getHours() < 4) d.setDate(d.getDate() - 1); d.setHours(4, 0, 0, 0); return d.getTime(); };
   const keyOf = (q) => (q.type === 'point' ? 'p:' : q.type === 'org' ? 'o:' : 'f:') + q.t;
@@ -181,19 +184,17 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
   const dueCount = (list) => list.filter(isDue).length;
   // série : d'abord les éléments à revoir aujourd'hui, complétée au hasard
   const pickSeries = (pool) => { const due = shuffle(pool.filter(isDue)).slice(0, N); const rest = shuffle(pool.filter((q) => !due.includes(q))).slice(0, N - due.length); return shuffle(due.concat(rest)); };
-  function schedule(q, ok) {
+  function schedule(q, grade) {   // grade : 0 raté, 1 à moitié, 2 en entier
     const all = srs(), k = keyOf(q), cur = all[k];
-    let msg = '';
-    if (!ok) {
-      all[k] = { ivl: 1, ease: Math.max(1.3, (cur ? cur.ease : 2.5) - 0.2), due: today0() + DAY, lapses: (cur ? cur.lapses : 0) + 1 };
-      msg = '🔁 à revoir demain';
-    } else if (cur) {
-      const ivl = cur.ivl <= 1 ? 3 : Math.round(cur.ivl * cur.ease);
-      all[k] = { ...cur, ivl, due: today0() + ivl * DAY };
-      msg = `🔁 réussi : prochaine révision dans ${ivl} jours`;
+    let ivl;
+    if (!grade) ivl = 1;
+    else {
+      const base = grade === 2 ? 4 : 2;
+      ivl = cur && cur.ivl > 1 ? Math.max(base, Math.round(cur.ivl * (grade === 2 ? 2.5 : 1.5))) : base;
     }
+    all[k] = { ivl, due: today0() + ivl * DAY, lapses: (cur ? cur.lapses || 0 : 0) + (grade ? 0 : 1) };
     save(SRS, all);
-    return msg;
+    return !grade ? '🔁 à revoir demain' : `🔁 ${grade === 2 ? 'réussi' : 'année trouvée, sans le mois'} : à revoir dans ${ivl} jours`;
   }
   const dueBox = document.createElement('p');
   dueBox.className = 'lvl due-info';
@@ -243,7 +244,9 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
       G.revealed = true;
       // seul : on programme la prochaine révision de cet élément
       if (G.P.length === 1) {
-        const r0 = res.per[0], msg = schedule(G.Q[G.i], opts.kind === 'frise' ? r0.err === 0 : r0.pts >= 8);
+        const q0 = G.Q[G.i], r0 = res.per[0];
+        const grade = opts.kind === 'frise' ? (r0.err !== 0 ? 0 : !q0.m || r0.why.includes('mois') ? 2 : 1) : (r0.pts >= 10 ? 2 : r0.pts >= 8 ? 1 : 0);
+        const msg = schedule(q0, grade);
         if (msg) pane.querySelector('#res').insertAdjacentHTML('beforeend', `<br><small class="lvl">${msg}</small>`);
       }
       // l'article de la fiche correspondant à l'événement, au milieu de l'écran
