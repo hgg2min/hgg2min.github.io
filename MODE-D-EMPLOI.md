@@ -53,3 +53,8 @@ Les essentiels apparaissent ensuite automatiquement : page ★ Les essentiels, b
 
 Les fiches n°1, 2, 3, 4 et 6 du thème 1 sont produites à partir d'un fichier texte simple, rangé dans le dossier **`sources`**. Le programme `outils/fiche.mjs` le transforme en fiche HTML dans la même présentation que la fiche Guerre froide : lexique et index sont créés automatiquement.
 Pour corriger ou compléter l'une de ces fiches (par exemple avec tes notes manuscrites), le plus simple est de demander à Claude : « ajoute à la fiche 1939 telle notion dans telle partie ».
+
+## Frise chronologique, menu et favoris
+
+- **Frise** : elle se construit toute seule à partir des dates (en rouge) écrites dans le titre des cartes et des encadrés de chaque fiche. Pour qu'un événement y apparaisse, il suffit que sa date figure dans le titre de sa carte.
+- **Menu** (☰ en haut à gauche) : toutes les pages et toutes les fiches du site. L'étoile à droite d'un lien l'ajoute ou le retire des **favoris**, affichés en haut à gauche. Les favoris sont mémorisés dans ton navigateur (un réglage par appareil).

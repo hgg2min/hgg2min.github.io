@@ -15,20 +15,18 @@
 .topbar a.hgg-bump{animation:hgg-bump .4s ease}
 @keyframes hgg-bump{40%{transform:scale(1.18)}}
 .topbar{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}
+.topbar>*{flex:none}
+.topbar>span{white-space:nowrap}
+.topbar .hgg-favs .lbl{display:none}
+.topbar>.hgg-cur{flex:1 1 0;overflow:hidden}
+.topbar{padding-left:0!important}
+.topbar .hgg-nav{padding-left:12px}
 .topbar::-webkit-scrollbar{display:none}
 .hgg-cur{display:none;flex:1 1 0;min-width:0;justify-content:flex-end;margin-left:auto;padding-left:14px;align-items:center;gap:8px;white-space:nowrap;font-size:12.5px}
 .hgg-cur i{flex:none;width:9px;height:9px;border-radius:50%;transition:background .3s}
 .hgg-cur .ti{overflow:hidden;text-overflow:ellipsis;opacity:.85}
 .hgg-cur .pc{flex:none;font-weight:700;font-size:11.5px;background:rgba(255,255,255,.14);padding:2px 8px;border-radius:999px;font-variant-numeric:tabular-nums}
-@media screen and (min-width:1100px){.hgg-cur{display:flex}}
-
-/* icônes Accueil, Lexique général et Essentiels, toujours visibles à gauche */
-.hgg-home{display:inline-flex;gap:2px;flex:none;position:sticky;left:0;z-index:2;background:#1C1C1A;padding-right:8px;margin-right:4px;
-  border-right:1px solid rgba(255,255,255,.18)}
-.topbar .hgg-home a{display:inline-flex;align-items:center;justify-content:center;width:30px;height:28px;padding:0;border:0!important;opacity:.85;border-radius:7px}
-.topbar .hgg-home a:hover{opacity:1;background:rgba(255,255,255,.16)}
-.hgg-home svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.hgg-home .ess svg{stroke:#FFD84D}
+@media screen and (min-width:1400px){.hgg-cur{display:flex}}
 
 /* frise de progression colorée par partie, sous la barre */
 #hgg-prog{position:fixed;left:0;right:0;top:var(--hgg-bar-h,40px);height:5px;z-index:51;pointer-events:none}
@@ -66,10 +64,7 @@ a.autolink{cursor:pointer}
 @media screen and (max-width:640px){
   #hgg-dock{left:12px;right:12px;bottom:12px;justify-content:space-between;padding:5px;font-size:12px}
   #hgg-dock a{padding:8px 9px}
-  .topbar{padding-left:0!important}
-  .hgg-home{padding-left:8px}
-  .topbar .hgg-home a{width:28px;height:26px}
-  .hgg-home svg{width:17px;height:17px}
+  .topbar .hgg-nav{padding-left:6px}
   .hgg-star{font-size:10.5px;padding:3px 6px;margin-left:5px}
   #hgg-pop{left:8px;right:8px;top:auto;bottom:8px;width:auto;font-size:13.5px;border-radius:14px;
     padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px))}

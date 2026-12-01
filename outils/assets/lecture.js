@@ -5,9 +5,6 @@
   var dock = document.getElementById('hgg-dock');
   var bar = document.querySelector('.topbar');
   var essUrl = dock.getAttribute('data-ess');
-  var STAR = '<svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>';
-  var HOME = '<svg viewBox="0 0 24 24"><path d="M3 11.2 12 4l9 7.2"/><path d="M5.5 9.6V20h4.8v-5.6h3.4V20h4.8V9.6"/></svg>';
-  var BOOK = '<svg viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/><path d="M6.5 8h2.5M6.5 11h2.5M15 8h2.5M15 11h2.5"/></svg>';
 
   function txt(el) { return el.textContent.replace(/\s+/g, ' ').trim(); }
   function esc(s) { return s.replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -98,13 +95,6 @@
   });
 
   // ---------- barre du haut ----------
-  var links = dock.querySelectorAll('a');
-  bar.insertAdjacentHTML('afterbegin', '<span class="hgg-home">' +
-    '<a href="' + esc(links[0].getAttribute('href')) + '" title="Accueil du site" aria-label="Accueil du site">' + HOME + '</a>' +
-    '<a href="' + esc(links[1].getAttribute('href')) + '" title="Lexique général" aria-label="Lexique général">' + BOOK + '</a>' +
-    (essUrl ? '<a class="ess" href="' + esc(essUrl) + '" title="Les essentiels du chapitre" aria-label="Les essentiels du chapitre">' + STAR + '</a>' : '') +
-    '</span>');
-
   // couleur de chaque lien : celle de sa partie, ou celle du code couleur pour le lexique et l'index
   var PART = { 'grp-I': '#1E7A4C', 'grp-II': '#1C5FA8', 'grp-III': '#B3372C', 'grp-IV': '#7A4C9C', 'grp-V': '#0F7A82', 'grp-idx': '#6B6456' };
   var CODE = { '#lex-notions': '#2A9D92', '#acteurs': '#1E7A4C', '#chiffres': '#9C7A1E', '#espaces': '#C23B82' };

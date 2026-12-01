@@ -85,6 +85,27 @@ for (const file of fs.readdirSync(COURS).sort()) {
   fiches.push({ file, mod, th, ch, slug: m[4], titre, court, tagline: tag ? text(tag[1]) : '', intro, html, desc, entries, lex, nbCartes });
 }
 
+// ---------- frise chronologique : les dates des en-têtes de cartes et d'encadrés ----------
+const CH_COLORS = ['#0F7A82', '#9C7A1E', '#7A4C9C', '#1C5FA8', '#1E7A4C', '#B3372C'];
+for (const f of fiches) {
+  f.color = CH_COLORS[(f.ch - 1) % CH_COLORS.length];
+  f.events = [];
+  const seen = new Set();
+  for (const block of f.html.split('<div class="entry" id="').slice(1)) {
+    const id = block.slice(0, block.indexOf('"'));
+    for (const h of block.matchAll(/<span class="term">([\s\S]*?)<\/span>([^\n]*)/g)) {
+      const dates = [...(h[1] + h[2]).matchAll(/<span class="date">([\s\S]*?)<\/span>/g)].map((x) => text(x[1]));
+      const years = dates.join(' ').match(/\b(1[5-9]\d\d|20[0-3]\d)\b/g);
+      if (!years) continue;
+      const t = text(h[1]).replace(/^«\s*|\s*»$/g, '');
+      const key = t + years[0];
+      if (seen.has(key)) continue;
+      seen.add(key);
+      f.events.push({ y: +years[0], y2: Math.max(...years.map(Number)), d: dates.join(', '), t, a: id, f: f.file });
+    }
+  }
+}
+
 // ---------- les essentiels de chaque fiche (essentiels.json) ----------
 let essentiels = {};
 try { essentiels = JSON.parse(fs.readFileSync(path.join(ROOT, 'essentiels.json'), 'utf8')); } catch { console.warn('⚠ essentiels.json absent ou illisible'); }
@@ -164,9 +185,28 @@ const site = programme.site;
 // Numéro de version de la feuille de style : force les navigateurs à recharger la nouvelle version
 const CSS_V = createHash('sha1').update(asset('site.css')).digest('hex').slice(0, 8);
 const THEME = `<script>\n${asset('theme.js')}</script>\n`;
-const tpl = (name, vars) => fs.readFileSync(path.join(TPL, name), 'utf8')
+// Menu latéral et favoris : plan du site commun à toutes les pages
+const NAV_DATA = {
+  pages: [
+    { href: 'index.html', t: 'Accueil', i: 'home' },
+    { href: 'lexique.html', t: 'Lexique général', i: 'book' },
+    { href: 'essentiel.html', t: 'Les essentiels', i: 'star' },
+    { href: 'frise.html', t: 'Frise chronologique', i: 'time' },
+  ],
+  outils: [{ href: 'verification.html', t: 'Vérification des fiches', i: 'check' }],
+  modules: programme.modules.map((mod) => ({
+    num: mod.num, titre: mod.titre,
+    themes: mod.themes.map((th) => ({
+      num: th.num, titre: th.titre,
+      fiches: fiches.filter((f) => f.mod === mod.num && f.th === th.num).sort((a, b) => a.ch - b.ch)
+        .map((f) => ({ href: `cours/${f.file}`, n: f.ch, t: f.court, c: f.color })),
+    })).filter((th) => th.fiches.length),
+  })).filter((m) => m.themes.length),
+};
+const NAV = (base, here) => `<script>window.HGG_NAV = ${JSON.stringify(NAV_DATA).replace(/</g, '\\u003c')}; window.HGG_BASE = '${base}'; window.HGG_HERE = '${here}';</script>\n<script>\n${asset('nav.js')}</script>\n`;
+const tpl = (name, vars, here = name === 'accueil.html' ? 'index.html' : name) => fs.readFileSync(path.join(TPL, name), 'utf8')
   .replace(/\{\{(\w+)\}\}/g, (_, k) => vars[k] ?? '')
-  .replace('</head>', THEME + '</head>')
+  .replace('</head>', THEME + NAV('', here) + '</head>')
   .replace('href="assets/site.css"', `href="assets/site.css?v=${CSS_V}"`);
 
 // Fiches : version « téléchargement » (fiche d'origine + affichage téléphone + mise en page d'impression)
@@ -190,7 +230,7 @@ ${READ}`;
 for (const f of fiches) {
   const h = withPrint(f.html);
   fs.writeFileSync(path.join(OUT, 'telechargements', f.file), h);
-  fs.writeFileSync(path.join(OUT, 'cours', f.file), h.replace('</head>', THEME + '</head>').replace('</body>', dock(f) + '</body>'));
+  fs.writeFileSync(path.join(OUT, 'cours', f.file), h.replace('</head>', THEME + NAV('../', `cours/${f.file}`) + '</head>').replace('</body>', dock(f) + '</body>'));
 }
 
 // Accueil
@@ -215,7 +255,7 @@ for (const mod of programme.modules) {
           <h4><a href="cours/${f.file}">${esc(f.titre)}</a></h4>
           <p class="desc">${esc(f.tagline || f.intro.slice(0, 160))}</p>
           <p class="stats">${f.nbCartes} cartes · ${lexCount(f)} termes au lexique</p>
-          ${f.essCount ? `<a class="ess-link" href="essentiel.html#f-${f.slug}">★ L'essentiel du chapitre (${f.essCount})</a>` : ''}
+          <div class="links">${f.essCount ? `<a class="ess-link" href="essentiel.html#f-${f.slug}">★ L'essentiel (${f.essCount})</a>` : ''}${f.events.length ? `<a class="ess-link time" href="frise.html#f-${f.slug}">⏱ Frise (${f.events.length})</a>` : ''}</div>
           <div class="actions">
             <a class="btn primary" href="cours/${f.file}">Lire</a>
             ${HAS_PDF ? `<a class="btn" href="telechargements/${pdfName(f.file)}" download title="Prête à imprimer">⬇ PDF</a>` : ''}
@@ -303,6 +343,16 @@ for (const f of [...fiches].sort((a, b) => a.mod - b.mod || a.th - b.th || a.ch 
 }
 fs.writeFileSync(path.join(OUT, 'essentiel.html'), tpl('essentiel.html', {
   TITRE: esc(site.titre), CONTENU: essHtml || '<p class="empty">Aucun essentiel pour l\'instant.</p>',
+}));
+
+// Frise chronologique (toutes les fiches, filtrable par chapitre)
+const ordered = [...fiches].sort((a, b) => a.mod - b.mod || a.th - b.th || a.ch - b.ch);
+fs.writeFileSync(path.join(OUT, 'frise.html'), tpl('frise.html', {
+  TITRE: esc(site.titre),
+  DATA: JSON.stringify({
+    fiches: ordered.map((f) => ({ file: f.file, slug: f.slug, t: f.court, n: f.ch, m: f.mod, th: f.th, c: f.color })),
+    events: ordered.flatMap((f) => f.events).sort((a, b) => a.y - b.y || a.y2 - b.y2),
+  }).replace(/</g, '\\u003c'),
 }));
 
 // Page de vérification (pour l'auteur du site)
