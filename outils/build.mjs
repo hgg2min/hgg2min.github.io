@@ -333,7 +333,7 @@ const placeMarkers = (ids) => {
 };
 const writePages = (pages) => {
   const st = document.createElement('style');
-  st.textContent = '.hgg-pg{font-weight:700;color:#1C1C1A;font-size:7.5pt;white-space:nowrap}.idxgrid .hgg-pg{font-size:8pt}' +
+  st.textContent = '.hgg-pg{font-weight:700;color:#1C1C1A;font-size:7.5pt;white-space:nowrap}.idxgrid .hgg-pg{font-size:7.5pt;font-weight:500;color:#B8B1A3;margin-left:4px}' +
     '.hgg-pg::before{content:"· ";color:#9A9284;font-weight:400}.lexitem .hgg-pg::before{content:" · "}';
   document.head.appendChild(st);
   document.querySelectorAll('.lexitem').forEach((li) => {
@@ -351,7 +351,7 @@ const writePages = (pages) => {
     if (!p) return;
     const s = document.createElement('span');
     s.className = 'hgg-pg';
-    s.textContent = ' p. ' + p;
+    s.textContent = 'p. ' + p;
     d.appendChild(s);
   });
 };
