@@ -59,6 +59,15 @@
     '@media(min-width:1100px){.hgg-back{position:fixed;left:max(14px,env(safe-area-inset-left,0px));top:64px;margin:0;width:38px;height:38px}}' +
     '.hgg-back.in-slot{position:static!important;margin:0!important;width:34px!important;height:34px!important}' +
     '@media print{.hgg-back{display:none!important}}' +
+    // bouton « Revenir à … » dans une fiche ouverte depuis une autre page
+    '.hgg-return{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:9998;display:inline-flex;align-items:center;gap:8px;max-width:calc(100vw - 24px);' +
+      'padding:10px 16px 10px 12px;border-radius:999px;background:#1C1C1A;color:#fff!important;font:600 14px Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.28);animation:hggRet .35s ease}' +
+    '.hgg-return span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+    '.hgg-return svg{width:18px;height:18px;flex:none;fill:none;stroke:#F2C94C;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}' +
+    '.hgg-return:hover{background:#2A2A27}' +
+    '@keyframes hggRet{from{opacity:0;transform:translateY(12px)}}' +
+    '@media(max-width:640px){.hgg-return{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}' +
+    '@media print{.hgg-return{display:none!important}}' +
     // fil d'Ariane
     '.hgg-crumb{display:inline-flex;align-items:center;gap:8px;min-width:0;padding-left:12px;border-left:1px solid rgba(255,255,255,.18);font:500 14px Inter,system-ui,sans-serif;white-space:nowrap}' +
     '.hgg-crumb a{color:#fff;opacity:.75;text-decoration:none}.hgg-crumb a:hover{opacity:1;text-decoration:underline}' +
@@ -140,17 +149,74 @@
       '</span>');
     burger = host.querySelector('.hgg-burger');
 
+    // ---------- aller lire une fiche puis revenir exactement où l'on était ----------
+    // mémoire du navigateur, valable une heure
+    var store = {
+      get: function (k) { try { var v = JSON.parse(localStorage.getItem(k)); return v && Date.now() - v.at < 36e5 ? v : null; } catch (e) { return null; } },
+      set: function (k, v) { try { if (v == null) localStorage.removeItem(k); else { v.at = Date.now(); localStorage.setItem(k, JSON.stringify(v)); } } catch (e) {} }
+    };
+    var inFiche = HERE.indexOf('cours/') === 0;
+    var pageName = (NAV.pages.concat(NAV.revision || [], NAV.outils || []).filter(function (p) { return p.href === HERE; })[0] || {}).t;
+    // liens visibles vers la même adresse (plusieurs éléments peuvent renvoyer au même article)
+    var sameLinks = function (href) { return [].filter.call(document.querySelectorAll('a[href]'), function (x) { return x.getAttribute('href') === href && x.offsetParent; }); };
+    if (!inFiche) {
+      // un clic vers une fiche mémorise la page, le sous-niveau et la position
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href*="cours/"]');
+        if (!a || a.target === '_blank' || e.ctrlKey || e.metaKey) return;
+        var t = (pageName || document.title.split(' — ')[0]).replace(/ \(.*\)$/, '') + (window.HGG_SUB ? ' · ' + window.HGG_SUB.t : '');
+        store.set('hgg-from', { href: HERE + location.hash, y: Math.round(window.scrollY), t: t, a: a.getAttribute('href'), i: sameLinks(a.getAttribute('href')).indexOf(a), off: Math.round(a.getBoundingClientRect().top) });
+      }, true);
+      // retour depuis une fiche : on revient à la même position
+      var rest = store.get('hgg-restore');
+      if (rest && rest.page === HERE) {
+        store.set('hgg-restore', null);
+        // on remet le lien cliqué au même endroit de l'écran (sinon, la même position de défilement)
+        var go = function () {
+          var links = sameLinks(rest.a), l = links[rest.i] || links[0];
+          if (l) window.scrollTo(0, window.scrollY + l.getBoundingClientRect().top - rest.off);
+          else window.scrollTo(0, rest.y);
+        };
+        // plusieurs fois pendant le chargement (polices, images) ; on arrête si l'utilisateur fait défiler lui-même
+        var stopped = false, stop = function () { stopped = true; };
+        ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, stop, { once: true, passive: true }); });
+        var again = function () { if (!stopped) go(); };
+        go();
+        window.addEventListener('load', function () { [0, 150, 400, 900].forEach(function (t) { setTimeout(again, t); }); });
+        // la page change encore de taille (polices, images) : on recale à chaque fois pendant 4 secondes
+        if (window.ResizeObserver) {
+          var ro = new ResizeObserver(again);
+          ro.observe(document.body);
+          setTimeout(function () { ro.disconnect(); }, 4000);
+        }
+      }
+    }
+    var from = inFiche ? store.get('hgg-from') : null;
+    if (from) {
+      var ret = document.createElement('a');
+      ret.className = 'hgg-return';
+      ret.href = BASE + from.href;
+      var head = from.t.split(' · ')[0], rest_ = from.t.slice(head.length);
+      var TO = { 'Accueil': "à l'accueil", 'Lexique général': 'au lexique', 'Flashcards': 'aux flashcards', 'Exercices': 'aux exercices', 'Cartes mentales': 'aux cartes mentales', 'Outils de révision': 'aux outils de révision' };
+      ret.innerHTML = svg('back') + '<span>Revenir ' + esc((TO[head] || 'à ' + head) + rest_) + '</span>';
+      ret.addEventListener('click', function () { store.set('hgg-restore', { page: from.href.split('#')[0], y: from.y, a: from.a, i: from.i, off: from.off }); store.set('hgg-from', null); });
+      document.body.appendChild(ret);
+    }
+
     // flèche retour : remonte d'un cran dans le fil d'Ariane (outil → Outils de révision ; sinon → accueil)
     if (HERE !== 'index.html') {
       var up = inRev ? { href: 'reviser.html', t: 'Retour aux outils de révision' } : { href: 'index.html', t: "Retour à l'accueil" };
       var back = document.createElement('a');
       back.className = 'hgg-back';
-      back.href = BASE + up.href;
+      back.href = from ? BASE + from.href : BASE + up.href;   // venu d'une autre page (L'essentiel…) : on y retourne
       back.title = up.t;
       back.setAttribute('aria-label', up.t);
       back.innerHTML = svg('back');
       // dans un sous-niveau, la flèche y remonte d'abord (ex. chapitre → tous les chapitres)
-      back.addEventListener('click', function (e) { if (window.HGG_SUB) { e.preventDefault(); window.HGG_SUB.back(); } });
+      back.addEventListener('click', function (e) {
+        if (from) { store.set('hgg-restore', { page: from.href.split('#')[0], y: from.y, a: from.a, i: from.i, off: from.off }); store.set('hgg-from', null); return; }
+        if (window.HGG_SUB) { e.preventDefault(); window.HGG_SUB.back(); }
+      });
       var barEl = host.closest('.topbar, .top') || host;
       var slot = document.querySelector('.hgg-back-slot');   // une page peut lui réserver une place (carte mentale : rien en dessous)
       if (slot) { back.classList.add('in-slot'); slot.appendChild(back); }
