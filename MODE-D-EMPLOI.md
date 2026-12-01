@@ -58,7 +58,7 @@ Pour corriger ou compléter l'une de ces fiches (par exemple avec tes notes manu
 ## Menu
 
 - **☰ en haut à gauche** : ouvre le menu du site. Dans une fiche, il affiche d'abord le **plan de la fiche** (parties et sous-parties, lexique, index), puis les pages du site et toutes les fiches par module et thème.
-- À côté du ☰, trois raccourcis : accueil, lexique général, essentiels. La roue crantée (jour / nuit) est en haut à droite.
+- À côté du ☰, trois raccourcis : accueil, lexique général, outils de révision. La roue crantée (jour / nuit) est en haut à droite.
 
 ## Réviser : flashcards
 
