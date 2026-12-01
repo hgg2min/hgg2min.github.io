@@ -245,12 +245,44 @@ textarea:focus{outline:none;border-color:var(--ink)}
   // tirage identique pour tout le monde le même jour
   function rng(seed) { let h = 2166136261; for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; }; }
   function shuffle(a, r) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  // Propositions piégeuses : les 4 réponses doivent être plausibles.
+  // - si la réponse contient des dates ou des chiffres : mêmes phrases, nombres légèrement modifiés (années décalées de 1 à 5 ans, chiffres changés de 20 à 50 %) ;
+  // - sinon : réponses d'autres cartes de même forme (citation ↔ citation, nom ↔ nom), de longueur proche, du même chapitre ou du même type d'abord.
+  const MONTH = /^\s*(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)/i;
+  function tweak(r, rand) {
+    const shift = [-5, -3, -2, -1, 1, 2, 3, 4][Math.floor(rand() * 8)];
+    const fac = [0.5, 0.6, 0.75, 1.25, 1.4, 1.6, 2][Math.floor(rand() * 7)];
+    let changed = false;
+    const out = r.replace(/\d+(?:[  ]\d{3})*(?:,\d+)?/g, (m, i, str) => {
+      const after = str.slice(i + m.length), before = str.slice(Math.max(0, i - 2), i);
+      if (/^\/|^e\b/.test(after) || before.endsWith('/')) return m;       // fractions (9/10e)
+      if (MONTH.test(after) && +m <= 31) return m;                         // jour du mois : on garde
+      const n = parseFloat(m.replace(/[  ]/g, '').replace(',', '.'));
+      if (/^\d{4}$/.test(m) && n >= 1000 && n <= 2100) { changed = true; return String(n + shift); }   // année
+      const dec = (m.split(',')[1] || '').length;
+      let v = n * fac;
+      if (/^\s*%/.test(after)) v = Math.min(v, 99);
+      v = dec ? v.toFixed(dec) : String(Math.max(1, Math.round(v)));
+      if (v === String(n) || v === n.toFixed(dec)) return m;
+      changed = true;
+      return v.replace('.', ',');
+    });
+    return changed ? out : null;
+  }
+  function distractors(c, rand) {
+    const out = new Set();
+    for (let t = 0; t < 30 && out.size < 3; t++) { const v = tweak(c.r, rand); if (v && v !== c.r) out.add(v); }
+    if (out.size >= 3) return [...out].slice(0, 3);
+    const quote = /^«/.test(c.r), L = c.r.length;
+    const pool = DATA.cards.filter((o) => o.r !== c.r && /^«/.test(o.r) === quote && !out.has(o.r))
+      .map((o) => ({ o, s: (o.type === c.type ? 2 : 0) + (o.f === c.f ? 1.5 : 0) - Math.abs(Math.log((o.r.length + 5) / (L + 5))) * 2 + rand() * 1.2 }))
+      .sort((a, b) => b.s - a.s);
+    for (const { o } of pool) { if (out.size >= 3) break; out.add(o.r); }
+    return [...out].slice(0, 3);
+  }
   function questions() {
     const r = rng('hgg-' + today());
-    return shuffle(DATA.cards, r).slice(0, 10).map((c) => {
-      const others = shuffle(DATA.cards.filter((o) => o.type === c.type && o.r !== c.r), r).slice(0, 3).map((o) => o.r);
-      return { c, opts: shuffle([c.r, ...others], r) };
-    });
+    return shuffle(DATA.cards, r).slice(0, 10).map((c) => ({ c, opts: shuffle([c.r, ...distractors(c, r)], r) }));
   }
   function streak(hist) {
     let n = 0; const d = new Date();
@@ -262,7 +294,7 @@ textarea:focus{outline:none;border-color:var(--ink)}
     const days = [];
     for (let i = 13; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; days.push([k, hist[k]]); }
     const best = Math.max(0, ...Object.values(hist));
-    return `<div class="dhead"><div><h2 style="font-size:26px">Défi du ${new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }).replace(/^1 /, '1er ')}</h2><p style="margin:4px 0 0;color:var(--sub);font-size:14px">10 questions tirées des flashcards, les mêmes pour tout le monde aujourd'hui.</p></div>` +
+    return `<div class="dhead"><div><h2 style="font-size:26px">Défi du ${new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }).replace(/^1 /, '1er ')}</h2><p style="margin:4px 0 0;color:var(--sub);font-size:14px">10 questions tirées des flashcards, les mêmes pour tout le monde aujourd'hui. Attention, les 4 propositions se ressemblent !</p></div>` +
       `<div class="streak"><div><b>${streak(hist)}</b>jour${streak(hist) > 1 ? 's' : ''} d'affilée</div><div><b>${best}/10</b>meilleur score</div></div></div>` +
       `<div class="days" title="14 derniers jours">${days.map(([k, v]) => `<i title="${k}${v != null ? ' : ' + v + '/10' : ''}" style="${v != null ? `background:${v >= 8 ? '#1E7A4C' : v >= 5 ? '#C2410C' : '#C62828'}` : ''}">${v ?? ''}</i>`).join('')}</div>`;
   }

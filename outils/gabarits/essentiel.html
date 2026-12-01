@@ -46,6 +46,20 @@
 .grp.quizzing .eit.open .et a{pointer-events:auto}
 .score{font-size:14px;color:var(--sub);margin:0 0 6px}
 .grp:not(.quizzing) .score{display:none}
+.ess[hidden],#pick[hidden]{display:none}
+/* choix du chapitre */
+#pick{padding-block:26px 40px}
+#pick h2{font-size:22px;margin:0 0 12px}
+.chaps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.chap{display:flex;flex-direction:column;gap:10px;padding:16px 18px 16px;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.chap:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.chap small{font-size:13px;font-weight:700;color:var(--c)}
+.chap b{font-family:"Source Serif 4",Georgia,serif;font-size:20px;line-height:1.2}
+.chap .dots{display:flex;flex-wrap:wrap;gap:5px 10px;font-size:12.5px;color:var(--sub)}
+.chap .dots span{display:inline-flex;align-items:center;gap:5px}
+.chap .dots i{width:9px;height:9px;border-radius:50%;background:var(--g)}
+.chap .go{margin-top:auto;font-size:14px;font-weight:700}
+.allch{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14.5px;margin-bottom:10px}
 @media(max-width:600px){.en{font-size:21px}.eit{grid-template-columns:1.9em minmax(0,1fr);gap:9px}}
 </style>
 </head>
@@ -59,10 +73,11 @@
 
 <div class="lhead"><div class="wrap">
   <h1><span>★</span> L'essentiel</h1>
-  <p>Pour chaque chapitre, les éléments les plus importants, rangés par type : citations, définitions, auteurs et œuvres, notions, acteurs, dates, chiffres et lieux. Ce sont ceux qu'il faut savoir restituer en devoir ; Dans les fiches, l'<b>étoile ★</b> ajoute ou retire un élément de cette page ; la <b>cible ◎</b> en fait une flashcard (et l'ajoute ici aussi). En <b>mode révision</b>, les réponses sont cachées : retrouve-les de tête, puis touche une ligne pour vérifier.</p>
+  <p>Pour chaque chapitre, les éléments les plus importants, rangés par type : citations, définitions, auteurs et œuvres, notions, acteurs, dates, chiffres et lieux. Ce sont ceux qu'il faut savoir restituer en devoir. Dans les fiches, l'<b>étoile ★</b> ajoute ou retire un élément de cette page ; la <b>cible ◎</b> en fait une flashcard (et l'ajoute ici aussi). En <b>mode révision</b>, les réponses sont cachées : retrouve-les de tête, puis touche une ligne pour vérifier.</p>
 </div></div>
 
 <main class="wrap">
+<section id="pick" hidden><h2>Choisis ton chapitre</h2><div class="chaps"></div></section>
 {{CONTENU}}
 </main>
 
@@ -86,6 +101,31 @@
     sec.insertAdjacentHTML('beforeend', `<div class="grp" style="--g:#1C1C1A"><div class="gh"><h3><span class="tag">${mine.length}</span> Mes ajouts</h3><button class="btn quiz" type="button" aria-pressed="false">Mode révision</button></div><p class="score"></p><ol class="elist">` +
       mine.map((p, k) => `<li class="eit"><span class="en">${k + 1}</span><div class="eb"><div class="et"><a href="cours/${encodeURIComponent(p.f)}#${encodeURIComponent(p.a)}">${esc(p.q)}</a></div><div class="hide"><p class="ans">${esc(p.r)}</p></div></div></li>`).join('') + '</ol></div>');
   });
+}
+{
+  // page d'entrée : on choisit son chapitre, puis on arrive sur son essentiel
+  const secs = [...document.querySelectorAll('.ess[data-file]')];
+  const pick = document.getElementById('pick');
+  const one = (t, n) => n > 1 ? t : t.replace(/(eu)x\b/g, '$1').replace(/([a-zéèœ])s\b/g, '$1');   // « 1 date », « 1 échelle & lieu »
+  pick.querySelector('.chaps').innerHTML = secs.map((sec) => {
+    const groups = [...sec.querySelectorAll('.grp')].map((g) => ({ t: g.querySelector('h3').textContent.replace(/^\s*\d+\s*/, '').trim(), n: g.querySelectorAll('.eit').length, c: g.style.getPropertyValue('--g') }));
+    const total = groups.reduce((a, g) => a + g.n, 0);
+    return `<a class="chap ${[...sec.classList].filter((c) => /^m\d/.test(c)).join(' ')}" href="#${sec.id}">` +
+      `<small>${sec.querySelector('.where').textContent}</small><b>${sec.querySelector('h2').textContent}</b>` +
+      `<span class="dots">${groups.map((g) => `<span style="--g:${g.c}"><i></i>${g.n} ${one(g.t.toLowerCase(), g.n)}</span>`).join('')}</span>` +
+      `<span class="go">${total} éléments →</span></a>`;
+  }).join('');
+  secs.forEach((sec) => sec.querySelector('.ehead').insertAdjacentHTML('beforebegin', '<a class="allch" href="#">← Tous les chapitres</a>'));
+  function route() {
+    const t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const cur = t && t.closest('.ess');
+    pick.hidden = !!cur;
+    secs.forEach((sec) => { sec.hidden = sec !== cur; });
+    if (!cur || t === cur) scrollTo(0, 0);
+    else t.scrollIntoView();
+  }
+  addEventListener('hashchange', route);
+  route();
 }
 {
   document.querySelectorAll('.grp').forEach((sec) => {

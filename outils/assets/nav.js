@@ -50,13 +50,13 @@
     '[data-theme=dark] .hgg-drawer .sets{background:#1E1D1B;border-color:#2E2C28}' +
     '[data-theme=dark] .hgg-drawer .seg{background:#2A2825}[data-theme=dark] .hgg-drawer .seg button{color:#EDEBE6}[data-theme=dark] .hgg-drawer .seg button[aria-pressed=true]{background:#3A3833}' +
     // flèche retour
-    '.hgg-back{display:inline-flex;align-items:center;gap:6px;flex:none;height:30px;padding:0 12px 0 8px;border-radius:999px;background:#F2C94C;color:#1C1C1A!important;' +
-      'font:700 13.5px Inter,system-ui,sans-serif;text-decoration:none;margin-right:4px}' +
-    '.hgg-back:hover{filter:brightness(1.08)}' +
-    '.hgg-back svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}' +
-    '@media(max-width:480px){.hgg-back{padding:0 7px}.hgg-back span{display:none}}' +
-    // téléphone, dans un outil : le nom de l'outil remplace le titre du site
-    '@media(max-width:640px){.top .wrap:has(.hgg-back) .logo{display:none}.top .wrap:has(.hgg-back) .hgg-crumb{display:inline-flex;border:0;padding-left:2px;font-size:15px}.top .wrap:has(.hgg-back) .hgg-crumb a,.top .wrap:has(.hgg-back) .hgg-crumb i{display:none}}' +
+    '.hgg-back{position:relative;margin:10px 0 -6px max(14px,env(safe-area-inset-left,0px));z-index:9997;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;' +
+      'background:#1C1C1A;color:#fff;opacity:.45;box-shadow:0 4px 14px rgba(0,0,0,.18);transition:opacity .2s,transform .2s}' +
+    '.hgg-back:hover,.hgg-back:focus-visible{opacity:1;transform:translateX(-2px)}' +
+    '.hgg-back svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}' +
+    '[data-theme=dark] .hgg-back{background:#EDEBE6;color:#141413}' +
+    '@media(min-width:1100px){.hgg-back{position:fixed;left:max(14px,env(safe-area-inset-left,0px));top:64px;margin:0;width:38px;height:38px}}' +
+    '@media print{.hgg-back{display:none!important}}' +
     '@media print{.hgg-back{display:none!important}}' +
     // fil d'Ariane
     '.hgg-crumb{display:inline-flex;align-items:center;gap:8px;min-width:0;padding-left:12px;border-left:1px solid rgba(255,255,255,.18);font:500 14px Inter,system-ui,sans-serif;white-space:nowrap}' +
@@ -139,9 +139,22 @@
       '</span>');
     burger = host.querySelector('.hgg-burger');
 
-    // flèche retour vers la page de choix des outils, dans chaque outil de révision
-    if (inRev) host.querySelector('.hgg-nav').insertAdjacentHTML('afterend',
-      '<a class="hgg-back" href="' + esc(BASE + 'reviser.html') + '" title="Retour aux outils de révision" aria-label="Retour aux outils de révision">' + svg('back') + '<span>Outils</span></a>');
+    // flèche retour vers l'accueil, sous la barre en haut à gauche, sur toutes les pages sauf l'accueil
+    if (HERE !== 'index.html') {
+      var back = document.createElement('a');
+      back.className = 'hgg-back';
+      back.href = BASE + 'index.html';
+      back.title = "Retour à l'accueil";
+      back.setAttribute('aria-label', "Retour à l'accueil");
+      back.innerHTML = svg('back');
+      var barEl = host.closest('.topbar, .top') || host;
+      barEl.insertAdjacentElement('afterend', back);   // petit écran : dans la page, juste sous la barre ; grand écran : flottante
+      var placeBack = function () { back.style.top = getComputedStyle(back).position === 'fixed' ? Math.max(0, barEl.getBoundingClientRect().bottom) + 12 + 'px' : ''; };
+      placeBack();
+      window.addEventListener('resize', placeBack);
+      window.addEventListener('load', placeBack);
+      window.addEventListener('scroll', placeBack, { passive: true });
+    }
 
     // fil d'Ariane : où suis-je ? (Outils de révision › Flashcards)
     var logo = host.querySelector('.logo');

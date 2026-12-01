@@ -46,7 +46,7 @@ Tout est dans le fichier **`programme.json`**. Le plus simple : demande à Claud
 ## L'essentiel de chaque chapitre
 
 Une seule catégorie regroupe les éléments les plus importants de chaque chapitre, rangés par type : **citations, définitions, auteurs & œuvres, notions, acteurs, dates, chiffres, lieux**. La sélection est dans **`essentiel.json`** ; demande à Claude pour la modifier.
-On la retrouve sur la page **★ L'essentiel**, dans le filtre du lexique général et dans les fiches. À côté du titre de chaque carte, deux boutons :
+On la retrouve sur la page **★ L'essentiel** (on choisit d'abord son chapitre, puis on arrive sur ses éléments), dans le filtre du lexique général et dans les fiches. À côté du titre de chaque carte, deux boutons :
 - l'**étoile ★** (jaune quand elle est pleine) ajoute ou retire l'élément de **ta page L'essentiel** ;
 - la **cible ◎** (rouge quand elle est pleine) en fait une **flashcard**. Ajouter une flashcard l'ajoute aussi à L'essentiel ; l'étoile seule ne crée pas de flashcard.
 
@@ -58,7 +58,7 @@ Pour corriger ou compléter l'une de ces fiches (par exemple avec tes notes manu
 ## Menu
 
 - **☰ en haut à gauche** : ouvre le menu du site. En haut, **⚙ Réglages** (jour / nuit / auto). Dans une fiche, il affiche ensuite le **plan de la fiche** (parties et sous-parties, lexique, index), puis les pages du site en détail (accueil, lexique, outils de révision et chacun de leurs outils). Les fiches se trouvent sur l'accueil.
-- À côté du ☰, trois raccourcis, identiques sur toutes les pages : accueil, lexique général, outils de révision. Dans chaque outil (L'essentiel, flashcards, exercices, cartes mentales), une **flèche jaune ← Outils** ramène à la page de choix des outils. Après le titre, le **fil d'Ariane** indique où tu es (ex. « Outils de révision › Flashcards »). La roue crantée (jour / nuit) est en haut à droite.
+- À côté du ☰, trois raccourcis, identiques sur toutes les pages : accueil, lexique général, outils de révision. Sur toutes les pages sauf l'accueil, une **flèche ← ronde et un peu transparente**, sous la barre en haut à gauche, ramène à l'accueil. Après le titre, le **fil d'Ariane** indique où tu es (ex. « Outils de révision › Flashcards »). La roue crantée (jour / nuit) est en haut à droite.
 
 ## Réviser : flashcards
 
@@ -79,7 +79,7 @@ Pour corriger ou compléter l'une de ces fiches (par exemple avec tes notes manu
 ## Exercices
 Page **Exercices** (icône crayon dans la barre du haut) :
 - **Page blanche** : choisis un chapitre et un sujet (ou 🎲 Au hasard), lance le chrono, écris tout ce que tu sais puis clique sur **Corriger**. Chaque carte du cours devient un sujet. La correction est automatique : elle cherche dans ta réponse les dates, acteurs, lieux, chiffres et notions de la carte, et vérifie que ton vocabulaire est bien celui du sujet (cohérence). Elle donne une note sur 20 et écrit **en rouge les éléments manquants**. Elle ne juge pas la qualité du raisonnement.
-- **Défi du jour** : 10 questions à choix multiple tirées des flashcards, les mêmes pour tout le monde le même jour. Le score du premier essai est gardé, avec la série de jours d'affilée (synchronisée si tu es connecté).
+- **Défi du jour** : 10 questions à choix multiple tirées des flashcards, les mêmes pour tout le monde le même jour. Les 4 propositions sont volontairement proches (mêmes phrases avec des dates ou des chiffres légèrement changés, ou réponses de même forme). Tant que le défi du jour n'est pas fait, un bouton rouge **Défi du jour** s'affiche en haut de l'accueil ; il disparaît une fois le défi réalisé. Le score du premier essai est gardé, avec la série de jours d'affilée (synchronisée si tu es connecté).
 Les sujets se mettent à jour tout seuls quand tu ajoutes ou modifies une fiche.
 
 ## Barre du haut et outils de révision

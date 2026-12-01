@@ -95,7 +95,7 @@ const ESS_GROUPS = [
   { k: 'definitions', label: 'Définitions', c: '#1C5FA8' },
   { k: 'oeuvres', label: 'Auteurs & œuvres', c: '#7A4C9C' },
   { k: 'notions', label: 'Notions', c: '#0F7A82' },
-  { k: 'acteurs', label: 'Acteurs', c: '#1E7A4C' },
+  { k: 'acteurs', label: 'Acteurs', c: '#3BA36A' },
   { k: 'dates', label: 'Dates', c: '#C2410C' },
   { k: 'chiffres', label: 'Chiffres clés', c: '#9C7A1E' },
   { k: 'echelles', label: 'Échelles & lieux', c: '#C23B82' },

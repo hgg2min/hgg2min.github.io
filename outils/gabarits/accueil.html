@@ -29,6 +29,18 @@
 .cal h2{font-size:18px;margin-bottom:12px}
 .side{min-width:0;order:2}
 .pocket{display:none}
+/* bouton du défi du jour : visible tant que le défi du jour n'est pas fait */
+.defi-btn{display:flex;align-items:center;gap:14px;margin:0 0 22px;padding:14px 16px 14px 18px;border-radius:16px;color:#fff;text-decoration:none;
+  background:linear-gradient(110deg,#B3372C,#D9622B);box-shadow:0 10px 26px rgba(179,55,44,.3);transition:transform .15s}
+.defi-btn[hidden]{display:none}
+.defi-btn:hover{transform:translateY(-2px)}
+.defi-btn .tx{flex:1;min-width:0}
+.defi-btn b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:21px;line-height:1.15}
+.defi-btn small{font-size:13.5px;opacity:.9}
+.defi-btn .ar{flex:none;padding:8px 14px;border-radius:999px;background:#fff;color:#B3372C;font-weight:700;font-size:14px}
+.defi-btn .pulse{flex:none;width:12px;height:12px;border-radius:50%;background:#FFE08A;box-shadow:0 0 0 0 rgba(255,224,138,.7);animation:dpulse 1.6s infinite}
+@keyframes dpulse{70%{box-shadow:0 0 0 12px rgba(255,224,138,0)}100%{box-shadow:0 0 0 0 rgba(255,224,138,0)}}
+@media (prefers-reduced-motion:reduce){.defi-btn .pulse{animation:none}}
 /* téléphone : on va droit au but (l'explication est sur l'écran de l'avion) */
 @media(max-width:700px){
   .hero{padding-top:18px}
@@ -196,6 +208,11 @@
 <section class="hero">
   <div class="wrap">
     <div class="intro">
+      <a class="defi-btn" id="defi-btn" href="exercices.html#defi" hidden>
+        <span class="pulse" aria-hidden="true"></span>
+        <span class="tx"><b>Défi du jour</b><small id="defi-sub">10 questions, pas encore fait aujourd'hui</small></span>
+        <span class="ar" aria-hidden="true">Jouer →</span>
+      </a>
       <h1>{{TITRE}}</h1>
       <p class="lead">{{SOUSTITRE}}. Toutes les fiches à lire en ligne ou à télécharger, reliées par un lexique commun.</p>
       <div class="figures">
@@ -234,6 +251,25 @@
   </div>
 </section>
 
+<script>
+{
+  // Défi du jour : le bouton reste affiché tant que le défi d'aujourd'hui n'est pas fait (aussi sur les autres appareils, une fois connecté)
+  const btn = document.getElementById('defi-btn');
+  function check() {
+    const d = new Date(), k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    let hist = {};
+    try { hist = JSON.parse(localStorage.getItem('hgg-defi')) || {}; } catch (e) {}
+    btn.hidden = hist[k] != null;
+    // série en cours (jusqu'à hier) pour motiver
+    let n = 0; const y = new Date(); y.setDate(y.getDate() - 1);
+    for (;;) { const kk = `${y.getFullYear()}-${String(y.getMonth() + 1).padStart(2, '0')}-${String(y.getDate()).padStart(2, '0')}`; if (hist[kk] == null) break; n++; y.setDate(y.getDate() - 1); }
+    document.getElementById('defi-sub').textContent = n ? `10 questions · garde ta série de ${n} jour${n > 1 ? 's' : ''} !` : '10 questions, pas encore fait aujourd\'hui';
+  }
+  check();
+  addEventListener('hgg-sync', check);
+  addEventListener('pageshow', check);
+}
+</script>
 <script>
 {
   // Calendrier de la prépa : du début de la prépa (1re année) jusqu'au concours (2e année).
