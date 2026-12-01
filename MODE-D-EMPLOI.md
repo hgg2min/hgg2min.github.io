@@ -54,6 +54,7 @@ Les essentiels apparaissent ensuite automatiquement : page ★ Les essentiels, b
 Les fiches n°1, 2, 3, 4 et 6 du thème 1 sont produites à partir d'un fichier texte simple, rangé dans le dossier **`sources`**. Le programme `outils/fiche.mjs` le transforme en fiche HTML dans la même présentation que la fiche Guerre froide : lexique et index sont créés automatiquement.
 Pour corriger ou compléter l'une de ces fiches (par exemple avec tes notes manuscrites), le plus simple est de demander à Claude : « ajoute à la fiche 1939 telle notion dans telle partie ».
 
-## Menu et favoris
+## Menu
 
-- **Menu** (☰ en haut à gauche) : toutes les pages et toutes les fiches du site. L'étoile à droite d'un lien l'ajoute ou le retire des **favoris**, affichés en haut à gauche. Les favoris sont mémorisés dans ton navigateur (un réglage par appareil).
+- **☰ en haut à gauche** : ouvre le menu du site. Dans une fiche, il affiche d'abord le **plan de la fiche** (parties et sous-parties, lexique, index), puis les pages du site et toutes les fiches par module et thème.
+- À côté du ☰, trois raccourcis : accueil, lexique général, essentiels. La roue crantée (jour / nuit) est en haut à droite.

@@ -85,10 +85,6 @@ for (const file of fs.readdirSync(COURS).sort()) {
   fiches.push({ file, mod, th, ch, slug: m[4], titre, court, tagline: tag ? text(tag[1]) : '', intro, html, desc, entries, lex, nbCartes });
 }
 
-// couleur de chaque chapitre (pastilles du menu)
-const CH_COLORS = ['#0F7A82', '#9C7A1E', '#7A4C9C', '#1C5FA8', '#1E7A4C', '#B3372C'];
-for (const f of fiches) f.color = CH_COLORS[(f.ch - 1) % CH_COLORS.length];
-
 // ---------- les essentiels de chaque fiche (essentiels.json) ----------
 let essentiels = {};
 try { essentiels = JSON.parse(fs.readFileSync(path.join(ROOT, 'essentiels.json'), 'utf8')); } catch { console.warn('⚠ essentiels.json absent ou illisible'); }
@@ -168,7 +164,8 @@ const site = programme.site;
 // Numéro de version de la feuille de style : force les navigateurs à recharger la nouvelle version
 const CSS_V = createHash('sha1').update(asset('site.css')).digest('hex').slice(0, 8);
 const THEME = `<script>\n${asset('theme.js')}</script>\n`;
-// Menu latéral et favoris : plan du site commun à toutes les pages
+// Menu latéral : plan du site commun à toutes les pages
+const MOD_COLORS = ['#1E7A4C', '#1C5FA8', '#7A4C9C', '#B3372C'];
 const NAV_DATA = {
   pages: [
     { href: 'index.html', t: 'Accueil', i: 'home' },
@@ -177,11 +174,11 @@ const NAV_DATA = {
   ],
   outils: [{ href: 'verification.html', t: 'Vérification des fiches', i: 'check' }],
   modules: programme.modules.map((mod) => ({
-    num: mod.num, titre: mod.titre,
+    num: mod.num, titre: mod.titre, c: MOD_COLORS[(mod.num - 1) % MOD_COLORS.length],
     themes: mod.themes.map((th) => ({
-      num: th.num, titre: th.titre,
+      num: th.num, titre: th.titre, total: th.nbChapitres || 0,
       fiches: fiches.filter((f) => f.mod === mod.num && f.th === th.num).sort((a, b) => a.ch - b.ch)
-        .map((f) => ({ href: `cours/${f.file}`, n: f.ch, t: f.court, c: f.color })),
+        .map((f) => ({ href: `cours/${f.file}`, n: f.ch, t: f.court })),
     })).filter((th) => th.fiches.length),
   })).filter((m) => m.themes.length),
 };

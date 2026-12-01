@@ -1,10 +1,9 @@
-// Menu latéral (toutes les pages et fiches du site) et favoris en haut à gauche.
+// Menu latéral (☰ en haut à gauche) : pages du site, fiches par module et thème,
+// et, dans une fiche, le plan de la fiche. Raccourcis fixes à côté du bouton : accueil, lexique, essentiels.
 // Le plan du site (window.HGG_NAV) est écrit dans chaque page par outils/build.mjs.
-// Les favoris sont mémorisés dans le navigateur ; une étoile à côté de chaque lien du menu les ajoute ou les retire.
 (function () {
   var NAV = window.HGG_NAV, BASE = window.HGG_BASE || '', HERE = window.HGG_HERE || '';
   if (!NAV) return;
-  var KEY = 'hgg-favs';
   var ICONS = {
     menu: '<path d="M4 6.5h16M4 12h16M4 17.5h16"/>',
     close: '<path d="M6 6l12 12M18 6 6 18"/>',
@@ -15,89 +14,92 @@
   };
   function svg(name) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[name] + '</svg>'; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-
-  // tous les liens du site, avec leur libellé et leur icône
-  var all = NAV.pages.concat(NAV.outils);
-  NAV.modules.forEach(function (m) { m.themes.forEach(function (th) { th.fiches.forEach(function (f) { all.push(f); }); }); });
-  function find(href) { for (var i = 0; i < all.length; i++) if (all[i].href === href) return all[i]; return null; }
-
-  function getFavs() {
-    try { var v = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(v)) return v.filter(find); } catch (e) {}
-    return NAV.pages.map(function (p) { return p.href; });
-  }
-  function setFavs(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} }
-  function isFav(href) { return getFavs().indexOf(href) >= 0; }
-  function toggleFav(href) {
-    var list = getFavs(), i = list.indexOf(href);
-    if (i >= 0) list.splice(i, 1); else list.push(href);
-    setFavs(list);
-    renderFavs();
-    markStars();
-  }
+  function txt(el) { return el.textContent.replace(/\s+/g, ' ').trim(); }
 
   var CSS =
+    // raccourcis de la barre du haut
     '.hgg-nav{display:inline-flex;align-items:center;gap:2px;flex:none;margin-right:8px;padding-right:8px;border-right:1px solid rgba(255,255,255,.18)}' +
     '.topbar .hgg-nav{position:sticky;left:0;z-index:3;background:#1C1C1A}' +
-    '.hgg-nav a,.hgg-nav button{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 7px;border:0!important;border-radius:7px;background:none;color:#fff!important;' +
-      'opacity:.85;cursor:pointer;text-decoration:none;font:600 13px/1 Inter,system-ui,sans-serif;white-space:nowrap}' +
+    '.hgg-nav a,.hgg-nav button{display:inline-flex;align-items:center;justify-content:center;width:32px;height:30px;padding:0;border:0!important;border-radius:7px;' +
+      'background:none;color:#fff!important;opacity:.85;cursor:pointer;text-decoration:none}' +
     '.hgg-nav a:hover,.hgg-nav button:hover{opacity:1;background:rgba(255,255,255,.16)!important}' +
     '.hgg-nav a.here{opacity:1;background:rgba(255,255,255,.12)}' +
     '.hgg-nav svg,.hgg-drawer svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}' +
-    '.hgg-favs{display:inline-flex;gap:2px}' +
-    '.hgg-favs .lbl{max-width:9em;overflow:hidden;text-overflow:ellipsis}' +
-    '.hgg-favs .page .lbl{display:none}' +
-    '.hgg-num{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:6px;font:700 11.5px/1 Inter,system-ui,sans-serif;color:#fff}' +
-    '@media (max-width:760px){.hgg-favs .lbl{display:none}.hgg-nav a,.hgg-nav button{padding:0 5px}}' +
-    '.hgg-veil{position:fixed;inset:0;z-index:10002;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s}' +
+    // panneau
+    '.hgg-veil{position:fixed;inset:0;z-index:10002;background:rgba(28,28,26,.45);opacity:0;pointer-events:none;transition:opacity .2s}' +
     '.hgg-veil.on{opacity:1;pointer-events:auto}' +
-    '.hgg-drawer{position:fixed;top:0;bottom:0;left:0;z-index:10003;width:min(330px,88vw);overflow-y:auto;background:#fff;color:#1C1C1A;' +
-      'box-shadow:4px 0 30px rgba(0,0,0,.25);transform:translateX(-105%);transition:transform .25s ease;font:14px/1.4 Inter,system-ui,sans-serif;' +
-      'padding:0 0 calc(24px + env(safe-area-inset-bottom,0px))}' +
+    '.hgg-drawer{position:fixed;top:0;bottom:0;left:0;z-index:10003;width:min(340px,88vw);display:flex;flex-direction:column;background:#FAF9F6;color:#1C1C1A;' +
+      'box-shadow:6px 0 32px rgba(0,0,0,.22);transform:translateX(-105%);transition:transform .25s ease;font:14px/1.45 Inter,system-ui,sans-serif}' +
     '.hgg-drawer.on{transform:none}' +
-    '.hgg-drawer .dh{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;background:#1C1C1A;color:#fff}' +
-    '.hgg-drawer .dh b{font:700 16px "Source Serif 4",Georgia,serif}' +
+    '.hgg-drawer .dh{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;padding:0 10px 0 18px;background:#1C1C1A;color:#fff}' +
+    '.hgg-drawer .dh b{font:700 17px/1.2 "Source Serif 4",Georgia,serif}' +
     '.hgg-drawer .dh b span{color:#F2C94C}' +
-    '.hgg-drawer .x{display:inline-flex;border:0;background:none;color:#fff;cursor:pointer;padding:4px;border-radius:6px}' +
-    '.hgg-drawer .x:hover{background:rgba(255,255,255,.16)}' +
-    '.hgg-drawer h4{margin:16px 16px 6px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#6B6456}' +
-    '.hgg-drawer h5{margin:10px 16px 2px;font-size:12.5px;font-weight:700;color:#3A362E}' +
-    '.hgg-drawer h5 small{display:block;font-weight:500;color:#6B6456;font-size:12px}' +
-    '.hgg-drawer .row{display:flex;align-items:center;margin:0 8px}' +
-    '.hgg-drawer .row a{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px;color:#1C1C1A;text-decoration:none}' +
-    '.hgg-drawer .row a:hover{background:#F1EFE9}' +
-    '.hgg-drawer .row a.here{background:#F1EFE9;font-weight:700}' +
-    '.hgg-drawer .row a span{overflow:hidden;text-overflow:ellipsis}' +
-    '.hgg-drawer .fav{flex:none;width:34px;height:34px;border:0;border-radius:8px;background:none;cursor:pointer;font-size:17px;color:#C9C3B4}' +
-    '.hgg-drawer .fav[aria-pressed=true]{color:#E0A800}' +
-    '.hgg-drawer .fav:hover{background:#F1EFE9}' +
-    '.hgg-drawer .hint{margin:4px 16px 0;font-size:12.5px;color:#6B6456}' +
-    '[data-theme=dark] .hgg-drawer{background:#1B1A18;color:#EDEBE6}' +
-    '[data-theme=dark] .hgg-drawer h4,[data-theme=dark] .hgg-drawer h5 small,[data-theme=dark] .hgg-drawer .hint{color:#A8A297}' +
-    '[data-theme=dark] .hgg-drawer h5{color:#D6D1C6}' +
-    '[data-theme=dark] .hgg-drawer .row a{color:#EDEBE6}' +
-    '[data-theme=dark] .hgg-drawer .row a:hover,[data-theme=dark] .hgg-drawer .row a.here,[data-theme=dark] .hgg-drawer .fav:hover{background:#2A2825}' +
+    '.hgg-drawer .x{display:inline-flex;border:0;background:none;color:#fff;cursor:pointer;padding:6px;border-radius:7px;opacity:.85}' +
+    '.hgg-drawer .x:hover{opacity:1;background:rgba(255,255,255,.16)}' +
+    '.hgg-drawer .db{flex:1;overflow-y:auto;padding:6px 0 calc(24px + env(safe-area-inset-bottom,0px))}' +
+    '.hgg-drawer .sec{padding:12px 14px 6px;border-bottom:1px solid #E4E0D8}' +
+    '.hgg-drawer .sec:last-child{border-bottom:0}' +
+    '.hgg-drawer .lab{margin:0 4px 6px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#8A8371}' +
+    '.hgg-drawer a{color:inherit;text-decoration:none}' +
+    '.hgg-drawer .pg{display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:8px;font-weight:600}' +
+    '.hgg-drawer .pg:hover,.hgg-drawer .fi:hover,.hgg-drawer .pt:hover{background:#F1EFE9}' +
+    '.hgg-drawer .here{background:#EFEDE7;box-shadow:inset 3px 0 0 #1C1C1A}' +
+    // modules et fiches, comme sur l'accueil
+    '.hgg-drawer .mh{display:flex;align-items:center;gap:8px;margin:2px 4px 4px}' +
+    '.hgg-drawer .mnum{color:#fff;font-weight:700;font-size:12.5px;padding:3px 9px;border-radius:6px}' +
+    '.hgg-drawer .mt{margin:0 4px 8px;font:600 15px/1.25 "Source Serif 4",Georgia,serif}' +
+    '.hgg-drawer .th{margin:10px 4px 4px;font-size:12px;font-weight:700}' +
+    '.hgg-drawer .th span{display:block;font-weight:500;color:#6B6456}' +
+    '.hgg-drawer .fi{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;padding:7px 10px;border-radius:8px}' +
+    '.hgg-drawer .fi b{font:700 12px/1 Inter,system-ui,sans-serif;color:#6B6456;font-variant-numeric:tabular-nums;min-width:2.6em}' +
+    '.hgg-drawer .fi span{font:600 15px/1.25 "Source Serif 4",Georgia,serif}' +
+    '.hgg-drawer .fi.here{box-shadow:inset 3px 0 0 var(--c)}' +
+    // plan de la fiche ouverte
+    '.hgg-drawer .pt{display:block;padding:5px 10px;border-radius:7px;font-size:13.5px;color:#3A362E}' +
+    '.hgg-drawer .pt.band{margin-top:6px;font-weight:700;color:#fff;border-radius:6px;padding:6px 10px}' +
+    '.hgg-drawer .pt.band:hover{filter:brightness(1.1)}' +
+    '.hgg-drawer .pt.idx{font-weight:600}' +
+    // nuit
+    '[data-theme=dark] .hgg-drawer{background:#141413;color:#EDEBE6}' +
+    '[data-theme=dark] .hgg-drawer .sec{border-color:#2E2C28}' +
+    '[data-theme=dark] .hgg-drawer .lab{color:#8A8371}' +
+    '[data-theme=dark] .hgg-drawer .th span,[data-theme=dark] .hgg-drawer .fi b{color:#A8A297}' +
+    '[data-theme=dark] .hgg-drawer .pt{color:#D6D1C6}' +
+    '[data-theme=dark] .hgg-drawer .pt.band{color:#fff}' +
+    '[data-theme=dark] .hgg-drawer .pg:hover,[data-theme=dark] .hgg-drawer .fi:hover,[data-theme=dark] .hgg-drawer .pt:hover,[data-theme=dark] .hgg-drawer .here{background:#232220}' +
+    '[data-theme=dark] .hgg-drawer .here{box-shadow:inset 3px 0 0 #EDEBE6}' +
+    '[data-theme=dark] .hgg-drawer .fi.here{box-shadow:inset 3px 0 0 var(--c)}' +
     '@media print{.hgg-nav,.hgg-drawer,.hgg-veil{display:none!important}}' +
     '@media (prefers-reduced-motion:reduce){.hgg-drawer,.hgg-veil{transition:none}}';
 
-  function label(item, withNum) {
-    if (item.i) return svg(item.i) + '<span class="lbl">' + esc(item.t) + '</span>';
-    return '<span class="hgg-num" style="background:' + item.c + '">' + item.n + '</span>' + (withNum ? '' : '') + '<span class="lbl">' + esc(item.t) + '</span>';
+  function link(href, cls, inner) {
+    var here = href === HERE;
+    return '<a class="' + cls + (here ? ' here' : '') + '" href="' + esc(BASE + href) + '"' + (here ? ' aria-current="page"' : '') + '>' + inner + '</a>';
   }
 
-  var favBox, drawer, veil, burger;
-  function renderFavs() {
-    favBox.innerHTML = getFavs().map(function (href) {
-      var it = find(href);
-      return '<a class="' + (it.i ? 'page' : 'fiche') + (href === HERE ? ' here' : '') + '" href="' + esc(BASE + href) + '" title="' + esc(it.t) + '">' + label(it) + '</a>';
-    }).join('');
+  // plan de la fiche ouverte : bandeaux de partie et sous-parties, tirés de la page
+  function plan() {
+    var page = document.querySelector('.page');
+    if (!page) return '';
+    var out = '';
+    page.querySelectorAll('.partband:not(.idxband), section[id] > h1, .hgg-keep > h1').forEach(function (el) {
+      if (el.classList.contains('partband')) {
+        var sec = el.closest('section') || el.nextElementSibling;
+        var id = sec && sec.id;
+        out += '<a class="pt band" style="background:' + getComputedStyle(el).backgroundColor + '" href="#' + esc(id || '') + '">' + esc(el.childNodes[0].textContent.trim()) + '</a>';
+      } else {
+        var s = el.closest('section');
+        if (s && /^lex-|^acteurs$|^chiffres$|^espaces$/.test(s.id)) return;
+        out += '<a class="pt" href="#' + esc(s.id) + '">' + esc(txt(el)) + '</a>';
+      }
+    });
+    var idx = [['#lex-notions', 'Lexique'], ['#acteurs', 'Acteurs'], ['#chiffres', 'Chiffres clés'], ['#espaces', 'Échelles & espaces']]
+      .filter(function (x) { return document.querySelector(x[0]); })
+      .map(function (x) { return '<a class="pt idx" href="' + x[0] + '">' + x[1] + '</a>'; }).join('');
+    return out ? '<div class="sec"><p class="lab">Dans cette fiche</p>' + out + idx + '</div>' : '';
   }
-  function row(it) {
-    return '<div class="row"><a href="' + esc(BASE + it.href) + '"' + (it.href === HERE ? ' class="here" aria-current="page"' : '') + '>' + label(it).replace('class="lbl"', '') + '</a>' +
-      '<button class="fav" type="button" data-href="' + esc(it.href) + '" title="Ajouter ou retirer des favoris" aria-label="Favori : ' + esc(it.t) + '">★</button></div>';
-  }
-  function markStars() {
-    drawer.querySelectorAll('.fav').forEach(function (b) { b.setAttribute('aria-pressed', isFav(b.getAttribute('data-href'))); });
-  }
+
+  var drawer, veil, burger;
   function open() { drawer.classList.add('on'); veil.classList.add('on'); burger.setAttribute('aria-expanded', 'true'); drawer.querySelector('.x').focus(); }
   function close() { drawer.classList.remove('on'); veil.classList.remove('on'); burger.setAttribute('aria-expanded', 'false'); }
 
@@ -108,37 +110,38 @@
     st.textContent = CSS;
     document.head.appendChild(st);
 
-    host.insertAdjacentHTML('afterbegin', '<span class="hgg-nav"><button class="hgg-burger" type="button" title="Menu" aria-label="Ouvrir le menu" aria-expanded="false">' + svg('menu') + '</button><span class="hgg-favs"></span></span>');
+    host.insertAdjacentHTML('afterbegin', '<span class="hgg-nav">' +
+      '<button class="hgg-burger" type="button" title="Menu" aria-label="Ouvrir le menu" aria-expanded="false">' + svg('menu') + '</button>' +
+      NAV.pages.map(function (p) { return '<a' + (p.href === HERE ? ' class="here"' : '') + ' href="' + esc(BASE + p.href) + '" title="' + esc(p.t) + '" aria-label="' + esc(p.t) + '">' + svg(p.i) + '</a>'; }).join('') +
+      '</span>');
     burger = host.querySelector('.hgg-burger');
-    favBox = host.querySelector('.hgg-favs');
-    renderFavs();
+
+    var html = '<div class="dh"><b>L\'HGG <span>en un peu plus de 2 min</span></b><button class="x" type="button" aria-label="Fermer le menu">' + svg('close') + '</button></div><div class="db">';
+    html += plan();
+    html += '<div class="sec">' + NAV.pages.map(function (p) { return link(p.href, 'pg', svg(p.i) + esc(p.t)); }).join('') + '</div>';
+    NAV.modules.forEach(function (m) {
+      html += '<div class="sec" style="--c:' + m.c + '"><div class="mh"><span class="mnum" style="background:' + m.c + '">Module ' + m.num + '</span></div><p class="mt">' + esc(m.titre) + '</p>';
+      m.themes.forEach(function (th) {
+        html += '<p class="th" style="color:' + m.c + '">Thème ' + th.num + '<span>' + esc(th.titre) + '</span></p>' +
+          th.fiches.map(function (f) { return link(f.href, 'fi', '<b>' + f.n + (th.total ? ' / ' + th.total : '') + '</b><span>' + esc(f.t) + '</span>'); }).join('');
+      });
+      html += '</div>';
+    });
+    html += '<div class="sec">' + NAV.outils.map(function (p) { return link(p.href, 'pg', svg(p.i) + esc(p.t)); }).join('') + '</div></div>';
 
     veil = document.createElement('div');
     veil.className = 'hgg-veil';
     drawer = document.createElement('aside');
     drawer.className = 'hgg-drawer';
     drawer.setAttribute('aria-label', 'Menu du site');
-    var html = '<div class="dh"><b>L\'HGG <span>en un peu plus de 2 min</span></b><button class="x" type="button" aria-label="Fermer le menu">' + svg('close') + '</button></div>' +
-      '<p class="hint">★ = afficher en favori en haut à gauche</p><h4>Le site</h4>' + NAV.pages.map(row).join('');
-    NAV.modules.forEach(function (m) {
-      html += '<h4>Module ' + m.num + '</h4>';
-      m.themes.forEach(function (th) {
-        html += '<h5>Thème ' + th.num + '<small>' + esc(th.titre) + '</small></h5>' + th.fiches.map(row).join('');
-      });
-    });
-    html += '<h4>Outils</h4>' + NAV.outils.map(row).join('');
     drawer.innerHTML = html;
     document.body.appendChild(veil);
     document.body.appendChild(drawer);
-    markStars();
 
     burger.addEventListener('click', function (e) { e.stopPropagation(); open(); });
     veil.addEventListener('click', close);
     drawer.querySelector('.x').addEventListener('click', close);
-    drawer.addEventListener('click', function (e) {
-      var b = e.target.closest('.fav');
-      if (b) toggleFav(b.getAttribute('data-href'));
-    });
+    drawer.addEventListener('click', function (e) { if (e.target.closest('a[href^="#"]')) close(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   });
 })();
