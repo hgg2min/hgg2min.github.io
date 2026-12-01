@@ -104,6 +104,10 @@
 #splash.game .sp-jet{top:0;left:0;width:150px;transform:none;transition:none}
 #splash.game .sp-goal{top:0;left:0;right:auto;width:92px;animation:none;transition:transform .05s}
 #splash.game .sp-goal.hit circle{stroke:#F2C94C}#splash.game .sp-goal.hit circle.c{fill:#F2C94C}
+.sp-flame{position:absolute;right:calc(100% - 6px);top:51%;height:16px;width:calc(var(--p,0) * 70px);transform:translateY(-50%);pointer-events:none;opacity:min(1,calc(var(--p,0) * 3))}
+.sp-flame i{position:absolute;inset:0;border-radius:60% 40% 40% 60% / 50%;background:radial-gradient(ellipse at 100% 50%,#FFF6C2 0%,#FFC83D 30%,#FF7A1A 60%,rgba(229,72,77,0) 100%);animation:flick .09s infinite alternate}
+.sp-flame i+i{inset:3px 0 3px 30%;background:radial-gradient(ellipse at 100% 50%,#fff 0%,#9FE3FF 45%,rgba(159,227,255,0) 100%);animation-duration:.07s}
+@keyframes flick{from{transform:scaleX(.82) scaleY(.9)}to{transform:scaleX(1.08) scaleY(1.06)}}
 .sp-bullet{position:absolute;left:0;top:0;width:22px;height:4px;margin:-2px 0 0 -11px;border-radius:2px;background:#FF5A4F;box-shadow:0 0 10px #FF5A4F}
 .sp-score{position:absolute;left:14px;top:12px;display:flex;align-items:center;gap:6px;font:700 13px Inter,system-ui,sans-serif;color:rgba(255,255,255,.75)}
 .sp-score i{width:14px;height:14px;border-radius:50%;border:2px solid #E5484D}
@@ -223,7 +227,12 @@
       sky.appendChild(score);
       const keys = {}, bullets = [];
       const KEY = { z: 'up', w: 'up', arrowup: 'up', s: 'down', arrowdown: 'down', q: 'left', a: 'left', arrowleft: 'left', d: 'right', arrowright: 'right' };
-      let px = 20, py = 0, vx = 0, vy = 0, hits = 0, t = 0, lastShot = 0, gx = 0, gy = 0, flash = 0;
+      let px = 20, py = 0, vx = 0, vy = 0, hits = 0, t = 0, lastShot = 0, gx = 0, gy = 0, flash = 0, face = 1, thrust = 0;
+      // flammes du réacteur, à l'arrière de l'avion (elles se retournent avec lui)
+      const fire_ = document.createElement('div');
+      fire_.className = 'sp-flame';
+      fire_.innerHTML = '<i></i><i></i>';
+      jet.appendChild(fire_);
       const NEED = 3;
       const draw = () => { score.innerHTML = Array.from({ length: NEED }, (_, i) => `<i class="${i < hits ? 'on' : ''}"></i>`).join('') + `<span>${hits}/${NEED}</span>`; };
       draw();
@@ -243,7 +252,7 @@
         const b = document.createElement('div');
         b.className = 'sp-bullet';
         sky.appendChild(b);
-        bullets.push({ el: b, x: px + jet.offsetWidth - 8, y: py + jet.offsetHeight * 0.52 });
+        bullets.push({ el: b, x: face > 0 ? px + jet.offsetWidth - 8 : px + 8, y: py + jet.offsetHeight * 0.52, v: 15 * face });
       }
       function hit() {
         hits++;
@@ -259,9 +268,14 @@
         const acc = 0.9;
         if (keys.up) vy -= acc; if (keys.down) vy += acc; if (keys.left) vx -= acc; if (keys.right) vx += acc;
         vx *= 0.9; vy *= 0.9;
+        if (keys.left && !keys.right) face = -1;          // l'avion se retourne dans le sens où il va
+        else if (keys.right && !keys.left) face = 1;
+        const goes = (face > 0 && keys.right) || (face < 0 && keys.left);
+        thrust += ((goes ? 1 : (keys.up || keys.down) ? 0.35 : 0) - thrust) * 0.2;
+        fire_.style.setProperty('--p', thrust.toFixed(3));
         px = Math.max(0, Math.min(W - jw, px + vx));
         py = Math.max(-jh * 0.2, Math.min(H - jh * 0.8, py + vy));
-        jet.style.transform = `translate(${px}px,${py}px) rotate(${Math.max(-14, Math.min(14, vy * 1.6))}deg)`;
+        jet.style.transform = `translate(${px}px,${py}px) scaleX(${face}) rotate(${Math.max(-14, Math.min(14, vy * 1.6)) * face}deg)`;
         // cible : se déplace dans la moitié droite, de plus en plus vite à chaque touche
         const sp_ = 1 + hits * 0.45;
         gx = W * 0.74 + Math.sin(t * 0.7 * sp_) * W * 0.17 - gs / 2;
@@ -273,13 +287,13 @@
         // balles
         for (let i = bullets.length - 1; i >= 0; i--) {
           const b = bullets[i];
-          b.x += 15;
+          b.x += b.v;
           b.el.style.transform = `translate(${b.x}px,${b.y}px)`;
           if (Math.hypot(b.x - cx, b.y - cy) < R * 0.9) { b.el.remove(); bullets.splice(i, 1); hit(); continue; }
-          if (b.x > W + 20) { b.el.remove(); bullets.splice(i, 1); }
+          if (b.x > W + 20 || b.x < -20) { b.el.remove(); bullets.splice(i, 1); }
         }
         // l'avion percute la cible
-        if (!done && Math.hypot(px + jw - 10 - cx, py + jh / 2 - cy) < R * 0.8 && flash === 0) hit();
+        if (!done && Math.hypot((face > 0 ? px + jw - 10 : px + 10) - cx, py + jh / 2 - cy) < R * 0.8 && flash === 0) hit();
         requestAnimationFrame(frame);
       }
       requestAnimationFrame(frame);
