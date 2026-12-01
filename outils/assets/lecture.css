@@ -42,6 +42,17 @@
   border:1px solid #E0A800!important;padding:4px 8px;border-radius:999px;text-decoration:none!important}
 .hgg-star:hover{background:#FFD84D}
 
+/* ---- par cœur : badge et cible ---- */
+.hgg-pc{display:inline-block;vertical-align:middle;margin-left:8px;font:700 12px/1 Inter,system-ui,sans-serif;color:#fff!important;background:#B3372C;
+  padding:4px 8px;border-radius:999px;text-decoration:none!important;border:0!important}
+.hgg-pc:hover{background:#8F2A21}
+.hgg-target{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:26px;height:26px;margin-left:6px;padding:0;
+  border:1.5px solid #D8D2C6;border-radius:50%;background:none;color:#B9B2A4;font:600 15px/1 Inter,system-ui,sans-serif;cursor:pointer;opacity:.55;transition:opacity .15s}
+.entry:hover .hgg-target,.hgg-target:focus-visible,.hgg-target[aria-pressed=true]{opacity:1}
+.hgg-target:hover{border-color:#B3372C;color:#B3372C}
+.hgg-target[aria-pressed=true]{border-color:#B3372C;background:#B3372C;color:#fff}
+html[data-theme=dark] .hgg-target{border-color:#3A3832;color:#8A8371}
+
 /* ---- fiche d'un nom ---- */
 a.autolink{cursor:pointer}
 #hgg-pop{position:fixed;z-index:10000;width:min(360px,calc(100vw - 24px));background:#fff;color:#1C1C1A;
@@ -65,14 +76,15 @@ a.autolink{cursor:pointer}
   #hgg-dock{left:12px;right:12px;bottom:12px;justify-content:space-between;padding:5px;font-size:12px}
   #hgg-dock a{padding:8px 9px}
   .topbar .hgg-nav{padding-left:6px}
-  .hgg-star{font-size:10.5px;padding:3px 6px;margin-left:5px}
+  .hgg-star,.hgg-pc{font-size:10.5px;padding:3px 6px;margin-left:5px}
+  .hgg-target{width:22px;height:22px;font-size:13px;opacity:.8}
   #hgg-pop{left:8px;right:8px;top:auto;bottom:8px;width:auto;font-size:13.5px;border-radius:14px;
     padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px))}
   #hgg-pop .n{font-size:17px}
 }
 
 @media (prefers-reduced-motion:reduce){.topbar a.hgg-bump{animation:none}}
-@media print{#hgg-dock,#hgg-pop,#hgg-prog,.hgg-cur,.hgg-star{display:none!important}}
+@media print{#hgg-dock,#hgg-pop,#hgg-prog,.hgg-cur,.hgg-star,.hgg-pc,.hgg-target{display:none!important}}
 
 /* ---- mode nuit (menu Paramètres) ---- */
 html[data-theme=dark]{color-scheme:dark;--cyan:#1E4E4A;--tag:#F0857A;--person:#5CC58F;--place:#E683BA;--gold:#E0BE5A;--bullet:#5B564C}

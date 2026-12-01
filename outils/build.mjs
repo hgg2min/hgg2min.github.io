@@ -116,6 +116,19 @@ for (const f of fiches) {
   f.essCount = f.ess.reduce((n, g) => n + g.items.length, 0);
 }
 
+// ---------- éléments à connaître par cœur (par-coeur.json) ----------
+let parCoeur = {};
+try { parCoeur = JSON.parse(fs.readFileSync(path.join(ROOT, 'par-coeur.json'), 'utf8')); } catch { console.warn('⚠ par-coeur.json absent ou illisible'); }
+for (const f of fiches) {
+  f.pc = (parCoeur[f.file] || []).filter((it) => {
+    if (f.entries[it.id]) return true;
+    console.warn(`⚠ Par cœur introuvable dans ${f.file} : ${it.id}`);
+    return false;
+  });
+  f.pcIds = {};
+  for (const it of f.pc) f.pcIds[it.id] = (f.pcIds[it.id] || 0) + 1;
+}
+
 // ---------- lexique général ----------
 const CATS = {
   notion: { label: 'Notion', pluriel: 'Notions' },
@@ -171,6 +184,7 @@ const NAV_DATA = {
     { href: 'index.html', t: 'Accueil', i: 'home' },
     { href: 'lexique.html', t: 'Lexique général', i: 'book' },
     { href: 'essentiel.html', t: 'Les essentiels', i: 'star' },
+    { href: 'revision.html', t: 'Réviser', i: 'target' },
   ],
   outils: [{ href: 'verification.html', t: 'Vérification des fiches', i: 'check' }],
   modules: programme.modules.map((mod) => ({
@@ -204,7 +218,7 @@ const dock = (f) => `
   ${HAS_PDF ? `<a class="dl" href="../telechargements/${pdfName(f.file)}" download title="Télécharger la fiche en PDF (prête à imprimer)">⬇ PDF</a>` : ''}
   <a class="dl" href="../telechargements/${f.file}" download title="Télécharger la fiche en HTML (interactive, s'ouvre dans le navigateur)">⬇ HTML</a>
 </nav>
-<script>window.HGG_ESS = ${JSON.stringify([...f.essIds])};</script>
+<script>window.HGG_ESS = ${JSON.stringify([...f.essIds])}; window.HGG_PC = ${JSON.stringify({ file: f.file, ids: f.pcIds })};</script>
 ${READ}`;
 for (const f of fiches) {
   const h = withPrint(f.html);
@@ -322,6 +336,16 @@ for (const f of [...fiches].sort((a, b) => a.mod - b.mod || a.th - b.th || a.ch 
 }
 fs.writeFileSync(path.join(OUT, 'essentiel.html'), tpl('essentiel.html', {
   TITRE: esc(site.titre), CONTENU: essHtml || '<p class="empty">Aucun essentiel pour l\'instant.</p>',
+}));
+
+// Espace révision : flashcards (répétition espacée façon Anki) et liste « par cœur »
+const ordered = [...fiches].sort((a, b) => a.mod - b.mod || a.th - b.th || a.ch - b.ch);
+fs.writeFileSync(path.join(OUT, 'revision.html'), tpl('revision.html', {
+  TITRE: esc(site.titre),
+  DATA: JSON.stringify({
+    fiches: ordered.map((f) => ({ file: f.file, t: f.court, n: f.ch, m: f.mod, th: f.th })),
+    cards: ordered.flatMap((f) => f.pc.map((it, i) => ({ id: `${f.file}#${i}`, f: f.file, a: it.id, type: it.type, q: it.q, r: it.r }))),
+  }).replace(/</g, '\\u003c'),
 }));
 
 // Page de vérification (pour l'auteur du site)

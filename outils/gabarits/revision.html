@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Réviser — {{TITRE}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.lhead{padding-block:clamp(24px,3vw,40px) 0;border-bottom:1px solid var(--line)}
+.lhead h1{font-size:clamp(32px,4vw,46px)}
+.lhead h1 span{color:#B3372C}
+.lhead p{color:var(--sub);margin:8px 0 16px;max-width:46em}
+.tabs{display:flex;gap:4px}
+.tabs a{font-weight:600;font-size:15px;text-decoration:none;padding:10px 14px;border-bottom:3px solid transparent;color:var(--sub)}
+.tabs a[aria-current=true]{color:var(--ink);border-bottom-color:#B3372C}
+main{padding-block:24px 40px}
+.pane[hidden]{display:none}
+/* choix du paquet */
+.decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.deck{border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:14px 16px;background:var(--card);cursor:pointer;text-align:left;font:inherit;color:inherit}
+.deck:hover{border-color:var(--ink)}
+.deck h3{font-size:18px;margin:0 0 8px}
+.cnt{display:flex;gap:14px;font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.cnt .n{color:#1C5FA8}.cnt .l{color:#B3372C}.cnt .r{color:#1E7A4C}
+.cnt small{display:block;font-size:11.5px;font-weight:500;color:var(--sub)}
+.note{font-size:13.5px;color:var(--sub);margin:14px 0 0}
+/* session */
+.study{max-width:720px;margin:0 auto}
+.sbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.flash{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:clamp(20px,4vw,36px);min-height:260px;display:flex;flex-direction:column;gap:14px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.flash .ty{align-self:flex-start;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#fff;padding:3px 9px;border-radius:999px}
+.ty.citation{background:#B3372C}.ty.definition{background:#1C5FA8}.ty.oeuvre{background:#7A4C9C}.ty.date{background:#C2410C}.ty.chiffre{background:#9C7A1E}.ty.perso{background:#1C1C1A}
+.flash .q{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(21px,3vw,27px);line-height:1.3;margin:0}
+.flash .r{border-top:2px dashed var(--line);padding-top:14px;font-size:17px;line-height:1.5;margin:0}
+.flash .src{font-size:13px;color:var(--sub)}
+.flash .src a{color:var(--sub)}
+.ans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.ans button,.show{font:600 15px Inter,system-ui,sans-serif;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:10px 6px;cursor:pointer}
+.ans button small{display:block;font-weight:500;font-size:12px;color:var(--sub);margin-bottom:2px}
+.ans .again{border-color:#B3372C}.ans .hard{border-color:#C2410C}.ans .good{border-color:#1E7A4C}.ans .easy{border-color:#1C5FA8}
+.ans button:hover,.show:hover{background:var(--bg2)}
+.show{width:100%;margin-top:14px;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.show:hover{opacity:.9;background:var(--ink)}
+.done{text-align:center;padding:40px 10px}
+.done h2{font-size:28px;margin-bottom:8px}
+.keys{font-size:12.5px;color:var(--sub);text-align:center;margin-top:10px}
+/* liste par cœur */
+.pcf{margin-top:26px}
+.pcf h2{font-size:22px;margin-bottom:4px}
+.pci{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.pci .ty{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#fff;padding:2px 8px;border-radius:999px;white-space:nowrap;margin-top:3px}
+.pci .q{font-weight:700}
+.pci .r{color:var(--sub);font-size:14.5px;margin-top:2px}
+.pci a.go{font-size:13px;white-space:nowrap;color:var(--sub)}
+.pci button{border:0;background:none;color:var(--sub);cursor:pointer;font-size:13px;text-decoration:underline}
+@media(max-width:600px){.ans{grid-template-columns:repeat(2,minmax(0,1fr))}.pci{grid-template-columns:minmax(0,1fr) auto}.pci .ty{grid-column:1/-1;justify-self:start}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html">L'HGG <span>en un peu plus de 2 min</span></a>
+  </div>
+</header>
+
+<div class="lhead"><div class="wrap">
+  <h1><span>◎</span> Réviser</h1>
+  <p>Les éléments à restituer mot pour mot en devoir, appris par répétition espacée (même méthode qu'Anki) : une carte réussie revient de plus en plus tard, une carte ratée revient tout de suite. Ta progression est enregistrée dans ce navigateur.</p>
+  <nav class="tabs"><a href="#flashcards" data-t="flashcards">Flashcards</a><a href="#par-coeur" data-t="par-coeur">À savoir par cœur</a></nav>
+</div></div>
+
+<main class="wrap">
+  <section class="pane" id="p-flashcards"></section>
+  <section class="pane" id="p-par-coeur"></section>
+</main>
+
+<footer class="wrap"><a href="index.html">← Retour à l'accueil</a></footer>
+
+<script id="data" type="application/json">{{DATA}}</script>
+<script>
+{
+  const DATA = JSON.parse(document.getElementById('data').textContent);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const TYPES = { citation: 'Citation', definition: 'Définition', oeuvre: 'Auteur & œuvre', date: 'Date', chiffre: 'Chiffre', perso: 'Ajouté par toi' };
+  const COLORS = ['#1E7A4C', '#1C5FA8', '#7A4C9C', '#B3372C'];
+  const fiche = Object.fromEntries(DATA.fiches.map((f) => [f.file, f]));
+  const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+  // toutes les cartes : sélection du site + éléments ajoutés avec la cible ◎ dans les fiches
+  function allCards() {
+    const perso = load('hgg-pc-perso', []).filter((p) => fiche[p.f]).map((p) => ({ id: 'p:' + p.k, f: p.f, a: p.a, type: 'perso', q: p.q, r: p.r, k: p.k }));
+    return DATA.cards.concat(perso);
+  }
+
+  // ---------- planificateur : réglages par défaut d'Anki (SM-2) ----------
+  const MIN = 60000, DAY = 86400000;
+  const CONF = { learn: [1, 10], relearn: [10], graduating: 1, easyIvl: 4, ease: 2.5, easyBonus: 1.3, hardIvl: 1.2, newPerDay: 20, learnAhead: 20 };
+  let SRS = load('hgg-srs', {});
+  const today = () => { const d = new Date(); if (d.getHours() < 4) d.setDate(d.getDate() - 1); return d.toISOString().slice(0, 10); };   // le jour Anki change à 4 h
+  const startOfToday = () => { const d = new Date(); if (d.getHours() < 4) d.setDate(d.getDate() - 1); d.setHours(4, 0, 0, 0); return d.getTime(); };
+  const st = (id) => SRS[id] || { s: 'new' };
+  function newDone() { const n = SRS._new || {}; return n.day === today() ? n.count : 0; }
+
+  // intervalle proposé pour chaque bouton (1 = à revoir, 2 = difficile, 3 = correct, 4 = facile), en minutes ou en jours
+  function next(c, btn, now) {
+    const steps = c.s === 'relearn' ? CONF.relearn : CONF.learn;
+    if (c.s === 'new' || c.s === 'learn' || c.s === 'relearn') {
+      const step = c.step || 0;
+      const toReview = (ivl) => ({ s: 'review', ivl, ease: c.ease || CONF.ease, due: startOfToday() + ivl * DAY, lapses: c.lapses || 0 });
+      if (btn === 1) return { ...c, s: c.s === 'new' ? 'learn' : c.s, step: 0, due: now + steps[0] * MIN, m: steps[0] };
+      if (btn === 2) { const m = step === 0 && steps.length > 1 ? (steps[0] + steps[1]) / 2 : steps[step] * 1.5; return { ...c, s: c.s === 'new' ? 'learn' : c.s, step, due: now + m * MIN, m }; }
+      if (btn === 3) {
+        if (step + 1 < steps.length) return { ...c, s: c.s === 'new' ? 'learn' : c.s, step: step + 1, due: now + steps[step + 1] * MIN, m: steps[step + 1] };
+        return toReview(c.s === 'relearn' ? Math.max(1, Math.round(c.ivl * 0)) || 1 : CONF.graduating);
+      }
+      return toReview(c.s === 'relearn' ? Math.max(1, (c.ivl || 1) + 1) : CONF.easyIvl);
+    }
+    // carte en révision
+    const late = Math.max(0, Math.floor((now - c.due) / DAY));
+    if (btn === 1) return { ...c, s: 'relearn', step: 0, ease: Math.max(1.3, c.ease - 0.2), lapses: (c.lapses || 0) + 1, ivl: c.ivl, due: now + CONF.relearn[0] * MIN, m: CONF.relearn[0] };
+    const hard = Math.max(c.ivl + 1, Math.round(c.ivl * CONF.hardIvl));
+    const good = Math.max(hard + 1, Math.round((c.ivl + late / 2) * c.ease));
+    const easy = Math.max(good + 1, Math.round((c.ivl + late) * c.ease * CONF.easyBonus));
+    const ivl = btn === 2 ? hard : btn === 3 ? good : easy;
+    const ease = btn === 2 ? Math.max(1.3, c.ease - 0.15) : btn === 4 ? c.ease + 0.15 : c.ease;
+    return { ...c, s: 'review', ivl, ease, due: startOfToday() + ivl * DAY };
+  }
+  const fmt = (r) => r.m !== undefined && r.s !== 'review' ? (r.m < 1 ? '< 1 min' : Math.round(r.m) + ' min') : (r.ivl < 30 ? r.ivl + ' j' : r.ivl < 365 ? (r.ivl / 30).toFixed(1).replace('.0', '').replace('.', ',') + ' mois' : (r.ivl / 365).toFixed(1).replace('.', ',') + ' an');
+
+  // file d'attente du jour pour un paquet (null = toutes les fiches)
+  function queue(deck) {
+    const now = Date.now(), end = startOfToday() + DAY;
+    const cards = allCards().filter((c) => !deck || c.f === deck);
+    const learn = [], review = [], fresh = [];
+    for (const c of cards) {
+      const s = st(c.id);
+      if (s.s === 'new') fresh.push(c);
+      else if (s.s === 'review') { if (s.due < end) review.push(c); }
+      else if (s.due <= now + CONF.learnAhead * MIN) learn.push(c);
+    }
+    learn.sort((a, b) => st(a.id).due - st(b.id).due);
+    const left = Math.max(0, CONF.newPerDay - newDone());
+    return { learn, review, fresh: fresh.slice(0, left), now };
+  }
+  function pick(q) {
+    const due = q.learn.filter((c) => st(c.id).due <= q.now);
+    if (due.length) return due[0];
+    if (q.review.length) return q.review[0];
+    if (q.fresh.length) return q.fresh[0];
+    return q.learn[0] || null;   // en avance de 20 minutes au plus, comme Anki
+  }
+
+  // ---------- flashcards ----------
+  const pane = document.getElementById('p-flashcards');
+  let deck = null, card = null, shown = false;
+  function decks() {
+    const rows = [{ f: null, t: 'Toutes les fiches', c: '#1C1C1A' }].concat(DATA.fiches.map((f) => ({ f: f.file, t: `${f.n}. ${f.t}`, c: COLORS[(f.m - 1) % 4] })));
+    pane.innerHTML = '<div class="decks">' + rows.map((d) => {
+      const q = queue(d.f);
+      const total = allCards().filter((c) => !d.f || c.f === d.f).length;
+      return `<button class="deck" type="button" data-f="${d.f || ''}" style="--c:${d.c}"><h3>${esc(d.t)}</h3><div class="cnt">` +
+        `<span class="n">${q.fresh.length}<small>nouvelles</small></span><span class="l">${q.learn.length}<small>en cours</small></span><span class="r">${q.review.length}<small>à revoir</small></span>` +
+        `<span>${total}<small>cartes</small></span></div></button>`;
+    }).join('') + '</div><p class="note">20 nouvelles cartes par jour au maximum, comme dans Anki. Ajoute tes propres cartes avec la cible ◎ à côté du titre de chaque carte, dans les fiches.</p>';
+  }
+  function study() {
+    const q = queue(deck);
+    card = pick(q);
+    shown = false;
+    const name = deck ? `${fiche[deck].n}. ${fiche[deck].t}` : 'Toutes les fiches';
+    const head = `<div class="sbar"><button class="btn" type="button" data-back>← Paquets</button><div class="cnt"><span class="n">${q.fresh.length}</span><span class="l">${q.learn.length}</span><span class="r">${q.review.length}</span></div></div>`;
+    if (!card) {
+      pane.innerHTML = '<div class="study">' + head + `<div class="flash done"><h2>Bravo, c'est fini pour aujourd'hui</h2><p>${esc(name)} : plus aucune carte à revoir pour le moment. Reviens demain, les cartes réapparaîtront au bon moment.</p></div></div>`;
+      return;
+    }
+    const f = fiche[card.f];
+    pane.innerHTML = '<div class="study">' + head +
+      `<div class="flash"><span class="ty ${card.type}">${TYPES[card.type]}</span><p class="q">${esc(card.q)}</p><div id="back"></div>` +
+      `<p class="src">${f.n}. ${esc(f.t)} · <a href="cours/${encodeURIComponent(card.f)}#${encodeURIComponent(card.a)}">voir la carte</a></p></div>` +
+      '<div id="act"><button class="show" type="button" data-show>Afficher la réponse</button></div><p class="keys">Clavier : espace = afficher, 1 à 4 = noter</p></div>';
+  }
+  function reveal() {
+    if (!card || shown) return;
+    shown = true;
+    const now = Date.now(), s = st(card.id);
+    document.getElementById('back').innerHTML = `<p class="r">${esc(card.r)}</p>`;
+    const labels = ['À revoir', 'Difficile', 'Correct', 'Facile'], cls = ['again', 'hard', 'good', 'easy'];
+    document.getElementById('act').innerHTML = '<div class="ans">' + [1, 2, 3, 4].map((b) => `<button class="${cls[b - 1]}" type="button" data-b="${b}"><small>${fmt(next(s, b, now))}</small>${labels[b - 1]}</button>`).join('') + '</div>';
+  }
+  function answer(b) {
+    if (!card || !shown) return;
+    const s = st(card.id);
+    if (s.s === 'new') SRS._new = { day: today(), count: newDone() + 1 };
+    const r = next(s, b, Date.now());
+    delete r.m;
+    SRS[card.id] = r;
+    save('hgg-srs', SRS);
+    study();
+  }
+  pane.addEventListener('click', (e) => {
+    const d = e.target.closest('.deck');
+    if (d) { deck = d.dataset.f || null; study(); return; }
+    if (e.target.closest('[data-back]')) { card = null; decks(); return; }
+    if (e.target.closest('[data-show]')) { reveal(); return; }
+    const b = e.target.closest('[data-b]');
+    if (b) answer(+b.dataset.b);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!card || document.getElementById('p-flashcards').hidden || e.target.closest('input,textarea')) return;
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); shown ? answer(3) : reveal(); }
+    else if (shown && '1234'.includes(e.key)) answer(+e.key);
+  });
+
+  // ---------- liste « par cœur » ----------
+  const list = document.getElementById('p-par-coeur');
+  function renderList() {
+    const cards = allCards();
+    list.innerHTML = DATA.fiches.map((f) => {
+      const cs = cards.filter((c) => c.f === f.file);
+      if (!cs.length) return '';
+      return `<div class="pcf"><h2>${f.n}. ${esc(f.t)}</h2>` + cs.map((c) =>
+        `<div class="pci"><span class="ty ${c.type}">${TYPES[c.type]}</span><div><div class="q">${esc(c.q)}</div><div class="r">${esc(c.r)}</div></div>` +
+        `<div>${c.k ? `<button type="button" data-del="${esc(c.k)}">retirer</button> · ` : ''}<a class="go" href="cours/${encodeURIComponent(c.f)}#${encodeURIComponent(c.a)}">carte →</a></div></div>`).join('') + '</div>';
+    }).join('') + '<p class="note">Pour ajouter un élément, appuie sur la cible ◎ à côté du titre d\'une carte ou d\'un encadré dans une fiche.</p>';
+  }
+  list.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-del]');
+    if (!b) return;
+    save('hgg-pc-perso', load('hgg-pc-perso', []).filter((p) => p.k !== b.dataset.del));
+    renderList();
+  });
+
+  // ---------- onglets ----------
+  function route() {
+    const t = location.hash === '#par-coeur' ? 'par-coeur' : 'flashcards';
+    document.querySelectorAll('.tabs a').forEach((a) => a.setAttribute('aria-current', a.dataset.t === t));
+    document.getElementById('p-flashcards').hidden = t !== 'flashcards';
+    document.getElementById('p-par-coeur').hidden = t !== 'par-coeur';
+    if (t === 'par-coeur') renderList(); else { card = null; decks(); }
+  }
+  window.addEventListener('hashchange', route);
+  route();
+}
+</script>
+</body>
+</html>

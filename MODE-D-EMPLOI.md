@@ -58,3 +58,9 @@ Pour corriger ou compléter l'une de ces fiches (par exemple avec tes notes manu
 
 - **☰ en haut à gauche** : ouvre le menu du site. Dans une fiche, il affiche d'abord le **plan de la fiche** (parties et sous-parties, lexique, index), puis les pages du site et toutes les fiches par module et thème.
 - À côté du ☰, trois raccourcis : accueil, lexique général, essentiels. La roue crantée (jour / nuit) est en haut à droite.
+
+## Réviser : par cœur et flashcards
+
+- **🎯 Par cœur** : badge rouge sur les cartes qui contiennent un élément à restituer mot pour mot (citation, définition, auteur + œuvre + date, date, chiffre). La sélection (15 par fiche) est dans **`par-coeur.json`** ; demande à Claude pour la modifier.
+- **Cible ◎** à côté du titre de chaque carte et encadré : un appui l'ajoute à **tes** éléments par cœur (enregistrés dans ton navigateur). Ils rejoignent la liste et les flashcards.
+- **Espace révision** (glissière avec l'avion sur l'accueil, ou ◎ dans la barre) : flashcards avec la répétition espacée d'Anki (À revoir / Difficile / Correct / Facile, 20 nouvelles cartes par jour) et l'onglet « À savoir par cœur ».

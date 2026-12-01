@@ -94,6 +94,47 @@
     target.insertAdjacentHTML('afterend', '<a class="hgg-star" href="' + esc(essUrl) + '" title="Un des essentiels du chapitre">★ Essentiel</a>');
   });
 
+  // ---------- par cœur : badges 🎯 et cibles pour ajouter ses propres éléments ----------
+  var PC = window.HGG_PC || { file: '', ids: {} };
+  var PERSO = 'hgg-pc-perso';
+  function perso() { try { return JSON.parse(localStorage.getItem(PERSO)) || []; } catch (e) { return []; } }
+  function savePerso(list) { try { localStorage.setItem(PERSO, JSON.stringify(list)); } catch (e) {} }
+  var revUrl = '../revision.html#par-coeur';
+  Object.keys(PC.ids).forEach(function (id) {
+    var term = document.querySelector('#' + CSS.escape(id) + ' > .term');
+    if (term) term.insertAdjacentHTML('afterend', '<a class="hgg-pc" href="' + revUrl + '" title="' + PC.ids[id] + ' élément(s) à connaître par cœur">🎯 Par cœur</a>');
+  });
+  // une cible sur chaque carte et chaque encadré : un appui l'ajoute à tes éléments « par cœur »
+  document.querySelectorAll('.entry > .term, .entry .sub > .term').forEach(function (term) {
+    var block = term.parentElement, card = term.closest('.entry');
+    var key = card.id + '|' + txt(term);
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'hgg-target';
+    b.title = 'Ajouter à mes éléments « par cœur »';
+    b.setAttribute('aria-label', 'Par cœur : ' + txt(term));
+    b.textContent = '◎';
+    function mark() { var on = perso().some(function (p) { return p.k === key; }); b.setAttribute('aria-pressed', on); b.textContent = on ? '◉' : '◎'; }
+    b.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var list = perso(), i = -1;
+      list.forEach(function (p, n) { if (p.k === key) i = n; });
+      if (i >= 0) list.splice(i, 1);
+      else {
+        var pts = [].map.call(block.querySelectorAll(':scope > .pts > li'), txt).join(' ; ');
+        // recto = l'en-tête (terme + date, auteur…), sans les points, encadrés ni badges
+        var head = block.cloneNode(true);
+        head.querySelectorAll('.pts, .sub, .hgg-target, .hgg-star, .hgg-pc').forEach(function (x) { x.remove(); });
+        list.push({ k: key, f: PC.file, a: card.id, q: txt(head), r: pts, d: Date.now() });
+      }
+      savePerso(list);
+      mark();
+    });
+    mark();
+    term.insertAdjacentElement('afterend', b);
+  });
+
   // ---------- barre du haut ----------
   // couleur de chaque lien : celle de sa partie, ou celle du code couleur pour le lexique et l'index
   var PART = { 'grp-I': '#1E7A4C', 'grp-II': '#1C5FA8', 'grp-III': '#B3372C', 'grp-IV': '#7A4C9C', 'grp-V': '#0F7A82', 'grp-idx': '#6B6456' };
