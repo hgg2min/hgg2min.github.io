@@ -212,9 +212,15 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
   const players = () => Array.from({ length: nPlayers }, (_, i) => ({ n: nPlayers === 1 ? 'Toi' : names[i], c: PCOL[i] }));
 
   // Déroulé commun d'une série : chaque joueur répond à tour de rôle (écran de passage entre deux joueurs), puis correction pour tous.
+  // La série en cours est sauvegardée après chaque réponse : en quittant la page (classement, article…)
+  // puis en revenant, on reprend à la question suivante.
+  const SAVE = (k) => 'hgg-placer-cours-' + k;
+  const sig = (k) => JSON.stringify([k, ch.value, k === 'carte' ? kind.value : '', nPlayers, names.slice(0, nPlayers)]);
   function Game(pane, opts) {
-    const G = { Q: opts.questions, i: 0, P: players(), turn: 0, ans: [], score: [], max: 0, err: [0, 0], log: [] };
+    const G = { Q: opts.questions, i: 0, P: players(), turn: 0, ans: [], score: [], max: 0, err: [0, 0], log: [], sig: sig(opts.kind) };
     G.P.forEach(() => G.score.push(0));
+    if (opts.resume) Object.assign(G, { i: opts.resume.i, score: opts.resume.score, max: opts.resume.max, err: opts.resume.err, log: opts.resume.log });
+    G.save = () => save(SAVE(opts.kind), { sig: G.sig, keys: G.Q.map(keyOf), i: G.i + 1, score: G.score, max: G.max, err: G.err, log: G.log, done: opts.kind === 'frise' ? done : [] });
     G.ask = () => {
       if (G.i >= G.Q.length) { finish(); return; }
       prog.textContent = `${G.i + 1} / ${G.Q.length}`;
@@ -242,6 +248,7 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
       ok.textContent = G.i + 1 < G.Q.length ? 'Suivant →' : 'Voir le résultat';
       ok.onclick = () => { G.i++; G.turn = 0; G.ans = []; G.ask(); };
       G.revealed = true;
+      G.save();
       // seul : on programme la prochaine révision de cet élément
       if (G.P.length === 1) {
         const q0 = G.Q[G.i], r0 = res.per[0];
@@ -255,6 +262,8 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
     };
     function finish() {
       prog.textContent = '';
+      G.finished = true;
+      try { localStorage.removeItem(SAVE(opts.kind)); } catch (e) {}
       const note = (k) => Math.round(G.score[k] / G.max * 40) / 2;
       if (G.P.length === 1) {
         const pct = G.score[0] / G.max * 100;
@@ -308,12 +317,23 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
   const snap = (v) => { const a = undec(v), L = level(); return L === 'y' ? a.y + 0.5 : L === 'm' ? dec(a.y, a.m) : dec(a.y, a.m, a.d); };
   const label = (v, L = level()) => { const a = undec(v); return L === 'y' ? String(a.y) : L === 'm' ? `${MOIS[a.m - 1]} ${a.y}` : `${a.d} ${MOIS[a.m - 1]} ${a.y}`; };
   const pos = (v) => (v - view[0]) / span() * 100;
-  function friseStart() {
+  // une série sauvegardée pour ces réglages ? on la reprend
+  function resumeOf(k, pool) {
+    const sv = load(SAVE(k), null);
+    if (!sv || sv.sig !== sig(k) || sv.i >= sv.keys.length) return null;
+    const byKey = Object.fromEntries(pool.map((q) => [keyOf(q), q]));
+    const Q = sv.keys.map((x) => byKey[x]);
+    return Q.every(Boolean) ? { ...sv, Q } : null;
+  }
+  const fresh = (k, start) => () => { try { localStorage.removeItem(SAVE(k)); } catch (e) {} start(true); };
+  function friseStart(force) {
     const pool = DATA.frise.filter(inCh);
     const ys = pool.map((x) => x.y);
     base = [Math.floor((Math.min(...ys) - 6) / 10) * 10, Math.ceil((Math.max(...ys) + 6) / 10) * 10];
-    done = [];
-    FG = Game(fp, { kind: 'frise', questions: pickSeries(pool.map((x) => ({ ...x, type: 'frise' }))), ask: friseAsk, reveal: friseReveal, restart: friseStart });
+    const typed = pool.map((x) => ({ ...x, type: 'frise' }));
+    const rs = !force && resumeOf('frise', typed);
+    done = rs ? rs.done || [] : [];
+    FG = Game(fp, { kind: 'frise', questions: rs ? rs.Q : pickSeries(typed), resume: rs, ask: friseAsk, reveal: friseReveal, restart: fresh('frise', friseStart) });
     FG.ask();
   }
   function axis() {
@@ -436,12 +456,13 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
     M.countries.map((c) => `<path class="c" data-id="${esc(c.id)}" d="${c.d}"/>` + (c.dot ? `<circle class="c dot" data-id="${esc(c.id)}" cx="${c.dot[0]}" cy="${c.dot[1]}" r="2.2"/>` : '')).join('') + '<g id="over"></g></svg>';
   let CG = null, pin = null, sel = new Set(), vb = [0, 0, W, H];
   const orgUnits = (o) => o.pays.map((p) => DATA.blocs[p] ? { n: p, ids: DATA.blocs[p] } : { n: NAME[p] || p, ids: [p] });
-  function carteStart() {
+  function carteStart(force) {
     const pts = DATA.points.filter(inCh).map((x) => ({ ...x, type: 'point' }));
     const orgs = DATA.orgs.filter(inCh).map((x) => ({ ...x, type: 'org' }));
     const pool = kind.value === 'points' ? pts : kind.value === 'orgs' ? orgs : pts.concat(orgs);
     if (!pool.length) { cp.innerHTML = '<p>Aucun élément de ce type pour ce chapitre : choisis un autre chapitre ou un autre type.</p>'; prog.textContent = ''; return; }
-    CG = Game(cp, { kind: 'carte', questions: pickSeries(pool), ask: carteAsk, reveal: carteReveal, restart: carteStart });
+    const rs = !force && resumeOf('carte', pool);
+    CG = Game(cp, { kind: 'carte', questions: rs ? rs.Q : pickSeries(pool), resume: rs, ask: carteAsk, reveal: carteReveal, restart: fresh('carte', carteStart) });
     CG.ask();
   }
   function carteAsk(q, player) {
@@ -626,7 +647,10 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
     fp.hidden = tab !== 'frise'; cp.hidden = tab !== 'carte'; bp.hidden = tab !== 'classement';
     kind.hidden = tab !== 'carte';
     document.getElementById('opts').hidden = pbox.hidden = tab === 'classement';
-    (tab === 'frise' ? friseStart : tab === 'carte' ? carteStart : board)();
+    const live = (g, k) => g && !g.finished && g.sig === sig(k);
+    if (tab === 'frise') { if (!live(FG, 'frise')) friseStart(); else prog.textContent = `${FG.i + 1} / ${FG.Q.length}`; }
+    else if (tab === 'carte') { if (!live(CG, 'carte')) carteStart(); else prog.textContent = `${CG.i + 1} / ${CG.Q.length}`; }
+    else board();
     showDue();
   }
   ch.addEventListener('change', route);
