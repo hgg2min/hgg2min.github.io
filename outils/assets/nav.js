@@ -15,6 +15,7 @@
     pen: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>',
     map: '<circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5.5" r="2"/><circle cx="19.5" cy="5.5" r="2"/><circle cx="4.5" cy="18.5" r="2"/><circle cx="19.5" cy="18.5" r="2"/><path d="M6 7l3.6 3M18 7l-3.6 3M6 17l3.6-3M18 17l-3.6-3"/>',
     tools: '<path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.6c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3V11"/><path d="M21.5 9v5"/>',
+    back: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
     gear: '<circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.7 7.7 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.7 7.7 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.7 7.7 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.7 7.7 0 0 0 2.6-1.5l2.4 1 2-3.4z"/>',
     check: '<path d="M5 12.5 10 17 19 7.5"/>'
   };
@@ -48,6 +49,15 @@
     '.hgg-drawer .seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18)}' +
     '[data-theme=dark] .hgg-drawer .sets{background:#1E1D1B;border-color:#2E2C28}' +
     '[data-theme=dark] .hgg-drawer .seg{background:#2A2825}[data-theme=dark] .hgg-drawer .seg button{color:#EDEBE6}[data-theme=dark] .hgg-drawer .seg button[aria-pressed=true]{background:#3A3833}' +
+    // flèche retour
+    '.hgg-back{display:inline-flex;align-items:center;gap:6px;flex:none;height:30px;padding:0 12px 0 8px;border-radius:999px;background:#F2C94C;color:#1C1C1A!important;' +
+      'font:700 13.5px Inter,system-ui,sans-serif;text-decoration:none;margin-right:4px}' +
+    '.hgg-back:hover{filter:brightness(1.08)}' +
+    '.hgg-back svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}' +
+    '@media(max-width:480px){.hgg-back{padding:0 7px}.hgg-back span{display:none}}' +
+    // téléphone, dans un outil : le nom de l'outil remplace le titre du site
+    '@media(max-width:640px){.top .wrap:has(.hgg-back) .logo{display:none}.top .wrap:has(.hgg-back) .hgg-crumb{display:inline-flex;border:0;padding-left:2px;font-size:15px}.top .wrap:has(.hgg-back) .hgg-crumb a,.top .wrap:has(.hgg-back) .hgg-crumb i{display:none}}' +
+    '@media print{.hgg-back{display:none!important}}' +
     // fil d'Ariane
     '.hgg-crumb{display:inline-flex;align-items:center;gap:8px;min-width:0;padding-left:12px;border-left:1px solid rgba(255,255,255,.18);font:500 14px Inter,system-ui,sans-serif;white-space:nowrap}' +
     '.hgg-crumb a{color:#fff;opacity:.75;text-decoration:none}.hgg-crumb a:hover{opacity:1;text-decoration:underline}' +
@@ -128,6 +138,10 @@
       NAV.pages.map(function (p) { return '<a' + (p.href === HERE || (p.href === 'reviser.html' && inRev) ? ' class="here"' : '') + ' href="' + esc(BASE + p.href) + '" title="' + esc(p.t) + '" aria-label="' + esc(p.t) + '">' + svg(p.i) + '</a>'; }).join('') +
       '</span>');
     burger = host.querySelector('.hgg-burger');
+
+    // flèche retour vers la page de choix des outils, dans chaque outil de révision
+    if (inRev) host.querySelector('.hgg-nav').insertAdjacentHTML('afterend',
+      '<a class="hgg-back" href="' + esc(BASE + 'reviser.html') + '" title="Retour aux outils de révision" aria-label="Retour aux outils de révision">' + svg('back') + '<span>Outils</span></a>');
 
     // fil d'Ariane : où suis-je ? (Outils de révision › Flashcards)
     var logo = host.querySelector('.logo');
