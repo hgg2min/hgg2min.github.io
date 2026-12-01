@@ -64,7 +64,7 @@
   <div class="sp-bar" id="sp-bar" role="slider" tabindex="0" aria-label="Glisser pour entrer sur le site" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
     <span id="sp-txt">Glisse pour entrer →</span><div class="sp-knob" id="sp-knob">✈</div>
   </div>
-  <p class="sp-hint">Fais glisser le curseur jusqu'au bout pour tirer sur la cible.</p>
+  <p class="sp-hint">Fais glisser le curseur jusqu'au bout, ou maintiens la barre espace, pour tirer sur la cible.</p>
 </div>
 <script>
 {
@@ -132,7 +132,12 @@
     const up = () => { if (!drag) return; drag = false; if (x > max() * 0.92) enter(); else { knob.style.transition = jet.style.transition = 'transform .35s'; set(0); setTimeout(() => (knob.style.transition = jet.style.transition = ''), 350); } };
     bar.addEventListener('pointerup', up);
     bar.addEventListener('pointercancel', up);
-    bar.addEventListener('keydown', (e) => { if (done) return; if (e.key === 'ArrowRight') { set(x + 40); fire(); if (x >= max() - 2) enter(); } if (e.key === 'Enter') enter(); });
+    // clavier : maintenir espace (ou →) fait avancer l'avion en tirant ; Entrée entre directement
+    addEventListener('keydown', (e) => {
+      if (done || sp.hidden) return;
+      if (e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); set(x + max() / 14); fire(); if (x >= max() - 2) enter(); }
+      else if (e.key === 'Enter') { e.preventDefault(); enter(); }
+    });
     addEventListener('resize', () => !done && set(x));
     bar.focus({ preventScroll: true });
   }

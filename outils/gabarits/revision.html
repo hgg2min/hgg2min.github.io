@@ -40,6 +40,8 @@ main{padding-block:24px 40px}
 .ans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
 .ans button,.show{font:600 15px Inter,system-ui,sans-serif;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:10px 6px;cursor:pointer}
 .ans button small{display:block;font-weight:500;font-size:12px;color:var(--sub);margin-bottom:2px}
+kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacity:.55}
+.show kbd{display:inline;margin:0 0 0 8px}
 .ans .again{border-color:#B3372C}.ans .hard{border-color:#C2410C}.ans .good{border-color:#1E7A4C}.ans .easy{border-color:#1C5FA8}
 .ans button:hover,.show:hover{background:var(--bg2)}
 .show{width:100%;margin-top:14px;background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -94,7 +96,8 @@ main{padding-block:24px 40px}
   // toutes les cartes : sélection du site + éléments ajoutés avec la cible ◎ dans les fiches
   function allCards() {
     const perso = load('hgg-pc-perso', []).filter((p) => fiche[p.f]).map((p) => ({ id: 'p:' + p.k, f: p.f, a: p.a, type: 'perso', q: p.q, r: p.r, k: p.k }));
-    return DATA.cards.concat(perso);
+    const off = load('hgg-pc-off', []);   // éléments de la sélection retirés avec la cible dans les fiches
+    return DATA.cards.filter((c) => off.indexOf(c.f + '#' + c.a) < 0).concat(perso);
   }
 
   // ---------- planificateur : réglages par défaut d'Anki (SM-2) ----------
@@ -182,7 +185,7 @@ main{padding-block:24px 40px}
     pane.innerHTML = '<div class="study">' + head +
       `<div class="flash"><span class="ty ${card.type}">${TYPES[card.type]}</span><p class="q">${esc(card.q)}</p><div id="back"></div>` +
       `<p class="src">${f.n}. ${esc(f.t)} · <a href="cours/${encodeURIComponent(card.f)}#${encodeURIComponent(card.a)}">voir la carte</a></p></div>` +
-      '<div id="act"><button class="show" type="button" data-show>Afficher la réponse</button></div><p class="keys">Clavier : espace = afficher, 1 à 4 = noter</p></div>';
+      '<div id="act"><button class="show" type="button" data-show>Afficher la réponse <kbd>espace</kbd></button></div><p class="keys">Clavier : espace pour retourner la carte ; ← Q à revoir · ↓ S difficile · → D correct · ↑ Z facile</p></div>';
   }
   function reveal() {
     if (!card || shown) return;
@@ -190,7 +193,8 @@ main{padding-block:24px 40px}
     const now = Date.now(), s = st(card.id);
     document.getElementById('back').innerHTML = `<p class="r">${esc(card.r)}</p>`;
     const labels = ['À revoir', 'Difficile', 'Correct', 'Facile'], cls = ['again', 'hard', 'good', 'easy'];
-    document.getElementById('act').innerHTML = '<div class="ans">' + [1, 2, 3, 4].map((b) => `<button class="${cls[b - 1]}" type="button" data-b="${b}"><small>${fmt(next(s, b, now))}</small>${labels[b - 1]}</button>`).join('') + '</div>';
+    const keys = ['← Q', '↓ S', '→ D', '↑ Z'];
+    document.getElementById('act').innerHTML = '<div class="ans">' + [1, 2, 3, 4].map((b) => `<button class="${cls[b - 1]}" type="button" data-b="${b}"><small>${fmt(next(s, b, now))}</small>${labels[b - 1]}<kbd>${keys[b - 1]}</kbd></button>`).join('') + '</div>';
   }
   function answer(b) {
     if (!card || !shown) return;
@@ -212,8 +216,10 @@ main{padding-block:24px 40px}
   });
   document.addEventListener('keydown', (e) => {
     if (!card || document.getElementById('p-flashcards').hidden || e.target.closest('input,textarea')) return;
+    const KEYS = { ArrowLeft: 1, q: 1, ArrowDown: 2, s: 2, ArrowRight: 3, d: 3, ArrowUp: 4, z: 4 };
+    const k = KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key];
     if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); shown ? answer(3) : reveal(); }
-    else if (shown && '1234'.includes(e.key)) answer(+e.key);
+    else if (k) { e.preventDefault(); shown ? answer(k) : reveal(); }
   });
 
   // ---------- liste « par cœur » ----------
