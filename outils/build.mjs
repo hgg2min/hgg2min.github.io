@@ -164,6 +164,7 @@ for (const f of fiches) {
 const lexique = [...lexMap.values()].sort((a, b) => norm(a.t).localeCompare(norm(b.t), 'fr'));
 
 // ---------- écriture ----------
+const ordered = [...fiches].sort((a, b) => a.mod - b.mod || a.th - b.th || a.ch - b.ch);
 fs.rmSync(OUT, { recursive: true, force: true });
 for (const d of ['cours', 'telechargements', 'assets']) fs.mkdirSync(path.join(OUT, d), { recursive: true });
 const ASSETS = path.join(ROOT, 'outils', 'assets');
@@ -180,8 +181,9 @@ const NAV_DATA = {
   pages: [
     { href: 'index.html', t: 'Accueil', i: 'home' },
     { href: 'lexique.html', t: 'Lexique général', i: 'book' },
-    { href: 'essentiel.html', t: "L'essentiel", i: 'star' },
-    { href: 'revision.html', t: 'Flashcards', i: 'target' },
+    { href: 'essentiel.html', t: "L'essentiel", i: 'target' },
+    { href: 'revision.html', t: 'Flashcards', i: 'cards' },
+    { href: 'exercices.html', t: 'Exercices', i: 'pen' },
     { href: 'carte-mentale.html', t: 'Cartes mentales', i: 'map' },
   ],
   outils: [{ href: 'verification.html', t: 'Vérification des fiches', i: 'check' }],
@@ -316,7 +318,7 @@ for (const f of [...fiches].sort((a, b) => a.mod - b.mod || a.th - b.th || a.ch 
       <div class="gh"><h3><span class="tag">${g.items.length}</span> ${g.label}</h3><button class="btn quiz" type="button" aria-pressed="false">Mode révision</button></div>
       <p class="score"></p>
       <ol class="elist">${g.items.map((e, k) => `
-        <li class="eit"><span class="en">${k + 1}</span><div class="eb">
+        <li class="eit" data-k="${f.file}#${e.id}"><span class="en">${k + 1}</span><div class="eb">
           <div class="et"><a href="cours/${f.file}#${e.id}">${esc(e.q)}</a>${e.loc ? `<span class="loc">${esc(e.loc)}</span>` : ''}</div>
           <div class="hide"><p class="ans">${esc(e.r)}</p>${e.w ? `<p class="why">${esc(e.w)}</p>` : ''}</div>
         </div></li>`).join('')}
@@ -337,7 +339,6 @@ fs.writeFileSync(path.join(OUT, 'essentiel.html'), tpl('essentiel.html', {
 }));
 
 // Espace révision : flashcards (répétition espacée façon Anki) sur l'essentiel de chaque chapitre
-const ordered = [...fiches].sort((a, b) => a.mod - b.mod || a.th - b.th || a.ch - b.ch);
 fs.writeFileSync(path.join(OUT, 'revision.html'), tpl('revision.html', {
   TITRE: esc(site.titre),
   DATA: JSON.stringify({
@@ -345,6 +346,33 @@ fs.writeFileSync(path.join(OUT, 'revision.html'), tpl('revision.html', {
     groups: Object.fromEntries(ESS_GROUPS.map((g) => [g.k, { t: g.label, c: g.c }])),
     // seuls les éléments à restituer mot pour mot deviennent des flashcards (pas les notions, acteurs et lieux, à comprendre)
     cards: ordered.flatMap((f) => f.ess.filter((g) => FLASH.includes(g.k)).flatMap((g) => g.items.map((it, i) => ({ id: `${f.file}#${g.k}#${i}`, f: f.file, a: it.id, type: g.k, q: it.q, r: it.r })))),
+  }).replace(/</g, '\\u003c'),
+}));
+
+// Exercices : page blanche (une carte du cours = un sujet) et défi du jour (QCM tirés des flashcards)
+// Pour chaque carte : son titre, sa partie, tout son texte et ses éléments repérés dans la fiche (dates, acteurs, lieux, chiffres, notions).
+const sujets = [];
+for (const f of ordered) {
+  for (const block of f.html.split('<div class="entry" id="').slice(1)) {
+    const id = block.slice(0, block.indexOf('"'));
+    const body = block.slice(0, block.search(/<div class="divider">|<\/section>|<div class="entry"/) >>> 0 || undefined);
+    const grab = (cls) => [...new Set([...body.matchAll(new RegExp(`<span class="${cls}">([\\s\\S]*?)<\\/span>`, 'g'))].map((m) => text(m[1])).filter((t) => t.length > 1))];
+    const en = f.entries[id];
+    if (!en) continue;
+    const k = { date: grab('date'), person: grab('person'), place: grab('place'), chiffre: grab('chiffre'), term: grab('term').slice(1) };
+    const nb = Object.values(k).reduce((n, v) => n + v.length, 0);
+    if (nb < 3) continue;   // trop peu d'éléments pour être un bon sujet
+    const lx = f.lex.find((l) => l.ancre === id);
+    sujets.push({ f: f.file, a: id, t: en.titre, loc: lx ? lx.loc : '', txt: text(body.replace(/^[^>]*>/, '')).slice(0, 1600), k });
+  }
+}
+fs.writeFileSync(path.join(OUT, 'exercices.html'), tpl('exercices.html', {
+  TITRE: esc(site.titre),
+  DATA: JSON.stringify({
+    fiches: ordered.map((f) => ({ file: f.file, t: f.court, n: f.ch })),
+    groups: Object.fromEntries(ESS_GROUPS.map((g) => [g.k, { t: g.label, c: g.c }])),
+    cards: ordered.flatMap((f) => f.ess.filter((g) => FLASH.includes(g.k)).flatMap((g) => g.items.map((it, i) => ({ id: `${f.file}#${g.k}#${i}`, f: f.file, a: it.id, type: g.k, q: it.q, r: it.r })))),
+    sujets,
   }).replace(/</g, '\\u003c'),
 }));
 

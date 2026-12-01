@@ -73,3 +73,9 @@ Pour corriger ou compléter l'une de ces fiches (par exemple avec tes notes manu
 
 - Page **Cartes mentales** (menu ☰ ou icône de la barre du haut) : cherche une notion, un acteur, un lieu ou un chiffre dans toutes les fiches, clique pour l'ajouter, fais glisser les bulles, relie-les (bouton « Relier »), ajoute des bulles libres, affiche ou masque les définitions, puis **Imprimer** (une page A4 paysage, la carte recadrée).
 - Plusieurs cartes possibles ; elles sont enregistrées dans ton navigateur et suivent ton compte si tu es connecté.
+
+## Exercices
+Page **Exercices** (icône crayon dans la barre du haut) :
+- **Page blanche** : choisis un chapitre et un sujet (ou 🎲 Au hasard), lance le chrono, écris tout ce que tu sais puis clique sur **Corriger**. Chaque carte du cours devient un sujet. La correction est automatique : elle cherche dans ta réponse les dates, acteurs, lieux, chiffres et notions de la carte, et vérifie que ton vocabulaire est bien celui du sujet (cohérence). Elle donne une note sur 20 et écrit **en rouge les éléments manquants**. Elle ne juge pas la qualité du raisonnement.
+- **Défi du jour** : 10 questions à choix multiple tirées des flashcards, les mêmes pour tout le monde le même jour. Le score du premier essai est gardé, avec la série de jours d'affilée (synchronisée si tu es connecté).
+Les sujets se mettent à jour tout seuls quand tu ajoutes ou modifies une fiche.

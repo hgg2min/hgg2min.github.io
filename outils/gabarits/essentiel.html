@@ -70,9 +70,10 @@
 
 <script>
 {
-  // tes ajouts personnels (cible ◎ dans les fiches) apparaissent à la fin de chaque chapitre
-  let perso = [];
-  try { perso = JSON.parse(localStorage.getItem('hgg-pc-perso')) || []; } catch (e) {}
+  // la cible ◎ des fiches commande cette page : éléments retirés masqués, ajouts personnels à la fin de chaque chapitre
+  let perso = [], off = [];
+  try { perso = JSON.parse(localStorage.getItem('hgg-pc-perso')) || []; off = JSON.parse(localStorage.getItem('hgg-pc-off')) || []; } catch (e) {}
+  document.querySelectorAll('.eit[data-k]').forEach((li) => { if (off.includes(li.dataset.k)) li.remove(); });
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   document.querySelectorAll('.ess[data-file]').forEach((sec) => {
     const mine = perso.filter((p) => p.f === sec.dataset.file);
