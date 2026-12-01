@@ -99,6 +99,18 @@
 .sp-boom{position:fixed;z-index:30001;pointer-events:none;border-radius:50%}
 .sp-wave{position:fixed;z-index:30001;pointer-events:none;border-radius:50%;border:6px solid #FF5A4F;width:20px;height:20px;transform:translate(-50%,-50%)}
 @media (prefers-reduced-motion:reduce){.sp-goal{animation:none}.sp-trace{display:none}}
+/* mini-jeu (ordinateur) */
+#splash.game .sp-sky{height:clamp(260px,44vh,480px);border-radius:20px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);overflow:hidden}
+#splash.game .sp-jet{top:0;left:0;width:150px;transform:none;transition:none}
+#splash.game .sp-goal{top:0;left:0;right:auto;width:92px;animation:none;transition:transform .05s}
+#splash.game .sp-goal.hit circle{stroke:#F2C94C}#splash.game .sp-goal.hit circle.c{fill:#F2C94C}
+.sp-bullet{position:absolute;left:0;top:0;width:22px;height:4px;margin:-2px 0 0 -11px;border-radius:2px;background:#FF5A4F;box-shadow:0 0 10px #FF5A4F}
+.sp-score{position:absolute;left:14px;top:12px;display:flex;align-items:center;gap:6px;font:700 13px Inter,system-ui,sans-serif;color:rgba(255,255,255,.75)}
+.sp-score i{width:14px;height:14px;border-radius:50%;border:2px solid #E5484D}
+.sp-score i.on{background:#E5484D}
+.sp-score span{margin-left:4px}
+#splash.game .sp-hint{margin:0;font-size:15px;opacity:.85}
+.sp-hint kbd{display:inline-block;min-width:26px;padding:2px 7px;margin:0 1px;border-radius:6px;border:1px solid rgba(255,255,255,.35);border-bottom-width:3px;font:700 13px Inter,system-ui,sans-serif;text-align:center;color:#fff}
 </style>
 </head>
 <body>
@@ -132,6 +144,8 @@
     const bar = document.getElementById('sp-bar'), knob = document.getElementById('sp-knob'), txt = document.getElementById('sp-txt');
     const jet = document.getElementById('sp-jet'), sky = document.getElementById('sp-sky'), goal = document.getElementById('sp-goal');
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // ordinateur (clavier + souris) : mini-jeu obligatoire ; téléphone et tablette : glissière
+    const game = matchMedia('(hover: hover) and (pointer: fine)').matches && innerWidth >= 900;
     let x = 0, start = 0, drag = false, done = false, last = 0;
     const max = () => bar.clientWidth - knob.offsetWidth - 12;
     const fly = () => sky.clientWidth - goal.offsetWidth - jet.offsetWidth * 0.75;
@@ -156,7 +170,7 @@
     }
     function enter() {
       done = true;
-      set(max());
+      if (!game) set(max());
       try { sessionStorage.setItem('hgg-in', '1'); } catch (e) {}
       const r = goal.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
       if (!calm) {
@@ -182,19 +196,94 @@
         setTimeout(() => { sp.hidden = true; document.documentElement.style.overflow = ''; }, calm ? 0 : 700);
       }, calm ? 0 : 550);
     }
-    bar.addEventListener('pointerdown', (e) => { if (done) return; drag = true; start = e.clientX - x; bar.setPointerCapture(e.pointerId); });
-    bar.addEventListener('pointermove', (e) => { if (!drag) return; const o = x; set(e.clientX - start); if (x > o) fire(); if (x >= max() - 2) { drag = false; enter(); } });
-    const up = () => { if (!drag) return; drag = false; if (x > max() * 0.92) enter(); else { knob.style.transition = jet.style.transition = 'transform .35s'; set(0); setTimeout(() => (knob.style.transition = jet.style.transition = ''), 350); } };
-    bar.addEventListener('pointerup', up);
-    bar.addEventListener('pointercancel', up);
-    // clavier : maintenir espace (ou →) fait avancer l'avion en tirant ; Entrée entre directement
-    addEventListener('keydown', (e) => {
-      if (done || sp.hidden) return;
-      if (e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); set(x + max() / 14); fire(); if (x >= max() - 2) enter(); }
-      else if (e.key === 'Enter') { e.preventDefault(); enter(); }
-    });
-    addEventListener('resize', () => !done && set(x));
-    bar.focus({ preventScroll: true });
+    if (game) playGame();
+    else {
+      bar.addEventListener('pointerdown', (e) => { if (done) return; drag = true; start = e.clientX - x; bar.setPointerCapture(e.pointerId); });
+      bar.addEventListener('pointermove', (e) => { if (!drag) return; const o = x; set(e.clientX - start); if (x > o) fire(); if (x >= max() - 2) { drag = false; enter(); } });
+      const up = () => { if (!drag) return; drag = false; if (x > max() * 0.92) enter(); else { knob.style.transition = jet.style.transition = 'transform .35s'; set(0); setTimeout(() => (knob.style.transition = jet.style.transition = ''), 350); } };
+      bar.addEventListener('pointerup', up);
+      bar.addEventListener('pointercancel', up);
+      // clavier : maintenir espace (ou →) fait avancer l'avion en tirant ; Entrée entre directement
+      addEventListener('keydown', (e) => {
+        if (done || sp.hidden) return;
+        if (e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); set(x + max() / 14); fire(); if (x >= max() - 2) enter(); }
+        else if (e.key === 'Enter') { e.preventDefault(); enter(); }
+      });
+      addEventListener('resize', () => !done && set(x));
+      bar.focus({ preventScroll: true });
+    }
+
+    // ---------- mini-jeu : piloter l'avion (Z Q S D ou flèches), tirer (espace), toucher 3 fois la cible ----------
+    function playGame() {
+      sp.classList.add('game');
+      bar.hidden = true;
+      document.querySelector('.sp-hint').innerHTML = 'Pilote avec <kbd>Z</kbd> <kbd>Q</kbd> <kbd>S</kbd> <kbd>D</kbd> (ou les flèches), tire avec <kbd>Espace</kbd> : touche 3 fois la cible pour entrer.';
+      const score = document.createElement('div');
+      score.className = 'sp-score';
+      sky.appendChild(score);
+      const keys = {}, bullets = [];
+      const KEY = { z: 'up', w: 'up', arrowup: 'up', s: 'down', arrowdown: 'down', q: 'left', a: 'left', arrowleft: 'left', d: 'right', arrowright: 'right' };
+      let px = 20, py = 0, vx = 0, vy = 0, hits = 0, t = 0, lastShot = 0, gx = 0, gy = 0, flash = 0;
+      const NEED = 3;
+      const draw = () => { score.innerHTML = Array.from({ length: NEED }, (_, i) => `<i class="${i < hits ? 'on' : ''}"></i>`).join('') + `<span>${hits}/${NEED}</span>`; };
+      draw();
+      py = sky.clientHeight / 2 - jet.offsetHeight / 2;
+      addEventListener('keydown', (e) => {
+        if (done) return;
+        const k = KEY[e.key.toLowerCase()];
+        if (k) { keys[k] = true; e.preventDefault(); }
+        if (e.key === ' ') { e.preventDefault(); shoot(); }
+      });
+      addEventListener('keyup', (e) => { const k = KEY[e.key.toLowerCase()]; if (k) keys[k] = false; });
+      addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
+      function shoot() {
+        const now = performance.now();
+        if (now - lastShot < 160) return;
+        lastShot = now;
+        const b = document.createElement('div');
+        b.className = 'sp-bullet';
+        sky.appendChild(b);
+        bullets.push({ el: b, x: px + jet.offsetWidth - 8, y: py + jet.offsetHeight * 0.52 });
+      }
+      function hit() {
+        hits++;
+        draw();
+        flash = 1;
+        if (hits >= NEED) enter();
+      }
+      function frame() {
+        if (done) { bullets.forEach((b) => b.el.remove()); return; }
+        const W = sky.clientWidth, H = sky.clientHeight, jw = jet.offsetWidth, jh = jet.offsetHeight, gs = goal.offsetWidth;
+        t += 1 / 60;
+        // avion : accélération, frottement, bords
+        const acc = 0.9;
+        if (keys.up) vy -= acc; if (keys.down) vy += acc; if (keys.left) vx -= acc; if (keys.right) vx += acc;
+        vx *= 0.9; vy *= 0.9;
+        px = Math.max(0, Math.min(W - jw, px + vx));
+        py = Math.max(-jh * 0.2, Math.min(H - jh * 0.8, py + vy));
+        jet.style.transform = `translate(${px}px,${py}px) rotate(${Math.max(-14, Math.min(14, vy * 1.6))}deg)`;
+        // cible : se déplace dans la moitié droite, de plus en plus vite à chaque touche
+        const sp_ = 1 + hits * 0.45;
+        gx = W * 0.74 + Math.sin(t * 0.7 * sp_) * W * 0.17 - gs / 2;
+        gy = H / 2 + Math.sin(t * 1.15 * sp_ + 1) * (H / 2 - gs / 2 - 6) - gs / 2;
+        goal.style.transform = `translate(${gx}px,${gy}px) scale(${1 + flash * 0.25})`;
+        goal.classList.toggle('hit', flash > 0.4);
+        flash = Math.max(0, flash - 0.06);
+        const cx = gx + gs / 2, cy = gy + gs / 2, R = gs / 2;
+        // balles
+        for (let i = bullets.length - 1; i >= 0; i--) {
+          const b = bullets[i];
+          b.x += 15;
+          b.el.style.transform = `translate(${b.x}px,${b.y}px)`;
+          if (Math.hypot(b.x - cx, b.y - cy) < R * 0.9) { b.el.remove(); bullets.splice(i, 1); hit(); continue; }
+          if (b.x > W + 20) { b.el.remove(); bullets.splice(i, 1); }
+        }
+        // l'avion percute la cible
+        if (!done && Math.hypot(px + jw - 10 - cx, py + jh / 2 - cy) < R * 0.8 && flash === 0) hit();
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
   }
 }
 </script>

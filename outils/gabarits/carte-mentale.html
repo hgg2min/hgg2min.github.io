@@ -15,7 +15,8 @@ body{display:flex;flex-direction:column;overflow:hidden}
 /* panneau de recherche */
 .side{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line);background:var(--bg2)}
 .side .hd{padding:14px 14px 8px}
-.side h1{font-size:23px;margin:0 0 8px}
+.side h1{font-size:23px;margin:0}
+.ttl{display:flex;align-items:center;gap:10px;margin:0 0 10px}
 .side input{width:100%;font:16px Inter,system-ui,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 .side input:focus{outline:none;border-color:var(--ink)}
 .side .help{margin:6px 2px 0;font-size:12.5px;color:var(--sub)}
@@ -73,6 +74,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
   .side{border-right:0;border-bottom:1px solid var(--line)}
   .side .hd{padding:10px 12px 6px}
   .side h1,.side .help{display:none}
+  .side .hd{display:flex;align-items:center;gap:8px}.side .ttl{margin:0}.side .hd input{flex:1;min-width:0}
   .res{max-height:26vh;display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:0 12px 10px}
   .res .hit{flex:none;width:180px;margin:0}
   .res p{flex:none}
@@ -106,7 +108,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
 <div class="app">
   <aside class="side">
     <div class="hd">
-      <h1>Cartes mentales</h1>
+      <div class="ttl"><span class="hgg-back-slot"></span><h1>Cartes mentales</h1></div>
       <label for="q" hidden>Chercher</label>
       <input id="q" type="search" placeholder="Chercher : Yalta, containment, Keynes…" autocomplete="off">
       <p class="help">Clique sur un résultat pour l'ajouter à ta carte.</p>

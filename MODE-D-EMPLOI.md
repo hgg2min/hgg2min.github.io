@@ -90,3 +90,9 @@ Du début de la prépa (1re année) jusqu'au concours (2e année), une grille pa
 
 ## Accueil sur téléphone
 Sur téléphone, l'accueil va droit au but (l'explication est sur l'écran de l'avion) : le **dictionnaire de poche** (recherche dans le lexique), les outils de révision, le calendrier, l'avancement du programme, puis tous les chapitres.
+
+## Écran d'entrée
+- **Sur ordinateur** : mini-jeu obligatoire. Pilote l'avion avec **Z Q S D** (ou W A S D, ou les flèches), tire avec **Espace** et touche **3 fois** la cible, qui accélère à chaque touche. Pas d'accès au site sans réussir.
+- **Sur téléphone et tablette** : glisse le curseur jusqu'au bout.
+L'écran n'apparaît qu'une fois par visite (jusqu'à la fermeture de l'onglet).
+

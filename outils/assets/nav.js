@@ -56,7 +56,7 @@
     '.hgg-back svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}' +
     '[data-theme=dark] .hgg-back{background:#EDEBE6;color:#141413}' +
     '@media(min-width:1100px){.hgg-back{position:fixed;left:max(14px,env(safe-area-inset-left,0px));top:64px;margin:0;width:38px;height:38px}}' +
-    '@media print{.hgg-back{display:none!important}}' +
+    '.hgg-back.in-slot{position:static!important;margin:0!important;width:34px!important;height:34px!important}' +
     '@media print{.hgg-back{display:none!important}}' +
     // fil d'Ariane
     '.hgg-crumb{display:inline-flex;align-items:center;gap:8px;min-width:0;padding-left:12px;border-left:1px solid rgba(255,255,255,.18);font:500 14px Inter,system-ui,sans-serif;white-space:nowrap}' +
@@ -148,7 +148,9 @@
       back.setAttribute('aria-label', "Retour à l'accueil");
       back.innerHTML = svg('back');
       var barEl = host.closest('.topbar, .top') || host;
-      barEl.insertAdjacentElement('afterend', back);   // petit écran : dans la page, juste sous la barre ; grand écran : flottante
+      var slot = document.querySelector('.hgg-back-slot');   // une page peut lui réserver une place (carte mentale : rien en dessous)
+      if (slot) { back.classList.add('in-slot'); slot.appendChild(back); }
+      else barEl.insertAdjacentElement('afterend', back);   // petit écran : dans la page, juste sous la barre ; grand écran : flottante
       var placeBack = function () { back.style.top = getComputedStyle(back).position === 'fixed' ? Math.max(0, barEl.getBoundingClientRect().bottom) + 12 + 'px' : ''; };
       placeBack();
       window.addEventListener('resize', placeBack);
