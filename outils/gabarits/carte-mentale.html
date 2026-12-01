@@ -10,67 +10,86 @@
 <link rel="stylesheet" href="assets/site.css">
 <style>
 html,body{height:100%}
-body{display:flex;flex-direction:column}
-.app{flex:1;min-height:0;display:grid;grid-template-columns:300px minmax(0,1fr);border-top:1px solid var(--line)}
+body{display:flex;flex-direction:column;overflow:hidden}
+.app{flex:1;min-height:0;display:grid;grid-template-columns:290px minmax(0,1fr)}
 /* panneau de recherche */
 .side{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line);background:var(--bg2)}
-.side .hd{padding:14px 14px 10px}
-.side h1{font-size:24px;margin:0 0 4px}
-.side p{margin:0 0 10px;font-size:13px;color:var(--sub)}
+.side .hd{padding:14px 14px 8px}
+.side h1{font-size:23px;margin:0 0 8px}
 .side input{width:100%;font:16px Inter,system-ui,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 .side input:focus{outline:none;border-color:var(--ink)}
-.res{flex:1;overflow-y:auto;padding:0 10px 14px}
-.hit{display:block;width:100%;text-align:left;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:9px;background:var(--card);color:var(--ink);padding:8px 10px;margin:6px 0;cursor:pointer;font:inherit}
+.side .help{margin:6px 2px 0;font-size:12.5px;color:var(--sub)}
+.res{flex:1;overflow-y:auto;padding:2px 10px 14px;overscroll-behavior:contain}
+.hit{display:block;width:100%;text-align:left;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:9px;background:var(--card);color:var(--ink);padding:7px 10px;margin:6px 0;cursor:pointer;font:inherit}
 .hit:hover{border-color:var(--ink);border-left-color:var(--c)}
 .hit b{display:block;font-size:14px}
 .hit small{display:block;font-size:12px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hit.added{opacity:.5}
+.hit.added{opacity:.45}
+.hit.added b::after{content:" ✓";color:#1E7A4C}
 /* barre d'outils */
 .main{display:flex;flex-direction:column;min-width:0;min-height:0}
-.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--bg)}
-.tools select,.tools input{font:600 14px Inter,system-ui,sans-serif;padding:7px 9px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-width:0}
-.tools input{width:13em}
-.tools .btn{padding:7px 11px;font-size:13.5px}
-.tools .btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tools .sp{flex:1}
-.hint{font-size:12.5px;color:var(--sub);padding:6px 12px;border-bottom:1px solid var(--line);background:var(--bg)}
+.tools{display:flex;gap:6px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--bg);overflow-x:auto;scrollbar-width:none}
+.tools::-webkit-scrollbar{display:none}
+.tools>*{flex:none}
+.tools select{font:600 14px Inter,system-ui,sans-serif;padding:7px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);max-width:13em}
+.tb{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:600 13.5px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.tb:hover{border-color:var(--ink)}
+.tb[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tb.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tb:disabled{opacity:.4;cursor:default}
+.tb svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sep{width:1px;height:24px;background:var(--line)}
+.status{font-size:12.5px;color:var(--sub);padding:5px 12px;border-bottom:1px solid var(--line);background:var(--bg);min-height:27px}
+.status b{color:#B3372C}
 /* plan de travail */
-.board-wrap{flex:1;min-height:0;overflow:auto;background:
-  radial-gradient(circle,color-mix(in srgb,var(--sub) 25%,transparent) 1px,transparent 1.5px) 0 0/22px 22px,var(--bg);touch-action:none}
-.board{position:relative;width:2400px;height:1600px;transform-origin:0 0}
-.board svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.board line{stroke:var(--sub);stroke-width:2.5;cursor:pointer}
+.wrap2{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;cursor:grab;
+  background:radial-gradient(circle,color-mix(in srgb,var(--sub) 28%,transparent) 1px,transparent 1.5px) 0 0/22px 22px,var(--bg)}
+.wrap2.panning{cursor:grabbing}
+.sizer{position:relative}
+.board{position:absolute;left:0;top:0;width:2400px;height:1600px;transform-origin:0 0}
+.board svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.board line{stroke:var(--sub);stroke-width:2.5;pointer-events:stroke;cursor:pointer}
+.board line.hit{stroke:transparent;stroke-width:18}
 .board line.sel{stroke:#B3372C;stroke-width:4}
-.node{position:absolute;max-width:240px;min-width:110px;padding:9px 12px 10px;border-radius:11px;background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--c);
-  box-shadow:0 3px 10px rgba(0,0,0,.08);cursor:grab;user-select:none;touch-action:none;font-size:14px;line-height:1.35}
-.node:active{cursor:grabbing}
-.node .t{font-weight:700}
-.node .k{display:inline-block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--c);margin-bottom:2px}
+.node{position:absolute;max-width:240px;min-width:110px;padding:9px 12px 10px;border-radius:11px;background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--c,#8A8371);
+  box-shadow:0 3px 10px rgba(0,0,0,.08);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;font-size:14px;line-height:1.35}
+.node.dragging{cursor:grabbing;box-shadow:0 10px 24px rgba(0,0,0,.18);z-index:5}
+.node .k{display:block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--c,#8A8371);margin-bottom:2px}
+.node .t{font-weight:700;outline:0}
+.node .t[contenteditable=true]{cursor:text;user-select:text;-webkit-user-select:text;background:color-mix(in srgb,var(--c,#8A8371) 12%,transparent);border-radius:4px;padding:0 3px}
 .node .d{font-size:12.5px;color:var(--sub);margin-top:4px}
 .board:not(.defs) .node .d{display:none}
-.node.center{background:#1C1C1A;color:#fff;border-color:#1C1C1A;font-family:"Source Serif 4",Georgia,serif;font-size:20px;padding:12px 18px;text-align:center}
-.node.center .k{color:#F2C94C}
-.node.free{border-left-color:#8A8371;background:light-dark(#FFF8E1,#2B2618)}
+.node.center{background:#1C1C1A;color:#fff;border-color:#1C1C1A;--c:#F2C94C;font-family:"Source Serif 4",Georgia,serif;font-size:20px;padding:12px 18px;text-align:center}
+.node.free{background:light-dark(#FFF8E1,#2B2618)}
 .node.sel{outline:3px solid #B3372C;outline-offset:2px}
-.node.from{outline:3px dashed #1C5FA8;outline-offset:2px}
-.node .x{position:absolute;top:-10px;right:-10px;width:24px;height:24px;border-radius:50%;border:0;background:#B3372C;color:#fff;font-size:15px;line-height:1;cursor:pointer;display:none}
-.node.sel .x{display:block}
-.empty{position:absolute;left:40px;top:40px;max-width:420px;color:var(--sub);font-size:15px}
+.node.from{outline:3px dashed #1C5FA8;outline-offset:3px}
+.nact{position:absolute;top:-14px;right:-8px;display:none;gap:4px}
+.node.sel .nact{display:flex}
+.nact button{width:28px;height:28px;border-radius:50%;border:0;color:#fff;font-size:14px;line-height:1;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.nact .ed{background:#1C5FA8}.nact .rm{background:#B3372C}
+.empty{position:absolute;max-width:380px;color:var(--sub);font-size:15px;pointer-events:none}
 @media(max-width:760px){
   .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
-  .side{border-right:0;border-bottom:1px solid var(--line);max-height:38vh}
-  .tools input{width:9em}
+  .side{border-right:0;border-bottom:1px solid var(--line)}
+  .side .hd{padding:10px 12px 6px}
+  .side h1,.side .help{display:none}
+  .res{max-height:26vh;display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:0 12px 10px}
+  .res .hit{flex:none;width:180px;margin:0}
+  .res p{flex:none}
+  .tb .lb{display:none}
+  .tb{padding:0 9px}
+  .status{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
-/* impression : seule la carte, ajustée à une page A4 paysage */
+/* impression : seule la carte, recadrée sur une page A4 paysage */
 @page{size:A4 landscape;margin:10mm}
 @media print{
-  header,.side,.tools,.hint,footer{display:none!important}
-  html,body{height:auto;display:block;background:#fff!important}
-  .app,.main{display:block;border:0;height:0;overflow:visible}
-  .board-wrap{position:fixed;top:0;left:0;width:277mm;height:190mm;overflow:hidden;background:#fff}
+  header,.side,.tools,.status,.hgg-credit{display:none!important}
+  html,body{height:auto;display:block;overflow:visible;background:#fff!important}
+  .app,.main{display:block;height:0;overflow:visible}
+  .wrap2{position:fixed;top:0;left:0;width:277mm;height:190mm;overflow:hidden;background:#fff}
   .board{transform:var(--print)!important}
-  .node{box-shadow:none;break-inside:avoid}
-  .node .x{display:none!important}
+  .node{box-shadow:none}
+  .nact{display:none!important}
   .node.sel,.node.from{outline:0}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
@@ -88,28 +107,31 @@ body{display:flex;flex-direction:column}
   <aside class="side">
     <div class="hd">
       <h1>Cartes mentales</h1>
-      <p>Cherche une notion, un acteur, un lieu ou un chiffre dans toutes les fiches, puis clique pour l'ajouter à ta carte.</p>
       <label for="q" hidden>Chercher</label>
-      <input id="q" type="search" placeholder="Ex. : Yalta, containment, Keynes…" autocomplete="off">
+      <input id="q" type="search" placeholder="Chercher : Yalta, containment, Keynes…" autocomplete="off">
+      <p class="help">Clique sur un résultat pour l'ajouter à ta carte.</p>
     </div>
     <div class="res" id="res"></div>
   </aside>
   <div class="main">
-    <div class="tools">
+    <div class="tools" role="toolbar" aria-label="Outils de la carte">
       <label for="maps" hidden>Carte</label><select id="maps"></select>
-      <label for="title" hidden>Titre</label><input id="title" type="text" placeholder="Sujet central">
-      <button class="btn" type="button" id="new">+ Nouvelle carte</button>
-      <button class="btn" type="button" id="free">+ Bulle libre</button>
-      <button class="btn" type="button" id="link" aria-pressed="false">↔ Relier</button>
-      <button class="btn" type="button" id="defs" aria-pressed="false">Définitions</button>
-      <span class="sp"></span>
-      <button class="btn" type="button" id="zout" aria-label="Dézoomer">−</button>
-      <button class="btn" type="button" id="zin" aria-label="Zoomer">+</button>
-      <button class="btn" type="button" id="del">Supprimer la carte</button>
-      <button class="btn primary" type="button" id="print">Imprimer</button>
+      <button class="tb" type="button" id="new" title="Nouvelle carte"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span class="lb">Nouvelle</span></button>
+      <span class="sep"></span>
+      <button class="tb" type="button" id="free" title="Ajouter une bulle libre"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="lb">Bulle libre</span></button>
+      <button class="tb" type="button" id="link" aria-pressed="false" title="Relier deux bulles"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M8.5 12h7"/></svg><span class="lb">Relier</span></button>
+      <button class="tb" type="button" id="defs" aria-pressed="false" title="Afficher ou masquer les définitions"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></svg><span class="lb">Définitions</span></button>
+      <button class="tb" type="button" id="undo" title="Annuler (Ctrl+Z)" disabled><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span class="lb">Annuler</span></button>
+      <span class="sep"></span>
+      <button class="tb" type="button" id="zout" title="Dézoomer"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      <button class="tb" type="button" id="fit" title="Recentrer sur la carte"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button class="tb" type="button" id="zin" title="Zoomer"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <span class="sep"></span>
+      <button class="tb" type="button" id="del" title="Supprimer cette carte"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span class="lb">Supprimer</span></button>
+      <button class="tb primary" type="button" id="print" title="Imprimer la carte"><svg viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg><span class="lb">Imprimer</span></button>
     </div>
-    <div class="hint" id="hint">Fais glisser les bulles pour les placer. « Relier » : clique sur une bulle puis sur une autre. Double-clic sur une bulle libre pour modifier son texte. Clic sur un lien ou une bulle puis × (ou Suppr) pour l'effacer.</div>
-    <div class="board-wrap" id="wrap"><div class="board" id="board"><svg id="links"></svg></div></div>
+    <div class="status" id="status" aria-live="polite"></div>
+    <div class="wrap2" id="wrap"><div class="sizer" id="sizer"><div class="board" id="board"><svg id="links"></svg></div></div></div>
   </div>
 </div>
 
@@ -120,53 +142,83 @@ body{display:flex;flex-direction:column}
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const COLORS = { notion: '#1C5FA8', auteur: '#1E7A4C', echelle: '#C23B82', chiffre: '#9C7A1E' };
+  const KINDS = { notion: 'Notion', auteur: 'Acteur', echelle: 'Lieu', chiffre: 'Chiffre' };
+  const W = 2400, H = 1600;
   const items = DATA.items.map((e, i) => ({ ...e, i, k: norm(e.t + ' ' + (e.d || '')) }));
+
+  // ---------- données : plusieurs cartes, enregistrées dans le navigateur (et le compte si connecté) ----------
   const KEY = 'hgg-maps';
-  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } };
-  let store = load() || {};
-  if (!store.maps || !Object.keys(store.maps).length) store = { cur: 'm1', maps: { m1: blank('Ma première carte') } };
-  function blank(t) { return { t, nodes: [{ id: 'c', x: 1000, y: 700, t, center: true }], links: [] }; }
+  const read = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } };
+  const blank = (t) => ({ t, nodes: [{ id: 'c', x: 1080, y: 760, t, center: true }], links: [] });
+  let store = read();
+  if (!store || !store.maps || !Object.keys(store.maps).length) store = { cur: 'm1', maps: { m1: blank('Ma première carte') } };
+  if (!store.maps[store.cur]) store.cur = Object.keys(store.maps)[0];
   const map = () => store.maps[store.cur];
   let timer = 0;
-  const save = () => { clearTimeout(timer); timer = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }, 300); };
+  const persist = () => { clearTimeout(timer); timer = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }, 250); };
+  // historique pour « Annuler »
+  const history = [];
+  const undoBtn = document.getElementById('undo');
+  function snapshot() { history.push(JSON.stringify(map())); if (history.length > 40) history.shift(); undoBtn.disabled = false; }
+  function undo() {
+    if (!history.length) return;
+    store.maps[store.cur] = JSON.parse(history.pop());
+    undoBtn.disabled = !history.length;
+    sel = from = null; persist(); render(); search();
+  }
 
-  const board = document.getElementById('board'), svg = document.getElementById('links'), wrap = document.getElementById('wrap');
+  const wrap = document.getElementById('wrap'), sizer = document.getElementById('sizer'), board = document.getElementById('board'), svg = document.getElementById('links');
+  const statusEl = document.getElementById('status');
   let zoom = 1, linking = false, from = null, sel = null;   // sel = { type: 'node' | 'link', id }
+  const DEFAULT_STATUS = 'Glisse les bulles pour les placer · glisse le fond pour te déplacer · clique sur une bulle pour la modifier ou la supprimer.';
+  const say = (html) => { statusEl.innerHTML = html || DEFAULT_STATUS; };
 
   // ---------- recherche ----------
   const q = document.getElementById('q'), res = document.getElementById('res');
   function search() {
     const words = norm(q.value.trim()).split(/\s+/).filter(Boolean);
     const inMap = new Set(map().nodes.map((n) => n.ref));
-    const hits = (words.length ? items.filter((e) => words.every((w) => e.k.includes(w))) : items.filter((e) => e.s)).slice(0, 60);
-    res.innerHTML = (words.length ? '' : '<p style="font-size:12.5px;color:var(--sub);margin:4px 2px">L\'essentiel de tous les chapitres. Tape un mot pour chercher partout.</p>') +
-      hits.map((e) => `<button class="hit${inMap.has(e.i) ? ' added' : ''}" type="button" data-i="${e.i}" style="--c:${COLORS[e.c]}"><b>${esc(e.t)}</b><small>${esc(e.d || e.v || '')}</small></button>`).join('') ||
-      '<p style="font-size:13px;color:var(--sub)">Aucun résultat.</p>';
+    // les éléments dont le titre correspond passent avant ceux qui ne le citent que dans leur définition
+    const phrase = words.join(' ');
+    const rank = (e) => { const t = norm(e.t); return t.startsWith(phrase) ? 0 : words.every((w) => t.includes(w)) ? 1 : 2; };
+    const hits = (words.length ? items.filter((e) => words.every((w) => e.k.includes(w))).sort((a, b) => rank(a) - rank(b)) : items.filter((e) => e.s)).slice(0, 60);
+    res.innerHTML = hits.map((e) => `<button class="hit${inMap.has(e.i) ? ' added' : ''}" type="button" data-i="${e.i}" style="--c:${COLORS[e.c]}"><b>${esc(e.t)}</b><small>${esc(e.d || e.v || '')}</small></button>`).join('') ||
+      '<p style="font-size:13px;color:var(--sub);margin:6px 2px">Aucun résultat.</p>';
   }
   q.addEventListener('input', search);
   res.addEventListener('click', (e) => {
     const b = e.target.closest('.hit');
     if (!b) return;
     const it = items[+b.dataset.i];
-    map().nodes.push({ id: 'n' + Date.now(), ...spot(), t: it.t, c: it.c, d: it.d || it.v || '', ref: it.i });
-    save(); draw(); search();
+    if (map().nodes.some((n) => n.ref === it.i)) { flash(map().nodes.find((n) => n.ref === it.i).id); return; }   // déjà sur la carte : on la montre
+    snapshot();
+    const n = { id: 'n' + Date.now(), ...spot(), t: it.t, c: it.c, d: it.d || it.v || '', ref: it.i };
+    map().nodes.push(n);
+    persist(); render(); search(); flash(n.id);
   });
 
-  // place libre pour une nouvelle bulle : en couronne autour du sujet central, en évitant les bulles déjà posées
+  // place libre pour une nouvelle bulle : en couronne autour du sujet, sans chevaucher les autres
   function spot() {
     const m = map(), c = m.nodes.find((n) => n.center);
-    const size = (n) => { const el = board.querySelector(`.node[data-id="${n.id}"]`); return el ? [el.offsetWidth, el.offsetHeight] : [200, 70]; };
-    const free = (x, y) => m.nodes.every((n) => { const [w, h] = size(n); return x > n.x + w + 24 || x + 230 < n.x - 24 || y > n.y + h + 24 || y + 90 < n.y - 24; });
+    const box = (n) => { const el = board.querySelector(`.node[data-id="${n.id}"]`); return el ? [el.offsetWidth, el.offsetHeight] : [200, 70]; };
+    const free = (x, y) => m.nodes.every((n) => { const [w, h] = box(n); return x > n.x + w + 24 || x + 230 < n.x - 24 || y > n.y + h + 24 || y + 90 < n.y - 24; });
     for (let ring = 1; ring < 7; ring++) for (let k = 0; k < 6 * ring; k++) {
       const a = (k / (6 * ring)) * Math.PI * 2 - Math.PI / 2;
       const x = c.x + Math.cos(a) * 300 * ring, y = c.y + 10 + Math.sin(a) * 190 * ring;
-      if (x > 0 && y > 0 && x < 2200 && y < 1520 && free(x, y)) return { x, y };
+      if (x > 10 && y > 10 && x < W - 250 && y < H - 120 && free(x, y)) return { x: Math.round(x), y: Math.round(y) };
     }
     return { x: c.x + 40, y: c.y + 120 };
   }
+  // amène une bulle à l'écran et la sélectionne
+  function flash(id) {
+    const n = map().nodes.find((v) => v.id === id);
+    sel = { type: 'node', id }; render();
+    const el = board.querySelector(`.node[data-id="${id}"]`);
+    wrap.scrollTo({ left: (n.x + el.offsetWidth / 2) * zoom - wrap.clientWidth / 2, top: (n.y + el.offsetHeight / 2) * zoom - wrap.clientHeight / 2, behavior: 'smooth' });
+  }
 
   // ---------- dessin ----------
-  function draw() {
+  function render() {
     const m = map();
     board.querySelectorAll('.node,.empty').forEach((n) => n.remove());
     for (const n of m.nodes) {
@@ -176,86 +228,124 @@ body{display:flex;flex-direction:column}
       el.style.left = n.x + 'px';
       el.style.top = n.y + 'px';
       if (n.c) el.style.setProperty('--c', COLORS[n.c]);
-      const kind = n.center ? 'Sujet' : n.free ? 'Note' : { notion: 'Notion', auteur: 'Acteur', echelle: 'Lieu', chiffre: 'Chiffre' }[n.c];
-      el.innerHTML = `<span class="k">${kind}</span><div class="t">${esc(n.t)}</div>${n.d ? `<div class="d">${esc(n.d)}</div>` : ''}` + (n.center ? '' : '<button class="x" type="button" aria-label="Supprimer la bulle">×</button>');
+      const kind = n.center ? 'Sujet' : n.free ? 'Note' : KINDS[n.c];
+      const editable = n.center || n.free;
+      el.innerHTML = `<span class="k">${kind}</span><div class="t">${esc(n.t)}</div>${n.d ? `<div class="d">${esc(n.d)}</div>` : ''}` +
+        `<div class="nact">${editable ? '<button class="ed" type="button" title="Modifier le texte" aria-label="Modifier le texte">✎</button>' : ''}${n.center ? '' : '<button class="rm" type="button" title="Supprimer la bulle" aria-label="Supprimer la bulle">×</button>'}</div>`;
       board.appendChild(el);
     }
-    if (m.nodes.length < 2) board.insertAdjacentHTML('beforeend', '<p class="empty">Ta carte est vide : cherche des éléments à gauche et clique dessus pour les ajouter, puis relie-les au sujet central.</p>');
+    if (m.nodes.length < 2) {
+      const c = m.nodes[0];
+      board.insertAdjacentHTML('beforeend', `<p class="empty" style="left:${c.x - 60}px;top:${c.y + 90}px">Cherche des éléments à gauche et clique dessus : ils se placent autour du sujet. Relie-les ensuite avec « Relier ».</p>`);
+    }
     drawLinks();
-    document.getElementById('title').value = m.t;
+    fillMaps();
   }
-  function center(id) {
+  function mid(id) {
     const el = board.querySelector(`.node[data-id="${id}"]`);
     return el ? [el.offsetLeft + el.offsetWidth / 2, el.offsetTop + el.offsetHeight / 2] : null;
   }
   function drawLinks() {
     svg.innerHTML = map().links.map(([a, b], i) => {
-      const p = center(a), r = center(b);
+      const p = mid(a), r = mid(b);
       if (!p || !r) return '';
-      return `<line data-l="${i}" x1="${p[0]}" y1="${p[1]}" x2="${r[0]}" y2="${r[1]}"${sel && sel.type === 'link' && sel.id === i ? ' class="sel"' : ''}/>`;
+      const s = sel && sel.type === 'link' && sel.id === i ? ' sel' : '';
+      return `<line class="${s}" x1="${p[0]}" y1="${p[1]}" x2="${r[0]}" y2="${r[1]}"/><line class="hit" data-l="${i}" x1="${p[0]}" y1="${p[1]}" x2="${r[0]}" y2="${r[1]}"/>`;
     }).join('');
   }
 
-  // ---------- déplacer, sélectionner, relier ----------
-  let drag = null;
-  board.addEventListener('pointerdown', (e) => {
-    const x = e.target.closest('.x');
-    if (x) { removeNode(x.closest('.node').dataset.id); return; }
-    const line = e.target.closest('line');
-    if (line) { sel = { type: 'link', id: +line.dataset.l }; draw(); return; }
+  // ---------- interactions : déplacer une bulle, déplacer le fond, relier, sélectionner ----------
+  const point = (e) => { const r = board.getBoundingClientRect(); return [(e.clientX - r.left) / zoom, (e.clientY - r.top) / zoom]; };
+  let drag = null, pan = null;
+  wrap.addEventListener('pointerdown', (e) => {
+    if (e.button > 0) return;
+    const act = e.target.closest('.nact button');
+    if (act) {
+      const id = act.closest('.node').dataset.id;
+      if (act.classList.contains('rm')) removeNode(id); else editNode(id);
+      return;
+    }
+    if (e.target.closest('[contenteditable=true]')) return;
+    const line = e.target.closest('line.hit');
+    if (line) { sel = { type: 'link', id: +line.dataset.l }; drawLinks(); say('Lien sélectionné : <b>Suppr</b> pour l\'effacer.'); return; }
     const el = e.target.closest('.node');
-    if (!el) { sel = null; from = null; draw(); return; }
-    const id = el.dataset.id, n = map().nodes.find((v) => v.id === id);
+    if (!el) {   // fond : on fait glisser la vue
+      pan = { x: e.clientX, y: e.clientY, l: wrap.scrollLeft, t: wrap.scrollTop, moved: false };
+      wrap.classList.add('panning');
+      wrap.setPointerCapture(e.pointerId);
+      return;
+    }
+    const id = el.dataset.id;
     if (linking) {
-      if (!from) from = id;
+      if (!from) { from = id; say('Choisis maintenant la <b>deuxième bulle</b> à relier.'); }
       else if (from !== id) {
         const L = map().links;
-        if (!L.some(([a, b]) => (a === from && b === id) || (a === id && b === from))) L.push([from, id]);
-        from = null; save();
+        if (!L.some(([a, b]) => (a === from && b === id) || (a === id && b === from))) { snapshot(); L.push([from, id]); persist(); }
+        from = null; say('Reliées. Choisis une autre bulle, ou clique sur « Relier » pour terminer.');
       }
-      draw(); return;
+      render(); return;
     }
-    sel = { type: 'node', id };
-    drag = { id, dx: e.clientX / zoom - n.x, dy: e.clientY / zoom - n.y, el };
+    const n = map().nodes.find((v) => v.id === id), [px, py] = point(e);
+    drag = { id, el, dx: px - n.x, dy: py - n.y, moved: false };
     el.setPointerCapture(e.pointerId);
-    el.classList.add('sel');
-    board.querySelectorAll('.node.sel').forEach((o) => o !== el && o.classList.remove('sel'));
+    if (!(sel && sel.id === id)) { sel = { type: 'node', id }; board.querySelectorAll('.node.sel').forEach((o) => o.classList.remove('sel')); el.classList.add('sel'); drawLinks(); }
   });
-  board.addEventListener('pointermove', (e) => {
+  wrap.addEventListener('pointermove', (e) => {
+    if (pan) {
+      if (Math.abs(e.clientX - pan.x) + Math.abs(e.clientY - pan.y) > 3) pan.moved = true;
+      wrap.scrollLeft = pan.l - (e.clientX - pan.x);
+      wrap.scrollTop = pan.t - (e.clientY - pan.y);
+      return;
+    }
     if (!drag) return;
-    const n = map().nodes.find((v) => v.id === drag.id);
-    n.x = Math.max(0, Math.min(2300, e.clientX / zoom - drag.dx));
-    n.y = Math.max(0, Math.min(1540, e.clientY / zoom - drag.dy));
+    const n = map().nodes.find((v) => v.id === drag.id), [px, py] = point(e);
+    if (!drag.moved) { snapshot(); drag.moved = true; drag.el.classList.add('dragging'); }
+    n.x = Math.round(Math.max(0, Math.min(W - drag.el.offsetWidth, px - drag.dx)));
+    n.y = Math.round(Math.max(0, Math.min(H - drag.el.offsetHeight, py - drag.dy)));
     drag.el.style.left = n.x + 'px';
     drag.el.style.top = n.y + 'px';
     drawLinks();
   });
-  const drop = () => { if (drag) { drag = null; save(); } };
-  board.addEventListener('pointerup', drop);
-  board.addEventListener('pointercancel', drop);
-  board.addEventListener('dblclick', (e) => {
-    const el = e.target.closest('.node');
-    if (!el) return;
-    const n = map().nodes.find((v) => v.id === el.dataset.id);
-    if (!n.free && !n.center) return;
-    const t = prompt('Texte de la bulle', n.t);
-    if (t === null) return;
-    n.t = t.trim() || n.t;
-    if (n.center) map().t = n.t;
-    save(); draw(); fillMaps();
-  });
+  function release() {
+    if (pan) { wrap.classList.remove('panning'); if (!pan.moved) { sel = from = null; render(); say(linking ? 'Mode « Relier » : choisis la <b>première bulle</b>.' : ''); } pan = null; }
+    if (drag) { drag.el.classList.remove('dragging'); if (drag.moved) persist(); else say(); drag = null; }
+  }
+  wrap.addEventListener('pointerup', release);
+  wrap.addEventListener('pointercancel', release);
+  wrap.addEventListener('dblclick', (e) => { const el = e.target.closest('.node'); if (el) editNode(el.dataset.id); });
+
+  // modifier le texte directement dans la bulle (sujet ou bulle libre)
+  function editNode(id) {
+    const n = map().nodes.find((v) => v.id === id);
+    if (!n || !(n.center || n.free)) return;
+    const t = board.querySelector(`.node[data-id="${id}"] .t`);
+    t.contentEditable = 'true';
+    t.focus();
+    document.getSelection().selectAllChildren(t);
+    say('Écris le texte, puis <b>Entrée</b> pour valider.');
+    const done = () => {
+      t.removeEventListener('blur', done);
+      const v = t.textContent.trim();
+      if (v && v !== n.t) { snapshot(); n.t = v; if (n.center) map().t = v; persist(); }
+      render(); say();
+    };
+    t.addEventListener('blur', done);
+    t.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); t.blur(); } if (e.key === 'Escape') { t.textContent = n.t; t.blur(); } });
+  }
   function removeNode(id) {
     const m = map();
+    snapshot();
     m.nodes = m.nodes.filter((n) => n.id !== id || n.center);
     m.links = m.links.filter(([a, b]) => a !== id && b !== id);
-    sel = null; save(); draw(); search();
+    sel = null; persist(); render(); search(); say();
   }
   document.addEventListener('keydown', (e) => {
-    if (!sel || e.target.closest('input,select')) return;
-    if (e.key !== 'Delete' && e.key !== 'Backspace') return;
+    if (e.target.closest('input,select,[contenteditable=true]')) return;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); return; }
+    if (!sel || (e.key !== 'Delete' && e.key !== 'Backspace')) return;
     e.preventDefault();
     if (sel.type === 'node') removeNode(sel.id);
-    else { map().links.splice(sel.id, 1); sel = null; save(); draw(); }
+    else { snapshot(); map().links.splice(sel.id, 1); sel = null; persist(); render(); say(); }
   });
 
   // ---------- barre d'outils ----------
@@ -263,59 +353,78 @@ body{display:flex;flex-direction:column}
   function fillMaps() {
     mapsSel.innerHTML = Object.entries(store.maps).map(([id, m]) => `<option value="${id}"${id === store.cur ? ' selected' : ''}>${esc(m.t)}</option>`).join('');
   }
-  mapsSel.addEventListener('change', () => { store.cur = mapsSel.value; sel = from = null; save(); draw(); search(); });
-  document.getElementById('title').addEventListener('input', (e) => {
-    const m = map(); m.t = e.target.value || 'Sans titre';
-    m.nodes.find((n) => n.center).t = m.t;
-    save(); fillMaps();
-    board.querySelector('.node.center .t').textContent = m.t;
-    drawLinks();
-  });
+  mapsSel.addEventListener('change', () => { store.cur = mapsSel.value; history.length = 0; undoBtn.disabled = true; sel = from = null; persist(); render(); search(); fit(); });
   document.getElementById('new').addEventListener('click', () => {
     const id = 'm' + Date.now();
     store.maps[id] = blank('Nouvelle carte');
-    store.cur = id; save(); fillMaps(); draw(); search();
-    wrap.scrollTo({ left: 1000 * zoom - wrap.clientWidth / 2 + 80, top: 700 * zoom - wrap.clientHeight / 2 });
-    document.getElementById('title').select();
+    store.cur = id; history.length = 0; undoBtn.disabled = true;
+    persist(); render(); search(); fit();
+    editNode('c');
   });
   document.getElementById('del').addEventListener('click', () => {
     if (!confirm('Supprimer la carte « ' + map().t + ' » ?')) return;
     delete store.maps[store.cur];
     if (!Object.keys(store.maps).length) store.maps.m1 = blank('Ma première carte');
     store.cur = Object.keys(store.maps)[0];
-    save(); fillMaps(); draw(); search();
+    history.length = 0; undoBtn.disabled = true;
+    persist(); render(); search(); fit();
   });
   document.getElementById('free').addEventListener('click', () => {
-    const t = prompt('Texte de la bulle (idée, argument, exemple…)');
-    if (!t || !t.trim()) return;
-    map().nodes.push({ id: 'n' + Date.now(), ...spot(), t: t.trim(), free: true });
-    save(); draw();
+    snapshot();
+    const n = { id: 'n' + Date.now(), ...spot(), t: 'Nouvelle idée', free: true };
+    map().nodes.push(n);
+    persist(); render(); flash(n.id); editNode(n.id);
   });
   const linkBtn = document.getElementById('link');
-  linkBtn.addEventListener('click', () => { linking = !linking; from = null; linkBtn.setAttribute('aria-pressed', linking); draw(); });
+  linkBtn.addEventListener('click', () => {
+    linking = !linking; from = null;
+    linkBtn.setAttribute('aria-pressed', linking);
+    render();
+    say(linking ? 'Mode « Relier » : choisis la <b>première bulle</b>.' : '');
+  });
   const defsBtn = document.getElementById('defs');
   defsBtn.addEventListener('click', () => { const on = !board.classList.contains('defs'); board.classList.toggle('defs', on); defsBtn.setAttribute('aria-pressed', on); drawLinks(); });
-  function setZoom(z) { zoom = Math.max(0.4, Math.min(1.6, z)); board.style.transform = `scale(${zoom})`; board.style.marginRight = (2400 * (zoom - 1)) + 'px'; board.style.marginBottom = (1600 * (zoom - 1)) + 'px'; }
+  undoBtn.addEventListener('click', undo);
+
+  // zoom autour du centre de l'écran
+  function setZoom(z) {
+    const cx = (wrap.scrollLeft + wrap.clientWidth / 2) / zoom, cy = (wrap.scrollTop + wrap.clientHeight / 2) / zoom;
+    zoom = Math.max(0.35, Math.min(1.6, Math.round(z * 100) / 100));
+    board.style.transform = `scale(${zoom})`;
+    sizer.style.width = W * zoom + 'px';
+    sizer.style.height = H * zoom + 'px';
+    wrap.scrollLeft = cx * zoom - wrap.clientWidth / 2;
+    wrap.scrollTop = cy * zoom - wrap.clientHeight / 2;
+  }
+  // cadre toute la carte à l'écran
+  function fit() {
+    const els = [...board.querySelectorAll('.node')];
+    const x0 = Math.min(...els.map((e) => e.offsetLeft)) - 40, y0 = Math.min(...els.map((e) => e.offsetTop)) - 40;
+    const x1 = Math.max(...els.map((e) => e.offsetLeft + e.offsetWidth)) + 40, y1 = Math.max(...els.map((e) => e.offsetTop + e.offsetHeight)) + 40;
+    setZoom(Math.min(1, wrap.clientWidth / (x1 - x0), wrap.clientHeight / (y1 - y0)));
+    wrap.scrollLeft = ((x0 + x1) / 2) * zoom - wrap.clientWidth / 2;
+    wrap.scrollTop = ((y0 + y1) / 2) * zoom - wrap.clientHeight / 2;
+  }
   document.getElementById('zin').addEventListener('click', () => setZoom(zoom + 0.15));
   document.getElementById('zout').addEventListener('click', () => setZoom(zoom - 0.15));
+  document.getElementById('fit').addEventListener('click', fit);
+  wrap.addEventListener('wheel', (e) => { if (!e.ctrlKey) return; e.preventDefault(); setZoom(zoom * (e.deltaY < 0 ? 1.1 : 0.9)); }, { passive: false });
 
   // ---------- impression : la carte est recadrée et agrandie pour remplir la page ----------
+  let saved = null;
   function fitForPrint() {
     const els = [...board.querySelectorAll('.node')];
     const x0 = Math.min(...els.map((e) => e.offsetLeft)) - 20, y0 = Math.min(...els.map((e) => e.offsetTop)) - 20;
     const x1 = Math.max(...els.map((e) => e.offsetLeft + e.offsetWidth)) + 20, y1 = Math.max(...els.map((e) => e.offsetTop + e.offsetHeight)) + 20;
-    const W = 1050, H = 700;   // A4 paysage, en pixels CSS environ
-    const s = Math.min(W / (x1 - x0), H / (y1 - y0), 1.6);
+    const s = Math.min(1040 / (x1 - x0), 700 / (y1 - y0), 1.6);
     board.style.setProperty('--print', `translate(${-x0 * s}px, ${-y0 * s}px) scale(${s})`);
   }
-  let saved = null;
-  window.addEventListener('beforeprint', () => { saved = [wrap.scrollLeft, wrap.scrollTop]; wrap.scrollTo(0, 0); fitForPrint(); });
+  window.addEventListener('beforeprint', () => { saved = [wrap.scrollLeft, wrap.scrollTop]; sel = from = null; render(); wrap.scrollTo(0, 0); fitForPrint(); });
   window.addEventListener('afterprint', () => { if (saved) wrap.scrollTo(saved[0], saved[1]); });
   document.getElementById('print').addEventListener('click', () => window.print());
 
-  window.addEventListener('hgg-sync', () => { store = load() || store; fillMaps(); draw(); search(); });
-  fillMaps(); draw(); search();
-  wrap.scrollTo({ left: 1000 - wrap.clientWidth / 2 + 80, top: 700 - wrap.clientHeight / 2 });
+  window.addEventListener('hgg-sync', () => { const s = read(); if (s && s.maps) { store = s; if (!store.maps[store.cur]) store.cur = Object.keys(store.maps)[0]; render(); search(); } });
+  render(); search(); say(); setZoom(1); fit();
 }
 </script>
 </body>

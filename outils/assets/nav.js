@@ -71,7 +71,10 @@
     '[data-theme=dark] .hgg-drawer .pg:hover,[data-theme=dark] .hgg-drawer .fi:hover,[data-theme=dark] .hgg-drawer .pt:hover,[data-theme=dark] .hgg-drawer .here{background:#232220}' +
     '[data-theme=dark] .hgg-drawer .here{box-shadow:inset 3px 0 0 #EDEBE6}' +
     '[data-theme=dark] .hgg-drawer .fi.here{box-shadow:inset 3px 0 0 var(--c)}' +
-    '@media print{.hgg-nav,.hgg-drawer,.hgg-veil{display:none!important}}' +
+    // mention discrète en bas à droite de toutes les pages
+    '.hgg-credit{position:fixed;right:10px;bottom:3px;z-index:9998;font:500 11px/1.2 Inter,system-ui,sans-serif;color:currentColor;opacity:.35;pointer-events:none;' +
+      'padding-bottom:env(safe-area-inset-bottom,0px)}' +
+    '@media print{.hgg-nav,.hgg-drawer,.hgg-veil,.hgg-credit{display:none!important}}' +
     '@media (prefers-reduced-motion:reduce){.hgg-drawer,.hgg-veil{transition:none}}';
 
   function link(href, cls, inner) {
@@ -139,6 +142,7 @@
     drawer.innerHTML = html;
     document.body.appendChild(veil);
     document.body.appendChild(drawer);
+    document.body.insertAdjacentHTML('beforeend', '<div class="hgg-credit" aria-hidden="true">credit : nathank le boss je l\'aime</div>');
 
     burger.addEventListener('click', function (e) { e.stopPropagation(); open(); });
     veil.addEventListener('click', close);
