@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Cartes mentales — {{TITRE}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+html,body{height:100%}
+body{display:flex;flex-direction:column}
+.app{flex:1;min-height:0;display:grid;grid-template-columns:300px minmax(0,1fr);border-top:1px solid var(--line)}
+/* panneau de recherche */
+.side{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line);background:var(--bg2)}
+.side .hd{padding:14px 14px 10px}
+.side h1{font-size:24px;margin:0 0 4px}
+.side p{margin:0 0 10px;font-size:13px;color:var(--sub)}
+.side input{width:100%;font:16px Inter,system-ui,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.side input:focus{outline:none;border-color:var(--ink)}
+.res{flex:1;overflow-y:auto;padding:0 10px 14px}
+.hit{display:block;width:100%;text-align:left;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:9px;background:var(--card);color:var(--ink);padding:8px 10px;margin:6px 0;cursor:pointer;font:inherit}
+.hit:hover{border-color:var(--ink);border-left-color:var(--c)}
+.hit b{display:block;font-size:14px}
+.hit small{display:block;font-size:12px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hit.added{opacity:.5}
+/* barre d'outils */
+.main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--bg)}
+.tools select,.tools input{font:600 14px Inter,system-ui,sans-serif;padding:7px 9px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-width:0}
+.tools input{width:13em}
+.tools .btn{padding:7px 11px;font-size:13.5px}
+.tools .btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tools .sp{flex:1}
+.hint{font-size:12.5px;color:var(--sub);padding:6px 12px;border-bottom:1px solid var(--line);background:var(--bg)}
+/* plan de travail */
+.board-wrap{flex:1;min-height:0;overflow:auto;background:
+  radial-gradient(circle,color-mix(in srgb,var(--sub) 25%,transparent) 1px,transparent 1.5px) 0 0/22px 22px,var(--bg);touch-action:none}
+.board{position:relative;width:2400px;height:1600px;transform-origin:0 0}
+.board svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.board line{stroke:var(--sub);stroke-width:2.5;cursor:pointer}
+.board line.sel{stroke:#B3372C;stroke-width:4}
+.node{position:absolute;max-width:240px;min-width:110px;padding:9px 12px 10px;border-radius:11px;background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--c);
+  box-shadow:0 3px 10px rgba(0,0,0,.08);cursor:grab;user-select:none;touch-action:none;font-size:14px;line-height:1.35}
+.node:active{cursor:grabbing}
+.node .t{font-weight:700}
+.node .k{display:inline-block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--c);margin-bottom:2px}
+.node .d{font-size:12.5px;color:var(--sub);margin-top:4px}
+.board:not(.defs) .node .d{display:none}
+.node.center{background:#1C1C1A;color:#fff;border-color:#1C1C1A;font-family:"Source Serif 4",Georgia,serif;font-size:20px;padding:12px 18px;text-align:center}
+.node.center .k{color:#F2C94C}
+.node.free{border-left-color:#8A8371;background:light-dark(#FFF8E1,#2B2618)}
+.node.sel{outline:3px solid #B3372C;outline-offset:2px}
+.node.from{outline:3px dashed #1C5FA8;outline-offset:2px}
+.node .x{position:absolute;top:-10px;right:-10px;width:24px;height:24px;border-radius:50%;border:0;background:#B3372C;color:#fff;font-size:15px;line-height:1;cursor:pointer;display:none}
+.node.sel .x{display:block}
+.empty{position:absolute;left:40px;top:40px;max-width:420px;color:var(--sub);font-size:15px}
+@media(max-width:760px){
+  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  .side{border-right:0;border-bottom:1px solid var(--line);max-height:38vh}
+  .tools input{width:9em}
+}
+/* impression : seule la carte, ajustée à une page A4 paysage */
+@page{size:A4 landscape;margin:10mm}
+@media print{
+  header,.side,.tools,.hint,footer{display:none!important}
+  html,body{height:auto;display:block;background:#fff!important}
+  .app,.main{display:block;border:0;height:0;overflow:visible}
+  .board-wrap{position:fixed;top:0;left:0;width:277mm;height:190mm;overflow:hidden;background:#fff}
+  .board{transform:var(--print)!important}
+  .node{box-shadow:none;break-inside:avoid}
+  .node .x{display:none!important}
+  .node.sel,.node.from{outline:0}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html">L'HGG <span>en un peu plus de 2 min</span></a>
+  </div>
+</header>
+
+<div class="app">
+  <aside class="side">
+    <div class="hd">
+      <h1>Cartes mentales</h1>
+      <p>Cherche une notion, un acteur, un lieu ou un chiffre dans toutes les fiches, puis clique pour l'ajouter à ta carte.</p>
+      <label for="q" hidden>Chercher</label>
+      <input id="q" type="search" placeholder="Ex. : Yalta, containment, Keynes…" autocomplete="off">
+    </div>
+    <div class="res" id="res"></div>
+  </aside>
+  <div class="main">
+    <div class="tools">
+      <label for="maps" hidden>Carte</label><select id="maps"></select>
+      <label for="title" hidden>Titre</label><input id="title" type="text" placeholder="Sujet central">
+      <button class="btn" type="button" id="new">+ Nouvelle carte</button>
+      <button class="btn" type="button" id="free">+ Bulle libre</button>
+      <button class="btn" type="button" id="link" aria-pressed="false">↔ Relier</button>
+      <button class="btn" type="button" id="defs" aria-pressed="false">Définitions</button>
+      <span class="sp"></span>
+      <button class="btn" type="button" id="zout" aria-label="Dézoomer">−</button>
+      <button class="btn" type="button" id="zin" aria-label="Zoomer">+</button>
+      <button class="btn" type="button" id="del">Supprimer la carte</button>
+      <button class="btn primary" type="button" id="print">Imprimer</button>
+    </div>
+    <div class="hint" id="hint">Fais glisser les bulles pour les placer. « Relier » : clique sur une bulle puis sur une autre. Double-clic sur une bulle libre pour modifier son texte. Clic sur un lien ou une bulle puis × (ou Suppr) pour l'effacer.</div>
+    <div class="board-wrap" id="wrap"><div class="board" id="board"><svg id="links"></svg></div></div>
+  </div>
+</div>
+
+<script id="data" type="application/json">{{DATA}}</script>
+<script>
+{
+  const DATA = JSON.parse(document.getElementById('data').textContent);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const COLORS = { notion: '#1C5FA8', auteur: '#1E7A4C', echelle: '#C23B82', chiffre: '#9C7A1E' };
+  const items = DATA.items.map((e, i) => ({ ...e, i, k: norm(e.t + ' ' + (e.d || '')) }));
+  const KEY = 'hgg-maps';
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } };
+  let store = load() || {};
+  if (!store.maps || !Object.keys(store.maps).length) store = { cur: 'm1', maps: { m1: blank('Ma première carte') } };
+  function blank(t) { return { t, nodes: [{ id: 'c', x: 1000, y: 700, t, center: true }], links: [] }; }
+  const map = () => store.maps[store.cur];
+  let timer = 0;
+  const save = () => { clearTimeout(timer); timer = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }, 300); };
+
+  const board = document.getElementById('board'), svg = document.getElementById('links'), wrap = document.getElementById('wrap');
+  let zoom = 1, linking = false, from = null, sel = null;   // sel = { type: 'node' | 'link', id }
+
+  // ---------- recherche ----------
+  const q = document.getElementById('q'), res = document.getElementById('res');
+  function search() {
+    const words = norm(q.value.trim()).split(/\s+/).filter(Boolean);
+    const inMap = new Set(map().nodes.map((n) => n.ref));
+    const hits = (words.length ? items.filter((e) => words.every((w) => e.k.includes(w))) : items.filter((e) => e.s)).slice(0, 60);
+    res.innerHTML = (words.length ? '' : '<p style="font-size:12.5px;color:var(--sub);margin:4px 2px">L\'essentiel de tous les chapitres. Tape un mot pour chercher partout.</p>') +
+      hits.map((e) => `<button class="hit${inMap.has(e.i) ? ' added' : ''}" type="button" data-i="${e.i}" style="--c:${COLORS[e.c]}"><b>${esc(e.t)}</b><small>${esc(e.d || e.v || '')}</small></button>`).join('') ||
+      '<p style="font-size:13px;color:var(--sub)">Aucun résultat.</p>';
+  }
+  q.addEventListener('input', search);
+  res.addEventListener('click', (e) => {
+    const b = e.target.closest('.hit');
+    if (!b) return;
+    const it = items[+b.dataset.i];
+    map().nodes.push({ id: 'n' + Date.now(), ...spot(), t: it.t, c: it.c, d: it.d || it.v || '', ref: it.i });
+    save(); draw(); search();
+  });
+
+  // place libre pour une nouvelle bulle : en couronne autour du sujet central, en évitant les bulles déjà posées
+  function spot() {
+    const m = map(), c = m.nodes.find((n) => n.center);
+    const size = (n) => { const el = board.querySelector(`.node[data-id="${n.id}"]`); return el ? [el.offsetWidth, el.offsetHeight] : [200, 70]; };
+    const free = (x, y) => m.nodes.every((n) => { const [w, h] = size(n); return x > n.x + w + 24 || x + 230 < n.x - 24 || y > n.y + h + 24 || y + 90 < n.y - 24; });
+    for (let ring = 1; ring < 7; ring++) for (let k = 0; k < 6 * ring; k++) {
+      const a = (k / (6 * ring)) * Math.PI * 2 - Math.PI / 2;
+      const x = c.x + Math.cos(a) * 300 * ring, y = c.y + 10 + Math.sin(a) * 190 * ring;
+      if (x > 0 && y > 0 && x < 2200 && y < 1520 && free(x, y)) return { x, y };
+    }
+    return { x: c.x + 40, y: c.y + 120 };
+  }
+
+  // ---------- dessin ----------
+  function draw() {
+    const m = map();
+    board.querySelectorAll('.node,.empty').forEach((n) => n.remove());
+    for (const n of m.nodes) {
+      const el = document.createElement('div');
+      el.className = 'node' + (n.center ? ' center' : '') + (n.free ? ' free' : '') + (sel && sel.type === 'node' && sel.id === n.id ? ' sel' : '') + (from === n.id ? ' from' : '');
+      el.dataset.id = n.id;
+      el.style.left = n.x + 'px';
+      el.style.top = n.y + 'px';
+      if (n.c) el.style.setProperty('--c', COLORS[n.c]);
+      const kind = n.center ? 'Sujet' : n.free ? 'Note' : { notion: 'Notion', auteur: 'Acteur', echelle: 'Lieu', chiffre: 'Chiffre' }[n.c];
+      el.innerHTML = `<span class="k">${kind}</span><div class="t">${esc(n.t)}</div>${n.d ? `<div class="d">${esc(n.d)}</div>` : ''}` + (n.center ? '' : '<button class="x" type="button" aria-label="Supprimer la bulle">×</button>');
+      board.appendChild(el);
+    }
+    if (m.nodes.length < 2) board.insertAdjacentHTML('beforeend', '<p class="empty">Ta carte est vide : cherche des éléments à gauche et clique dessus pour les ajouter, puis relie-les au sujet central.</p>');
+    drawLinks();
+    document.getElementById('title').value = m.t;
+  }
+  function center(id) {
+    const el = board.querySelector(`.node[data-id="${id}"]`);
+    return el ? [el.offsetLeft + el.offsetWidth / 2, el.offsetTop + el.offsetHeight / 2] : null;
+  }
+  function drawLinks() {
+    svg.innerHTML = map().links.map(([a, b], i) => {
+      const p = center(a), r = center(b);
+      if (!p || !r) return '';
+      return `<line data-l="${i}" x1="${p[0]}" y1="${p[1]}" x2="${r[0]}" y2="${r[1]}"${sel && sel.type === 'link' && sel.id === i ? ' class="sel"' : ''}/>`;
+    }).join('');
+  }
+
+  // ---------- déplacer, sélectionner, relier ----------
+  let drag = null;
+  board.addEventListener('pointerdown', (e) => {
+    const x = e.target.closest('.x');
+    if (x) { removeNode(x.closest('.node').dataset.id); return; }
+    const line = e.target.closest('line');
+    if (line) { sel = { type: 'link', id: +line.dataset.l }; draw(); return; }
+    const el = e.target.closest('.node');
+    if (!el) { sel = null; from = null; draw(); return; }
+    const id = el.dataset.id, n = map().nodes.find((v) => v.id === id);
+    if (linking) {
+      if (!from) from = id;
+      else if (from !== id) {
+        const L = map().links;
+        if (!L.some(([a, b]) => (a === from && b === id) || (a === id && b === from))) L.push([from, id]);
+        from = null; save();
+      }
+      draw(); return;
+    }
+    sel = { type: 'node', id };
+    drag = { id, dx: e.clientX / zoom - n.x, dy: e.clientY / zoom - n.y, el };
+    el.setPointerCapture(e.pointerId);
+    el.classList.add('sel');
+    board.querySelectorAll('.node.sel').forEach((o) => o !== el && o.classList.remove('sel'));
+  });
+  board.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const n = map().nodes.find((v) => v.id === drag.id);
+    n.x = Math.max(0, Math.min(2300, e.clientX / zoom - drag.dx));
+    n.y = Math.max(0, Math.min(1540, e.clientY / zoom - drag.dy));
+    drag.el.style.left = n.x + 'px';
+    drag.el.style.top = n.y + 'px';
+    drawLinks();
+  });
+  const drop = () => { if (drag) { drag = null; save(); } };
+  board.addEventListener('pointerup', drop);
+  board.addEventListener('pointercancel', drop);
+  board.addEventListener('dblclick', (e) => {
+    const el = e.target.closest('.node');
+    if (!el) return;
+    const n = map().nodes.find((v) => v.id === el.dataset.id);
+    if (!n.free && !n.center) return;
+    const t = prompt('Texte de la bulle', n.t);
+    if (t === null) return;
+    n.t = t.trim() || n.t;
+    if (n.center) map().t = n.t;
+    save(); draw(); fillMaps();
+  });
+  function removeNode(id) {
+    const m = map();
+    m.nodes = m.nodes.filter((n) => n.id !== id || n.center);
+    m.links = m.links.filter(([a, b]) => a !== id && b !== id);
+    sel = null; save(); draw(); search();
+  }
+  document.addEventListener('keydown', (e) => {
+    if (!sel || e.target.closest('input,select')) return;
+    if (e.key !== 'Delete' && e.key !== 'Backspace') return;
+    e.preventDefault();
+    if (sel.type === 'node') removeNode(sel.id);
+    else { map().links.splice(sel.id, 1); sel = null; save(); draw(); }
+  });
+
+  // ---------- barre d'outils ----------
+  const mapsSel = document.getElementById('maps');
+  function fillMaps() {
+    mapsSel.innerHTML = Object.entries(store.maps).map(([id, m]) => `<option value="${id}"${id === store.cur ? ' selected' : ''}>${esc(m.t)}</option>`).join('');
+  }
+  mapsSel.addEventListener('change', () => { store.cur = mapsSel.value; sel = from = null; save(); draw(); search(); });
+  document.getElementById('title').addEventListener('input', (e) => {
+    const m = map(); m.t = e.target.value || 'Sans titre';
+    m.nodes.find((n) => n.center).t = m.t;
+    save(); fillMaps();
+    board.querySelector('.node.center .t').textContent = m.t;
+    drawLinks();
+  });
+  document.getElementById('new').addEventListener('click', () => {
+    const id = 'm' + Date.now();
+    store.maps[id] = blank('Nouvelle carte');
+    store.cur = id; save(); fillMaps(); draw(); search();
+    wrap.scrollTo({ left: 1000 * zoom - wrap.clientWidth / 2 + 80, top: 700 * zoom - wrap.clientHeight / 2 });
+    document.getElementById('title').select();
+  });
+  document.getElementById('del').addEventListener('click', () => {
+    if (!confirm('Supprimer la carte « ' + map().t + ' » ?')) return;
+    delete store.maps[store.cur];
+    if (!Object.keys(store.maps).length) store.maps.m1 = blank('Ma première carte');
+    store.cur = Object.keys(store.maps)[0];
+    save(); fillMaps(); draw(); search();
+  });
+  document.getElementById('free').addEventListener('click', () => {
+    const t = prompt('Texte de la bulle (idée, argument, exemple…)');
+    if (!t || !t.trim()) return;
+    map().nodes.push({ id: 'n' + Date.now(), ...spot(), t: t.trim(), free: true });
+    save(); draw();
+  });
+  const linkBtn = document.getElementById('link');
+  linkBtn.addEventListener('click', () => { linking = !linking; from = null; linkBtn.setAttribute('aria-pressed', linking); draw(); });
+  const defsBtn = document.getElementById('defs');
+  defsBtn.addEventListener('click', () => { const on = !board.classList.contains('defs'); board.classList.toggle('defs', on); defsBtn.setAttribute('aria-pressed', on); drawLinks(); });
+  function setZoom(z) { zoom = Math.max(0.4, Math.min(1.6, z)); board.style.transform = `scale(${zoom})`; board.style.marginRight = (2400 * (zoom - 1)) + 'px'; board.style.marginBottom = (1600 * (zoom - 1)) + 'px'; }
+  document.getElementById('zin').addEventListener('click', () => setZoom(zoom + 0.15));
+  document.getElementById('zout').addEventListener('click', () => setZoom(zoom - 0.15));
+
+  // ---------- impression : la carte est recadrée et agrandie pour remplir la page ----------
+  function fitForPrint() {
+    const els = [...board.querySelectorAll('.node')];
+    const x0 = Math.min(...els.map((e) => e.offsetLeft)) - 20, y0 = Math.min(...els.map((e) => e.offsetTop)) - 20;
+    const x1 = Math.max(...els.map((e) => e.offsetLeft + e.offsetWidth)) + 20, y1 = Math.max(...els.map((e) => e.offsetTop + e.offsetHeight)) + 20;
+    const W = 1050, H = 700;   // A4 paysage, en pixels CSS environ
+    const s = Math.min(W / (x1 - x0), H / (y1 - y0), 1.6);
+    board.style.setProperty('--print', `translate(${-x0 * s}px, ${-y0 * s}px) scale(${s})`);
+  }
+  let saved = null;
+  window.addEventListener('beforeprint', () => { saved = [wrap.scrollLeft, wrap.scrollTop]; wrap.scrollTo(0, 0); fitForPrint(); });
+  window.addEventListener('afterprint', () => { if (saved) wrap.scrollTo(saved[0], saved[1]); });
+  document.getElementById('print').addEventListener('click', () => window.print());
+
+  window.addEventListener('hgg-sync', () => { store = load() || store; fillMaps(); draw(); search(); });
+  fillMaps(); draw(); search();
+  wrap.scrollTo({ left: 1000 - wrap.clientWidth / 2 + 80, top: 700 - wrap.clientHeight / 2 });
+}
+</script>
+</body>
+</html>

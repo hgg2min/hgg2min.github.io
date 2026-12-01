@@ -68,3 +68,8 @@ Pour corriger ou compléter l'une de ces fiches (par exemple avec tes notes manu
 
 - Menu ☰ → **Compte** → « Se connecter avec Google ». Une fois connecté, tes cibles « par cœur », ta progression des flashcards et ton thème suivent ton compte sur tous tes appareils.
 - Projet Firebase : **hgg-cb0c6**. Les règles de sécurité de la base sont dans le fichier **`firestore.rules`** (à copier dans Firestore → Règles → Publier si on les modifie).
+
+## Cartes mentales
+
+- Page **Cartes mentales** (menu ☰ ou icône de la barre du haut) : cherche une notion, un acteur, un lieu ou un chiffre dans toutes les fiches, clique pour l'ajouter, fais glisser les bulles, relie-les (bouton « Relier »), ajoute des bulles libres, affiche ou masque les définitions, puis **Imprimer** (une page A4 paysage, la carte recadrée).
+- Plusieurs cartes possibles ; elles sont enregistrées dans ton navigateur et suivent ton compte si tu es connecté.

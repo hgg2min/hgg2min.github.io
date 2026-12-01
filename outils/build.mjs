@@ -181,7 +181,8 @@ const NAV_DATA = {
     { href: 'index.html', t: 'Accueil', i: 'home' },
     { href: 'lexique.html', t: 'Lexique général', i: 'book' },
     { href: 'essentiel.html', t: "L'essentiel", i: 'star' },
-    { href: 'revision.html', t: 'Réviser', i: 'target' },
+    { href: 'revision.html', t: 'Flashcards', i: 'target' },
+    { href: 'carte-mentale.html', t: 'Cartes mentales', i: 'map' },
   ],
   outils: [{ href: 'verification.html', t: 'Vérification des fiches', i: 'check' }],
   modules: programme.modules.map((mod) => ({
@@ -345,6 +346,12 @@ fs.writeFileSync(path.join(OUT, 'revision.html'), tpl('revision.html', {
     // seuls les éléments à restituer mot pour mot deviennent des flashcards (pas les notions, acteurs et lieux, à comprendre)
     cards: ordered.flatMap((f) => f.ess.filter((g) => FLASH.includes(g.k)).flatMap((g) => g.items.map((it, i) => ({ id: `${f.file}#${g.k}#${i}`, f: f.file, a: it.id, type: g.k, q: it.q, r: it.r })))),
   }).replace(/</g, '\\u003c'),
+}));
+
+// Cartes mentales : recherche dans le lexique de toutes les fiches
+fs.writeFileSync(path.join(OUT, 'carte-mentale.html'), tpl('carte-mentale.html', {
+  TITRE: esc(site.titre),
+  DATA: JSON.stringify({ items: lexique.map((e) => ({ t: e.t, c: e.c, d: e.d, v: e.v, s: e.s ? 1 : 0 })) }).replace(/</g, '\\u003c'),
 }));
 
 // Page de vérification (pour l'auteur du site)
