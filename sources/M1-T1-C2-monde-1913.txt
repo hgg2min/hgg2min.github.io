@@ -1,0 +1,351 @@
+titre: Le monde en 1913 : la « première mondialisation » à l'épreuve des rivalités de puissances
+court: Monde en 1913
+intro: La Première Guerre mondiale surprend un monde qui se croit en paix : l'Europe, convaincue de sa toute-puissance, domine la planète par l'économie, la politique et la culture — c'est la « première mondialisation » ({p:S. Berger}). Mais cette puissance est déjà remise en cause, en Europe même, dans le monde dominé et par de nouvelles puissances ({p:États-Unis}, {p:Japon}) — d'où la question du cours : quelles sont les manifestations et les conséquences de cet impérialisme européen, et pourquoi ses équilibres basculent-ils en {d:1914} ?
+
+# Introduction | Cadre général et grilles de lecture | Les notions qui servent de socle avant d'entrer dans le plan du cours (I, II, III).
+
+@Première mondialisation || ({p:Suzanne Berger})
+- intensification sans précédent des échanges de marchandises, de capitaux et d'hommes entre {d:1870} et {d:1914}
+- portée et organisée par l'Europe → autre lecture : une « européanisation du monde »
+- question du cours : mondialisation, internationalisation, européanisation ou « anglobalisation » ?
+
+@Belle Époque || {#belle-epoque}
+- expression forgée après {d:1918} : regard nostalgique sur un « âge d'or » de paix et de progrès
+- illusion rétrospective : les équilibres mondiaux étaient déjà en pleine mutation
+- ne pas l'avoir vu = l'une des causes de la guerre, pour les dirigeants plus encore que pour les peuples
+
+@Fin de la civilisation du XIX^{e} siècle || ({p:Eric Hobsbawm}, *L'Âge des extrêmes*)
+- civilisation capitaliste, libérale, bourgeoise, fière du progrès et convaincue de la centralité de l'Europe
+- les Européens = un tiers de l'espèce humaine ; leurs États définissent le système politique mondial
+- {d:1914-1918} en marque l'effondrement
+  @Lectures de la guerre
+  - « somnambules » ({p:Christopher Clark}, {d:2013}) : les dirigeants marchent vers la guerre sans la voir
+  - fin du « monde européen » ({p:Serge Berstein}, {p:Pierre Milza}), « déclins européens » ({p:Bernard Droz})
+  - fin du « concert des nations » né du {t:Congrès de Vienne} ({d:1814-1815})
+  - « grande catastrophe » ({p:Ian Kershaw})
+
+# I. Une Europe dominante et sûre d'elle
+
+## A. L'impérialisme économique | À la veille de la guerre, le débordement de l'Europe sur le monde semble irréversible et devient un phénomène de masse.
+
+### 1. Les données démographiques
+
+@Poids démographique de l'Europe
+- {c:26 %} de la population mondiale (Russie comprise), contre {c:22 %} un siècle plus tôt (≈ {c:10 %} aujourd'hui)
+- cause principale : la baisse de la mortalité
+- première manifestation de l'« ordre européen »
+
+@Émigration de masse || (3^{e} vague, {d:1895-1913})
+- {d:1905-1913} = apogée : {c:12,5 millions} d'Européens partent définitivement
+- 80 % d'Italiens du Sud, d'Espagnols, de sujets russes et austro-hongrois
+- destination : les {t:pays neufs} ({l:États-Unis}, {l:Canada}, {l:Argentine}, {l:Australie})
+- facteurs attractifs (industrialisation des pays neufs) > facteurs répulsifs (misère, persécution)
+- vitalité de l'Europe… mais aussi affaiblissement potentiel
+  @Nouveaux immigrés
+  - plus pauvres et moins qualifiés que les précédents → insertion sociale et culturelle plus difficile
+
+### 2. Les espaces de domination et la division internationale du travail
+
+@Second âge colonial || (vers {d:1875})
+- motivations économiques et stratégiques, habillées de justifications darwinistes ou « humanitaires »
+- se résout au début du XX^{e} s. en un système solide d'intégration politique et économique
+- prestige, bases navales, réservoir d'hommes en cas de guerre (*La Force noire*, {p:Mangin}, {d:1910})
+- impérialismes tardifs ({p:Allemagne}, {p:Italie}) : entrer dans le « club » des grandes puissances
+  @Résistances sous-estimées
+  - les puissances choisissent des « faibles »… mais se heurtent parfois aux {p:Boers} ou au {p:Japon}
+
+@Pacte colonial || ({t:conférence de Berlin}, {d:1884-1885})
+- complémentarité économique au bénéfice presque exclusif de la métropole
+- empire britannique : {c:31 %} des échanges ({d:1912}) et {c:47 %} des investissements extérieurs
+- empire français : « bonne affaire » pour certaines branches ({p:J. Marseille}) : {c:9 %} des importations, {c:13 %} des exportations
+  @Inégale rentabilité
+  - l'Afrique attire peu : 1/10^{e} des capitaux britanniques (surtout l'{l:Afrique du Sud}), {c:2 %} des placements allemands
+
+@Division internationale du travail (DIT) || {#dit}
+- Europe industrielle / reste du monde fournisseur de produits bruts
+- souveraineté théoriquement maintenue mais conditions commerciales et financières imposées
+- {l:Amérique latine}, {l:Proche-Orient}… et surtout la {l:Chine}
+
+@Statut semi-colonial de la Chine || (politique du *break up*)
+- amorcée par la guerre sino-japonaise ({d:1894-1895})
+- territoires à bail, concessions douanières et fiscales, mainmise sur les ressources
+- Européens = {c:80 %} de la production chinoise de charbon et de fer en {d:1914}
+- placements étrangers : {c:780 M$} ({d:1902}) → {c:1,6 Md$} ({d:1914}), dont 38 % britanniques
+
+### 3. La maîtrise de l'espace économique international
+
+@Seconde révolution industrielle
+- nouvelles branches : métallurgie, chimie, mécanique, hydroélectricité, pétrole
+- afflux d'or ({l:Afrique du Sud}, {l:Alaska}, {l:Canada}) → hausse des prix et des profits
+- la « grande dépression » des années {d:1870-1880} semble oubliée
+
+@Révolution des transports et des communications
+- Européens = {c:83 %} de la flotte de commerce mondiale
+- navires géants (*Titanic*, *Vaterland*, *France*) ; le {l:canal de Suez} réduit d'un tiers Liverpool-Calcutta
+- {c:223 000 km} de voies ferrées en Europe occidentale ; ports de {l:Londres}, {l:Rotterdam}, {l:Anvers}, {l:Le Havre}
+- câbles sous-marins : {c:62 %} des {c:450 000 km} sont britanniques
+
+@Europe, cœur du commerce mondial
+- commerce mondial : 58 Md F ({d:1870}) → {c:200 Md F} ({d:1914})
+- l'Europe = la moitié des exportations mondiales et les ¾ des importations
+- importations de produits bruts : 87 % des entrées britanniques, 84 % allemandes, 71 % françaises
+  @Mécanique des échanges
+  - l'{p:Allemagne} exporte des produits manufacturés (+50 % de sa part du commerce mondial, {d:1880-1913})
+  - {p:France} et {p:Italie} comblent leur déficit par les revenus de leurs capitaux placés
+  - la {p:Grande-Bretagne} paie le monde grâce aux revenus « invisibles » et à l'excédent indien
+
+### 4. Protectionnisme et ouverture du monde
+
+@Protectionnisme sélectif
+- d'abord réponse conjoncturelle ({d:1880-1895}), puis arme de négociation des traités de commerce
+- favorise la concentration industrielle ; tarifs maniés avec souplesse (tarif {t:Underwood-Simmons}, {d:1913})
+- taxation des importations : 7,6 % en France, 8,4 % en Allemagne… contre {c:38,5 %} aux États-Unis
+- même protectionniste, l'Europe reste une zone d'échange privilégiée
+
+@Libre-échange britannique
+- débouchés assurés pour le textile et la métallurgie, termes de l'échange favorables
+- 1^{re} puissance commerciale du monde en {d:1913}… talonnée par les {p:États-Unis} et l'{p:Allemagne}
+  @Climateric britannique
+  - {d:1906-1913} : apogée de la suprématie britannique et début de son déclin
+
+### 5. Une suprématie financière et monétaire indiscutable
+
+@Exportation de capitaux
+- l'Europe = les 9/10^{e} des {c:200 Md F} de capitaux exportés en {d:1914}
+- {p:Grande-Bretagne} : {c:2,3 Md £} (1/6^{e} de sa fortune), moitié aux Amériques, moitié Inde et dominions
+- {p:France} : {c:50 Md F}, plus d'un quart en {l:Russie}, seulement 12 % dans l'empire
+- {p:Allemagne} : {l:Balkans}, {l:Empire ottoman}, {l:États-Unis}
+- le stock de capitaux devient le principal moteur de la croissance capitaliste
+
+@Gold Standard || (étalon-or)
+- Europe = plus de {c:60 %} du stock d'or mondial
+- les 12 premiers pays industriels l'adoptent entre {d:1880} et {d:1914} ; les pays dominés restent à l'argent
+- frappe libre, convertibilité totale, libre circulation du métal
+- en pratique, ce sont les devises (£ surtout) qui circulent → plutôt un {t:étalon de change-or}
+- avec la {t:Home Fleet}, gardien de la {t:pax britannica}
+
+## B. L'Europe domine politiquement | Au capitalisme triomphant correspond le modèle de la démocratie politique… inégalement réparti.
+
+### 1. Un modèle démocratique
+
+@Démocratie libérale
+- régime représentatif, suffrage universel masculin, libertés organisées
+- apanage d'une minorité de pays où une classe moyenne nombreuse s'impose ({p:Grande-Bretagne}, {p:France}, Europe du Nord-Ouest)
+- en sont exclus les territoires coloniaux (sauf dominions) et dominés ({l:Chine}, {l:Égypte})
+  @Valeurs retournées contre l'Occident
+  - self-government du {p:Parti du Congrès} indien ; « triple démisme » de {p:Sun Yat-sen}
+  - {t:révolution mexicaine} ({d:1910}) vite enlisée dans l'autoritarisme
+
+@Géographie de la démocratie en Europe
+- la ligne développement / sous-développement suit celle de la démocratie
+- {l:Empire ottoman} = bastion de l'absolutisme malgré les {p:Jeunes-Turcs}
+- Europe balkanique et méditerranéenne : démocratie inachevée (SU en Italie, {d:1912})
+- Empires centraux : régimes « mixtes » (monarchie + institutions représentatives)… mais législation sociale la plus avancée en {l:Allemagne}
+
+### 2. Des évolutions diplomatiques
+
+@Système d'alliances
+- système eurocentré : {p:États-Unis} isolationnistes, {p:Japon} limité à l'Extrême-Orient
+- deux réseaux antagonistes inégalement contraignants
+  @Triplice || ({d:1882})
+  - {p:Allemagne}, {p:Autriche-Hongrie}, {p:Italie}
+  @Triple-Entente || ({d:1907})
+  - {p:France}, {p:Grande-Bretagne}, {p:Russie}
+
+## C. L'Europe domine culturellement | Une avance intellectuelle et technologique accumulée depuis la Renaissance.
+
+### 1. Un monde de progrès
+
+@Suprématie scientifique
+- écoles d'ingénieurs, universités, laboratoires attirent les étudiants du monde entier ({p:Institut Pasteur})
+- {d:1901-1913} : aucun prix Nobel scientifique n'échappe à l'Europe ({p:Pierre et Marie Curie}, {p:Pavlov}, {p:Koch}…)
+- l'Américain {p:Edison} présenté comme un simple « bricoleur de génie »
+
+### 2. Les révolutions artistiques
+
+@Rayonnement culturel européen
+- modes parisiennes, snobisme britannique, études en Europe = prestige des élites d'Amérique, d'Inde ({p:Gandhi}) ou du Japon
+- « voyage en Europe » = rite de la *high society* américaine
+- agences de presse européennes ({p:Reuters}, {p:Havas}) diffusent la vision européenne du monde
+  @Avant-gardes
+  - peinture, musique, architecture : {l:Paris} et {l:Vienne} capitales de la modernité (cubisme, Stravinsky…)
+
+@Mission civilisatrice
+- conviction de la prééminence de la civilisation européenne, industrielle et « moderne »
+- justifie la colonisation : « mission » ({p:Jules Ferry}), « fardeau de l'homme blanc » ({p:Kipling})
+  @Voix critiques
+  - *Au cœur des ténèbres* ({p:Joseph Conrad}, {d:1899}) sur les atrocités au {l:Congo}
+
+# II. Un monde qui change
+
+## A. De nouvelles puissances émergentes | Enrichissement et industrialisation ne sont plus synonymes : le centre de la puissance industrielle se déplace.
+
+### 1. Les États-Unis
+
+@Première puissance industrielle
+- {c:35,8 %} de la production industrielle mondiale en {d:1914} (Allemagne 15,7 %, Angleterre 14 %, France 6,4 %)
+- croissance près de 2 fois supérieure à celle du Royaume-Uni depuis {d:1870}
+- ¼ du blé, ½ du coton, {c:70 %} du pétrole mondial ; 1^{er} producteur d'acier ; {c:100 millions} d'habitants
+- puissance mondiale sans autre attribut que la force industrielle (exportations = 7 % du produit net)
+  @Taylorisme et fordisme
+  - {p:Frederick Taylor} : organisation scientifique du travail ({d:1911})
+  - {p:Henry Ford} : Ford T, salaires indexés sur la productivité
+
+@Impérialisme américain || (depuis les années {d:1890})
+- bases navales, canal interocéanique, débouchés, nouvelle « frontière » après la conquête de l'Ouest
+- {t:guerre hispano-américaine} ({d:1898}) : {l:Porto Rico}, {l:Guam}, {l:Philippines} ; {l:Cuba} « indépendante »
+- {p:Theodore Roosevelt} ({d:1901-1909}) : *big stick* et diplomatie du dollar dans la Caraïbe
+- canal de {l:Panama} (ouvert en {d:1914}) ; 1^{re} conférence internationale à {t:Algésiras} ({d:1906})
+  @Sea power
+  - {p:Alfred T. Mahan} (*The Influence of Sea Power upon History*, {d:1890}) : la puissance passe par la mer
+  - flotte US : 3^{e} mondiale en {d:1900}, 2^{e} en {d:1908}
+  @Porte ouverte
+  - {p:John Hay} en {l:Chine} ; avoirs américains ×10 en Amérique latine ({d:1897-1914}) → esquisse d'une « zone dollar »
+
+@Progressisme
+- {p:Theodore Roosevelt}, {p:Woodrow Wilson} : législation ouvrière, lois anti-trust, impôt sur le revenu
+- fracture Nord / Sud persistante depuis la guerre de Sécession
+
+### 2. Le Japon
+
+@Ère Meiji || ({d:1868}, {p:Mutsu Hito})
+- modernisation à l'école des « étrangers », portée par le sentiment national
+- puissance industrielle exportant à bas prix vers l'Asie
+- Constitution de {d:1889} inspirée du modèle prussien ; régime oligarchique
+  @Zaibatsus
+  - conglomérats-banques ({p:Mitsui}, {p:Mitsubishi}) liés à l'État et aux partis
+  @Crise de Taisho || ({d:1912})
+  - irruption des masses en politique, premier pas vers la parlementarisation
+
+@Impérialisme japonais
+- archipel vulnérable, natalité forte, manque de matières premières
+- {d:1895} : victoire sur la Chine ({l:Formose}, protectorat sur la {l:Corée})
+- {d:1904-1905} : victoire sur la {p:Russie} (traité de Portsmouth, arbitré par les États-Unis)
+- {d:1910} : annexion de la {l:Corée} ; rêve d'un « Grand Japon » (*Dai Nippon*)
+
+### 3. Les « pays neufs »
+
+@Marges de l'industrialisation
+- {l:Amérique latine} et {l:Afrique} : économies d'exportation de produits bruts, dépendantes des capitaux européens et américains
+- {l:Moyen-Orient} et {l:Maghreb} : encerclement économique et financier
+- pays neufs de peuplement ({l:Argentine}, {l:Australie}, {l:Canada}) : prospérité agricole et immigration
+
+## B. Des revendications protéiformes | La domination européenne suscite des contestations, en Europe comme dans le monde dominé.
+
+### 1. En Europe
+
+@Mouvement ouvrier
+- nouvelle classe ouvrière, plus jeune, féminisée, immigrée, « en miettes » (électricité, taylorisme)
+- grèves spontanées puis syndicats : {c:4,1 millions} de syndiqués britanniques ({d:1914}), CGT {c:700 000}
+- {t:Trade-Unions}, {t:CGT} ({d:1895}), essor du socialisme (Internationale)
+  @Malaise agricole
+  - les agriculteurs européens peinent à trouver des débouchés et à se moderniser
+
+### 2. Dans le monde dominé
+
+@Nationalismes du monde dominé
+- la colonisation crée aussi des conditions de démarrage (transports, irrigation, industrie)
+- capitalisme indigène en {l:Égypte}, en {l:Inde}, en {l:Chine} ; nouvelles élites occidentalisées
+- traditionalisme de résistance (révolte des {p:Boxers}, jacqueries du Quang-nam) + construction nationale
+- {p:Parti du Congrès} ({d:1885}) en Inde ; {p:Phan Boï Châu} et {p:Phan Chu Trinh} en Indochine
+  @Réformisme musulman
+  - {p:Jamal al-Din al-Afghani} : concilier l'islam et le monde moderne
+  - panislamisme de {p:Muhammad Abduh} (revue *Al-Manar*, {d:1898})
+  - ≠ laïcisme des {p:Jeunes-Turcs}
+
+# III. Des facteurs de tension pas toujours visibles : la fin du progrès ?
+
+## A. Mondialisation, internationalisation, européanisation ou « anglobalisation » ? | Derrière la prospérité, des déséquilibres qui menacent la domination européenne.
+
+@Crises cycliques
+- crises d'origine spéculative : {d:1900-1904}, {d:1906-1907}, {d:1910-1913}
+
+@Antagonisme industriel européen
+- rivalité France / Allemagne / Grande-Bretagne ; l'{p:Allemagne} 2^{e} puissance industrielle mondiale
+- concentration insuffisante, carences de gestion → déséquilibres de compétitivité en Europe
+- la {p:Grande-Bretagne} n'est plus l'« atelier du monde » : déclin relatif
+
+@Myopie financière européenne
+- dynamisme financier américain (« porte ouverte ») mal perçu par les Européens
+- lenteur de l'épargne à s'orienter vers les actions, fiscalité incohérente
+
+## B. Un monde qui se crispe | Pourquoi un système d'alliances devient une bombe à retardement.
+
+@Crise des valeurs
+- « malaise dans la civilisation » ({p:Freud}) ; fascination pour la mort et la folie
+- nihilisme et « volonté de puissance » ({p:Nietzsche}, la « mort de Dieu »)
+
+@Poudrière des Balkans
+- la {t:question d'Orient} provoque crises et guerres depuis un siècle (guerre de Crimée)
+- longtemps contenue… jusqu'aux guerres balkaniques ({d:1912-1913})
+
+@Engrenage des alliances
+- la course aux armements ne suffit pas : c'est la conjoncture mondiale qui entraîne la guerre
+- trois facteurs : situation internationale fluide, préparatifs militaires conjoints, ralliement britannique
+- {p:Grande-Bretagne} dans le camp antiallemand ({d:1903-1907}) malgré le « Grand Jeu » avec la Russie
+  @Weltpolitik
+  - {p:Guillaume II} réclame « une place au soleil » ; flotte allemande contre le *two-power standard*
+  @Doctrine Monroe
+  - le continent américain réservé aux ambitions de {l:Washington}
+
+@Équation croissance = puissance
+- l'accumulation capitaliste ne connaît pas de limite ({p:Eric Hobsbawm})
+- la concurrence économique devient indissociable des décisions politiques et militaires (pétrole)
+- surprise des gouvernements devant l'enthousiasme des peuples en {d:1914} ; au moins {c:20 millions} de morts et blessés
+  @L'incertitude de la puissance
+  - après {d:1914}, le passé devient « âge d'or » : même le sens des mots « catastrophe » et « millions » change
+
+% acteurs | Qui ils étaient réellement — fonction, rôle — avant le détail des événements auxquels ils sont associés dans le cours.
+%% Historiens & penseurs cités | Historiens
+! Eric Hobsbawm | fin-de-la-civilisation-du-xixe-siecle | historien britannique ; *L'Âge des extrêmes* : la Grande Guerre marque l'effondrement de la civilisation libérale et bourgeoise du XIX^{e} siècle.
+! Suzanne Berger | premiere-mondialisation | politiste américaine ; forge l'expression de « première mondialisation » pour la période {d:1870-1914}.
+! Christopher Clark | fin-de-la-civilisation-du-xixe-siecle | historien australien ; *Les Somnambules* ({d:2013}) : des dirigeants marchant vers la guerre sans la voir venir.
+! Alfred T. Mahan | imperialisme-americain | officier de marine américain ; théoricien du *sea power* ({d:1890}), inspire la construction de la flotte des États-Unis.
+! Freud | crise-des-valeurs | fondateur de la psychanalyse ; diagnostique un « malaise dans la civilisation ».
+! Nietzsche | crise-des-valeurs | philosophe allemand ; la « mort de Dieu » et la « volonté de puissance » nourrissent le nihilisme fin-de-siècle.
+! Joseph Conrad | mission-civilisatrice | romancier ; *Au cœur des ténèbres* ({d:1899}) dénonce les atrocités coloniales au Congo.
+! Kipling | mission-civilisatrice | écrivain britannique, prix Nobel ; chantre du « fardeau de l'homme blanc ».
+%% Dirigeants | Dirigeants
+! Theodore Roosevelt | imperialisme-americain | président des États-Unis ({d:1901-1909}) ; *big stick* et diplomatie du dollar dans la Caraïbe, progressisme à l'intérieur.
+! Woodrow Wilson | progressisme | président des États-Unis à partir de {d:1913} ; poursuit les réformes progressistes.
+! Mutsu Hito | ere-meiji | empereur du Japon ({d:1867-1912}) ; proclame l'ère Meiji et la modernisation du pays.
+! Guillaume II | engrenage-des-alliances | empereur allemand ; mène la *Weltpolitik* et réclame « une place au soleil ».
+! Jules Ferry | mission-civilisatrice | homme d'État français ; théorise le devoir des « races supérieures » de civiliser.
+! Sun Yat-sen | democratie-liberale | révolutionnaire chinois ; « triple démisme » : indépendance, souveraineté, bien-être du peuple.
+%% Économie & entreprises | Économie
+! Frederick Taylor | premiere-puissance-industrielle | ingénieur américain ; organisation scientifique du travail ({d:1911}).
+! Henry Ford | premiere-puissance-industrielle | industriel américain ; fordisme et production de masse de la Ford T.
+! Zaibatsus | ere-meiji | conglomérats japonais ({p:Mitsui}, {p:Mitsubishi}) liés à l'État, moteurs de l'impérialisme japonais.
+%% Mouvements du monde dominé | Monde dominé
+! Parti du Congrès | nationalismes-du-monde-domine | parti nationaliste indien fondé en {d:1885} ; revendique le *self-government*.
+! Jeunes-Turcs | geographie-de-la-democratie-en-europe | officiers réformateurs ottomans ({d:1908}), nationalistes et laïcisants.
+! Muhammad Abduh | nationalismes-du-monde-domine | grand mufti d'Égypte, figure du réformisme musulman et du panislamisme.
+! Boxers | nationalismes-du-monde-domine | société secrète chinoise ; soulèvement xénophobe contre les étrangers ({d:1899-1901}).
+
+% chiffres | Les ordres de grandeur à connaître pour mesurer la domination européenne et ses limites.
+%% Domination européenne | Europe
+! 26 % | poids-demographique-de-l-europe | part de l'Europe (Russie comprise) dans la population mondiale vers {d:1913}.
+! 12,5 millions | emigration-de-masse | Européens partis définitivement entre {d:1905} et {d:1913}.
+! 83 % | revolution-des-transports-et-des-communications | part de la flotte de commerce mondiale contrôlée par les Européens.
+! 62 % | revolution-des-transports-et-des-communications | part britannique des {c:450 000 km} de câbles sous-marins en {d:1914}.
+! 200 Md F | exportation-de-capitaux | capitaux exportés dans le monde en {d:1914}, dont les 9/10^{e} par l'Europe.
+! 60 % | gold-standard | part du stock d'or mondial détenue par l'Europe.
+%% Nouvelles puissances | Puissances
+! 35,8 % | premiere-puissance-industrielle | part des États-Unis dans la production industrielle mondiale en {d:1914}.
+! 70 % | premiere-puissance-industrielle | part des États-Unis dans la production mondiale de pétrole.
+! 80 % | statut-semi-colonial-de-la-chine | part de la production chinoise de charbon et de fer contrôlée par les Européens en {d:1914}.
+! 20 millions | equation-croissance-puissance | morts et blessés de la Grande Guerre (au moins).
+
+% espaces | Ce que chaque espace représente dans la domination européenne et ses contestations.
+%% Cœurs de la puissance | Centres
+! Londres | gold-standard | première place financière mondiale, cœur du système de la livre et de l'étalon-or.
+! Europe du Nord-Ouest | democratie-liberale | cœur industriel, financier et démocratique du monde de {d:1913}.
+! États-Unis | premiere-puissance-industrielle | nouveau centre de la puissance industrielle, encore isolationniste.
+! Japon | ere-meiji | seule puissance non occidentale modernisée et impérialiste.
+%% Espaces dominés et convoités | Périphéries
+! Chine | statut-semi-colonial-de-la-chine | exemple achevé du statut semi-colonial (*break up*).
+! Afrique | pacte-colonial | objet de la course coloniale, mais peu rentable (sauf l'{l:Afrique du Sud}).
+! Amérique latine | marges-de-l-industrialisation | espace d'exportation de produits bruts, chasse gardée croissante des États-Unis.
+! Inde | nationalismes-du-monde-domine | joyau de l'empire britannique ; naissance du nationalisme indien.
+! Balkans | poudriere-des-balkans | « poudrière de l'Europe », cœur de la question d'Orient.
+! Pays neufs | emigration-de-masse | États-Unis, Canada, Argentine, Australie : terres d'immigration européenne.

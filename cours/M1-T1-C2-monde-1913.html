@@ -1,0 +1,1103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le monde en 1913 : la « première mondialisation » à l'épreuve des rivalités de puissances — Fiches cartes</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1C1C1A; --paper:#fff;
+  --cyan:#A9E4DC; --tag:#B3372C; --person:#1E7A4C; --place:#C23B82; --gold:#9C7A1E;
+  --bullet:#B9B2A4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:#FAF9F6}
+a{color:inherit}
+a.autolink{text-decoration:none;border-bottom:1px dotted currentColor;cursor:pointer}
+a.autolink:hover{border-bottom-style:solid}
+:target{animation:flash-highlight 1.8s ease}
+@keyframes flash-highlight{from{background:#FFF1B8}to{background:transparent}}
+
+/* ---- top bar / sommaire ---- */
+.topbar{position:sticky;top:0;z-index:50;background:#1C1C1A;color:#fff;padding:10px 24px;
+  display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:13px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.topbar b{font-size:14px;margin-right:10px;white-space:nowrap}
+.topbar a{opacity:.82;text-decoration:none;padding:3px 7px;border-radius:5px;white-space:nowrap}
+.topbar a:hover{opacity:1;background:rgba(255,255,255,.12)}
+.topbar .grp-I a{border-bottom:2px solid #3FAE7A}
+.topbar .grp-II a{border-bottom:2px solid #3F84C8}
+.topbar .grp-III a{border-bottom:2px solid #D9594A}
+.topbar .grp-IV a{border-bottom:2px solid #A87BC9}
+.topbar .grp-idx a{border-bottom:2px solid #9A9284}
+
+.page{max-width:min(1680px,94vw);margin:0 auto;padding:44px 48px 120px}
+
+.masthead{text-align:center;padding:10px 0 34px;border-bottom:3px solid #1C1C1A;margin-bottom:30px}
+.masthead h0{display:block;font-size:36px;font-weight:800;margin:0 0 6px}
+.masthead p{margin:0;color:#6b6456;font-size:14px}
+.masthead .tagline{font-style:italic}
+.introbox{max-width:680px;margin:18px auto 0;text-align:left;background:#F3F1EC;
+  border:1px solid #E4E0D8;border-left:4px solid #5B564C;border-radius:10px;
+  padding:16px 20px;font-size:13.3px;line-height:1.56;color:#3A362E}
+.introbox-title{margin:0 0 8px;font-size:11px;font-weight:800;text-transform:uppercase;
+  letter-spacing:.5px;color:#5B564C}
+.introbox p{margin:0 0 9px;color:inherit;font-size:inherit}
+.introbox p:last-child{margin-bottom:0}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;margin-top:16px;font-size:12.5px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:13px;height:13px;border-radius:3px;display:inline-block}
+
+/* ---- part banners (solid I=green II=blue III=red, index=neutral) ---- */
+.partband{color:#fff;font-weight:800;font-size:29px;padding:18px 26px;border-radius:12px;margin:50px 0 24px;letter-spacing:.2px}
+.partband .sub{display:block;font-size:14.5px;font-weight:500;opacity:.88;margin-top:5px;border:none;padding:0;margin-left:0}
+.idxband{background:#5B564C}
+
+/* ---- subpart header (pastel tint of the part's color) ---- */
+.hdr{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:#9A9284;margin:0 0 4px}
+.rule{height:3px;background:var(--accent);margin-bottom:10px;border-radius:2px}
+h1{font-size:28px;margin:0 0 8px;color:var(--accent);background:var(--accent-soft);
+   padding:11px 19px;border-radius:11px;display:inline-block}
+.sub2{font-size:18px;color:#6b6456;margin:0 0 16px;max-width:1150px}
+
+/* ---- numbered sub-section wash (used inside Part I) ---- */
+.wash{background:var(--accent-soft);border-radius:8px;padding:2px 16px;margin-bottom:4px}
+h2{font-size:21px;margin:28px 0 4px;color:var(--accent);opacity:.85}
+
+/* ---- notion entries ---- */
+.entry{font-size:21px;line-height:1.48;padding:12px 0;max-width:1150px}
+.term{font-weight:700;border-radius:4px;padding:1px 8px;background:var(--cyan);
+  font-size:23px;display:inline-block;margin-bottom:5px}
+.entry > .term{font-size:28px;padding:2px 12px;margin-bottom:9px;letter-spacing:.1px}
+.date{font-weight:700;color:var(--tag)}
+.person{font-weight:600;color:var(--person)}
+.place{font-weight:600;color:var(--place)}
+.chiffre{font-weight:700;color:var(--gold)}
+.sub{margin:8px 0 0 28px;padding:7px 0 7px 20px;border-left:3px solid #D8D2C6}
+.divider{height:1px;background:#E4E0D8;margin:0}
+
+/* ---- key-point bullet lists (muted, non-distracting) ---- */
+.pts{margin:2px 0 0 0;padding-left:17px}
+.pts li{margin:2px 0}
+.pts li::marker{color:var(--bullet)}
+
+/* ---- plan ultra détaillé : arbre façon "arborescence de code" ---- */
+.progtree{font-family:'SF Mono','Consolas','Menlo',monospace;font-size:12.3px;line-height:1.62;
+  background:#20201D;color:#E8E4DA;border-radius:12px;padding:20px 22px;overflow-x:auto;
+  white-space:pre;box-shadow:inset 0 0 0 1px #3A3832}
+.tnode{white-space:pre}
+.tconn{color:#6B6456;white-space:pre}
+.tlabel{color:#E8E4DA;white-space:normal}
+.tlabel a{color:inherit;text-decoration:none;border-bottom:1px dotted #8A8371}
+.tlabel a:hover{border-bottom-style:solid;border-bottom-color:currentColor}
+.tnode.nd-part .tlabel{font-weight:800;font-size:13.5px;letter-spacing:.2px}
+.tnode.nd-part{margin-top:10px}
+.tnode.nd-sub .tlabel{font-weight:700}
+.tnode.nd-sec .tlabel{font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.4px;opacity:.85}
+.tnode.nd-entry .tlabel{font-weight:400;color:#C9C4B6}
+@media (max-width:640px){.progtree{font-size:10.8px;padding:14px 10px}}
+
+/* ---- lexique alphabétique : style "index de concordance", dense et sobre ---- */
+.lexcompact{font-size:14.5px}
+.lexcols{column-width:300px;column-gap:38px;column-fill:auto}
+.lexletter{font-size:15px;font-weight:800;color:#1C1C1A;background:none;display:block;
+  padding:0;margin:16px 0 3px;break-inside:avoid;break-after:avoid-column}
+.lexletter:first-child{margin-top:0}
+.lexitem{break-inside:avoid;display:block;padding:1px 0 1px 15px;text-indent:-15px;
+  line-height:1.5}
+.lexitem a{text-decoration:none}
+.lexitem a:hover .term-lex,.lexitem a:hover .person{text-decoration:underline}
+.lexitem::before{content:"–\00a0";color:#9A9284}
+.term-lex{font-weight:700;color:#0F7A82}
+.lexitem .loc{font-size:11.5px;color:#9A9284;white-space:nowrap}
+.lex-notion{font-weight:700;color:#1C5FA8}
+.lex-auteur{font-weight:600;color:#1E7A4C}
+.lex-echelle{font-weight:600;color:#7A4C9C}
+.lex-chiffre{font-weight:700;color:#B8911F}
+
+/* ---- grands titres de catégorie du lexique (et de l'index) ---- */
+.biglex,.idxh1biglex{font-size:34px;font-weight:800;margin:4px 0 14px;padding-bottom:8px;
+  border-bottom:4px solid currentColor;display:inline-block;letter-spacing:.2px;background:none}
+#lex-notions,#lex-auteurs,#lex-echelles{margin-bottom:10px}
+
+/* ---- index / glossary sections ---- */
+.idxh1{background:none;color:#1C1C1A;padding:0;font-size:22px;margin:0 0 4px}
+.idxgrp{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:#8A8371;
+  margin:26px 0 8px;padding-bottom:4px;border-bottom:1px solid #E4E0D8}
+.idxgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px 28px;font-size:13.5px;line-height:1.4}
+@media (min-width:1050px){.idxgrid{grid-template-columns:1fr 1fr 1fr}}
+@media (min-width:1500px){.idxgrid{grid-template-columns:1fr 1fr 1fr 1fr}}
+.idxgrid div{padding:3px 0}
+.idxgrid a{text-decoration:none}
+.idxgrid a:hover .person,.idxgrid a:hover .place,.idxgrid a:hover .chiffre{text-decoration:underline}
+
+@media print{
+  .topbar{display:none}
+  .page{padding:0 8px;max-width:none}
+  .entry{page-break-inside:avoid}
+  .partband{page-break-before:always;margin-top:0}
+}
+@media (max-width:640px){
+  .idxgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <b>Monde en 1913 — sommaire</b>
+  <span class="grp-idx"><a href="#lex-notions">Lexique</a></span>
+  <a href="#intro">Introduction</a>
+  <span class="grp-I"><a href="#I-A">I.A</a> <a href="#I-B">I.B</a> <a href="#I-C">I.C</a></span>
+  <span class="grp-II"><a href="#II-A">II.A</a> <a href="#II-B">II.B</a></span>
+  <span class="grp-III"><a href="#III-A">III.A</a> <a href="#III-B">III.B</a></span>
+  <span class="grp-idx"><a href="#acteurs">Acteurs</a> <a href="#chiffres">Chiffres</a> <a href="#espaces">Échelles</a></span>
+</nav>
+
+<div class="page">
+
+  <div class="masthead">
+    <h0>Le monde en 1913&nbsp;: la «&nbsp;première mondialisation&nbsp;» à l'épreuve des rivalités de puissances</h0>
+    <p class="tagline">Fiches cartes de révision — organisées selon le plan du cours, en points clés</p>
+    <div class="introbox">
+      <p class="introbox-title">Ce que pose l'introduction du cours</p>
+      <p>La Première Guerre mondiale surprend un monde qui se croit en paix&nbsp;: l'Europe, convaincue de sa toute-puissance, domine la planète par l'économie, la politique et la culture — c'est la «&nbsp;première mondialisation&nbsp;» (<span class="person">S. Berger</span>). Mais cette puissance est déjà remise en cause, en Europe même, dans le monde dominé et par de nouvelles puissances (<span class="person">États-Unis</span>, <span class="person">Japon</span>) — d'où la question du cours&nbsp;: quelles sont les manifestations et les conséquences de cet impérialisme européen, et pourquoi ses équilibres basculent-ils en <span class="date">1914</span>&nbsp;?</p>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--cyan)"></i>notion</span>
+      <span><i style="background:var(--tag)"></i>date / événement-repère</span>
+      <span><i style="background:var(--person)"></i>acteur (pays, personne, organisation, opinion)</span>
+      <span><i style="background:var(--place)"></i>échelle / espace</span>
+      <span><i style="background:var(--gold)"></i>chiffre clé</span>
+    </div>
+  </div>
+
+
+<div class="partband idxband">Lexique alphabétique
+    <span class="sub">Nom ou notion &rarr; son emplacement dans le dossier. Cliquez pour y aller directement ; pour les portraits complets des acteurs, les chiffres clés et les descriptions détaillées, voir plus bas les sections Acteurs / Chiffres / Échelles.</span>
+</div>
+
+<section id="lex-notions">
+<h1 class="biglex" style="color:#1C5FA8;border-color:#1C5FA8">Notions</h1>
+<div class="sub2">58 notions et concepts du cours, classés A à Z.</div>
+<div class="lexcompact"><div class="lexcols">
+<div class="lexletter">A</div>
+<div class="lexitem"><a href="#antagonisme-industriel-europeen"><span class="lex-notion">Antagonisme industriel européen</span></a> <span class="loc">III.A</span></div>
+<div class="lexitem"><a href="#rayonnement-culturel-europeen"><span class="lex-notion">Avant-gardes</span></a> <span class="loc">I.C.2</span></div>
+<div class="lexletter">B</div>
+<div class="lexitem"><a href="#belle-epoque"><span class="lex-notion">Belle Époque</span></a> <span class="loc">Intro</span></div>
+<div class="lexletter">C</div>
+<div class="lexitem"><a href="#libre-echange-britannique"><span class="lex-notion">Climateric britannique</span></a> <span class="loc">I.A.4</span></div>
+<div class="lexitem"><a href="#ere-meiji"><span class="lex-notion">Crise de Taisho</span></a> <span class="loc">II.A.2</span></div>
+<div class="lexitem"><a href="#crise-des-valeurs"><span class="lex-notion">Crise des valeurs</span></a> <span class="loc">III.B</span></div>
+<div class="lexitem"><a href="#crises-cycliques"><span class="lex-notion">Crises cycliques</span></a> <span class="loc">III.A</span></div>
+<div class="lexletter">D</div>
+<div class="lexitem"><a href="#democratie-liberale"><span class="lex-notion">Démocratie libérale</span></a> <span class="loc">I.B.1</span></div>
+<div class="lexitem"><a href="#dit"><span class="lex-notion">Division internationale du travail (DIT)</span></a> <span class="loc">I.A.2</span></div>
+<div class="lexitem"><a href="#engrenage-des-alliances"><span class="lex-notion">Doctrine Monroe</span></a> <span class="loc">III.B</span></div>
+<div class="lexletter">E</div>
+<div class="lexitem"><a href="#emigration-de-masse"><span class="lex-notion">Émigration de masse</span></a> <span class="loc">I.A.1</span></div>
+<div class="lexitem"><a href="#engrenage-des-alliances"><span class="lex-notion">Engrenage des alliances</span></a> <span class="loc">III.B</span></div>
+<div class="lexitem"><a href="#equation-croissance-puissance"><span class="lex-notion">Équation croissance = puissance</span></a> <span class="loc">III.B</span></div>
+<div class="lexitem"><a href="#ere-meiji"><span class="lex-notion">Ère Meiji</span></a> <span class="loc">II.A.2</span></div>
+<div class="lexitem"><a href="#europe-c-ur-du-commerce-mondial"><span class="lex-notion">Europe, cœur du commerce mondial</span></a> <span class="loc">I.A.3</span></div>
+<div class="lexitem"><a href="#exportation-de-capitaux"><span class="lex-notion">Exportation de capitaux</span></a> <span class="loc">I.A.5</span></div>
+<div class="lexletter">F</div>
+<div class="lexitem"><a href="#fin-de-la-civilisation-du-xixe-siecle"><span class="lex-notion">Fin de la civilisation du XIXe siècle</span></a> <span class="loc">Intro</span></div>
+<div class="lexletter">G</div>
+<div class="lexitem"><a href="#geographie-de-la-democratie-en-europe"><span class="lex-notion">Géographie de la démocratie en Europe</span></a> <span class="loc">I.B.1</span></div>
+<div class="lexitem"><a href="#gold-standard"><span class="lex-notion">Gold Standard</span></a> <span class="loc">I.A.5</span></div>
+<div class="lexletter">I</div>
+<div class="lexitem"><a href="#imperialisme-americain"><span class="lex-notion">Impérialisme américain</span></a> <span class="loc">II.A.1</span></div>
+<div class="lexitem"><a href="#imperialisme-japonais"><span class="lex-notion">Impérialisme japonais</span></a> <span class="loc">II.A.2</span></div>
+<div class="lexitem"><a href="#pacte-colonial"><span class="lex-notion">Inégale rentabilité</span></a> <span class="loc">I.A.2</span></div>
+<div class="lexletter">L</div>
+<div class="lexitem"><a href="#equation-croissance-puissance"><span class="lex-notion">L'incertitude de la puissance</span></a> <span class="loc">III.B</span></div>
+<div class="lexitem"><a href="#fin-de-la-civilisation-du-xixe-siecle"><span class="lex-notion">Lectures de la guerre</span></a> <span class="loc">Intro</span></div>
+<div class="lexitem"><a href="#libre-echange-britannique"><span class="lex-notion">Libre-échange britannique</span></a> <span class="loc">I.A.4</span></div>
+<div class="lexletter">M</div>
+<div class="lexitem"><a href="#mouvement-ouvrier"><span class="lex-notion">Malaise agricole</span></a> <span class="loc">II.B.1</span></div>
+<div class="lexitem"><a href="#marges-de-l-industrialisation"><span class="lex-notion">Marges de l'industrialisation</span></a> <span class="loc">II.A.3</span></div>
+<div class="lexitem"><a href="#europe-c-ur-du-commerce-mondial"><span class="lex-notion">Mécanique des échanges</span></a> <span class="loc">I.A.3</span></div>
+<div class="lexitem"><a href="#mission-civilisatrice"><span class="lex-notion">Mission civilisatrice</span></a> <span class="loc">I.C.2</span></div>
+<div class="lexitem"><a href="#mouvement-ouvrier"><span class="lex-notion">Mouvement ouvrier</span></a> <span class="loc">II.B.1</span></div>
+<div class="lexitem"><a href="#myopie-financiere-europeenne"><span class="lex-notion">Myopie financière européenne</span></a> <span class="loc">III.A</span></div>
+<div class="lexletter">N</div>
+<div class="lexitem"><a href="#nationalismes-du-monde-domine"><span class="lex-notion">Nationalismes du monde dominé</span></a> <span class="loc">II.B.2</span></div>
+<div class="lexitem"><a href="#emigration-de-masse"><span class="lex-notion">Nouveaux immigrés</span></a> <span class="loc">I.A.1</span></div>
+<div class="lexletter">P</div>
+<div class="lexitem"><a href="#pacte-colonial"><span class="lex-notion">Pacte colonial</span></a> <span class="loc">I.A.2</span></div>
+<div class="lexitem"><a href="#poids-demographique-de-l-europe"><span class="lex-notion">Poids démographique de l'Europe</span></a> <span class="loc">I.A.1</span></div>
+<div class="lexitem"><a href="#imperialisme-americain"><span class="lex-notion">Porte ouverte</span></a> <span class="loc">II.A.1</span></div>
+<div class="lexitem"><a href="#poudriere-des-balkans"><span class="lex-notion">Poudrière des Balkans</span></a> <span class="loc">III.B</span></div>
+<div class="lexitem"><a href="#premiere-mondialisation"><span class="lex-notion">Première mondialisation</span></a> <span class="loc">Intro</span></div>
+<div class="lexitem"><a href="#premiere-puissance-industrielle"><span class="lex-notion">Première puissance industrielle</span></a> <span class="loc">II.A.1</span></div>
+<div class="lexitem"><a href="#progressisme"><span class="lex-notion">Progressisme</span></a> <span class="loc">II.A.1</span></div>
+<div class="lexitem"><a href="#protectionnisme-selectif"><span class="lex-notion">Protectionnisme sélectif</span></a> <span class="loc">I.A.4</span></div>
+<div class="lexletter">R</div>
+<div class="lexitem"><a href="#rayonnement-culturel-europeen"><span class="lex-notion">Rayonnement culturel européen</span></a> <span class="loc">I.C.2</span></div>
+<div class="lexitem"><a href="#nationalismes-du-monde-domine"><span class="lex-notion">Réformisme musulman</span></a> <span class="loc">II.B.2</span></div>
+<div class="lexitem"><a href="#second-age-colonial"><span class="lex-notion">Résistances sous-estimées</span></a> <span class="loc">I.A.2</span></div>
+<div class="lexitem"><a href="#revolution-des-transports-et-des-communications"><span class="lex-notion">Révolution des transports et des communications</span></a> <span class="loc">I.A.3</span></div>
+<div class="lexletter">S</div>
+<div class="lexitem"><a href="#imperialisme-americain"><span class="lex-notion">Sea power</span></a> <span class="loc">II.A.1</span></div>
+<div class="lexitem"><a href="#second-age-colonial"><span class="lex-notion">Second âge colonial</span></a> <span class="loc">I.A.2</span></div>
+<div class="lexitem"><a href="#seconde-revolution-industrielle"><span class="lex-notion">Seconde révolution industrielle</span></a> <span class="loc">I.A.3</span></div>
+<div class="lexitem"><a href="#statut-semi-colonial-de-la-chine"><span class="lex-notion">Statut semi-colonial de la Chine</span></a> <span class="loc">I.A.2</span></div>
+<div class="lexitem"><a href="#suprematie-scientifique"><span class="lex-notion">Suprématie scientifique</span></a> <span class="loc">I.C.1</span></div>
+<div class="lexitem"><a href="#systeme-d-alliances"><span class="lex-notion">Système d'alliances</span></a> <span class="loc">I.B.2</span></div>
+<div class="lexletter">T</div>
+<div class="lexitem"><a href="#premiere-puissance-industrielle"><span class="lex-notion">Taylorisme et fordisme</span></a> <span class="loc">II.A.1</span></div>
+<div class="lexitem"><a href="#systeme-d-alliances"><span class="lex-notion">Triple-Entente</span></a> <span class="loc">I.B.2</span></div>
+<div class="lexitem"><a href="#systeme-d-alliances"><span class="lex-notion">Triplice</span></a> <span class="loc">I.B.2</span></div>
+<div class="lexletter">V</div>
+<div class="lexitem"><a href="#democratie-liberale"><span class="lex-notion">Valeurs retournées contre l'Occident</span></a> <span class="loc">I.B.1</span></div>
+<div class="lexitem"><a href="#mission-civilisatrice"><span class="lex-notion">Voix critiques</span></a> <span class="loc">I.C.2</span></div>
+<div class="lexletter">W</div>
+<div class="lexitem"><a href="#engrenage-des-alliances"><span class="lex-notion">Weltpolitik</span></a> <span class="loc">III.B</span></div>
+<div class="lexletter">Z</div>
+<div class="lexitem"><a href="#ere-meiji"><span class="lex-notion">Zaibatsus</span></a> <span class="loc">II.A.2</span></div>
+</div></div>
+</section>
+
+<section id="lex-auteurs">
+<h1 class="biglex" style="color:#1E7A4C;border-color:#1E7A4C">Auteurs</h1>
+<div class="sub2">21 acteurs — dirigeants, penseurs, organisations — classés A à Z.</div>
+<div class="lexcompact"><div class="lexcols">
+<div class="lexletter">A</div>
+<div class="lexitem"><a href="#act-alfred-t-mahan"><span class="lex-auteur">Alfred T. Mahan</span></a> <span class="loc">Historiens</span></div>
+<div class="lexletter">B</div>
+<div class="lexitem"><a href="#act-boxers"><span class="lex-auteur">Boxers</span></a> <span class="loc">Monde dominé</span></div>
+<div class="lexletter">C</div>
+<div class="lexitem"><a href="#act-christopher-clark"><span class="lex-auteur">Christopher Clark</span></a> <span class="loc">Historiens</span></div>
+<div class="lexletter">E</div>
+<div class="lexitem"><a href="#act-eric-hobsbawm"><span class="lex-auteur">Eric Hobsbawm</span></a> <span class="loc">Historiens</span></div>
+<div class="lexletter">F</div>
+<div class="lexitem"><a href="#act-frederick-taylor"><span class="lex-auteur">Frederick Taylor</span></a> <span class="loc">Économie</span></div>
+<div class="lexitem"><a href="#act-freud"><span class="lex-auteur">Freud</span></a> <span class="loc">Historiens</span></div>
+<div class="lexletter">G</div>
+<div class="lexitem"><a href="#act-guillaume-ii"><span class="lex-auteur">Guillaume II</span></a> <span class="loc">Dirigeants</span></div>
+<div class="lexletter">H</div>
+<div class="lexitem"><a href="#act-henry-ford"><span class="lex-auteur">Henry Ford</span></a> <span class="loc">Économie</span></div>
+<div class="lexletter">J</div>
+<div class="lexitem"><a href="#act-jeunes-turcs"><span class="lex-auteur">Jeunes-Turcs</span></a> <span class="loc">Monde dominé</span></div>
+<div class="lexitem"><a href="#act-joseph-conrad"><span class="lex-auteur">Joseph Conrad</span></a> <span class="loc">Historiens</span></div>
+<div class="lexitem"><a href="#act-jules-ferry"><span class="lex-auteur">Jules Ferry</span></a> <span class="loc">Dirigeants</span></div>
+<div class="lexletter">K</div>
+<div class="lexitem"><a href="#act-kipling"><span class="lex-auteur">Kipling</span></a> <span class="loc">Historiens</span></div>
+<div class="lexletter">M</div>
+<div class="lexitem"><a href="#act-muhammad-abduh"><span class="lex-auteur">Muhammad Abduh</span></a> <span class="loc">Monde dominé</span></div>
+<div class="lexitem"><a href="#act-mutsu-hito"><span class="lex-auteur">Mutsu Hito</span></a> <span class="loc">Dirigeants</span></div>
+<div class="lexletter">N</div>
+<div class="lexitem"><a href="#act-nietzsche"><span class="lex-auteur">Nietzsche</span></a> <span class="loc">Historiens</span></div>
+<div class="lexletter">P</div>
+<div class="lexitem"><a href="#act-parti-du-congres"><span class="lex-auteur">Parti du Congrès</span></a> <span class="loc">Monde dominé</span></div>
+<div class="lexletter">S</div>
+<div class="lexitem"><a href="#act-sun-yat-sen"><span class="lex-auteur">Sun Yat-sen</span></a> <span class="loc">Dirigeants</span></div>
+<div class="lexitem"><a href="#act-suzanne-berger"><span class="lex-auteur">Suzanne Berger</span></a> <span class="loc">Historiens</span></div>
+<div class="lexletter">T</div>
+<div class="lexitem"><a href="#act-theodore-roosevelt"><span class="lex-auteur">Theodore Roosevelt</span></a> <span class="loc">Dirigeants</span></div>
+<div class="lexletter">W</div>
+<div class="lexitem"><a href="#act-woodrow-wilson"><span class="lex-auteur">Woodrow Wilson</span></a> <span class="loc">Dirigeants</span></div>
+<div class="lexletter">Z</div>
+<div class="lexitem"><a href="#act-zaibatsus"><span class="lex-auteur">Zaibatsus</span></a> <span class="loc">Économie</span></div>
+</div></div>
+</section>
+
+<section id="lex-echelles">
+<h1 class="biglex" style="color:#7A4C9C;border-color:#7A4C9C">Échelles &amp; lieux</h1>
+<div class="sub2">10 espaces et échelles géographiques, classés A à Z.</div>
+<div class="lexcompact"><div class="lexcols">
+<div class="lexletter">A</div>
+<div class="lexitem"><a href="#esp-afrique"><span class="lex-echelle">Afrique</span></a> <span class="loc">Périphéries</span></div>
+<div class="lexitem"><a href="#esp-amerique-latine"><span class="lex-echelle">Amérique latine</span></a> <span class="loc">Périphéries</span></div>
+<div class="lexletter">B</div>
+<div class="lexitem"><a href="#esp-balkans"><span class="lex-echelle">Balkans</span></a> <span class="loc">Périphéries</span></div>
+<div class="lexletter">C</div>
+<div class="lexitem"><a href="#esp-chine"><span class="lex-echelle">Chine</span></a> <span class="loc">Périphéries</span></div>
+<div class="lexletter">E</div>
+<div class="lexitem"><a href="#esp-etats-unis"><span class="lex-echelle">États-Unis</span></a> <span class="loc">Centres</span></div>
+<div class="lexitem"><a href="#esp-europe-du-nord-ouest"><span class="lex-echelle">Europe du Nord-Ouest</span></a> <span class="loc">Centres</span></div>
+<div class="lexletter">I</div>
+<div class="lexitem"><a href="#esp-inde"><span class="lex-echelle">Inde</span></a> <span class="loc">Périphéries</span></div>
+<div class="lexletter">J</div>
+<div class="lexitem"><a href="#esp-japon"><span class="lex-echelle">Japon</span></a> <span class="loc">Centres</span></div>
+<div class="lexletter">L</div>
+<div class="lexitem"><a href="#esp-londres"><span class="lex-echelle">Londres</span></a> <span class="loc">Centres</span></div>
+<div class="lexletter">P</div>
+<div class="lexitem"><a href="#esp-pays-neufs"><span class="lex-echelle">Pays neufs</span></a> <span class="loc">Périphéries</span></div>
+</div></div>
+</section>
+
+
+  <section id="intro" style="--accent:#6B6456;--accent-soft:#EFEDE7">
+  <div class="hdr">Monde en 1913 · Introduction</div>
+  <div class="rule"></div>
+  <h1>Cadre général et grilles de lecture</h1>
+  <div class="sub2">Les notions qui servent de socle avant d'entrer dans le plan du cours (I, II, III).</div>
+
+  <div class="entry" id="premiere-mondialisation">
+    <span class="term">Première mondialisation</span> (<span class="person">Suzanne Berger</span>)
+      <ul class="pts">
+        <li>intensification sans précédent des échanges de marchandises, de capitaux et d'hommes entre <span class="date">1870</span> et <span class="date">1914</span></li>
+        <li>portée et organisée par l'Europe → autre lecture&nbsp;: une «&nbsp;européanisation du monde&nbsp;»</li>
+        <li>question du cours&nbsp;: mondialisation, internationalisation, européanisation ou «&nbsp;anglobalisation&nbsp;»&nbsp;?</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="belle-epoque">
+    <span class="term">Belle Époque</span>
+      <ul class="pts">
+        <li>expression forgée après <span class="date">1918</span>&nbsp;: regard nostalgique sur un «&nbsp;âge d'or&nbsp;» de paix et de progrès</li>
+        <li>illusion rétrospective&nbsp;: les équilibres mondiaux étaient déjà en pleine mutation</li>
+        <li>ne pas l'avoir vu = l'une des causes de la guerre, pour les dirigeants plus encore que pour les peuples</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="fin-de-la-civilisation-du-xixe-siecle">
+    <span class="term">Fin de la civilisation du XIX<sup>e</sup> siècle</span> (<span class="person">Eric Hobsbawm</span>, <i>L'Âge des extrêmes</i>)
+      <ul class="pts">
+        <li>civilisation capitaliste, libérale, bourgeoise, fière du progrès et convaincue de la centralité de l'Europe</li>
+        <li>les Européens = un tiers de l'espèce humaine&nbsp;; leurs États définissent le système politique mondial</li>
+        <li><span class="date">1914&#8209;1918</span> en marque l'effondrement</li>
+      </ul>
+      <div class="sub">
+        <span class="term">Lectures de la guerre</span>
+        <ul class="pts">
+          <li>«&nbsp;somnambules&nbsp;» (<span class="person">Christopher Clark</span>, <span class="date">2013</span>)&nbsp;: les dirigeants marchent vers la guerre sans la voir</li>
+          <li>fin du «&nbsp;monde européen&nbsp;» (<span class="person">Serge Berstein</span>, <span class="person">Pierre Milza</span>), «&nbsp;déclins européens&nbsp;» (<span class="person">Bernard Droz</span>)</li>
+          <li>fin du «&nbsp;concert des nations&nbsp;» né du <span class="term">Congrès de Vienne</span> (<span class="date">1814&#8209;1815</span>)</li>
+          <li>«&nbsp;grande catastrophe&nbsp;» (<span class="person">Ian Kershaw</span>)</li>
+        </ul>
+      </div>
+  </div>
+
+  </section>
+
+<div class="partband" style="background:#1E7A4C">I. Une Europe dominante et sûre d'elle</div>
+
+  <section id="I-A" style="--accent:#1E7A4C;--accent-soft:#D9EFE3">
+  <div class="hdr">I. Une Europe dominante et sûre d'elle · A</div>
+  <div class="rule"></div>
+  <h1>A. L'impérialisme économique</h1>
+  <div class="sub2">À la veille de la guerre, le débordement de l'Europe sur le monde semble irréversible et devient un phénomène de masse.</div>
+
+  <div class="wash"><h2>1. Les données démographiques</h2></div>
+
+  <div class="entry" id="poids-demographique-de-l-europe">
+    <span class="term">Poids démographique de l'Europe</span>
+      <ul class="pts">
+        <li><span class="chiffre">26 %</span> de la population mondiale (Russie comprise), contre <span class="chiffre">22 %</span> un siècle plus tôt (≈ <span class="chiffre">10 %</span> aujourd'hui)</li>
+        <li>cause principale&nbsp;: la baisse de la mortalité</li>
+        <li>première manifestation de l'«&nbsp;ordre européen&nbsp;»</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="emigration-de-masse">
+    <span class="term">Émigration de masse</span> (3<sup>e</sup> vague, <span class="date">1895&#8209;1913</span>)
+      <ul class="pts">
+        <li><span class="date">1905&#8209;1913</span> = apogée&nbsp;: <span class="chiffre">12,5 millions</span> d'Européens partent définitivement</li>
+        <li>80 % d'Italiens du Sud, d'Espagnols, de sujets russes et austro-hongrois</li>
+        <li>destination&nbsp;: les <span class="term">pays neufs</span> (<span class="place">États-Unis</span>, <span class="place">Canada</span>, <span class="place">Argentine</span>, <span class="place">Australie</span>)</li>
+        <li>facteurs attractifs (industrialisation des pays neufs) &gt; facteurs répulsifs (misère, persécution)</li>
+        <li>vitalité de l'Europe… mais aussi affaiblissement potentiel</li>
+      </ul>
+      <div class="sub">
+        <span class="term">Nouveaux immigrés</span>
+        <ul class="pts">
+          <li>plus pauvres et moins qualifiés que les précédents → insertion sociale et culturelle plus difficile</li>
+        </ul>
+      </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="wash"><h2>2. Les espaces de domination et la division internationale du travail</h2></div>
+
+  <div class="entry" id="second-age-colonial">
+    <span class="term">Second âge colonial</span> (vers <span class="date">1875</span>)
+      <ul class="pts">
+        <li>motivations économiques et stratégiques, habillées de justifications darwinistes ou «&nbsp;humanitaires&nbsp;»</li>
+        <li>se résout au début du XX<sup>e</sup> s. en un système solide d'intégration politique et économique</li>
+        <li>prestige, bases navales, réservoir d'hommes en cas de guerre (<i>La Force noire</i>, <span class="person">Mangin</span>, <span class="date">1910</span>)</li>
+        <li>impérialismes tardifs (<span class="person">Allemagne</span>, <span class="person">Italie</span>)&nbsp;: entrer dans le «&nbsp;club&nbsp;» des grandes puissances</li>
+      </ul>
+      <div class="sub">
+        <span class="term">Résistances sous-estimées</span>
+        <ul class="pts">
+          <li>les puissances choisissent des «&nbsp;faibles&nbsp;»… mais se heurtent parfois aux <span class="person">Boers</span> ou au <span class="person">Japon</span></li>
+        </ul>
+      </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="pacte-colonial">
+    <span class="term">Pacte colonial</span> (<span class="term">conférence de Berlin</span>, <span class="date">1884&#8209;1885</span>)
+      <ul class="pts">
+        <li>complémentarité économique au bénéfice presque exclusif de la métropole</li>
+        <li>empire britannique&nbsp;: <span class="chiffre">31 %</span> des échanges (<span class="date">1912</span>) et <span class="chiffre">47 %</span> des investissements extérieurs</li>
+        <li>empire français&nbsp;: «&nbsp;bonne affaire&nbsp;» pour certaines branches (<span class="person">J. Marseille</span>)&nbsp;: <span class="chiffre">9 %</span> des importations, <span class="chiffre">13 %</span> des exportations</li>
+      </ul>
+      <div class="sub">
+        <span class="term">Inégale rentabilité</span>
+        <ul class="pts">
+          <li>l'Afrique attire peu&nbsp;: 1/10<sup>e</sup> des capitaux britanniques (surtout l'<span class="place">Afrique du Sud</span>), <span class="chiffre">2 %</span> des placements allemands</li>
+        </ul>
+      </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="dit">
+    <span class="term">Division internationale du travail (DIT)</span>
+      <ul class="pts">
+        <li>Europe industrielle / reste du monde fournisseur de produits bruts</li>
+        <li>souveraineté théoriquement maintenue mais conditions commerciales et financières imposées</li>
+        <li><span class="place">Amérique latine</span>, <span class="place">Proche-Orient</span>… et surtout la <span class="place">Chine</span></li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="statut-semi-colonial-de-la-chine">
+    <span class="term">Statut semi-colonial de la Chine</span> (politique du <i>break up</i>)
+      <ul class="pts">
+        <li>amorcée par la guerre sino-japonaise (<span class="date">1894&#8209;1895</span>)</li>
+        <li>territoires à bail, concessions douanières et fiscales, mainmise sur les ressources</li>
+        <li>Européens = <span class="chiffre">80 %</span> de la production chinoise de charbon et de fer en <span class="date">1914</span></li>
+        <li>placements étrangers&nbsp;: <span class="chiffre">780 M$</span> (<span class="date">1902</span>) → <span class="chiffre">1,6 Md$</span> (<span class="date">1914</span>), dont 38 % britanniques</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="wash"><h2>3. La maîtrise de l'espace économique international</h2></div>
+
+  <div class="entry" id="seconde-revolution-industrielle">
+    <span class="term">Seconde révolution industrielle</span>
+      <ul class="pts">
+        <li>nouvelles branches&nbsp;: métallurgie, chimie, mécanique, hydroélectricité, pétrole</li>
+        <li>afflux d'or (<span class="place">Afrique du Sud</span>, <span class="place">Alaska</span>, <span class="place">Canada</span>) → hausse des prix et des profits</li>
+        <li>la «&nbsp;grande dépression&nbsp;» des années <span class="date">1870&#8209;1880</span> semble oubliée</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="revolution-des-transports-et-des-communications">
+    <span class="term">Révolution des transports et des communications</span>
+      <ul class="pts">
+        <li>Européens = <span class="chiffre">83 %</span> de la flotte de commerce mondiale</li>
+        <li>navires géants (<i>Titanic</i>, <i>Vaterland</i>, <i>France</i>)&nbsp;; le <span class="place">canal de Suez</span> réduit d'un tiers Liverpool-Calcutta</li>
+        <li><span class="chiffre">223 000 km</span> de voies ferrées en Europe occidentale&nbsp;; ports de <span class="place">Londres</span>, <span class="place">Rotterdam</span>, <span class="place">Anvers</span>, <span class="place">Le Havre</span></li>
+        <li>câbles sous-marins&nbsp;: <span class="chiffre">62 %</span> des <span class="chiffre">450 000 km</span> sont britanniques</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="europe-c-ur-du-commerce-mondial">
+    <span class="term">Europe, cœur du commerce mondial</span>
+      <ul class="pts">
+        <li>commerce mondial&nbsp;: 58 Md F (<span class="date">1870</span>) → <span class="chiffre">200 Md F</span> (<span class="date">1914</span>)</li>
+        <li>l'Europe = la moitié des exportations mondiales et les ¾ des importations</li>
+        <li>importations de produits bruts&nbsp;: 87 % des entrées britanniques, 84 % allemandes, 71 % françaises</li>
+      </ul>
+      <div class="sub">
+        <span class="term">Mécanique des échanges</span>
+        <ul class="pts">
+          <li>l'<span class="person">Allemagne</span> exporte des produits manufacturés (+50 % de sa part du commerce mondial, <span class="date">1880&#8209;1913</span>)</li>
+          <li><span class="person">France</span> et <span class="person">Italie</span> comblent leur déficit par les revenus de leurs capitaux placés</li>
+          <li>la <span class="person">Grande-Bretagne</span> paie le monde grâce aux revenus «&nbsp;invisibles&nbsp;» et à l'excédent indien</li>
+        </ul>
+      </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="wash"><h2>4. Protectionnisme et ouverture du monde</h2></div>
+
+  <div class="entry" id="protectionnisme-selectif">
+    <span class="term">Protectionnisme sélectif</span>
+      <ul class="pts">
+        <li>d'abord réponse conjoncturelle (<span class="date">1880&#8209;1895</span>), puis arme de négociation des traités de commerce</li>
+        <li>favorise la concentration industrielle&nbsp;; tarifs maniés avec souplesse (tarif <span class="term">Underwood-Simmons</span>, <span class="date">1913</span>)</li>
+        <li>taxation des importations&nbsp;: 7,6 % en France, 8,4 % en Allemagne… contre <span class="chiffre">38,5 %</span> aux États-Unis</li>
+        <li>même protectionniste, l'Europe reste une zone d'échange privilégiée</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="libre-echange-britannique">
+    <span class="term">Libre-échange britannique</span>
+      <ul class="pts">
+        <li>débouchés assurés pour le textile et la métallurgie, termes de l'échange favorables</li>
+        <li>1<sup>re</sup> puissance commerciale du monde en <span class="date">1913</span>… talonnée par les <span class="person">États-Unis</span> et l'<span class="person">Allemagne</span></li>
+      </ul>
+      <div class="sub">
+        <span class="term">Climateric britannique</span>
+        <ul class="pts">
+          <li><span class="date">1906&#8209;1913</span>&nbsp;: apogée de la suprématie britannique et début de son déclin</li>
+        </ul>
+      </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="wash"><h2>5. Une suprématie financière et monétaire indiscutable</h2></div>
+
+  <div class="entry" id="exportation-de-capitaux">
+    <span class="term">Exportation de capitaux</span>
+      <ul class="pts">
+        <li>l'Europe = les 9/10<sup>e</sup> des <span class="chiffre">200 Md F</span> de capitaux exportés en <span class="date">1914</span></li>
+        <li><span class="person">Grande-Bretagne</span>&nbsp;: <span class="chiffre">2,3 Md £</span> (1/6<sup>e</sup> de sa fortune), moitié aux Amériques, moitié Inde et dominions</li>
+        <li><span class="person">France</span>&nbsp;: <span class="chiffre">50 Md F</span>, plus d'un quart en <span class="place">Russie</span>, seulement 12 % dans l'empire</li>
+        <li><span class="person">Allemagne</span>&nbsp;: <span class="place">Balkans</span>, <span class="place">Empire ottoman</span>, <span class="place">États-Unis</span></li>
+        <li>le stock de capitaux devient le principal moteur de la croissance capitaliste</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="gold-standard">
+    <span class="term">Gold Standard</span> (étalon-or)
+      <ul class="pts">
+        <li>Europe = plus de <span class="chiffre">60 %</span> du stock d'or mondial</li>
+        <li>les 12 premiers pays industriels l'adoptent entre <span class="date">1880</span> et <span class="date">1914</span>&nbsp;; les pays dominés restent à l'argent</li>
+        <li>frappe libre, convertibilité totale, libre circulation du métal</li>
+        <li>en pratique, ce sont les devises (£ surtout) qui circulent → plutôt un <span class="term">étalon de change-or</span></li>
+        <li>avec la <span class="term">Home Fleet</span>, gardien de la <span class="term">pax britannica</span></li>
+      </ul>
+  </div>
+
+  </section>
+
+  <section id="I-B" style="--accent:#1E7A4C;--accent-soft:#D9EFE3">
+  <div class="hdr">I. Une Europe dominante et sûre d'elle · B</div>
+  <div class="rule"></div>
+  <h1>B. L'Europe domine politiquement</h1>
+  <div class="sub2">Au capitalisme triomphant correspond le modèle de la démocratie politique… inégalement réparti.</div>
+
+  <div class="wash"><h2>1. Un modèle démocratique</h2></div>
+
+  <div class="entry" id="democratie-liberale">
+    <span class="term">Démocratie libérale</span>
+      <ul class="pts">
+        <li>régime représentatif, suffrage universel masculin, libertés organisées</li>
+        <li>apanage d'une minorité de pays où une classe moyenne nombreuse s'impose (<span class="person">Grande-Bretagne</span>, <span class="person">France</span>, Europe du Nord-Ouest)</li>
+        <li>en sont exclus les territoires coloniaux (sauf dominions) et dominés (<span class="place">Chine</span>, <span class="place">Égypte</span>)</li>
+      </ul>
+      <div class="sub">
+        <span class="term">Valeurs retournées contre l'Occident</span>
+        <ul class="pts">
+          <li>self-government du <span class="person">Parti du Congrès</span> indien&nbsp;; «&nbsp;triple démisme&nbsp;» de <span class="person">Sun Yat-sen</span></li>
+          <li><span class="term">révolution mexicaine</span> (<span class="date">1910</span>) vite enlisée dans l'autoritarisme</li>
+        </ul>
+      </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="geographie-de-la-democratie-en-europe">
+    <span class="term">Géographie de la démocratie en Europe</span>
+      <ul class="pts">
+        <li>la ligne développement / sous-développement suit celle de la démocratie</li>
+        <li><span class="place">Empire ottoman</span> = bastion de l'absolutisme malgré les <span class="person">Jeunes-Turcs</span></li>
+        <li>Europe balkanique et méditerranéenne&nbsp;: démocratie inachevée (SU en Italie, <span class="date">1912</span>)</li>
+        <li>Empires centraux&nbsp;: régimes «&nbsp;mixtes&nbsp;» (monarchie + institutions représentatives)… mais législation sociale la plus avancée en <span class="place">Allemagne</span></li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="wash"><h2>2. Des évolutions diplomatiques</h2></div>
+
+  <div class="entry" id="systeme-d-alliances">
+    <span class="term">Système d'alliances</span>
+      <ul class="pts">
+        <li>système eurocentré&nbsp;: <span class="person">États-Unis</span> isolationnistes, <span class="person">Japon</span> limité à l'Extrême-Orient</li>
+        <li>deux réseaux antagonistes inégalement contraignants</li>
+      </ul>
+      <div class="sub">
+        <span class="term">Triplice</span> (<span class="date">1882</span>)
+        <ul class="pts">
+          <li><span class="person">Allemagne</span>, <span class="person">Autriche-Hongrie</span>, <span class="person">Italie</span></li>
+        </ul>
+      </div>
+      <div class="sub">
+        <span class="term">Triple-Entente</span> (<span class="date">1907</span>)
+        <ul class="pts">
+          <li><span class="person">France</span>, <span class="person">Grande-Bretagne</span>, <span class="person">Russie</span></li>
+        </ul>
+      </div>
+  </div>
+
+  </section>
+
+  <section id="I-C" style="--accent:#1E7A4C;--accent-soft:#D9EFE3">
+  <div class="hdr">I. Une Europe dominante et sûre d'elle · C</div>
+  <div class="rule"></div>
+  <h1>C. L'Europe domine culturellement</h1>
+  <div class="sub2">Une avance intellectuelle et technologique accumulée depuis la Renaissance.</div>
+
+  <div class="wash"><h2>1. Un monde de progrès</h2></div>
+
+  <div class="entry" id="suprematie-scientifique">
+    <span class="term">Suprématie scientifique</span>
+      <ul class="pts">
+        <li>écoles d'ingénieurs, universités, laboratoires attirent les étudiants du monde entier (<span class="person">Institut Pasteur</span>)</li>
+        <li><span class="date">1901&#8209;1913</span>&nbsp;: aucun prix Nobel scientifique n'échappe à l'Europe (<span class="person">Pierre et Marie Curie</span>, <span class="person">Pavlov</span>, <span class="person">Koch</span>…)</li>
+        <li>l'Américain <span class="person">Edison</span> présenté comme un simple «&nbsp;bricoleur de génie&nbsp;»</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="wash"><h2>2. Les révolutions artistiques</h2></div>
+
+  <div class="entry" id="rayonnement-culturel-europeen">
+    <span class="term">Rayonnement culturel européen</span>
+      <ul class="pts">
+        <li>modes parisiennes, snobisme britannique, études en Europe = prestige des élites d'Amérique, d'Inde (<span class="person">Gandhi</span>) ou du Japon</li>
+        <li>«&nbsp;voyage en Europe&nbsp;» = rite de la <i>high society</i> américaine</li>
+        <li>agences de presse européennes (<span class="person">Reuters</span>, <span class="person">Havas</span>) diffusent la vision européenne du monde</li>
+      </ul>
+      <div class="sub">
+        <span class="term">Avant-gardes</span>
+        <ul class="pts">
+          <li>peinture, musique, architecture&nbsp;: <span class="place">Paris</span> et <span class="place">Vienne</span> capitales de la modernité (cubisme, Stravinsky…)</li>
+        </ul>
+      </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="mission-civilisatrice">
+    <span class="term">Mission civilisatrice</span>
+      <ul class="pts">
+        <li>conviction de la prééminence de la civilisation européenne, industrielle et «&nbsp;moderne&nbsp;»</li>
+        <li>justifie la colonisation&nbsp;: «&nbsp;mission&nbsp;» (<span class="person">Jules Ferry</span>), «&nbsp;fardeau de l'homme blanc&nbsp;» (<span class="person">Kipling</span>)</li>
+      </ul>
+      <div class="sub">
+        <span class="term">Voix critiques</span>
+        <ul class="pts">
+          <li><i>Au cœur des ténèbres</i> (<span class="person">Joseph Conrad</span>, <span class="date">1899</span>) sur les atrocités au <span class="place">Congo</span></li>
+        </ul>
+      </div>
+  </div>
+
+  </section>
+
+<div class="partband" style="background:#1C5FA8">II. Un monde qui change</div>
+
+  <section id="II-A" style="--accent:#1C5FA8;--accent-soft:#DCE8F7">
+  <div class="hdr">II. Un monde qui change · A</div>
+  <div class="rule"></div>
+  <h1>A. De nouvelles puissances émergentes</h1>
+  <div class="sub2">Enrichissement et industrialisation ne sont plus synonymes&nbsp;: le centre de la puissance industrielle se déplace.</div>
+
+  <div class="wash"><h2>1. Les États-Unis</h2></div>
+
+  <div class="entry" id="premiere-puissance-industrielle">
+    <span class="term">Première puissance industrielle</span>
+      <ul class="pts">
+        <li><span class="chiffre">35,8 %</span> de la production industrielle mondiale en <span class="date">1914</span> (Allemagne 15,7 %, Angleterre 14 %, France 6,4 %)</li>
+        <li>croissance près de 2 fois supérieure à celle du Royaume-Uni depuis <span class="date">1870</span></li>
+        <li>¼ du blé, ½ du coton, <span class="chiffre">70 %</span> du pétrole mondial&nbsp;; 1<sup>er</sup> producteur d'acier&nbsp;; <span class="chiffre">100 millions</span> d'habitants</li>
+        <li>puissance mondiale sans autre attribut que la force industrielle (exportations = 7 % du produit net)</li>
+      </ul>
+      <div class="sub">
+        <span class="term">Taylorisme et fordisme</span>
+        <ul class="pts">
+          <li><span class="person">Frederick Taylor</span>&nbsp;: organisation scientifique du travail (<span class="date">1911</span>)</li>
+          <li><span class="person">Henry Ford</span>&nbsp;: Ford T, salaires indexés sur la productivité</li>
+        </ul>
+      </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="imperialisme-americain">
+    <span class="term">Impérialisme américain</span> (depuis les années <span class="date">1890</span>)
+      <ul class="pts">
+        <li>bases navales, canal interocéanique, débouchés, nouvelle «&nbsp;frontière&nbsp;» après la conquête de l'Ouest</li>
+        <li><span class="term">guerre hispano-américaine</span> (<span class="date">1898</span>)&nbsp;: <span class="place">Porto Rico</span>, <span class="place">Guam</span>, <span class="place">Philippines</span>&nbsp;; <span class="place">Cuba</span> «&nbsp;indépendante&nbsp;»</li>
+        <li><span class="person">Theodore Roosevelt</span> (<span class="date">1901&#8209;1909</span>)&nbsp;: <i>big stick</i> et diplomatie du dollar dans la Caraïbe</li>
+        <li>canal de <span class="place">Panama</span> (ouvert en <span class="date">1914</span>)&nbsp;; 1<sup>re</sup> conférence internationale à <span class="term">Algésiras</span> (<span class="date">1906</span>)</li>
+      </ul>
+      <div class="sub">
+        <span class="term">Sea power</span>
+        <ul class="pts">
+          <li><span class="person">Alfred T. Mahan</span> (<i>The Influence of Sea Power upon History</i>, <span class="date">1890</span>)&nbsp;: la puissance passe par la mer</li>
+          <li>flotte US&nbsp;: 3<sup>e</sup> mondiale en <span class="date">1900</span>, 2<sup>e</sup> en <span class="date">1908</span></li>
+        </ul>
+      </div>
+      <div class="sub">
+        <span class="term">Porte ouverte</span>
+        <ul class="pts">
+          <li><span class="person">John Hay</span> en <span class="place">Chine</span>&nbsp;; avoirs américains ×10 en Amérique latine (<span class="date">1897&#8209;1914</span>) → esquisse d'une «&nbsp;zone dollar&nbsp;»</li>
+        </ul>
+      </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="progressisme">
+    <span class="term">Progressisme</span>
+      <ul class="pts">
+        <li><span class="person">Theodore Roosevelt</span>, <span class="person">Woodrow Wilson</span>&nbsp;: législation ouvrière, lois anti-trust, impôt sur le revenu</li>
+        <li>fracture Nord / Sud persistante depuis la guerre de Sécession</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="wash"><h2>2. Le Japon</h2></div>
+
+  <div class="entry" id="ere-meiji">
+    <span class="term">Ère Meiji</span> (<span class="date">1868</span>, <span class="person">Mutsu Hito</span>)
+      <ul class="pts">
+        <li>modernisation à l'école des «&nbsp;étrangers&nbsp;», portée par le sentiment national</li>
+        <li>puissance industrielle exportant à bas prix vers l'Asie</li>
+        <li>Constitution de <span class="date">1889</span> inspirée du modèle prussien&nbsp;; régime oligarchique</li>
+      </ul>
+      <div class="sub">
+        <span class="term">Zaibatsus</span>
+        <ul class="pts">
+          <li>conglomérats-banques (<span class="person">Mitsui</span>, <span class="person">Mitsubishi</span>) liés à l'État et aux partis</li>
+        </ul>
+      </div>
+      <div class="sub">
+        <span class="term">Crise de Taisho</span> (<span class="date">1912</span>)
+        <ul class="pts">
+          <li>irruption des masses en politique, premier pas vers la parlementarisation</li>
+        </ul>
+      </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="imperialisme-japonais">
+    <span class="term">Impérialisme japonais</span>
+      <ul class="pts">
+        <li>archipel vulnérable, natalité forte, manque de matières premières</li>
+        <li><span class="date">1895</span>&nbsp;: victoire sur la Chine (<span class="place">Formose</span>, protectorat sur la <span class="place">Corée</span>)</li>
+        <li><span class="date">1904&#8209;1905</span>&nbsp;: victoire sur la <span class="person">Russie</span> (traité de Portsmouth, arbitré par les États-Unis)</li>
+        <li><span class="date">1910</span>&nbsp;: annexion de la <span class="place">Corée</span>&nbsp;; rêve d'un «&nbsp;Grand Japon&nbsp;» (<i>Dai Nippon</i>)</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="wash"><h2>3. Les «&nbsp;pays neufs&nbsp;»</h2></div>
+
+  <div class="entry" id="marges-de-l-industrialisation">
+    <span class="term">Marges de l'industrialisation</span>
+      <ul class="pts">
+        <li><span class="place">Amérique latine</span> et <span class="place">Afrique</span>&nbsp;: économies d'exportation de produits bruts, dépendantes des capitaux européens et américains</li>
+        <li><span class="place">Moyen-Orient</span> et <span class="place">Maghreb</span>&nbsp;: encerclement économique et financier</li>
+        <li>pays neufs de peuplement (<span class="place">Argentine</span>, <span class="place">Australie</span>, <span class="place">Canada</span>)&nbsp;: prospérité agricole et immigration</li>
+      </ul>
+  </div>
+
+  </section>
+
+  <section id="II-B" style="--accent:#1C5FA8;--accent-soft:#DCE8F7">
+  <div class="hdr">II. Un monde qui change · B</div>
+  <div class="rule"></div>
+  <h1>B. Des revendications protéiformes</h1>
+  <div class="sub2">La domination européenne suscite des contestations, en Europe comme dans le monde dominé.</div>
+
+  <div class="wash"><h2>1. En Europe</h2></div>
+
+  <div class="entry" id="mouvement-ouvrier">
+    <span class="term">Mouvement ouvrier</span>
+      <ul class="pts">
+        <li>nouvelle classe ouvrière, plus jeune, féminisée, immigrée, «&nbsp;en miettes&nbsp;» (électricité, taylorisme)</li>
+        <li>grèves spontanées puis syndicats&nbsp;: <span class="chiffre">4,1 millions</span> de syndiqués britanniques (<span class="date">1914</span>), CGT <span class="chiffre">700 000</span></li>
+        <li><span class="term">Trade-Unions</span>, <span class="term">CGT</span> (<span class="date">1895</span>), essor du socialisme (Internationale)</li>
+      </ul>
+      <div class="sub">
+        <span class="term">Malaise agricole</span>
+        <ul class="pts">
+          <li>les agriculteurs européens peinent à trouver des débouchés et à se moderniser</li>
+        </ul>
+      </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="wash"><h2>2. Dans le monde dominé</h2></div>
+
+  <div class="entry" id="nationalismes-du-monde-domine">
+    <span class="term">Nationalismes du monde dominé</span>
+      <ul class="pts">
+        <li>la colonisation crée aussi des conditions de démarrage (transports, irrigation, industrie)</li>
+        <li>capitalisme indigène en <span class="place">Égypte</span>, en <span class="place">Inde</span>, en <span class="place">Chine</span>&nbsp;; nouvelles élites occidentalisées</li>
+        <li>traditionalisme de résistance (révolte des <span class="person">Boxers</span>, jacqueries du Quang-nam) + construction nationale</li>
+        <li><span class="person">Parti du Congrès</span> (<span class="date">1885</span>) en Inde&nbsp;; <span class="person">Phan Boï Châu</span> et <span class="person">Phan Chu Trinh</span> en Indochine</li>
+      </ul>
+      <div class="sub">
+        <span class="term">Réformisme musulman</span>
+        <ul class="pts">
+          <li><span class="person">Jamal al-Din al-Afghani</span>&nbsp;: concilier l'islam et le monde moderne</li>
+          <li>panislamisme de <span class="person">Muhammad Abduh</span> (revue <i>Al-Manar</i>, <span class="date">1898</span>)</li>
+          <li>≠ laïcisme des <span class="person">Jeunes-Turcs</span></li>
+        </ul>
+      </div>
+  </div>
+
+  </section>
+
+<div class="partband" style="background:#B3372C">III. Des facteurs de tension pas toujours visibles&nbsp;: la fin du progrès&nbsp;?</div>
+
+  <section id="III-A" style="--accent:#B3372C;--accent-soft:#FBE2DE">
+  <div class="hdr">III. Des facteurs de tension pas toujours visibles&nbsp;: la fin du progrès&nbsp;? · A</div>
+  <div class="rule"></div>
+  <h1>A. Mondialisation, internationalisation, européanisation ou «&nbsp;anglobalisation&nbsp;»&nbsp;?</h1>
+  <div class="sub2">Derrière la prospérité, des déséquilibres qui menacent la domination européenne.</div>
+
+  <div class="entry" id="crises-cycliques">
+    <span class="term">Crises cycliques</span>
+      <ul class="pts">
+        <li>crises d'origine spéculative&nbsp;: <span class="date">1900&#8209;1904</span>, <span class="date">1906&#8209;1907</span>, <span class="date">1910&#8209;1913</span></li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="antagonisme-industriel-europeen">
+    <span class="term">Antagonisme industriel européen</span>
+      <ul class="pts">
+        <li>rivalité France / Allemagne / Grande-Bretagne&nbsp;; l'<span class="person">Allemagne</span> 2<sup>e</sup> puissance industrielle mondiale</li>
+        <li>concentration insuffisante, carences de gestion → déséquilibres de compétitivité en Europe</li>
+        <li>la <span class="person">Grande-Bretagne</span> n'est plus l'«&nbsp;atelier du monde&nbsp;»&nbsp;: déclin relatif</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="myopie-financiere-europeenne">
+    <span class="term">Myopie financière européenne</span>
+      <ul class="pts">
+        <li>dynamisme financier américain («&nbsp;porte ouverte&nbsp;») mal perçu par les Européens</li>
+        <li>lenteur de l'épargne à s'orienter vers les actions, fiscalité incohérente</li>
+      </ul>
+  </div>
+
+  </section>
+
+  <section id="III-B" style="--accent:#B3372C;--accent-soft:#FBE2DE">
+  <div class="hdr">III. Des facteurs de tension pas toujours visibles&nbsp;: la fin du progrès&nbsp;? · B</div>
+  <div class="rule"></div>
+  <h1>B. Un monde qui se crispe</h1>
+  <div class="sub2">Pourquoi un système d'alliances devient une bombe à retardement.</div>
+
+  <div class="entry" id="crise-des-valeurs">
+    <span class="term">Crise des valeurs</span>
+      <ul class="pts">
+        <li>«&nbsp;malaise dans la civilisation&nbsp;» (<span class="person">Freud</span>)&nbsp;; fascination pour la mort et la folie</li>
+        <li>nihilisme et «&nbsp;volonté de puissance&nbsp;» (<span class="person">Nietzsche</span>, la «&nbsp;mort de Dieu&nbsp;»)</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="poudriere-des-balkans">
+    <span class="term">Poudrière des Balkans</span>
+      <ul class="pts">
+        <li>la <span class="term">question d'Orient</span> provoque crises et guerres depuis un siècle (guerre de Crimée)</li>
+        <li>longtemps contenue… jusqu'aux guerres balkaniques (<span class="date">1912&#8209;1913</span>)</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="engrenage-des-alliances">
+    <span class="term">Engrenage des alliances</span>
+      <ul class="pts">
+        <li>la course aux armements ne suffit pas&nbsp;: c'est la conjoncture mondiale qui entraîne la guerre</li>
+        <li>trois facteurs&nbsp;: situation internationale fluide, préparatifs militaires conjoints, ralliement britannique</li>
+        <li><span class="person">Grande-Bretagne</span> dans le camp antiallemand (<span class="date">1903&#8209;1907</span>) malgré le «&nbsp;Grand Jeu&nbsp;» avec la Russie</li>
+      </ul>
+      <div class="sub">
+        <span class="term">Weltpolitik</span>
+        <ul class="pts">
+          <li><span class="person">Guillaume II</span> réclame «&nbsp;une place au soleil&nbsp;»&nbsp;; flotte allemande contre le <i>two-power standard</i></li>
+        </ul>
+      </div>
+      <div class="sub">
+        <span class="term">Doctrine Monroe</span>
+        <ul class="pts">
+          <li>le continent américain réservé aux ambitions de <span class="place">Washington</span></li>
+        </ul>
+      </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="equation-croissance-puissance">
+    <span class="term">Équation croissance = puissance</span>
+      <ul class="pts">
+        <li>l'accumulation capitaliste ne connaît pas de limite (<span class="person">Eric Hobsbawm</span>)</li>
+        <li>la concurrence économique devient indissociable des décisions politiques et militaires (pétrole)</li>
+        <li>surprise des gouvernements devant l'enthousiasme des peuples en <span class="date">1914</span>&nbsp;; au moins <span class="chiffre">20 millions</span> de morts et blessés</li>
+      </ul>
+      <div class="sub">
+        <span class="term">L'incertitude de la puissance</span>
+        <ul class="pts">
+          <li>après <span class="date">1914</span>, le passé devient «&nbsp;âge d'or&nbsp;»&nbsp;: même le sens des mots «&nbsp;catastrophe&nbsp;» et «&nbsp;millions&nbsp;» change</li>
+        </ul>
+      </div>
+  </div>
+
+  </section>
+
+ <div class="partband idxband">Index de révision
+    <span class="sub">Acteurs, chiffres clés et échelles/espaces du cours — cliquez un nom pour revenir à sa fiche.</span>
+</div>
+<section id="acteurs">
+<h1 class="idxh1biglex" style="color:#1E7A4C;border-color:#1E7A4C">Acteurs</h1>
+<div class="sub2">Qui ils étaient réellement — fonction, rôle — avant le détail des événements auxquels ils sont associés dans le cours.</div>
+<h3 class="idxgrp">Historiens &amp; penseurs cités</h3>
+<div class="idxgrid">
+<div id="act-eric-hobsbawm"><a href="#fin-de-la-civilisation-du-xixe-siecle"><span class="person">Eric Hobsbawm</span></a> — historien britannique&nbsp;; <i>L'Âge des extrêmes</i>&nbsp;: la Grande Guerre marque l'effondrement de la civilisation libérale et bourgeoise du XIX<sup>e</sup> siècle.</div>
+<div id="act-suzanne-berger"><a href="#premiere-mondialisation"><span class="person">Suzanne Berger</span></a> — politiste américaine&nbsp;; forge l'expression de «&nbsp;première mondialisation&nbsp;» pour la période <span class="date">1870&#8209;1914</span>.</div>
+<div id="act-christopher-clark"><a href="#fin-de-la-civilisation-du-xixe-siecle"><span class="person">Christopher Clark</span></a> — historien australien&nbsp;; <i>Les Somnambules</i> (<span class="date">2013</span>)&nbsp;: des dirigeants marchant vers la guerre sans la voir venir.</div>
+<div id="act-alfred-t-mahan"><a href="#imperialisme-americain"><span class="person">Alfred T. Mahan</span></a> — officier de marine américain&nbsp;; théoricien du <i>sea power</i> (<span class="date">1890</span>), inspire la construction de la flotte des États-Unis.</div>
+<div id="act-freud"><a href="#crise-des-valeurs"><span class="person">Freud</span></a> — fondateur de la psychanalyse&nbsp;; diagnostique un «&nbsp;malaise dans la civilisation&nbsp;».</div>
+<div id="act-nietzsche"><a href="#crise-des-valeurs"><span class="person">Nietzsche</span></a> — philosophe allemand&nbsp;; la «&nbsp;mort de Dieu&nbsp;» et la «&nbsp;volonté de puissance&nbsp;» nourrissent le nihilisme fin-de-siècle.</div>
+<div id="act-joseph-conrad"><a href="#mission-civilisatrice"><span class="person">Joseph Conrad</span></a> — romancier&nbsp;; <i>Au cœur des ténèbres</i> (<span class="date">1899</span>) dénonce les atrocités coloniales au Congo.</div>
+<div id="act-kipling"><a href="#mission-civilisatrice"><span class="person">Kipling</span></a> — écrivain britannique, prix Nobel&nbsp;; chantre du «&nbsp;fardeau de l'homme blanc&nbsp;».</div>
+</div>
+<h3 class="idxgrp">Dirigeants</h3>
+<div class="idxgrid">
+<div id="act-theodore-roosevelt"><a href="#imperialisme-americain"><span class="person">Theodore Roosevelt</span></a> — président des États-Unis (<span class="date">1901&#8209;1909</span>)&nbsp;; <i>big stick</i> et diplomatie du dollar dans la Caraïbe, progressisme à l'intérieur.</div>
+<div id="act-woodrow-wilson"><a href="#progressisme"><span class="person">Woodrow Wilson</span></a> — président des États-Unis à partir de <span class="date">1913</span>&nbsp;; poursuit les réformes progressistes.</div>
+<div id="act-mutsu-hito"><a href="#ere-meiji"><span class="person">Mutsu Hito</span></a> — empereur du Japon (<span class="date">1867&#8209;1912</span>)&nbsp;; proclame l'ère Meiji et la modernisation du pays.</div>
+<div id="act-guillaume-ii"><a href="#engrenage-des-alliances"><span class="person">Guillaume II</span></a> — empereur allemand&nbsp;; mène la <i>Weltpolitik</i> et réclame «&nbsp;une place au soleil&nbsp;».</div>
+<div id="act-jules-ferry"><a href="#mission-civilisatrice"><span class="person">Jules Ferry</span></a> — homme d'État français&nbsp;; théorise le devoir des «&nbsp;races supérieures&nbsp;» de civiliser.</div>
+<div id="act-sun-yat-sen"><a href="#democratie-liberale"><span class="person">Sun Yat-sen</span></a> — révolutionnaire chinois&nbsp;; «&nbsp;triple démisme&nbsp;»&nbsp;: indépendance, souveraineté, bien-être du peuple.</div>
+</div>
+<h3 class="idxgrp">Économie &amp; entreprises</h3>
+<div class="idxgrid">
+<div id="act-frederick-taylor"><a href="#premiere-puissance-industrielle"><span class="person">Frederick Taylor</span></a> — ingénieur américain&nbsp;; organisation scientifique du travail (<span class="date">1911</span>).</div>
+<div id="act-henry-ford"><a href="#premiere-puissance-industrielle"><span class="person">Henry Ford</span></a> — industriel américain&nbsp;; fordisme et production de masse de la Ford T.</div>
+<div id="act-zaibatsus"><a href="#ere-meiji"><span class="person">Zaibatsus</span></a> — conglomérats japonais (<span class="person">Mitsui</span>, <span class="person">Mitsubishi</span>) liés à l'État, moteurs de l'impérialisme japonais.</div>
+</div>
+<h3 class="idxgrp">Mouvements du monde dominé</h3>
+<div class="idxgrid">
+<div id="act-parti-du-congres"><a href="#nationalismes-du-monde-domine"><span class="person">Parti du Congrès</span></a> — parti nationaliste indien fondé en <span class="date">1885</span>&nbsp;; revendique le <i>self-government</i>.</div>
+<div id="act-jeunes-turcs"><a href="#geographie-de-la-democratie-en-europe"><span class="person">Jeunes-Turcs</span></a> — officiers réformateurs ottomans (<span class="date">1908</span>), nationalistes et laïcisants.</div>
+<div id="act-muhammad-abduh"><a href="#nationalismes-du-monde-domine"><span class="person">Muhammad Abduh</span></a> — grand mufti d'Égypte, figure du réformisme musulman et du panislamisme.</div>
+<div id="act-boxers"><a href="#nationalismes-du-monde-domine"><span class="person">Boxers</span></a> — société secrète chinoise&nbsp;; soulèvement xénophobe contre les étrangers (<span class="date">1899&#8209;1901</span>).</div>
+</div>
+</section>
+
+<section id="chiffres">
+<h1 class="idxh1biglex" style="color:#B8911F;border-color:#B8911F">Chiffres clés</h1>
+<div class="sub2">Les ordres de grandeur à connaître pour mesurer la domination européenne et ses limites.</div>
+<h3 class="idxgrp">Domination européenne</h3>
+<div class="idxgrid">
+<div id="chf-26"><a href="#poids-demographique-de-l-europe"><span class="chiffre">26 %</span></a> — part de l'Europe (Russie comprise) dans la population mondiale vers <span class="date">1913</span>.</div>
+<div id="chf-12-5-millions"><a href="#emigration-de-masse"><span class="chiffre">12,5 millions</span></a> — Européens partis définitivement entre <span class="date">1905</span> et <span class="date">1913</span>.</div>
+<div id="chf-83"><a href="#revolution-des-transports-et-des-communications"><span class="chiffre">83 %</span></a> — part de la flotte de commerce mondiale contrôlée par les Européens.</div>
+<div id="chf-62"><a href="#revolution-des-transports-et-des-communications"><span class="chiffre">62 %</span></a> — part britannique des <span class="chiffre">450 000 km</span> de câbles sous-marins en <span class="date">1914</span>.</div>
+<div id="chf-200-md-f"><a href="#exportation-de-capitaux"><span class="chiffre">200 Md F</span></a> — capitaux exportés dans le monde en <span class="date">1914</span>, dont les 9/10<sup>e</sup> par l'Europe.</div>
+<div id="chf-60"><a href="#gold-standard"><span class="chiffre">60 %</span></a> — part du stock d'or mondial détenue par l'Europe.</div>
+</div>
+<h3 class="idxgrp">Nouvelles puissances</h3>
+<div class="idxgrid">
+<div id="chf-35-8"><a href="#premiere-puissance-industrielle"><span class="chiffre">35,8 %</span></a> — part des États-Unis dans la production industrielle mondiale en <span class="date">1914</span>.</div>
+<div id="chf-70"><a href="#premiere-puissance-industrielle"><span class="chiffre">70 %</span></a> — part des États-Unis dans la production mondiale de pétrole.</div>
+<div id="chf-80"><a href="#statut-semi-colonial-de-la-chine"><span class="chiffre">80 %</span></a> — part de la production chinoise de charbon et de fer contrôlée par les Européens en <span class="date">1914</span>.</div>
+<div id="chf-20-millions"><a href="#equation-croissance-puissance"><span class="chiffre">20 millions</span></a> — morts et blessés de la Grande Guerre (au moins).</div>
+</div>
+</section>
+
+<section id="espaces">
+<h1 class="idxh1biglex" style="color:#7A4C9C;border-color:#7A4C9C">Échelles &amp; espaces</h1>
+<div class="sub2">Ce que chaque espace représente dans la domination européenne et ses contestations.</div>
+<h3 class="idxgrp">Cœurs de la puissance</h3>
+<div class="idxgrid">
+<div id="esp-londres"><a href="#gold-standard"><span class="place">Londres</span></a> — première place financière mondiale, cœur du système de la livre et de l'étalon-or.</div>
+<div id="esp-europe-du-nord-ouest"><a href="#democratie-liberale"><span class="place">Europe du Nord-Ouest</span></a> — cœur industriel, financier et démocratique du monde de <span class="date">1913</span>.</div>
+<div id="esp-etats-unis"><a href="#premiere-puissance-industrielle"><span class="place">États-Unis</span></a> — nouveau centre de la puissance industrielle, encore isolationniste.</div>
+<div id="esp-japon"><a href="#ere-meiji"><span class="place">Japon</span></a> — seule puissance non occidentale modernisée et impérialiste.</div>
+</div>
+<h3 class="idxgrp">Espaces dominés et convoités</h3>
+<div class="idxgrid">
+<div id="esp-chine"><a href="#statut-semi-colonial-de-la-chine"><span class="place">Chine</span></a> — exemple achevé du statut semi-colonial (<i>break up</i>).</div>
+<div id="esp-afrique"><a href="#pacte-colonial"><span class="place">Afrique</span></a> — objet de la course coloniale, mais peu rentable (sauf l'<span class="place">Afrique du Sud</span>).</div>
+<div id="esp-amerique-latine"><a href="#marges-de-l-industrialisation"><span class="place">Amérique latine</span></a> — espace d'exportation de produits bruts, chasse gardée croissante des États-Unis.</div>
+<div id="esp-inde"><a href="#nationalismes-du-monde-domine"><span class="place">Inde</span></a> — joyau de l'empire britannique&nbsp;; naissance du nationalisme indien.</div>
+<div id="esp-balkans"><a href="#poudriere-des-balkans"><span class="place">Balkans</span></a> — «&nbsp;poudrière de l'Europe&nbsp;», cœur de la question d'Orient.</div>
+<div id="esp-pays-neufs"><a href="#emigration-de-masse"><span class="place">Pays neufs</span></a> — États-Unis, Canada, Argentine, Australie&nbsp;: terres d'immigration européenne.</div>
+</div>
+</section>
+
+</div>
+
+<script>
+(function(){
+  var indexSections = ['acteurs','chiffres','espaces'];
+  var nameMap = {};
+  var counter = 0;
+
+  function normalize(s){
+    return s.replace(/ /g,' ').replace(/\s+/g,' ').trim();
+  }
+
+  // 1) Give every index entry a stable id, and record every name/place/figure
+  //    it contains so body mentions can link back to it.
+  indexSections.forEach(function(secId){
+    var sec = document.getElementById(secId);
+    if(!sec) return;
+    var divs = sec.querySelectorAll('.idxgrid > div');
+    divs.forEach(function(div){
+      if(!div.id){
+        div.id = 'idx-' + (counter++);
+      }
+      var spans = div.querySelectorAll('span.person, span.place, span.chiffre');
+      spans.forEach(function(span){
+        var key = normalize(span.textContent);
+        if(key && !(key in nameMap)){
+          nameMap[key] = div.id;
+        }
+      });
+    });
+  });
+
+  // 2) Walk every other person/place/chiffre mention in the document and,
+  //    where its text matches an index entry, wrap it in a link to that entry.
+  var candidates = document.querySelectorAll('span.person, span.place, span.chiffre');
+  candidates.forEach(function(span){
+    if(span.closest('#acteurs, #chiffres, #espaces')) return;
+    if(span.closest('a')) return;
+    var key = normalize(span.textContent);
+    var targetId = nameMap[key];
+    if(targetId){
+      var a = document.createElement('a');
+      a.href = '#' + targetId;
+      a.className = 'autolink';
+      span.parentNode.insertBefore(a, span);
+      a.appendChild(span);
+    }
+  });
+})();
+
+// 3) Make every in-page link land in the middle of the screen instead of
+//    jumping to the very top (where the sticky nav bar can hide/cut it off).
+(function(){
+  function centerOn(id, smooth){
+    if(!id) return;
+    var el = document.getElementById(id);
+    if(!el) return;
+    el.scrollIntoView({behavior: smooth ? 'smooth' : 'auto', block: 'center'});
+  }
+
+  // Let the browser follow the link normally (so the URL hash really changes
+  // and the native :target CSS flash-highlight still fires), then nudge the
+  // scroll position to the middle of the screen right after.
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a[href^="#"]');
+    if(!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if(!id) return;
+    if(!document.getElementById(id)) return;
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){ centerOn(id, true); });
+    });
+  });
+
+  // Direct load / refresh on a URL that already has a hash.
+  if(window.location.hash){
+    window.addEventListener('load', function(){
+      setTimeout(function(){ centerOn(window.location.hash.slice(1), false); }, 50);
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
