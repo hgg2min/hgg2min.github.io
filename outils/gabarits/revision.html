@@ -202,6 +202,7 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
     if (s.s === 'new') SRS._new = { day: today(), count: newDone() + 1 };
     const r = next(s, b, Date.now());
     delete r.m;
+    r.t = Date.now();   // date de la révision : sert à fusionner la progression entre appareils
     SRS[card.id] = r;
     save('hgg-srs', SRS);
     study();
@@ -250,6 +251,8 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
     if (t === 'par-coeur') renderList(); else { card = null; decks(); }
   }
   window.addEventListener('hashchange', route);
+  // progression reçue d'un autre appareil : on recharge, sauf au milieu d'une carte
+  window.addEventListener('hgg-sync', () => { SRS = load('hgg-srs', {}); if (!card) route(); });
   route();
 }
 </script>

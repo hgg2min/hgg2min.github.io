@@ -64,3 +64,8 @@ Pour corriger ou compléter l'une de ces fiches (par exemple avec tes notes manu
 - **Cible ◎** à côté du titre de chaque carte et encadré : **pleine et rouge** = à savoir par cœur (sélection du site, 15 par fiche, dans **`par-coeur.json`**, ou ajout personnel). Un appui l'ajoute ou la retire ; tes choix sont enregistrés dans ton navigateur et repris dans la liste et les flashcards.
 - **Écran d'entrée** : à la première visite (une fois par session), on fait glisser le curseur (ou on maintient la barre espace) pour que l'avion tire sur la cible et ouvre le site.
 - **Espace révision** (bouton sur l'accueil, ou ◎ dans la barre) : flashcards avec la répétition espacée d'Anki (espace = retourner ; ← Q à revoir, ↓ S difficile, → D correct, ↑ Z facile ; 20 nouvelles cartes par jour) et l'onglet « À savoir par cœur ».
+
+## Synchronisation entre appareils (Firebase)
+
+- Menu ☰ → **Compte** → « Se connecter avec Google ». Une fois connecté, tes cibles « par cœur », ta progression des flashcards et ton thème suivent ton compte sur tous tes appareils.
+- Projet Firebase : **hgg-cb0c6**. Les règles de sécurité de la base sont dans le fichier **`firestore.rules`** (à copier dans Firestore → Règles → Publier si on les modifie).

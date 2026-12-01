@@ -139,6 +139,7 @@
       mark();
     });
     mark();
+    window.addEventListener('hgg-sync', mark);   // cibles reçues d'un autre appareil
     term.insertAdjacentElement('afterend', b);
   });
 

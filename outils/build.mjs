@@ -196,7 +196,7 @@ const NAV_DATA = {
     })).filter((th) => th.fiches.length),
   })).filter((m) => m.themes.length),
 };
-const NAV = (base, here) => `<script>window.HGG_NAV = ${JSON.stringify(NAV_DATA).replace(/</g, '\\u003c')}; window.HGG_BASE = '${base}'; window.HGG_HERE = '${here}';</script>\n<script>\n${asset('nav.js')}</script>\n`;
+const NAV = (base, here) => `<script>window.HGG_NAV = ${JSON.stringify(NAV_DATA).replace(/</g, '\\u003c')}; window.HGG_BASE = '${base}'; window.HGG_HERE = '${here}';</script>\n<script>\n${asset('nav.js')}</script>\n<script type="module">\n${asset('sync.js')}</script>\n`;
 const tpl = (name, vars, here = name === 'accueil.html' ? 'index.html' : name) => fs.readFileSync(path.join(TPL, name), 'utf8')
   .replace(/\{\{(\w+)\}\}/g, (_, k) => vars[k] ?? '')
   .replace('</head>', THEME + NAV('', here) + '</head>')
