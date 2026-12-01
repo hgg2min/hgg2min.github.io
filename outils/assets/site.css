@@ -112,3 +112,6 @@ footer a{color:var(--sub)}
   .figures b{font-size:28px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* petit téléphone : raccourcis, titre et réglages tiennent sur une ligne */
+@media(max-width:480px){.top .wrap{gap:4px 5px;padding-left:6px;padding-right:6px}.top .logo{font-size:13px}.top .hgg-nav{margin-right:2px;padding-right:4px}.top .hgg-nav a,.top .hgg-nav button{width:29px}
+  .top .wrap{position:relative;padding-right:38px}.top .wrap>.hgg-set{position:absolute;right:4px;top:11px}}

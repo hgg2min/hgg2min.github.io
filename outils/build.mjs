@@ -178,12 +178,17 @@ const THEME = `<script>\n${asset('theme.js')}</script>\n`;
 // Menu latéral : plan du site commun à toutes les pages
 const MOD_COLORS = ['#1E7A4C', '#1C5FA8', '#7A4C9C', '#B3372C'];
 const NAV_DATA = {
+  // barre du haut : accueil, lexique, outils de révision
   pages: [
     { href: 'index.html', t: 'Accueil', i: 'home' },
     { href: 'lexique.html', t: 'Lexique général', i: 'book' },
-    { href: 'essentiel.html', t: "L'essentiel", i: 'target' },
-    { href: 'revision.html', t: 'Flashcards', i: 'cards' },
-    { href: 'exercices.html', t: 'Exercices', i: 'pen' },
+    { href: 'reviser.html', t: 'Outils de révision', i: 'tools' },
+  ],
+  // pages rangées dans « Outils de révision » (menu ☰ et page de choix)
+  revision: [
+    { href: 'essentiel.html', t: "L'essentiel", i: 'star' },
+    { href: 'revision.html', t: 'Flashcards', i: 'target' },
+    { href: 'exercices.html', t: 'Exercices (page blanche, défi du jour)', i: 'pen' },
     { href: 'carte-mentale.html', t: 'Cartes mentales', i: 'map' },
   ],
   outils: [{ href: 'verification.html', t: 'Vérification des fiches', i: 'check' }],
@@ -218,7 +223,7 @@ const dock = (f) => `
   ${HAS_PDF ? `<a class="dl" href="../telechargements/${pdfName(f.file)}" download title="Télécharger la fiche en PDF (prête à imprimer)">⬇ PDF</a>` : ''}
   <a class="dl" href="../telechargements/${f.file}" download title="Télécharger la fiche en HTML (interactive, s'ouvre dans le navigateur)">⬇ HTML</a>
 </nav>
-<script>window.HGG_ESS = ${JSON.stringify({ file: f.file, ids: [...f.essIds].filter((id) => f.entries[id]) })};</script>
+<script>window.HGG_ESS = ${JSON.stringify({ file: f.file, ids: [...f.essIds].filter((id) => f.entries[id]), flash: [...new Set(f.ess.filter((g) => FLASH.includes(g.k)).flatMap((g) => g.items.map((it) => it.id)))].filter((id) => f.entries[id]) })};</script>
 ${READ}`;
 for (const f of fiches) {
   const h = withPrint(f.html);
@@ -300,6 +305,7 @@ const nbTermes = lexique.filter((e) => e.c !== 'chiffre').length;
 fs.writeFileSync(path.join(OUT, 'index.html'), tpl('accueil.html', {
   TITRE: esc(site.titre), SOUSTITRE: esc(site.sousTitre), NAV: navHtml, MODULES: modulesHtml, PROGRESS: progress,
   NBFICHES: fiches.length, NBTERMES: nbTermes, NBCHIFFRES: lexique.length - nbTermes,
+  CONCOURS: esc(site.concours || '04-12'),
 }));
 
 // Lexique
@@ -348,6 +354,9 @@ fs.writeFileSync(path.join(OUT, 'revision.html'), tpl('revision.html', {
     cards: ordered.flatMap((f) => f.ess.filter((g) => FLASH.includes(g.k)).flatMap((g) => g.items.map((it, i) => ({ id: `${f.file}#${g.k}#${i}`, f: f.file, a: it.id, type: g.k, q: it.q, r: it.r })))),
   }).replace(/</g, '\\u003c'),
 }));
+
+// Outils de révision : page de choix
+fs.writeFileSync(path.join(OUT, 'reviser.html'), tpl('reviser.html', { TITRE: esc(site.titre) }));
 
 // Exercices : page blanche (une carte du cours = un sujet) et défi du jour (QCM tirés des flashcards)
 // Pour chaque carte : son titre, sa partie, tout son texte et ses éléments repérés dans la fiche (dates, acteurs, lieux, chiffres, notions).

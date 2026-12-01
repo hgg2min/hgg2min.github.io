@@ -11,7 +11,7 @@
 <style>
 .lhead{padding-block:clamp(24px,3vw,44px) 18px;border-bottom:1px solid var(--line)}
 .lhead h1{font-size:clamp(32px,4vw,46px)}
-.lhead h1 span{color:#B3372C}
+.lhead h1 span{color:#E0B21F}
 .lhead p{color:var(--sub);margin:8px 0 0;max-width:46em}
 .ess{padding-block:28px 36px;border-bottom:1px solid var(--line);scroll-margin-top:60px}
 .ehead{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:14px}
@@ -58,8 +58,8 @@
 </header>
 
 <div class="lhead"><div class="wrap">
-  <h1><span>◎</span> L'essentiel</h1>
-  <p>Pour chaque chapitre, les éléments les plus importants, rangés par type : citations, définitions, auteurs et œuvres, notions, acteurs, dates, chiffres et lieux. Ce sont ceux qu'il faut savoir restituer en devoir ; ils alimentent aussi les flashcards. En <b>mode révision</b>, les réponses sont cachées : retrouve-les de tête, puis touche une ligne pour vérifier.</p>
+  <h1><span>★</span> L'essentiel</h1>
+  <p>Pour chaque chapitre, les éléments les plus importants, rangés par type : citations, définitions, auteurs et œuvres, notions, acteurs, dates, chiffres et lieux. Ce sont ceux qu'il faut savoir restituer en devoir ; Dans les fiches, l'<b>étoile ★</b> ajoute ou retire un élément de cette page ; la <b>cible ◎</b> en fait une flashcard (et l'ajoute ici aussi). En <b>mode révision</b>, les réponses sont cachées : retrouve-les de tête, puis touche une ligne pour vérifier.</p>
 </div></div>
 
 <main class="wrap">
@@ -70,9 +70,14 @@
 
 <script>
 {
-  // la cible ◎ des fiches commande cette page : éléments retirés masqués, ajouts personnels à la fin de chaque chapitre
+  // l'étoile ★ des fiches commande cette page (ajouter une flashcard avec ◎ l'y met aussi) :
+  // éléments retirés masqués, ajouts personnels à la fin de chaque chapitre
   let perso = [], off = [];
-  try { perso = JSON.parse(localStorage.getItem('hgg-pc-perso')) || []; off = JSON.parse(localStorage.getItem('hgg-pc-off')) || []; } catch (e) {}
+  const get = (k) => JSON.parse(localStorage.getItem(k)) || [];
+  try {
+    if (localStorage.getItem('hgg-ess-perso') == null) { perso = get('hgg-pc-perso'); off = get('hgg-pc-off'); }
+    else { perso = get('hgg-ess-perso'); off = get('hgg-ess-off'); }
+  } catch (e) {}
   document.querySelectorAll('.eit[data-k]').forEach((li) => { if (off.includes(li.dataset.k)) li.remove(); });
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   document.querySelectorAll('.ess[data-file]').forEach((sec) => {

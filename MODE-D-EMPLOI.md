@@ -46,7 +46,9 @@ Tout est dans le fichier **`programme.json`**. Le plus simple : demande à Claud
 ## L'essentiel de chaque chapitre
 
 Une seule catégorie regroupe les éléments les plus importants de chaque chapitre, rangés par type : **citations, définitions, auteurs & œuvres, notions, acteurs, dates, chiffres, lieux**. La sélection est dans **`essentiel.json`** ; demande à Claude pour la modifier.
-On la retrouve sur la page **◎ L'essentiel** (avec un mode révision), dans les **flashcards**, dans le filtre « ◎ L'essentiel » du lexique général, et dans les fiches : la **cible ◎** à côté du titre d'une carte est pleine et rouge quand elle fait partie de l'essentiel.
+On la retrouve sur la page **★ L'essentiel**, dans le filtre du lexique général et dans les fiches. À côté du titre de chaque carte, deux boutons :
+- l'**étoile ★** (jaune quand elle est pleine) ajoute ou retire l'élément de **ta page L'essentiel** ;
+- la **cible ◎** (rouge quand elle est pleine) en fait une **flashcard**. Ajouter une flashcard l'ajoute aussi à L'essentiel ; l'étoile seule ne crée pas de flashcard.
 
 ## Les fiches générées (dossier `sources`)
 
@@ -79,3 +81,10 @@ Page **Exercices** (icône crayon dans la barre du haut) :
 - **Page blanche** : choisis un chapitre et un sujet (ou 🎲 Au hasard), lance le chrono, écris tout ce que tu sais puis clique sur **Corriger**. Chaque carte du cours devient un sujet. La correction est automatique : elle cherche dans ta réponse les dates, acteurs, lieux, chiffres et notions de la carte, et vérifie que ton vocabulaire est bien celui du sujet (cohérence). Elle donne une note sur 20 et écrit **en rouge les éléments manquants**. Elle ne juge pas la qualité du raisonnement.
 - **Défi du jour** : 10 questions à choix multiple tirées des flashcards, les mêmes pour tout le monde le même jour. Le score du premier essai est gardé, avec la série de jours d'affilée (synchronisée si tu es connecté).
 Les sujets se mettent à jour tout seuls quand tu ajoutes ou modifies une fiche.
+
+## Barre du haut et outils de révision
+En haut à gauche : ☰ menu, accueil, lexique, et la toque **Outils de révision**, qui ouvre la page où l'on choisit son exercice : page blanche (texte), flashcards, carte mentale, plus le défi du jour et L'essentiel.
+
+## Calendrier de la prépa (accueil)
+Une case par jour, du 1er septembre jusqu'au concours : semaines faites en vert foncé, semaine en cours en vert clair, aujourd'hui en rouge, concours en jaune. Il avance tout seul. La date du concours est dans **`programme.json`**, ligne `"concours": "04-12"` (mois-jour) : change-la quand la date officielle est connue.
+

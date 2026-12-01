@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Outils de révision — {{TITRE}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.lhead{padding-block:clamp(24px,3vw,40px) clamp(18px,2vw,26px);border-bottom:1px solid var(--line)}
+.lhead h1{font-size:clamp(32px,4vw,46px)}
+.lhead p{color:var(--sub);margin:8px 0 0;max-width:42em}
+main{padding-block:26px 48px}
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.kind{position:relative;display:flex;flex-direction:column;gap:10px;min-height:250px;padding:22px 22px 20px;border-radius:18px;background:var(--c);color:#fff;text-decoration:none;overflow:hidden;
+  box-shadow:0 10px 28px color-mix(in srgb,var(--c) 30%,transparent);transition:transform .18s,box-shadow .18s}
+.kind:hover{transform:translateY(-3px);box-shadow:0 16px 36px color-mix(in srgb,var(--c) 40%,transparent)}
+.kind svg{width:46px;height:46px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.kind .big{position:absolute;right:-26px;bottom:-30px;width:170px;height:170px;opacity:.13}
+.kind small{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;opacity:.75}
+.kind h2{font-size:clamp(26px,2.8vw,32px);color:#fff;margin:0}
+.kind p{margin:0;font-size:15px;line-height:1.45;opacity:.9;max-width:22em}
+.kind .go{margin-top:auto;font-weight:700;font-size:14.5px}
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.more a{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none}
+.more a:hover{border-color:var(--ink)}
+.more svg{flex:none;width:30px;height:30px;fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.more b{display:block;font-size:16px}
+.more span{font-size:13.5px;color:var(--sub)}
+@media(max-width:820px){.kinds{grid-template-columns:minmax(0,1fr)}.kind{min-height:0}.more{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html">L'HGG <span>en un peu plus de 2 min</span></a>
+  </div>
+</header>
+
+<div class="lhead"><div class="wrap">
+  <h1>Outils de révision</h1>
+  <p>Choisis ton type d'exercice.</p>
+</div></div>
+
+<main class="wrap">
+  <div class="kinds">
+    <a class="kind" href="exercices.html#page-blanche" style="--c:#1C5FA8">
+      <svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg>
+      <svg class="big" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg>
+      <small>Texte</small>
+      <h2>Page blanche</h2>
+      <p>Un sujet, un chrono : écris tout ce que tu sais. Note sur 20 et éléments manquants en rouge.</p>
+      <span class="go">Écrire →</span>
+    </a>
+    <a class="kind" href="revision.html" style="--c:#B3372C">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>
+      <svg class="big" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>
+      <small>Par cœur</small>
+      <h2>Flashcards</h2>
+      <p>Dates, chiffres, citations, définitions, œuvres : répétition espacée comme dans Anki.</p>
+      <span class="go">Réviser →</span>
+    </a>
+    <a class="kind" href="carte-mentale.html" style="--c:#0F7A82">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5.5" r="2"/><circle cx="19.5" cy="5.5" r="2"/><circle cx="4.5" cy="18.5" r="2"/><circle cx="19.5" cy="18.5" r="2"/><path d="M6 7l3.6 3M18 7l-3.6 3M6 17l3.6-3M18 17l-3.6-3"/></svg>
+      <svg class="big" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5.5" r="2"/><circle cx="19.5" cy="5.5" r="2"/><circle cx="4.5" cy="18.5" r="2"/><circle cx="19.5" cy="18.5" r="2"/><path d="M6 7l3.6 3M18 7l-3.6 3M6 17l3.6-3M18 17l-3.6-3"/></svg>
+      <small>Organiser</small>
+      <h2>Carte mentale</h2>
+      <p>Relie notions, acteurs et dates du lexique, déplace les bulles, puis imprime.</p>
+      <span class="go">Construire →</span>
+    </a>
+  </div>
+  <div class="more">
+    <a href="exercices.html#defi" style="--c:#C2410C"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></svg><div><b>Défi du jour</b><span>10 questions, une nouvelle série chaque jour</span></div></a>
+    <a href="essentiel.html" style="--c:#E0B21F"><svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg><div><b>L'essentiel</b><span>Les éléments clés de chaque chapitre, et tes ★</span></div></a>
+  </div>
+</main>
+
+<footer class="wrap"><a href="index.html">← Retour à l'accueil</a></footer>
+</body>
+</html>

@@ -1,5 +1,5 @@
 // Menu latéral (☰ en haut à gauche) : pages du site, fiches par module et thème,
-// et, dans une fiche, le plan de la fiche. Raccourcis fixes à côté du bouton : accueil, lexique, essentiels.
+// et, dans une fiche, le plan de la fiche. Raccourcis fixes à côté du bouton : accueil, lexique, outils de révision.
 // Le plan du site (window.HGG_NAV) est écrit dans chaque page par outils/build.mjs.
 (function () {
   var NAV = window.HGG_NAV, BASE = window.HGG_BASE || '', HERE = window.HGG_HERE || '';
@@ -14,6 +14,7 @@
     cards: '<rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 6V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2"/>',
     pen: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>',
     map: '<circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5.5" r="2"/><circle cx="19.5" cy="5.5" r="2"/><circle cx="4.5" cy="18.5" r="2"/><circle cx="19.5" cy="18.5" r="2"/><path d="M6 7l3.6 3M18 7l-3.6 3M6 17l3.6-3M18 17l-3.6-3"/>',
+    tools: '<path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.6c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3V11"/><path d="M21.5 9v5"/>',
     check: '<path d="M5 12.5 10 17 19 7.5"/>'
   };
   function svg(name) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[name] + '</svg>'; }
@@ -46,6 +47,7 @@
     '.hgg-drawer .lab{margin:0 4px 6px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#8A8371}' +
     '.hgg-drawer a{color:inherit;text-decoration:none}' +
     '.hgg-drawer .pg{display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:8px;font-weight:600}' +
+    '.hgg-drawer .pg.sub{margin-left:18px;padding-block:6px;font-weight:500;font-size:13.5px}' +
     '.hgg-drawer .pg:hover,.hgg-drawer .fi:hover,.hgg-drawer .pt:hover{background:#F1EFE9}' +
     '.hgg-drawer .here{background:#EFEDE7;box-shadow:inset 3px 0 0 #1C1C1A}' +
     // modules et fiches, comme sur l'accueil
@@ -112,6 +114,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     var host = document.querySelector('.topbar') || document.querySelector('.top .wrap');
+    var inRev = (NAV.revision || []).some(function (p) { return p.href === HERE; });
     if (!host) return;
     var st = document.createElement('style');
     st.textContent = CSS;
@@ -119,13 +122,14 @@
 
     host.insertAdjacentHTML('afterbegin', '<span class="hgg-nav">' +
       '<button class="hgg-burger" type="button" title="Menu" aria-label="Ouvrir le menu" aria-expanded="false">' + svg('menu') + '</button>' +
-      NAV.pages.map(function (p) { return '<a' + (p.href === HERE ? ' class="here"' : '') + ' href="' + esc(BASE + p.href) + '" title="' + esc(p.t) + '" aria-label="' + esc(p.t) + '">' + svg(p.i) + '</a>'; }).join('') +
+      NAV.pages.map(function (p) { return '<a' + (p.href === HERE || (p.href === 'reviser.html' && inRev) ? ' class="here"' : '') + ' href="' + esc(BASE + p.href) + '" title="' + esc(p.t) + '" aria-label="' + esc(p.t) + '">' + svg(p.i) + '</a>'; }).join('') +
       '</span>');
     burger = host.querySelector('.hgg-burger');
 
     var html = '<div class="dh"><b>L\'HGG <span>en un peu plus de 2 min</span></b><button class="x" type="button" aria-label="Fermer le menu">' + svg('close') + '</button></div><div class="db">';
     html += plan();
-    html += '<div class="sec">' + NAV.pages.map(function (p) { return link(p.href, 'pg', svg(p.i) + esc(p.t)); }).join('') + '</div>';
+    html += '<div class="sec">' + NAV.pages.map(function (p) { return link(p.href, 'pg', svg(p.i) + esc(p.t)); }).join('') +
+      (NAV.revision || []).map(function (p) { return link(p.href, 'pg sub', svg(p.i) + esc(p.t)); }).join('') + '</div>';
     NAV.modules.forEach(function (m) {
       html += '<div class="sec" style="--c:' + m.c + '"><div class="mh"><span class="mnum" style="background:' + m.c + '">Module ' + m.num + '</span></div><p class="mt">' + esc(m.titre) + '</p>';
       m.themes.forEach(function (th) {

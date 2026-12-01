@@ -85,54 +85,87 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
   window.addEventListener('scroll', function () { if (!pop.hidden) place(); }, { passive: true });
 
-  // ---------- l'essentiel : une cible sur chaque carte et chaque encadré ----------
-  // Cible pleine (rouge) = fait partie de l'essentiel : sélection du site ou ajout personnel.
-  // Un appui l'ajoute ou le retire (les retraits de la sélection du site sont mémorisés à part).
-  var PC = window.HGG_ESS || { file: '', ids: [] };
+  // ---------- ★ l'essentiel et ◎ flashcards : deux boutons sur chaque carte et chaque encadré ----------
+  // ★ pleine = fait partie de mon essentiel ; ◎ pleine = fait partie de mes flashcards.
+  // Ajouter aux flashcards ajoute aussi à l'essentiel ; l'étoile, elle, est indépendante.
+  // Sélection du site : les retraits sont mémorisés à part (hgg-ess-off, hgg-pc-off) ; ajouts personnels : hgg-ess-perso, hgg-pc-perso.
+  var PC = window.HGG_ESS || { file: '', ids: [], flash: [] };
   function load(k) { try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return []; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  // première visite après la séparation étoile / cible : l'essentiel reprend les anciens choix faits avec la cible
+  try {
+    if (localStorage.getItem('hgg-ess-perso') == null) {
+      save('hgg-ess-perso', load('hgg-pc-perso'));
+      save('hgg-ess-off', load('hgg-pc-off'));
+    }
+  } catch (e) {}
+  var KIND = {
+    star: { sym: '★', off: 'hgg-ess-off', perso: 'hgg-ess-perso', list: PC.ids, name: "l'essentiel" },
+    flash: { sym: '◎', off: 'hgg-pc-off', perso: 'hgg-pc-perso', list: PC.flash || [], name: 'mes flashcards' }
+  };
+  var buttons = [];
   document.querySelectorAll('.entry > .term, .entry .sub > .term').forEach(function (term) {
     var block = term.parentElement, card = term.closest('.entry');
     var key = card.id + '|' + txt(term);
-    var site = block === card && PC.ids.indexOf(card.id) >= 0 ? PC.file + '#' + card.id : null;   // sélection du site (cartes)
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'hgg-target';
-    b.textContent = '◎';
-    function on() {
-      if (site && load('hgg-pc-off').indexOf(site) < 0) return true;
-      return load('hgg-pc-perso').some(function (p) { return p.k === key; });
+    function item() {
+      var pts = [].map.call(block.querySelectorAll(':scope > .pts > li'), txt).join(' ; ');
+      // recto = l'en-tête (terme + date, auteur…), sans les points, encadrés ni boutons
+      var head = block.cloneNode(true);
+      head.querySelectorAll('.pts, .sub, .hgg-target').forEach(function (x) { x.remove(); });
+      return { k: key, f: PC.file, a: card.id, q: txt(head), r: pts, d: Date.now() };
     }
-    function mark() {
-      var v = on();
-      b.setAttribute('aria-pressed', v);
-      b.title = v ? "Fait partie de l'essentiel (appuie pour retirer)" : "Ajouter à mon essentiel";
-      b.setAttribute('aria-label', (v ? 'Retirer de' : 'Ajouter à') + " l'essentiel : " + txt(term));
+    function make(kind) {
+      var K = KIND[kind];
+      var site = block === card && K.list.indexOf(card.id) >= 0 ? PC.file + '#' + card.id : null;   // sélection du site (cartes)
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'hgg-target hgg-' + kind;
+      b.textContent = K.sym;
+      var api = {
+        on: function () {
+          if (site && load(K.off).indexOf(site) < 0) return true;
+          return load(K.perso).some(function (p) { return p.k === key; });
+        },
+        set: function (v) {
+          if (v === api.on()) return;
+          if (site) {
+            var off = load(K.off).filter(function (x) { return x !== site; });
+            if (!v) off.push(site);
+            save(K.off, off);
+            if (v && load(K.off).indexOf(site) < 0) return;
+          }
+          var list = load(K.perso).filter(function (p) { return p.k !== key; });
+          if (v && !(site && load(K.off).indexOf(site) < 0)) list.push(item());
+          save(K.perso, list);
+        },
+        mark: function () {
+          var v = api.on();
+          b.setAttribute('aria-pressed', v);
+          b.title = v ? 'Dans ' + K.name + ' (appuie pour retirer)' : 'Ajouter à ' + K.name;
+          b.setAttribute('aria-label', (v ? 'Retirer de ' : 'Ajouter à ') + K.name + ' : ' + txt(term));
+        },
+        b: b
+      };
+      return api;
     }
-    b.addEventListener('click', function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-      if (site) {
-        var off = load('hgg-pc-off'), i = off.indexOf(site);
-        if (i >= 0) off.splice(i, 1); else off.push(site);
-        save('hgg-pc-off', off);
-      } else {
-        var list = load('hgg-pc-perso').filter(function (p) { return p.k !== key; });
-        if (list.length === load('hgg-pc-perso').length) {
-          var pts = [].map.call(block.querySelectorAll(':scope > .pts > li'), txt).join(' ; ');
-          // recto = l'en-tête (terme + date, auteur…), sans les points, encadrés ni badges
-          var head = block.cloneNode(true);
-          head.querySelectorAll('.pts, .sub, .hgg-target').forEach(function (x) { x.remove(); });
-          list.push({ k: key, f: PC.file, a: card.id, q: txt(head), r: pts, d: Date.now() });
-        }
-        save('hgg-pc-perso', list);
-      }
-      mark();
+    var star = make('star'), flash = make('flash');
+    star.b.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      star.set(!star.on()); star.mark();
     });
-    mark();
-    window.addEventListener('hgg-sync', mark);   // cibles reçues d'un autre appareil
-    term.insertAdjacentElement('afterend', b);
+    flash.b.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      var v = !flash.on();
+      flash.set(v);
+      if (v) star.set(true);   // une flashcard fait toujours partie de l'essentiel
+      flash.mark(); star.mark();
+    });
+    star.mark(); flash.mark();
+    buttons.push(star, flash);
+    term.insertAdjacentElement('afterend', flash.b);
+    term.insertAdjacentElement('afterend', star.b);
   });
+  window.addEventListener('hgg-sync', function () { buttons.forEach(function (x) { x.mark(); }); });   // choix reçus d'un autre appareil
 
   // ---------- barre du haut ----------
   // couleur de chaque lien : celle de sa partie, ou celle du code couleur pour le lexique et l'index

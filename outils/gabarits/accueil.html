@@ -10,11 +10,36 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <style>
-/* bouton vers l'espace révision */
-.rev-btn{display:flex;flex-direction:column;gap:2px;margin-top:18px;max-width:30em;padding:14px 18px;border-radius:12px;background:#1C1C1A;color:#fff;text-decoration:none}
-.rev-btn b{font-size:16px;color:#FF6B61}
-.rev-btn span{font-size:14px;opacity:.8}
-.rev-btn:hover{background:#2A2A27}
+/* bouton vers les outils de révision : grand bandeau sous l'accueil */
+.rev-btn{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:22px;padding:clamp(22px,2.6vw,30px);
+  border-radius:20px;color:#fff;text-decoration:none;overflow:hidden;background:radial-gradient(110% 140% at 100% 0%,#2D4466 0%,#1A2536 45%,#121820 100%);
+  box-shadow:0 14px 34px rgba(18,24,32,.28);transition:transform .18s,box-shadow .18s}
+.rev-btn:hover{transform:translateY(-2px);box-shadow:0 20px 44px rgba(18,24,32,.36)}
+.rev-btn small{font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#F2C94C}
+.rev-btn h2{color:#fff;font-size:clamp(28px,3.6vw,42px);margin:4px 0 6px}
+.rev-btn p{margin:0;font-size:15.5px;opacity:.82;max-width:34em}
+.rev-btn .tiles{display:flex;gap:10px}
+.rev-btn .tile{display:flex;flex-direction:column;align-items:center;gap:8px;width:104px;padding:14px 8px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:13px;font-weight:600}
+.rev-btn .tile svg{width:32px;height:32px;fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rev-btn .arrow{justify-self:start;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:#F2C94C;color:#1C1C1A;font-weight:700;font-size:14.5px}
+.rev-btn .tile{flex:1;width:auto;text-align:center}
+
+/* calendrier de la prépa : une case par jour, une colonne par semaine */
+.cal{margin-top:16px}
+.cal h2{font-size:18px;margin-bottom:12px}
+.side{min-width:0;order:2}
+.cal .stats{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 12px;font-size:13px;color:var(--sub)}
+.cal .stats b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:26px;line-height:1.05;color:var(--ink);font-variant-numeric:tabular-nums}
+.cal .grid{display:grid;grid-auto-flow:column;grid-template-rows:auto repeat(7,auto);gap:3px}
+.cal .grid i{aspect-ratio:1;border-radius:2.5px;background:var(--empty);min-width:0}
+.cal .grid i.x{background:none}
+.cal .grid i.done{background:#1E7A4C}
+.cal .grid i.week{background:#6BBF8E}
+.cal .grid i.today{background:#B3372C;box-shadow:0 0 0 2px color-mix(in srgb,#B3372C 30%,transparent)}
+.cal .grid i.end{background:#F2C94C}
+.cal .grid span{font-size:10px;color:var(--sub);white-space:nowrap;overflow:visible;height:13px;line-height:13px}
+.cal .bar{height:7px;border-radius:4px;background:var(--empty);margin-top:12px;overflow:hidden}
+.cal .bar i{display:block;height:100%;background:linear-gradient(90deg,#1E7A4C,#6BBF8E)}
 
 /* écran d'entrée : titre, avion, glissière */
 #splash{position:fixed;inset:0;z-index:30000;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,4vh,40px);
@@ -24,8 +49,12 @@
 #splash.out{animation:splashOut .7s ease forwards}
 @keyframes splashOut{to{opacity:0;transform:scale(1.04)}}
 .sp-title{font-family:"Source Serif 4",Georgia,serif;font-weight:700;letter-spacing:-.02em;line-height:.95;margin:0;font-size:clamp(54px,11vw,150px)}
-.sp-title span{display:block;color:#F2C94C;font-size:.42em;letter-spacing:-.01em;margin-top:.2em}
-.sp-sub{margin:0;font-size:clamp(15px,1.6vw,18px);opacity:.75;max-width:34em}
+.sp-title em{font-style:normal;color:#F2C94C}
+.sp-title span{display:block;color:#fff;opacity:.92;font-size:.42em;letter-spacing:-.01em;margin-top:.2em}
+.sp-sub{margin:0;font-size:clamp(16px,1.8vw,20px);line-height:1.7;color:rgba(255,255,255,.82);max-width:36em}
+.sp-sub b{color:#F2C94C}
+.sp-sub .chip{display:inline-flex;align-items:center;gap:6px;padding:1px 10px 1px 7px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;font-weight:600;white-space:nowrap}
+.sp-sub .ic{width:1.05em;height:1.05em;fill:none;stroke:#F2C94C;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .sp-sky{position:relative;height:clamp(120px,22vh,220px)}
 .sp-jet{position:absolute;left:0;top:50%;width:clamp(180px,26vw,340px);transform:translate(0,-50%);filter:drop-shadow(0 14px 18px rgba(0,0,0,.45));will-change:transform}
 .sp-jet svg{display:block;width:100%;height:auto}
@@ -48,8 +77,8 @@
 </head>
 <body>
 <div id="splash" hidden role="dialog" aria-label="Entrée du site">
-  <h1 class="sp-title">L'HGG<span>en un peu plus de 2 min</span></h1>
-  <p class="sp-sub">Fiches de révision d'histoire, géographie et géopolitique du monde contemporain, prépa ECG.</p>
+  <h1 class="sp-title">L'<em>HGG</em><span>en un peu plus de 2 min</span></h1>
+  <p class="sp-sub">Tu es sur la mine d'or des ECG en <b>HGG</b> : ici, <span class="chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/></svg>lexique</span>, <span class="chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>cours</span> et <span class="chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg>exercices</span>. Fouine et apprends.</p>
   <div class="sp-sky" id="sp-sky">
     <div class="sp-goal" id="sp-goal" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="28"/><circle class="c" cx="50" cy="50" r="10"/></svg></div>
     <div class="sp-jet" id="sp-jet" aria-hidden="true"><svg viewBox="0 0 240 90">
@@ -166,15 +195,74 @@
         <input id="q" name="q" type="search" placeholder="Une notion, un acteur, un lieu…" autocomplete="off">
         <button class="btn primary" type="submit">Chercher</button>
       </form>
-      <a class="rev-btn" href="revision.html"><b>◎ Espace révision</b><span>Flashcards et éléments à savoir par cœur</span></a>
+      <a class="rev-btn" href="reviser.html">
+        <div>
+          <small>Espace révision</small>
+          <h2>Outils de révision</h2>
+          <p>Page blanche corrigée automatiquement, flashcards façon Anki, cartes mentales à imprimer, défi du jour.</p>
+        </div>
+        <div class="tiles" aria-hidden="true">
+          <span class="tile" style="--c:#7FB3F5"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg>Texte</span>
+          <span class="tile" style="--c:#FF6B61"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>Flashcards</span>
+          <span class="tile" style="--c:#5FD0C6"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5.5" r="2"/><circle cx="19.5" cy="5.5" r="2"/><circle cx="4.5" cy="18.5" r="2"/><circle cx="19.5" cy="18.5" r="2"/><path d="M6 7l3.6 3M18 7l-3.6 3M6 17l3.6-3M18 17l-3.6-3"/></svg>Carte mentale</span>
+        </div>
+        <span class="arrow">Choisir un exercice →</span>
+      </a>
     </div>
+    <div class="side">
     <div class="map">
       <h2>Avancement du programme</h2>
       {{PROGRESS}}
       <div class="maplegend"><span><i class="full"></i>fiche prête (cliquer pour l'ouvrir)</span><span><i></i>à venir</span></div>
     </div>
+    <div class="map cal" id="cal" data-concours="{{CONCOURS}}"></div>
+    </div>
   </div>
 </section>
+
+<script>
+{
+  // Calendrier de la prépa : du 1er septembre de l'année scolaire jusqu'au concours (date dans programme.json, « concours » : mois-jour).
+  // Il se met à jour tout seul chaque jour.
+  const box = document.getElementById('cal');
+  const [cm, cd] = box.dataset.concours.split('-').map(Number);
+  const now = new Date(); now.setHours(0, 0, 0, 0);
+  let y = now.getFullYear();
+  if (now < new Date(y, 8, 1)) y--;                 // avant septembre : année scolaire commencée l'an dernier
+  const start = new Date(y, 8, 1), end = new Date(y + 1, cm - 1, cd);
+  const DAY = 864e5, days = (a, b) => Math.round((b - a) / DAY);
+  const total = days(start, end), done = Math.min(total, Math.max(0, days(start, now)));
+  const monday = new Date(start); monday.setDate(start.getDate() - ((start.getDay() + 6) % 7));   // colonnes = semaines du lundi au dimanche
+  const thisMonday = new Date(now); thisMonday.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+  const nbWeeks = Math.ceil((days(monday, end) + 1) / 7);
+  const MONTHS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+  let cells = '', lastMonth = -1;
+  for (let w = 0; w < nbWeeks; w++) {
+    const first = new Date(monday); first.setDate(monday.getDate() + w * 7);
+    const m = new Date(Math.max(first, start)).getMonth();
+    cells += `<span>${m !== lastMonth ? MONTHS[m] : ''}</span>`;   // nom du mois au-dessus de sa première semaine
+    lastMonth = m;
+    for (let d = 0; d < 7; d++) {
+      const day = new Date(first); day.setDate(first.getDate() + d);
+      let c = 'x';
+      if (day >= start && day <= end) {
+        if (+day === +end) c = 'end';
+        else if (+day === +now) c = 'today';
+        else if (day < now) c = first < thisMonday ? 'done' : 'week';   // semaines finies en vert foncé, semaine en cours en vert clair
+        else c = '';
+      }
+      cells += `<i class="${c}" title="${day.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}${c === 'end' ? ' : concours' : ''}"></i>`;
+    }
+  }
+  const weeksDone = Math.max(0, Math.floor(days(monday, thisMonday) / 7));
+  const left = Math.max(0, days(now, end));
+  box.innerHTML = `<h2>Ma prépa, jour après jour</h2>
+    <div class="stats"><div><b>${weeksDone}</b>semaine${weeksDone > 1 ? 's' : ''} faite${weeksDone > 1 ? 's' : ''}</div><div><b>${Math.max(0, nbWeeks - weeksDone)}</b>semaines restantes</div><div><b>J-${left}</b>avant le concours (${end.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })})</div></div>
+    <div class="grid" style="grid-template-columns:repeat(${nbWeeks},minmax(0,1fr))">${cells}</div>
+    <div class="bar" title="${Math.round(done / total * 100)} % du chemin"><i style="width:${done / total * 100}%"></i></div>
+    <div class="maplegend"><span><i style="background:#1E7A4C"></i>semaine faite</span><span><i style="background:#6BBF8E"></i>semaine en cours</span><span><i style="background:#B3372C"></i>aujourd'hui</span><span><i style="background:#F2C94C"></i>concours</span></div>`;
+}
+</script>
 
 <main class="wrap">
 {{MODULES}}

@@ -43,6 +43,9 @@
 .entry:hover .hgg-target,.hgg-target:focus-visible,.hgg-target[aria-pressed=true]{opacity:1}
 .hgg-target:hover{border-color:#B3372C;color:#B3372C}
 .hgg-target[aria-pressed=true]{border-color:#B3372C;background:#B3372C;color:#fff;box-shadow:0 0 0 3px rgba(179,55,44,.18)}
+.hgg-star{margin-left:6px}.hgg-star+.hgg-flash{margin-left:3px}
+.hgg-star:hover{border-color:#C9A227;color:#C9A227}
+.hgg-star[aria-pressed=true]{border-color:#E0B21F;background:#E0B21F;color:#fff;box-shadow:0 0 0 3px rgba(224,178,31,.2)}
 html[data-theme=dark] .hgg-target{border-color:#3A3832;color:#8A8371}
 
 /* ---- fiche d'un nom ---- */
