@@ -106,7 +106,7 @@
     '</span>');
 
   // couleur de chaque lien : celle de sa partie, ou celle du code couleur pour le lexique et l'index
-  var PART = { 'grp-I': '#1E7A4C', 'grp-II': '#1C5FA8', 'grp-III': '#B3372C', 'grp-IV': '#7A4C9C', 'grp-idx': '#6B6456' };
+  var PART = { 'grp-I': '#1E7A4C', 'grp-II': '#1C5FA8', 'grp-III': '#B3372C', 'grp-IV': '#7A4C9C', 'grp-V': '#0F7A82', 'grp-idx': '#6B6456' };
   var CODE = { '#lex-notions': '#2A9D92', '#acteurs': '#1E7A4C', '#chiffres': '#9C7A1E', '#espaces': '#C23B82' };
   var items = [];
   bar.querySelectorAll('a[href^="#"]').forEach(function (a) {

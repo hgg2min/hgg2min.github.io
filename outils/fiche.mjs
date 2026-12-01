@@ -25,7 +25,7 @@ if (!src) { console.error('Usage : node outils/fiche.mjs sources/M1-T1-C2-nom.tx
 const lines = fs.readFileSync(src, 'utf8').split('\n');
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const strip = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
+const strip = (s) => s.replace(/œ/g, 'oe').replace(/Œ/g, 'Oe').replace(/æ/g, 'ae').normalize('NFD').replace(/[̀-ͯ]/g, '');
 const slug = (s) => strip(s).toLowerCase().replace(/[«»"]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const plain = (s) => s.replace(/\{[dplct]:([^}]*)\}/g, '$1').replace(/\*([^*]+)\*/g, '$1').replace(/\^\{([^}]*)\}/g, '$1');
 const CLS = { d: 'date', p: 'person', l: 'place', c: 'chiffre', t: 'term' };
@@ -37,7 +37,7 @@ const md = (s) => esc(s)
 
 const PARTS = [
   { c: '#1E7A4C', soft: '#D9EFE3' }, { c: '#1C5FA8', soft: '#DCE8F7' },
-  { c: '#B3372C', soft: '#FBE2DE' }, { c: '#7A4C9C', soft: '#EBDDF3' },
+  { c: '#B3372C', soft: '#FBE2DE' }, { c: '#7A4C9C', soft: '#EBDDF3' }, { c: '#0F7A82', soft: '#D5ECEE' },
 ];
 const INTRO = { c: '#6B6456', soft: '#EFEDE7' };
 

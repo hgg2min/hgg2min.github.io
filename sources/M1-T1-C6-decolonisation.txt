@@ -1,117 +1,178 @@
-titre: La décolonisation et l'émergence du Tiers Monde (1945 – années 1990)
+titre: Décolonisations et Tiers-monde
 court: Décolonisation
-intro: Fiche en version légère (à compléter avec le cours). En {d:1945}, les empires coloniaux semblent intacts ; trente ans plus tard, ils ont presque tous disparu. La décolonisation transforme la carte du monde (d'une cinquantaine d'États membres de l'ONU en {d:1945} à plus de {c:150} en {d:1980}), fait naître le {t:Tiers Monde} et le non-alignement, mais laisse aussi des conflits durables. Comment et pourquoi les empires s'effondrent-ils, et que deviennent les nouveaux États ?
+intro: L'affaiblissement des puissances européennes après la Seconde Guerre mondiale, le soutien des deux Grands et de l'ONU aux indépendances semblent ouvrir une nouvelle ère et accomplir le « droit des peuples à disposer d'eux-mêmes ». Mais les décolonisations se font souvent dans un cadre contraint (maintien des frontières, accords de coopération avec les anciennes métropoles) et ne débouchent pas forcément sur des indépendances totales ni sur un directoire mondial renouvelé. Dans quelles conditions et jusqu'où l'émancipation des peuples dominés s'opère-t-elle ? Faut-il conclure que seules les modalités de la domination ont changé ?
 
-# Introduction | Cadre général | Les notions qui servent de socle avant d'entrer dans le plan.
+# Introduction | Cadre général | Les notions qui servent de socle avant d'entrer dans le plan du cours (I à IV).
 
 @Décolonisation
-- processus par lequel les colonies accèdent à l'indépendance
-- négociée ou conquise par la guerre ; essentiellement entre {d:1945} et {d:1975}
-- deux grandes vagues : Asie ({d:1945-1954}), Afrique ({d:1956-1975})
+- processus par lequel les colonies accèdent à l'indépendance, négociée ou conquise par les armes
+- deux grandes poussées : l'{l:Asie} (après {d:1945}) puis l'{l:Afrique} ({d:1955-1966})
+- prolongements jusqu'aux années {d:1990} (colonies portugaises, Namibie, ex-URSS)
 
-@Facteurs de la décolonisation
-- affaiblissement des métropoles européennes après {d:1945}
-- Charte de l'Atlantique ({d:1941}) et Charte de l'ONU : droit des peuples à disposer d'eux-mêmes
-- deux Grands hostiles aux empires coloniaux (pour des raisons différentes)
-- maturation des nationalismes et des élites formées en métropole
+@Empires coloniaux en 1945
+- empires britannique et français à leur extension maximale
+- empires néerlandais, belge, portugais, espagnol, italien (déjà perdu)
+- une domination ébranlée mais pas encore remise en cause par les métropoles
 
-# I. La première vague : l'Asie
+# I. Les craquements de la domination coloniale
 
-## A. Décolonisations négociées et guerres d'indépendance | L'Asie ouvre la voie.
+## A. Les conséquences de la guerre | Les métropoles sortent affaiblies du conflit.
 
-@Indépendance de l'Inde || ({d:1947})
-- lutte non violente de {p:Gandhi} et du {p:Parti du Congrès} ({p:Nehru})
-- partition sanglante entre {l:Inde} et {l:Pakistan} : 1 million de morts, 15 millions de réfugiés
+@Affaiblissement des métropoles
+- défaites de {d:1940} (France, Pays-Bas) et occupation japonaise de l'Asie du Sud-Est
+- le mythe de l'invincibilité européenne s'effondre
+- les colonisés ont combattu pour la liberté des métropoles et réclament la leur
+
+## B. L'anticolonialisme en 1945 | Un contexte international hostile aux empires.
+
+@Anticolonialisme international
+- Charte de l'Atlantique ({d:1941}) et Charte de l'ONU ({d:1945}) : droit des peuples à disposer d'eux-mêmes
+- {p:États-Unis} (tradition anticoloniale, marchés) et {p:URSS} (lutte contre l'impérialisme) hostiles aux empires
+- l'ONU devient une tribune pour les colonisés
+
+## C. L'essor des nationalismes | Des élites formées à l'école des colonisateurs.
+
+@Nationalismes colonisés
+- élites occidentalisées qui retournent contre les métropoles leurs propres valeurs
+- figures : {p:Gandhi}, {p:Nehru}, {p:Hô Chi Minh}, {p:Soekarno}, {p:Bourguiba}, {p:Nkrumah}
+- partis de masse, syndicats, presse ; parfois lutte armée
+
+# II. Deux poussées décolonisatrices
+
+## A. En Asie | La première vague, de 1945 à 1954.
+
+@Partition de l'Inde || ({d:1947})
+- lutte non violente de {p:Gandhi} et du {p:Parti du Congrès}
+- partition entre {l:Inde} et {l:Pakistan} : violences, millions de réfugiés (camps de Kurukshetra)
   @Cachemire
-  - territoire disputé depuis {d:1947}, cause de plusieurs guerres indo-pakistanaises
+  - territoire disputé depuis {d:1947}
 
 @Indonésie || ({d:1945-1949})
-- indépendance proclamée par {p:Soekarno} en {d:1945}, reconnue par les {p:Pays-Bas} en {d:1949}
+- indépendance proclamée par {p:Soekarno}, reconnue par les {p:Pays-Bas} en {d:1949}
 
 @Guerre d'Indochine || ({d:1946-1954})
-- le {p:Viet Minh} de {p:Hô Chi Minh} contre la {p:France}
-- défaite française à {l:Diên Biên Phu} ({d:mai 1954}) ; accords de Genève : Vietnam coupé au 17^{e} parallèle
+- {p:Viet Minh} de {p:Hô Chi Minh} contre la France ; défaite de {l:Diên Biên Phu} ({d:1954})
+- accords de Genève : Vietnam coupé au 17^{e} parallèle ; indépendance du Laos et du Cambodge
 
-## B. Le réveil des peuples colonisés | Le Tiers Monde s'organise.
+## B. La grande vague de décolonisation africaine (1955-1966) | De l'Afrique du Nord à l'Afrique noire.
 
-@Conférence de Bandung || ({d:avril 1955})
-- 29 pays d'Asie et d'Afrique ({p:Nehru}, {p:Nasser}, {p:Zhou Enlai}, {p:Soekarno})
-- condamnation du colonialisme, affirmation du Tiers Monde sur la scène internationale
+@Afrique du Nord
+- {l:Maroc} et {l:Tunisie} ({p:Bourguiba}) indépendants en {d:1956}
+- guerre d'{l:Algérie} ({d:1954-1962}) : {p:FLN}, accords d'Évian, indépendance le {d:5 juillet 1962}
 
-@Tiers Monde || ({p:Alfred Sauvy}, {d:1952})
-- par analogie avec le Tiers-État : « ignoré, exploité, méprisé »
-- pays pauvres, majoritairement anciennes colonies
-
-# II. La seconde vague : l'Afrique
-
-## A. L'Afrique du Nord et la crise de Suez | Des indépendances arrachées.
-
-@Crise de Suez || ({d:1956})
-- {p:Nasser} nationalise le canal ; expédition franco-britannique stoppée par les deux Grands
-- fin des puissances coloniales comme puissances mondiales
-
-@Guerre d'Algérie || ({d:1954-1962})
-- insurrection du {p:FLN} ({d:1^{er} novembre 1954}) ; guerre longue et violente
-- accords d'Évian ({d:mars 1962}) ; départ d'environ 1 million de pieds-noirs
-- indépendances négociées du {l:Maroc} et de la {l:Tunisie} ({d:1956})
-
-## B. L'Afrique subsaharienne | 1960, « l'année de l'Afrique ».
-
-@Indépendances africaines
+@Afrique subsaharienne
 - {l:Ghana} de {p:Kwame Nkrumah}, premier État d'Afrique noire indépendant ({d:1957})
-- {d:1960} : 17 indépendances, dont la plupart des colonies françaises
-- résolution 1514 de l'ONU ({d:décembre 1960}) : condamnation du colonialisme
+- {d:1960} : « année de l'Afrique », 17 indépendances
   @Crise du Congo || ({d:1960-1965})
-  - indépendance belge improvisée, sécession du Katanga, assassinat de {p:Lumumba} ({d:1961})
-  @Mau Mau
-  - révolte au {l:Kenya} ({d:1952-1956}) violemment réprimée par les Britanniques
+  - indépendance belge improvisée, assassinat de {p:Lumumba} ({d:1961})
+  @Biafra || ({d:1967-1970})
+  - sécession au Nigeria, guerre et famine
 
-@Fin des derniers empires
-- colonies portugaises ({l:Angola}, {l:Mozambique}) indépendantes après la révolution des Œillets ({d:1974-1975})
-- Rhodésie → {l:Zimbabwe} ({d:1980})
-- {l:Afrique du Sud} : fin de l'{t:apartheid} ({d:1991}), {p:Nelson Mandela} président en {d:1994}
+@Dernières décolonisations
+- colonies portugaises ({l:Angola}, {l:Mozambique}) après la révolution des Œillets ({d:1974-1975}) ; guerre civile en Angola ({p:UNITA})
+- {l:Zimbabwe} ({d:1980}), {l:Namibie} ({d:1990})
 
-# III. Les nouveaux États dans le monde
+# III. La décolonisation, et après ?
 
-## A. Le Tiers Monde sur la scène internationale | De la solidarité politique aux revendications économiques.
+## A. Les problèmes politiques de la reconstruction | Construire des États sur des frontières héritées.
 
-@Non-alignement || ({l:Belgrade}, {d:1961})
-- {p:Tito}, {p:Nehru}, {p:Nasser} : refuser de choisir entre les deux blocs
+@Nouveaux États fragiles
+- frontières coloniales maintenues (principe d'intangibilité, {p:OUA} {d:1964})
+- partis uniques, régimes militaires, guerres civiles et sécessions
 
-@Revendications économiques
-- {t:Groupe des 77} ({d:1964}), CNUCED : « trade, not aid »
-- Nouvel ordre économique international (NOEI, {d:1974})
+## B. L'économie et la société | Des économies héritées de la colonisation.
 
-## B. Des indépendances inachevées | Héritages coloniaux et conflits.
+@Économies extraverties
+- spécialisation dans l'exportation de matières premières, dépendance aux marchés du Nord
+- explosion démographique : « notre mortalité de 1914 et notre natalité du XVIII^{e} siècle » ({p:Alfred Sauvy})
+
+## C. Les séquelles du fait colonial | Une domination qui change de forme ?
+
+@Séquelles coloniales
+- liens maintenus avec les anciennes métropoles (accords de coopération, bases militaires, monnaie)
+- mémoires douloureuses et migrations vers les anciennes métropoles
+
+# IV. Tiers-monde et non-alignement
+
+## A. L'émergence du Tiers-monde | Un troisième monde qui veut « être quelque chose ».
+
+@Tiers-monde || ({p:Alfred Sauvy}, {d:14 août 1952})
+- « Trois mondes, une planète » (*L'Observateur*) : les pays sous-développés, oubliés des deux blocs
+- « ce Tiers-Monde ignoré, exploité, méprisé comme le Tiers-État, veut, lui aussi, être quelque chose »
+
+@Conférence de Bandung || ({d:18-24 avril 1955})
+- conférence afro-asiatique : {p:Nehru}, {p:Zhou Enlai}, {p:Nasser}, {p:Soekarno}
+- dix principes : souveraineté, égalité des races et des nations, non-ingérence, règlement pacifique des conflits
+- refus des alliances au service des grandes puissances
+
+## B. Le non-alignement | Ni Est ni Ouest.
+
+@Non-alignement || ({l:Belgrade}, {d:septembre 1961})
+- {p:Tito}, {p:Nehru}, {p:Nasser} : refus de choisir entre les blocs
+- la guerre froide n'est pas inévitable ; coexistence pacifique
+- soutien à l'Algérie, condamnation de l'apartheid, refus des bases étrangères
+  @« Dignité » et « personnalité »
+  - {p:Modibo Keita} (Mali) : ne pas se définir en fonction d'un bloc, sans neutralisme passif
+
+@Tricontinentale || ({l:La Havane}, {d:1966})
+- mouvement révolutionnaire anti-impérialiste (Asie, Afrique, Amérique latine)
+- {p:Che Guevara} : « deux, trois, plusieurs Vietnam »
+
+## C. Le poids du Tiers-monde dans les relations internationales | Peser par l'organisation collective.
+
+@Organisations du Tiers-monde
+- {t:OPEP} ({d:1960}), OPAEP ({d:1968}) : l'arme pétrolière
+- {t:Groupe des 77} et {t:CNUCED} ({d:1964}) : aide technique au développement
+- majorité à l'Assemblée générale de l'ONU
+
+## D. Sous-développement et néocolonialisme | Les modalités de la domination ont-elles seulement changé ?
 
 @Néocolonialisme
-- dépendance économique, monétaire (franc CFA) et militaire des anciennes métropoles
-- « Françafrique » : réseaux d'influence français en Afrique
+- dépendance économique, financière et monétaire envers les anciennes métropoles
+- « le néocolonialisme pourrait bientôt s'appeler Eurafrique » ({p:René Dumont})
+- dégradation des termes de l'échange ; l'Afrique : 2 % du commerce mondial en {d:1900}, 1 % en {d:2000}
 
-@Conflits post-coloniaux
-- frontières héritées de la colonisation, intangibles ({p:OUA}, {d:1964})
-- guerres civiles et sécessions : {l:Biafra} ({d:1967-1970}), {l:Bangladesh} ({d:1971})
-- instrumentalisation par les deux Grands pendant la Guerre froide (Angola, Éthiopie)
+@Conventions de Lomé || ({d:1975})
+- CEE / pays ACP : prix garantis et accès libre au marché européen, sans réciprocité
+- {c:46} signataires, puis {c:70} en {d:1990}
 
-% acteurs | Les figures des indépendances et du Tiers Monde.
+@Aide au développement
+- de {d:1945} à {d:1970}, {c:90 %} de l'aide vient de l'Ouest, 10 % de l'Est
+  @Humanitaire
+  - Médecins sans frontières ({d:1971}), Médecins du monde ({d:1980}), fondées par {p:Bernard Kouchner}
+
+% acteurs | Les figures des indépendances et du Tiers-monde.
 %% Leaders des indépendances | Leaders
-! Gandhi | independance-de-l-inde | leader de l'indépendance indienne par la non-violence ; assassiné en {d:1948}.
-! Nehru | independance-de-l-inde | premier Premier ministre de l'Inde ({d:1947-1964}), figure du non-alignement.
+! Gandhi | partition-de-l-inde | leader de l'indépendance indienne par la non-violence ; assassiné en {d:1948}.
+! Nehru | conference-de-bandung | premier Premier ministre de l'Inde ({d:1947-1964}), figure de Bandung et du non-alignement.
 ! Hô Chi Minh | guerre-d-indochine | dirigeant communiste vietnamien, vainqueur de la France.
 ! Soekarno | indonesie | père de l'indépendance indonésienne, hôte de la conférence de Bandung.
-! Nasser | crise-de-suez | président égyptien ; nationalise le canal de Suez, figure du panarabisme.
-! Kwame Nkrumah | independances-africaines | père de l'indépendance du Ghana, chantre du panafricanisme.
-! Lumumba | independances-africaines | Premier ministre du Congo indépendant, assassiné en {d:1961}.
-! Nelson Mandela | fin-des-derniers-empires | figure de la lutte contre l'apartheid, président de l'Afrique du Sud ({d:1994}).
-! Tito | non-alignement | dirigeant yougoslave, co-fondateur du mouvement des non-alignés.
-%% Mouvements et penseurs | Mouvements
-! FLN | guerre-d-algerie | Front de libération nationale algérien, mène la guerre d'indépendance.
-! Alfred Sauvy | tiers-monde | démographe français ; invente l'expression « Tiers Monde » ({d:1952}).
+! Bourguiba | afrique-du-nord | père de l'indépendance tunisienne ({d:1956}).
+! Kwame Nkrumah | afrique-subsaharienne | père de l'indépendance du Ghana, chantre du panafricanisme.
+! Lumumba | afrique-subsaharienne | Premier ministre du Congo indépendant, assassiné en {d:1961}.
+! Nasser | conference-de-bandung | président égyptien, figure du panarabisme et du non-alignement.
+! Zhou Enlai | conference-de-bandung | Premier ministre de la Chine populaire, présent à Bandung.
+! Tito | non-alignement | dirigeant yougoslave, hôte de la conférence de Belgrade.
+! Modibo Keita | non-alignement | président du Mali, défenseur du non-alignement « actif ».
+! Che Guevara | tricontinentale | révolutionnaire argentin, figure de la Tricontinentale.
+%% Penseurs et mouvements | Penseurs
+! Alfred Sauvy | tiers-monde | démographe ; invente l'expression « Tiers-Monde » ({d:1952}).
+! René Dumont | neocolonialisme | agronome, critique du néocolonialisme en Afrique.
+! Bernard Kouchner | aide-au-developpement | médecin, cofondateur de Médecins sans frontières.
+! FLN | afrique-du-nord | Front de libération nationale, mène la guerre d'indépendance algérienne.
+
+% chiffres | Les ordres de grandeur des décolonisations et du Tiers-monde.
+%% Chiffres | Chiffres
+! 17 | afrique-subsaharienne | indépendances africaines en {d:1960}, « année de l'Afrique ».
+! 90 % | aide-au-developpement | part occidentale de l'aide aux pays du Tiers-monde de {d:1945} à {d:1970}.
+! 2 % → 1 % | neocolonialisme | part de l'Afrique dans le commerce mondial en {d:1900} puis en {d:2000}.
+! 46 | conventions-de-lome | pays ACP signataires de la première convention de Lomé ({d:1975}).
 
 % espaces | Les espaces-clés de la décolonisation.
 %% Lieux | Lieux
+! Inde et Pakistan | partition-de-l-inde | partition de {d:1947}, l'une des plus meurtrières décolonisations.
 ! Diên Biên Phu | guerre-d-indochine | cuvette du Tonkin où l'armée française est vaincue en {d:1954}.
-! Bandung | conference-de-bandung | ville indonésienne, symbole de l'entrée du Tiers Monde sur la scène mondiale.
-! Algérie | guerre-d-algerie | colonie de peuplement française, indépendante en {d:1962} après huit ans de guerre.
-! Cachemire | independance-de-l-inde | région disputée entre l'Inde et le Pakistan depuis {d:1947}.
-! Congo | independances-africaines | ex-colonie belge, symbole d'une décolonisation chaotique.
+! Bandung | conference-de-bandung | ville indonésienne, symbole de l'entrée du Tiers-monde sur la scène mondiale.
+! Algérie | afrique-du-nord | colonie de peuplement française, indépendante en {d:1962} après huit ans de guerre.
+! Congo | afrique-subsaharienne | ex-colonie belge, symbole d'une décolonisation chaotique.
+! Belgrade | non-alignement | lieu de la première conférence des non-alignés ({d:1961}).

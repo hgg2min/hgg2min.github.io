@@ -1,118 +1,208 @@
-titre: Géopolitique et géopolitologues : une introduction
+titre: Géopolitique et relations internationales : représenter, expliquer ou dominer ?
 court: Géopolitique
-intro: Fiche d'introduction au module (version légère, à compléter avec le cours). La géopolitique étudie les rivalités de pouvoir sur des territoires, à toutes les échelles, et les représentations qui les justifient. Née à la fin du XIX^{e} siècle en Europe, longtemps discréditée par son usage nazi, elle renaît en France avec {p:Yves Lacoste} dans les années {d:1970}. Quels outils et quels auteurs pour lire le monde de {d:1913} à nos jours ?
+intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de pouvoirs ou d'influences sur des territoires et les populations qui y vivent » ({p:Yves Lacoste}, {d:2008}) : rivalités entre États, mais aussi entre mouvements politiques ou groupes armés. Des « ancêtres » grecs à la *Geopolitik* allemande, des théoriciens anglo-saxons du *sea power* et du *Heartland* aux écoles contemporaines des relations internationales, la géopolitique oscille entre trois ambitions : représenter le monde, l'expliquer… ou servir à le dominer ?
 
-# Introduction | Définir les mots | Le vocabulaire de base de toute copie de géopolitique.
+# Introduction | Cadre général et définitions | Le vocabulaire de base de toute copie de géopolitique.
 
-@Géopolitique
-- étude des rivalités de pouvoirs ou d'influence sur des territoires ({p:Yves Lacoste})
-- prend en compte acteurs, échelles, ressources et représentations
-- terme forgé par le Suédois {p:Rudolf Kjellén} ({d:1899})
-  @Géostratégie
-  - dimension militaire : bases, routes, détroits, dissuasion
-  @Géoéconomie
-  - la puissance par l'économie : marchés, ressources, normes, sanctions
+@Géopolitique || ({p:Yves Lacoste})
+- rivalités de pouvoirs ou d'influences sur des territoires et les populations qui y vivent
+- acteurs : États, mais aussi mouvements politiques et groupes armés plus ou moins clandestins
+- aide à comprendre les causes d'un conflit… et ses conséquences au loin
+  @Citations d'accroche
+  - « La politique de toutes les puissances est dans leur géographie » ({p:Napoléon I^{er}})
+  - « Quand vous tenez un marteau, tous les problèmes ressemblent à des clous » ({p:Anthony Giddens})
+  - « Au commencement était la violence… la guerre, règle introduite dans le désordre » ({p:Pierre Chaunu})
 
 @Relations internationales
-- rapports entre États, mais aussi organisations internationales, firmes, ONG, opinions
-- deux grandes écoles : réalisme (rapports de force entre États) et libéralisme (coopération, interdépendance)
+- discipline qui « reprend la main » après {d:1945}
+- trois grandes approches : réaliste, libérale, constructiviste (partie V)
 
 @Puissance
-- capacité à imposer sa volonté aux autres ({p:Raymond Aron}, *Paix et guerre entre les nations*, {d:1962})
-- attributs : territoire, population, économie, armée, diplomatie, culture
-  @Hard power et soft power
-  - contrainte (armée, économie) / attraction (culture, valeurs) : notion de {p:Joseph Nye} ({d:1990})
-  - *smart power* : combinaison des deux
+- capacité à imposer sa volonté ({p:Raymond Aron}, *Paix et guerre entre les nations*, {d:1962})
+  @Hard power, soft power, smart power
+  - contrainte / attraction ({p:Joseph Nye}, *Bound to Lead*, {d:1990})
+  - *smart power* : combinaison des deux ({p:Suzanne Nossel}, {d:2004})
+  @Géoéconomie
+  - la puissance par l'économie ({p:Edward Luttwak}, {d:1990} ; revue *Géoéconomie* de {p:Pascal Lorot}, {d:1997})
 
-@Territoire et frontière
-- territoire = espace approprié et contrôlé par un groupe ou un État
-- frontière = limite de souveraineté, ligne de contact ou de fracture
-- « fronts et frontières » ({p:Michel Foucher}, {d:1988})
+# I. Les ancêtres
 
-@Échelles d'analyse
-- locale, régionale, nationale, mondiale : articuler les échelles
-- toujours croiser acteurs, intérêts et représentations
+## A. Des enquêtes antiques au mot « géopolitique » | Penser ensemble l'espace et le pouvoir n'est pas nouveau.
 
-# I. Les pères fondateurs de la géopolitique
+@Historiens grecs
+- {p:Hérodote} (v. 484 – v. 420 av. J.-C.), *Histoires* (= « enquêtes ») : décrire les peuples et leurs territoires
+- {p:Polybe} (208 – 126 av. J.-C.), *Histoires* : comprendre la domination romaine
 
-## A. Penser la puissance continentale | Une géopolitique née dans l'Allemagne impériale et l'Angleterre victorienne.
+@Premier usage du mot || ({p:Leibniz}, {d:1679})
+- « géopolitique » = étude de « la Terre relativement au genre humain »
+- associe histoire universelle et géographie civile
 
-@Espace vital || (*Lebensraum*, {p:Friedrich Ratzel})
-- *Politische Geographie* ({d:1897}) : l'État comme organisme vivant qui a besoin d'espace
-- récupéré et dévoyé par la géopolitique nazie
+# II. Précurseurs et critiques
 
-@Heartland || ({p:Halford Mackinder}, {d:1904})
-- « Qui contrôle l'Europe de l'Est contrôle le Heartland ; qui contrôle le Heartland contrôle l'île mondiale… »
-- le cœur de l'Eurasie est la clé de la domination mondiale
+## A. L'école allemande et l'État | L'État pensé comme un organisme vivant.
 
-@Geopolitik allemande || ({p:Karl Haushofer})
-- revue *Zeitschrift für Geopolitik* ({d:1924})
-- au service du révisionnisme puis du nazisme → discrédit durable du mot après {d:1945}
+@Anthropogéographie || ({p:Friedrich Ratzel})
+- l'État est une « forme de vie » qui a besoin d'espace
+- *Géographie politique* ({d:1897}) ; *Der Lebensraum* ({d:1901})
+  @Espace vital || (*Lebensraum*)
+  - notion reprise et dévoyée par le nazisme
 
-## B. Penser la puissance maritime et l'encerclement | La réponse anglo-saxonne.
+@Géopolitique || ({p:Rudolf Kjellén}, {d:1899}) {#kjellen}
+- « la science de l'État en tant qu'organisme géographique, tel qu'il se manifeste dans l'espace »
+- l'État comme pays, territoire ou empire
 
-@Sea power || ({p:Alfred T. Mahan}, {d:1890})
-- la maîtrise des mers fait la puissance (modèle britannique)
-- inspire la construction de la flotte américaine
+@Geopolitik || ({p:Karl Haushofer})
+- ami de {p:Rudolf Hess} : fait découvrir à {p:Hitler} le *Lebensraum*, « juste et nécessaire »
+- géopolitique au service de l'expansionnisme → discrédit du mot après {d:1945}
 
-@Rimland || ({p:Nicholas Spykman}, {d:1942})
-- les « terres bordières » de l'Eurasie sont la clé
-- inspire le {t:containment} américain pendant la Guerre froide
-
-## C. L'école française | Une géographie d'abord méfiante envers la géopolitique.
+## B. L'école de géographie politique française | Une géographie qui rejette la *Geopolitik*.
 
 @École vidalienne || ({p:Paul Vidal de la Blache})
-- géographie régionale ; *La France de l'Est* ({d:1917}) répond aux thèses allemandes
+- fondateur de la géographie académique française (*Annales de géographie*)
+- *La France de l'Est* ({d:1917}) : ouvrage patriotique sur l'Alsace-Lorraine
+
+@Critiques de la Geopolitik
+- refus du {t:déterminisme} géographique (le milieu dicterait les genres de vie et la politique)
+- l'étendue de l'espace n'est plus une condition de puissance
+- dénonciation d'une géopolitique au service du pouvoir et de l'expansionnisme
+  @Possibilisme
+  - la nature offre des possibilités et des limites, mais l'homme choisit ({p:Vidal de la Blache})
+  @Jacques Ancel
+  - spécialiste de l'Europe centrale ; *Géographie des frontières* ({d:1938}) : pas de « bonne » frontière en soi
+  @« Une littérature qui donne la nausée »
+  - {p:André Siegfried} ({d:1938}) sur la propagande géopolitique allemande
+
+@Histoire et géographie
+- « La géographie n'est autre chose que l'histoire dans l'espace » ({p:Élisée Reclus})
+- histoire des relations internationales : {p:Pierre Renouvin}, {p:Jean-Baptiste Duroselle}
+
+# III. Les Anglo-Saxons à la conquête sémantique du monde
+
+## A. Terre contre mer | Les grandes théories de la puissance mondiale.
+
+@Sea power || ({p:Alfred T. Mahan})
+- thalassocratie américaine : la maîtrise des mers fait la puissance
+- *L'Influence de la puissance maritime dans l'histoire* ({d:1890})
+
+@Heartland || ({p:Halford Mackinder}, {d:1904})
+- « The Geographical Pivot of History » : le cœur de l'Eurasie, pivot du monde
+- « Qui contrôle le cœur du monde contrôle l'île mondiale ; qui contrôle l'île mondiale commande le monde » ({d:1919})
+
+@Rimland || ({p:Nicholas Spykman})
+- les terres bordières de l'Eurasie, plus importantes encore que le Heartland
+- « Qui contrôle le Rimland tient l'Eurasie ; qui tient l'Eurasie contrôle le destin du monde »
+- annonce la logique du {t:containment} de la Guerre froide
+
+# IV. Les contemporains et l'évolution du monde après 1945
+
+## A. Lire le monde d'après la Guerre froide | Des thèses qui font débat.
+
+@Fin de l'histoire || ({p:Francis Fukuyama}, {d:1989-1992})
+- triomphe de la démocratie libérale et du marché
+
+@Choc des civilisations || ({p:Samuel Huntington}, {d:1993-1996})
+- conflits futurs entre 7 ou 8 civilisations ; « l'Ouest contre le reste »
+  @Une théorie très critiquée
+  - découpage civilisationnel contestable, confusion religion / civilisation
+  - forte hétérogénéité interne ; nombreux conflits hors des « lignes de fracture »
+
+@Grand échiquier || ({p:Zbigniew Brzezinski}, {d:1997})
+- l'Eurasie reste le cœur du jeu mondial
+
+@Coming anarchy || ({p:Robert D. Kaplan}, {d:1994})
+- un monde de chaos, d'États faillis et de conflits locaux
+
+## B. Nouveaux acteurs, nouvelles échelles | La géopolitique ne se limite plus aux États.
+
+@Sociétés civiles || ({p:Bertrand Badie})
+- rôle des acteurs marginalisés et des sociétés civiles dans l'ordre international
+
+@Géopolitique réticulaire || ({p:Jean Gottmann})
+- penser les réseaux ; invente le terme de {t:mégalopole} ({d:1961})
+
+# V. Quelles écoles ?
+
+## A. L'approche réaliste | Le primat de la puissance de l'État.
+
+@Réalisme
+- les États rivalisent pour la puissance ; la guerre serait inévitable
+- l'État-nation, acteur principal depuis les traités de {t:Westphalie} ({d:1648})
+- {p:Raymond Aron}, {p:Samuel Huntington}, {p:Hans Morgenthau}
+  @École anglaise
+  - une « société internationale » d'États liés par des règles communes ({p:Hedley Bull}, *The Anarchical Society*, {d:1977} ; {p:Martin Wight})
+  @Transnationalisme
+  - {p:John Burton} (*World Society*, {d:1972}) : la « toile d'araignée » des relations entre individus remplace les « boules de billard »
+
+## B. L'approche libérale | Le primat de la coopération.
+
+@Libéralisme
+- interdépendance des États et de tous les acteurs → coopération et pacification
+- pluralité des acteurs ; rôle des institutions
+- {p:Joseph Nye}, {p:Francis Fukuyama}, {p:Robert Keohane} (*Power and Interdependence*, {d:1977})
+
+## C. L'approche constructiviste | Le primat des représentations.
+
+@Constructivisme
+- les perceptions guident les États plus que les données objectives
+- terme forgé par {p:Nicholas Onuf} ({d:1989})
+- « L'anarchie est ce que les États en font » ({p:Alexander Wendt}, {d:1992})
+
+## D. Toujours des écoles ? | Le renouveau de la géopolitique depuis les années 1980.
 
 @Renouveau de la géopolitique || ({p:Yves Lacoste})
 - *La géographie, ça sert d'abord à faire la guerre* ({d:1976}) ; revue {t:Hérodote}
-- place centrale des représentations et des conflits de territoires
+- trois géographies : « des professeurs », « spectacle », « des états-majors »
+  @Digues du fleuve Rouge || ({d:1972})
+  - Lacoste démontre que les bombardements américains visent les digues du Nord-Vietnam pour provoquer des inondations
 
-# II. Les grilles de lecture contemporaines
+@Démarche géopolitique
+- raisonnement multiscalaire, que Lacoste appelle « diatopique »
+- raisonnement diachronique (ex. : chronologie des territoires ukrainiens, de la Rus de Kiev à {d:2022})
+  @Représentations géopolitiques
+  - la carte, instrument de propagande : Crimée, Sahara occidental, frontière sino-indienne selon les versions de Google Maps
+  - perception d'encerclement de la {p:Russie} ; « Europe from Moscow » (*Time*, {d:1952})
 
-## A. Après la Guerre froide | Quelles lectures du monde après 1991 ?
+@Frontière || ({p:Michel Foucher})
+- « structures spatiales élémentaires, de forme linéaire, à fonction de discontinuité géopolitique »
+- *Fronts et frontières* ({d:1988}) ; « désir de territoire » ({p:François Thual})
 
-@Fin de l'histoire || ({p:Francis Fukuyama}, {d:1989-1992})
-- triomphe de la démocratie libérale et du marché après la chute de l'URSS
-
-@Choc des civilisations || ({p:Samuel Huntington}, {d:1993-1996})
-- les conflits futurs opposeront des aires de civilisation plus que des idéologies
-- thèse très discutée (essentialisme)
-
-@Grand échiquier || ({p:Zbigniew Brzezinski}, {d:1997})
-- l'Eurasie reste le cœur du jeu : la puissance américaine doit y empêcher l'émergence d'un rival
-
-## B. Des acteurs et des outils renouvelés | La géopolitique ne se limite plus aux États.
-
-@Acteurs non étatiques
-- organisations internationales, firmes transnationales, ONG, groupes armés, opinions publiques
-- interdépendance et gouvernance mondiale
-
-@Représentations
-- cartes, discours, mémoires : chaque acteur justifie ses revendications par des représentations
-- la carte n'est jamais neutre (« les cartes mentent »)
+@Critical Geopolitics || ({p:Gearóid Ó Tuathail}, {p:John Agnew})
+- géopolitique formelle (universitaires, think tanks comme l'IFRI ou l'IRIS)
+- géopolitique pratique (décideurs) et populaire (films, médias, romans)
 
 % acteurs | Les géopolitologues et penseurs à citer dans une copie.
-%% Fondateurs | Fondateurs
-! Rudolf Kjellén | geopolitique | politiste suédois, invente le mot « géopolitique » ({d:1899}).
-! Friedrich Ratzel | espace-vital | géographe allemand ; l'État comme organisme ayant besoin d'« espace vital ».
-! Halford Mackinder | heartland | géographe britannique ; théorie du Heartland ({d:1904}).
-! Alfred T. Mahan | sea-power | officier américain, théoricien de la puissance maritime ({d:1890}).
-! Karl Haushofer | geopolitik-allemande | géographe et général allemand ; géopolitique au service du révisionnisme.
-! Nicholas Spykman | rimland | politiste américain ; théorie du Rimland ({d:1942}).
+%% Ancêtres et école allemande | Ancêtres
+! Hérodote | historiens-grecs | historien grec (V^{e} s. av. J.-C.), auteur des *Histoires* (« enquêtes »).
+! Leibniz | premier-usage-du-mot | philosophe allemand ; emploie le terme « géopolitique » dès {d:1679}.
+! Friedrich Ratzel | anthropogeographie | géographe allemand ; l'État comme « forme de vie », notion d'espace vital.
+! Rudolf Kjellén | kjellen | politiste suédois ; définit la géopolitique comme science de l'État-organisme ({d:1899}).
+! Karl Haushofer | geopolitik | géographe et général allemand ; inspire la notion d'espace vital à Hitler.
 %% École française | France
-! Paul Vidal de la Blache | ecole-vidalienne | fondateur de l'école française de géographie.
-! Yves Lacoste | renouveau-de-la-geopolitique | géographe, fondateur de la revue *Hérodote* ({d:1976}).
-! Michel Foucher | territoire-et-frontiere | géographe et diplomate, spécialiste des frontières.
-! Raymond Aron | puissance | philosophe et sociologue ; *Paix et guerre entre les nations* ({d:1962}).
-%% Lectures contemporaines | Contemporains
-! Joseph Nye | puissance | politiste américain ; invente la notion de *soft power* ({d:1990}).
+! Paul Vidal de la Blache | ecole-vidalienne | fondateur de la géographie académique française ; possibilisme.
+! Jacques Ancel | critiques-de-la-geopolitik | géographe des frontières, adversaire de la *Geopolitik* allemande.
+! Élisée Reclus | histoire-et-geographie | géographe anarchiste ; la géographie, « histoire dans l'espace ».
+! Yves Lacoste | renouveau-de-la-geopolitique | géographe ({d:1929-2026}), fondateur de la revue *Hérodote* ({d:1976}).
+! Michel Foucher | frontiere | géographe et diplomate, spécialiste des frontières.
+! Raymond Aron | realisme | philosophe et sociologue, figure du réalisme en France.
+%% Anglo-Saxons | Anglo-Saxons
+! Alfred T. Mahan | sea-power | officier de marine américain, théoricien du *sea power*.
+! Halford Mackinder | heartland | géographe britannique, théorie du Heartland ({d:1904}).
+! Nicholas Spykman | rimland | politiste américain, théorie du Rimland.
+%% Contemporains | Contemporains
 ! Francis Fukuyama | fin-de-l-histoire | politiste américain ; « fin de l'histoire ».
 ! Samuel Huntington | choc-des-civilisations | politiste américain ; « choc des civilisations ».
 ! Zbigniew Brzezinski | grand-echiquier | conseiller de Carter ; *Le Grand Échiquier* ({d:1997}).
+! Joseph Nye | liberalisme | politiste américain ; *hard* et *soft power*.
+! Bertrand Badie | societes-civiles | politiste français, spécialiste des acteurs non étatiques.
+! Alexander Wendt | constructivisme | politiste, figure du constructivisme.
 
-% espaces | Les espaces-clés des théories géopolitiques.
+% espaces | Les espaces-clés des théories et des représentations géopolitiques.
 %% Théories | Théories
-! Heartland | heartland | cœur de l'Eurasie (Russie, Asie centrale), pivot du monde selon Mackinder.
-! Rimland | rimland | bordure de l'Eurasie (Europe de l'Ouest, Moyen-Orient, Asie du Sud et de l'Est), clé selon Spykman.
-! Eurasie | grand-echiquier | « grand échiquier » où se joue la primauté mondiale selon Brzezinski.
+! Heartland | heartland | cœur de l'Eurasie, « pivot » du monde selon Mackinder.
+! Rimland | rimland | bordure de l'Eurasie, clé de la puissance selon Spykman.
+! Eurasie | grand-echiquier | « grand échiquier » de la primauté mondiale selon Brzezinski.
+%% Exemples du cours | Exemples
+! Fleuve Rouge | renouveau-de-la-geopolitique | delta du Nord-Vietnam, cas d'école de Lacoste ({d:1972}).
+! Ukraine | demarche-geopolitique | exemple de raisonnement diachronique et de représentations concurrentes.
+! Crimée | demarche-geopolitique | annexée par la Russie en {d:2014}, cartographiée différemment selon les pays.
+! Sahara occidental | demarche-geopolitique | territoire disputé entre le Maroc et le Front Polisario.

@@ -14,6 +14,11 @@ intro: Un monde « polytraumatisé » mais convaincu que rien ne peut redevenir 
 - {l:Berlin} découpé en {c:4 secteurs} d'occupation
 - le général {p:MacArthur} (SCAP) devient « vice-empereur » du {l:Japon}
 
+@Un monde « œuvre de Hitler » || ({p:Sebastian Haffner}, {d:1978})
+- sans Hitler : pas de partage de l'Allemagne et de l'Europe, pas d'Américains ni de Russes à Berlin
+- pas d'Israël, pas de décolonisation aussi rapide, pas de déclin européen
+- Hitler obtient exactement le contraire de ce qu'il voulait
+
 @Moment 1945-1947
 - point nodal où se rejoignent idées neuves et espérances anciennes, hommes de la guerre et personnages installés
 - impossible à lire en simple termes de rupture
@@ -25,7 +30,8 @@ intro: Un monde « polytraumatisé » mais convaincu que rien ne peut redevenir 
 ### 1. Les chiffres…
 
 @Bilan humain
-- plus de {c:47 millions} de morts selon les estimations du cours, dont près de {c:6 millions} de victimes de génocide
+- environ {c:72,7 millions} de morts, contre 18,6 millions en {d:1914-1918}
+- dont {c:47,5 millions} de civils et près de {c:5,8 millions} de victimes de génocide
 - fait nouveau : les civils sont les principales victimes (2/3 des morts soviétiques, Polonais, Juifs)
 - pertes rapportées à la population : {c:13,7 %} en {p:URSS}, {c:10,5 %} en {p:Allemagne}, 1,35 % en France
   @Bombardements
@@ -167,7 +173,9 @@ intro: Un monde « polytraumatisé » mais convaincu que rien ne peut redevenir 
   - 5 membres permanents avec droit de veto (États-Unis, URSS, Royaume-Uni, France, Chine)
   - sans veto le système ne peut exister ; avec, il est sujet aux blocages
   @Secrétaire général
-  - nommé par l'Assemblée sur recommandation du Conseil : doit avoir l'aval des cinq Grands
+  - élu pour 5 ans par l'Assemblée sur recommandation du Conseil : doit avoir l'aval des cinq Grands
+  @Autres organes
+  - Conseil économique et social, Conseil de tutelle, Cour internationale de justice (15 juges élus pour 9 ans)
 
 ## C. La coopération internationale | Un lien maintenu entre les deux Grands et un réseau d'institutions.
 
@@ -199,14 +207,16 @@ intro: Un monde « polytraumatisé » mais convaincu que rien ne peut redevenir 
 ! René Cassin | institutions-specialisees | juriste français, principal rédacteur de la Déclaration universelle ({d:1948}).
 ! Albert Camus | desarroi-moral | écrivain, éditorialiste de *Combat* ; dénonce la bombe atomique le {d:8 août 1945}.
 ! Jean-Paul Sartre | desarroi-moral | philosophe de l'existentialisme et de l'engagement.
+! Sebastian Haffner | un-monde-oeuvre-de-hitler | journaliste et historien allemand ; *Remarques sur Hitler* ({d:1978}).
 ! Karl Polanyi | espoirs-de-1945 | économiste ; *La Grande Transformation* ({d:1944}), critique du marché autorégulateur.
 %% Accusés | Accusés
 ! Göring | proces-de-nuremberg | n°2 du régime nazi, condamné à mort à Nuremberg (suicide avant l'exécution).
 
 % chiffres | Les ordres de grandeur du bilan de la guerre et de la reconstruction.
 %% Bilan de la guerre | Bilan
-! 47 millions | bilan-humain | morts de la Seconde Guerre mondiale selon les estimations du cours, majoritairement civils.
-! 6 millions | bilan-humain | victimes de génocide, dont l'extermination des Juifs d'Europe.
+! 72,7 millions | bilan-humain | morts de la Seconde Guerre mondiale (estimation), contre 18,6 millions pour la Première.
+! 47,5 millions | bilan-humain | victimes civiles de la Seconde Guerre mondiale : pour la première fois, les civils sont les principales victimes.
+! 5,8 millions | bilan-humain | victimes de génocide, dont l'extermination des Juifs d'Europe.
 ! 13,7 % | bilan-humain | part de la population soviétique tuée pendant la guerre.
 ! 40 % | destructions-materielles | niveau du potentiel industriel français en {d:1945} par rapport à {d:1939}.
 ! 100 000 km² | glissement-de-la-pologne-vers-l-ouest | territoire perdu par l'Allemagne (près d'¼ de sa superficie de {d:1937}).
