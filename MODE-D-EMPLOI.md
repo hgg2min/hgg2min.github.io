@@ -92,7 +92,7 @@ Du début de la prépa (1re année) jusqu'au concours (2e année), une grille pa
 Sur téléphone, l'accueil va droit au but (l'explication est sur l'écran de l'avion) : le **dictionnaire de poche** (recherche dans le lexique), les outils de révision, le calendrier, l'avancement du programme, puis tous les chapitres.
 
 ## Écran d'entrée
-- **Sur ordinateur** : mini-jeu obligatoire. Pilote l'avion avec **Z Q S D** (ou W A S D, ou les flèches) : il se retourne quand il recule et crache des flammes quand il avance. **Espace** tire un boulet de canon, **Maj** donne un boost (1 seconde, rechargement de 4 secondes, jauge BOOST en haut à gauche). Touche **3 fois** la cible, qui accélère à chaque touche. Pas d'accès au site sans réussir.
+- **Sur ordinateur** : mini-jeu obligatoire. Pilote l'avion avec **Z Q S D** (ou W A S D, ou les flèches) : il se retourne quand il recule et crache des flammes quand il avance. **Espace** tire, **Maj** donne un boost (1 seconde, rechargement de 4 secondes, jauge BOOST en haut à gauche). Touche **3 fois** la cible, qui accélère à chaque touche. Pas d'accès au site sans réussir.
 - **Sur téléphone et tablette** : glisse le curseur jusqu'au bout.
 L'écran n'apparaît qu'une fois par visite (jusqu'à la fermeture de l'onglet).
 

@@ -103,23 +103,16 @@
 #splash.game .sp-sky{height:clamp(260px,44vh,480px);border-radius:20px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);overflow:hidden}
 #splash.game .sp-jet{top:0;left:0;width:150px;transform:none;transition:none}
 #splash.game .sp-goal{top:0;left:0;right:auto;width:92px;animation:none;transition:transform .05s}
-#splash.game .sp-ultra{width:34px;height:34px;margin:-17px 0 0 -17px}
 #splash.game .sp-goal.hit circle{stroke:#F2C94C}#splash.game .sp-goal.hit circle.c{fill:#F2C94C}
 .sp-flame{position:absolute;right:calc(100% - 6px);top:51%;height:calc(16px + max(0px,(var(--p,0) - 1) * 14px));width:calc(var(--p,0) * 70px);transform:translateY(-50%);pointer-events:none;opacity:min(1,calc(var(--p,0) * 3))}
 .sp-flame i{position:absolute;inset:0;border-radius:60% 40% 40% 60% / 50%;background:radial-gradient(ellipse at 100% 50%,#FFF6C2 0%,#FFC83D 30%,#FF7A1A 60%,rgba(229,72,77,0) 100%);animation:flick .09s infinite alternate}
 .sp-flame i+i{inset:3px 0 3px 30%;background:radial-gradient(ellipse at 100% 50%,#fff 0%,#9FE3FF 45%,rgba(159,227,255,0) 100%);animation-duration:.07s}
 @keyframes flick{from{transform:scaleX(.82) scaleY(.9)}to{transform:scaleX(1.08) scaleY(1.06)}}
-.sp-ultra{position:absolute;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;
-  background:radial-gradient(circle at 38% 35%,#fff 0%,#FFE08A 18%,#FF8A3D 45%,#E5484D 70%,#7A1F1A 100%);
-  box-shadow:0 0 18px 6px rgba(255,138,61,.75),0 0 46px 14px rgba(229,72,77,.45);animation:ultra .12s infinite alternate}
-@keyframes ultra{to{filter:brightness(1.35);box-shadow:0 0 24px 9px rgba(255,200,61,.85),0 0 60px 20px rgba(229,72,77,.5)}}
 .sp-score .ul{margin-left:14px;position:relative;isolation:isolate;overflow:hidden;padding:2px 9px;border-radius:999px;border:1.5px solid rgba(159,227,255,.45);font-size:11px;letter-spacing:.8px;color:rgba(255,255,255,.5)}
 .sp-score .ul em{position:absolute;inset:0;right:auto;width:calc(var(--r,1) * 100%);background:rgba(159,227,255,.3);z-index:-1}
 .sp-score .ul.ok{color:#fff;border-color:#9FE3FF;box-shadow:0 0 12px rgba(159,227,255,.6)}
 #splash.game .sp-sky.shake{animation:shake .45s}
-#splash.game .sp-sky.kick{animation:kick .2s}
 @keyframes shake{20%{transform:translate(-8px,4px)}40%{transform:translate(7px,-5px)}60%{transform:translate(-5px,3px)}80%{transform:translate(3px,-2px)}}
-@keyframes kick{50%{transform:translateX(-3px)}}
 .sp-bullet{position:absolute;left:0;top:0;width:22px;height:4px;margin:-2px 0 0 -11px;border-radius:2px;background:#FF5A4F;box-shadow:0 0 10px #FF5A4F}
 .sp-score{position:absolute;left:14px;top:12px;display:flex;align-items:center;gap:6px;font:700 13px Inter,system-ui,sans-serif;color:rgba(255,255,255,.75)}
 .sp-score i{width:14px;height:14px;border-radius:50%;border:2px solid #E5484D}
@@ -233,7 +226,7 @@
     function playGame() {
       sp.classList.add('game');
       bar.hidden = true;
-      document.querySelector('.sp-hint').innerHTML = 'Pilote avec <kbd>Z</kbd> <kbd>Q</kbd> <kbd>S</kbd> <kbd>D</kbd> (ou les flèches), tire un boulet avec <kbd>Espace</kbd>, boost avec <kbd>Maj ⇧</kbd> : touche 3 fois la cible pour entrer.';
+      document.querySelector('.sp-hint').innerHTML = 'Pilote avec <kbd>Z</kbd> <kbd>Q</kbd> <kbd>S</kbd> <kbd>D</kbd> (ou les flèches), tire avec <kbd>Espace</kbd>, boost avec <kbd>Maj ⇧</kbd> : touche 3 fois la cible pour entrer.';
       const score = document.createElement('div');
       score.className = 'sp-score';
       sky.appendChild(score);
@@ -262,14 +255,12 @@
       addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
       function shoot() {
         const now = performance.now();
-        if (now - lastShot < 450) return;
+        if (now - lastShot < 160) return;
         lastShot = now;
         const b = document.createElement('div');
-        b.className = 'sp-ultra';   // boulet de canon
+        b.className = 'sp-bullet';
         sky.appendChild(b);
-        bullets.push({ el: b, x: face > 0 ? px + jet.offsetWidth : px, y: py + jet.offsetHeight * 0.52, v: 11 * face, big: true });
-        vx -= 3 * face;   // recul
-        sky.classList.remove('kick'); void sky.offsetWidth; sky.classList.add('kick');
+        bullets.push({ el: b, x: face > 0 ? px + jet.offsetWidth - 8 : px + 8, y: py + jet.offsetHeight * 0.52, v: 15 * face });
       }
       // boost : l'avion fonce dans le sens où il regarde, avec de grandes flammes
       function boost() {
@@ -277,7 +268,7 @@
         if (now - boostAt < BOOST_MS) return;
         boostAt = now;
       }
-      function hit(big) {
+      function hit() {
         hits = Math.min(NEED, hits + 1);
         sky.classList.remove('shake'); void sky.offsetWidth; sky.classList.add('shake');
         draw();
@@ -318,7 +309,7 @@
           const b = bullets[i];
           b.x += b.v;
           b.el.style.transform = `translate(${b.x}px,${b.y}px)`;
-          if (Math.hypot(b.x - cx, b.y - cy) < R * 1.2) { b.el.remove(); bullets.splice(i, 1); hit(); continue; }
+          if (Math.hypot(b.x - cx, b.y - cy) < R * 0.9) { b.el.remove(); bullets.splice(i, 1); hit(); continue; }
           if (b.x > W + 60 || b.x < -60) { b.el.remove(); bullets.splice(i, 1); }
         }
         // l'avion percute la cible
