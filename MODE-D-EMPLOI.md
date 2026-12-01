@@ -63,4 +63,5 @@ Pour corriger ou compléter l'une de ces fiches (par exemple avec tes notes manu
 
 - **🎯 Par cœur** : badge rouge sur les cartes qui contiennent un élément à restituer mot pour mot (citation, définition, auteur + œuvre + date, date, chiffre). La sélection (15 par fiche) est dans **`par-coeur.json`** ; demande à Claude pour la modifier.
 - **Cible ◎** à côté du titre de chaque carte et encadré : un appui l'ajoute à **tes** éléments par cœur (enregistrés dans ton navigateur). Ils rejoignent la liste et les flashcards.
-- **Espace révision** (glissière avec l'avion sur l'accueil, ou ◎ dans la barre) : flashcards avec la répétition espacée d'Anki (À revoir / Difficile / Correct / Facile, 20 nouvelles cartes par jour) et l'onglet « À savoir par cœur ».
+- **Écran d'entrée** : à la première visite (une fois par session), on fait glisser le curseur pour que l'avion tire sur la cible et ouvre le site.
+- **Espace révision** (bouton sur l'accueil, ou ◎ dans la barre) : flashcards avec la répétition espacée d'Anki (À revoir / Difficile / Correct / Facile, 20 nouvelles cartes par jour) et l'onglet « À savoir par cœur ».
