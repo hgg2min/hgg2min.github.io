@@ -161,8 +161,10 @@ fs.copyFileSync(path.join(ASSETS, 'site.css'), path.join(OUT, 'assets', 'site.cs
 const site = programme.site;
 // Numéro de version de la feuille de style : force les navigateurs à recharger la nouvelle version
 const CSS_V = createHash('sha1').update(asset('site.css')).digest('hex').slice(0, 8);
+const THEME = `<script>\n${asset('theme.js')}</script>\n`;
 const tpl = (name, vars) => fs.readFileSync(path.join(TPL, name), 'utf8')
   .replace(/\{\{(\w+)\}\}/g, (_, k) => vars[k] ?? '')
+  .replace('</head>', THEME + '</head>')
   .replace('href="assets/site.css"', `href="assets/site.css?v=${CSS_V}"`);
 
 // Fiches : version « téléchargement » (fiche d'origine + affichage téléphone + mise en page d'impression)
@@ -186,7 +188,7 @@ ${READ}`;
 for (const f of fiches) {
   const h = withPrint(f.html);
   fs.writeFileSync(path.join(OUT, 'telechargements', f.file), h);
-  fs.writeFileSync(path.join(OUT, 'cours', f.file), h.replace('</body>', dock(f) + '</body>'));
+  fs.writeFileSync(path.join(OUT, 'cours', f.file), h.replace('</head>', THEME + '</head>').replace('</body>', dock(f) + '</body>'));
 }
 
 // Accueil
