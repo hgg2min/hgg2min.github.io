@@ -14,6 +14,7 @@ FIX = {'N. Cyprus': 'Chypre du Nord', 'Indian Ocean Ter.': "Territoires australi
        'République Centrafricaine': 'Centrafrique', 'République Dominicaine': 'République dominicaine'}
 
 W = 1000.0
+TOL = 0.6   # tolérance de simplification (px) : frontières un peu plus grossières, mais sans trous
 LAT_T, LAT_B = 83.0, -56.0
 def my(lat): return 1.25 * math.log(math.tan(math.pi / 4 + 0.4 * math.radians(lat)))
 Y0, Y1 = my(LAT_T), my(LAT_B)
@@ -22,22 +23,6 @@ H = (Y0 - Y1) * K
 def proj(lon, lat):
     lat = max(min(lat, 89), -89)
     return ((lon + 180) / 360 * W, (Y0 - my(lat)) * K)
-
-sx, sy = topo['transform']['scale']; tx, ty = topo['transform']['translate']
-arcs = []
-for a in topo['arcs']:
-    x = y = 0; pts = []
-    for dx, dy in a:
-        x += dx; y += dy
-        pts.append((x * sx + tx, y * sy + ty))
-    arcs.append(pts)
-
-def ring(idx):
-    out = []
-    for i in idx:
-        pts = arcs[i] if i >= 0 else arcs[~i][::-1]
-        out.extend(pts if not out else pts[1:])
-    return out
 
 def dp(pts, tol):
     """Simplification de Douglas-Peucker."""
@@ -56,6 +41,36 @@ def dp(pts, tol):
         if best > tol: keep[bi] = True; stack += [(a, bi), (bi, b)]
     return [p for p, k in zip(pts, keep) if k]
 
+sx, sy = topo['transform']['scale']; tx, ty = topo['transform']['translate']
+# Chaque frontière (arc) est projetée et simplifiée UNE fois : les deux pays qui la partagent
+# utilisent exactement les mêmes points, donc aucun trou entre voisins.
+arcs = []; raw = []   # raw : tracé non simplifié, pour les tout petits pays
+for a in topo['arcs']:
+    x = y = 0; pts = []
+    for dx, dy in a:
+        x += dx; y += dy
+        px, py = proj(x * sx + tx, y * sy + ty)
+        if pts:   # arc continu même s'il traverse l'antiméridien
+            while px - pts[-1][0] > W / 2: px -= W
+            while pts[-1][0] - px > W / 2: px += W
+        pts.append((px, py))
+    raw.append([(round(x * 4) / 4, round(y * 4) / 4) for x, y in pts])
+    pts = dp(pts, TOL)
+    arcs.append([(round(x * 2) / 2, round(y * 2) / 2) for x, y in pts])
+
+def ring(idx, src=None):
+    src = src or arcs
+    out = []
+    for i in idx:
+        pts = src[i] if i >= 0 else src[~i][::-1]
+        if out:
+            dxw = out[-1][0] - pts[0][0]
+            k = round(dxw / W)
+            pts = [(x + k * W, y) for x, y in pts]
+            pts = pts[1:]
+        out.extend(pts)
+    return out
+
 def area(seg):
     return abs(sum(seg[i][0] * seg[i - 1][1] - seg[i - 1][0] * seg[i][1] for i in range(len(seg)))) / 2
 
@@ -66,7 +81,8 @@ for g in topo['objects']['countries']['geometries']:
     rings = []
     for poly in polys:
         for r in poly:
-            pts = [proj(lon, lat) for lon, lat in ring(r)]
+            pts = ring(r)
+            if len(set(pts)) < 4: pts = ring(r, raw)   # trop petit une fois simplifié : tracé d'origine
             # anneau qui traverse l'antiméridien : on le « déroule » pour qu'il reste continu,
             # puis on le recopie de l'autre côté de la carte (chaque copie reste un polygone fermé)
             un = [pts[0]]
@@ -79,7 +95,6 @@ for g in topo['objects']['countries']['geometries']:
             if max(p[0] for p in un) > W: copies.append([(x - W, y) for x, y in un])
             if min(p[0] for p in un) < 0: copies.append([(x + W, y) for x, y in un])
             for c in copies:
-                c = dp([(round(x * 2) / 2, round(y * 2) / 2) for x, y in c], 0.45)
                 seg = []
                 for p in c:
                     if not seg or p != seg[-1]: seg.append(p)

@@ -5,5 +5,11 @@ service cloud.firestore {
     match /users/{uid} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
     }
+    // classement de l'exercice « Placer » : lisible par tous, chacun n'écrit que sa ligne
+    match /classement/{uid} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.nom is string && request.resource.data.nom.size() <= 24;
+    }
   }
 }

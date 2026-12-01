@@ -3,7 +3,7 @@
 // Une fois connecté, ces données suivent le compte : cibles « par cœur », progression des flashcards, thème.
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { getFirestore, doc, getDoc, setDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { getFirestore, doc, getDoc, setDoc, onSnapshot, collection, query, orderBy, limit, getDocs } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const app = initializeApp({
   apiKey: 'AIzaSyDcPqIF0AqW6hpU2rilFO07gIjVgmuUmYc',
@@ -16,7 +16,7 @@ const app = initializeApp({
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-const KEYS = ['hgg-srs', 'hgg-pc-perso', 'hgg-pc-off', 'hgg-ess-perso', 'hgg-ess-off', 'hgg-theme', 'hgg-maps', 'hgg-defi'];
+const KEYS = ['hgg-srs', 'hgg-pc-perso', 'hgg-pc-off', 'hgg-ess-perso', 'hgg-ess-off', 'hgg-theme', 'hgg-maps', 'hgg-defi', 'hgg-placer', 'hgg-pseudo'];
 const MOD = 'hgg-mod';   // date de dernière modification locale de chaque donnée
 const ls = {
   get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -79,8 +79,36 @@ function apply(remote) {
   return changed;
 }
 
+// ---------- classement de l'exercice « Placer » (collection publique « classement », un document par compte) ----------
+// Chaque série jouée seul ajoute : nombre de séries, somme des réussites (%), somme des écarts (années ou km).
+const pseudo = () => {
+  try { const p = JSON.parse(localStorage.getItem('hgg-pseudo')); if (p) return String(p).slice(0, 24); } catch (e) {}
+  const n = ((user && user.displayName) || 'Anonyme').trim().split(/\s+/);
+  return n[0] + (n[1] ? ' ' + n[1][0].toUpperCase() + '.' : '');
+};
+window.HGG_CLOUD = {
+  ready: true,
+  user: () => (user ? { uid: user.uid, nom: pseudo() } : null),
+  async addPlacer(kind, pct, errSum, errN) {
+    if (!user) return false;
+    const ref_ = doc(db, 'classement', user.uid);
+    const cur = (await getDoc(ref_)).data() || {};
+    const k = cur[kind] || { n: 0, sum: 0, err: 0, q: 0 };
+    k.n += 1; k.sum += pct; k.err += errSum; k.q += errN; k.avg = Math.round(k.sum / k.n * 10) / 10;
+    await setDoc(ref_, { nom: pseudo(), [kind]: k, at: Date.now() }, { merge: true });
+    return true;
+  },
+  async rename() { if (user) await setDoc(doc(db, 'classement', user.uid), { nom: pseudo(), at: Date.now() }, { merge: true }); },
+  async top(kind) {
+    const snap = await getDocs(query(collection(db, 'classement'), orderBy(kind + '.avg', 'desc'), limit(100)));
+    return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+  },
+};
+window.dispatchEvent(new Event('hgg-cloud'));
+
 onAuthStateChanged(auth, async (u) => {
   user = u;
+  window.dispatchEvent(new Event('hgg-cloud'));
   if (unsub) { unsub(); unsub = null; }
   render();
   if (!u) return;

@@ -100,9 +100,10 @@ L'écran n'apparaît qu'une fois par visite (jusqu'à la fermeture de l'onglet).
 
 ## Placer : frise et carte
 Page **Placer** (dans Outils de révision), séries de 10 notées sur 20, filtrables par chapitre :
-- **Frise chronologique** : un événement s'affiche, clique ou glisse sur la frise pour choisir l'année (− / + ou les flèches du clavier pour ajuster). 10 points si l'année est exacte, 2 de moins par année d'écart. Les événements déjà placés restent sur la frise.
+- **Frise chronologique** : un événement s'affiche, clique ou glisse sur la frise pour choisir la date (− / + ou les flèches du clavier pour ajuster). **Zoome** (🔍 +, molette ou touche +) pour passer de l'année au mois, puis au jour. Barème : 10 points pour la bonne année (2 de moins par année d'écart), **+0,5 pour le bon mois**, **+0,5 pour le bon jour** (quand le mois et le jour sont connus).
 - **Carte, conflits et lieux** : clique à l'endroit de l'événement. Tous les points si tu es dans la zone verte, puis de moins en moins selon la distance.
 - **Carte, organisations** : clique sur les pays membres pour les colorier. Un État de l'époque formé de plusieurs pays actuels (URSS, Tchécoslovaquie, Autriche-Hongrie…) se sélectionne d'un coup. Correction : trouvés en vert, manquants en rouge, en trop en orange.
-- Zoom avec + / −, la molette ou deux doigts ; déplace la carte en la faisant glisser.
-Les événements, lieux et organisations sont dans **`placer.json`** (un par ligne, rattachés à un chapitre). Le fond de carte (frontières actuelles, Natural Earth) est dans `outils/carte/monde.json`.
-
+- Zoom avec + / −, la molette ou deux doigts ; déplace la carte en la faisant glisser. Les frontières sont simplifiées (sans trous entre pays).
+- **À plusieurs (2 à 4 joueurs, même écran)** : choisis le nombre de joueurs et leurs noms au-dessus de l'exercice. Chacun répond à son tour (la réponse précédente est cachée), puis la correction montre les réponses de tous, en couleur. Podium à la fin.
+- **Classement** (onglet) : les joueurs connectés avec Google qui ont fait au moins 3 séries seuls sont classés par moyenne de réussite, avec leur écart moyen (en années pour la frise, en km pour la carte). Tu peux changer ton pseudo. Pour qu'il fonctionne, il faut publier une fois les nouvelles règles : copie le contenu de **`firestore.rules`** dans la console Firebase (Firestore Database → Règles → Publier).
+Les événements (avec mois et jour quand ils sont connus), lieux et organisations sont dans **`placer.json`** (un par ligne, rattachés à un chapitre). Le fond de carte (frontières actuelles, Natural Earth) est dans `outils/carte/monde.json`.

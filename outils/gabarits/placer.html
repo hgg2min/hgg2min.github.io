@@ -16,7 +16,7 @@
 .tabs a{font-weight:600;font-size:15px;text-decoration:none;padding:10px 14px;border-bottom:3px solid transparent;color:var(--sub)}
 .tabs a[aria-current=true]{color:var(--ink);border-bottom-color:#0F7A82}
 main{padding-block:20px 48px}
-.pane[hidden]{display:none}
+.pane[hidden],.row[hidden],.players[hidden]{display:none}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
 select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);max-width:100%}
 .prog{margin-left:auto;font:700 14px Inter,system-ui,sans-serif;color:var(--sub);font-variant-numeric:tabular-nums}
@@ -73,6 +73,45 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
 .tip:empty{display:none}
 .lists{margin-top:12px;font-size:14.5px;line-height:1.6}
 .credit{font-size:11.5px;color:var(--sub);margin-top:8px}
+.frise .pl{position:absolute;top:24px;width:2px;height:74px;margin-left:-1px;background:var(--pc)}
+.frise .pl b{position:absolute;left:50%;transform:translateX(-50%);padding:1px 7px;border-radius:999px;background:var(--pc);color:#fff;font:700 12px Inter,system-ui,sans-serif;white-space:nowrap}
+.frise .pl::after{content:"";position:absolute;bottom:-4px;left:-5px;width:12px;height:12px;border-radius:50%;background:var(--pc)}
+.fz{display:flex;gap:6px;margin-left:auto}
+.fz button{height:34px;padding:0 11px;font:700 14px Inter,system-ui,sans-serif;border-radius:9px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.fz button:disabled{opacity:.4;cursor:default}
+.lvl{font-size:12.5px;color:var(--sub)}
+.mapbox .pin.p{fill:var(--pc)}
+/* joueurs */
+.players{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:-4px 0 14px}
+.seg{display:inline-flex;gap:3px;padding:3px;border-radius:10px;background:var(--bg2);border:1px solid var(--line)}
+.seg button{font:600 13.5px Inter,system-ui,sans-serif;border:0;border-radius:8px;padding:6px 11px;background:none;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.players input{width:9em;font:600 14px Inter,system-ui,sans-serif;padding:6px 9px;border:1.5px solid var(--pc);border-radius:8px;background:var(--card);color:var(--ink)}
+.turn{display:inline-flex;align-items:center;gap:7px;margin-top:8px;padding:3px 11px 3px 6px;border-radius:999px;background:var(--pc);color:#fff;font:700 13px Inter,system-ui,sans-serif}
+.turn::before{content:"";width:9px;height:9px;border-radius:50%;background:#fff}
+.pass{text-align:center;padding:46px 16px;border-radius:16px;border:2px dashed var(--pc);background:var(--card)}
+.pass b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:32px;color:var(--pc);margin-bottom:6px}
+.scores{display:grid;gap:6px;margin-top:12px;max-width:620px}
+.scores div{display:flex;align-items:center;gap:10px;font-size:14.5px}
+.scores i{width:12px;height:12px;border-radius:50%;background:var(--pc);flex:none}
+.scores span{flex:1}
+.podium{list-style:none;padding:0;margin:16px auto 0;max-width:460px;text-align:left}
+.podium li{display:flex;align-items:center;gap:12px;padding:10px 14px;margin-bottom:6px;border-radius:12px;background:var(--bg2);font-size:16px}
+.podium li b{font-size:20px;width:1.6em}
+.podium li em{margin-left:auto;font-style:normal;font-weight:700}
+/* classement */
+.boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.board{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px 18px;min-width:0}
+.board h2{font-size:21px;margin:0 0 4px}
+.board p{margin:0 0 10px;font-size:13.5px;color:var(--sub)}
+.board table{width:100%;border-collapse:collapse;font-size:14.5px}
+.board th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--sub);padding:4px 6px;border-bottom:1px solid var(--line)}
+.board td{padding:7px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.board tr.me td{background:color-mix(in srgb,#F2C94C 22%,transparent);font-weight:700}
+.board td.r{text-align:right}
+.mine{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--bg2);font-size:14.5px}
+.linkbtn{border:0;background:none;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}
+@media(max-width:800px){.boards{grid-template-columns:minmax(0,1fr)}}
 @media (hover:none){.keys{display:none}}
 @media(max-width:600px){.frise{height:140px}.frise .lab{font-size:10.5px}}
 </style>
@@ -87,18 +126,20 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
 
 <div class="lhead"><div class="wrap">
   <h1>Placer</h1>
-  <p>Se repérer dans le temps et dans l'espace : <b>dater</b> un événement sur une frise chronologique, <b>situer</b> un conflit ou une conférence d'un point sur la carte, et <b>colorier</b> les pays membres d'une organisation. Séries de 10, notées sur 20.</p>
-  <nav class="tabs"><a href="#frise" data-t="frise">Frise chronologique</a><a href="#carte" data-t="carte">Carte</a></nav>
+  <p>Se repérer dans le temps et dans l'espace : <b>dater</b> un événement sur une frise chronologique, <b>situer</b> un conflit ou une conférence d'un point sur la carte, et <b>colorier</b> les pays membres d'une organisation. Séries de 10, notées sur 20, seul ou à plusieurs sur le même écran.</p>
+  <nav class="tabs"><a href="#frise" data-t="frise">Frise chronologique</a><a href="#carte" data-t="carte">Carte</a><a href="#classement" data-t="classement">Classement</a></nav>
 </div></div>
 
 <main class="wrap">
-  <div class="row">
+  <div class="row" id="opts">
     <label for="ch" hidden>Chapitre</label><select id="ch"></select>
     <label for="kind" hidden>Type</label><select id="kind"><option value="all">Points et organisations</option><option value="points">Conflits et lieux (un point)</option><option value="orgs">Organisations (sélectionner des pays)</option></select>
     <span class="prog" id="prog"></span>
   </div>
+  <div class="players" id="players"></div>
   <section class="pane" id="p-frise"></section>
   <section class="pane" id="p-carte"></section>
+  <section class="pane" id="p-classement"></section>
 </main>
 
 <script id="data" type="application/json">{{DATA}}</script>
@@ -108,85 +149,212 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fiche = Object.fromEntries(DATA.fiches.map((f) => [f.file, f]));
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const fmt = (n, d = 1) => String(Math.round(n * 10 ** d) / 10 ** d).replace('.', ',');
   const N = 10;
   const ch = document.getElementById('ch'), kind = document.getElementById('kind'), prog = document.getElementById('prog');
   const used = new Set([...DATA.frise, ...DATA.points, ...DATA.orgs].map((x) => x.f));
   ch.innerHTML = '<option value="">Tous les chapitres</option>' + DATA.fiches.filter((f) => used.has(f.file)).map((f) => `<option value="${f.file}">${f.n}. ${esc(f.t)}</option>`).join('');
   const inCh = (x) => !ch.value || x.f === ch.value;
   const where = (x) => fiche[x.f] ? `${fiche[x.f].n}. ${fiche[x.f].t}` : '';
-  function endScreen(pane, items, again) {
-    const tot = items.reduce((a, x) => a + x.pts, 0), note = Math.round(tot / (items.length * 10) * 40) / 2;
-    pane.innerHTML = `<div class="end"><b>${String(note).replace('.', ',')}<small style="font-size:24px;color:var(--sub)"> / 20</small></b>` +
-      `<p>${note >= 16 ? 'Excellent repérage !' : note >= 12 ? 'Bien : encore quelques confusions.' : note >= 8 ? 'Moyen : revois les éléments en rouge.' : 'À retravailler : refais une série.'}</p>` +
-      `<ul class="recap">${items.map((x) => `<li><span>${esc(x.t)}</span><b class="${x.pts >= 8 ? 'ok' : x.pts >= 4 ? 'mid' : 'ko'}">${x.pts}/10</b></li>`).join('')}</ul>` +
-      `<div class="act" style="justify-content:center"><button class="btn primary" type="button" id="again">Nouvelle série</button></div></div>`;
-    pane.querySelector('#again').addEventListener('click', again);
-    prog.textContent = '';
+
+  // ======================= joueurs (1 à 4 sur le même écran) =======================
+  const PCOL = ['#B3372C', '#1C5FA8', '#1E7A4C', '#7A4C9C'];
+  let nPlayers = 1, names = load('hgg-placer-noms', ['Joueur 1', 'Joueur 2', 'Joueur 3', 'Joueur 4']);
+  const pbox = document.getElementById('players');
+  function drawPlayers() {
+    pbox.innerHTML = '<span class="lvl">Joueurs :</span><span class="seg">' + [1, 2, 3, 4].map((n) => `<button type="button" data-n="${n}" aria-pressed="${n === nPlayers}">${n === 1 ? 'Seul' : n}</button>`).join('') + '</span>' +
+      (nPlayers > 1 ? names.slice(0, nPlayers).map((n, i) => `<input type="text" maxlength="16" data-i="${i}" value="${esc(n)}" style="--pc:${PCOL[i]}" aria-label="Nom du joueur ${i + 1}">`).join('') : '');
+  }
+  pbox.addEventListener('click', (e) => { const b = e.target.closest('[data-n]'); if (b) { nPlayers = +b.dataset.n; drawPlayers(); route(); } });
+  pbox.addEventListener('change', (e) => { const i = e.target.dataset.i; if (i != null) { names[i] = e.target.value.trim() || `Joueur ${+i + 1}`; save('hgg-placer-noms', names); } });
+  const players = () => Array.from({ length: nPlayers }, (_, i) => ({ n: nPlayers === 1 ? 'Toi' : names[i], c: PCOL[i] }));
+
+  // Déroulé commun d'une série : chaque joueur répond à tour de rôle (écran de passage entre deux joueurs), puis correction pour tous.
+  function Game(pane, opts) {
+    const G = { Q: opts.questions, i: 0, P: players(), turn: 0, ans: [], score: [], max: 0, err: [0, 0], log: [] };
+    G.P.forEach(() => G.score.push(0));
+    G.ask = () => {
+      if (G.i >= G.Q.length) { finish(); return; }
+      prog.textContent = `${G.i + 1} / ${G.Q.length}`;
+      opts.ask(G.Q[G.i], G.P.length > 1 ? G.P[G.turn] : null);
+    };
+    G.answer = (a) => {
+      G.ans[G.turn] = a;
+      if (G.turn + 1 < G.P.length) {
+        G.turn++;
+        const p = G.P[G.turn];
+        pane.innerHTML = `<div class="pass" style="--pc:${p.c}"><b>Au tour de ${esc(p.n)}</b><p>La réponse précédente est cachée. Passe l'écran !</p><button class="btn primary" type="button" id="go">C'est parti</button></div>`;
+        pane.querySelector('#go').addEventListener('click', G.ask);
+        return;
+      }
+      const tn = pane.querySelector('.turn'); if (tn) tn.remove();
+      const res = opts.reveal(G.Q[G.i], G.ans, G.P);   // [{pts, err, errN}] par joueur, et max
+      res.per.forEach((r, k) => { G.score[k] += r.pts; });
+      G.max += res.max;
+      G.err[0] += res.per[0].err || 0; G.err[1] += res.per[0].errN || 0;
+      G.log.push({ t: G.Q[G.i].t, pts: res.per.map((r) => r.pts), max: res.max });
+      const scores = pane.querySelector('#scores');
+      if (scores && G.P.length > 1) scores.innerHTML = res.per.map((r, k) => `<div style="--pc:${G.P[k].c}"><i></i><span>${esc(G.P[k].n)}</span><b>+${fmt(r.pts)}</b><small style="color:var(--sub)">total ${fmt(G.score[k])}</small></div>`).join('');
+      const ok = pane.querySelector('#ok');
+      ok.textContent = G.i + 1 < G.Q.length ? 'Suivant →' : 'Voir le résultat';
+      ok.onclick = () => { G.i++; G.turn = 0; G.ans = []; G.ask(); };
+      G.revealed = true;
+    };
+    function finish() {
+      prog.textContent = '';
+      const note = (k) => Math.round(G.score[k] / G.max * 40) / 2;
+      if (G.P.length === 1) {
+        const pct = G.score[0] / G.max * 100;
+        // statistiques personnelles + classement
+        const st = load('hgg-placer', {}), k = st[opts.kind] || { n: 0, sum: 0, err: 0, q: 0 };
+        k.n++; k.sum += pct; k.err += G.err[0]; k.q += G.err[1]; st[opts.kind] = k; save('hgg-placer', st);
+        let sent = '';
+        if (window.HGG_CLOUD && window.HGG_CLOUD.user()) { window.HGG_CLOUD.addPlacer(opts.kind, pct, G.err[0], G.err[1]).catch(() => {}); sent = '<p class="lvl">Résultat ajouté au <a href="#classement">classement</a>.</p>'; }
+        else sent = '<p class="lvl">Connecte-toi (menu ☰ → Se connecter avec Google) pour apparaître au <a href="#classement">classement</a>.</p>';
+        const n = note(0);
+        pane.innerHTML = `<div class="end"><b>${fmt(n)}<small style="font-size:24px;color:var(--sub)"> / 20</small></b>` +
+          `<p>${n >= 16 ? 'Excellent repérage !' : n >= 12 ? 'Bien : encore quelques confusions.' : n >= 8 ? 'Moyen : revois les éléments en rouge.' : 'À retravailler : refais une série.'} Réussite ${fmt(pct, 0)} %${G.err[1] ? ` · écart moyen ${opts.kind === 'frise' ? fmt(G.err[0] / G.err[1]) + ' an(s)' : Math.round(G.err[0] / G.err[1]).toLocaleString('fr-FR') + ' km'}` : ''}.</p>${sent}` +
+          `<ul class="recap">${G.log.map((x) => `<li><span>${esc(x.t)}</span><b class="${x.pts[0] >= 0.8 * x.max ? 'ok' : x.pts[0] >= 0.4 * x.max ? 'mid' : 'ko'}">${fmt(x.pts[0])}/${fmt(x.max)}</b></li>`).join('')}</ul>` +
+          `<div class="act" style="justify-content:center"><button class="btn primary" type="button" id="again">Nouvelle série</button></div></div>`;
+      } else {
+        const order = G.P.map((p, k) => ({ ...p, k, s: G.score[k] })).sort((a, b) => b.s - a.s);
+        pane.innerHTML = `<div class="end"><b style="font-size:40px;color:${order[0].c}">🏆 ${esc(order[0].n)} gagne !</b>` +
+          `<ol class="podium">${order.map((p, r) => `<li style="color:${p.c}"><b>${['🥇', '🥈', '🥉', '4'][r]}</b><span style="color:var(--ink)">${esc(p.n)}</span><em>${fmt(note(p.k))} / 20</em></li>`).join('')}</ol>` +
+          `<div class="act" style="justify-content:center"><button class="btn primary" type="button" id="again">Revanche</button></div></div>`;
+      }
+      pane.querySelector('#again').addEventListener('click', opts.restart);
+    }
+    return G;
   }
 
-  // ======================= FRISE CHRONOLOGIQUE =======================
+  // ======================= FRISE CHRONOLOGIQUE (zoomable : année, puis mois, puis jour) =======================
   const fp = document.getElementById('p-frise');
-  let FQ = [], fi = 0, fdone = [], fyear = 0, fshown = false, fr = [1860, 2000];
+  const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+  const dim = (y, m) => new Date(y, m, 0).getDate();
+  // date ↔ nombre décimal (1973,75 ≈ octobre 1973) : un mois = 1/12 d'année
+  const dec = (y, m, d) => y + ((m || 6.5) - 1) / 12 + (m ? ((d || dim(y, m) / 2 + 0.5) - 0.5) / (12 * dim(y, m)) : 0);
+  const undec = (v) => { const y = Math.floor(v), r = (v - y) * 12, m = Math.min(12, Math.floor(r) + 1); return { y, m, d: Math.min(dim(y, m), Math.floor((r - (m - 1)) * dim(y, m)) + 1) }; };
+  let FG = null, base = [1860, 2000], view = [1860, 2000], fv = 1930, done = [];
+  const span = () => view[1] - view[0];
+  const level = () => (span() > 12 ? 'y' : span() > 1.25 ? 'm' : 'd');
+  const snap = (v) => { const a = undec(v), L = level(); return L === 'y' ? a.y + 0.5 : L === 'm' ? dec(a.y, a.m) : dec(a.y, a.m, a.d); };
+  const label = (v, L = level()) => { const a = undec(v); return L === 'y' ? String(a.y) : L === 'm' ? `${MOIS[a.m - 1]} ${a.y}` : `${a.d} ${MOIS[a.m - 1]} ${a.y}`; };
+  const pos = (v) => (v - view[0]) / span() * 100;
   function friseStart() {
     const pool = DATA.frise.filter(inCh);
-    FQ = shuffle(pool).slice(0, N);
-    fi = 0; fdone = [];
     const ys = pool.map((x) => x.y);
-    fr = [Math.floor((Math.min(...ys) - 6) / 10) * 10, Math.ceil((Math.max(...ys) + 6) / 10) * 10];
-    friseAsk();
+    base = [Math.floor((Math.min(...ys) - 6) / 10) * 10, Math.ceil((Math.max(...ys) + 6) / 10) * 10];
+    done = [];
+    FG = Game(fp, { kind: 'frise', questions: shuffle(pool).slice(0, N), ask: friseAsk, reveal: friseReveal, restart: friseStart });
+    FG.ask();
   }
-  const pos = (y) => (y - fr[0]) / (fr[1] - fr[0]) * 100;
-  function friseAxis() {
-    const span = fr[1] - fr[0], step = span > 80 ? 10 : 5, lab = span > 80 ? 20 : 10;
-    let h = '<div class="axis"></div>';
-    for (let y = fr[0]; y <= fr[1]; y += step) h += `<div class="tick${y % lab === 0 ? ' big' : ''}" style="left:${pos(y)}%"></div>` + (y % lab === 0 ? `<div class="lab" style="left:${pos(y)}%">${y}</div>` : '');
-    h += fdone.map((x) => `<div class="done" style="left:${pos(x.y)}%"><span>${x.y} · ${esc(x.t)}</span></div>`).join('');
+  function axis() {
+    const S = span(); let h = '<div class="axis"></div>';
+    const tick = (v, big, lab) => { if (v < view[0] || v > view[1]) return; h += `<div class="tick${big ? ' big' : ''}" style="left:${pos(v)}%"></div>` + (lab ? `<div class="lab" style="left:${pos(v)}%">${lab}</div>` : ''); };
+    if (S > 12) {
+      const step = S > 80 ? 10 : S > 30 ? 5 : 1, lab = S > 80 ? 20 : S > 30 ? 10 : 5;
+      for (let y = Math.ceil(view[0] / step) * step; y <= view[1]; y += step) tick(y, y % lab === 0, y % lab === 0 ? y : '');
+    } else {
+      // mois (et jours quand on est très près)
+      for (let y = Math.floor(view[0]); y <= view[1]; y++) for (let m = 1; m <= 12; m++) {
+        const v = dec(y, m, 1) - 0.5 / (12 * dim(y, m));
+        const every = S > 6 ? (m === 1) : S > 2.5 ? (m % 3 === 1) : true;
+        tick(v, m === 1, every ? (m === 1 ? y : MOIS[m - 1]) : '');
+        if (S <= 0.45) for (let d = 5; d < dim(y, m); d += 5) tick(dec(y, m, d) - 0.5 / (12 * dim(y, m)), false, S <= 0.2 ? d : '');
+      }
+    }
+    h += done.filter((x) => x.v >= view[0] && x.v <= view[1]).map((x) => `<div class="done" style="left:${pos(x.v)}%"><span>${esc(x.lab)} · ${esc(x.t)}</span></div>`).join('');
     return h;
   }
-  function friseAsk() {
-    if (fi >= FQ.length) { endScreen(fp, fdone, friseStart); return; }
-    const q = FQ[fi];
-    fshown = false;
-    fyear = Math.round((fr[0] + fr[1]) / 2);
-    prog.textContent = `${fi + 1} / ${FQ.length}`;
-    fp.innerHTML = `<div class="ask"><small>${esc(where(q))}</small><b>${esc(q.t)}</b><span class="how">Clique ou glisse sur la frise pour choisir l'année, ajuste avec − / +, puis valide.</span></div>` +
-      `<div class="frise" id="fz">${friseAxis()}<div class="cur" id="cur"><b></b></div></div>` +
-      `<div class="act"><div class="fine"><button type="button" data-d="-1" aria-label="Un an plus tôt">−</button><span class="yr" id="yr"></span><button type="button" data-d="1" aria-label="Un an plus tard">+</button></div>` +
-      `<button class="btn primary" type="button" id="ok">Valider</button><span class="res" id="res"></span></div>` +
-      `<p class="keys">Clavier : ← → un an, Maj + ← → dix ans, Entrée pour valider.</p>`;
-    setYear(fyear);
+  function drawFrise() {
+    const fz = fp.querySelector('#fz');
+    if (!fz) return;
+    fz.innerHTML = axis() + `<div class="cur" id="cur" style="left:${pos(fv)}%"><b>${label(fv)}</b></div>`;
+    fp.querySelector('#yr').textContent = label(fv);
+    const L = level();
+    fp.querySelector('#lvl').textContent = L === 'y' ? 'Précision : année. Zoome pour viser le mois (+0,5) puis le jour (+0,5).' : L === 'm' ? 'Précision : mois. Zoome encore pour viser le jour.' : 'Précision : jour.';
+    fp.querySelector('[data-zf="in"]').disabled = span() <= 0.16;
+    fp.querySelector('[data-zf="out"]').disabled = span() >= base[1] - base[0];
+  }
+  function zoomFrise(f, at = fv) {
+    const B = base[1] - base[0], S = Math.max(0.15, Math.min(B, span() / f));
+    let a = at - (at - view[0]) / span() * S;
+    a = Math.max(base[0], Math.min(base[1] - S, a));
+    view = [a, a + S];
+    fv = snap(Math.max(view[0], Math.min(view[1], fv)));
+    drawFrise();
+  }
+  function setV(v) {
+    fv = snap(Math.max(base[0], Math.min(base[1] - 1e-6, v)));
+    // la vue suit le curseur
+    if (fv < view[0]) { const S = span(); view = [Math.max(base[0], fv - S * 0.1), 0]; view[1] = view[0] + S; }
+    if (fv > view[1]) { const S = span(); view = [0, Math.min(base[1], fv + S * 0.1)]; view[0] = view[1] - S; }
+    drawFrise();
+  }
+  function step(dir, big) {
+    const a = undec(fv), L = level(), n = big ? 10 : 1;
+    if (L === 'y') setV(a.y + dir * n + 0.5);
+    else if (L === 'm') { const t = a.y * 12 + a.m - 1 + dir * n; setV(dec(Math.floor(t / 12), (t % 12) + 1)); }
+    else { const d = new Date(a.y, a.m - 1, a.d + dir * n); setV(dec(d.getFullYear(), d.getMonth() + 1, d.getDate())); }
+  }
+  function friseAsk(q, player) {
+    view = base.slice(); fv = snap((base[0] + base[1]) / 2); FG.revealed = false;
+    fp.innerHTML = `<div class="ask"><small>${esc(where(q))}</small><b>${esc(q.t)}</b>` +
+      `<span class="how">Clique ou glisse sur la frise pour choisir la date. Zoome (🔍 +) pour viser le mois puis le jour : +0,5 point chacun s'ils sont justes.</span>` +
+      (player ? `<span class="turn" style="--pc:${player.c}">À toi, ${esc(player.n)}</span>` : '') + '</div>' +
+      `<div class="act" style="margin:0 0 4px"><span class="lvl" id="lvl"></span><span class="fz"><button type="button" data-zf="out" aria-label="Dézoomer">🔍 −</button><button type="button" data-zf="in" aria-label="Zoomer">🔍 +</button></span></div>` +
+      `<div class="frise" id="fz"></div>` +
+      `<div class="act"><div class="fine"><button type="button" data-d="-1" aria-label="Plus tôt">−</button><span class="yr" id="yr"></span><button type="button" data-d="1" aria-label="Plus tard">+</button></div>` +
+      `<button class="btn primary" type="button" id="ok">Valider</button><span class="res" id="res"></span></div><div class="scores" id="scores"></div>` +
+      `<p class="keys">Clavier : ← → pour avancer d'une unité (année, mois ou jour), Maj pour aller dix fois plus vite, + / − pour zoomer, Entrée pour valider. Molette sur la frise : zoom.</p>`;
+    drawFrise();
     const fz = fp.querySelector('#fz');
     let drag = false;
-    const fromX = (e) => { const r = fz.getBoundingClientRect(); return Math.round(fr[0] + Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * (fr[1] - fr[0])); };
-    fz.addEventListener('pointerdown', (e) => { if (fshown) return; drag = true; fz.setPointerCapture(e.pointerId); setYear(fromX(e)); });
-    fz.addEventListener('pointermove', (e) => { if (drag && !fshown) setYear(fromX(e)); });
+    const fromX = (e) => { const r = fz.getBoundingClientRect(); return view[0] + Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * span(); };
+    fz.addEventListener('pointerdown', (e) => { if (FG.revealed) return; drag = true; fz.setPointerCapture(e.pointerId); setV(fromX(e)); });
+    fz.addEventListener('pointermove', (e) => { if (drag && !FG.revealed) setV(fromX(e)); });
     fz.addEventListener('pointerup', () => { drag = false; });
-    fp.querySelectorAll('[data-d]').forEach((b) => b.addEventListener('click', () => !fshown && setYear(fyear + +b.dataset.d)));
-    fp.querySelector('#ok').addEventListener('click', friseCheck);
+    fz.addEventListener('wheel', (e) => { if (FG.revealed) return; e.preventDefault(); zoomFrise(e.deltaY < 0 ? 1.6 : 1 / 1.6, fromX(e)); }, { passive: false });
+    fp.querySelectorAll('[data-d]').forEach((b) => b.addEventListener('click', () => !FG.revealed && step(+b.dataset.d)));
+    fp.querySelectorAll('[data-zf]').forEach((b) => b.addEventListener('click', () => !FG.revealed && zoomFrise(b.dataset.zf === 'in' ? 2.5 : 0.4)));
+    fp.querySelector('#ok').onclick = () => FG.answer({ v: fv, L: level() });
   }
-  function setYear(y) {
-    fyear = Math.max(fr[0], Math.min(fr[1], y));
-    const cur = fp.querySelector('#cur');
-    cur.style.left = pos(fyear) + '%';
-    cur.querySelector('b').textContent = fyear;
-    fp.querySelector('#yr').textContent = fyear;
+  // barème : 10 points pour la bonne année (2 de moins par année d'écart), +0,5 pour le bon mois, +0,5 pour le bon jour
+  function friseScore(q, a) {
+    const A = undec(a.v), dy = Math.abs(A.y - q.y);
+    let pts = Math.max(0, 10 - 2 * dy), why = [];
+    if (!dy && q.m && a.L !== 'y' && A.m === q.m) { pts += 0.5; why.push('mois'); if (q.d && a.L === 'd' && A.d === q.d) { pts += 0.5; why.push('jour'); } }
+    return { pts, err: dy, errN: 1, why };
   }
-  function friseCheck() {
-    if (fshown) { fi++; friseAsk(); return; }
-    fshown = true;
-    const q = FQ[fi], d = Math.abs(fyear - q.y), pts = Math.max(0, 10 - 2 * d);
-    fdone.push({ t: q.t, y: q.y, pts });
+  function friseReveal(q, answers, P) {
+    const truth = dec(q.y, q.m, q.d), max = 10 + (q.m ? 0.5 : 0) + (q.d ? 0.5 : 0);
+    const TL = q.d ? 'd' : q.m ? 'm' : 'y';
+    // vue qui montre la bonne réponse et toutes les propositions
+    const vs = [truth, ...answers.map((a) => a.v)], lo = Math.min(...vs), hi = Math.max(...vs);
+    const S = Math.max(span(), (hi - lo) * 1.4, 2);
+    view = [Math.max(base[0], (lo + hi) / 2 - S / 2), 0]; view[1] = Math.min(base[1], view[0] + S); view[0] = Math.max(base[0], view[1] - S);
+    const per = answers.map((a) => friseScore(q, a));
     const fz = fp.querySelector('#fz');
-    fz.classList.add('shown');
-    if (d) fz.insertAdjacentHTML('beforeend', `<div class="good" style="left:${pos(q.y)}%"><b>${q.y}</b></div>`);
-    else fz.querySelector('#cur').style.background = '#1E7A4C';
-    fp.querySelector('#res').innerHTML = d === 0 ? `<span class="ok">Exact : ${q.y} ! +10</span>` : `<span class="${d <= 2 ? 'mid' : 'ko'}">C'était ${q.y} : ${d} an${d > 1 ? 's' : ''} d'écart. +${pts}</span>`;
-    fp.querySelector('#ok').textContent = fi + 1 < FQ.length ? 'Suivant →' : 'Voir le résultat';
+    fz.innerHTML = axis() + answers.map((a, k) => `<div class="pl" style="left:${pos(a.v)}%;--pc:${P.length > 1 ? P[k].c : '#B3372C'}"><b style="top:${-22 + 26 * (k + 1)}px">${P.length > 1 ? esc(P[k].n) + ' · ' : ''}${label(a.v, a.L)}</b></div>`).join('') +
+      `<div class="good" style="left:${pos(truth)}%"><b>${label(truth, TL)}</b></div>`;
+    fp.querySelector('#lvl').textContent = '';
+    done.push({ v: truth, t: q.t, lab: label(truth, TL) });
+    if (P.length === 1) {
+      const r = per[0], A = undec(answers[0].v);
+      fp.querySelector('#res').innerHTML = r.err === 0
+        ? `<span class="ok">Bonne année${r.why.length === 2 ? ', bon mois et bon jour' : r.why.length ? ' et bon mois' : ''} ! +${fmt(r.pts)}${q.m && !r.why.length ? ` <small style="color:var(--sub)">(c'était ${label(truth, TL)}${answers[0].L === 'y' ? ' : zoome pour gagner le mois et le jour' : ''})</small>` : q.d && r.why.length === 1 ? ` <small style="color:var(--sub)">(le ${label(truth, 'd')})</small>` : ''}</span>`
+        : `<span class="${r.err <= 2 ? 'mid' : 'ko'}">C'était ${label(truth, TL)} : ${r.err} an${r.err > 1 ? 's' : ''} d'écart (tu as mis ${A.y}). +${fmt(r.pts)}</span>`;
+    } else fp.querySelector('#res').innerHTML = `<span class="ok">Réponse : ${label(truth, TL)}</span>`;
+    return { per, max };
   }
   addEventListener('keydown', (e) => {
-    if (tab !== 'frise' || !fp.querySelector('#fz') || e.target.closest('select')) return;
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { if (fshown) return; e.preventDefault(); setYear(fyear + (e.key === 'ArrowLeft' ? -1 : 1) * (e.shiftKey ? 10 : 1)); }
-    if (e.key === 'Enter') { e.preventDefault(); friseCheck(); }
+    if (tab !== 'frise' || !fp.querySelector('#fz') || e.target.closest('select, input')) return;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { if (FG.revealed) return; e.preventDefault(); step(e.key === 'ArrowLeft' ? -1 : 1, e.shiftKey); }
+    if ((e.key === '+' || e.key === '=') && !FG.revealed) zoomFrise(2.5);
+    if ((e.key === '-' || e.key === '_') && !FG.revealed) zoomFrise(0.4);
+    if (e.key === 'Enter') { e.preventDefault(); fp.querySelector('#ok') && fp.querySelector('#ok').click(); }
   });
 
   // ======================= CARTE =======================
@@ -200,32 +368,30 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
   const NAME = Object.fromEntries(M.countries.map((c) => [c.id, c.n]));
   const mapSvg = `<svg id="map" viewBox="0 0 ${W} ${H}" role="img" aria-label="Carte du monde"><rect x="-2000" y="-2000" width="5000" height="5000" fill="transparent"/>` +
     M.countries.map((c) => `<path class="c" data-id="${esc(c.id)}" d="${c.d}"/>` + (c.dot ? `<circle class="c dot" data-id="${esc(c.id)}" cx="${c.dot[0]}" cy="${c.dot[1]}" r="2.2"/>` : '')).join('') + '<g id="over"></g></svg>';
-  let CQ = [], ci = 0, cdone = [], cshown = false, pin = null, sel = new Set(), vb = [0, 0, W, H];
-  // une organisation : ses membres requis, regroupés en « unités » (un bloc comme l'URSS compte pour un)
-  function orgUnits(o) {
-    return o.pays.map((p) => DATA.blocs[p] ? { n: p, ids: DATA.blocs[p] } : { n: NAME[p] || p, ids: [p] });
-  }
+  let CG = null, pin = null, sel = new Set(), vb = [0, 0, W, H];
+  const orgUnits = (o) => o.pays.map((p) => DATA.blocs[p] ? { n: p, ids: DATA.blocs[p] } : { n: NAME[p] || p, ids: [p] });
   function carteStart() {
     const pts = DATA.points.filter(inCh).map((x) => ({ ...x, type: 'point' }));
     const orgs = DATA.orgs.filter(inCh).map((x) => ({ ...x, type: 'org' }));
     const pool = kind.value === 'points' ? pts : kind.value === 'orgs' ? orgs : pts.concat(orgs);
-    CQ = shuffle(pool).slice(0, N); ci = 0; cdone = [];
-    if (!CQ.length) { cp.innerHTML = '<p>Aucun élément de ce type pour ce chapitre : choisis un autre chapitre ou un autre type.</p>'; prog.textContent = ''; return; }
-    carteAsk();
+    if (!pool.length) { cp.innerHTML = '<p>Aucun élément de ce type pour ce chapitre : choisis un autre chapitre ou un autre type.</p>'; prog.textContent = ''; return; }
+    CG = Game(cp, { kind: 'carte', questions: shuffle(pool).slice(0, N), ask: carteAsk, reveal: carteReveal, restart: carteStart });
+    CG.ask();
   }
-  function carteAsk() {
-    if (ci >= CQ.length) { endScreen(cp, cdone, carteStart); return; }
-    const q = CQ[ci];
-    cshown = false; pin = null; sel = new Set(); vb = [0, 0, W, H];
-    prog.textContent = `${ci + 1} / ${CQ.length}`;
+  function carteAsk(q, player) {
+    pin = null; sel = new Set(); vb = [0, 0, W, H]; CG.revealed = false;
     cp.innerHTML = `<div class="ask"><small>${esc(where(q))}</small><b>${esc(q.t)}</b><span class="how">${q.type === 'point'
       ? 'Clique sur la carte à l\'endroit de l\'événement, puis valide. Zoome avec + / − ou la molette, déplace la carte en la faisant glisser.'
-      : 'Clique sur les pays membres pour les colorier (un État de l\'époque comme l\'URSS se sélectionne d\'un coup), puis valide.'}</span></div>` +
+      : 'Clique sur les pays membres pour les colorier (un État de l\'époque comme l\'URSS se sélectionne d\'un coup), puis valide.'}</span>` +
+      (player ? `<span class="turn" style="--pc:${player.c}">À toi, ${esc(player.n)}</span>` : '') + '</div>' +
       `<div class="mapbox${q.type === 'org' ? ' org' : ''}" id="mb">${mapSvg}<div class="zoom"><button type="button" data-z="1.6" aria-label="Zoomer">+</button><button type="button" data-z="0.625" aria-label="Dézoomer">−</button><button type="button" data-z="0" aria-label="Vue entière">⟲</button></div><div class="tip" id="tip"></div></div>` +
-      `<div class="act"><button class="btn primary" type="button" id="ok">Valider</button><span class="res" id="res">${q.type === 'org' ? '0 pays sélectionné' : ''}</span></div><div class="lists" id="lists"></div>` +
-      '<p class="credit">Fond de carte : Natural Earth (frontières actuelles).</p>';
+      `<div class="act"><button class="btn primary" type="button" id="ok">Valider</button><span class="res" id="res">${q.type === 'org' ? '0 pays sélectionné' : ''}</span></div><div class="scores" id="scores"></div><div class="lists" id="lists"></div>` +
+      '<p class="credit">Fond de carte : Natural Earth (frontières actuelles, simplifiées).</p>';
     mapEvents(q);
-    cp.querySelector('#ok').addEventListener('click', carteCheck);
+    cp.querySelector('#ok').onclick = () => {
+      if (q.type === 'point' && !pin) { cp.querySelector('#res').innerHTML = '<span class="mid">Clique d\'abord sur la carte.</span>'; return; }
+      CG.answer(q.type === 'point' ? pin.slice() : new Set(sel));
+    };
   }
   function setVB() { cp.querySelector('#map').setAttribute('viewBox', vb.map((v) => v.toFixed(2)).join(' ')); scalePins(); }
   function zoomAt(f, cx, cy) {
@@ -238,11 +404,15 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
   function mapEvents(q) {
     const svg = cp.querySelector('#map'), tip = cp.querySelector('#tip');
     const pt = (e) => { const r = svg.getBoundingClientRect(); return [vb[0] + (e.clientX - r.left) / r.width * vb[2], vb[1] + (e.clientY - r.top) / r.height * vb[3]]; };
-    const ptrs = new Map(); let start = null, moved = false, pinch = 0;
-    svg.addEventListener('pointerdown', (e) => { svg.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]); start = { x: e.clientX, y: e.clientY, vb: vb.slice() }; moved = false; if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); } });
+    const ptrs = new Map(); let start = null, moved = false, pinch = 0, downOn = null;
+    svg.addEventListener('pointerdown', (e) => {
+      // le pays visé est noté AVANT la capture du pointeur (sinon le relâchement ne « voit » plus que la carte entière)
+      downOn = e.target.closest && e.target.closest('.c');
+      svg.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]); start = { x: e.clientX, y: e.clientY, vb: vb.slice() }; moved = false;
+      if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); }
+    });
     svg.addEventListener('pointermove', (e) => {
-      const c = e.target.closest && e.target.closest('.c');
-      tip.textContent = c && (q.type === 'org' || cshown) ? NAME[c.dataset.id] || '' : '';
+      if (!ptrs.size) { const c = e.target.closest && e.target.closest('.c'); tip.textContent = c && (q.type === 'org' || CG.revealed) ? NAME[c.dataset.id] || '' : ''; }
       if (!ptrs.has(e.pointerId)) return;
       ptrs.set(e.pointerId, [e.clientX, e.clientY]);
       if (ptrs.size === 2) {
@@ -252,7 +422,7 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
       }
       if (!start) return;
       const dx = e.clientX - start.x, dy = e.clientY - start.y;
-      if (!moved && Math.hypot(dx, dy) < 6) return;
+      if (!moved && Math.hypot(dx, dy) < 8) return;
       moved = true;
       const r = svg.getBoundingClientRect();
       vb[0] = start.vb[0] - dx / r.width * vb[2]; vb[1] = start.vb[1] - dy / r.height * vb[3];
@@ -262,18 +432,22 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
       const was = ptrs.has(e.pointerId); ptrs.delete(e.pointerId);
       if (ptrs.size) return;
       pinch = 0;
-      if (!was || moved || cshown || e.type === 'pointercancel') { start = null; return; }
+      const target = downOn; downOn = null;
+      if (!was || moved || CG.revealed || e.type === 'pointercancel') { start = null; return; }
       start = null;
       if (q.type === 'point') {
         pin = pt(e);
         cp.querySelector('#over').innerHTML = `<circle class="pin" cx="${pin[0]}" cy="${pin[1]}" r="6"/>`;
         scalePins();
       } else {
-        const c = e.target.closest && e.target.closest('.c');
+        // pays visé ; à défaut (clic sur une frontière), le pays sous le doigt
+        let c = target;
+        if (!c) { const el = document.elementFromPoint(e.clientX, e.clientY); c = el && el.closest && el.closest('.c'); }
         if (!c) return;
         const unit = orgBlock(q, c.dataset.id), on = !unit.every((id) => sel.has(id));
         unit.forEach((id) => (on ? sel.add(id) : sel.delete(id)));
-        paintSel();
+        tip.textContent = NAME[c.dataset.id] || '';
+        paintSel(q);
       }
     };
     svg.addEventListener('pointerup', up);
@@ -286,65 +460,104 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
     for (const p of [...q.pays, ...(q.option || [])]) { const b = DATA.blocs[p]; if (b && b.includes(id)) return b; }
     return [id];
   }
-  function paintSel() {
+  function paintSel(q) {
     cp.querySelectorAll('#map .c').forEach((el) => el.classList.toggle('sel', sel.has(el.dataset.id)));
-    const units = new Set([...sel].map((id) => { const b = Object.entries(DATA.blocs).find(([n, ids]) => ids.includes(id) && CQ[ci].pays.concat(CQ[ci].option || []).includes(n)); return b ? b[0] : id; }));
+    const units = new Set([...sel].map((id) => { const b = Object.entries(DATA.blocs).find(([n, ids]) => ids.includes(id) && q.pays.concat(q.option || []).includes(n)); return b ? b[0] : id; }));
     cp.querySelector('#res').textContent = `${units.size} pays sélectionné${units.size > 1 ? 's' : ''}`;
   }
-  function carteCheck() {
-    if (cshown) { ci++; carteAsk(); return; }
-    const q = CQ[ci];
-    if (q.type === 'point' && !pin) { cp.querySelector('#res').innerHTML = '<span class="mid">Clique d\'abord sur la carte.</span>'; return; }
-    cshown = true;
-    let pts = 0, html = '';
+  function pointScore(q, p) {
+    const d = km(toLL(p[0], p[1]), [q.lat, q.lon]);
+    return { pts: d <= q.r ? 10 : Math.max(0, Math.round(10 * (1 - (d - q.r) / 2000))), err: d, errN: 1, d };
+  }
+  function orgScore(q, S) {
+    const units = orgUnits(q), opt = new Set((q.option || []).flatMap((p) => DATA.blocs[p] || [p])), need = new Set(units.flatMap((u) => u.ids));
+    const good = units.filter((u) => u.ids.every((id) => S.has(id))), missing = units.filter((u) => !u.ids.every((id) => S.has(id)));
+    const wrong = [...S].filter((id) => !need.has(id) && !opt.has(id));
+    return { pts: Math.max(0, Math.round(10 * (good.length - 0.5 * wrong.length) / units.length)), good, missing, wrong, units, need, opt, err: 0, errN: 0 };
+  }
+  function carteReveal(q, answers, P) {
+    const multi = P.length > 1;
+    let per, html = '';
+    cp.querySelector('#tip').textContent = '';
     if (q.type === 'point') {
-      const truth = toXY(q.lat, q.lon), d = km(toLL(pin[0], pin[1]), [q.lat, q.lon]);
-      pts = d <= q.r ? 10 : Math.max(0, Math.round(10 * (1 - (d - q.r) / 2000)));
-      const rr = q.r / 111 * K * Math.PI / 180;   // tolérance (≈ en px)
-      cp.querySelector('#over').innerHTML = `<circle class="ring" cx="${truth[0]}" cy="${truth[1]}" r="${Math.max(3, rr)}"/><line class="link" x1="${pin[0]}" y1="${pin[1]}" x2="${truth[0]}" y2="${truth[1]}"/>` +
-        `<circle class="pin" cx="${pin[0]}" cy="${pin[1]}" r="6"/><circle class="true" cx="${truth[0]}" cy="${truth[1]}" r="6"/>`;
-      scalePins();
-      html = pts === 10 ? `<span class="ok">Bien placé (à ${Math.round(d)} km) ! +10</span>` : `<span class="${pts >= 5 ? 'mid' : 'ko'}">À ${Math.round(d).toLocaleString('fr-FR')} km du bon endroit (point vert). +${pts}</span>`;
-      // recadre pour voir les deux points
-      const x0 = Math.min(pin[0], truth[0]), x1 = Math.max(pin[0], truth[0]), y0 = Math.min(pin[1], truth[1]), y1 = Math.max(pin[1], truth[1]);
+      per = answers.map((p) => pointScore(q, p));
+      const truth = toXY(q.lat, q.lon), rr = q.r / 111 * K * Math.PI / 180;
+      cp.querySelector('#over').innerHTML = `<circle class="ring" cx="${truth[0]}" cy="${truth[1]}" r="${Math.max(3, rr)}"/>` +
+        answers.map((p, k) => `<line class="link" style="stroke:${multi ? P[k].c : '#B3372C'}" x1="${p[0]}" y1="${p[1]}" x2="${truth[0]}" y2="${truth[1]}"/>`).join('') +
+        answers.map((p, k) => `<circle class="pin" style="fill:${multi ? P[k].c : '#B3372C'}" cx="${p[0]}" cy="${p[1]}" r="6"/>`).join('') +
+        `<circle class="true" cx="${truth[0]}" cy="${truth[1]}" r="6"/>`;
+      const xs = [truth[0], ...answers.map((p) => p[0])], ys = [truth[1], ...answers.map((p) => p[1])];
+      const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
       const w = Math.min(W, Math.max(W / 8, (x1 - x0) * 1.8, (y1 - y0) * 1.8 * W / H));
       vb = [(x0 + x1) / 2 - w / 2, (y0 + y1) / 2 - w * H / W / 2, w, w * H / W]; setVB();
+      if (!multi) { const r = per[0]; html = r.pts === 10 ? `<span class="ok">Bien placé (à ${Math.round(r.d)} km) ! +10</span>` : `<span class="${r.pts >= 5 ? 'mid' : 'ko'}">À ${Math.round(r.d).toLocaleString('fr-FR')} km du bon endroit (point vert). +${r.pts}</span>`; }
+      else { html = '<span class="ok">Le bon endroit est le point vert.</span>'; per.forEach((r, k) => { r.label = `${Math.round(r.d).toLocaleString('fr-FR')} km`; }); }
     } else {
-      const units = orgUnits(q), opt = new Set((q.option || []).flatMap((p) => DATA.blocs[p] || [p]));
-      const need = new Set(units.flatMap((u) => u.ids));
-      const good = units.filter((u) => u.ids.every((id) => sel.has(id)));
-      const missing = units.filter((u) => !u.ids.every((id) => sel.has(id)));
-      const wrongIds = [...sel].filter((id) => !need.has(id) && !opt.has(id));
-      pts = Math.max(0, Math.round(10 * (good.length - 0.5 * wrongIds.length) / units.length));
+      per = answers.map((S) => orgScore(q, S));
+      const r0 = per[0], S0 = answers[0];
       cp.querySelectorAll('#map .c').forEach((el) => {
         const id = el.dataset.id; el.classList.remove('sel');
-        if (need.has(id)) el.classList.add(sel.has(id) ? 'good' : 'miss');
-        else if (sel.has(id) && !opt.has(id)) el.classList.add('bad');
-        else if (sel.has(id)) el.classList.add('sel');
+        if (multi) { if (r0.need.has(id)) el.classList.add('good'); return; }
+        if (r0.need.has(id)) el.classList.add(S0.has(id) ? 'good' : 'miss');
+        else if (S0.has(id) && !r0.opt.has(id)) el.classList.add('bad');
+        else if (S0.has(id)) el.classList.add('sel');
       });
-      html = `<span class="${pts >= 8 ? 'ok' : pts >= 4 ? 'mid' : 'ko'}">${good.length} / ${units.length} membres trouvés${wrongIds.length ? `, ${wrongIds.length} en trop` : ''}. +${pts}</span>`;
-      cp.querySelector('#lists').innerHTML =
-        (good.length ? `<div><b class="ok">Trouvés :</b> ${good.map((u) => esc(u.n)).join(' · ')}</div>` : '') +
-        (missing.length ? `<div><b class="ko">Manquants :</b> <span class="ko">${missing.map((u) => esc(u.n)).join(' · ')}</span></div>` : '') +
-        (wrongIds.length ? `<div><b class="mid">En trop :</b> <span class="mid">${wrongIds.map((id) => esc(NAME[id] || id)).join(' · ')}</span></div>` : '');
+      if (!multi) {
+        html = `<span class="${r0.pts >= 8 ? 'ok' : r0.pts >= 4 ? 'mid' : 'ko'}">${r0.good.length} / ${r0.units.length} membres trouvés${r0.wrong.length ? `, ${r0.wrong.length} en trop` : ''}. +${r0.pts}</span>`;
+        cp.querySelector('#lists').innerHTML =
+          (r0.good.length ? `<div><b class="ok">Trouvés :</b> ${r0.good.map((u) => esc(u.n)).join(' · ')}</div>` : '') +
+          (r0.missing.length ? `<div><b class="ko">Manquants :</b> <span class="ko">${r0.missing.map((u) => esc(u.n)).join(' · ')}</span></div>` : '') +
+          (r0.wrong.length ? `<div><b class="mid">En trop :</b> <span class="mid">${r0.wrong.map((id) => esc(NAME[id] || id)).join(' · ')}</span></div>` : '');
+      } else {
+        html = '<span class="ok">Les membres sont en vert.</span>';
+        cp.querySelector('#lists').innerHTML = `<div><b class="ok">Membres :</b> ${r0.units.map((u) => esc(u.n)).join(' · ')}</div>`;
+        per.forEach((r) => { r.label = `${r.good.length}/${r.units.length}${r.wrong.length ? `, ${r.wrong.length} en trop` : ''}`; });
+      }
     }
-    cdone.push({ t: q.t, pts });
     cp.querySelector('#res').innerHTML = html;
-    cp.querySelector('#ok').textContent = ci + 1 < CQ.length ? 'Suivant →' : 'Voir le résultat';
+    return { per, max: 10 };
+  }
+
+  // ======================= CLASSEMENT =======================
+  const bp = document.getElementById('p-classement');
+  async function board() {
+    prog.textContent = '';
+    const me = window.HGG_CLOUD && window.HGG_CLOUD.user();
+    const st = load('hgg-placer', {});
+    const mine = (k) => { const s = st[k]; return s && s.n ? `${fmt(s.sum / s.n, 0)} % de réussite sur ${s.n} série${s.n > 1 ? 's' : ''}${s.q ? ` · écart moyen ${k === 'frise' ? fmt(s.err / s.q) + ' an(s)' : Math.round(s.err / s.q).toLocaleString('fr-FR') + ' km'}` : ''}` : 'pas encore de série'; };
+    bp.innerHTML = `<div class="boards"><div class="board" id="b-frise"><h2>Frise chronologique</h2><p>Classés par moyenne de réussite (au moins 3 séries jouées seul).</p><div class="tb">Chargement…</div></div>` +
+      `<div class="board" id="b-carte"><h2>Carte</h2><p>Classés par moyenne de réussite (au moins 3 séries jouées seul).</p><div class="tb">Chargement…</div></div></div>` +
+      `<div class="mine"><b>Tes statistiques</b> (sur cet appareil${me ? ' et ton compte' : ''})<br>Frise : ${mine('frise')}<br>Carte : ${mine('carte')}` +
+      (me ? `<br>Ton pseudo au classement : <b>${esc(me.nom)}</b> · <button class="linkbtn" type="button" id="rename">changer</button>` : '<br>Connecte-toi (menu ☰ → Se connecter avec Google) pour apparaître au classement.') + '</div>';
+    const rn = bp.querySelector('#rename');
+    if (rn) rn.addEventListener('click', async () => { const v = prompt('Ton pseudo au classement (24 caractères max) :', me.nom); if (v && v.trim()) { save('hgg-pseudo', v.trim().slice(0, 24)); await window.HGG_CLOUD.rename().catch(() => {}); board(); } });
+    for (const k of ['frise', 'carte']) {
+      const box = bp.querySelector(`#b-${k} .tb`);
+      if (!window.HGG_CLOUD) { box.textContent = 'Classement indisponible (connexion au serveur impossible).'; continue; }
+      try {
+        const rows = (await window.HGG_CLOUD.top(k)).filter((r) => r[k] && r[k].n >= 3);
+        box.innerHTML = rows.length ? `<table><thead><tr><th>#</th><th>Joueur</th><th class="r">Réussite</th><th class="r">${k === 'frise' ? 'Écart' : 'Distance'}</th><th class="r">Séries</th></tr></thead><tbody>` +
+          rows.slice(0, 30).map((r, i) => { const s = r[k]; return `<tr class="${me && r.id === me.uid ? 'me' : ''}"><td>${['🥇', '🥈', '🥉'][i] || i + 1}</td><td>${esc(r.nom || 'Anonyme')}</td><td class="r">${fmt(s.avg, 0)} %</td><td class="r">${s.q ? (k === 'frise' ? fmt(s.err / s.q) + ' an' : Math.round(s.err / s.q).toLocaleString('fr-FR') + ' km') : '–'}</td><td class="r">${s.n}</td></tr>`; }).join('') + '</tbody></table>'
+          : 'Personne n\'est encore classé : joue 3 séries seul (connecté) pour ouvrir le classement !';
+      } catch (e) { box.textContent = 'Classement indisponible pour le moment.'; }
+    }
   }
 
   // ======================= onglets =======================
   let tab = 'frise';
   function route() {
-    tab = location.hash === '#carte' ? 'carte' : 'frise';
+    tab = location.hash === '#carte' ? 'carte' : location.hash === '#classement' ? 'classement' : 'frise';
     document.querySelectorAll('.tabs a').forEach((a) => a.setAttribute('aria-current', a.dataset.t === tab));
-    fp.hidden = tab !== 'frise'; cp.hidden = tab !== 'carte';
+    fp.hidden = tab !== 'frise'; cp.hidden = tab !== 'carte'; bp.hidden = tab !== 'classement';
     kind.hidden = tab !== 'carte';
-    (tab === 'frise' ? friseStart : carteStart)();
+    document.getElementById('opts').hidden = pbox.hidden = tab === 'classement';
+    (tab === 'frise' ? friseStart : tab === 'carte' ? carteStart : board)();
   }
   ch.addEventListener('change', route);
   kind.addEventListener('change', route);
   addEventListener('hashchange', route);
+  addEventListener('hgg-cloud', () => { if (tab === 'classement') board(); });
+  drawPlayers();
   route();
 }
 </script>

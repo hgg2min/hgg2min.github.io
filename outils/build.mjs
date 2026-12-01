@@ -359,7 +359,7 @@ fs.writeFileSync(path.join(OUT, 'revision.html'), tpl('revision.html', {
     TITRE: esc(site.titre),
     DATA: JSON.stringify({
       fiches: ordered.map((f) => ({ file: f.file, t: f.court, n: f.ch })),
-      frise: P.frise.filter(keep).map((x) => ({ f: ficheOf(x.c), t: x.t, y: x.y })),
+      frise: P.frise.filter(keep).map((x) => ({ f: ficheOf(x.c), t: x.t, y: x.y, m: x.m || 0, d: x.d || 0 })),
       points: P.points.filter(keep).map((x) => ({ f: ficheOf(x.c), t: x.t, lat: x.lat, lon: x.lon, r: x.r || 300 })),
       orgs: P.organisations.filter(keep).map((x) => ({ f: ficheOf(x.c), t: x.t, pays: x.pays, option: x.option || [] })),
       blocs: P.blocs,
