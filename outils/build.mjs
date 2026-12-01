@@ -100,6 +100,7 @@ const ESS_GROUPS = [
   { k: 'chiffres', label: 'Chiffres clés', c: '#9C7A1E' },
   { k: 'echelles', label: 'Échelles & lieux', c: '#C23B82' },
 ];
+const FLASH = ['citations', 'definitions', 'oeuvres', 'dates', 'chiffres'];   // apprenables par cœur → flashcards
 for (const f of fiches) {
   const src = essentiel[f.file] || {};
   f.ess = [];
@@ -112,7 +113,7 @@ for (const f of fiches) {
       let q = it.q, r = it.r;
       if (!q) {
         if (en) { q = en.titre; r = en.point; }
-        else if (it.id.startsWith('chf-')) { q = d.texte; r = d.nom; }   // chiffre : on part du sens, on retrouve le chiffre
+        else if (it.id.startsWith('chf-')) { q = d.texte.split(' ; ')[0].replace(/^./, (c) => c.toUpperCase()); r = d.nom; }   // chiffre : on part du sens, on retrouve le chiffre
         else { q = d.nom; r = d.texte; }
       }
       const lx = f.lex.find((l) => l.ancre === it.id);
@@ -341,7 +342,8 @@ fs.writeFileSync(path.join(OUT, 'revision.html'), tpl('revision.html', {
   DATA: JSON.stringify({
     fiches: ordered.map((f) => ({ file: f.file, t: f.court, n: f.ch, m: f.mod, th: f.th })),
     groups: Object.fromEntries(ESS_GROUPS.map((g) => [g.k, { t: g.label, c: g.c }])),
-    cards: ordered.flatMap((f) => f.ess.flatMap((g) => g.items.map((it, i) => ({ id: `${f.file}#${g.k}#${i}`, f: f.file, a: it.id, type: g.k, q: it.q, r: it.r })))),
+    // seuls les éléments à restituer mot pour mot deviennent des flashcards (pas les notions, acteurs et lieux, à comprendre)
+    cards: ordered.flatMap((f) => f.ess.filter((g) => FLASH.includes(g.k)).flatMap((g) => g.items.map((it, i) => ({ id: `${f.file}#${g.k}#${i}`, f: f.file, a: it.id, type: g.k, q: it.q, r: it.r })))),
   }).replace(/</g, '\\u003c'),
 }));
 
