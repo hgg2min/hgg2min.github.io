@@ -139,13 +139,14 @@
       '</span>');
     burger = host.querySelector('.hgg-burger');
 
-    // flèche retour vers l'accueil, sous la barre en haut à gauche, sur toutes les pages sauf l'accueil
+    // flèche retour : remonte d'un cran dans le fil d'Ariane (outil → Outils de révision ; sinon → accueil)
     if (HERE !== 'index.html') {
+      var up = inRev ? { href: 'reviser.html', t: 'Retour aux outils de révision' } : { href: 'index.html', t: "Retour à l'accueil" };
       var back = document.createElement('a');
       back.className = 'hgg-back';
-      back.href = BASE + 'index.html';
-      back.title = "Retour à l'accueil";
-      back.setAttribute('aria-label', "Retour à l'accueil");
+      back.href = BASE + up.href;
+      back.title = up.t;
+      back.setAttribute('aria-label', up.t);
       back.innerHTML = svg('back');
       var barEl = host.closest('.topbar, .top') || host;
       var slot = document.querySelector('.hgg-back-slot');   // une page peut lui réserver une place (carte mentale : rien en dessous)

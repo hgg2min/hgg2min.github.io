@@ -58,7 +58,7 @@ Pour corriger ou compléter l'une de ces fiches (par exemple avec tes notes manu
 ## Menu
 
 - **☰ en haut à gauche** : ouvre le menu du site. En haut, **⚙ Réglages** (jour / nuit / auto). Dans une fiche, il affiche ensuite le **plan de la fiche** (parties et sous-parties, lexique, index), puis les pages du site en détail (accueil, lexique, outils de révision et chacun de leurs outils). Les fiches se trouvent sur l'accueil.
-- À côté du ☰, trois raccourcis, identiques sur toutes les pages : accueil, lexique général, outils de révision. Sur toutes les pages sauf l'accueil, une **flèche ← ronde et un peu transparente**, sous la barre en haut à gauche, ramène à l'accueil. Après le titre, le **fil d'Ariane** indique où tu es (ex. « Outils de révision › Flashcards »). La roue crantée (jour / nuit) est en haut à droite.
+- À côté du ☰, trois raccourcis, identiques sur toutes les pages : accueil, lexique général, outils de révision. Sur toutes les pages sauf l'accueil, une **flèche ← ronde et un peu transparente**, sous la barre en haut à gauche, remonte d'un cran dans le fil d'Ariane : depuis un outil (L'essentiel, flashcards, exercices, cartes mentales) elle ramène aux Outils de révision ; depuis les autres pages, à l'accueil. Après le titre, le **fil d'Ariane** indique où tu es (ex. « Outils de révision › Flashcards »). La roue crantée (jour / nuit) est en haut à droite.
 
 ## Réviser : flashcards
 
