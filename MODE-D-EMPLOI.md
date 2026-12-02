@@ -221,3 +221,12 @@ Tous les menus déroulants du site (chapitre, thème de khôlle, durée, frise, 
 Dans le menu ☰, un clic sur « N en ligne maintenant » déplie la liste des comptes connectés aujourd'hui (point vert = en ligne, sinon l'heure de la dernière visite), plus le nombre de visiteurs sans compte.
 Les utilisateurs en sont informés dans la section Compte.
 Il faut republier `firestore.rules` dans la console Firebase pour que les noms soient enregistrés.
+
+## Style « géopolitique »
+
+- Icônes communes (casque, char, avion, colombe, mur, chaîne brisée, médaille, boussole…) dans `outils/assets/icones.js`. Chaque frise thématique choisit la sienne avec le champ `ic` de `frises-themes.json`.
+- Frises thématiques (21) : papier d'état-major quadrillé, titre en lettres pochoir (police Stardos Stencil), icône en médaillon et en filigrane. L'onglet « Frises du cours » a été supprimé.
+- Page Outils de révision :
+  - courbes de niveau en fond, couleurs d'uniformes et d'atlas ;
+  - titres en pochoir et numéros « N° » façon tampon ;
+  - une icône militaire ou géopolitique par exercice.

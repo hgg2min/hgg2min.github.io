@@ -6,7 +6,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Outils de révision — {{TITRE}}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Stardos+Stencil:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <style>
 main{padding-block:26px 48px}
@@ -38,6 +38,14 @@ main{padding-block:26px 48px}
 .dashlink .go{position:relative;margin:0;align-self:center;color:#1C5FA8}
 @keyframes fly{50%{transform:rotate(90deg) translateX(-4px) translateY(-3px)}}
 @media (prefers-reduced-motion:reduce){.dashlink .plane{animation:none}}
+/* style « géopolitique » : courbes de niveau en fond, lettres pochoir, couleurs d'uniformes et d'atlas */
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='none' stroke='%238a7a50' stroke-opacity='.13' stroke-width='1.2'%3E%3Cpath d='M-20 80c60-40 120 20 180-10s110-60 170-10 80 40 110 20'/%3E%3Cpath d='M-20 110c70-40 120 25 190-8s110-55 160-8 80 40 110 18'/%3E%3Cpath d='M-20 140c70-35 130 25 200-5s100-50 150-5 80 40 110 15'/%3E%3Cpath d='M60 300c20-40 80-50 110-20s20 70-20 80-110-20-90-60z'/%3E%3Cpath d='M85 300c15-25 55-30 75-12s12 45-14 50-75-12-61-38z'/%3E%3Cpath d='M108 300c8-12 30-14 40-5s6 22-7 25-40-7-33-20z'/%3E%3Cpath d='M-20 380c80-30 140 10 220-10s120-40 240-5'/%3E%3Cpath d='M260 230c30-30 90-20 100 20s-40 60-80 40-50-35-20-60z'/%3E%3Cpath d='M285 240c18-16 52-10 58 12s-24 34-46 22-28-20-12-34z'/%3E%3C/g%3E%3C/svg%3E")}
+[data-theme=dark] body{background-image:none}
+.kind{background-image:linear-gradient(160deg,rgba(255,255,255,.07),transparent 45%),repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 2px,transparent 2px 7px)}
+.kind h2{font-family:"Stardos Stencil","Source Serif 4",Georgia,serif;text-transform:uppercase;letter-spacing:.03em;font-size:clamp(20px,2vw,25px)}
+.kind .n{font-family:"Stardos Stencil",Inter,sans-serif;font-size:14px;letter-spacing:.06em;border:1.5px solid rgba(255,255,255,.55);border-radius:4px;padding:1px 6px;transform:rotate(-6deg);opacity:.8}
+.kind .big{opacity:.16;stroke-width:1.3}
+.dashlink .dl-t b{font-family:"Stardos Stencil","Source Serif 4",Georgia,serif;text-transform:uppercase;letter-spacing:.04em}
 </style>
 </head>
 <body>
@@ -61,71 +69,71 @@ main{padding-block:26px 48px}
     <span class="go">Voir <b>→</b></span>
   </a>
   <div class="kinds">
-    <a class="kind" href="revision.html" style="--c:#B3372C">
-      <span class="n">1</span>
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>
-      <svg class="big" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>
+    <a class="kind" href="revision.html" style="--c:#7A1F2B">
+      <span class="n">N°1</span>
+      <svg viewBox="0 0 24 24"><path d="M3.5 15.5h17M5.5 15.5C5.5 10.5 8.5 7 12 7s6.5 3.5 6.5 8.5M12 7V4.5M8.5 9.5 12 4.5l3.5 5M2 17.5c3 1.2 17 1.2 20 0"/></svg>
+      <svg class="big" viewBox="0 0 24 24"><path d="M3.5 15.5h17M5.5 15.5C5.5 10.5 8.5 7 12 7s6.5 3.5 6.5 8.5M12 7V4.5M8.5 9.5 12 4.5l3.5 5M2 17.5c3 1.2 17 1.2 20 0"/></svg>
       <small>Chaque jour</small>
       <h2>Flashcards</h2>
       <p>Dates, chiffres, citations, définitions : répétition espacée comme dans Anki.</p>
       <span class="go">Commencer <b>→</b></span>
     </a>
-    <a class="kind" href="exercices.html#defi" style="--c:#C2410C">
-      <span class="n">2</span>
-      <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></svg>
-      <svg class="big" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></svg>
+    <a class="kind" href="exercices.html#defi" style="--c:#8B4A1C">
+      <span class="n">N°2</span>
+      <svg viewBox="0 0 24 24"><path d="M8 3l4 6 4-6M12 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM12 12.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z"/></svg>
+      <svg class="big" viewBox="0 0 24 24"><path d="M8 3l4 6 4-6M12 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM12 12.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z"/></svg>
       <small>Chaque jour</small>
       <h2>Défi du jour</h2>
       <p>10 questions, une nouvelle série chaque jour.</p>
       <span class="go">Commencer <b>→</b></span>
     </a>
-    <a class="kind" href="exercices.html#page-blanche" style="--c:#1C5FA8">
-      <span class="n">3</span>
-      <svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg>
-      <svg class="big" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg>
+    <a class="kind" href="exercices.html#page-blanche" style="--c:#1F3A5F">
+      <span class="n">N°3</span>
+      <svg viewBox="0 0 24 24"><path d="M20 4C12 4 7 9 5.5 16L4 20l4-1.5C15 17 20 12 20 4zM5.5 16 13 9"/></svg>
+      <svg class="big" viewBox="0 0 24 24"><path d="M20 4C12 4 7 9 5.5 16L4 20l4-1.5C15 17 20 12 20 4zM5.5 16 13 9"/></svg>
       <small>Rédiger</small>
       <h2>Page blanche</h2>
       <p>Un sujet, un chrono : écris tout ce que tu sais. Note sur 20 et éléments manquants.</p>
       <span class="go">Commencer <b>→</b></span>
     </a>
-    <a class="kind" href="kholles.html" style="--c:#7A2E5C">
-      <span class="n">4</span>
-      <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>
-      <svg class="big" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>
+    <a class="kind" href="kholles.html" style="--c:#4A2E4F">
+      <span class="n">N°4</span>
+      <svg viewBox="0 0 24 24"><path d="M9 3h6v11H9zM5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>
+      <svg class="big" viewBox="0 0 24 24"><path d="M9 3h6v11H9zM5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>
       <small>Oral</small>
       <h2>Khôlles & annales</h2>
       <p>Sujet tiré au sort, préparation chronométrée, oral, puis tes annales.</p>
       <span class="go">Commencer <b>→</b></span>
     </a>
-    <a class="kind" href="frises.html" style="--c:#7A4C9C">
-      <span class="n">5</span>
-      <svg viewBox="0 0 24 24"><path d="M2 12h20"/><circle cx="6" cy="12" r="2"/><circle cx="13" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M6 10V5M13 14v5M19 10V6"/></svg>
-      <svg class="big" viewBox="0 0 24 24"><path d="M2 12h20"/><circle cx="6" cy="12" r="2"/><circle cx="13" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M6 10V5M13 14v5M19 10V6"/></svg>
+    <a class="kind" href="frises.html" style="--c:#4B5320">
+      <span class="n">N°5</span>
+      <svg viewBox="0 0 24 24"><path d="M4 17h15a2 2 0 0 1 0 4H5a2 2 0 0 1-1-4zM6 17v-3.5h10V17M8.5 13.5V11h5v2.5M13.5 12h8M7 19h.01M10.5 19h.01M14 19h.01M17.5 19h.01"/></svg>
+      <svg class="big" viewBox="0 0 24 24"><path d="M4 17h15a2 2 0 0 1 0 4H5a2 2 0 0 1-1-4zM6 17v-3.5h10V17M8.5 13.5V11h5v2.5M13.5 12h8M7 19h.01M10.5 19h.01M14 19h.01M17.5 19h.01"/></svg>
       <small>Chronologie</small>
       <h2>Frises</h2>
       <p>Les grandes phases d'un sujet : apprends, puis replace les cartes dans les cases.</p>
       <span class="go">Commencer <b>→</b></span>
     </a>
-    <a class="kind" href="placer.html" style="--c:#0F7A82">
-      <span class="n">6</span>
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 3.6 5.4 3.6 8.5s-1 5.9-3.6 8.5c-2.6-2.6-3.6-5.4-3.6-8.5s1-5.9 3.6-8.5z"/></svg>
-      <svg class="big" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 3.6 5.4 3.6 8.5s-1 5.9-3.6 8.5c-2.6-2.6-3.6-5.4-3.6-8.5s1-5.9 3.6-8.5z"/></svg>
+    <a class="kind" href="placer.html" style="--c:#2E5A57">
+      <span class="n">N°6</span>
+      <svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM15.5 8.5l-2 5-5 2 2-5z"/></svg>
+      <svg class="big" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM15.5 8.5l-2 5-5 2 2-5z"/></svg>
       <small>Se repérer</small>
       <h2>Placer</h2>
       <p>Dater sur une frise, situer sur la carte, colorier les membres d'une organisation.</p>
       <span class="go">Commencer <b>→</b></span>
     </a>
-    <a class="kind" href="carte-mentale.html" style="--c:#1E7A4C">
-      <span class="n">7</span>
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5.5" r="2"/><circle cx="19.5" cy="5.5" r="2"/><circle cx="4.5" cy="18.5" r="2"/><circle cx="19.5" cy="18.5" r="2"/><path d="M6 7l3.6 3M18 7l-3.6 3M6 17l3.6-3M18 17l-3.6-3"/></svg>
-      <svg class="big" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5.5" r="2"/><circle cx="19.5" cy="5.5" r="2"/><circle cx="4.5" cy="18.5" r="2"/><circle cx="19.5" cy="18.5" r="2"/><path d="M6 7l3.6 3M18 7l-3.6 3M6 17l3.6-3M18 17l-3.6-3"/></svg>
+    <a class="kind" href="carte-mentale.html" style="--c:#3E4A2F">
+      <span class="n">N°7</span>
+      <svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>
+      <svg class="big" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>
       <small>Organiser</small>
       <h2>Cartes mentales</h2>
       <p>Relie notions, acteurs et dates, déplace les bulles, puis imprime.</p>
       <span class="go">Commencer <b>→</b></span>
     </a>
-    <a class="kind" href="essentiel.html" style="--c:#8A6A00">
-      <span class="n">8</span>
+    <a class="kind" href="essentiel.html" style="--c:#7A6420">
+      <span class="n">N°8</span>
       <svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>
       <svg class="big" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>
       <small>Relire</small>
