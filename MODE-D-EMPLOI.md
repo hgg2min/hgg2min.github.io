@@ -271,3 +271,10 @@ Après chaque réponse, la fiche de l'événement s'affiche en grand, en haut de
 - Le nom d'une phase trop étroite passe sur 2 ou 3 lignes, ou à la verticale. Seule la ligne de phases concernée grandit pour qu'il tienne en entier.
 - Code couleur strict, calculé à partir des mots surlignés dans le cours : vert si un acteur est le sujet de la case (« Keynes publie… », « Mort de Staline »), violet-rose si la case est un lieu (« Pearl Harbor »), jaune si c'est un chiffre, bleu sinon. On peut forcer la couleur avec `k` dans `frises-themes.json`.
 - Loupe géante : à la souris, le survol d'une zone chargée (cadre jaune) fait apparaître une grande loupe qui montre la zone agrandie. Un clic descend jusqu'à la frise zoomée.
+
+## Tirage des frises (machine à sous) et panneaux sobres
+
+- La roulette des frises est dans une machine à sous dessinée (aplats bleus, traits blancs, ampoules jaunes), dans le même style que l'avion du tableau de bord.
+- Grand levier à droite : on l'attrape et on le tire vers le bas (souris ou doigt), ou on clique dessus, ou on appuie sur L. Il remonte en ressort et le rouleau défile, flou, en passant devant beaucoup de frises. Il ralentit, s'arrête sur une frise au hasard (les ampoules clignotent), puis la frise s'ouvre.
+- Tourner le rouleau à la main puis lâcher ouvre toujours la frise du milieu.
+- Panneaux de lancement (page blanche, défi, khôlles, Placer) : style sobre, sans quadrillage. Ils portent l'icône de l'exercice en filigrane et sa couleur de la page Apprentissage, sur le bouton Commencer.

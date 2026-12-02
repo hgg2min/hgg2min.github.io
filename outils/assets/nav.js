@@ -235,6 +235,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     bulbs();
+    if (window.HGG_ICONE) document.querySelectorAll('.hgg-launch[data-ic]').forEach(function (L) { L.insertAdjacentHTML('afterbegin', window.HGG_ICONE(L.dataset.ic, 'lw')); });
     var host = document.querySelector('.topbar') || document.querySelector('.top .wrap');
     var inRev = (NAV.revision || []).some(function (p) { return isHere(p.href); });
     if (!host) return;

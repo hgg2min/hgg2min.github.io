@@ -94,7 +94,7 @@ textarea:focus{outline:none;border-color:var(--ink)}
 
 <main class="wrap">
   <section class="pane" id="p-page-blanche">
-    <div class="hgg-launch">
+    <div class="hgg-launch" data-ic="plume" style="--c:#1F3A5F">
       <h2>Page blanche</h2>
       <p>Choisis ton sujet et ton temps, puis lance-toi : écris tout ce que tu sais.</p>
       <div class="lf"><span class="lt">Format</span><span class="seg" id="mode"><button type="button" data-m="pb">Sujet complet</button><button type="button" data-m="q">Question courte</button></span></div>
@@ -447,7 +447,7 @@ textarea:focus{outline:none;border-color:var(--ink)}
       return;
     }
     // panneau de lancement centré, puis « C'est parti ! » et la première question tombe
-    pane.innerHTML = `<div class="hgg-launch">${head(hist)}<button class="go" type="button" id="dgo">${startDefi.replay ? 'Rejouer le défi' : 'Commencer le défi'}</button></div>`;
+    pane.innerHTML = `<div class="hgg-launch" style="--c:#8B4A1C">${window.HGG_ICONE ? HGG_ICONE('medaille', 'lw') : ''}${head(hist)}<button class="go" type="button" id="dgo">${startDefi.replay ? 'Rejouer le défi' : 'Commencer le défi'}</button></div>`;
     document.getElementById('dgo').addEventListener('click', () => {
       const L = pane.querySelector('.hgg-launch');
       HGG_GO(); L.classList.add('hgg-leaving');

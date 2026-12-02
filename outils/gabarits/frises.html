@@ -160,6 +160,50 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
 @keyframes fzin{from{opacity:0;transform:scale(.9);filter:blur(4px)}}
 @media(max-width:760px){.gr{grid-template-columns:1fr}.gr-ch{flex-direction:row;overflow-x:auto;scrollbar-width:none}.gr-ch button{flex:none;grid-template-columns:28px auto}.gr-ch button b{width:28px;height:28px;font-size:14px}.gr-ch button small{display:none}.gr-ch button[aria-current=true]{transform:translateY(-2px)}.gr-main{grid-row:2}.gi{height:250px}.gr-drum{height:62vh;padding-block:calc((62vh - 250px) / 2)}.gr-mark{height:262px}}
 @media(prefers-reduced-motion:reduce){.gi.pop,.frview.zin,.gi.arm .garm{animation:none}}
+/* machine à sous, version dessin (comme l'avion du tableau de bord) : aplats, traits blancs, pas de reflets réalistes */
+@media(min-width:761px){.gr{grid-template-columns:minmax(150px,210px) 1fr}}
+.sm{--line:rgba(255,255,255,.85);position:relative;grid-row:1;min-width:0;padding:0 0 14px;border-radius:30px 30px 18px 18px;background:linear-gradient(160deg,#2C5B8F,#14467F 55%,#0F355F);color:#fff;overflow:hidden}
+.sm::before{content:"";position:absolute;inset:8px;border:2px dashed rgba(255,255,255,.22);border-radius:24px 24px 12px 12px;pointer-events:none}
+.sm::after{content:"";position:absolute;left:-40px;top:40%;width:220px;height:70px;border-radius:50px;background:rgba(255,255,255,.06);box-shadow:900px -120px 0 10px rgba(255,255,255,.05);pointer-events:none}
+.sm-top{position:relative;margin:16px 30px 12px;padding:10px 14px 10px;text-align:center;border:2.5px solid var(--line);border-radius:18px 18px 8px 8px}
+.sm-top h2{margin:2px 0 0;font:400 clamp(22px,3.2vw,36px)/1 "Stardos Stencil",Georgia,serif;text-transform:uppercase;letter-spacing:.12em;color:#fff}
+.sm-top small{display:block;margin-top:6px;font:600 11px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.sm-bulbs{display:flex;justify-content:space-between;padding:0 6px 8px}
+.sm-bulbs i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--line);background:transparent}
+.sm-bulbs i:nth-child(odd){background:#FFD866;border-color:#FFD866}
+.sm.run .sm-bulbs i{animation:bulb .32s steps(1) infinite}
+.sm.run .sm-bulbs i:nth-child(even){animation-delay:.16s}
+.sm.win .sm-bulbs i{animation:bulb .12s steps(1) infinite}
+@keyframes bulb{0%{background:#FFD866;border-color:#FFD866}50%{background:transparent;border-color:var(--line)}}
+.sm-body{position:relative;display:grid;grid-template-columns:1fr 70px;align-items:stretch;padding:0 0 0 22px}
+.sm-win{position:relative;border-radius:14px;padding:5px;border:2.5px solid var(--line);background:rgba(255,255,255,.12)}
+.sm-win .gr-drum{background:#F7F4EC;border-radius:9px}
+[data-theme=dark] .sm-win .gr-drum{background:#1D201B}
+.sm-glass{position:absolute;inset:5px;border-radius:9px;pointer-events:none;background:linear-gradient(180deg,rgba(15,53,95,.45),transparent 20%,transparent 80%,rgba(15,53,95,.45))}
+.sm .gr-mark{left:0;right:0;border-color:#FFD866;border-width:2.5px}
+.sm .gr-mark::before{border-left-color:#FFD866}.sm .gr-mark::after{border-right-color:#FFD866}
+.sm .gi{border-width:2px}
+.sm .gr-drum{height:min(56vh,540px);padding-block:calc((min(56vh,540px) - 330px) / 2)}
+.gr-drum.spinning{scroll-snap-type:none}
+.gr-drum.spinning .gi{filter:blur(1.4px)}
+.gi.won{animation:won .3s ease-in-out 3}
+@keyframes won{50%{box-shadow:0 0 0 5px #FFD866}}
+.sm-foot{position:relative;display:flex;justify-content:center;gap:14px;margin-top:12px;font:600 11px Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.sm-foot span:first-child,.sm-foot span:last-child{color:#FFD866}
+/* le levier : un trait, une boule, dessinés */
+.sm-lever{position:relative;display:flex;justify-content:center}
+.sm-slot{position:absolute;left:8px;top:50%;width:18px;height:86px;transform:translateY(-50%);border:2.5px solid var(--line);border-left:0;border-radius:0 10px 10px 0}
+.sm-pivot{pointer-events:none;z-index:2;position:absolute;left:17px;top:50%;width:22px;height:22px;transform:translateY(-50%);border-radius:50%;border:2.5px solid #fff;background:#14467F}
+.sm-arm{--pull:0;z-index:1;position:absolute;left:13px;bottom:50%;width:30px;height:calc(50% - 6px);padding:0;border:0;background:none;cursor:grab;touch-action:none;outline-offset:4px}
+.sm-arm.grab{cursor:grabbing}
+.sm-rod{position:absolute;left:50%;bottom:0;width:6px;height:100%;transform:translateX(-50%) scaleY(calc(1 - 1.85 * var(--pull)));transform-origin:50% 100%;border-radius:3px;background:#fff}
+.sm-knob{position:absolute;left:50%;top:calc(var(--pull) * 185% - 20px);width:40px;height:40px;transform:translate(-50%,0) scale(calc(1 + .12 * var(--pull)));border-radius:50%;background:#E5484D;border:3px solid #fff}
+.sm-knob::after{content:"";position:absolute;left:8px;top:7px;width:9px;height:6px;border-radius:50%;background:rgba(255,255,255,.75);transform:rotate(-30deg)}
+.sm-arm:not(.grab) .sm-rod,.sm-arm:not(.grab) .sm-knob{transition:transform .55s cubic-bezier(.3,1.6,.5,1),top .55s cubic-bezier(.3,1.6,.5,1)}
+.sm-arm.auto .sm-rod,.sm-arm.auto .sm-knob{transition-duration:.22s;transition-timing-function:ease-in}
+.sm-arm:hover .sm-knob{background:#F06368}
+.sm-body>.gr-main{grid-row:1;grid-column:1}.sm-body>.sm-lever{grid-row:1;grid-column:2}
+@media(max-width:760px){.sm{grid-row:2}.gr-hint{grid-row:3}.sm-body{grid-template-columns:1fr 54px;padding-left:12px}.sm-top{margin:14px 20px 10px}.sm-knob{width:34px;height:34px}.sm .gr-drum{height:50vh;padding-block:calc((50vh - 250px) / 2)}}
 /* loupe géante */
 .ft .lpz{position:absolute;z-index:2;cursor:zoom-in;border-radius:10px}
 .lens{position:fixed;left:0;top:0;z-index:80;width:340px;height:340px;pointer-events:none;will-change:transform}
@@ -245,11 +289,23 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
   <section class="pane picking" id="p-themes">
     <div class="gr" id="gr">
       <nav class="gr-ch" id="grch" aria-label="Chapitres"></nav>
-      <div class="gr-main">
-        <div class="gr-drum" id="grd" tabindex="0" role="listbox" aria-label="Choisis une frise"></div>
-        <div class="gr-mark" aria-hidden="true"></div>
+      <div class="sm" id="sm">
+        <div class="sm-top"><div class="sm-bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h2>Tirage des frises</h2><small>Tire le levier · ou fais tourner le rouleau</small></div>
+        <div class="sm-body">
+          <div class="gr-main sm-win">
+            <div class="gr-drum" id="grd" tabindex="0" role="listbox" aria-label="Choisis une frise"></div>
+            <div class="gr-mark" aria-hidden="true"></div>
+            <div class="sm-glass" aria-hidden="true"></div>
+          </div>
+          <div class="sm-lever">
+            <div class="sm-slot" aria-hidden="true"></div>
+            <button type="button" class="sm-arm" id="lever" aria-label="Tirer le levier : une frise au hasard"><i class="sm-rod"></i><b class="sm-knob"></b></button>
+            <div class="sm-pivot" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="sm-foot" aria-hidden="true"><span>★</span><span>Chapitres 2 à 6</span><span>★</span></div>
       </div>
-      <p class="gr-hint">Fais tourner la roulette (molette, doigt) et lâche : la frise s'ouvre. <kbd>Espace</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Z</kbd> <kbd>S</kbd> : changer de chapitre · <kbd>Entrée</kbd> : ouvrir.</p>
+      <p class="gr-hint">Fais tourner la roulette (molette, doigt) et lâche : la frise s'ouvre. <kbd>Espace</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Z</kbd> <kbd>S</kbd> : changer de chapitre · <kbd>Entrée</kbd> : ouvrir · <kbd>L</kbd> : tirer le levier.</p>
     </div>
     <div class="frview" id="frview">
     <div class="row"><button class="btn" type="button" id="grback">← Toutes les frises</button><label for="th" hidden>Frise</label><select id="th" hidden data-natif></select><span class="lod" id="thmode" role="group" aria-label="Mode"><button type="button" data-m="learn" aria-pressed="true">Apprendre</button><button type="button" data-m="ev" aria-pressed="false">S'entraîner : placer les événements</button><button type="button" data-m="dt" aria-pressed="false">S'entraîner : placer les dates</button></span></div>
@@ -775,7 +831,7 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
   const goTo = (i, smooth) => { const el = grd.children[i]; if (el) grd.scrollTo({ top: el.offsetTop - (grd.clientHeight - el.offsetHeight) / 2, behavior: smooth ? 'smooth' : 'auto' }); };
   const disarm = () => { clearTimeout(armT); grd.querySelectorAll('.arm').forEach((x) => x.classList.remove('arm')); };
   function arm() {
-    disarm(); if (!touched || down) return;
+    disarm(); if (!touched || down || spinning) return;
     const el = grd.children[grIdx]; if (!el) return;
     el.classList.add('arm');
     armT = setTimeout(() => grOpen(grIdx), 850);
@@ -805,7 +861,71 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
     else if (k === 'arrowup' || k === 'z') { e.preventDefault(); chapStep(-1); }
     else if (k === 'arrowright' || k === 'arrowleft') { e.preventDefault(); touched = false; goTo(Math.max(0, Math.min(TH.length - 1, grIdx + (k === 'arrowright' ? 1 : -1))), true); }
     else if (k === 'enter') { e.preventDefault(); grOpen(grIdx); }
+    else if (k === 'l') { e.preventDefault(); pullAnim(); }
   });
+  // ---------- machine à sous : le levier lance le rouleau, qui défile, ralentit, s'arrête sur une frise au hasard ----------
+  const SM = document.getElementById('sm'), lever = document.getElementById('lever');
+  let spinning = false;
+  function spin() {
+    if (spinning || !TH.length) return;
+    spinning = true; touched = false; disarm();
+    const from = grIdx, n = TH.length;
+    let to = Math.floor(Math.random() * n);
+    if (n > 3) while (Math.abs(to - from) < Math.min(4, n - 1)) to = Math.floor(Math.random() * n);
+    const items = grd.children, el = items[to];
+    const y0 = grd.scrollTop, y1 = el.offsetTop - (grd.clientHeight - el.offsetHeight) / 2;
+    // un vrai tirage passe devant beaucoup de frises : aller jusqu'au bout opposé, puis revenir sur la cible
+    const far = to > from ? 0 : grd.scrollHeight - grd.clientHeight, path = [[y0, far], [far, y1]];
+    const D = [650, 1700], ease = [(t) => t * t, (t) => 1 - Math.pow(1 - t, 4) + Math.sin(t * Math.PI) * 0.0];
+    grd.classList.add('spinning'); SM.classList.add('run');
+    let seg = 0, t0 = performance.now();
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (calm) { grd.scrollTop = y1; return done(); }
+    (function step(now) {
+      const [a, b] = path[seg], k = Math.min(1, (now - t0) / D[seg]);
+      grd.scrollTop = a + (b - a) * ease[seg](k);
+      if (k < 1) return requestAnimationFrame(step);
+      if (++seg < path.length) { t0 = now; return requestAnimationFrame(step); }
+      done();
+    })(t0);
+    function done() {
+      grd.classList.remove('spinning'); grPaint();
+      SM.classList.remove('run'); SM.classList.add('win');
+      const it = items[to]; it.classList.add('won');
+      setTimeout(() => { SM.classList.remove('win'); it.classList.remove('won'); spinning = false; grOpen(to); }, 1100);
+    }
+  }
+  // le levier : on l'attrape et on le tire vers le bas (souris ou doigt) ; lâché assez bas, il lance le tirage
+  let lv = null;
+  const leverAt = (k) => { lever.style.setProperty('--pull', k.toFixed(3)); };
+  lever.addEventListener('pointerdown', (e) => {
+    if (spinning) return;
+    e.preventDefault(); lever.setPointerCapture(e.pointerId);
+    lv = { y: e.clientY, k: 0, moved: false }; lever.classList.add('grab');
+  });
+  lever.addEventListener('pointermove', (e) => {
+    if (!lv) return;
+    const k = Math.max(0, Math.min(1, (e.clientY - lv.y) / (lever.offsetHeight * 0.75)));
+    if (k > 0.04) lv.moved = true;
+    lv.k = k; leverAt(k);
+  });
+  const leverUp = () => {
+    if (!lv) return;
+    const fire = !lv.moved || lv.k > 0.55; lv = null;
+    lever.classList.remove('grab');
+    if (fire) pullAnim(); else leverAt(0);
+  };
+  lever.addEventListener('pointerup', leverUp); lever.addEventListener('pointercancel', () => { lv = null; lever.classList.remove('grab'); leverAt(0); });
+  // simple clic (ou Entrée sur le levier) : le levier descend tout seul, remonte en ressort, et le rouleau part
+  function pullAnim() {
+    if (spinning) return;
+    lever.classList.add('auto'); leverAt(1);
+    setTimeout(() => { leverAt(0); spin(); }, 230);
+    setTimeout(() => lever.classList.remove('auto'), 900);
+  }
+  lever.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); pullAnim(); } });
+  lever.addEventListener('click', (e) => { if (e.detail === 0) pullAnim(); });   // activation au clavier / lecteur d'écran
+
   // on lâche : la miniature grossit, devient nette, et la vraie frise « pop » avec ses liens
   function grOpen(i) {
     disarm(); touched = false;
