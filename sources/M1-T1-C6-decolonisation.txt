@@ -173,6 +173,22 @@ intro: L'affaiblissement des puissances européennes après la Seconde Guerre mo
 - {p:Nelson Mandela} emprisonné 27 ans ; libéré en {d:1990}, président en {d:1994}
 - condamné par l'ONU et les non-alignés
 
+## C. Au Proche-Orient : la fin des mandats | Le départ britannique de Palestine ouvre un conflit qui structure toute la région.
+
+@Plan de partage de la Palestine || (résolution 181 de l'ONU, {d:29 novembre 1947})
+- les Britanniques renoncent à leur mandat ; l'ONU propose deux États, l'un juif, l'autre arabe, et {l:Jérusalem} sous statut international
+- accepté par les sionistes, refusé par les Palestiniens et les États arabes
+
+@Création d'Israël || ({d:14 mai 1948})
+- {p:David Ben Gourion} proclame l'État d'{p:Israël} à la fin du mandat britannique
+- première guerre israélo-arabe ({d:1948-1949}) : Israël l'emporte et agrandit son territoire
+- la {p:Jordanie} annexe la {l:Cisjordanie}, l'{p:Égypte} administre {l:Gaza} : pas d'État palestinien
+
+@Nakba et réfugiés palestiniens || ({d:1948})
+- la « catastrophe » : environ {c:700 000} Palestiniens fuient ou sont chassés de leurs terres
+- résolution 194 de l'ONU ({d:décembre 1948}) : droit au retour, jamais appliqué
+- camps de réfugiés en {l:Jordanie}, au {l:Liban}, en {l:Syrie} : naissance de la question palestinienne
+
 # III. La décolonisation, et après ?
 
 ## A. Les problèmes politiques de la reconstruction | Construire des États sur des frontières héritées.
@@ -289,6 +305,7 @@ intro: L'affaiblissement des puissances européennes après la Seconde Guerre mo
 ! Nelson Mandela | apartheid | leader de la lutte contre l'apartheid, président de l'Afrique du Sud ({d:1994}).
 ! Che Guevara | tricontinentale | révolutionnaire argentin, figure de la Tricontinentale.
 %% Dirigeants français | France
+! David Ben Gourion | creation-d-israel | fondateur et premier chef du gouvernement de l'État d'Israël ({d:1948}).
 ! Pierre Mendès France | accords-de-geneve | président du Conseil ({d:1954-1955}) ; paix en Indochine, discours de Carthage.
 ! Charles de Gaulle | retour-de-de-gaulle | revient au pouvoir en {d:1958} et conduit l'Algérie à l'indépendance.
 ! Jacques Foccart | francafrique | conseiller de De Gaulle pour l'Afrique, architecte de la Françafrique.
@@ -314,6 +331,7 @@ intro: L'affaiblissement des puissances européennes après la Seconde Guerre mo
 ! Diên Biên Phu | dien-bien-phu | cuvette du Tonkin où l'armée française est vaincue en {d:1954}.
 ! Bandung | conference-de-bandung | ville indonésienne, symbole de l'entrée du Tiers-monde sur la scène mondiale.
 ! Algérie | guerre-d-algerie | colonie de peuplement française, indépendante en {d:1962} après huit ans de guerre.
+! Palestine | plan-de-partage-de-la-palestine | mandat britannique partagé par l'ONU en {d:1947} ; Israël y naît en {d:1948}.
 ! Katanga | crise-du-congo | province minière du Congo, sécessionniste en {d:1960}.
 ! Biafra | guerre-du-biafra | région sécessionniste du Nigeria ({d:1967-1970}).
 ! Afrique du Sud | apartheid | pays de l'apartheid ({d:1948-1991}).
