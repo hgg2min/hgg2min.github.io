@@ -32,7 +32,7 @@ html.hgg-exo{--exo-w:1900px}
 .ftsvg .band.edge{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
 .ftsvg .sep{stroke:var(--ink);stroke-width:2}
 .ftsvg .yr{font:600 16px Inter,system-ui,sans-serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--card);stroke-width:6px}
-.ft .phl.vert>span:not(.slot){writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-size:11px;padding:3px 1px;max-height:100%}
+.ft .phl.vert>span:not(.slot){writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-size:11px;padding:3px 1px;max-height:100%;text-overflow:clip}
 .ft{user-select:none;-webkit-user-select:none}
 .ftsvg .arr{stroke:var(--ink);stroke-width:1.6}
 .ft .phl{position:absolute;display:flex;align-items:center;justify-content:center;padding:0 4px;pointer-events:none}
@@ -100,6 +100,7 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
 .ft .phl>a{pointer-events:auto;font:700 12.5px/1.2 Inter,system-ui,sans-serif;background:var(--card);color:var(--ink);padding:2px 7px;border-radius:6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:0 0 0 1px var(--line);text-decoration:none}
 .ft .phl.dark>a{background:none;box-shadow:none;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 .ft .phl>a:hover{text-decoration:underline}
+.ft .phl.wrap>span:not(.slot),.ft .phl.wrap>a{white-space:normal;text-align:center;line-height:1.25}
 .ft .phl.vert>a{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-size:11px;padding:3px 1px;max-height:100%}
 .ftsvg .arr{fill:none}
 .ftsvg .sep.mo{stroke-width:1;opacity:.6}
@@ -112,6 +113,64 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
 .th-lg .kc{display:inline-flex;flex-wrap:wrap;gap:4px 12px;margin-left:auto}
 .th-lg .kc b{font:700 12.5px Inter,system-ui,sans-serif}
 .th-lg .kc b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;background:currentColor;margin-right:5px}
+/* giga roulette des frises */
+#p-themes.picking .frview,#p-themes:not(.picking) .gr{display:none}
+.gr{display:grid;grid-template-columns:minmax(150px,220px) 1fr;grid-template-rows:auto auto;gap:14px 18px;align-items:stretch}
+.gr-ch{display:flex;flex-direction:column;gap:6px;grid-row:1}
+.gr-ch button{display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;padding:9px 10px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
+.gr-ch button b{grid-row:1/3;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid currentColor;font:400 17px "Stardos Stencil",Georgia,serif}
+.gr-ch button span{font:700 13px/1.2 Inter,system-ui,sans-serif}
+.gr-ch button small{font:500 11.5px Inter,system-ui,sans-serif;color:var(--sub)}
+.gr-ch button:hover{border-color:var(--ink)}
+.gr-ch button[aria-current=true]{border-color:var(--ink);background:var(--ink);color:var(--bg);transform:translateX(6px);box-shadow:4px 4px 0 color-mix(in srgb,var(--ink) 25%,transparent)}
+.gr-ch button[aria-current=true] small{color:inherit;opacity:.7}
+.gr-main{position:relative;grid-row:1;min-width:0}
+.gr-drum{--gs:.8;height:min(76vh,700px);overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;padding-block:calc((min(76vh,700px) - 330px) / 2);outline:none;border-radius:14px;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--ink) 6%,transparent),transparent 70%)}
+.gr-drum::-webkit-scrollbar{display:none}
+.gi{position:relative;height:330px;margin:0 6px;scroll-snap-align:center;border-radius:10px;overflow:hidden;cursor:pointer;border:2px solid var(--ink);background:#F4EFE1;will-change:transform,opacity;transform-origin:center}
+[data-theme=dark] .gi{background:#1D201B}
+.gt{position:absolute;inset:0;filter:blur(3.5px) brightness(.62) saturate(1.2);transition:filter .3s}
+.gts.ft{border:0;padding:0;overflow:visible;background:none;border-radius:0}
+.gts{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--gs));transform-origin:center}
+.gts .ftin{background:#F4EFE1}
+[data-theme=dark] .gts .ftin{background:#1D201B}
+.gts a,.gts .lpb{pointer-events:none}
+.gi.on .gt{filter:blur(2.2px) brightness(.55) saturate(1.3)}
+.gn{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(10,10,8,.5),rgba(10,10,8,.28) 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px;text-align:center;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.55)}
+.gn h3{margin:0;font:400 clamp(22px,3.2vw,40px)/1.1 "Stardos Stencil",Georgia,serif;text-transform:uppercase;letter-spacing:.05em;color:#fff}
+.gn small{font:700 12px Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#FFD866}
+.gn em{font:500 13px Inter,system-ui,sans-serif;font-style:normal;opacity:.85}
+.gb{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;border:2.5px solid #fff;background:rgba(0,0,0,.25)}
+.gb svg{width:28px;height:28px;color:#fff}
+.gi:not(.on) .gn h3{font-size:clamp(18px,2.4vw,28px)}
+.garm{position:absolute;left:0;bottom:0;height:5px;width:0;background:#FFC93C}
+.gi.arm .garm{animation:garm .85s linear forwards}
+@keyframes garm{to{width:100%}}
+.gi.pop{animation:gpop .38s cubic-bezier(.3,.7,.3,1) forwards;z-index:2}
+.gi.pop .gt{filter:none;transition:filter .3s}
+.gi.pop .gn{opacity:0;transition:opacity .2s}
+@keyframes gpop{to{transform:perspective(1400px) scale(1.25);opacity:0}}
+.gr-mark{position:absolute;left:-12px;right:-12px;top:50%;height:342px;transform:translateY(-50%);border-block:3px solid #FFC93C;border-radius:14px;pointer-events:none}
+.gr-mark::before,.gr-mark::after{content:"";position:absolute;top:50%;width:0;height:0;border-block:10px solid transparent;transform:translateY(-50%)}
+.gr-mark::before{left:-2px;border-left:14px solid #FFC93C}
+.gr-mark::after{right:-2px;border-right:14px solid #FFC93C}
+.gr-hint{grid-column:1/-1;margin:0;text-align:center;color:var(--sub);font-size:13.5px}
+.gr-hint kbd{font:700 11.5px Inter,system-ui,sans-serif;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:5px;padding:1px 6px;background:var(--card);color:var(--ink)}
+.frview.zin{animation:fzin .5s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes fzin{from{opacity:0;transform:scale(.9);filter:blur(4px)}}
+@media(max-width:760px){.gr{grid-template-columns:1fr}.gr-ch{flex-direction:row;overflow-x:auto;scrollbar-width:none}.gr-ch button{flex:none;grid-template-columns:28px auto}.gr-ch button b{width:28px;height:28px;font-size:14px}.gr-ch button small{display:none}.gr-ch button[aria-current=true]{transform:translateY(-2px)}.gr-main{grid-row:2}.gi{height:250px}.gr-drum{height:62vh;padding-block:calc((62vh - 250px) / 2)}.gr-mark{height:262px}}
+@media(prefers-reduced-motion:reduce){.gi.pop,.frview.zin,.gi.arm .garm{animation:none}}
+/* loupe géante */
+.ft .lpz{position:absolute;z-index:2;cursor:zoom-in;border-radius:10px}
+.lens{position:fixed;left:0;top:0;z-index:80;width:340px;height:340px;pointer-events:none;will-change:transform}
+.lens[hidden]{display:none}
+.lens-in{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:7px solid #1C1C1A;background:#F4EFE1;box-shadow:0 22px 50px -12px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,255,255,.6),inset 0 0 40px rgba(0,0,0,.12)}
+[data-theme=dark] .lens-in{background:#1D201B;border-color:#ECE6D6}
+.lens-in>.ftin{position:absolute;left:0;top:0;transform-origin:0 0;margin:0}
+.lens::after{content:"";position:absolute;right:-46px;bottom:-46px;width:22px;height:84px;border-radius:9px;background:linear-gradient(90deg,#3A2A1A,#6B4A2A 45%,#3A2A1A);transform:rotate(-45deg);transform-origin:top center;box-shadow:0 6px 14px rgba(0,0,0,.4)}
+.lens-t{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);padding:4px 10px;border-radius:999px;background:#FFC93C;color:#2A2000;font:800 12px Inter,system-ui,sans-serif;white-space:nowrap}
+.ftin.flash-z{animation:flz 1.2s ease-out}
+@keyframes flz{0%{box-shadow:0 0 0 6px #FFC93C}100%{box-shadow:0 0 0 0 rgba(255,201,60,0)}}
 .k-date{color:var(--k-date)}.k-notion{color:var(--k-notion)}.k-auteur{color:var(--k-auteur)}.k-echelle{color:var(--k-echelle)}.k-chiffre{color:var(--k-chiffre)}
 /* frise */
 .tl{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;touch-action:pan-y;overscroll-behavior-x:contain;user-select:none;-webkit-user-select:none;cursor:grab}
@@ -183,12 +242,22 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
 </div></div>
 
 <main class="wrap">
-  <section class="pane" id="p-themes">
-    <div class="row"><label for="th" hidden>Frise</label><select id="th"></select><span class="lod" id="thmode" role="group" aria-label="Mode"><button type="button" data-m="learn" aria-pressed="true">Apprendre</button><button type="button" data-m="ev" aria-pressed="false">S'entraîner : placer les événements</button><button type="button" data-m="dt" aria-pressed="false">S'entraîner : placer les dates</button></span></div>
+  <section class="pane picking" id="p-themes">
+    <div class="gr" id="gr">
+      <nav class="gr-ch" id="grch" aria-label="Chapitres"></nav>
+      <div class="gr-main">
+        <div class="gr-drum" id="grd" tabindex="0" role="listbox" aria-label="Choisis une frise"></div>
+        <div class="gr-mark" aria-hidden="true"></div>
+      </div>
+      <p class="gr-hint">Fais tourner la roulette (molette, doigt) et lâche : la frise s'ouvre. <kbd>Espace</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Z</kbd> <kbd>S</kbd> : changer de chapitre · <kbd>Entrée</kbd> : ouvrir.</p>
+    </div>
+    <div class="frview" id="frview">
+    <div class="row"><button class="btn" type="button" id="grback">← Toutes les frises</button><label for="th" hidden>Frise</label><select id="th" hidden data-natif></select><span class="lod" id="thmode" role="group" aria-label="Mode"><button type="button" data-m="learn" aria-pressed="true">Apprendre</button><button type="button" data-m="ev" aria-pressed="false">S'entraîner : placer les événements</button><button type="button" data-m="dt" aria-pressed="false">S'entraîner : placer les dates</button></span></div>
     <div class="ft" id="ft"></div>
     <div class="legend th-lg" id="th-lg"></div>
     <div class="row th-act" id="th-act"></div>
     <div class="tray" id="tray" hidden></div>
+    </div>
   </section>
   <section class="pane" id="p-mine" hidden>
     <div class="row"><label for="mysel" hidden>Frise</label><select id="mysel"></select><button class="btn" type="button" id="new">+ Nouvelle frise</button><button class="btn" type="button" id="ren">Renommer</button><button class="btn" type="button" id="del">Supprimer</button><span class="zb"><button type="button" data-z="out" aria-label="Dézoomer">−</button><button type="button" data-z="in" aria-label="Zoomer">+</button><button type="button" data-z="fit" aria-label="Tout voir">⟲</button><button type="button" data-z="print">🖨</button></span></div>
@@ -436,17 +505,30 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
     : /\d[\d\s  ,.]*\s*(millions?|milliards?|%|morts|victimes|km)/i.test(e.t) ? 'chiffre'
     : /^(Indépendance|Invasion|Débarquement|Bataille|Annexion|Bombe atomique|Siège|Partition|Massacres?)\b/i.test(e.t) ? 'echelle' : 'notion';
   const linkOf = (x) => x.u ? 'cours/' + x.u.split('#').map(encodeURIComponent).join('#') : x.q ? 'lexique.html?q=' + encodeURIComponent(x.q) : '';
-  const ROWS = 3;   // jamais plus de 3 lignes de cases de chaque côté : au-delà, la zone part dans une loupe
+  // jamais plus de 2 lignes de cases de chaque côté de l'axe : au-delà, la zone part dans une loupe
 
   // dessine une frise (la grande, ou une loupe) entre from et to ; renvoie le HTML, la hauteur et les cases qui ne tiennent pas
   function frise(t, from, to, list, W, marks, loose) {
     const train = thMode !== 'learn', span = to - from;
     const phs = t.phases.map((p, i) => ({ p, i, va: dv(p.a), vb: dv(p.b) })).filter((q) => q.vb > from && q.va < to);
-    const lanes = Math.max(1, ...phs.map((q) => (q.p.l || 0) + 1)), LH = lanes > 1 ? 44 : 64;
+    const lanes = Math.max(1, ...phs.map((q) => (q.p.l || 0) + 1));
     const x0 = 26, x1 = W - 52, tip = W - 10, X = (v) => x0 + (v - from) / span * (x1 - x0);
+    // une phase trop étroite pour son nom l'écrit à la verticale : la bande grandit pour que le nom tienne en entier
+    // nom d'une phase trop étroite : sur 2 ou 3 lignes si la place le permet, sinon à la verticale ; la bande grandit pour qu'il tienne en entier
+    const fit = (q) => {
+      const w = X(Math.min(to, q.vb)) - Math.max(x0, X(q.va)), need = q.p.t.length * 7.2 + (q.p.f ? 36 : 20);
+      if (thMode === 'ev' || w >= need) return { cls: '', h: 0 };
+      const lines = Math.ceil(need / Math.max(1, w - 12));
+      if (w >= 58 && lines <= 3) return { cls: ' wrap', h: lines * 16 + 12 };
+      return { cls: ' vert', h: q.p.t.length * 6.4 + (q.p.f ? 30 : 14) };
+    };
+    // chaque ligne de phases a sa propre hauteur : seule celle qui porte un nom long grandit
+    const LH0 = lanes > 1 ? 44 : 64, LHs = Array.from({ length: lanes }, () => LH0);
+    for (const q of phs) { q.fit = fit(q); const l = q.p.l || 0; LHs[l] = Math.max(LHs[l], Math.min(200, q.fit.h)); }
+    const ly = (l) => LHs.slice(0, l || 0).reduce((a, b) => a + b, 0), lh = (l) => LHs[l || 0];
     const n = list.length, bw = Math.max(136, Math.min(214, (W - 40) / Math.max(1, Math.ceil(n / 2)) - 14)), bh = thMode === 'dt' ? 84 : 76, gapY = 30;
     // cases au plus près de leur date, au-dessus et au-dessous, sans se chevaucher ni s'éloigner de leur date
-    const A = ['a0', 'a1', 'a2'], B = ['b0', 'b1', 'b2'], order = ['a0', 'b0', 'a1', 'b1', 'a2', 'b2'], last = {}, over = [];
+    const A = ['a0', 'a1'], B = ['b0', 'b1'], order = ['a0', 'b0', 'a1', 'b1'], last = {}, over = [];
     const evs = list.map((p) => ({ ...p }));
     for (const p of evs) {
       const want = Math.max(4, Math.min(W - bw - 4, X(p.v) - bw / 2));
@@ -460,19 +542,19 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
       p.row = row; p.left = Math.min(W - bw - 4, Math.max(want, (last[row] ?? -1e9) + 12)); last[row] = p.left + bw;
     }
     const placed = evs.filter((p) => p.row);
-    const na = Math.max(marks === 'lp' ? 0 : 1, ...placed.filter((p) => p.row[0] === 'a').map((p) => +p.row[1] + 1)), nb = Math.max(0, ...placed.filter((p) => p.row[0] === 'b').map((p) => +p.row[1] + 1));
-    const bt = 10 + na * (bh + gapY) + 6 + (t.split ? 18 : 0), bb = bt + lanes * LH, lab = bb + 30, H = lab + 10 + (t.split ? 22 : 0) + nb * (bh + gapY) + 4;
+    const na = Math.max(0, ...placed.filter((p) => p.row[0] === 'a').map((p) => +p.row[1] + 1)), nb = Math.max(0, ...placed.filter((p) => p.row[0] === 'b').map((p) => +p.row[1] + 1));
+    const bt = 10 + na * (bh + gapY) + 6 + (t.split ? 18 : 0), bb = bt + ly(lanes), lab = bb + 30, H = lab + 10 + (t.split ? 22 : 0) + nb * (bh + gapY) + 4;
     const rowTop = (r) => r[0] === 'a' ? 10 + (na - 1 - +r[1]) * (bh + gapY) : lab + 16 + (t.split ? 22 : 0) + +r[1] * (bh + gapY);
     const step = [1, 2, 5, 10].find((s) => (x1 - x0) / (span / s) >= 70) || 10;
     const band = `M${x0} ${bt}H${x1}L${tip} ${(bt + bb) / 2}L${x1} ${bb}H${x0}Z`, cid = 'bc' + Math.random().toString(36).slice(2, 7);
     let svg = `<svg class="ftsvg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs>` +
-      `<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>` +
+      `<marker id="ah${cid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>` +
       `<clipPath id="${cid}"><path d="${band}"/></clipPath>` +
       // « hachures » sans traits obliques : une trame de points
-      Object.entries(t.kinds).map(([k, K]) => `<pattern id="h-${k}" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" class="bgc"/><circle cx="4" cy="4" r="2.1" fill="${vivid(K.c)}"/></pattern>`).join('') + '</defs>';
+      Object.entries(t.kinds).map(([k, K]) => `<pattern id="h-${k}${cid}" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" class="bgc"/><circle cx="4" cy="4" r="2.1" fill="${vivid(K.c)}"/></pattern>`).join('') + '</defs>';
     if (t.split) svg += `<rect class="zn" x="0" y="0" width="${W}" height="${bt}"/><rect class="zs" x="0" y="${bb}" width="${W}" height="${H - bb}"/>`;
     svg += `<path class="band" d="${band}"/><g clip-path="url(#${cid})">`;
-    for (const q of phs) { const a = X(Math.max(from, q.va)), b = X(Math.min(to, q.vb)), K = t.kinds[q.p.k]; svg += `<rect x="${a}" y="${bt + (q.p.l || 0) * LH}" width="${Math.max(2, b - a)}" height="${LH}" fill="${K.s === 'hatch' ? `url(#h-${q.p.k})` : vivid(K.c)}"/>`; }
+    for (const q of phs) { const a = X(Math.max(from, q.va)), b = X(Math.min(to, q.vb)), K = t.kinds[q.p.k]; svg += `<rect x="${a}" y="${bt + ly(q.p.l)}" width="${Math.max(2, b - a)}" height="${lh(q.p.l)}" fill="${K.s === 'hatch' ? `url(#h-${q.p.k}${cid})` : vivid(K.c)}"/>`; }
     svg += '</g>';
     if (span <= 4) for (let mo = Math.ceil(from * 12); mo / 12 <= to; mo++) if (mo % 12) svg += `<line class="sep mo" x1="${X(mo / 12)}" x2="${X(mo / 12)}" y1="${bb - 8}" y2="${bb}"/>`;
     for (let y = Math.ceil(from / step) * step; y <= to; y += step) {
@@ -484,7 +566,7 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
     for (const p of placed) {
       const top = rowTop(p.row), up = p.row[0] === 'a', xv = X(p.v), sx = Math.max(p.left + 14, Math.min(p.left + bw - 14, xv));
       const y1 = up ? top + bh : top, y2 = up ? bt - 2 : bb + 2, ye = up ? bt - 9 - +p.row[1] * 5 : bb + 7 + +p.row[1] * 4;
-      svg += Math.abs(sx - xv) < 1 ? `<path class="arr" d="M${xv} ${y1}V${y2}" marker-end="url(#ah)"/>` : `<path class="arr" d="M${sx} ${y1}V${ye}H${xv}V${y2}" marker-end="url(#ah)"/>`;
+      svg += Math.abs(sx - xv) < 1 ? `<path class="arr" d="M${xv} ${y1}V${y2}" marker-end="url(#ah${cid})"/>` : `<path class="arr" d="M${sx} ${y1}V${ye}H${xv}V${y2}" marker-end="url(#ah${cid})"/>`;
     }
     for (const m of Array.isArray(marks) ? marks : []) svg += `<rect class="lp" x="${X(m.a)}" y="${bt - 5}" width="${Math.max(6, X(m.b) - X(m.a))}" height="${bb - bt + 10}" rx="7"/>`;
     svg += '</svg>';
@@ -492,7 +574,7 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
     for (const q of phs) {
       const a = Math.max(x0, X(q.va)), w = Math.min(x1, X(q.vb)) - a, dark = t.kinds[q.p.k].s !== 'hatch', href = !train && linkOf(q.p);
       const inner = `${q.p.f && window.HGG_DRAPEAU ? HGG_DRAPEAU(q.p.f) : ''}${esc(q.p.t)}`;
-      html += `<div class="phl${dark ? ' dark' : ''}${w < Math.min(160, q.p.t.length * 7.2 + 20) && thMode !== 'ev' ? ' vert' : ''}" style="left:${a}px;top:${bt + (q.p.l || 0) * LH}px;width:${w}px;height:${LH}px">` +
+      html += `<div class="phl${dark ? ' dark' : ''}${q.fit.cls}" style="left:${a}px;top:${bt + ly(q.p.l)}px;width:${w}px;height:${lh(q.p.l)}px">` +
         (thMode === 'ev' ? slotHtml('p' + q.i, 'sp') : href ? `<a href="${href}" title="${esc(q.p.t)} : voir dans le cours">${inner}</a>` : `<span title="${esc(q.p.t)}">${inner}</span>`) + '</div>';
     }
     for (const p of placed) {
@@ -501,9 +583,10 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
       html += `<div class="box${p.e.f ? ' hasf' : ''}" style="left:${p.left}px;top:${rowTop(p.row)}px;width:${bw}px;height:${bh}px;--k:var(--k-${k})">` + (p.e.f && window.HGG_DRAPEAU ? HGG_DRAPEAU(p.e.f, 'flag bf') : '') +
         (thMode === 'ev' ? date + slotHtml('e' + p.i, 'se') : thMode === 'dt' ? slotHtml('e' + p.i, 'sd') + txt : date + txt) + '</div>';
     }
+    (Array.isArray(marks) ? marks : []).forEach((m, j) => { html += `<div class="lpz" data-lp="${j}" style="left:${X(m.a)}px;width:${Math.max(6, X(m.b) - X(m.a))}px;top:${bt - 40}px;height:${bb - bt + 80}px" title="Zone trop chargée : clique pour la voir agrandie"></div>`; });
     (Array.isArray(marks) ? marks : []).forEach((m, j) => { html += `<button type="button" class="lpb" data-lp="${j}" style="left:${(X(m.a) + X(m.b)) / 2}px;top:${bb - 2}px">🔍 ${m.n} cases · loupe ↓</button>`; });
     if (t.split) html += `<div class="side n" style="top:${bt - 22}px">▲ ${esc(t.split[0])}</div><div class="side s" style="top:${lab + 6}px">▼ ${esc(t.split[1])}</div>`;
-    return { html: `<div class="ftin" style="width:${W}px;height:${H}px">${html}</div>`, over };
+    return { html: `<div class="ftin" data-from="${from}" data-to="${to}" data-bm="${(bt + bb) / 2}" style="width:${W}px;height:${H}px">${html}</div>`, over, zone: [bt, bb] };
   }
 
   function drawTheme() {
@@ -534,7 +617,7 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
     let loupes = '';
     wins.forEach((w, j) => {
       const L = frise(t, w.a, w.b, all.filter((p) => p.v >= w.a && p.v <= w.b), W, 'lp', true);
-      loupes += `<div class="lp-h" id="lp${j}"><span>🔍</span><h3>Loupe : ${fmt(w.a)} – ${fmt(w.b)}</h3><small>${w.n} cases trop serrées sur la grande frise, agrandies ici</small></div>` + L.html;
+      loupes += `<div class="lp-h" id="lp${j}" data-a="${w.a}" data-b="${w.b}"><span>🔍</span><h3>Loupe : ${fmt(w.a)} – ${fmt(w.b)}</h3><small>${w.n} cases trop serrées sur la grande frise, agrandies ici</small></div>` + L.html;
     });
     const ico = window.HGG_ICONE ? HGG_ICONE(t.ic || 'globe') : '';
     ft.innerHTML = `<div class="ft-wm">${ico}</div><div class="ft-title"><span class="ft-badge">${ico}</span><h2>${esc(t.t)}</h2><small>${t.from} – ${t.to}</small></div>${main.html}${loupes}`;
@@ -618,14 +701,142 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
     place(d.id, d.over.classList.contains('slot') ? d.over.dataset.slot : null);
   };
   pane.addEventListener('pointerup', drop); pane.addEventListener('pointercancel', drop);
-  ft.addEventListener('click', (e) => { const b = e.target.closest('[data-lp]'); if (b) { const h = document.getElementById('lp' + b.dataset.lp); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+  ft.addEventListener('click', (e) => { const b = e.target.closest('.lpb'); if (b) { const h = document.getElementById('lp' + b.dataset.lp); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
   pane.addEventListener('click', (e) => {
     if (!ex || !ex.sel || e.target.closest('.card')) return;
     const s = e.target.closest('.slot, .tray'); if (!s) return;
     place(ex.sel, s.classList.contains('slot') ? s.dataset.slot : null);
   });
+  // ---------- loupe géante : au survol d'une zone trop chargée, une grande loupe montre la zone agrandie ; clic = on y va ----------
+  const lens = document.createElement('div');
+  lens.className = 'lens'; lens.hidden = true; lens.setAttribute('aria-hidden', 'true');
+  lens.innerHTML = '<div class="lens-in"></div><span class="lens-t">Clique pour zoomer</span>';
+  document.body.appendChild(lens);
+  let lensJ = -1;
+  const lensOff = () => { lens.hidden = true; lensJ = -1; };
+  ft.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') return;
+    const z = e.target.closest('.lpz'); if (!z) { if (lensJ >= 0) lensOff(); return; }
+    const j = +z.dataset.lp, head = document.getElementById('lp' + j), src = head && head.nextElementSibling;
+    if (!src) return;
+    const inn = lens.firstChild;
+    if (lensJ !== j) { inn.replaceChildren(src.cloneNode(true)); lensJ = j; lens.hidden = false; }
+    const main = ft.querySelector('.ftin'), r = main.getBoundingClientRect(), Wm = main.offsetWidth;
+    const from = +main.dataset.from, to = +main.dataset.to, a = +head.dataset.a, b = +head.dataset.b;
+    const x0 = 26, x1 = Wm - 52, v = Math.max(a, Math.min(b, from + (e.clientX - r.left - x0) / (x1 - x0) * (to - from)));
+    const cl = inn.firstChild, xl = x0 + (v - a) / (b - a) * (x1 - x0), yl = +cl.dataset.bm + (e.clientY - r.top - +main.dataset.bm), S = 0.9, R = lens.offsetWidth / 2;
+    cl.style.transform = `translate3d(${R - xl * S}px,${R - yl * S}px,0) scale(${S})`;
+    lens.style.transform = `translate3d(${e.clientX - R}px,${e.clientY - R}px,0)`;
+  });
+  ft.addEventListener('pointerleave', lensOff);
+  addEventListener('scroll', lensOff, { passive: true });
+  ft.addEventListener('click', (e) => {
+    const z = e.target.closest('.lpz'); if (!z) return;
+    lensOff();
+    const h = document.getElementById('lp' + z.dataset.lp); if (!h) return;
+    h.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const f = h.nextElementSibling; f.classList.remove('flash-z'); void f.offsetWidth; f.classList.add('flash-z');
+  });
+
+  // ---------- la giga roulette : toutes les frises en miniature, floues ; on tourne, on lâche, elle s'ouvre ----------
+  const P = document.getElementById('p-themes'), grd = document.getElementById('grd'), grch = document.getElementById('grch');
+  const CHS = [...new Set(TH.map((t) => t.ch))];
+  const chName = (c) => { const f = DATA.fiches.find((x) => +x.n === +c); return f ? f.t : 'Chapitre ' + c; };
+  grch.innerHTML = CHS.map((c) => `<button type="button" data-ch="${c}"><b>${c}</b><span>${esc(chName(c))}</span><small>${TH.filter((t) => t.ch === c).length} frises</small></button>`).join('');
+  let grBuilt = false, grIdx = 0, settleT = 0, armT = 0, touched = false, down = false;
+  const IH = () => (grd.firstElementChild ? grd.firstElementChild.offsetHeight : 300);
+  function grBuild() {
+    if (grBuilt) return; grBuilt = true;
+    const keep = thMode; thMode = 'learn';
+    grd.innerHTML = TH.map((t, i) => {
+      const all = t.events.map((e, k) => ({ e, i: k, v: dec(e.y, e.m || 0, e.d || 0) })).sort((a, b) => a.v - b.v);
+      const ico = window.HGG_ICONE ? HGG_ICONE(t.ic || 'globe') : '';
+      return `<div class="gi" role="option" data-i="${i}"><div class="gt"><div class="gts ft">${frise(t, t.from, t.to, all, 1200, null, true).html}</div></div>` +
+        `<div class="gn"><span class="gb">${ico}</span><small>Chapitre ${t.ch} · ${t.from} – ${t.to}</small><h3>${esc(t.t)}</h3><em>${t.events.length} événements · ${t.phases.length} phases</em></div><i class="garm"></i></div>`;
+    }).join('');
+    thMode = keep;
+    grScale();
+  }
+  function grScale() { const w = grd.clientWidth, it = grd.querySelector('.gi'); if (w) grd.style.setProperty('--gs', Math.min(1, Math.max((w - 24) / 1200, (it ? it.offsetHeight : 330) / 620))); }
+  function grPaint() {
+    const c = grd.scrollTop + grd.clientHeight / 2, h = IH();
+    let best = 0, bd = 1e9;
+    grd.querySelectorAll('.gi').forEach((el, i) => {
+      const d = (el.offsetTop + el.offsetHeight / 2 - c) / h, ad = Math.abs(d);
+      if (ad < bd) { bd = ad; best = i; }
+      el.style.transform = `perspective(1400px) rotateX(${Math.max(-60, Math.min(60, -d * 24))}deg) scale(${1 - Math.min(0.3, ad * 0.14)})`;
+      el.style.opacity = String(Math.max(0.15, 1 - ad * 0.42));
+      el.classList.toggle('on', ad < 0.5);
+    });
+    grIdx = best;
+    const ch = TH[best].ch;
+    grch.querySelectorAll('[data-ch]').forEach((b) => b.setAttribute('aria-current', +b.dataset.ch === +ch));
+  }
+  const goTo = (i, smooth) => { const el = grd.children[i]; if (el) grd.scrollTo({ top: el.offsetTop - (grd.clientHeight - el.offsetHeight) / 2, behavior: smooth ? 'smooth' : 'auto' }); };
+  const disarm = () => { clearTimeout(armT); grd.querySelectorAll('.arm').forEach((x) => x.classList.remove('arm')); };
+  function arm() {
+    disarm(); if (!touched || down) return;
+    const el = grd.children[grIdx]; if (!el) return;
+    el.classList.add('arm');
+    armT = setTimeout(() => grOpen(grIdx), 850);
+  }
+  let raf = 0;
+  grd.addEventListener('scroll', () => {
+    if (!raf) raf = requestAnimationFrame(() => { raf = 0; grPaint(); });
+    disarm(); clearTimeout(settleT); settleT = setTimeout(arm, 170);
+  }, { passive: true });
+  grd.addEventListener('wheel', () => { touched = true; }, { passive: true });
+  grd.addEventListener('pointerdown', () => { touched = true; down = true; disarm(); });
+  addEventListener('pointerup', () => { if (down) { down = false; clearTimeout(settleT); settleT = setTimeout(arm, 170); } });
+  grd.addEventListener('click', (e) => {
+    const it = e.target.closest('.gi'); if (!it) return;
+    const i = +it.dataset.i;
+    if (i === grIdx) grOpen(i); else { touched = false; goTo(i, true); }
+  });
+  function chapStep(dir) {
+    const c = CHS.indexOf(TH[grIdx].ch), n = CHS[Math.max(0, Math.min(CHS.length - 1, c + dir))];
+    touched = false; disarm(); goTo(TH.findIndex((t) => t.ch === n), true);
+  }
+  grch.addEventListener('click', (e) => { const b = e.target.closest('[data-ch]'); if (!b) return; touched = false; disarm(); goTo(TH.findIndex((t) => +t.ch === +b.dataset.ch), true); });
+  addEventListener('keydown', (e) => {
+    if (!P.classList.contains('picking') || P.hidden || e.target.closest('input, textarea, select, .rl-pop')) return;
+    const k = e.key.toLowerCase();
+    if (k === ' ' || k === 'arrowdown' || k === 's') { e.preventDefault(); chapStep(e.shiftKey && k === ' ' ? -1 : 1); }
+    else if (k === 'arrowup' || k === 'z') { e.preventDefault(); chapStep(-1); }
+    else if (k === 'arrowright' || k === 'arrowleft') { e.preventDefault(); touched = false; goTo(Math.max(0, Math.min(TH.length - 1, grIdx + (k === 'arrowright' ? 1 : -1))), true); }
+    else if (k === 'enter') { e.preventDefault(); grOpen(grIdx); }
+  });
+  // on lâche : la miniature grossit, devient nette, et la vraie frise « pop » avec ses liens
+  function grOpen(i) {
+    disarm(); touched = false;
+    const el = grd.children[i]; if (!el) return;
+    thSel.value = TH[i].id;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return grShowFrise();
+    el.classList.add('pop');
+    setTimeout(() => { el.classList.remove('pop'); grShowFrise(); }, 380);
+  }
+  function grShowFrise() {
+    if (thMode !== 'learn') setThMode('learn');
+    P.classList.remove('picking');
+    drawTheme();
+    const v = document.getElementById('frview');
+    v.classList.remove('zin'); void v.offsetWidth; v.classList.add('zin');
+    P.scrollIntoView({ block: 'start' });
+  }
+  function grShow() {
+    if (thMode !== 'learn') setThMode('learn');
+    P.classList.add('picking'); lensOff();
+    grBuild(); grScale();
+    const i = Math.max(0, TH.findIndex((t) => t.id === thSel.value));
+    requestAnimationFrame(() => { goTo(i, false); grPaint(); });
+  }
+  document.getElementById('grback').addEventListener('click', grShow);
+
   let thW = 0;
-  addEventListener('resize', () => { if (!document.getElementById('p-themes').hidden && ft.clientWidth !== thW) { thW = ft.clientWidth; drawTheme(); } });
+  addEventListener('resize', () => {
+    if (P.classList.contains('picking')) { grScale(); grPaint(); return; }
+    if (!P.hidden && ft.clientWidth !== thW) { thW = ft.clientWidth; drawTheme(); }
+  });
 
   // ---------- onglets ----------
   function route() {
@@ -633,7 +844,7 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
     document.querySelectorAll('.tabs a').forEach((a) => a.setAttribute('aria-current', a.dataset.t === t));
     document.getElementById('p-mine').hidden = t !== 'mine'; document.getElementById('p-themes').hidden = t !== 'themes';
     if (t !== 'themes' && thMode !== 'learn') setThMode('learn');
-    window.HGG_SUB = null; dispatchEvent(new Event('hgg-sub')); if (t === 'mine') drawMine(); else drawTheme();
+    window.HGG_SUB = null; dispatchEvent(new Event('hgg-sub')); if (t === 'mine') drawMine(); else if (P.classList.contains('picking')) grShow(); else drawTheme();
   }
   addEventListener('hashchange', route);
   route();

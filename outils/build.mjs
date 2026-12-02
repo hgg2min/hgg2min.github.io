@@ -486,14 +486,33 @@ fs.writeFileSync(path.join(OUT, 'reviser.html'), tpl('reviser.html', { TITRE: es
       }
       return ts >= 0.55 ? top : null;
     };
-    // acteurs : « Hitler chancelier », « Keynes publie… » → l'acteur est le sujet de la case
-    const auteurs = new Set(ordered.flatMap((f) => f.lex.filter((l) => l.cat === 'auteur').flatMap((l) => (l.terme.match(/[A-ZÉ][\p{L}-]{3,}/gu) || []).map((w) => wds(w)[0]))).filter(Boolean));
+    // code couleur rigoureux, comme dans le cours : la case est verte si un acteur en est le sujet (« Keynes publie… »),
+    // violet-rose si c'est un lieu (« Pearl Harbor »), jaune si c'est un chiffre, bleue sinon (une notion, un événement)
+    const nrm = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+    const spans = (cls) => ordered.flatMap((f) => [...f.html.matchAll(new RegExp(`<span class="${cls}">([\\s\\S]*?)<\\/span>`, 'g'))].map((m) => nrm(text(m[1]))));
+    const PERS = new Set(), PLACES = new Set();
+    for (const n of spans('person').concat(ordered.flatMap((f) => f.lex.filter((l) => l.cat === 'auteur').map((l) => nrm(l.terme.replace(/\(.*$/, '')))))) {
+      const w = n.split(' ').filter(Boolean); if (!w.length) continue;
+      PERS.add(w.join(' '));
+      if (w.length > 1) { const L = w[w.length - 1]; if (L.length >= 4) PERS.add(L); if (w.length > 2) PERS.add(w.slice(-2).join(' ')); }
+    }
+    for (const n of spans('place')) if (n.length >= 3) PLACES.add(n);
+    const ACT = /^(mort|assassinat|discours|election|demission|arrivee|execution|suicide|exil) de (.+)$/;
+    const kindOf = (t) => {
+      if (/\d[\d\s\u00a0\u202f,.]*\s*(millions?|milliards?|%|morts|victimes|km|tonnes)/i.test(t)) return 'chiffre';
+      const n = nrm(t), w = n.split(' ');
+      for (let k = 3; k >= 1; k--) if (w.length >= k && PERS.has(w.slice(0, k).join(' '))) return 'auteur';
+      const m = n.match(ACT); if (m && [1, 2, 3].some((k) => PERS.has(m[2].split(' ').slice(0, k).join(' ')))) return 'auteur';
+      const head = nrm(t.split(':')[0]);
+      if (PLACES.has(n) || PLACES.has(head)) return 'echelle';
+      return 'notion';
+    };
     // pas d'article : lien vers le lexique, sur le mot le plus rare de la case que le cours emploie
     const kw = (t) => wds(t).filter((w) => df[w] && !WEAK.has(w)).sort((a, b) => df[a] - df[b])[0];
     let nl = 0, nt = 0;
     for (const th of themes) {
-      for (const e of th.events) { nt++; const m = best(e.t, e.y, th.ch); if (m) { nl++; e.u = m.f + '#' + m.a; if (!e.k && m.cat) e.k = m.cat; } else if (kw(e.t)) e.q = kw(e.t);
-        if (!e.k && auteurs.has(wds(e.t)[0])) e.k = 'auteur'; if (process.env.DBG) console.log('E', e.t, '=>', m ? ordered.find((f) => f.file === m.f).entries[m.a].titre + ' [' + m.cat + ']' : '-'); }
+      for (const e of th.events) { nt++; const m = best(e.t, e.y, th.ch); if (m) { nl++; e.u = m.f + '#' + m.a; } else if (kw(e.t)) e.q = kw(e.t);
+        if (!e.k) e.k = kindOf(e.t); if (process.env.DBG) console.log('E', e.t, '=>', m ? ordered.find((f) => f.file === m.f).entries[m.a].titre + ' [' + m.cat + ']' : '-'); }
       for (const ph of th.phases) { nt++; const m = best(ph.t, ph.a[0], th.ch, ph.b[0]); if (m) { nl++; ph.u = m.f + '#' + m.a; } else if (kw(ph.t)) ph.q = kw(ph.t); if (process.env.DBG) console.log('P', ph.t, '=>', m ? ordered.find((f) => f.file === m.f).entries[m.a].titre : '-'); }
     }
     console.log(`✓ frises thématiques : ${nl}/${nt} cases reliées à un article du cours`);

@@ -262,3 +262,12 @@ Après chaque réponse, la fiche de l'événement s'affiche en grand, en haut de
 - Liens : à la construction du site, chaque case et chaque phase est reliée à l'article du cours le plus proche (mots rares en commun, même époque). Sans article sûr, le lien ouvre le lexique sur le mot clé. Les liens sont désactivés pendant l'entraînement.
 - Loupe : jamais plus de 3 lignes de cases de chaque côté. Si une période est trop chargée, ses cases partent dans une « loupe » agrandie sous la grande frise. La zone est encadrée en pointillés jaunes sur la grande frise, avec un bouton « 🔍 loupe ↓ ».
 - Les panneaux de lancement des exercices reprennent le même papier quadrillé, avec bord encre et ombre franche.
+
+## Frises thématiques : la giga roulette, 2 lignes, loupe géante
+
+- Choix de la frise : une grande roulette verticale. Chaque frise y apparaît en miniature, floue et assombrie, sous son nom en lettres pochoir. On tourne (molette, doigt, glisser) et on lâche : après un court délai (barre jaune), la miniature grossit et la vraie frise s'ouvre avec ses liens. Un clic sur la frise du milieu ou Entrée l'ouvre tout de suite. « ← Toutes les frises » ramène à la roulette.
+- Barre des chapitres à gauche (en haut sur téléphone), cliquable. Clavier : Espace, ↓ ou S = chapitre suivant ; Maj+Espace, ↑ ou Z = chapitre précédent ; ← → = frise voisine.
+- Au plus 2 lignes de cases de chaque côté de l'axe ; au-delà, la période part dans une loupe.
+- Le nom d'une phase trop étroite passe sur 2 ou 3 lignes, ou à la verticale. Seule la ligne de phases concernée grandit pour qu'il tienne en entier.
+- Code couleur strict, calculé à partir des mots surlignés dans le cours : vert si un acteur est le sujet de la case (« Keynes publie… », « Mort de Staline »), violet-rose si la case est un lieu (« Pearl Harbor »), jaune si c'est un chiffre, bleu sinon. On peut forcer la couleur avec `k` dans `frises-themes.json`.
+- Loupe géante : à la souris, le survol d'une zone chargée (cadre jaune) fait apparaître une grande loupe qui montre la zone agrandie. Un clic descend jusqu'à la frise zoomée.
