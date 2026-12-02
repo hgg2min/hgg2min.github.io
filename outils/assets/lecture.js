@@ -167,6 +167,24 @@
   });
   window.addEventListener('hgg-sync', function () { buttons.forEach(function (x) { x.mark(); }); });   // choix reçus d'un autre appareil
 
+  // ---------- articles lus (page Progression) : un article affiché au moins 3 secondes est noté comme lu ----------
+  if (window.IntersectionObserver && PC.file) {
+    var timers = {};
+    var io = new IntersectionObserver(function (list) {
+      list.forEach(function (en) {
+        var id = en.target.id;
+        if (en.isIntersecting) timers[id] = setTimeout(function () {
+          var r = {}; try { r = JSON.parse(localStorage.getItem('hgg-read')) || {}; } catch (e) {}
+          var k = PC.file + '#' + id;
+          if (!r[k]) { r[k] = Date.now(); try { localStorage.setItem('hgg-read', JSON.stringify(r)); } catch (e) {} }
+          io.unobserve(en.target);
+        }, 3000);
+        else clearTimeout(timers[id]);
+      });
+    }, { threshold: 0.35 });
+    document.querySelectorAll('.entry[id]').forEach(function (e) { io.observe(e); });
+  }
+
   // ---------- barre du haut ----------
   // couleur de chaque lien : celle de sa partie, ou celle du code couleur pour le lexique et l'index
   var PART = { 'grp-I': '#1E7A4C', 'grp-II': '#1C5FA8', 'grp-III': '#B3372C', 'grp-IV': '#7A4C9C', 'grp-V': '#0F7A82', 'grp-VI': '#C2410C', 'grp-VII': '#9C7A1E', 'grp-idx': '#6B6456' };

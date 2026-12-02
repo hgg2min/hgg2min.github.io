@@ -190,6 +190,7 @@ const NAV_DATA = {
     { href: 'revision.html', t: 'Flashcards', i: 'target' },
     { href: 'exercices.html', t: 'Exercices (page blanche, défi du jour)', i: 'pen' },
     { href: 'placer.html', t: 'Placer (frise et carte)', i: 'globe' },
+    { href: 'progression.html', t: 'Ma progression', i: 'chart' },
     { href: 'carte-mentale.html', t: 'Cartes mentales', i: 'map' },
   ],
   outils: [{ href: 'verification.html', t: 'Vérification des fiches', i: 'check' }],
@@ -403,6 +404,26 @@ fs.writeFileSync(path.join(OUT, 'revision.html'), tpl('revision.html', {
 
 // Outils de révision : page de choix
 fs.writeFileSync(path.join(OUT, 'reviser.html'), tpl('reviser.html', { TITRE: esc(site.titre) }));
+
+// Progression : pour chaque article des fiches, lu / travaillé / maîtrisé (calculé dans le navigateur à partir des outils)
+{
+  const P = JSON.parse(fs.readFileSync(path.join(ROOT, 'placer.json'), 'utf8'));
+  const fileOf = (c) => (ordered.find((f) => f.file.startsWith(c)) || {}).file;
+  const placerLinks = [];
+  for (const [list, pre] of [[P.frise, 'f:'], [P.points, 'p:'], [P.organisations, 'o:']]) for (const x of list) {
+    if (!x.a || x.a === '-') continue;
+    const [c, id] = x.a.includes('#') ? x.a.split('#') : [x.c, x.a];
+    const f = fileOf(c); if (f) placerLinks.push({ k: pre + x.t, f, a: id });
+  }
+  fs.writeFileSync(path.join(OUT, 'progression.html'), tpl('progression.html', {
+    TITRE: esc(site.titre),
+    DATA: JSON.stringify({
+      fiches: ordered.map((f) => ({ file: f.file, t: f.court, n: f.ch, m: f.mod, entries: Object.entries(f.entries).map(([a, e]) => ({ a, t: e.titre })) })),
+      cards: ordered.flatMap((f) => f.ess.filter((g) => FLASH.includes(g.k)).flatMap((g) => g.items.map((it, i) => ({ id: `${f.file}#${g.k}#${i}`, f: f.file, a: it.id })))),
+      placer: placerLinks,
+    }).replace(/</g, '\\u003c'),
+  }));
+}
 
 // Exercices : page blanche (une carte du cours = un sujet) et défi du jour (QCM tirés des flashcards)
 // Pour chaque carte : son titre, sa partie, tout son texte et ses éléments repérés dans la fiche (dates, acteurs, lieux, chiffres, notions).

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Ma progression — {{TITRE}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+:root{--l1:#D6E3F3;--l2:#5A8FD0;--l3:#1C5FA8}
+[data-theme=dark]{--l1:#2F5A8C;--l2:#4C86CF;--l3:#8DB6E8}
+.lhead{padding-block:clamp(22px,3vw,38px) 18px;border-bottom:1px solid var(--line)}
+.lhead h1{font-size:clamp(32px,4vw,46px)}
+.lhead p{color:var(--sub);margin:8px 0 0;max-width:48em}
+main{padding-block:22px 48px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:18px}
+.tile{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px}
+.tile b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile span{font-size:13px;color:var(--sub)}
+.box{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px 18px;margin-bottom:16px}
+.box h2{font-size:20px;margin:0 0 4px}
+.box .cap{font-size:13.5px;color:var(--sub);margin:0 0 12px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin:8px 0 2px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend i.l0{background:var(--empty)}
+.ch{padding:10px 0;border-top:1px solid var(--line)}
+.ch:first-of-type{border-top:0}
+.ch summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto;gap:6px 14px;align-items:center}
+.ch summary::-webkit-details-marker{display:none}
+.ch summary b{font-size:15px}
+.ch summary small{display:block;font-size:12.5px;color:var(--sub);font-weight:500}
+.stack{display:flex;gap:2px;height:14px;border-radius:7px;overflow:hidden;background:var(--empty)}
+.stack span{display:block}
+.pct{font:700 14px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;min-width:4.5em;text-align:right}
+.items{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.items a{display:inline-flex;align-items:center;gap:6px;font-size:13px;text-decoration:none;color:var(--ink);padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+.items a i{width:9px;height:9px;border-radius:50%;flex:none}
+.prio{list-style:none;margin:0;padding:0}
+.prio li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.prio li span{color:var(--sub);font-size:13px;white-space:nowrap}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+@media(max-width:700px){.ch summary{grid-template-columns:minmax(0,1fr) auto}.ch summary .stack{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html">L'HGG <span>en un peu plus de 2 min</span></a>
+  </div>
+</header>
+
+<div class="lhead"><div class="wrap">
+  <h1>Ma progression</h1>
+  <p>Chaque article des fiches passe par trois niveaux : <b>lu</b> (affiché au moins 3 secondes en lisant la fiche), <b>travaillé</b> (vu en flashcard, page blanche, question courte ou Placer) et <b>maîtrisé</b> (flashcard espacée d'au moins 21 jours, note d'au moins 14/20 à l'écrit, ou réussite répétée dans Placer).</p>
+</div></div>
+
+<main class="wrap" id="main"></main>
+
+<script id="data" type="application/json">{{DATA}}</script>
+<script>
+{
+  const DATA = JSON.parse(document.getElementById('data').textContent);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+  const LV = ['Pas encore vu', 'Lu', 'Travaillé', 'Maîtrisé'];
+  const COL = ['var(--empty)', 'var(--l1)', 'var(--l2)', 'var(--l3)'];
+
+  function compute() {
+    const read = load('hgg-read', {}), srs = load('hgg-srs', {}), pb = load('hgg-pb', {}), psrs = load('hgg-placer-srs', {});
+    // signaux par article (fichier#ancre)
+    const sig = {};
+    const add = (k, worked, mastered, why) => { const s = sig[k] = sig[k] || { w: 0, m: 0, why: [] }; if (worked) s.w = 1; if (mastered) s.m = 1; if (why) s.why.push(why); };
+    for (const c of DATA.cards) { const s = srs[c.id]; if (s && s.s && s.s !== 'new') add(c.f + '#' + c.a, 1, s.s === 'review' && s.ivl >= 21, s.s === 'review' ? `flashcard ${s.ivl} j` : 'flashcard en cours'); }
+    for (const [k, r] of Object.entries(pb)) add(k, 1, r.best >= 14, `écrit ${String(r.best).replace('.', ',')}/20`);
+    for (const x of DATA.placer) { const s = psrs[x.k]; if (s) add(x.f + '#' + x.a, 1, s.ivl >= 10, s.ivl <= 1 ? 'Placer : raté' : `Placer ${s.ivl} j`); }
+    return DATA.fiches.map((f) => ({ f, items: f.entries.map((e) => {
+      const k = f.file + '#' + e.a, s = sig[k];
+      return { ...e, k, lv: s && s.m ? 3 : s && s.w ? 2 : read[k] ? 1 : 0, why: s ? s.why : [] };
+    }) }));
+  }
+
+  function draw() {
+    const chs = compute(), all = chs.flatMap((c) => c.items), n = all.length;
+    const cnt = [0, 0, 0, 0]; all.forEach((x) => cnt[x.lv]++);
+    const seen = cnt[1] + cnt[2] + cnt[3], worked = cnt[2] + cnt[3], pct = (a, b) => (b ? Math.round(a / b * 100) : 0);
+    const prio = all.filter((x) => x.lv === 2).slice(0, 12);
+    document.getElementById('main').innerHTML =
+      `<div class="tiles">
+        <div class="tile"><b>${seen} / ${n}</b><span>articles lus au moins une fois</span></div>
+        <div class="tile"><b>${worked}</b><span>articles travaillés en exercice</span></div>
+        <div class="tile"><b>${cnt[3]}</b><span>articles maîtrisés</span></div>
+        <div class="tile"><b>${pct(cnt[3], n)} %</b><span>du programme maîtrisé</span></div>
+      </div>` +
+      `<div class="box"><h2>Par chapitre</h2><p class="cap">Clique sur un chapitre pour voir l'état de chaque article et l'ouvrir.</p>` +
+      chs.map((c) => {
+        const k = [0, 0, 0, 0]; c.items.forEach((x) => k[x.lv]++);
+        const N = c.items.length;
+        return `<details class="ch"><summary><span><b>${c.f.n}. ${esc(c.f.t)}</b><small>${k[1] + k[2] + k[3]} lus · ${k[2] + k[3]} travaillés · ${k[3]} maîtrisés sur ${N}</small></span>` +
+          `<span class="stack" role="img" aria-label="${pct(k[3], N)} % maîtrisés">${[3, 2, 1].map((l) => k[l] ? `<span style="flex:${k[l]};background:${COL[l]}" title="${LV[l]} : ${k[l]}"></span>` : '').join('')}${k[0] ? `<span style="flex:${k[0]};background:transparent"></span>` : ''}</span>` +
+          `<span class="pct">${pct(k[3], N)} %</span></summary>` +
+          `<div class="items">${[...c.items].sort((a, b) => b.lv - a.lv).map((x) => `<a href="cours/${encodeURIComponent(c.f.file)}#${encodeURIComponent(x.a)}" title="${LV[x.lv]}${x.why.length ? ' · ' + esc(x.why.join(', ')) : ''}"><i style="background:${COL[x.lv]};${x.lv ? '' : 'border:1px solid var(--line)'}"></i>${esc(x.t)}</a>`).join('')}</div></details>`;
+      }).join('') +
+      `<div class="legend">${[3, 2, 1, 0].map((l) => `<span><i class="${l ? '' : 'l0'}" style="${l ? 'background:' + COL[l] : ''}"></i>${LV[l]}</span>`).join('')}</div></div>` +
+      `<div class="box"><h2>À travailler en priorité</h2><p class="cap">Articles déjà travaillés mais pas encore maîtrisés.</p>` +
+      (prio.length ? `<ol class="prio">${prio.map((x) => { const f = chs.find((c) => c.items.includes(x)).f; return `<li><a href="cours/${encodeURIComponent(f.file)}#${encodeURIComponent(x.a)}">${esc(x.t)}</a><span>${f.n}. ${esc(f.t)} · ${esc(x.why.join(', '))}</span></li>`; }).join('')}</ol>`
+        : '<p>Rien pour l\'instant : lance un exercice pour que tes points faibles apparaissent ici.</p>') +
+      `<div class="tools"><a class="btn" href="revision.html">◎ Flashcards</a><a class="btn" href="exercices.html">✎ Page blanche</a><a class="btn" href="placer.html">🌍 Placer</a><a class="btn" href="revision.html#stats">Statistiques des flashcards</a></div></div>`;
+  }
+  draw();
+  addEventListener('hgg-sync', draw);
+}
+</script>
+</body>
+</html>
