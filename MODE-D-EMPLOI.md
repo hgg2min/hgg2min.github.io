@@ -80,7 +80,7 @@ Pour corriger ou compléter l'une de ces fiches (par exemple avec tes notes manu
 - Plusieurs cartes possibles ; elles sont enregistrées dans ton navigateur et suivent ton compte si tu es connecté.
 - **Cartes du cours toutes faites** : dans la liste des cartes, groupe « Cartes du cours ». Chaque carte suit le plan du chapitre (parties → sous-parties → 2 ou 3 articles clés). Une fois ouverte, elle t'appartient : tu peux tout déplacer, compléter, supprimer. Le bouton ↗ d'un article ouvre la fiche au bon endroit.
 - **Suggestions** : quand la recherche est vide, la colonne de gauche propose les éléments du cours liés au sujet de la carte (ou à la bulle sélectionnée) : même article, même partie du cours, mots du sujet. Un clic ajoute l'élément et le relie à la bulle sélectionnée ; « + 5 premières » en ajoute cinq d'un coup.
-- Déplacement des bulles revu : fluide à la souris et au doigt, défilement automatique au bord de l'écran, plus de bulles qui « sautent » pendant la synchronisation.
+- Déplacement des bulles revu : les bulles sont déplacées par la carte graphique (une image par rafraîchissement d'écran), la carte n'est plus reconstruite à chaque clic, défilement automatique au bord de l'écran.
 
 ## Exercices
 Page **Exercices** (icône crayon dans la barre du haut) :
@@ -100,6 +100,13 @@ Page **Khôlles & annales** (Outils de révision) :
 Page **Frises chronologiques** (Outils de révision) :
 - **Frises du cours** : une frise par chapitre (ou tout le programme), construite à partir des fiches et de Placer. Les périodes sont en barres, les événements en repères. Molette ou boutons − / + pour zoomer, glisser pour se déplacer, clic sur un élément pour ouvrir sa carte, 🖨 pour imprimer.
 - **Mes frises** : crée tes frises, ajoute des événements (« 1956 », « 10/1956 » ou « 29/10/1956 ») et des périodes (avec une date de fin), choisis la couleur, ou importe un élément du cours par la recherche.
+
+## Navigation dans les frises et les cartes
+Partout (frises, cartes mentales, frise et carte de Placer), la navigation est celle d'un PDF sur Mac : sur le pavé tactile, glisser à deux doigts pour se déplacer et pincer pour zoomer ; à la souris, glisser et ctrl + molette ; au téléphone, glisser et pincer. Sur une frise, un geste vertical fait défiler la page normalement.
+Les **frises du cours** se font chapitre par chapitre, avec un **niveau de détail** : L'essentiel, puis + Repères importants, puis + Compléments (bouton « + Ajouter … éléments moins essentiels »).
+
+## Titres des pages
+Les pages d'outils ont un titre compact ; l'ampoule 💡 à côté explique à quoi sert la page.
 
 ## Ma progression
 Page **Ma progression** : chaque article des fiches est **lu** (resté au moins 3 secondes à l'écran en lisant la fiche), **travaillé** (vu en flashcard, page blanche, question ou Placer) ou **maîtrisé** (flashcard espacée d'au moins 21 jours, au moins 14/20 à l'écrit, ou réussite répétée dans Placer). Barres par chapitre, détail article par article, et liste « À travailler en priorité ».

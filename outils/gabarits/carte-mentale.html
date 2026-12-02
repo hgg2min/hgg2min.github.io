@@ -15,7 +15,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
 /* panneau de recherche */
 .side{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line);background:var(--bg2)}
 .side .hd{padding:14px 14px 8px}
-.side h1{font-size:23px;margin:0}
+.side h1{font-size:19px;margin:0}
 .ttl{display:flex;align-items:center;gap:10px;margin:0 0 10px}
 .side input{width:100%;font:16px Inter,system-ui,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 .side input:focus{outline:none;border-color:var(--ink)}
@@ -57,9 +57,10 @@ body{display:flex;flex-direction:column;overflow:hidden}
 .board line{stroke:var(--sub);stroke-width:2.5;pointer-events:stroke;cursor:pointer}
 .board line.hit{stroke:transparent;stroke-width:18}
 .board line.sel{stroke:#B3372C;stroke-width:4}
-.node{position:absolute;max-width:240px;min-width:110px;padding:9px 12px 10px;border-radius:11px;background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--c,#8A8371);
+.node{position:absolute;left:0;top:0;contain:layout style;max-width:240px;min-width:110px;padding:9px 12px 10px;border-radius:11px;background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--c,#8A8371);
   box-shadow:0 3px 10px rgba(0,0,0,.08);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;font-size:14px;line-height:1.35}
-.node.dragging{cursor:grabbing;box-shadow:0 10px 24px rgba(0,0,0,.18);z-index:5;will-change:left,top}
+.node.dragging{cursor:grabbing;box-shadow:0 10px 24px rgba(0,0,0,.18);z-index:5;will-change:transform}
+.board.moving line.hit{display:none}
 .node.lvl1{background:color-mix(in srgb,var(--c) 13%,var(--card));border-color:color-mix(in srgb,var(--c) 45%,var(--line));font-size:15.5px;max-width:260px}
 .node.lvl3{font-size:13.5px}
 .nact .go{background:#1E7A4C;text-decoration:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;color:#fff;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
@@ -305,23 +306,30 @@ body{display:flex;flex-direction:column;overflow:hidden}
   }
 
   // ---------- dessin ----------
+  // les bulles sont placées par « transform » (calculé par la carte graphique, sans recalcul de la page)
+  const place = (el, n) => { el.style.transform = `translate3d(${n.x}px,${n.y}px,0)`; };
+  // dessin incrémental : on ne recrée une bulle que si son contenu a changé (plus de carte entièrement reconstruite à chaque clic)
+  const els = new Map();
   function render() {
-    const m = map();
-    board.querySelectorAll('.node,.empty').forEach((n) => n.remove());
+    const m = map(), keep = new Set();
+    board.querySelectorAll('.empty').forEach((n) => n.remove());
     for (const n of m.nodes) {
-      const el = document.createElement('div');
-      el.className = 'node' + (n.center ? ' center' : '') + (n.free ? ' free' : '') + (n.lvl ? ' lvl' + n.lvl : '') + (sel && sel.type === 'node' && sel.id === n.id ? ' sel' : '') + (from === n.id ? ' from' : '');
-      el.dataset.id = n.id;
-      el.style.left = n.x + 'px';
-      el.style.top = n.y + 'px';
-      if (n.col || n.c) el.style.setProperty('--c', n.col || COLORS[n.c]);
+      keep.add(n.id);
+      let el = els.get(n.id);
       const kind = n.center ? 'Sujet' : n.free ? 'Note' : n.k || KINDS[n.c];
       const editable = n.center || n.free || n.lvl;
       const href = n.a ? 'cours/' + n.a.split('#').map(encodeURIComponent).join('#') : '';
-      el.innerHTML = `<span class="k">${esc(kind)}</span><div class="t">${esc(n.t)}</div>${n.d ? `<div class="d">${esc(n.d)}</div>` : ''}` +
+      const html = `<span class="k">${esc(kind)}</span><div class="t">${esc(n.t)}</div>${n.d ? `<div class="d">${esc(n.d)}</div>` : ''}` +
         `<div class="nact">${href ? `<a class="go" href="${href}" title="Ouvrir l'article dans la fiche" aria-label="Ouvrir l'article dans la fiche">↗</a>` : ''}${editable ? '<button class="ed" type="button" title="Modifier le texte" aria-label="Modifier le texte">✎</button>' : ''}${n.center ? '' : '<button class="rm" type="button" title="Supprimer la bulle" aria-label="Supprimer la bulle">×</button>'}</div>`;
-      board.appendChild(el);
+      if (!el || !el.isConnected) { el = document.createElement('div'); el.dataset.id = n.id; board.appendChild(el); els.set(n.id, el); el._h = ''; }
+      const cls = 'node' + (n.center ? ' center' : '') + (n.free ? ' free' : '') + (n.lvl ? ' lvl' + n.lvl : '') + (sel && sel.type === 'node' && sel.id === n.id ? ' sel' : '') + (from === n.id ? ' from' : '');
+      if (el.className !== cls) el.className = cls;
+      if (el._h !== html) { el.innerHTML = html; el._h = html; }
+      const col = n.col || (n.c ? COLORS[n.c] : '');
+      if (el._c !== col) { col ? el.style.setProperty('--c', col) : el.style.removeProperty('--c'); el._c = col; }
+      place(el, n);
     }
+    for (const [id, el] of els) if (!keep.has(id)) { el.remove(); els.delete(id); }
     if (m.nodes.length < 2) {
       const c = m.nodes[0];
       board.insertAdjacentHTML('beforeend', `<p class="empty" style="left:${c.x - 60}px;top:${c.y + 90}px">Cherche des éléments à gauche et clique dessus : ils se placent autour du sujet. Relie-les ensuite avec « Relier ».</p>`);
@@ -330,8 +338,14 @@ body{display:flex;flex-direction:column;overflow:hidden}
     fillMaps();
   }
   function mid(id) {
-    const el = board.querySelector(`.node[data-id="${id}"]`);
-    return el ? [el.offsetLeft + el.offsetWidth / 2, el.offsetTop + el.offsetHeight / 2] : null;
+    const el = els.get(id), n = el && map().nodes.find((v) => v.id === id);
+    return n ? [n.x + el.offsetWidth / 2, n.y + el.offsetHeight / 2] : null;
+  }
+  // cadre des bulles (pour « recentrer » et l'impression)
+  function bbox(pad) {
+    const ns = map().nodes.filter((n) => els.has(n.id));
+    return [Math.min(...ns.map((n) => n.x)) - pad, Math.min(...ns.map((n) => n.y)) - pad,
+      Math.max(...ns.map((n) => n.x + els.get(n.id).offsetWidth)) + pad, Math.max(...ns.map((n) => n.y + els.get(n.id).offsetHeight)) + pad];
   }
   function drawLinks() {
     svg.innerHTML = map().links.map(([a, b], i) => {
@@ -382,9 +396,13 @@ body{display:flex;flex-direction:column;overflow:hidden}
     if (e.target.closest('.nact a')) return;   // lien « ouvrir l'article »
     e.preventDefault();
     const n = map().nodes.find((v) => v.id === id), [px, py] = point(e);
-    drag = { id, el, n, dx: px - n.x, dy: py - n.y, w: el.offsetWidth, h: el.offsetHeight, sx: e.clientX, sy: e.clientY, cx: e.clientX, cy: e.clientY, moved: false, raf: 0, pid: e.pointerId };
+    drag = { id, el, n, x0: n.x, y0: n.y, sl: wrap.scrollLeft, st: wrap.scrollTop, w: el.offsetWidth, h: el.offsetHeight, sx: e.clientX, sy: e.clientY, cx: e.clientX, cy: e.clientY, moved: false, raf: 0, pid: e.pointerId, newSel: false };
     try { el.setPointerCapture(e.pointerId); } catch (err) {}
-    if (!(sel && sel.id === id)) { sel = { type: 'node', id }; board.querySelectorAll('.node.sel').forEach((o) => o.classList.remove('sel')); el.classList.add('sel'); drawLinks(); search(); }
+    if (!(sel && sel.id === id)) {
+      sel = { type: 'node', id }; board.querySelectorAll('.node.sel').forEach((o) => o.classList.remove('sel')); el.classList.add('sel');
+      svg.querySelectorAll('line.sel').forEach((l) => l.classList.remove('sel'));
+      drag.newSel = true;   // les suggestions seront mises à jour au relâchement, pas pendant le geste
+    }
   });
   // une image par rafraîchissement d'écran, et défilement automatique quand la bulle approche du bord
   function dragFrame() {
@@ -393,11 +411,11 @@ body{display:flex;flex-direction:column;overflow:hidden}
     const r = wrap.getBoundingClientRect(), E = 48;
     const vx = drag.cx < r.left + E ? -1 : drag.cx > r.right - E ? 1 : 0, vy = drag.cy < r.top + E ? -1 : drag.cy > r.bottom - E ? 1 : 0;
     if (vx || vy) { wrap.scrollLeft += vx * 14; wrap.scrollTop += vy * 14; }
-    const b = board.getBoundingClientRect(), n = drag.n;
-    n.x = Math.round(Math.max(0, Math.min(W - drag.w, (drag.cx - b.left) / zoom - drag.dx)));
-    n.y = Math.round(Math.max(0, Math.min(H - drag.h, (drag.cy - b.top) / zoom - drag.dy)));
-    drag.el.style.left = n.x + 'px';
-    drag.el.style.top = n.y + 'px';
+    // position = départ + déplacement du pointeur + défilement, sans aucune mesure de la page
+    const n = drag.n;
+    n.x = Math.round(Math.max(0, Math.min(W - drag.w, drag.x0 + (drag.cx - drag.sx + wrap.scrollLeft - drag.sl) / zoom)));
+    n.y = Math.round(Math.max(0, Math.min(H - drag.h, drag.y0 + (drag.cy - drag.sy + wrap.scrollTop - drag.st) / zoom)));
+    place(drag.el, n);
     moveLinks(drag.id, n.x + drag.w / 2, n.y + drag.h / 2);
     if (vx || vy) drag.raf = requestAnimationFrame(dragFrame);   // on continue de défiler tant que le doigt reste au bord
   }
@@ -414,7 +432,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
     drag.cx = e.clientX; drag.cy = e.clientY;
     if (!drag.moved) {
       if (Math.abs(e.clientX - drag.sx) + Math.abs(e.clientY - drag.sy) < 4) return;   // simple clic : pas de déplacement
-      snapshot(); drag.moved = true; drag.el.classList.add('dragging');
+      snapshot(); drag.moved = true; drag.el.classList.add('dragging'); board.classList.add('moving');
     }
     if (!drag.raf) drag.raf = requestAnimationFrame(dragFrame);
   });
@@ -422,8 +440,9 @@ body{display:flex;flex-direction:column;overflow:hidden}
     if (pan) { wrap.classList.remove('panning'); if (!pan.moved) { sel = from = null; render(); search(); say(linking ? 'Mode « Relier » : choisis la <b>première bulle</b>.' : ''); } pan = null; }
     if (drag) {
       if (drag.raf) cancelAnimationFrame(drag.raf);
-      drag.el.classList.remove('dragging');
+      drag.el.classList.remove('dragging'); board.classList.remove('moving');
       if (drag.moved) { drawLinks(); persist(); } else say();
+      if (drag.newSel) setTimeout(search, 0);
       drag = null;
     }
     if (pendingSync) { pendingSync = false; applySync(); }
@@ -597,9 +616,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
   }
   // cadre toute la carte à l'écran
   function fit() {
-    const els = [...board.querySelectorAll('.node')];
-    const x0 = Math.min(...els.map((e) => e.offsetLeft)) - 40, y0 = Math.min(...els.map((e) => e.offsetTop)) - 40;
-    const x1 = Math.max(...els.map((e) => e.offsetLeft + e.offsetWidth)) + 40, y1 = Math.max(...els.map((e) => e.offsetTop + e.offsetHeight)) + 40;
+    const [x0, y0, x1, y1] = bbox(40);
     setZoom(Math.min(1, wrap.clientWidth / (x1 - x0), wrap.clientHeight / (y1 - y0)));
     wrap.scrollLeft = ((x0 + x1) / 2) * zoom - wrap.clientWidth / 2;
     wrap.scrollTop = ((y0 + y1) / 2) * zoom - wrap.clientHeight / 2;
@@ -628,9 +645,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
   // ---------- impression : la carte est recadrée et agrandie pour remplir la page ----------
   let saved = null;
   function fitForPrint() {
-    const els = [...board.querySelectorAll('.node')];
-    const x0 = Math.min(...els.map((e) => e.offsetLeft)) - 20, y0 = Math.min(...els.map((e) => e.offsetTop)) - 20;
-    const x1 = Math.max(...els.map((e) => e.offsetLeft + e.offsetWidth)) + 20, y1 = Math.max(...els.map((e) => e.offsetTop + e.offsetHeight)) + 20;
+    const [x0, y0, x1, y1] = bbox(20);
     const s = Math.min(1040 / (x1 - x0), 700 / (y1 - y0), 1.6);
     board.style.setProperty('--print', `translate(${-x0 * s}px, ${-y0 * s}px) scale(${s})`);
   }

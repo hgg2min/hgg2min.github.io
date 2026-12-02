@@ -115,3 +115,20 @@ footer a{color:var(--sub)}
 /* petit téléphone : raccourcis, titre et réglages tiennent sur une ligne */
 @media(max-width:480px){.top .wrap{gap:4px 5px;padding-left:6px;padding-right:6px}.top .logo{font-size:13px}.top .hgg-nav{margin-right:2px;padding-right:4px}.top .hgg-nav a,.top .hgg-nav button{width:29px}
   .top .wrap{position:relative;padding-right:38px}.top .wrap>.hgg-set{position:absolute;right:4px;top:11px}}
+/* en-tête des pages d'outils : titre compact + ampoule qui explique la fonctionnalité */
+.lhead{padding-block:12px 0;border-bottom:1px solid var(--line)}
+.lhead>.wrap{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;position:relative}
+.lhead h1{font-size:21px;line-height:1.25;margin:0;padding-block:4px}
+.lhead>.wrap>p{display:none}
+.lhead>.wrap>.tabs{margin-left:auto}
+.lhead>.wrap:not(:has(.tabs)){padding-bottom:12px}
+@media(max-width:700px){.lhead>.wrap>.tabs{margin-left:0;flex-basis:100%}}
+.hgg-bulb{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-size:15px;line-height:1;cursor:pointer;padding:0}
+.hgg-bulb:hover,.hgg-bulb[aria-expanded=true]{border-color:#E0B21F;background:color-mix(in srgb,#E0B21F 16%,var(--card))}
+.hgg-tip{position:absolute;z-index:30;max-width:min(520px,calc(100vw - 32px));padding:12px 14px 12px 40px;border-radius:12px;border:1px solid color-mix(in srgb,#E0B21F 55%,var(--line));background:var(--card);color:var(--ink);box-shadow:0 12px 32px rgba(0,0,0,.16);font-size:14.5px;line-height:1.5}
+.hgg-tip::before{content:"💡";position:absolute;left:13px;top:11px;font-size:16px}
+.hgg-tip p{margin:0 0 6px;display:block!important;color:var(--ink)!important;max-width:none!important}
+.hgg-tip p:last-child{margin:0}
+.hgg-tip[hidden]{display:none}
+@media print{.hgg-bulb,.hgg-tip{display:none!important}}
+.lhead>.wrap>.tools{flex-basis:100%;margin-top:8px}

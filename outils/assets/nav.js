@@ -140,7 +140,33 @@
   function open() { drawer.classList.add('on'); veil.classList.add('on'); burger.setAttribute('aria-expanded', 'true'); drawer.querySelector('.x').focus(); }
   function close() { drawer.classList.remove('on'); veil.classList.remove('on'); burger.setAttribute('aria-expanded', 'false'); }
 
+  // Ampoule à côté du titre : le texte explicatif de la page n'est plus affiché en gros, il s'ouvre au clic
+  function bulbs() {
+    [['.lhead > .wrap', ':scope > h1', ':scope > p'], ['.side .hd', 'h1', '.help']].forEach(function (r) {
+      var box = document.querySelector(r[0]); if (!box) return;
+      var h1 = box.querySelector(r[1]), ps = box.querySelectorAll(r[2]);
+      if (!h1 || !ps.length || box.querySelector('.hgg-bulb')) return;
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'hgg-bulb'; b.textContent = '💡';
+      b.title = 'À quoi sert cette page ?'; b.setAttribute('aria-label', 'À quoi sert cette page ?'); b.setAttribute('aria-expanded', 'false');
+      var tip = document.createElement('div');
+      tip.className = 'hgg-tip'; tip.hidden = true; tip.setAttribute('role', 'note');
+      Array.prototype.forEach.call(ps, function (p) { var c = document.createElement('p'); c.innerHTML = p.innerHTML; tip.appendChild(c); p.hidden = true; p.style.display = 'none'; });
+      h1.insertAdjacentElement('afterend', b);
+      document.body.appendChild(tip);
+      var show = function (on) {
+        tip.hidden = !on; b.setAttribute('aria-expanded', on ? 'true' : 'false');
+        if (on) { var r2 = b.getBoundingClientRect(); tip.style.top = (r2.bottom + window.scrollY + 8) + 'px'; tip.style.left = Math.max(16, Math.min(r2.left + window.scrollX - 10, document.documentElement.clientWidth - tip.offsetWidth - 16)) + 'px'; }
+      };
+      b.addEventListener('click', function (e) { e.stopPropagation(); show(tip.hidden); });
+      document.addEventListener('click', function (e) { if (!tip.hidden && !tip.contains(e.target)) show(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') show(false); });
+      window.addEventListener('resize', function () { if (!tip.hidden) show(true); });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    bulbs();
     var host = document.querySelector('.topbar') || document.querySelector('.top .wrap');
     var inRev = (NAV.revision || []).some(function (p) { return p.href === HERE; });
     if (!host) return;
