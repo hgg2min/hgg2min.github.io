@@ -207,6 +207,7 @@ const NAV_DATA = {
     { href: 'exercices.html', t: 'Exercices (page blanche, défi du jour)', i: 'pen' },
     { href: 'placer.html', t: 'Placer (frise et carte)', i: 'globe' },
     { href: 'frises.html', t: 'Frises chronologiques', i: 'timeline' },
+    { href: 'kholles.html', t: 'Khôlles & annales', i: 'mic' },
     { href: 'progression.html', t: 'Ma progression', i: 'chart' },
     { href: 'carte-mentale.html', t: 'Cartes mentales', i: 'map' },
   ],
@@ -451,6 +452,20 @@ fs.writeFileSync(path.join(OUT, 'reviser.html'), tpl('reviser.html', { TITRE: es
   fs.writeFileSync(path.join(OUT, 'frises.html'), tpl('frises.html', {
     TITRE: esc(site.titre),
     DATA: JSON.stringify({ fiches: ordered.map((f) => ({ file: f.file, t: f.court, n: f.ch })), items }).replace(/</g, '\\u003c'),
+  }));
+}
+
+// Khôlles et annales : banque de sujets d'entraînement (kholles.json) + articles du cours pour les « éléments attendus »
+{
+  const K = JSON.parse(fs.readFileSync(path.join(ROOT, 'kholles.json'), 'utf8'));
+  const fileOf = (c) => (ordered.find((f) => f.file.startsWith(c)) || {}).file;
+  fs.writeFileSync(path.join(OUT, 'kholles.html'), tpl('kholles.html', {
+    TITRE: esc(site.titre),
+    DATA: JSON.stringify({
+      fiches: ordered.map((f) => ({ file: f.file, t: f.court, n: f.ch })),
+      sujets: K.sujets.map((s) => ({ f: fileOf(s.c), t: s.t, w: s.w || '' })).filter((s) => s.f),
+      entries: ordered.flatMap((f) => Object.entries(f.entries).map(([a, e]) => ({ f: f.file, a, t: e.titre, p: e.point }))),
+    }).replace(/</g, '\\u003c'),
   }));
 }
 

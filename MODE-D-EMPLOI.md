@@ -67,6 +67,7 @@ Pour corriger ou compléter l'une de ces fiches (par exemple avec tes notes manu
 - **Cible ◎** à côté du titre de chaque carte et encadré : un appui l'ajoute à **ton** essentiel (ou retire un élément de la sélection). Tes ajouts apparaissent dans « Mes ajouts » sur la page L'essentiel et dans les flashcards.
 - **Écran d'entrée** : à la première visite (une fois par session), on fait glisser le curseur (ou on maintient la barre espace) pour que l'avion tire sur la cible et ouvre le site.
 - **Flashcards** (bouton sur l'accueil, ou ◎ dans la barre) : répétition espacée d'Anki (espace = retourner ; ← Q à revoir, ↓ S difficile, → D correct, ↑ Z facile ; 20 nouvelles cartes par jour).
+- Onglet **Statistiques** des flashcards : cartes vues aujourd'hui, minutes, série de jours, taux de réussite sur 30 jours, graphique des 30 derniers jours, état des cartes (nouvelles → maîtrisées), prévision des 14 prochains jours et tableau par chapitre.
 
 ## Synchronisation entre appareils (Firebase)
 
@@ -77,12 +78,34 @@ Pour corriger ou compléter l'une de ces fiches (par exemple avec tes notes manu
 
 - Page **Cartes mentales** (menu ☰ ou icône de la barre du haut) : cherche une notion, un acteur, un lieu ou un chiffre dans toutes les fiches, clique pour l'ajouter, fais glisser les bulles, relie-les (bouton « Relier »), ajoute des bulles libres, affiche ou masque les définitions, puis **Imprimer** (une page A4 paysage, la carte recadrée).
 - Plusieurs cartes possibles ; elles sont enregistrées dans ton navigateur et suivent ton compte si tu es connecté.
+- **Cartes du cours toutes faites** : dans la liste des cartes, groupe « Cartes du cours ». Chaque carte suit le plan du chapitre (parties → sous-parties → 2 ou 3 articles clés). Une fois ouverte, elle t'appartient : tu peux tout déplacer, compléter, supprimer. Le bouton ↗ d'un article ouvre la fiche au bon endroit.
+- **Suggestions** : quand la recherche est vide, la colonne de gauche propose les éléments du cours liés au sujet de la carte (ou à la bulle sélectionnée) : même article, même partie du cours, mots du sujet. Un clic ajoute l'élément et le relie à la bulle sélectionnée ; « + 5 premières » en ajoute cinq d'un coup.
+- Déplacement des bulles revu : fluide à la souris et au doigt, défilement automatique au bord de l'écran, plus de bulles qui « sautent » pendant la synchronisation.
 
 ## Exercices
 Page **Exercices** (icône crayon dans la barre du haut) :
 - **Page blanche** : choisis un chapitre et un sujet (ou 🎲 Au hasard), lance le chrono, écris tout ce que tu sais puis clique sur **Corriger**. Chaque carte du cours devient un sujet. La correction automatique cherche dans ta réponse les dates, acteurs, lieux, chiffres et notions de la carte. Elle comprend les synonymes (USA = États-Unis = Américains, URSS = Soviétiques, OTAN = Alliance atlantique…), les mots de la même famille (communisme / communiste) et pardonne les fautes de frappe (Kenan → Kennan). Elle donne un crédit partiel (orange, « à préciser ») pour une date sans le jour, une année à un an près ou un chiffre approximatif, signale les dates qui ne collent pas au sujet, mesure la cohérence de ton vocabulaire et l'argumentation (connecteurs logiques). Note sur 20, **éléments manquants en rouge**. Elle ne juge pas la justesse du raisonnement.
 - **Défi du jour** : 10 questions à choix multiple tirées des flashcards, les mêmes pour tout le monde le même jour. Les 4 propositions sont volontairement proches (mêmes phrases avec des dates ou des chiffres légèrement changés, ou réponses de même forme). Tant que le défi du jour n'est pas fait, un bouton rouge **Défi du jour** s'affiche en haut de l'accueil ; il disparaît une fois le défi réalisé. Le score du premier essai est gardé, avec la série de jours d'affilée (synchronisée si tu es connecté).
+- **Mode question** (bouton en haut de la page blanche) : au lieu de « écris tout ce que tu sais », une question précise sur un élément du cours (« Plan Marshall : quel en était le but, et que prévoyait-il ? »), corrigée de la même façon mais en attendant une réponse plus courte.
 Les sujets se mettent à jour tout seuls quand tu ajoutes ou modifies une fiche.
+
+## Khôlles & annales
+Page **Khôlles & annales** (Outils de révision) :
+- **Khôlle** : choisis un chapitre, tire un sujet au sort, puis préparation chronométrée (10, 20, 30 min ou 1 h pour un plan de dissertation) où tu écris ton plan, puis exposé chronométré avec une liste de méthode à cocher. À la fin, le site affiche les **éléments attendus** (les articles du cours les plus liés au sujet) : ✓ s'ils sont dans ton plan, ✗ sinon, avec le lien pour les réviser. Il propose une note que tu ajustes, et tu enregistres.
+- Les sujets d'entraînement sont dans **`kholles.json`** (un par ligne : chapitre, intitulé, mots-clés). Ce sont des sujets rédigés d'après le cours, pas des sujets officiels : tu peux en ajouter ou en modifier.
+- **Mes annales** : recopie les vrais sujets (BCE, Ecricome, khôlles, DS) avec l'année, le chapitre et tes notes. Chacun se travaille ensuite en khôlle ou en plan de dissertation d'une heure. Le site n'invente pas de sujets officiels.
+- **Historique** : toutes tes khôlles avec la note, le plan et la moyenne par chapitre. Tout suit ton compte si tu es connecté.
+
+## Frises chronologiques
+Page **Frises chronologiques** (Outils de révision) :
+- **Frises du cours** : une frise par chapitre (ou tout le programme), construite à partir des fiches et de Placer. Les périodes sont en barres, les événements en repères. Molette ou boutons − / + pour zoomer, glisser pour se déplacer, clic sur un élément pour ouvrir sa carte, 🖨 pour imprimer.
+- **Mes frises** : crée tes frises, ajoute des événements (« 1956 », « 10/1956 » ou « 29/10/1956 ») et des périodes (avec une date de fin), choisis la couleur, ou importe un élément du cours par la recherche.
+
+## Ma progression
+Page **Ma progression** : chaque article des fiches est **lu** (resté au moins 3 secondes à l'écran en lisant la fiche), **travaillé** (vu en flashcard, page blanche, question ou Placer) ou **maîtrisé** (flashcard espacée d'au moins 21 jours, au moins 14/20 à l'écrit, ou réussite répétée dans Placer). Barres par chapitre, détail article par article, et liste « À travailler en priorité ».
+
+## Mode concentration
+Dans le menu ⚙ (ou Maj + F) : l'interface disparaît (barres, menus, boutons), la page passe en plein écran et un minuteur Pomodoro démarre (25 min de travail, 5 min de pause, avec un bip). Le mode suit d'une page à l'autre ; « Quitter » sur la pastille en bas à droite pour en sortir.
 
 ## Barre du haut et outils de révision
 En haut à gauche : ☰ menu, accueil, lexique, et la toque **Outils de révision**, qui ouvre la page où l'on choisit son exercice : page blanche (texte), flashcards, carte mentale, plus le défi du jour et L'essentiel.

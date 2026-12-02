@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Khôlles &amp; annales — {{TITRE}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.lhead{padding-block:clamp(22px,3vw,38px) 0;border-bottom:1px solid var(--line)}
+.lhead h1{font-size:clamp(32px,4vw,46px)}
+.lhead p{color:var(--sub);margin:8px 0 14px;max-width:50em}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tabs a{font-weight:600;font-size:15px;text-decoration:none;padding:10px 14px;border-bottom:3px solid transparent;color:var(--sub);white-space:nowrap}
+.tabs a[aria-current=true]{color:var(--ink);border-bottom-color:#B3372C}
+main{padding-block:22px 56px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.row label{font-size:13px;color:var(--sub);font-weight:600}
+select,input[type=text],textarea{font:15px Inter,system-ui,sans-serif;padding:9px 11px;border:1.5px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--ink)}
+.subj{border-radius:16px;background:#1C1C1A;color:#fff;padding:22px 24px 20px;margin-bottom:16px}
+.subj small{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#F2C94C;margin-bottom:6px}
+.subj h2{color:#fff;font-size:clamp(24px,3vw,34px);margin:0;line-height:1.2}
+.subj .meta{margin-top:10px;font-size:13.5px;opacity:.75}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
+.box{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px 18px}
+.box h3{font-size:17px;margin:0 0 8px}
+.box .cap{font-size:13.5px;color:var(--sub);margin:0 0 10px}
+.clock{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}
+.clock b{font:700 44px/1 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums}
+.clock span{font-size:14px;color:var(--sub);font-weight:600}
+.clock.late b{color:#B3372C}
+.bar{height:6px;border-radius:3px;background:var(--empty);overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:#1C5FA8;width:0}
+.clock.late+.bar i{background:#B3372C}
+textarea{width:100%;min-height:360px;resize:vertical;line-height:1.5}
+.check{list-style:none;margin:0;padding:0}
+.check li{margin:0 0 6px}
+.check label{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.35;cursor:pointer}
+.check input{margin-top:2px;width:17px;height:17px;accent-color:#1E7A4C;flex:none}
+.exp{list-style:none;margin:0;padding:0}
+.exp li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.exp li i{flex:none;font-style:normal;font-weight:700;width:1.3em}
+.exp li.ok i{color:#1E7A4C}.exp li.ko i{color:#B3372C}
+.exp li small{display:block;color:var(--sub);font-size:13px}
+.exp a{color:var(--ink)}
+.score{font:700 30px "Source Serif 4",Georgia,serif;margin:0 0 4px}
+.note{display:flex;align-items:center;gap:12px;margin:14px 0 8px}
+.note input{flex:1;accent-color:#B3372C}
+.note b{font:700 22px "Source Serif 4",Georgia,serif;min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
+.empty{color:var(--sub);font-size:15px}
+.info{border-left:4px solid #E0B21F;background:color-mix(in srgb,#E0B21F 10%,var(--card));border-radius:10px;padding:12px 14px;font-size:14.5px;margin-bottom:16px}
+.form{display:grid;grid-template-columns:110px 190px minmax(0,1fr);gap:8px;margin-bottom:8px}
+.form textarea{min-height:70px;grid-column:1/-1}
+.form .full{grid-column:1/-1}
+@media(max-width:700px){.form{grid-template-columns:1fr 1fr}.form input#a-t{grid-column:1/-1}}
+.list{list-style:none;margin:0;padding:0}
+.list li{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px;margin-bottom:10px}
+.list li b{font-size:16px}
+.list li .m{font-size:13px;color:var(--sub);margin:2px 0 8px}
+.list li p{font-size:14px;margin:0 0 8px;white-space:pre-wrap}
+.list .acts{display:flex;flex-wrap:wrap;gap:6px}
+.btn.sm{padding:6px 10px;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--sub);text-transform:uppercase;letter-spacing:.4px}
+td.n{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+details.plan summary{cursor:pointer;color:var(--sub);font-size:13px}
+details.plan pre{white-space:pre-wrap;font:13.5px/1.45 Inter,system-ui,sans-serif;margin:6px 0 0}
+@media print{.top,.tabs,.row,.lhead p{display:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html">L'HGG <span>en un peu plus de 2 min</span></a>
+  </div>
+</header>
+
+<div class="lhead"><div class="wrap">
+  <h1>Khôlles &amp; annales</h1>
+  <p>Entraîne-toi aux conditions de l'oral : un sujet tiré au sort, une préparation chronométrée où tu bâtis ton plan, puis l'exposé. À la fin, le site te montre les articles du cours que le sujet appelait et ceux qui manquent à ton plan.</p>
+  <nav class="tabs"><a href="#kholle" data-t="kholle">Khôlle</a><a href="#annales" data-t="annales">Mes annales</a><a href="#historique" data-t="hist">Historique</a></nav>
+</div></div>
+
+<main class="wrap">
+  <section class="pane" id="p-kholle">
+    <div class="row">
+      <label for="ch">Chapitre</label><select id="ch"></select>
+      <label for="prep">Préparation</label><select id="prep"><option value="10">10 min</option><option value="20" selected>20 min</option><option value="30">30 min</option><option value="60">1 h (plan de dissertation)</option></select>
+      <label for="oral">Exposé</label><select id="oral"><option value="10" selected>10 min</option><option value="15">15 min</option><option value="20">20 min</option></select>
+      <button class="btn" type="button" id="draw">🎲 Tirer un sujet</button>
+    </div>
+    <div id="k"></div>
+  </section>
+
+  <section class="pane" id="p-annales" hidden>
+    <div class="info">Ici, tu ranges les <b>vrais sujets</b> : ceux des concours (BCE, Ecricome…) et ceux de tes khôlles et DS. Le site n'invente pas de sujets « officiels » : recopie-les depuis les annales publiées par les concours ou données par tes professeurs. Chaque sujet peut ensuite être travaillé en khôlle ou en plan de dissertation.</div>
+    <div class="box" style="margin-bottom:16px">
+      <h3>Ajouter un sujet</h3>
+      <div class="form">
+        <input type="text" id="a-y" placeholder="Année" aria-label="Année" inputmode="numeric">
+        <select id="a-c" aria-label="Origine"><option>BCE (ESCP-HEC)</option><option>Ecricome</option><option>Khôlle</option><option>DS / concours blanc</option><option>Autre</option></select>
+        <input type="text" id="a-t" placeholder="Intitulé exact du sujet" aria-label="Intitulé du sujet">
+        <select id="a-f" class="full" aria-label="Chapitre lié"></select>
+        <textarea id="a-n" placeholder="Notes : remarques du jury, ta note, plan du corrigé… (facultatif)" aria-label="Notes"></textarea>
+      </div>
+      <button class="btn primary" type="button" id="a-add">Ajouter</button>
+    </div>
+    <ul class="list" id="alist"></ul>
+  </section>
+
+  <section class="pane" id="p-hist" hidden>
+    <div id="hist"></div>
+  </section>
+</main>
+
+<script id="data" type="application/json">{{DATA}}</script>
+<script>
+{
+  const DATA = JSON.parse(document.getElementById('data').textContent);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const fiche = (file) => DATA.fiches.find((f) => f.file === file);
+  const ficheLabel = (file) => { const f = fiche(file); return f ? `Chapitre ${f.n} · ${f.t}` : 'Tout le programme'; };
+  const chOpts = (all) => `<option value="">${all}</option>` + DATA.fiches.map((f) => `<option value="${esc(f.file)}">${f.n}. ${esc(f.t)}</option>`).join('');
+
+  // ---------- onglets ----------
+  const panes = { kholle: 'p-kholle', annales: 'p-annales', hist: 'p-hist' };
+  function tab() {
+    const h = location.hash.slice(1), t = h === 'annales' ? 'annales' : h === 'historique' ? 'hist' : 'kholle';
+    document.querySelectorAll('.tabs a').forEach((a) => a.setAttribute('aria-current', a.dataset.t === t));
+    for (const [k, id] of Object.entries(panes)) document.getElementById(id).hidden = k !== t;
+    if (t === 'hist') drawHist();
+  }
+  addEventListener('hashchange', tab);
+
+  // ---------- éléments attendus : articles du cours les plus proches du sujet ----------
+  const STOP = new Set('dans pour avec entre vers apres avant sous leur leurs plus sont comme mais dont cette tout tous toute quel quelle quels quelles depuis contre selon etre avoir fait faire bien encore autre autres deux trois existe peut grandes grands monde'.split(' '));
+  const wordsOf = (t) => norm(t).replace(/[^a-z0-9 -]/g, ' ').split(/[\s-]+/).filter((w) => w.length > 3 && !STOP.has(w));
+  const stem = (w) => w.replace(/(s|x|e|es)$/, '');
+  const E = DATA.entries.map((e) => ({ ...e, tw: wordsOf(e.t).map(stem), pw: wordsOf(e.p).map(stem) }));
+  const DF = {};
+  E.forEach((e) => new Set([...e.tw, ...e.pw]).forEach((w) => { DF[w] = (DF[w] || 0) + 1; }));
+  const rare = (w) => 1 / Math.sqrt(DF[w] || 1);
+  function expected(s) {
+    const q = new Set([...wordsOf(s.t), ...wordsOf(s.w || '')].map(stem));
+    // années citées dans le sujet : un article daté de la même année est probablement attendu
+    const years = (s.t.match(/1[89]\d\d|20\d\d/g) || []);
+    const out = [];
+    for (const e of E) {
+      let sc = 0;
+      for (const w of new Set(e.tw)) if (q.has(w)) sc += 3 * rare(w);
+      for (const w of new Set(e.pw)) if (q.has(w)) sc += 0.8 * rare(w);
+      if (sc && years.some((y) => e.t.includes(y))) sc += 0.6;
+      if (sc && s.f && e.f === s.f) sc *= 1.6;
+      else if (s.f) sc *= 0.7;   // un autre chapitre : seulement s'il est vraiment proche
+      if (sc > 0.9) out.push({ e, sc });
+    }
+    return out.sort((a, b) => b.sc - a.sc).slice(0, 10).map((x) => x.e);
+  }
+  // l'article est-il mobilisé dans le plan ? (ses mots rares, ou la moitié de ses mots)
+  function found(e, txt) {
+    const T = new Set(wordsOf(txt).map(stem));
+    const ws = [...new Set(e.tw)];
+    const r = ws.filter((w) => (DF[w] || 0) <= 4);
+    if (r.some((w) => T.has(w))) return true;
+    return ws.length > 0 && ws.filter((w) => T.has(w)).length >= Math.ceil(ws.length / 2);
+  }
+
+  // ---------- déroulé d'une khôlle ----------
+  const K = document.getElementById('k');
+  const chSel = document.getElementById('ch'), prepSel = document.getElementById('prep'), oralSel = document.getElementById('oral');
+  chSel.innerHTML = chOpts('Tous les chapitres');
+  const METHOD = [
+    'Accroche (événement, citation, chiffre)',
+    'Définition des termes du sujet',
+    'Bornes chronologiques et spatiales justifiées',
+    'Problématique sous forme de question',
+    'Annonce du plan (2 ou 3 parties)',
+    'Au moins un exemple précis par sous-partie',
+    'Dates et chiffres exacts',
+    'Un auteur ou une notion de géopolitique',
+    'Conclusion : réponse + ouverture',
+  ];
+  const PLAN = 'Introduction\n- Accroche :\n- Définitions :\n- Problématique :\n\nI. \n  A. \n  B. \n\nII. \n  A. \n  B. \n\nIII. \n  A. \n  B. \n\nConclusion\n- \n';
+  let cur = null, timer = 0;
+  const mmss = (s) => { const a = Math.abs(s); return (s < 0 ? '+' : '') + Math.floor(a / 60) + ':' + String(Math.floor(a % 60)).padStart(2, '0'); };
+
+  function pickRandom() {
+    const pool = DATA.sujets.filter((s) => !chSel.value || s.f === chSel.value);
+    const done = new Set(load('hgg-kholles', []).map((h) => h.t));
+    const fresh = pool.filter((s) => !done.has(s.t) && (!cur || s.t !== cur.s.t));
+    const list = fresh.length ? fresh : pool.filter((s) => !cur || s.t !== cur.s.t);
+    return list[Math.floor(Math.random() * list.length)] || pool[0];
+  }
+  function start(s, from) {
+    clearInterval(timer);
+    cur = { s, from: from || 'banque', stage: 'ready', plan: '', checks: new Set(), t0: 0, prepSec: 0, oralSec: 0 };
+    draw();
+  }
+  function head() {
+    const s = cur.s;
+    return `<div class="subj"><small>${cur.from === 'annale' ? 'Sujet de tes annales' : 'Sujet de khôlle'}</small><h2>${esc(s.t)}</h2><div class="meta">${esc(ficheLabel(s.f))}</div></div>`;
+  }
+  function checklist() {
+    return `<div class="box"><h3>Méthode</h3><p class="cap">Coche au fur et à mesure.</p><ul class="check">${METHOD.map((m, i) => `<li><label><input type="checkbox" data-c="${i}"${cur.checks.has(i) ? ' checked' : ''}>${esc(m)}</label></li>`).join('')}</ul></div>`;
+  }
+  function draw() {
+    clearInterval(timer);
+    if (!cur) {
+      K.innerHTML = `<p class="empty">Choisis un chapitre (ou tout le programme) puis clique sur « Tirer un sujet ». Tu peux aussi lancer un sujet depuis <a href="#annales">tes annales</a>.</p>`;
+      return;
+    }
+    const st = cur.stage;
+    if (st === 'ready') {
+      K.innerHTML = head() + `<div class="row"><button class="btn primary" type="button" data-go="prep">▶ Commencer la préparation (${prepSel.value} min)</button>${cur.from === 'annale' ? '' : '<button class="btn" type="button" data-go="other">Autre sujet</button>'}</div>`;
+    } else if (st === 'prep' || st === 'oral') {
+      const total = (st === 'prep' ? +prepSel.value : +oralSel.value) * 60;
+      K.innerHTML = head() + `<div class="stage"><div class="box">
+          <div class="clock" id="clock"><b>0:00</b><span>${st === 'prep' ? 'de préparation restantes' : 'd\'exposé'}</span></div><div class="bar"><i id="bar"></i></div>
+          ${st === 'prep'
+            ? `<label for="plan" class="cap" style="display:block">Ton plan détaillé (il reste sur ce navigateur et dans ton compte) :</label><textarea id="plan" spellcheck="true">${esc(cur.plan || PLAN)}</textarea>
+               <div class="row" style="margin:12px 0 0"><button class="btn primary" type="button" data-go="oral">🎤 Passer à l'exposé</button><button class="btn" type="button" data-go="end">Terminer sans exposé</button></div>`
+            : `<p class="cap">Expose à voix haute (devant un miroir, un ami, ou en t'enregistrant). Vise ${oralSel.value} minutes : ni trop court, ni hors-temps.</p><pre style="white-space:pre-wrap;font:15px/1.5 Inter,system-ui,sans-serif;margin:0">${esc(cur.plan)}</pre>
+               <div class="row" style="margin:14px 0 0"><button class="btn primary" type="button" data-go="end">■ Terminer l'exposé</button></div>`}
+        </div>${checklist()}</div>`;
+      const clock = document.getElementById('clock'), bar = document.getElementById('bar');
+      const tick = () => {
+        const el = (Date.now() - cur.t0) / 1000;
+        if (st === 'prep') cur.prepSec = el; else cur.oralSec = el;
+        const left = st === 'prep' ? total - el : el;
+        clock.querySelector('b').textContent = mmss(st === 'prep' ? left : el);
+        clock.classList.toggle('late', st === 'prep' ? left < 0 : el > total);
+        bar.style.width = Math.min(100, el / total * 100) + '%';
+        if (st === 'prep' && left <= 0 && !cur.rang) { cur.rang = 1; beep(); }
+      };
+      tick(); timer = setInterval(tick, 500);
+      const ta = document.getElementById('plan');
+      if (ta) { ta.addEventListener('input', () => { cur.plan = ta.value; }); cur.plan = ta.value; }
+    } else if (st === 'end') {
+      const exp = expected(cur.s), txt = cur.plan || '';
+      const res = exp.map((e) => ({ e, ok: found(e, txt) })), got = res.filter((r) => r.ok).length;
+      const sugg = Math.min(20, Math.round((got / Math.max(1, Math.min(exp.length, 6))) * 12 + cur.checks.size / METHOD.length * 8));
+      cur.note = cur.note ?? Math.min(20, sugg);
+      K.innerHTML = head() + `<div class="stage"><div class="box">
+          <h3>Éléments attendus</h3>
+          <p class="cap">Les articles du cours les plus liés au sujet. ✓ : présent dans ton plan · ✗ : absent (clique pour réviser).</p>
+          ${exp.length ? `<p class="score">${got} / ${exp.length}</p><ul class="exp">${res.map(({ e, ok }) => `<li class="${ok ? 'ok' : 'ko'}"><i>${ok ? '✓' : '✗'}</i><span><a href="cours/${encodeURIComponent(e.f)}#${encodeURIComponent(e.a)}">${esc(e.t)}</a><small>${esc(e.p)}</small></span></li>`).join('')}</ul>` : '<p class="empty">Pas d\'article du cours repéré pour ce sujet.</p>'}
+        </div><div class="box">
+          <h3>Ton bilan</h3>
+          <p class="cap">Préparation ${mmss(Math.round(cur.prepSec))}${cur.oralSec ? ` · exposé ${mmss(Math.round(cur.oralSec))}` : ''} · méthode ${cur.checks.size}/${METHOD.length}</p>
+          <label for="note" class="cap" style="display:block;margin:0">Ta note (proposée d'après ton plan et ta méthode, ajuste-la honnêtement) :</label>
+          <div class="note"><input type="range" id="note" min="0" max="20" step="0.5" value="${cur.note}"><b id="noteV">${String(cur.note).replace('.', ',')}/20</b></div>
+          <textarea id="com" style="min-height:90px" placeholder="Ce que je dois retravailler…">${esc(cur.com || '')}</textarea>
+          <div class="row" style="margin:12px 0 0"><button class="btn primary" type="button" data-go="save">Enregistrer</button><button class="btn" type="button" data-go="next">Nouveau sujet</button></div>
+          <details class="plan"><summary>Revoir mon plan</summary><pre>${esc(txt)}</pre></details>
+        </div></div>`;
+      const n = document.getElementById('note');
+      n.addEventListener('input', () => { cur.note = +n.value; document.getElementById('noteV').textContent = String(n.value).replace('.', ',') + '/20'; });
+      document.getElementById('com').addEventListener('input', (e) => { cur.com = e.target.value; });
+      cur.exp = exp.length; cur.got = got;
+    }
+  }
+  function beep() {
+    try {
+      const A = new (window.AudioContext || window.webkitAudioContext)(), o = A.createOscillator(), g = A.createGain();
+      o.frequency.value = 660; g.gain.setValueAtTime(0.0001, A.currentTime); g.gain.exponentialRampToValueAtTime(0.15, A.currentTime + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, A.currentTime + 0.6);
+      o.connect(g); g.connect(A.destination); o.start(); o.stop(A.currentTime + 0.65);
+    } catch (e) {}
+  }
+  K.addEventListener('change', (e) => { const c = e.target.closest('[data-c]'); if (c) { c.checked ? cur.checks.add(+c.dataset.c) : cur.checks.delete(+c.dataset.c); } });
+  K.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-go]');
+    if (!b) return;
+    const go = b.dataset.go;
+    if (go === 'other' || go === 'next') { if (cur.from === 'annale' && go === 'other') return; start(pickRandom()); return; }
+    if (go === 'prep') { cur.stage = 'prep'; cur.t0 = Date.now(); }
+    else if (go === 'oral') { cur.stage = 'oral'; cur.t0 = Date.now(); }
+    else if (go === 'end') { cur.stage = 'end'; }
+    else if (go === 'save') {
+      const h = load('hgg-kholles', []);
+      h.unshift({ at: Date.now(), t: cur.s.t, f: cur.s.f || '', from: cur.from, plan: (cur.plan || '').slice(0, 6000), note: cur.note, com: cur.com || '', exp: cur.exp, got: cur.got, prep: Math.round(cur.prepSec), oral: Math.round(cur.oralSec), m: cur.checks.size });
+      save('hgg-kholles', h.slice(0, 300));
+      b.textContent = '✓ Enregistré'; b.disabled = true;
+      return;
+    }
+    draw();
+    window.scrollTo({ top: document.querySelector('.lhead').offsetHeight, behavior: 'smooth' });
+  });
+  document.getElementById('draw').addEventListener('click', () => start(pickRandom()));
+  prepSel.addEventListener('change', () => { if (cur && cur.stage === 'ready') draw(); });
+  addEventListener('beforeunload', (e) => { if (cur && (cur.stage === 'prep' || cur.stage === 'oral')) { e.preventDefault(); e.returnValue = ''; } });
+
+  // ---------- annales de l'élève ----------
+  const aF = document.getElementById('a-f'), alist = document.getElementById('alist');
+  aF.innerHTML = chOpts('Chapitre lié (facultatif)');
+  function drawAnnales() {
+    const A = load('hgg-annales', []);
+    alist.innerHTML = A.length ? A.map((a) => `<li><b>${esc(a.t)}</b><div class="m">${esc([a.y, a.c, a.f ? ficheLabel(a.f) : ''].filter(Boolean).join(' · '))}</div>${a.n ? `<p>${esc(a.n)}</p>` : ''}
+        <div class="acts"><button class="btn sm" type="button" data-k="${esc(a.id)}">🎤 En khôlle</button><button class="btn sm" type="button" data-d="${esc(a.id)}">✎ Plan de dissertation (1 h)</button><button class="btn sm" type="button" data-x="${esc(a.id)}">Supprimer</button></div></li>`).join('')
+      : '<p class="empty">Aucun sujet pour l\'instant. Ajoute ceux des annales et de tes khôlles : ils seront enregistrés dans ton compte.</p>';
+  }
+  document.getElementById('a-add').addEventListener('click', () => {
+    const t = document.getElementById('a-t').value.trim();
+    if (!t) { document.getElementById('a-t').focus(); return; }
+    const A = load('hgg-annales', []);
+    A.unshift({ id: 'a' + Date.now(), y: document.getElementById('a-y').value.trim(), c: document.getElementById('a-c').value, t, f: aF.value, n: document.getElementById('a-n').value.trim() });
+    save('hgg-annales', A);
+    ['a-y', 'a-t', 'a-n'].forEach((id) => { document.getElementById(id).value = ''; });
+    drawAnnales();
+  });
+  alist.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    const A = load('hgg-annales', []);
+    const id = b.dataset.k || b.dataset.d || b.dataset.x, a = A.find((x) => x.id === id);
+    if (!a) return;
+    if (b.dataset.x) { if (confirm('Supprimer ce sujet ?')) { save('hgg-annales', A.filter((x) => x.id !== id)); drawAnnales(); } return; }
+    prepSel.value = b.dataset.d ? '60' : '20';
+    start({ t: a.t, f: a.f, w: a.n || '' }, 'annale');
+    location.hash = 'kholle'; tab();
+  });
+
+  // ---------- historique ----------
+  function drawHist() {
+    const h = load('hgg-kholles', []);
+    const el = document.getElementById('hist');
+    if (!h.length) { el.innerHTML = '<p class="empty">Aucune khôlle enregistrée. Termine une khôlle et clique sur « Enregistrer » pour la retrouver ici.</p>'; return; }
+    const avg = (xs) => xs.length ? (xs.reduce((a, b) => a + b, 0) / xs.length) : 0;
+    const by = {};
+    h.forEach((x) => { (by[x.f || ''] = by[x.f || ''] || []).push(x.note); });
+    const fr = (n) => (Math.round(n * 10) / 10).toLocaleString('fr-FR');
+    el.innerHTML = `<div class="box" style="margin-bottom:16px"><h3>Moyennes</h3><table><thead><tr><th>Chapitre</th><th>Khôlles</th><th>Moyenne</th></tr></thead><tbody>` +
+      Object.entries(by).map(([f, ns]) => `<tr><td>${esc(f ? ficheLabel(f) : 'Hors chapitre')}</td><td>${ns.length}</td><td class="n">${fr(avg(ns))}/20</td></tr>`).join('') +
+      `<tr><td><b>Total</b></td><td>${h.length}</td><td class="n">${fr(avg(h.map((x) => x.note)))}/20</td></tr></tbody></table></div>` +
+      `<div class="box"><h3>Toutes mes khôlles</h3><table><thead><tr><th>Date</th><th>Sujet</th><th>Note</th></tr></thead><tbody>` +
+      h.map((x, i) => `<tr><td>${new Date(x.at).toLocaleDateString('fr-FR')}</td><td><b>${esc(x.t)}</b><div style="font-size:12.5px;color:var(--sub)">${esc(ficheLabel(x.f))}${x.exp ? ` · ${x.got}/${x.exp} éléments attendus` : ''} · prépa ${mmss(x.prep || 0)}${x.oral ? ` · exposé ${mmss(x.oral)}` : ''}</div>${x.com ? `<div style="font-size:13.5px;margin-top:4px">${esc(x.com)}</div>` : ''}<details class="plan"><summary>Mon plan</summary><pre>${esc(x.plan || '')}</pre></details></td><td class="n">${fr(x.note)}/20<br><button class="btn sm" type="button" data-redo="${i}" style="margin-top:6px">Refaire</button></td></tr>`).join('') +
+      `</tbody></table></div>`;
+  }
+  document.getElementById('hist').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-redo]'); if (!b) return;
+    const x = load('hgg-kholles', [])[+b.dataset.redo];
+    const s = DATA.sujets.find((v) => v.t === x.t) || { t: x.t, f: x.f, w: '' };
+    start(s, x.from); location.hash = 'kholle'; tab();
+  });
+  addEventListener('hgg-sync', () => { drawAnnales(); if (!document.getElementById('p-hist').hidden) drawHist(); });
+
+  drawAnnales(); draw(); tab();
+}
+</script>
+</body>
+</html>
