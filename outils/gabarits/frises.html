@@ -159,16 +159,42 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
 .frview.zin{animation:fzin .5s cubic-bezier(.2,.9,.3,1.15)}
 @keyframes fzin{from{opacity:0;transform:scale(.9);filter:blur(4px)}}
 @media(max-width:760px){.gr{grid-template-columns:1fr}.gr-ch{flex-direction:row;overflow-x:auto;scrollbar-width:none}.gr-ch button{flex:none;grid-template-columns:28px auto}.gr-ch button b{width:28px;height:28px;font-size:14px}.gr-ch button small{display:none}.gr-ch button[aria-current=true]{transform:translateY(-2px)}.gr-main{grid-row:2}.gi{height:250px}.gr-drum{height:62vh;padding-block:calc((62vh - 250px) / 2)}.gr-mark,.gr-main::after{height:266px}}
+/* téléphone : pile de cartes, on swipe */
+.gr-hint .hm{display:none}
+.gr-drum.stack{height:300px;padding:0;overflow:visible;scroll-snap-type:none;position:relative;touch-action:pan-y;margin-top:4px}
+.gr-drum.stack .gi{position:absolute;left:4px;right:4px;top:0;margin:0;height:262px;transform-origin:50% 100%;transition:transform .38s cubic-bezier(.2,.8,.3,1),opacity .3s;border-radius:16px;box-shadow:0 14px 30px -14px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.4)}
+.gr-drum.stack .gi.drag{transition:none}
+.gr-main:has(.stack)::after,.stack~.gr-mark{display:none}
+.sw-tag{position:absolute;top:14px;z-index:3;padding:5px 12px;border-radius:999px;font:800 12px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;pointer-events:none}
+.sw-tag.l{right:14px}.sw-tag.r{left:14px}
+@media(max-width:760px){.gr-hint .hd{display:none}.gr-hint .hm{display:inline}}
 @media(prefers-reduced-motion:reduce){.gi.pop,.frview.zin,.gi.arm .garm{animation:none}}
 /* loupe géante */
-.ft .lpz{position:absolute;z-index:2;cursor:zoom-in;border-radius:10px}
-.lens{position:fixed;left:0;top:0;z-index:80;width:340px;height:340px;pointer-events:none;will-change:transform}
-.lens[hidden]{display:none}
-.lens-in{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:7px solid #1C1C1A;background:#F4EFE1;box-shadow:0 22px 50px -12px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,255,255,.6),inset 0 0 40px rgba(0,0,0,.12)}
-[data-theme=dark] .lens-in{background:#1D201B;border-color:#ECE6D6}
-.lens-in>.ftin{position:absolute;left:0;top:0;transform-origin:0 0;margin:0}
-.lens::after{content:"";position:absolute;right:-46px;bottom:-46px;width:22px;height:84px;border-radius:9px;background:linear-gradient(90deg,#3A2A1A,#6B4A2A 45%,#3A2A1A);transform:rotate(-45deg);transform-origin:top center;box-shadow:0 6px 14px rgba(0,0,0,.4)}
-.lens-t{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);padding:4px 10px;border-radius:999px;background:#FFC93C;color:#2A2000;font:800 12px Inter,system-ui,sans-serif;white-space:nowrap}
+.ft .lpz{position:absolute;z-index:2;cursor:zoom-in;border-radius:10px;transition:background .15s,box-shadow .15s}
+.ft .lpz:hover{background:rgba(255,201,60,.16);box-shadow:inset 0 0 0 2px #E0A100}
+/* zoom sur place : la zone trop chargée s'agrandit par-dessus la frise */
+.zm{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:3vh 3vw}
+.zm[hidden]{display:none}
+.zm-bg{position:absolute;inset:0;background:rgba(20,20,16,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:zmf .25s ease-out}
+.zm-box{position:relative;width:min(1180px,100%);max-height:94vh;display:flex;flex-direction:column;border-radius:18px;background:var(--card);box-shadow:0 30px 80px -20px rgba(0,0,0,.6);overflow:hidden;animation:zmin .35s cubic-bezier(.2,.9,.3,1.12)}
+.zm-top{display:flex;align-items:center;gap:8px;padding:10px 12px 10px 18px;border-bottom:1.5px solid var(--line)}
+.zm-top h3{flex:1;margin:0;font:400 19px "Stardos Stencil",Georgia,serif;text-transform:uppercase;letter-spacing:.05em}
+.zm-top small{color:var(--sub);font:500 12.5px Inter,system-ui,sans-serif}
+.zm-top button{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 18px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.zm-top button:hover{border-color:var(--ink)}
+.zm-top button[disabled]{opacity:.3;cursor:default}
+.zm-body{overflow:auto;padding:6px 4px 10px;overscroll-behavior:contain}
+.zm-p{display:none}.zm-p.on{display:block}
+.zm-p .lp-h{display:none}
+.zm-p .ftin{margin:0 auto}
+@keyframes zmin{from{opacity:0;transform:scale(.82)}}
+@keyframes zmf{from{opacity:0}}
+html.hgg-zoom{overflow:hidden}
+html.hgg-zoom.hgg-zt .zm{padding-bottom:calc(34vh + 8px)}
+html.hgg-zoom.hgg-zt .zm-box{max-height:calc(66vh - 4vh)}
+html.hgg-zoom.hgg-zt .tray{position:fixed;left:0;right:0;bottom:0;z-index:1001;max-height:34vh}
+@media print{.zm{position:static!important;display:block!important;padding:0}.zm-bg,.zm-top{display:none}.zm-box{box-shadow:none;max-height:none}.zm-p{display:block!important}.zm-p .lp-h{display:flex}}
+@media(prefers-reduced-motion:reduce){.zm-box,.zm-bg{animation:none}}
 .ftin.flash-z{animation:flz 1.2s ease-out}
 @keyframes flz{0%{box-shadow:0 0 0 6px #FFC93C}100%{box-shadow:0 0 0 0 rgba(255,201,60,0)}}
 .k-date{color:var(--k-date)}.k-notion{color:var(--k-notion)}.k-auteur{color:var(--k-auteur)}.k-echelle{color:var(--k-echelle)}.k-chiffre{color:var(--k-chiffre)}
@@ -249,7 +275,7 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
         <div class="gr-drum" id="grd" tabindex="0" role="listbox" aria-label="Choisis une frise"></div>
         <div class="gr-mark" aria-hidden="true"></div>
       </div>
-      <p class="gr-hint">Fais défiler les frises et lâche : la frise s'ouvre.<span class="kb"> <kbd>Espace</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Z</kbd> <kbd>S</kbd> : changer de chapitre · <kbd>Entrée</kbd> : ouvrir.</span></p>
+      <p class="gr-hint"><span class="hm">Swipe à gauche ou à droite pour changer de frise, touche la carte pour l'ouvrir.</span><span class="hd">Fais défiler les frises et lâche : la frise s'ouvre.</span><span class="kb"> <kbd>Espace</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Z</kbd> <kbd>S</kbd> : changer de chapitre · <kbd>Entrée</kbd> : ouvrir.</span></p>
     </div>
     <div class="frview" id="frview">
     <div class="row"><button class="btn" type="button" id="grback">← Toutes les frises</button><label for="th" hidden>Frise</label><select id="th" hidden data-natif></select><span class="lod" id="thmode" role="group" aria-label="Mode"><button type="button" data-m="learn" aria-pressed="true">Apprendre</button><button type="button" data-m="ev" aria-pressed="false">S'entraîner : placer les événements</button><button type="button" data-m="dt" aria-pressed="false">S'entraîner : placer les dates</button></span></div>
@@ -468,7 +494,7 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
     return `<optgroup label="${f ? esc(f.n + '. ' + f.t) : 'Chapitre ' + c}">` + TH.filter((t) => t.ch === c).map((t) => `<option value="${t.id}">${esc(t.t)}</option>`).join('') + '</optgroup>';
   }).join('');
   try { const v = localStorage.getItem('hgg-frise-th'); if (TH.some((t) => t.id === v)) thSel.value = v; } catch (e) {}
-  let thMode = 'learn', ex = null;   // ex = { slots: {slotId: cardId}, cards: [...], sel, checked }
+  let thMode = 'learn', ex = null, zoomJ = -1;   // ex = { slots: {slotId: cardId}, cards: [...], sel, checked }
   const curT = () => TH.find((t) => t.id === thSel.value) || TH[0];
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   function newEx() {
@@ -584,7 +610,7 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
         (thMode === 'ev' ? date + slotHtml('e' + p.i, 'se') : thMode === 'dt' ? slotHtml('e' + p.i, 'sd') + txt : date + txt) + '</div>';
     }
     (Array.isArray(marks) ? marks : []).forEach((m, j) => { html += `<div class="lpz" data-lp="${j}" style="left:${X(m.a)}px;width:${Math.max(6, X(m.b) - X(m.a))}px;top:${bt - 40}px;height:${bb - bt + 80}px" title="Zone trop chargée : clique pour la voir agrandie"></div>`; });
-    (Array.isArray(marks) ? marks : []).forEach((m, j) => { html += `<button type="button" class="lpb" data-lp="${j}" style="left:${(X(m.a) + X(m.b)) / 2}px;top:${bb - 2}px">🔍 ${m.n} cases · loupe ↓</button>`; });
+    (Array.isArray(marks) ? marks : []).forEach((m, j) => { html += `<button type="button" class="lpb" data-lp="${j}" style="left:${(X(m.a) + X(m.b)) / 2}px;top:${bb - 2}px">🔍 ${m.n} cases · zoom</button>`; });
     if (t.split) html += `<div class="side n" style="top:${bt - 22}px">▲ ${esc(t.split[0])}</div><div class="side s" style="top:${lab + 6}px">▼ ${esc(t.split[1])}</div>`;
     return { html: `<div class="ftin" data-from="${from}" data-to="${to}" data-bm="${(bt + bb) / 2}" style="width:${W}px;height:${H}px">${html}</div>`, over, zone: [bt, bb] };
   }
@@ -617,10 +643,11 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
     let loupes = '';
     wins.forEach((w, j) => {
       const L = frise(t, w.a, w.b, all.filter((p) => p.v >= w.a && p.v <= w.b), W, 'lp', true);
-      loupes += `<div class="lp-h" id="lp${j}" data-a="${w.a}" data-b="${w.b}"><span>🔍</span><h3>Loupe : ${fmt(w.a)} – ${fmt(w.b)}</h3><small>${w.n} cases trop serrées sur la grande frise, agrandies ici</small></div>` + L.html;
+      loupes += `<div class="zm-p" data-j="${j}" data-t="${fmt(w.a)} – ${fmt(w.b)}" data-n="${w.n}"><div class="lp-h" id="lp${j}" data-a="${w.a}" data-b="${w.b}"><span>🔍</span><h3>Zoom : ${fmt(w.a)} – ${fmt(w.b)}</h3><small>${w.n} cases trop serrées sur la grande frise</small></div>` + L.html + '</div>';
     });
     const ico = window.HGG_ICONE ? HGG_ICONE(t.ic || 'globe') : '';
-    ft.innerHTML = `<div class="ft-wm">${ico}</div><div class="ft-title"><span class="ft-badge">${ico}</span><h2>${esc(t.t)}</h2><small>${t.from} – ${t.to}</small></div>${main.html}${loupes}`;
+    ft.innerHTML = `<div class="ft-wm">${ico}</div><div class="ft-title"><span class="ft-badge">${ico}</span><h2>${esc(t.t)}</h2><small>${t.from} – ${t.to}</small></div>${main.html}${wins.length ? `<div class="zm" hidden><div class="zm-bg" data-zx></div><div class="zm-box" role="dialog" aria-modal="true" aria-label="Zoom sur la frise"><div class="zm-top"><span>🔍</span><h3></h3><small></small><button type="button" data-zs="-1" aria-label="Zone précédente">‹</button><button type="button" data-zs="1" aria-label="Zone suivante">›</button><button type="button" data-zx aria-label="Fermer">×</button></div><div class="zm-body">${loupes}</div></div></div>` : ''}`;
+    if (zoomJ >= 0) zoomOpen(zoomJ, true);
     document.getElementById('th-lg').innerHTML = Object.values(t.kinds).map((K) => `<span><i style="${K.s === 'hatch' ? `background:radial-gradient(circle,${vivid(K.c)} 1.6px,transparent 2px) 0 0/6px 6px;border:1.5px solid ${vivid(K.c)}` : `background:${vivid(K.c)}`}"></i>${esc(K.t)}</span>`).join('') +
       `<span class="kc"><b class="k-date">Date</b>${Object.entries(KIND).map(([k, l]) => `<b class="k-${k}">${l}</b>`).join('')}</span>`;
     // bac des cartes et boutons de l'entraînement
@@ -643,7 +670,7 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
     if (m !== 'learn' && window.HGG_GO) { HGG_GO('À toi de jouer !'); HGG_REVEAL(ft); }
   }
   document.getElementById('thmode').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (b) setThMode(b.dataset.m); });
-  thSel.addEventListener('change', () => { if (thMode !== 'learn') newEx(); drawTheme(); });
+  thSel.addEventListener('change', () => { zoomClose(); if (thMode !== 'learn') newEx(); drawTheme(); });
   document.getElementById('th-act').addEventListener('click', (e) => {
     const a = e.target.closest('[data-a]'); if (!a || !ex) return;
     const t = curT();
@@ -666,7 +693,7 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
     if (slotId) ex.slots[slotId] = cardId;   // une carte déjà présente retourne dans le bac
     ex.sel = null; ex.checked = false; drawTheme();
   }
-  let dg = null;
+  let dg = null, dgMoved = false;
   const pane = document.getElementById('p-themes');
   pane.addEventListener('pointerdown', (e) => {
     const c = e.target.closest('.card'); if (!c || !ex || e.button > 0) return;
@@ -691,6 +718,7 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
   const drop = (e) => {
     if (!dg) return;
     const d = dg; dg = null;
+    if (d.moved) { dgMoved = true; setTimeout(() => { dgMoved = false; }, 0); }
     document.documentElement.classList.remove('hgg-dragging');
     if (d.ghost) d.ghost.remove();
     if (d.over) d.over.classList.remove('over');
@@ -701,41 +729,41 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
     place(d.id, d.over.classList.contains('slot') ? d.over.dataset.slot : null);
   };
   pane.addEventListener('pointerup', drop); pane.addEventListener('pointercancel', drop);
-  ft.addEventListener('click', (e) => { const b = e.target.closest('.lpb'); if (b) { const h = document.getElementById('lp' + b.dataset.lp); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
   pane.addEventListener('click', (e) => {
     if (!ex || !ex.sel || e.target.closest('.card')) return;
     const s = e.target.closest('.slot, .tray'); if (!s) return;
     place(ex.sel, s.classList.contains('slot') ? s.dataset.slot : null);
   });
-  // ---------- loupe géante : au survol d'une zone trop chargée, une grande loupe montre la zone agrandie ; clic = on y va ----------
-  const lens = document.createElement('div');
-  lens.className = 'lens'; lens.hidden = true; lens.setAttribute('aria-hidden', 'true');
-  lens.innerHTML = '<div class="lens-in"></div><span class="lens-t">Clique pour zoomer</span>';
-  document.body.appendChild(lens);
-  let lensJ = -1;
-  const lensOff = () => { lens.hidden = true; lensJ = -1; };
-  ft.addEventListener('pointermove', (e) => {
-    if (e.pointerType === 'touch') return;
-    const z = e.target.closest('.lpz'); if (!z) { if (lensJ >= 0) lensOff(); return; }
-    const j = +z.dataset.lp, head = document.getElementById('lp' + j), src = head && head.nextElementSibling;
-    if (!src) return;
-    const inn = lens.firstChild;
-    if (lensJ !== j) { inn.replaceChildren(src.cloneNode(true)); lensJ = j; lens.hidden = false; }
-    const main = ft.querySelector('.ftin'), r = main.getBoundingClientRect(), Wm = main.offsetWidth;
-    const from = +main.dataset.from, to = +main.dataset.to, a = +head.dataset.a, b = +head.dataset.b;
-    const x0 = 26, x1 = Wm - 52, v = Math.max(a, Math.min(b, from + (e.clientX - r.left - x0) / (x1 - x0) * (to - from)));
-    const cl = inn.firstChild, xl = x0 + (v - a) / (b - a) * (x1 - x0), yl = +cl.dataset.bm + (e.clientY - r.top - +main.dataset.bm), S = 0.9, R = lens.offsetWidth / 2;
-    cl.style.transform = `translate3d(${R - xl * S}px,${R - yl * S}px,0) scale(${S})`;
-    lens.style.transform = `translate3d(${e.clientX - R}px,${e.clientY - R}px,0)`;
-  });
-  ft.addEventListener('pointerleave', lensOff);
-  addEventListener('scroll', lensOff, { passive: true });
+  // ---------- zoom sur place : clic sur une zone trop chargée = elle s'agrandit par-dessus la frise ----------
+  function zoomOpen(j, quiet) {
+    const z = ft.querySelector('.zm'); if (!z) { zoomJ = -1; return; }
+    const ps = z.querySelectorAll('.zm-p'); j = Math.max(0, Math.min(ps.length - 1, j)); zoomJ = j;
+    ps.forEach((p, k) => p.classList.toggle('on', k === j));
+    z.querySelector('.zm-top h3').textContent = 'Zoom : ' + ps[j].dataset.t;
+    z.querySelector('.zm-top small').textContent = ps[j].dataset.n + ' cases' + (ps.length > 1 ? ` · zone ${j + 1} / ${ps.length}` : '');
+    z.querySelectorAll('[data-zs]').forEach((b) => { b.hidden = ps.length < 2; b.disabled = +b.dataset.zs < 0 ? j === 0 : j === ps.length - 1; });
+    if (quiet) z.querySelectorAll('.zm-box,.zm-bg').forEach((x) => { x.style.animation = 'none'; });
+    for (let n = z.parentElement; n; n = n.parentElement) n.classList.remove('hgg-stamp', 'zin');   // une animation figée ferait du cadre la référence du zoom
+    z.hidden = false;
+    document.documentElement.classList.add('hgg-zoom');
+    document.documentElement.classList.toggle('hgg-zt', thMode !== 'learn');
+    if (!quiet) z.querySelector('.zm-top [data-zx]').focus({ preventScroll: true });
+  }
+  function zoomClose() {
+    zoomJ = -1; const z = ft.querySelector('.zm'); if (z) z.hidden = true;
+    document.documentElement.classList.remove('hgg-zoom', 'hgg-zt');
+  }
   ft.addEventListener('click', (e) => {
-    const z = e.target.closest('.lpz'); if (!z) return;
-    lensOff();
-    const h = document.getElementById('lp' + z.dataset.lp); if (!h) return;
-    h.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    const f = h.nextElementSibling; f.classList.remove('flash-z'); void f.offsetWidth; f.classList.add('flash-z');
+    if (dgMoved) return;
+    const z = e.target.closest('.lpz, .lpb');
+    if (z) { e.preventDefault(); zoomOpen(+z.dataset.lp); return; }
+    if (e.target.closest('[data-zx]')) { zoomClose(); return; }
+    const st = e.target.closest('[data-zs]'); if (st) zoomOpen(zoomJ + +st.dataset.zs, true);
+  });
+  addEventListener('keydown', (e) => {
+    if (zoomJ < 0) return;
+    if (e.key === 'Escape') zoomClose();
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') zoomOpen(zoomJ + (e.key === 'ArrowRight' ? 1 : -1), true);
   });
 
   // ---------- la giga roulette : toutes les frises en miniature, floues ; on tourne, on lâche, elle s'ouvre ----------
@@ -745,6 +773,9 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
   grch.innerHTML = CHS.map((c) => `<button type="button" data-ch="${c}"><b>${c}</b><span>${esc(chName(c))}</span><small>${TH.filter((t) => t.ch === c).length} frises</small></button>`).join('');
   let grBuilt = false, grIdx = 0, settleT = 0, armT = 0, touched = false, down = false;
   const IH = () => (grd.firstElementChild ? grd.firstElementChild.offsetHeight : 300);
+  const STK = matchMedia('(max-width:760px)');
+  const isStack = () => STK.matches;
+  let sw = null, swX = 0, swiped = false;
   function grBuild() {
     if (grBuilt) return; grBuilt = true;
     const keep = thMode; thMode = 'learn';
@@ -759,6 +790,8 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
   }
   function grScale() { const w = grd.clientWidth, it = grd.querySelector('.gi'); if (w) grd.style.setProperty('--gs', Math.min(1, Math.max((w - 24) / 1200, (it ? it.offsetHeight : 330) / 620))); }
   function grPaint() {
+    grd.classList.toggle('stack', isStack());
+    if (isStack()) return stackPaint();
     const c = grd.scrollTop + grd.clientHeight / 2, h = IH();
     let best = 0, bd = 1e9;
     grd.querySelectorAll('.gi').forEach((el, i) => {
@@ -772,10 +805,49 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
     const ch = TH[best].ch;
     grch.querySelectorAll('[data-ch]').forEach((b) => b.setAttribute('aria-current', +b.dataset.ch === +ch));
   }
-  const goTo = (i, smooth) => { const el = grd.children[i]; if (el) grd.scrollTo({ top: el.offsetTop - (grd.clientHeight - el.offsetHeight) / 2, behavior: smooth ? 'smooth' : 'auto' }); };
+  function stackPaint() {
+    grd.querySelectorAll('.gi').forEach((el, i) => {
+      const d = i - grIdx;
+      let tf, op;
+      if (d === 0) { tf = `translate3d(${swX}px,0,0) rotate(${swX / 18}deg)`; op = 1; }
+      else if (d < 0) { tf = 'translate3d(-125%,0,0) rotate(-14deg)'; op = 0; }
+      else { const k = Math.min(d, 3) - Math.min(1, Math.abs(swX) / 140) * (d <= 2 ? 1 : 0); tf = `translate3d(0,${k * 13}px,0) scale(${1 - k * 0.05})`; op = d > 2 ? 0 : 1 - k * 0.18; }
+      el.style.transform = tf; el.style.opacity = String(op); el.style.zIndex = String(100 - Math.abs(d));
+      el.style.pointerEvents = d === 0 ? '' : 'none';
+      el.classList.toggle('on', d === 0);
+      let tags = el.querySelector('.sw-tags');
+      if (d === 0) {
+        if (!tags) { tags = document.createElement('div'); tags.className = 'sw-tags'; tags.innerHTML = '<span class="sw-tag l">Suivante ›</span><span class="sw-tag r">‹ Précédente</span>'; el.appendChild(tags); }
+        tags.children[0].style.opacity = String(Math.min(1, Math.max(0, -swX / 90)));
+        tags.children[1].style.opacity = String(Math.min(1, Math.max(0, swX / 90)));
+      } else if (tags) tags.remove();
+    });
+    const ch = TH[grIdx].ch;
+    grch.querySelectorAll('[data-ch]').forEach((b) => { const on = +b.dataset.ch === +ch; b.setAttribute('aria-current', on); if (on && b.scrollIntoView && grch.scrollWidth > grch.clientWidth) grch.scrollTo({ left: b.offsetLeft - 12, behavior: 'smooth' }); });
+  }
+  grd.addEventListener('pointerdown', (e) => {
+    if (!isStack() || e.button > 0) return;
+    sw = { x: e.clientX, y: e.clientY, id: e.pointerId, h: null }; swiped = false;
+  });
+  grd.addEventListener('pointermove', (e) => {
+    if (!sw || e.pointerId !== sw.id) return;
+    const dx = e.clientX - sw.x, dy = e.clientY - sw.y;
+    if (sw.h === null) { if (Math.hypot(dx, dy) < 8) return; sw.h = Math.abs(dx) > Math.abs(dy); if (!sw.h) { sw = null; return; } try { grd.setPointerCapture(e.pointerId); } catch (err) {} grd.children[grIdx] && grd.children[grIdx].classList.add('drag'); }
+    swX = dx; swiped = true; stackPaint();
+  });
+  const swEnd = (e) => {
+    if (!sw) return;
+    const top = grd.children[grIdx]; if (top) top.classList.remove('drag');
+    const dx = swX; sw = null; swX = 0;
+    if (dx < -70 && grIdx < TH.length - 1) grIdx++;
+    else if (dx > 70 && grIdx > 0) grIdx--;
+    stackPaint();
+  };
+  grd.addEventListener('pointerup', swEnd); grd.addEventListener('pointercancel', swEnd);
+  const goTo = (i, smooth) => { if (isStack()) { grIdx = Math.max(0, Math.min(TH.length - 1, i)); stackPaint(); return; } const el = grd.children[i]; if (el) grd.scrollTo({ top: el.offsetTop - (grd.clientHeight - el.offsetHeight) / 2, behavior: smooth ? 'smooth' : 'auto' }); };
   const disarm = () => { clearTimeout(armT); grd.querySelectorAll('.arm').forEach((x) => x.classList.remove('arm')); };
   function arm() {
-    disarm(); if (!touched || down) return;
+    disarm(); if (!touched || down || isStack()) return;
     const el = grd.children[grIdx]; if (!el) return;
     el.classList.add('arm');
     armT = setTimeout(() => grOpen(grIdx), 850);
@@ -790,6 +862,7 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
   addEventListener('pointerup', () => { if (down) { down = false; clearTimeout(settleT); settleT = setTimeout(arm, 170); } });
   grd.addEventListener('click', (e) => {
     const it = e.target.closest('.gi'); if (!it) return;
+    if (swiped) { swiped = false; return; }
     const i = +it.dataset.i;
     if (i === grIdx) grOpen(i); else { touched = false; goTo(i, true); }
   });
@@ -825,7 +898,7 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
   }
   function grShow() {
     if (thMode !== 'learn') setThMode('learn');
-    P.classList.add('picking'); lensOff();
+    P.classList.add('picking'); zoomClose();
     grBuild(); grScale();
     const i = Math.max(0, TH.findIndex((t) => t.id === thSel.value));
     requestAnimationFrame(() => { goTo(i, false); grPaint(); });
@@ -834,7 +907,7 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
 
   let thW = 0;
   addEventListener('resize', () => {
-    if (P.classList.contains('picking')) { grScale(); grPaint(); return; }
+    if (P.classList.contains('picking')) { const was = grd.classList.contains('stack'); grScale(); grPaint(); if (was !== isStack()) goTo(grIdx, false); return; }
     if (!P.hidden && ft.clientWidth !== thW) { thW = ft.clientWidth; drawTheme(); }
   });
 
