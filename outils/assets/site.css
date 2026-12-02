@@ -179,3 +179,12 @@ html.hgg-focus .hgg-exit{display:none}
 @media print{.hgg-launch,.hgg-go-fx{display:none!important}.hgg-work{display:block!important}}
 html.hgg-exo .hgg-back-set{display:none}
 .hgg-launch[hidden],.hgg-launch .lf[hidden]{display:none!important}
+/* style « papier d'état-major » commun (le même que les frises) : quadrillage, bord encre, ombre franche, couleurs vives */
+.hgg-launch{--paper:#F4EFE1;--grid:rgba(110,95,55,.10);background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;border:2px solid var(--ink);border-radius:8px;box-shadow:6px 6px 0 color-mix(in srgb,var(--ink) 22%,transparent)}
+[data-theme=dark] .hgg-launch{--paper:#1D201B;--grid:rgba(190,200,160,.07)}
+.hgg-launch::before{border-color:color-mix(in srgb,var(--ink) 25%,transparent);border-radius:4px}
+.hgg-launch .rl-btn{border:2px solid var(--ink);border-radius:6px;box-shadow:3px 3px 0 color-mix(in srgb,var(--ink) 15%,transparent)}
+.hgg-launch .seg{border:2px solid var(--ink);border-radius:8px}
+.hgg-launch .go{border-radius:6px;background:#D0312D;color:#fff;box-shadow:4px 4px 0 color-mix(in srgb,var(--ink) 35%,transparent)}
+.hgg-launch .go:hover{box-shadow:6px 6px 0 color-mix(in srgb,var(--ink) 35%,transparent)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hgg-launch{--paper:#1D201B;--grid:rgba(190,200,160,.07)}}

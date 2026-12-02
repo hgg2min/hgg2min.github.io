@@ -253,3 +253,12 @@ Après chaque réponse, la fiche de l'événement s'affiche en grand, en haut de
 - Chaque case et chaque phase peut porter un drapeau (`f` dans `frises-themes.json` : fr, us, urss, cn, vn, dz, il, arab…), dessiné par `HGG_DRAPEAU` dans `icones.js`.
 - Couleurs par camp : France bleu roi, États-Unis bleu marine, communistes rouge, monde arabe vert, Japon pourpre, Allemagne noir, Italie vert.
 - `split: ["Nord", "Sud"]` coupe la frise en deux autour de l'axe : les événements `s: "n"` au-dessus, `s: "s"` en dessous (11 frises en ont un).
+
+## Frises thématiques : couleurs du cours, liens, loupe
+
+- Plus de traits obliques : les flèches vont à angle droit de la case à la date exacte, et les phases « hachurées » sont en trame de points. Les phases s'arrêtent à la pointe de la flèche.
+- Couleurs plus vives (saturation relevée automatiquement à partir de `frises-themes.json`).
+- Cases au code couleur du cours : date en rouge ; texte en bleu (notion), vert (acteur, auteur), violet-rose (lieu, échelle) ou jaune (chiffre). La catégorie vient de l'article du cours relié ; on peut la forcer avec `k` (`notion`, `auteur`, `echelle`, `chiffre`) sur un événement.
+- Liens : à la construction du site, chaque case et chaque phase est reliée à l'article du cours le plus proche (mots rares en commun, même époque). Sans article sûr, le lien ouvre le lexique sur le mot clé. Les liens sont désactivés pendant l'entraînement.
+- Loupe : jamais plus de 3 lignes de cases de chaque côté. Si une période est trop chargée, ses cases partent dans une « loupe » agrandie sous la grande frise. La zone est encadrée en pointillés jaunes sur la grande frise, avec un bouton « 🔍 loupe ↓ ».
+- Les panneaux de lancement des exercices reprennent le même papier quadrillé, avec bord encre et ombre franche.

@@ -89,6 +89,30 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
 .ftsvg .zn{fill:#1C6FC4;fill-opacity:.055}.ftsvg .zs{fill:#C2410C;fill-opacity:.06}
 .ft .side{position:absolute;left:14px;font:700 12px "Stardos Stencil",Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:4px;color:#fff;z-index:1}
 .ft .side.n{background:#1C4F8F}.ft .side.s{background:#9A3A0C}
+/* code couleur du cours dans les cases : date rouge, notion bleu, acteur vert, lieu violet-rose, chiffre jaune */
+.ft,.th-lg{--k-date:#D0312D;--k-notion:#1A63C7;--k-auteur:#14894F;--k-echelle:#B2309E;--k-chiffre:#C99400}
+[data-theme=dark] .ft,[data-theme=dark] .th-lg{--k-date:#FF7A6E;--k-notion:#6FA8FF;--k-auteur:#4FD08C;--k-echelle:#F07BDF;--k-chiffre:#FFD34D}
+.ft .box{box-shadow:inset 6px 0 0 var(--k),3px 3px 0 color-mix(in srgb,var(--ink) 18%,transparent);padding-left:15px}
+.ft .box>b{color:var(--k-date)}
+.ft .box>span:not(.slot),.ft .box>a{font:600 13.5px/1.25 Inter,system-ui,sans-serif;color:var(--k);text-decoration:none;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ft .box>a:hover{text-decoration:underline}
+.ft .box>a::after,.ft .phl>a::after{content:" ↗";font-size:.8em;opacity:.55}
+.ft .phl>a{pointer-events:auto;font:700 12.5px/1.2 Inter,system-ui,sans-serif;background:var(--card);color:var(--ink);padding:2px 7px;border-radius:6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:0 0 0 1px var(--line);text-decoration:none}
+.ft .phl.dark>a{background:none;box-shadow:none;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.ft .phl>a:hover{text-decoration:underline}
+.ft .phl.vert>a{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-size:11px;padding:3px 1px;max-height:100%}
+.ftsvg .arr{fill:none}
+.ftsvg .sep.mo{stroke-width:1;opacity:.6}
+.ftsvg .lp{fill:rgba(255,193,7,.12);stroke:#E0A100;stroke-width:2.5;stroke-dasharray:7 5}
+.ft .lpb{position:absolute;z-index:3;transform:translate(-50%,-50%);border:2px solid #E0A100;background:#FFC93C;color:#2A2000;font:800 12px Inter,system-ui,sans-serif;padding:4px 10px;border-radius:999px;white-space:nowrap;cursor:pointer;box-shadow:0 4px 12px -4px rgba(0,0,0,.4)}
+.ft .lpb:hover{background:#FFD866}
+.ft .lp-h{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:22px 16px 4px;padding-top:16px;border-top:2.5px dashed #E0A100}
+.ft .lp-h h3{margin:0;font:400 20px "Stardos Stencil",Georgia,serif;text-transform:uppercase;letter-spacing:.05em}
+.ft .lp-h small{color:var(--sub);font-size:13px}
+.th-lg .kc{display:inline-flex;flex-wrap:wrap;gap:4px 12px;margin-left:auto}
+.th-lg .kc b{font:700 12.5px Inter,system-ui,sans-serif}
+.th-lg .kc b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;background:currentColor;margin-right:5px}
+.k-date{color:var(--k-date)}.k-notion{color:var(--k-notion)}.k-auteur{color:var(--k-auteur)}.k-echelle{color:var(--k-echelle)}.k-chiffre{color:var(--k-chiffre)}
 /* frise */
 .tl{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;touch-action:pan-y;overscroll-behavior-x:contain;user-select:none;-webkit-user-select:none;cursor:grab}
 .tl .ev.lv2{background:var(--card);border-left-width:3px}
@@ -393,61 +417,129 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
     return `<span class="slot ${cls}${c ? ' full' : ''}${st}" data-slot="${id}">${c ? cardHtml(c) : '<i>glisse une carte ici</i>'}</span>`;
   };
 
+  // couleurs plus vives : même teinte, saturation relevée
+  const vivid = (hex) => {
+    const m = /^#?([0-9a-f]{6})$/i.exec(hex || ''); if (!m) return hex;
+    let [r, g, b] = [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16) / 255);
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l0 = (mx + mn) / 2, d = mx - mn;
+    let h = 0, s0 = d ? d / (1 - Math.abs(2 * l0 - 1)) : 0;
+    if (d) h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    const sat = d ? Math.min(1, s0 * 1.35 + 0.08) : 0, l = Math.max(0.3, Math.min(0.54, l0 * 1.04));
+    const c = (1 - Math.abs(2 * l - 1)) * sat, x = c * (1 - Math.abs(((h % 6) + 6) % 2 - 1)), o = l - c / 2;
+    const hh = ((h % 6) + 6) % 6;
+    [r, g, b] = hh < 1 ? [c, x, 0] : hh < 2 ? [x, c, 0] : hh < 3 ? [0, c, x] : hh < 4 ? [0, x, c] : hh < 5 ? [x, 0, c] : [c, 0, x];
+    return '#' + [r, g, b].map((v) => Math.round((v + o) * 255).toString(16).padStart(2, '0')).join('');
+  };
+  // code couleur du cours : date rouge, notion bleu, acteur/auteur vert, lieu/échelle violet-rose, chiffre jaune
+  const KIND = { notion: 'Notion', auteur: 'Acteur, auteur', echelle: 'Lieu, échelle', chiffre: 'Chiffre' };
+  const kindOf = (e) => KIND[e.k] ? e.k
+    : /\d[\d\s  ,.]*\s*(millions?|milliards?|%|morts|victimes|km)/i.test(e.t) ? 'chiffre'
+    : /^(Indépendance|Invasion|Débarquement|Bataille|Annexion|Bombe atomique|Siège|Partition|Massacres?)\b/i.test(e.t) ? 'echelle' : 'notion';
+  const linkOf = (x) => x.u ? 'cours/' + x.u.split('#').map(encodeURIComponent).join('#') : x.q ? 'lexique.html?q=' + encodeURIComponent(x.q) : '';
+  const ROWS = 3;   // jamais plus de 3 lignes de cases de chaque côté : au-delà, la zone part dans une loupe
+
+  // dessine une frise (la grande, ou une loupe) entre from et to ; renvoie le HTML, la hauteur et les cases qui ne tiennent pas
+  function frise(t, from, to, list, W, marks, loose) {
+    const train = thMode !== 'learn', span = to - from;
+    const phs = t.phases.map((p, i) => ({ p, i, va: dv(p.a), vb: dv(p.b) })).filter((q) => q.vb > from && q.va < to);
+    const lanes = Math.max(1, ...phs.map((q) => (q.p.l || 0) + 1)), LH = lanes > 1 ? 44 : 64;
+    const x0 = 26, x1 = W - 52, tip = W - 10, X = (v) => x0 + (v - from) / span * (x1 - x0);
+    const n = list.length, bw = Math.max(136, Math.min(214, (W - 40) / Math.max(1, Math.ceil(n / 2)) - 14)), bh = thMode === 'dt' ? 84 : 76, gapY = 30;
+    // cases au plus près de leur date, au-dessus et au-dessous, sans se chevaucher ni s'éloigner de leur date
+    const A = ['a0', 'a1', 'a2'], B = ['b0', 'b1', 'b2'], order = ['a0', 'b0', 'a1', 'b1', 'a2', 'b2'], last = {}, over = [];
+    const evs = list.map((p) => ({ ...p }));
+    for (const p of evs) {
+      const want = Math.max(4, Math.min(W - bw - 4, X(p.v) - bw / 2));
+      const rows = t.split ? (p.e.s === 's' ? B : A) : order;
+      const free = (r, slack) => (last[r] ?? -1e9) + 12 <= want + slack;
+      let row = rows.find((r) => free(r, 0)) || rows.find((r) => free(r, bw * 0.45));
+      if (!row) {
+        if (!loose) { over.push(p); continue; }
+        row = rows.reduce((x, y) => ((last[x] ?? -1e9) <= (last[y] ?? -1e9) ? x : y));
+      }
+      p.row = row; p.left = Math.min(W - bw - 4, Math.max(want, (last[row] ?? -1e9) + 12)); last[row] = p.left + bw;
+    }
+    const placed = evs.filter((p) => p.row);
+    const na = Math.max(marks === 'lp' ? 0 : 1, ...placed.filter((p) => p.row[0] === 'a').map((p) => +p.row[1] + 1)), nb = Math.max(0, ...placed.filter((p) => p.row[0] === 'b').map((p) => +p.row[1] + 1));
+    const bt = 10 + na * (bh + gapY) + 6 + (t.split ? 18 : 0), bb = bt + lanes * LH, lab = bb + 30, H = lab + 10 + (t.split ? 22 : 0) + nb * (bh + gapY) + 4;
+    const rowTop = (r) => r[0] === 'a' ? 10 + (na - 1 - +r[1]) * (bh + gapY) : lab + 16 + (t.split ? 22 : 0) + +r[1] * (bh + gapY);
+    const step = [1, 2, 5, 10].find((s) => (x1 - x0) / (span / s) >= 70) || 10;
+    const band = `M${x0} ${bt}H${x1}L${tip} ${(bt + bb) / 2}L${x1} ${bb}H${x0}Z`, cid = 'bc' + Math.random().toString(36).slice(2, 7);
+    let svg = `<svg class="ftsvg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs>` +
+      `<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>` +
+      `<clipPath id="${cid}"><path d="${band}"/></clipPath>` +
+      // « hachures » sans traits obliques : une trame de points
+      Object.entries(t.kinds).map(([k, K]) => `<pattern id="h-${k}" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" class="bgc"/><circle cx="4" cy="4" r="2.1" fill="${vivid(K.c)}"/></pattern>`).join('') + '</defs>';
+    if (t.split) svg += `<rect class="zn" x="0" y="0" width="${W}" height="${bt}"/><rect class="zs" x="0" y="${bb}" width="${W}" height="${H - bb}"/>`;
+    svg += `<path class="band" d="${band}"/><g clip-path="url(#${cid})">`;
+    for (const q of phs) { const a = X(Math.max(from, q.va)), b = X(Math.min(to, q.vb)), K = t.kinds[q.p.k]; svg += `<rect x="${a}" y="${bt + (q.p.l || 0) * LH}" width="${Math.max(2, b - a)}" height="${LH}" fill="${K.s === 'hatch' ? `url(#h-${q.p.k})` : vivid(K.c)}"/>`; }
+    svg += '</g>';
+    if (span <= 4) for (let mo = Math.ceil(from * 12); mo / 12 <= to; mo++) if (mo % 12) svg += `<line class="sep mo" x1="${X(mo / 12)}" x2="${X(mo / 12)}" y1="${bb - 8}" y2="${bb}"/>`;
+    for (let y = Math.ceil(from / step) * step; y <= to; y += step) {
+      svg += `<line class="sep" x1="${X(y)}" x2="${X(y)}" y1="${bt}" y2="${bb + (y === to ? 0 : 8)}"/>`;
+      if (y + step <= to + 1e-9 || step > 1) svg += `<text class="yr" x="${step === 1 && y + 1 <= to ? X(y + 0.5) : X(y)}" y="${bb + 24}">${y}</text>`;
+    }
+    svg += `<path class="band edge" d="${band}"/>`;
+    // flèches droites, à angle droit : de la case jusqu'à la date exacte
+    for (const p of placed) {
+      const top = rowTop(p.row), up = p.row[0] === 'a', xv = X(p.v), sx = Math.max(p.left + 14, Math.min(p.left + bw - 14, xv));
+      const y1 = up ? top + bh : top, y2 = up ? bt - 2 : bb + 2, ye = up ? bt - 9 - +p.row[1] * 5 : bb + 7 + +p.row[1] * 4;
+      svg += Math.abs(sx - xv) < 1 ? `<path class="arr" d="M${xv} ${y1}V${y2}" marker-end="url(#ah)"/>` : `<path class="arr" d="M${sx} ${y1}V${ye}H${xv}V${y2}" marker-end="url(#ah)"/>`;
+    }
+    for (const m of Array.isArray(marks) ? marks : []) svg += `<rect class="lp" x="${X(m.a)}" y="${bt - 5}" width="${Math.max(6, X(m.b) - X(m.a))}" height="${bb - bt + 10}" rx="7"/>`;
+    svg += '</svg>';
+    let html = svg;
+    for (const q of phs) {
+      const a = Math.max(x0, X(q.va)), w = Math.min(x1, X(q.vb)) - a, dark = t.kinds[q.p.k].s !== 'hatch', href = !train && linkOf(q.p);
+      const inner = `${q.p.f && window.HGG_DRAPEAU ? HGG_DRAPEAU(q.p.f) : ''}${esc(q.p.t)}`;
+      html += `<div class="phl${dark ? ' dark' : ''}${w < Math.min(160, q.p.t.length * 7.2 + 20) && thMode !== 'ev' ? ' vert' : ''}" style="left:${a}px;top:${bt + (q.p.l || 0) * LH}px;width:${w}px;height:${LH}px">` +
+        (thMode === 'ev' ? slotHtml('p' + q.i, 'sp') : href ? `<a href="${href}" title="${esc(q.p.t)} : voir dans le cours">${inner}</a>` : `<span title="${esc(q.p.t)}">${inner}</span>`) + '</div>';
+    }
+    for (const p of placed) {
+      const k = kindOf(p.e), href = linkOf(p.e);
+      const date = `<b>${esc(dlabel(p.e))}</b>`, txt = href && !train ? `<a class="k-${k}" href="${href}" title="Voir dans le cours">${esc(p.e.t)}</a>` : `<span class="k-${k}">${esc(p.e.t)}</span>`;
+      html += `<div class="box${p.e.f ? ' hasf' : ''}" style="left:${p.left}px;top:${rowTop(p.row)}px;width:${bw}px;height:${bh}px;--k:var(--k-${k})">` + (p.e.f && window.HGG_DRAPEAU ? HGG_DRAPEAU(p.e.f, 'flag bf') : '') +
+        (thMode === 'ev' ? date + slotHtml('e' + p.i, 'se') : thMode === 'dt' ? slotHtml('e' + p.i, 'sd') + txt : date + txt) + '</div>';
+    }
+    (Array.isArray(marks) ? marks : []).forEach((m, j) => { html += `<button type="button" class="lpb" data-lp="${j}" style="left:${(X(m.a) + X(m.b)) / 2}px;top:${bb - 2}px">🔍 ${m.n} cases · loupe ↓</button>`; });
+    if (t.split) html += `<div class="side n" style="top:${bt - 22}px">▲ ${esc(t.split[0])}</div><div class="side s" style="top:${lab + 6}px">▼ ${esc(t.split[1])}</div>`;
+    return { html: `<div class="ftin" style="width:${W}px;height:${H}px">${html}</div>`, over };
+  }
+
   function drawTheme() {
     const t = curT(); if (!t) return;
     try { localStorage.setItem('hgg-frise-th', t.id); } catch (e) {}
-    const W = Math.max(ft.clientWidth || 1000, 940), n = t.events.length, train = thMode !== 'learn';
-    const lanes = Math.max(1, ...t.phases.map((p) => (p.l || 0) + 1)), LH = lanes > 1 ? 44 : 64;
-    const x0 = 14, x1 = W - 52, tip = W - 10, X = (v) => x0 + (v - t.from) / (t.to - t.from) * (x1 - x0);
-    const bw = Math.max(136, Math.min(214, (W - 40) / Math.ceil(n / 2) - 14)), bh = thMode === 'dt' ? 84 : 76, gapY = 30;
-    // cases : au-dessus puis au-dessous de la frise, au plus près de leur date, sans se chevaucher
-    const order = ['a0', 'b0', 'a1', 'b1', 'a2', 'b2'], last = {};
-    const evs = t.events.map((e, i) => ({ e, i, v: dec(e.y, e.m || 0, e.d || 0) })).sort((a, b) => a.v - b.v);
-    for (const p of evs) {
-      const want = Math.max(4, Math.min(W - bw - 4, X(p.v) - bw / 2));
-      // frise en deux camps : le premier camp (nord) au-dessus de l'axe, le second (sud) au-dessous
-      const rows = t.split ? (p.e.s === 's' ? ['b0', 'b1', 'b2', 'b3'] : ['a0', 'a1', 'a2', 'a3']) : order;
-      let row = rows.find((r) => (last[r] ?? -1e9) + 12 <= want);
-      if (!row) row = rows.reduce((a, b) => ((last[a] ?? -1e9) <= (last[b] ?? -1e9) ? a : b));
-      p.row = row; p.left = Math.min(W - bw - 4, Math.max(want, (last[row] ?? -1e9) + 12)); last[row] = p.left + bw;
+    const W = Math.max(ft.clientWidth || 1000, 940), train = thMode !== 'learn', span = t.to - t.from;
+    const all = t.events.map((e, i) => ({ e, i, v: dec(e.y, e.m || 0, e.d || 0) })).sort((a, b) => a.v - b.v);
+    // trop de cases sur une période ? cette période part dans une loupe, agrandie sous la grande frise
+    let wins = [], main;
+    for (let it = 0; it < 5; it++) {
+      const inWin = (p) => wins.some((w) => p.v >= w.a && p.v <= w.b);
+      main = frise(t, t.from, t.to, all.filter((p) => !inWin(p)), W, null, it === 4);
+      if (!main.over.length) break;
+      for (const p of main.over) {
+        const pad = Math.max(0.4, span * Math.min(214, (W - 40) / 6) * 0.8 / (W - 66));   // environ une largeur de case de part et d'autre
+        const w = { a: Math.max(t.from, p.v - pad), b: Math.min(t.to, p.v + pad) };
+        const hit = wins.find((x) => w.a <= x.b + span * 0.04 && w.b >= x.a - span * 0.04);
+        if (hit) { hit.a = Math.min(hit.a, w.a); hit.b = Math.max(hit.b, w.b); } else wins.push(w);
+      }
+      wins.sort((x, y) => x.a - y.a);
+      for (let j = 1; j < wins.length; j++) if (wins[j].a <= wins[j - 1].b) { wins[j - 1].b = Math.max(wins[j - 1].b, wins[j].b); wins.splice(j--, 1); }
     }
-    const na = Math.max(1, ...evs.filter((p) => p.row[0] === 'a').map((p) => +p.row[1] + 1)), nb = Math.max(0, ...evs.filter((p) => p.row[0] === 'b').map((p) => +p.row[1] + 1));
-    const bt = 10 + na * (bh + gapY) + 6 + (t.split ? 18 : 0), bb = bt + lanes * LH, lab = bb + 30, H = lab + 10 + (t.split ? 22 : 0) + nb * (bh + gapY) + 4;
-    const rowTop = (r) => r[0] === 'a' ? 10 + (na - 1 - +r[1]) * (bh + gapY) : lab + 16 + (t.split ? 22 : 0) + +r[1] * (bh + gapY);
-    // graduations : une case par année si la frise est courte, sinon tous les 2, 5 ou 10 ans
-    const span = t.to - t.from, step = [1, 2, 5, 10].find((s) => (x1 - x0) / (span / s) >= 70) || 10;
-    let svg = `<svg class="ftsvg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs>` +
-      `<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>` +
-      Object.entries(t.kinds).map(([k, K]) => `<pattern id="h-${k}" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" class="bgc"/><line x1="0" y1="0" x2="0" y2="9" stroke="${K.c}" stroke-width="2.2"/></pattern>`).join('') + '</defs>';
-    if (t.split) svg += `<rect class="zn" x="0" y="0" width="${W}" height="${bt}"/><rect class="zs" x="0" y="${bb}" width="${W}" height="${H - bb}"/>`;
-    svg += `<path class="band" d="M${x0} ${bt}H${x1}L${tip} ${(bt + bb) / 2}L${x1} ${bb}H${x0}Z"/>`;
-    const ph = t.phases.map((p, i) => { const a = X(dv(p.a)), b = X(dv(p.b)), K = t.kinds[p.k]; return { p, i, a, b, K, y: bt + (p.l || 0) * LH }; });
-    for (const q of ph) svg += `<rect x="${q.a}" y="${q.y}" width="${Math.max(2, q.b - q.a)}" height="${LH}" fill="${q.K.s === 'hatch' ? `url(#h-${q.p.k})` : q.K.c}"/>`;
-    for (let y = Math.ceil(t.from / step) * step; y <= t.to; y += step) {
-      svg += `<line class="sep" x1="${X(y)}" x2="${X(y)}" y1="${bt}" y2="${bb + (y === t.to ? 0 : 8)}"/>`;
-      if (y + step <= t.to + 1e-9 || step > 1) svg += `<text class="yr" x="${step === 1 ? X(y + 0.5) : X(y)}" y="${bb + 24}">${y}</text>`;
-    }
-    svg += `<path class="band edge" d="M${x0} ${bt}H${x1}L${tip} ${(bt + bb) / 2}L${x1} ${bb}H${x0}Z"/>`;
-    for (const p of evs) {
-      const cx = p.left + bw / 2, top = rowTop(p.row), up = p.row[0] === 'a';
-      svg += `<line class="arr" x1="${cx}" y1="${up ? top + bh : top}" x2="${X(p.v)}" y2="${up ? bt - 2 : bb + 2}" marker-end="url(#ah)"/>`;
-    }
-    svg += '</svg>';
-    let html = svg;
-    for (const q of ph) {
-      const w = q.b - q.a, dark = q.K.s !== 'hatch';
-      html += `<div class="phl${dark ? ' dark' : ''}${w < Math.min(160, q.p.t.length * 7.2 + 20) && thMode !== 'ev' ? ' vert' : ''}" style="left:${q.a}px;top:${q.y}px;width:${w}px;height:${LH}px">` +
-        (thMode === 'ev' ? slotHtml('p' + q.i, 'sp') : `<span title="${esc(q.p.t)}">${q.p.f && window.HGG_DRAPEAU ? HGG_DRAPEAU(q.p.f) : ''}${esc(q.p.t)}</span>`) + '</div>';
-    }
-    for (const p of evs) {
-      const date = `<b>${esc(dlabel(p.e))}</b>`, txt = `<span>${esc(p.e.t)}</span>`;
-      html += `<div class="box${p.e.f ? ' hasf' : ''}" style="left:${p.left}px;top:${rowTop(p.row)}px;width:${bw}px;height:${bh}px${p.e.f && window.HGG_DRAPEAU ? '' : ''}">` + (p.e.f && window.HGG_DRAPEAU ? HGG_DRAPEAU(p.e.f, 'flag bf') : '') +
-        (thMode === 'ev' ? date + slotHtml('e' + p.i, 'se') : thMode === 'dt' ? slotHtml('e' + p.i, 'sd') + txt : date + txt) + '</div>';
-    }
+    wins.forEach((w) => { w.n = all.filter((p) => p.v >= w.a && p.v <= w.b).length; });
+    wins = wins.filter((w) => w.n > 1);
+    const inWin = (p) => wins.some((w) => p.v >= w.a && p.v <= w.b);
+    main = frise(t, t.from, t.to, all.filter((p) => !inWin(p)), W, wins, true);
+    const fmt = (v) => { const y = Math.floor(v), m = Math.floor((v - y) * 12); return m ? `${MOIS[m]} ${y}` : String(y); };
+    let loupes = '';
+    wins.forEach((w, j) => {
+      const L = frise(t, w.a, w.b, all.filter((p) => p.v >= w.a && p.v <= w.b), W, 'lp', true);
+      loupes += `<div class="lp-h" id="lp${j}"><span>🔍</span><h3>Loupe : ${fmt(w.a)} – ${fmt(w.b)}</h3><small>${w.n} cases trop serrées sur la grande frise, agrandies ici</small></div>` + L.html;
+    });
     const ico = window.HGG_ICONE ? HGG_ICONE(t.ic || 'globe') : '';
-    if (t.split) html += `<div class="side n" style="top:${bt - 22}px">▲ ${esc(t.split[0])}</div><div class="side s" style="top:${lab + 6}px">▼ ${esc(t.split[1])}</div>`;
-    ft.innerHTML = `<div class="ft-wm">${ico}</div><div class="ft-title"><span class="ft-badge">${ico}</span><h2>${esc(t.t)}</h2><small>${t.from} – ${t.to}</small></div><div class="ftin" style="width:${W}px;height:${H}px">${html}</div>`;
-    document.getElementById('th-lg').innerHTML = Object.values(t.kinds).map((K) => `<span><i style="${K.s === 'hatch' ? `background:repeating-linear-gradient(45deg,${K.c} 0 2px,transparent 2px 6px);border:1.5px solid ${K.c}` : `background:${K.c}`}"></i>${esc(K.t)}</span>`).join('');
+    ft.innerHTML = `<div class="ft-wm">${ico}</div><div class="ft-title"><span class="ft-badge">${ico}</span><h2>${esc(t.t)}</h2><small>${t.from} – ${t.to}</small></div>${main.html}${loupes}`;
+    document.getElementById('th-lg').innerHTML = Object.values(t.kinds).map((K) => `<span><i style="${K.s === 'hatch' ? `background:radial-gradient(circle,${vivid(K.c)} 1.6px,transparent 2px) 0 0/6px 6px;border:1.5px solid ${vivid(K.c)}` : `background:${vivid(K.c)}`}"></i>${esc(K.t)}</span>`).join('') +
+      `<span class="kc"><b class="k-date">Date</b>${Object.entries(KIND).map(([k, l]) => `<b class="k-${k}">${l}</b>`).join('')}</span>`;
     // bac des cartes et boutons de l'entraînement
     tray.hidden = !train;
     const act = document.getElementById('th-act');
@@ -526,6 +618,7 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
     place(d.id, d.over.classList.contains('slot') ? d.over.dataset.slot : null);
   };
   pane.addEventListener('pointerup', drop); pane.addEventListener('pointercancel', drop);
+  ft.addEventListener('click', (e) => { const b = e.target.closest('[data-lp]'); if (b) { const h = document.getElementById('lp' + b.dataset.lp); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
   pane.addEventListener('click', (e) => {
     if (!ex || !ex.sel || e.target.closest('.card')) return;
     const s = e.target.closest('.slot, .tray'); if (!s) return;

@@ -455,9 +455,52 @@ fs.writeFileSync(path.join(OUT, 'reviser.html'), tpl('reviser.html', { TITRE: es
     const f = ordered.find((g) => g.file === x.f);
     x.lv = x.a && f.essIds.has(x.a) ? 1 : P.frise.some((p) => p.t === x.t) ? 2 : 3;
   }
+  // frises thématiques : chaque événement et chaque phase est relié à l'article du cours le plus proche (mots rares en commun,
+  // même chapitre, même année), et prend la couleur de sa catégorie (notion, acteur, lieu, chiffre)
+  const themes = JSON.parse(fs.readFileSync(path.join(ROOT, 'frises-themes.json'), 'utf8'));
+  {
+    const STOPW = new Set('dans pour avec entre vers apres avant sous leur leurs plus sont comme mais dont cette tout tous toute depuis contre selon etre fait faire bien encore autre autres deux trois debut fin premiere premier seconde second grande grand grandes grands nouvelle nouveau'.split(' '));
+    const wds = (t) => [...new Set(t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !STOPW.has(w)))];
+    const arts = ordered.flatMap((f) => Object.entries(f.entries).map(([a, e]) => {
+      const lx = f.lex.find((l) => l.ancre === a);
+      return { f: f.file, ch: +f.ch, a, w: wds(e.titre), ys: (e.titre.match(/\b(1[5-9]\d\d|20[0-4]\d)\b/g) || []).map(Number), cat: lx ? lx.cat : '' };
+    }));
+    const df = {}; for (const x of arts) for (const w of x.w) df[w] = (df[w] || 0) + 1;
+    const idf = (w) => Math.log(1 + arts.length / (df[w] || 0.5));
+    // mots trop courants pour suffire seuls (« Indépendance de la Libye » ≠ « Indépendance ≠ décolonisation »)
+    const WEAK = new Set('doctrine mondiale mondial occupation americaine americains marche rome pologne allemagne alger japon independance creation guerre guerres crise conference accords accord traite traites plan bataille capitulation invasion chute mouvement union ordre conseil revolution massacres entree retour fin mort politique systeme apogee montee etat etats nations proclamation reconnaissent defaite victoire premier premiere debut annonce ouverture lance publie choisit tournant domine reconquete'.split(' '));
+    const near = (x, y, y2) => !x.ys.length || !y || (x.ys.length >= 2 ? y2 >= Math.min(...x.ys) - 1 && y <= Math.max(...x.ys) + 1 : x.ys.some((v) => v >= y - 1 && v <= (y2 || y) + 1));
+    const best = (t, y, ch, y2) => {
+      const w = wds(t); if (!w.length) return null;
+      const wt = (v) => idf(v) * (WEAK.has(v) ? 0.3 : 1);
+      const tot = w.reduce((n, x) => n + wt(x), 0);
+      let top = null, ts = 0;
+      for (const x of arts) {
+        const com = w.filter((v) => x.w.includes(v)); if (!com.some((v) => !WEAK.has(v))) continue;
+        if (!near(x, y, y2)) continue;                         // pas la même époque : ce n'est pas le bon article
+        if (x.ch !== +ch && !(x.ys.length && y)) continue;     // autre chapitre : seulement si les dates concordent
+        let sc = com.reduce((n, v) => n + wt(v), 0) / tot;
+        if (x.ch === +ch) sc += 0.1;
+        if (y && x.ys.includes(y)) sc += 0.2;
+        if (sc > ts) { ts = sc; top = x; }
+      }
+      return ts >= 0.55 ? top : null;
+    };
+    // acteurs : « Hitler chancelier », « Keynes publie… » → l'acteur est le sujet de la case
+    const auteurs = new Set(ordered.flatMap((f) => f.lex.filter((l) => l.cat === 'auteur').flatMap((l) => (l.terme.match(/[A-ZÉ][\p{L}-]{3,}/gu) || []).map((w) => wds(w)[0]))).filter(Boolean));
+    // pas d'article : lien vers le lexique, sur le mot le plus rare de la case que le cours emploie
+    const kw = (t) => wds(t).filter((w) => df[w] && !WEAK.has(w)).sort((a, b) => df[a] - df[b])[0];
+    let nl = 0, nt = 0;
+    for (const th of themes) {
+      for (const e of th.events) { nt++; const m = best(e.t, e.y, th.ch); if (m) { nl++; e.u = m.f + '#' + m.a; if (!e.k && m.cat) e.k = m.cat; } else if (kw(e.t)) e.q = kw(e.t);
+        if (!e.k && auteurs.has(wds(e.t)[0])) e.k = 'auteur'; if (process.env.DBG) console.log('E', e.t, '=>', m ? ordered.find((f) => f.file === m.f).entries[m.a].titre + ' [' + m.cat + ']' : '-'); }
+      for (const ph of th.phases) { nt++; const m = best(ph.t, ph.a[0], th.ch, ph.b[0]); if (m) { nl++; ph.u = m.f + '#' + m.a; } else if (kw(ph.t)) ph.q = kw(ph.t); if (process.env.DBG) console.log('P', ph.t, '=>', m ? ordered.find((f) => f.file === m.f).entries[m.a].titre : '-'); }
+    }
+    console.log(`✓ frises thématiques : ${nl}/${nt} cases reliées à un article du cours`);
+  }
   fs.writeFileSync(path.join(OUT, 'frises.html'), tpl('frises.html', {
     TITRE: esc(site.titre),
-    DATA: JSON.stringify({ fiches: ordered.map((f) => ({ file: f.file, t: f.court, n: f.ch })), items, themes: JSON.parse(fs.readFileSync(path.join(ROOT, 'frises-themes.json'), 'utf8')) }).replace(/</g, '\\u003c'),
+    DATA: JSON.stringify({ fiches: ordered.map((f) => ({ file: f.file, t: f.court, n: f.ch })), items, themes }).replace(/</g, '\\u003c'),
   }));
 }
 
