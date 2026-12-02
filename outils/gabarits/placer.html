@@ -13,7 +13,8 @@
 .tabs a{font-weight:600;font-size:15px;text-decoration:none;padding:10px 14px;border-bottom:3px solid transparent;color:var(--sub)}
 .tabs a[aria-current=true]{color:var(--ink);border-bottom-color:#0F7A82}
 main{padding-block:20px 48px}
-html.hgg-exo{--exo-w:1100px}
+html.hgg-exo{--exo-w:1900px}
+.wrap{max-width:min(1900px,100%)}
 html.hgg-exo #opts select{display:none}
 .pane[hidden],.row[hidden],.players[hidden]{display:none}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
@@ -53,7 +54,7 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
 /* carte */
 .mapbox{position:relative;max-width:calc((100vh - 230px) * 2.06);min-width:min(100%,320px);margin:0 auto;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#CFE3EE}
 [data-theme=dark] .mapbox{background:#1B2A36}
-.mapbox svg{display:block;width:100%;height:auto;aspect-ratio:1000/486;touch-action:none;cursor:crosshair;user-select:none}
+.mapbox svg{transform-origin:0 0;will-change:transform;display:block;width:100%;height:auto;aspect-ratio:1000/486;touch-action:none;cursor:crosshair;user-select:none}
 .mapbox .c{fill:#EDE8DC;stroke:#9A927F;stroke-width:.6;vector-effect:non-scaling-stroke}
 [data-theme=dark] .mapbox .c{fill:#3A3832;stroke:#6B6456}
 .mapbox.org .c{cursor:pointer}
@@ -492,7 +493,19 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
       CG.answer(q.type === 'point' ? pin.slice() : new Set(sel));
     };
   }
-  function setVB() { cp.querySelector('#map').setAttribute('viewBox', vb.map((v) => v.toFixed(2)).join(' ')); scalePins(); }
+  // pendant un geste, la carte est seulement déplacée / agrandie par la carte graphique (transform) ;
+  // le vrai redessin (viewBox) n'a lieu qu'une fois le geste fini : plus aucune saccade
+  let vbT = 0;
+  function setVB(now) {
+    const svg = cp.querySelector('#map'); if (!svg) return;
+    const c = svg.__vb;
+    if (!c || now === true) {
+      svg.setAttribute('viewBox', vb.map((v) => v.toFixed(2)).join(' ')); svg.style.transform = ''; svg.__vb = vb.slice(); scalePins(); return;
+    }
+    const r = svg.parentNode.getBoundingClientRect();
+    svg.style.transform = `translate3d(${((c[0] - vb[0]) / vb[2] * r.width).toFixed(1)}px,${((c[1] - vb[1]) / vb[3] * r.width * H / W).toFixed(1)}px,0) scale(${(c[2] / vb[2]).toFixed(4)})`;
+    clearTimeout(vbT); vbT = setTimeout(() => setVB(true), 140);
+  }
   function zoomAt(f, cx, cy) {
     const nw = Math.max(W / 14, Math.min(W, vb[2] / f)), nh = nw * H / W, k = nw / vb[2];
     vb = [cx - (cx - vb[0]) * k, cy - (cy - vb[1]) * k, nw, nh];
@@ -502,7 +515,7 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
   function scalePins() { const s = vb[2] / W; cp.querySelectorAll('#over circle.pin, #over circle.true').forEach((c) => c.setAttribute('r', 6 * s)); }
   function mapEvents(q) {
     const svg = cp.querySelector('#map'), tip = cp.querySelector('#tip');
-    const pt = (e) => { const r = svg.getBoundingClientRect(); return [vb[0] + (e.clientX - r.left) / r.width * vb[2], vb[1] + (e.clientY - r.top) / r.height * vb[3]]; };
+    const pt = (e) => { const r = svg.parentNode.getBoundingClientRect(); return [vb[0] + (e.clientX - r.left) / r.width * vb[2], vb[1] + (e.clientY - r.top) / r.height * vb[3]]; };
     const ptrs = new Map(); let start = null, moved = false, pinch = 0, downOn = null;
     svg.addEventListener('pointerdown', (e) => {
       // le pays visé est noté AVANT la capture du pointeur (sinon le relâchement ne « voit » plus que la carte entière)
@@ -523,7 +536,7 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
       const dx = e.clientX - start.x, dy = e.clientY - start.y;
       if (!moved && Math.hypot(dx, dy) < 8) return;
       moved = true;
-      const r = svg.getBoundingClientRect();
+      const r = svg.parentNode.getBoundingClientRect();
       vb[0] = start.vb[0] - dx / r.width * vb[2]; vb[1] = start.vb[1] - dy / r.height * vb[3];
       setVB();
     });
@@ -556,7 +569,7 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
       axis: 'xy', touch: false,
       pan: (dx, dy) => {
         if (vb[2] >= W * 0.999) return false;   // carte entière : la page défile normalement
-        const r = svg.getBoundingClientRect(), o = vb.slice();
+        const r = svg.parentNode.getBoundingClientRect(), o = vb.slice();
         vb[0] = Math.max(-W * 0.05, Math.min(W * 1.05 - vb[2], vb[0] + dx / r.width * vb[2]));
         vb[1] = Math.max(-H * 0.05, Math.min(H * 1.05 - vb[3], vb[1] + dy / r.height * vb[3]));
         if (o[0] === vb[0] && o[1] === vb[1]) return false;
