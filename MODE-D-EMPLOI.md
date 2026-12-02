@@ -167,3 +167,22 @@ Mise en place (une seule fois, dans la console Firebase, projet hgg-cb0c6) :
 4. Recharger le site : le compteur apparaît dans le menu ☰.
 
 L'identifiant n'est jamais écrit dans le code du site : pour retirer l'accès, il suffit de supprimer ce document.
+
+## Frises thématiques
+
+Premier onglet de la page Frises. Chaque frise est un bandeau en forme de flèche :
+- les phases sont colorées ou hachurées (la légende est sous la frise) ;
+- les événements sont dans des cases reliées à leur date par une flèche.
+
+Il y a trois modes :
+- **Apprendre** : tout est affiché.
+- **Placer les événements** : les dates sont données, il faut glisser les cartes (événements et phases) dans les cases.
+- **Placer les dates** : les événements sont donnés, il faut y glisser les dates.
+
+On peut glisser les cartes à la souris ou au doigt, ou cliquer sur une carte puis sur une case. Le bac de cartes reste collé en bas de l'écran. « Vérifier » colore les cartes en vert ou en rouge, et le meilleur score est gardé.
+
+Les frises sont définies dans `frises-themes.json`, qu'on peut compléter. Pour chaque frise :
+- `phases` : début `a` et fin `b` en [année, mois, jour], `k` = type de phase, `l` = ligne 0 ou 1 si deux phases se chevauchent ;
+- `events` : `y`, `m`, `d` et le texte `t`.
+
+Navigation : sur PC, les frises et le jeu Placer utilisent toute la largeur de l'écran. Les frises du cours glissent par la carte graphique : le dessin n'est pas recalculé pendant le déplacement, il est seulement redessiné net après un zoom.

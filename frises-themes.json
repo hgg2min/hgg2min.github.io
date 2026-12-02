@@ -1,0 +1,197 @@
+[
+  {
+    "id": "1gm",
+    "t": "Les grandes phases de la Première Guerre mondiale",
+    "ch": 3,
+    "from": 1914,
+    "to": 1920,
+    "kinds": {
+      "mvt": { "t": "Guerre de mouvement", "s": "fill", "c": "#1C6FC4" },
+      "pos": { "t": "Guerre de position", "s": "hatch", "c": "#5B6170" }
+    },
+    "phases": [
+      { "a": [1914, 8], "b": [1914, 11], "t": "Guerre de mouvement", "k": "mvt" },
+      { "a": [1914, 11], "b": [1918, 3], "t": "Guerre de position (tranchées)", "k": "pos" },
+      { "a": [1918, 3], "b": [1918, 11, 11], "t": "Retour du mouvement", "k": "mvt" }
+    ],
+    "events": [
+      { "y": 1914, "m": 6, "d": 28, "t": "Attentat de Sarajevo" },
+      { "y": 1914, "m": 9, "t": "Bataille de la Marne" },
+      { "y": 1916, "m": 2, "d": 21, "t": "Début de la bataille de Verdun" },
+      { "y": 1916, "m": 7, "d": 1, "t": "Offensive de la Somme" },
+      { "y": 1917, "m": 4, "d": 6, "t": "Entrée en guerre des États-Unis" },
+      { "y": 1918, "m": 3, "d": 3, "t": "Traité de Brest-Litovsk (paix Allemagne-Russie)" },
+      { "y": 1918, "m": 11, "d": 11, "t": "Armistice (Rethondes)" },
+      { "y": 1919, "m": 6, "d": 28, "t": "Traité de Versailles" }
+    ]
+  },
+  {
+    "id": "e2g",
+    "t": "L'entre-deux-guerres : de la paix à la guerre",
+    "ch": 3,
+    "from": 1919,
+    "to": 1940,
+    "kinds": {
+      "stab": { "t": "Années de stabilisation", "s": "hatch", "c": "#1E7A4C" },
+      "crise": { "t": "Grande Dépression", "s": "fill", "c": "#C2410C" },
+      "tens": { "t": "Montée des tensions", "s": "fill", "c": "#B3372C" }
+    },
+    "phases": [
+      { "a": [1924], "b": [1929, 10], "t": "Stabilisation, esprit de Locarno", "k": "stab" },
+      { "a": [1929, 10], "b": [1933, 1], "t": "Grande Dépression", "k": "crise" },
+      { "a": [1933, 1], "b": [1939, 9], "t": "Montée des tensions", "k": "tens" }
+    ],
+    "events": [
+      { "y": 1919, "m": 6, "d": 28, "t": "Traité de Versailles" },
+      { "y": 1922, "m": 10, "t": "Marche sur Rome : Mussolini au pouvoir" },
+      { "y": 1925, "m": 10, "t": "Accords de Locarno" },
+      { "y": 1929, "m": 10, "d": 24, "t": "Krach de Wall Street (« jeudi noir »)" },
+      { "y": 1933, "m": 1, "d": 30, "t": "Hitler chancelier" },
+      { "y": 1936, "m": 7, "t": "Début de la guerre d'Espagne" },
+      { "y": 1938, "m": 9, "d": 30, "t": "Accords de Munich" },
+      { "y": 1939, "m": 8, "d": 23, "t": "Pacte germano-soviétique" },
+      { "y": 1939, "m": 9, "d": 1, "t": "Invasion de la Pologne" }
+    ]
+  },
+  {
+    "id": "2gm",
+    "t": "Les grandes phases de la Seconde Guerre mondiale",
+    "ch": 4,
+    "from": 1939,
+    "to": 1946,
+    "kinds": {
+      "axe": { "t": "Victoires de l'Axe", "s": "fill", "c": "#B3372C" },
+      "tour": { "t": "Tournant de la guerre", "s": "hatch", "c": "#5B6170" },
+      "all": { "t": "Victoires des Alliés", "s": "fill", "c": "#1C6FC4" }
+    },
+    "phases": [
+      { "a": [1939, 9], "b": [1942, 11], "t": "L'Axe domine", "k": "axe" },
+      { "a": [1942, 11], "b": [1943, 7], "t": "Le tournant", "k": "tour" },
+      { "a": [1943, 7], "b": [1945, 9, 2], "t": "Reflux de l'Axe", "k": "all" }
+    ],
+    "events": [
+      { "y": 1939, "m": 9, "d": 1, "t": "Invasion de la Pologne" },
+      { "y": 1940, "m": 6, "d": 22, "t": "Armistice : défaite de la France" },
+      { "y": 1941, "m": 6, "d": 22, "t": "Opération Barbarossa (invasion de l'URSS)" },
+      { "y": 1941, "m": 12, "d": 7, "t": "Pearl Harbor : entrée en guerre des États-Unis" },
+      { "y": 1943, "m": 2, "d": 2, "t": "Capitulation allemande à Stalingrad" },
+      { "y": 1944, "m": 6, "d": 6, "t": "Débarquement en Normandie" },
+      { "y": 1945, "m": 5, "d": 8, "t": "Capitulation de l'Allemagne" },
+      { "y": 1945, "m": 8, "d": 6, "t": "Bombe atomique sur Hiroshima" },
+      { "y": 1945, "m": 9, "d": 2, "t": "Capitulation du Japon" }
+    ]
+  },
+  {
+    "id": "paix45",
+    "t": "Construire la paix et le nouvel ordre mondial",
+    "ch": 4,
+    "from": 1941,
+    "to": 1949,
+    "kinds": {
+      "guerre": { "t": "Guerre", "s": "hatch", "c": "#5B6170" },
+      "ordre": { "t": "Mise en place du nouvel ordre", "s": "fill", "c": "#0F7A82" },
+      "rupt": { "t": "Rupture Est-Ouest", "s": "fill", "c": "#B3372C" }
+    },
+    "phases": [
+      { "a": [1941], "b": [1945, 9], "t": "Guerre mondiale", "k": "guerre" },
+      { "a": [1945, 9], "b": [1947, 3], "t": "Nouvel ordre mondial", "k": "ordre" },
+      { "a": [1947, 3], "b": [1949, 12], "t": "Début de la guerre froide", "k": "rupt" }
+    ],
+    "events": [
+      { "y": 1941, "m": 8, "d": 14, "t": "Charte de l'Atlantique" },
+      { "y": 1944, "m": 7, "t": "Accords de Bretton Woods (FMI, Banque mondiale)" },
+      { "y": 1945, "m": 2, "t": "Conférence de Yalta" },
+      { "y": 1945, "m": 6, "d": 26, "t": "Charte des Nations unies (San Francisco)" },
+      { "y": 1945, "m": 7, "t": "Conférence de Potsdam" },
+      { "y": 1945, "m": 11, "t": "Ouverture du procès de Nuremberg" },
+      { "y": 1947, "m": 3, "d": 12, "t": "Doctrine Truman" },
+      { "y": 1947, "m": 6, "d": 5, "t": "Annonce du plan Marshall" },
+      { "y": 1948, "m": 12, "d": 10, "t": "Déclaration universelle des droits de l'homme" }
+    ]
+  },
+  {
+    "id": "gf",
+    "t": "Les grandes phases de la guerre froide",
+    "ch": 5,
+    "from": 1945,
+    "to": 1992,
+    "kinds": {
+      "tens": { "t": "Fortes tensions", "s": "fill", "c": "#B3372C" },
+      "coex": { "t": "Coexistence pacifique", "s": "hatch", "c": "#C2410C" },
+      "det": { "t": "Détente", "s": "fill", "c": "#1E7A4C" },
+      "fin": { "t": "Fin de la guerre froide", "s": "hatch", "c": "#1C6FC4" }
+    },
+    "phases": [
+      { "a": [1947], "b": [1953], "t": "Première guerre froide", "k": "tens" },
+      { "a": [1953], "b": [1962, 11], "t": "Coexistence pacifique et crises", "k": "coex" },
+      { "a": [1962, 11], "b": [1975], "t": "Détente", "k": "det" },
+      { "a": [1975], "b": [1985], "t": "« Guerre fraîche »", "k": "tens" },
+      { "a": [1985], "b": [1991, 12, 26], "t": "Fin de la guerre froide", "k": "fin" }
+    ],
+    "events": [
+      { "y": 1947, "m": 3, "d": 12, "t": "Doctrine Truman (endiguement)" },
+      { "y": 1948, "m": 6, "t": "Blocus de Berlin" },
+      { "y": 1950, "m": 6, "t": "Début de la guerre de Corée" },
+      { "y": 1961, "m": 8, "d": 13, "t": "Construction du mur de Berlin" },
+      { "y": 1962, "m": 10, "t": "Crise des missiles de Cuba" },
+      { "y": 1972, "m": 5, "t": "Accords SALT I" },
+      { "y": 1979, "m": 12, "t": "Invasion soviétique de l'Afghanistan" },
+      { "y": 1989, "m": 11, "d": 9, "t": "Chute du mur de Berlin" },
+      { "y": 1991, "m": 12, "d": 26, "t": "Disparition de l'URSS" }
+    ]
+  },
+  {
+    "id": "deco-asie",
+    "t": "La décolonisation en Asie",
+    "ch": 6,
+    "from": 1945,
+    "to": 1958,
+    "kinds": {
+      "guerre": { "t": "Guerre d'indépendance", "s": "fill", "c": "#B3372C" },
+      "nego": { "t": "Indépendances négociées", "s": "hatch", "c": "#1E7A4C" }
+    },
+    "phases": [
+      { "a": [1945, 8], "b": [1949, 12], "t": "Guerre d'indépendance indonésienne", "k": "guerre", "l": 0 },
+      { "a": [1946, 12], "b": [1954, 7], "t": "Guerre d'Indochine", "k": "guerre", "l": 1 },
+      { "a": [1950], "b": [1957, 8], "t": "Indépendances négociées", "k": "nego", "l": 0 }
+    ],
+    "events": [
+      { "y": 1945, "m": 9, "d": 2, "t": "Hô Chi Minh proclame l'indépendance du Vietnam" },
+      { "y": 1947, "m": 8, "d": 15, "t": "Indépendance et partition de l'Inde et du Pakistan" },
+      { "y": 1948, "m": 1, "t": "Indépendance de la Birmanie" },
+      { "y": 1949, "m": 12, "d": 27, "t": "Les Pays-Bas reconnaissent l'indépendance de l'Indonésie" },
+      { "y": 1954, "m": 5, "d": 7, "t": "Défaite française à Diên Biên Phu" },
+      { "y": 1954, "m": 7, "t": "Accords de Genève : partition du Vietnam" },
+      { "y": 1955, "m": 4, "t": "Conférence de Bandung" },
+      { "y": 1957, "m": 8, "d": 31, "t": "Indépendance de la Malaisie" }
+    ]
+  },
+  {
+    "id": "deco-afrique",
+    "t": "La décolonisation en Afrique",
+    "ch": 6,
+    "from": 1950,
+    "to": 1992,
+    "kinds": {
+      "guerre": { "t": "Guerre d'indépendance", "s": "fill", "c": "#B3372C" },
+      "vague": { "t": "Vague des indépendances", "s": "hatch", "c": "#1E7A4C" }
+    },
+    "phases": [
+      { "a": [1954, 11], "b": [1962, 7], "t": "Guerre d'Algérie", "k": "guerre", "l": 0 },
+      { "a": [1956], "b": [1960, 12], "t": "Vague des indépendances", "k": "vague", "l": 1 },
+      { "a": [1961, 2], "b": [1974, 4], "t": "Guerres coloniales portugaises", "k": "guerre", "l": 1 }
+    ],
+    "events": [
+      { "y": 1951, "m": 12, "t": "Indépendance de la Libye" },
+      { "y": 1956, "m": 3, "t": "Indépendance du Maroc et de la Tunisie" },
+      { "y": 1957, "m": 3, "d": 6, "t": "Indépendance du Ghana" },
+      { "y": 1958, "m": 10, "t": "La Guinée choisit l'indépendance" },
+      { "y": 1960, "t": "« Année de l'Afrique » : 17 indépendances" },
+      { "y": 1962, "m": 3, "d": 18, "t": "Accords d'Évian" },
+      { "y": 1963, "m": 5, "t": "Création de l'OUA" },
+      { "y": 1975, "t": "Indépendance de l'Angola et du Mozambique" },
+      { "y": 1980, "m": 4, "t": "Indépendance du Zimbabwe" },
+      { "y": 1990, "m": 3, "t": "Indépendance de la Namibie" }
+    ]
+  }
+]

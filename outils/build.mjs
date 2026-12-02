@@ -456,7 +456,7 @@ fs.writeFileSync(path.join(OUT, 'reviser.html'), tpl('reviser.html', { TITRE: es
   }
   fs.writeFileSync(path.join(OUT, 'frises.html'), tpl('frises.html', {
     TITRE: esc(site.titre),
-    DATA: JSON.stringify({ fiches: ordered.map((f) => ({ file: f.file, t: f.court, n: f.ch })), items }).replace(/</g, '\\u003c'),
+    DATA: JSON.stringify({ fiches: ordered.map((f) => ({ file: f.file, t: f.court, n: f.ch })), items, themes: JSON.parse(fs.readFileSync(path.join(ROOT, 'frises-themes.json'), 'utf8')) }).replace(/</g, '\\u003c'),
   }));
 }
 

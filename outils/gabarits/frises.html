@@ -19,6 +19,54 @@ select,input[type=text]{font:600 14px Inter,system-ui,sans-serif;padding:8px 10p
 input[type=text]{font-weight:500}
 .zb{display:flex;gap:6px;margin-left:auto}
 .zb button{height:34px;min-width:36px;padding:0 10px;font:700 14px Inter,system-ui,sans-serif;border-radius:9px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+/* pleine largeur sur ordinateur */
+.wrap{max-width:min(1900px,100%)}
+html.hgg-exo{--exo-w:1900px}
+/* frises thématiques */
+.ft{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow-x:auto;overflow-y:hidden;padding:6px 0;--red:#B3372C}
+[data-theme=dark] .ft{--red:#F08B7E}
+.ftin{position:relative;margin:0 auto}
+.ftsvg{position:absolute;left:0;top:0;color:var(--ink);overflow:visible}
+.ftsvg .bgc{fill:var(--card)}
+.ftsvg .band{fill:var(--card)}
+.ftsvg .band.edge{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.ftsvg .sep{stroke:var(--ink);stroke-width:2}
+.ftsvg .yr{font:600 16px Inter,system-ui,sans-serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--card);stroke-width:6px}
+.ft .phl.vert>span:not(.slot){writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-size:11px;padding:3px 1px;max-height:100%}
+.ft{user-select:none;-webkit-user-select:none}
+.ftsvg .arr{stroke:var(--ink);stroke-width:1.6}
+.ft .phl{position:absolute;display:flex;align-items:center;justify-content:center;padding:0 4px;pointer-events:none}
+.ft .phl>span:not(.slot){font:700 12.5px/1.2 Inter,system-ui,sans-serif;background:var(--card);color:var(--ink);padding:2px 7px;border-radius:6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:0 0 0 1px var(--line)}
+.ft .phl.dark>span:not(.slot){background:none;box-shadow:none;color:#fff}
+.ft .phl .slot{pointer-events:auto}
+.ft .box{position:absolute;border:2px solid var(--ink);background:var(--card);border-radius:3px;padding:6px 9px;display:flex;flex-direction:column;gap:3px;overflow:hidden}
+.ft .box>b{font:700 14px/1.2 Inter,system-ui,sans-serif}
+.ft .box>span{font:500 13.5px/1.25 Inter,system-ui,sans-serif;color:var(--red);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.slot{display:flex;align-items:center;justify-content:center;flex:1;min-height:30px;border:1.5px dashed var(--sub);border-radius:7px;background:color-mix(in srgb,var(--bg2,#f3efe6) 70%,transparent);transition:background .12s,border-color .12s}
+.slot i{font-size:11.5px;color:var(--sub);font-style:normal;text-align:center}
+.slot.sd{flex:none;height:32px}
+.slot.sp{flex:none;height:min(36px,100%);min-width:min(150px,100%);max-width:100%;background:var(--card)}
+.slot.over{border-color:#1C6FC4;border-style:solid;background:color-mix(in srgb,#1C6FC4 14%,var(--card))}
+.slot.full{border-style:solid;border-color:transparent;background:none}
+.slot.ok .card{border-color:#1E7A4C;background:color-mix(in srgb,#1E7A4C 14%,var(--card))}
+.slot.ko .card{border-color:#C62828;background:color-mix(in srgb,#C62828 14%,var(--card))}
+.card{font:600 13px/1.25 Inter,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:6px 10px;box-shadow:0 2px 6px rgba(0,0,0,.08);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;text-align:left;max-width:240px}
+.card.ph{border-left:4px solid #5B6170}
+.slot .card{width:100%;max-width:none;box-shadow:none;padding:4px 7px;font-size:12.5px}
+.card:hover{border-color:var(--ink)}
+.card.sel{outline:3px solid #1C6FC4;outline-offset:1px}
+.card.lift{opacity:.3}
+.card.ghost{position:fixed;left:0;top:0;z-index:1000;pointer-events:none;will-change:transform;box-shadow:0 12px 28px rgba(0,0,0,.25);cursor:grabbing}
+html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
+.tray{position:sticky;bottom:0;z-index:5;margin-top:12px;border:1.5px dashed var(--line);border-radius:14px 14px 0 0;padding:10px 14px 14px;background:var(--card);box-shadow:0 -8px 24px rgba(0,0,0,.08);max-height:34vh;overflow:auto}
+.tray.over{border-color:#1C6FC4}
+.tray .tl-h{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--sub)}
+.tray .cards{display:flex;flex-wrap:wrap;gap:8px;min-height:40px}
+.tray em{color:var(--sub);font-size:13.5px}
+.th-act{margin-top:12px}
+.th-act .score{font-size:14px}.th-act .score small{color:var(--sub);margin-left:8px}
+.th-act .ok{color:#1E7A4C}.th-act .mid{color:#C2410C}.th-act .ko{color:#C62828}
+.th-lg i{width:22px;height:13px}
 /* frise */
 .tl{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;touch-action:pan-y;overscroll-behavior-x:contain;user-select:none;-webkit-user-select:none;cursor:grab}
 .tl .ev.lv2{background:var(--card);border-left-width:3px}
@@ -35,7 +83,9 @@ input[type=text]{font-weight:500}
 .lodlab{font-size:13px;font-weight:700;color:var(--sub)}
 .more{margin-top:10px}
 .gest{font-size:12.5px;color:var(--sub);margin:8px 0 0}
-.tl:active{cursor:grabbing}
+.tl:active,.tl.moving{cursor:grabbing}
+.tl .lay{position:absolute;left:0;top:0;bottom:0;will-change:transform;contain:layout style}
+.tl.moving .lay{pointer-events:none}
 .tl .axis{position:absolute;left:0;right:0;height:3px;background:var(--ink)}
 .tl .tk{position:absolute;width:1px;height:9px;background:var(--ink)}
 .tl .tk.big{height:15px;width:2px}
@@ -69,7 +119,7 @@ input[type=text]{font-weight:500}
 .hits li:hover{background:var(--bg2)}
 .hint{font-size:12.5px;color:var(--sub);margin:6px 0 0}
 @media(max-width:860px){.maker{grid-template-columns:minmax(0,1fr)}}
-@media print{.lhead,.row,.tabs,.panel,.zb,.hint{display:none!important}.tl{border:0;break-inside:avoid}#p-mine .maker{display:block}@page{size:A4 landscape;margin:10mm}}
+@media print{.lhead,.row,.tabs,.panel,.zb,.hint,.tray,.th-act{display:none!important}.ft{overflow:visible;border:0}.tl{border:0;break-inside:avoid}#p-mine .maker{display:block}@page{size:A4 landscape;margin:10mm}}
 </style>
 </head>
 <body>
@@ -82,12 +132,19 @@ input[type=text]{font-weight:500}
 
 <div class="lhead"><div class="wrap">
   <h1>Frises chronologiques</h1>
-  <p>Une frise par chapitre, construite à partir des fiches : commence par <b>l'essentiel</b>, puis ajoute les repères de moins en moins essentiels. Et un <b>créateur</b> pour faire tes propres frises. Clique sur un élément pour ouvrir sa carte.</p>
-  <nav class="tabs"><a href="#cours" data-t="cours">Frises du cours</a><a href="#mes-frises" data-t="mine">Mes frises</a></nav>
+  <p><b>Frises thématiques</b> : les grandes phases d'un sujet, à apprendre puis à reconstituer en glissant les cartes dans les cases. Une frise par chapitre, construite à partir des fiches : commence par <b>l'essentiel</b>, puis ajoute les repères de moins en moins essentiels. Et un <b>créateur</b> pour faire tes propres frises. Clique sur un élément pour ouvrir sa carte.</p>
+  <nav class="tabs"><a href="#themes" data-t="themes">Frises thématiques</a><a href="#cours" data-t="cours">Frises du cours</a><a href="#mes-frises" data-t="mine">Mes frises</a></nav>
 </div></div>
 
 <main class="wrap">
-  <section class="pane" id="p-cours">
+  <section class="pane" id="p-themes">
+    <div class="row"><label for="th" hidden>Frise</label><select id="th"></select><span class="lod" id="thmode" role="group" aria-label="Mode"><button type="button" data-m="learn" aria-pressed="true">Apprendre</button><button type="button" data-m="ev" aria-pressed="false">S'entraîner : placer les événements</button><button type="button" data-m="dt" aria-pressed="false">S'entraîner : placer les dates</button></span></div>
+    <div class="ft" id="ft"></div>
+    <div class="legend th-lg" id="th-lg"></div>
+    <div class="row th-act" id="th-act"></div>
+    <div class="tray" id="tray" hidden></div>
+  </section>
+  <section class="pane" id="p-cours" hidden>
     <div class="row"><label for="ch" hidden>Chapitre</label><select id="ch"></select><span class="lodlab" id="lodlab">Niveau de détail</span><span class="lod" id="lod" role="group" aria-labelledby="lodlab"></span><span class="zb"><button type="button" data-z="out" aria-label="Dézoomer">−</button><button type="button" data-z="in" aria-label="Zoomer">+</button><button type="button" data-z="fit" aria-label="Tout voir">⟲</button><button type="button" data-z="print">🖨</button></span></div>
     <div class="tl" id="tl-cours"></div>
     <p class="gest">Pavé tactile : glisse à deux doigts vers la gauche ou la droite pour te déplacer, pince pour zoomer. Souris : fais glisser la frise, ctrl + molette pour zoomer. Téléphone : glisse et pince.</p>
@@ -133,45 +190,44 @@ input[type=text]{font-weight:500}
 
   // ---------- dessin d'une frise : périodes en barres sous l'axe, événements en étiquettes au-dessus (rangées sans chevauchement) ----------
   function Timeline(el, opts) {
-    let items = [], view = [1900, 2000], full = [1900, 2000];
+    let items = [], view = [1900, 2000], full = [1900, 2000], L = { c0: 1900, k: 9 };
     const T = {};
+    // tout le contenu est dessiné une fois dans un calque ; se déplacer = faire glisser ce calque (carte graphique, aucun recalcul)
+    const lay = document.createElement('div'); lay.className = 'lay'; el.appendChild(lay);
     const bounds = (list) => {
       const vs = list.flatMap((x) => [x.v, x.v2 || x.v]);
       if (!vs.length) return [1900, 2000];
       const a = Math.min(...vs), b = Math.max(...vs), pad = Math.max(2, (b - a) * 0.06);
       return [Math.floor(a - pad), Math.ceil(b + pad)];
     };
+    const margin = () => Math.max(view[1] - view[0], full[1] - full[0]) * 0.25;
     T.set = (list) => { items = list; full = bounds(list); view = full.slice(); T.draw(); };
     // nouvelle liste sans changer le cadrage (quand on ajoute des éléments moins essentiels)
     T.setKeep = (list) => {
       const was = full; items = list; full = bounds(list);
-      // si on regardait toute la frise, on continue à tout voir ; sinon on garde le cadrage
       if (Math.abs(view[0] - was[0]) < 0.01 && Math.abs(view[1] - was[1]) < 0.01) view = full.slice();
       T.draw();
     };
     T.draw = () => {
-      const W = el.clientWidth || 900, S = view[1] - view[0], X = (v) => (v - view[0]) / S * W;
+      const W = el.clientWidth || 900, S = view[1] - view[0], m = margin(), c0 = full[0] - m, c1 = full[1] + m, k = W / S, X = (v) => (v - c0) * k;
       const evs = items.filter((x) => !x.v2).sort((a, b) => a.v - b.v), pers = items.filter((x) => x.v2).sort((a, b) => a.v - b.v);
-      // rangées des événements (au-dessus de l'axe)
       const rows = [], ROW = 40;
       const placed = evs.map((x) => {
         const w = Math.max(64, Math.min(240, 26 + Math.max(x.t.length, dlabel(x).length) * 7.4)), left = X(x.v) - 8;
         let r = 0; while (rows[r] !== undefined && rows[r] > left - 6) r++;
         rows[r] = left + w; return { x, left, w, r };
-      }).filter((p) => p.left + p.w > -40 && p.left < W + 40);
+      });
       const nr = Math.max(1, rows.length), axisY = 14 + nr * ROW + 10;
-      // rangées des périodes (sous l'axe)
       const prow = [];
       const pplaced = pers.map((x) => {
         const a = X(x.v), b = Math.max(X(x.v2), a + 6 + Math.min(200, x.t.length * 6.2));
         let r = 0; while (prow[r] !== undefined && prow[r] > a - 4) r++;
         prow[r] = b; return { x, a, b: X(x.v2), r };
-      }).filter((p) => p.b > -20 && p.a < W + 20);
-      const H = axisY + 34 + Math.max(0, prow.length) * 28 + 10;
+      });
+      const H = axisY + 34 + prow.length * 28 + 10;
       let h = `<div class="axis" style="top:${axisY}px"></div>`;
-      // graduations adaptées au zoom
       const step = S > 120 ? 20 : S > 60 ? 10 : S > 25 ? 5 : S > 8 ? 1 : 0.25, lab = S > 120 ? 40 : S > 60 ? 20 : S > 25 ? 10 : S > 8 ? 5 : 1;
-      for (let y = Math.ceil(view[0] / step) * step; y <= view[1]; y += step) {
+      for (let y = Math.ceil(c0 / step) * step; y <= c1; y += step) {
         const big = Math.abs(y / lab - Math.round(y / lab)) < 1e-6;
         h += `<div class="tk${big ? ' big' : ''}" style="left:${X(y)}px;top:${axisY - (big ? 6 : 3)}px"></div>` + (big ? `<div class="tl-lab" style="left:${X(y)}px;top:${axisY + 14}px">${Math.round(y)}</div>` : '');
       }
@@ -182,45 +238,51 @@ input[type=text]{font-weight:500}
       }
       for (const p of pplaced) {
         const c = p.x.c || '#7A4C9C';
-        const a0 = Math.max(p.a, -2);   // une période commencée hors de l'écran garde son nom visible
-        h += `<${p.x.href ? 'a href="' + esc(p.x.href) + '"' : 'span'} class="per${p.x.lv > 2 ? ' lv3' : ''}${p.x.isNew ? ' new' : ''}" style="--c:${c};background:${c};left:${a0}px;width:${Math.max(6, p.b - a0)}px;top:${axisY + 34 + p.r * 28}px" title="${esc(p.x.y + '-' + p.x.y2 + ' · ' + p.x.t)}">${esc(p.x.t)}</${p.x.href ? 'a' : 'span'}>`;
+        h += `<${p.x.href ? 'a href="' + esc(p.x.href) + '"' : 'span'} class="per${p.x.lv > 2 ? ' lv3' : ''}${p.x.isNew ? ' new' : ''}" style="--c:${c};background:${c};left:${p.a}px;width:${Math.max(6, p.b - p.a)}px;top:${axisY + 34 + p.r * 28}px" title="${esc(p.x.y + '-' + p.x.y2 + ' · ' + p.x.t)}">${esc(p.x.t)}</${p.x.href ? 'a' : 'span'}>`;
       }
       el.style.height = H + 'px';
-      el.innerHTML = h;
+      lay.style.width = Math.ceil((c1 - c0) * k) + 'px';
+      lay.innerHTML = h;
       items.forEach((x) => { x.isNew = false; });   // l'animation d'apparition ne joue qu'une fois
-      el.dataset.axis = axisY;
+      L = { c0, k };
+      T.place();
     };
+    T.place = () => { lay.style.transform = `translate3d(${(-(view[0] - L.c0) * L.k).toFixed(1)}px,0,0)`; };
+    // zoom : on étire d'abord le calque (instantané, carte graphique), puis on redessine net dès que le geste ralentit
+    let zT = 0;
     T.zoom = (f, at) => {
       const S = view[1] - view[0], B = full[1] - full[0], nS = Math.max(1.5, Math.min(B * 1.5, S / f));
       at = at ?? (view[0] + view[1]) / 2;
-      const a = at - (at - view[0]) / S * nS; view = [a, a + nS]; T.req();
+      const a = at - (at - view[0]) / S * nS; view = [a, a + nS];
+      const W = el.clientWidth || 900, k = W / nS;
+      lay.style.transform = `translate3d(${(-(view[0] - L.c0) * k).toFixed(1)}px,0,0) scaleX(${(k / L.k).toFixed(4)})`;
+      lay.style.transformOrigin = '0 0';
+      clearTimeout(zT); zT = setTimeout(T.draw, 110);
     };
     T.fit = () => { view = full.slice(); T.draw(); };
-    // une seule mise à jour par image, même si le pavé tactile envoie des dizaines d'événements
-    let raf = 0;
-    T.req = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; T.draw(); }); };
     T.pan = (px) => {
-      const S = view[1] - view[0], B = full[1] - full[0], m = Math.max(S, B) * 0.25;
+      const S = view[1] - view[0], m = margin();
       let a = view[0] + px / (el.clientWidth || 900) * S;
       a = Math.max(full[0] - m, Math.min(full[1] + m - S, a));
-      const moved = a !== view[0]; view = [a, a + S]; T.req(); return moved;
+      const moved = a !== view[0]; view = [a, a + S];
+      if (zT && lay.style.transform.includes('scale')) { T.zoom(1); } else T.place();
+      return moved;
     };
     T.valueAt = (clientX) => { const r = el.getBoundingClientRect(); return view[0] + (clientX - r.left) / r.width * (view[1] - view[0]); };
-    // pavé tactile, molette, pincement : navigation commune à tout le site (assets/gestes.js)
     const G = window.HGG_GESTES ? HGG_GESTES(el, { axis: 'x', pan: (dx) => T.pan(dx), zoom: (f, cx) => T.zoom(f, T.valueAt(cx)) }) : { pinching: false };
-    // glisser pour se déplacer (souris, doigt) ; un lien n'est suivi que si on n'a pas glissé
     let drag = null;
     el.addEventListener('pointerdown', (e) => { if (e.button > 0) return; drag = { x: e.clientX, last: e.clientX, moved: false, id: e.pointerId }; });
     el.addEventListener('pointermove', (e) => {
       if (!drag || e.pointerId !== drag.id) return;
       if (G.pinching) { drag = null; return; }
-      if (!drag.moved && Math.abs(e.clientX - drag.x) > 5) { drag.moved = true; try { el.setPointerCapture(e.pointerId); } catch (err) {} el.style.cursor = 'grabbing'; }
+      if (!drag.moved && Math.abs(e.clientX - drag.x) > 5) { drag.moved = true; try { el.setPointerCapture(e.pointerId); } catch (err) {} el.classList.add('moving'); }
       if (drag.moved) { T.pan(drag.last - e.clientX); drag.last = e.clientX; }
     });
-    const end = (e) => { if (drag && !drag.moved && e.type === 'pointerup' && opts.onClick && !e.target.closest('a')) opts.onClick(T.valueAt(e.clientX)); if (drag && drag.moved) { const stop = (ev) => { ev.preventDefault(); ev.stopPropagation(); }; el.addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => el.removeEventListener('click', stop, { capture: true }), 50); } drag = null; el.style.cursor = ''; };
+    const end = (e) => { if (drag && !drag.moved && e.type === 'pointerup' && opts.onClick && !e.target.closest('a')) opts.onClick(T.valueAt(e.clientX)); if (drag && drag.moved) { const stop = (ev) => { ev.preventDefault(); ev.stopPropagation(); }; el.addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => el.removeEventListener('click', stop, { capture: true }), 50); } drag = null; el.classList.remove('moving'); };
     el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
     el.addEventListener('dragstart', (e) => e.preventDefault());
-    addEventListener('resize', () => T.draw());
+    let rw = el.clientWidth;
+    addEventListener('resize', () => { if (el.clientWidth !== rw) { rw = el.clientWidth; T.draw(); } });
     return T;
   }
   function wireZoom(paneId, T) {
@@ -314,12 +376,177 @@ input[type=text]{font-weight:500}
   });
   addEventListener('hgg-sync', () => { const m = load('hgg-frises', null); if (m && m.length) { mine = m; if (!mine.some((f) => f.id === cur)) cur = mine[0].id; drawMine(); } });
 
+
+  // ---------- frises thématiques : bandeau en flèche, phases colorées ou hachurées, événements dans des cases ----------
+  // Apprendre : tout est affiché. S'entraîner : les cases sont vides, on y glisse les cartes (souris, doigt ou clic puis clic).
+  const TH = DATA.themes || [];
+  const thSel = document.getElementById('th'), ft = document.getElementById('ft'), tray = document.getElementById('tray');
+  const dv = (a) => dec(a[0], a[1] || 0, a[2] || 0) - (a[1] ? 0 : 0.5);   // [1914] = début 1914 ; [1914, 8] = mi-août
+  thSel.innerHTML = [...new Set(TH.map((t) => t.ch))].map((c) => {
+    const f = DATA.fiches.find((x) => +x.n === +c);
+    return `<optgroup label="${f ? esc(f.n + '. ' + f.t) : 'Chapitre ' + c}">` + TH.filter((t) => t.ch === c).map((t) => `<option value="${t.id}">${esc(t.t)}</option>`).join('') + '</optgroup>';
+  }).join('');
+  try { const v = localStorage.getItem('hgg-frise-th'); if (TH.some((t) => t.id === v)) thSel.value = v; } catch (e) {}
+  let thMode = 'learn', ex = null;   // ex = { slots: {slotId: cardId}, cards: [...], sel, checked }
+  const curT = () => TH.find((t) => t.id === thSel.value) || TH[0];
+  const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  function newEx() {
+    const t = curT(), cards = [];
+    t.events.forEach((e, i) => cards.push({ id: 'c' + i, txt: thMode === 'dt' ? dlabel(e) : e.t, ans: 'e' + i }));
+    if (thMode === 'ev') t.phases.forEach((p, i) => cards.push({ id: 'p' + i, txt: p.t, ans: 'p' + i, ph: true }));
+    ex = { slots: {}, cards: shuffle(cards), sel: null, checked: false };
+  }
+  const cardOf = (id) => ex.cards.find((c) => c.id === id);
+  const expect = (slot) => { const t = curT(); return slot[0] === 'e' ? (thMode === 'dt' ? dlabel(t.events[+slot.slice(1)]) : t.events[+slot.slice(1)].t) : t.phases[+slot.slice(1)].t; };
+  const cardHtml = (c) => `<button type="button" class="card${c.ph ? ' ph' : ''}${ex.sel === c.id ? ' sel' : ''}" data-card="${c.id}">${esc(c.txt)}</button>`;
+  const slotHtml = (id, cls) => {
+    const c = ex.slots[id] && cardOf(ex.slots[id]);
+    const st = ex.checked && c ? (c.txt === expect(id) ? ' ok' : ' ko') : '';
+    return `<span class="slot ${cls}${c ? ' full' : ''}${st}" data-slot="${id}">${c ? cardHtml(c) : '<i>glisse une carte ici</i>'}</span>`;
+  };
+
+  function drawTheme() {
+    const t = curT(); if (!t) return;
+    try { localStorage.setItem('hgg-frise-th', t.id); } catch (e) {}
+    const W = Math.max(ft.clientWidth || 1000, 940), n = t.events.length, train = thMode !== 'learn';
+    const lanes = Math.max(1, ...t.phases.map((p) => (p.l || 0) + 1)), LH = lanes > 1 ? 44 : 64;
+    const x0 = 14, x1 = W - 52, tip = W - 10, X = (v) => x0 + (v - t.from) / (t.to - t.from) * (x1 - x0);
+    const bw = Math.max(136, Math.min(214, (W - 40) / Math.ceil(n / 2) - 14)), bh = thMode === 'dt' ? 84 : 76, gapY = 30;
+    // cases : au-dessus puis au-dessous de la frise, au plus près de leur date, sans se chevaucher
+    const order = ['a0', 'b0', 'a1', 'b1', 'a2', 'b2'], last = {};
+    const evs = t.events.map((e, i) => ({ e, i, v: dec(e.y, e.m || 0, e.d || 0) })).sort((a, b) => a.v - b.v);
+    for (const p of evs) {
+      const want = Math.max(4, Math.min(W - bw - 4, X(p.v) - bw / 2));
+      let row = order.find((r) => (last[r] ?? -1e9) + 12 <= want);
+      if (!row) row = order.reduce((a, b) => ((last[a] ?? -1e9) <= (last[b] ?? -1e9) ? a : b));
+      p.row = row; p.left = Math.min(W - bw - 4, Math.max(want, (last[row] ?? -1e9) + 12)); last[row] = p.left + bw;
+    }
+    const na = Math.max(1, ...evs.filter((p) => p.row[0] === 'a').map((p) => +p.row[1] + 1)), nb = Math.max(0, ...evs.filter((p) => p.row[0] === 'b').map((p) => +p.row[1] + 1));
+    const bt = 10 + na * (bh + gapY) + 6, bb = bt + lanes * LH, lab = bb + 30, H = lab + 10 + nb * (bh + gapY) + 4;
+    const rowTop = (r) => r[0] === 'a' ? 10 + (na - 1 - +r[1]) * (bh + gapY) : lab + 16 + +r[1] * (bh + gapY);
+    // graduations : une case par année si la frise est courte, sinon tous les 2, 5 ou 10 ans
+    const span = t.to - t.from, step = [1, 2, 5, 10].find((s) => (x1 - x0) / (span / s) >= 70) || 10;
+    let svg = `<svg class="ftsvg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs>` +
+      `<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>` +
+      Object.entries(t.kinds).map(([k, K]) => `<pattern id="h-${k}" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" class="bgc"/><line x1="0" y1="0" x2="0" y2="9" stroke="${K.c}" stroke-width="2.2"/></pattern>`).join('') + '</defs>';
+    svg += `<path class="band" d="M${x0} ${bt}H${x1}L${tip} ${(bt + bb) / 2}L${x1} ${bb}H${x0}Z"/>`;
+    const ph = t.phases.map((p, i) => { const a = X(dv(p.a)), b = X(dv(p.b)), K = t.kinds[p.k]; return { p, i, a, b, K, y: bt + (p.l || 0) * LH }; });
+    for (const q of ph) svg += `<rect x="${q.a}" y="${q.y}" width="${Math.max(2, q.b - q.a)}" height="${LH}" fill="${q.K.s === 'hatch' ? `url(#h-${q.p.k})` : q.K.c}"/>`;
+    for (let y = Math.ceil(t.from / step) * step; y <= t.to; y += step) {
+      svg += `<line class="sep" x1="${X(y)}" x2="${X(y)}" y1="${bt}" y2="${bb + (y === t.to ? 0 : 8)}"/>`;
+      if (y + step <= t.to + 1e-9 || step > 1) svg += `<text class="yr" x="${step === 1 ? X(y + 0.5) : X(y)}" y="${bb + 24}">${y}</text>`;
+    }
+    svg += `<path class="band edge" d="M${x0} ${bt}H${x1}L${tip} ${(bt + bb) / 2}L${x1} ${bb}H${x0}Z"/>`;
+    for (const p of evs) {
+      const cx = p.left + bw / 2, top = rowTop(p.row), up = p.row[0] === 'a';
+      svg += `<line class="arr" x1="${cx}" y1="${up ? top + bh : top}" x2="${X(p.v)}" y2="${up ? bt - 2 : bb + 2}" marker-end="url(#ah)"/>`;
+    }
+    svg += '</svg>';
+    let html = svg;
+    for (const q of ph) {
+      const w = q.b - q.a, dark = q.K.s !== 'hatch';
+      html += `<div class="phl${dark ? ' dark' : ''}${w < Math.min(160, q.p.t.length * 7.2 + 20) && thMode !== 'ev' ? ' vert' : ''}" style="left:${q.a}px;top:${q.y}px;width:${w}px;height:${LH}px">` +
+        (thMode === 'ev' ? slotHtml('p' + q.i, 'sp') : `<span title="${esc(q.p.t)}">${esc(q.p.t)}</span>`) + '</div>';
+    }
+    for (const p of evs) {
+      const date = `<b>${esc(dlabel(p.e))}</b>`, txt = `<span>${esc(p.e.t)}</span>`;
+      html += `<div class="box" style="left:${p.left}px;top:${rowTop(p.row)}px;width:${bw}px;height:${bh}px">` +
+        (thMode === 'ev' ? date + slotHtml('e' + p.i, 'se') : thMode === 'dt' ? slotHtml('e' + p.i, 'sd') + txt : date + txt) + '</div>';
+    }
+    ft.innerHTML = `<div class="ftin" style="width:${W}px;height:${H}px">${html}</div>`;
+    document.getElementById('th-lg').innerHTML = Object.values(t.kinds).map((K) => `<span><i style="${K.s === 'hatch' ? `background:repeating-linear-gradient(45deg,${K.c} 0 2px,transparent 2px 6px);border:1.5px solid ${K.c}` : `background:${K.c}`}"></i>${esc(K.t)}</span>`).join('');
+    // bac des cartes et boutons de l'entraînement
+    tray.hidden = !train;
+    const act = document.getElementById('th-act');
+    if (!train) { act.innerHTML = ''; return; }
+    const left = ex.cards.filter((c) => !Object.values(ex.slots).includes(c.id));
+    tray.innerHTML = `<p class="tl-h">Cartes à placer <small>(${left.length})</small> : glisse chaque carte dans la bonne case, ou clique sur une carte puis sur une case.</p><div class="cards">${left.map(cardHtml).join('') || '<em>Toutes les cartes sont placées : vérifie !</em>'}</div>`;
+    const total = ex.cards.length, okN = Object.entries(ex.slots).filter(([s, c]) => cardOf(c).txt === expect(s)).length;
+    const best = load('hgg-frises-ex', {})[t.id + ':' + thMode];
+    act.innerHTML = `<button class="btn primary" type="button" data-a="check">Vérifier</button><button class="btn" type="button" data-a="reset">Recommencer</button><button class="btn" type="button" data-a="sol">Voir la correction</button>` +
+      `<span class="score">${ex.checked ? `<b class="${okN === total ? 'ok' : okN >= total / 2 ? 'mid' : 'ko'}">${okN} / ${total}</b>${okN === total ? ' Parfait !' : ' : les cartes en rouge sont mal placées.'}` : ''}${best != null ? ` <small>Meilleur score : ${best} %</small>` : ''}</span>`;
+  }
+  function setThMode(m) {
+    thMode = m;
+    document.querySelectorAll('#thmode button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === m));
+    if (m === 'learn') { if (window.HGG_EXO) HGG_EXO.off(); ex = null; }
+    else { newEx(); if (window.HGG_EXO) HGG_EXO.on(() => setThMode('learn')); }
+    drawTheme();
+  }
+  document.getElementById('thmode').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (b) setThMode(b.dataset.m); });
+  thSel.addEventListener('change', () => { if (thMode !== 'learn') newEx(); drawTheme(); });
+  document.getElementById('th-act').addEventListener('click', (e) => {
+    const a = e.target.closest('[data-a]'); if (!a || !ex) return;
+    const t = curT();
+    if (a.dataset.a === 'check') {
+      ex.checked = true;
+      const okN = Object.entries(ex.slots).filter(([s, c]) => cardOf(c).txt === expect(s)).length, pct = Math.round(okN / ex.cards.length * 100);
+      const all = load('hgg-frises-ex', {}), k = t.id + ':' + thMode;
+      if (!(all[k] >= pct)) { all[k] = pct; save('hgg-frises-ex', all); }
+    } else if (a.dataset.a === 'reset') newEx();
+    else {   // correction : chaque carte dans sa case
+      ex.slots = {};
+      for (const c of ex.cards) { const free = ex.cards.find((d) => d.txt === expect(c.ans) && !Object.values(ex.slots).includes(d.id)); if (free) ex.slots[c.ans] = free.id; }
+      ex.checked = true;
+    }
+    drawTheme();
+  });
+  // ---- glisser-déposer (le fantôme suit le pointeur par la carte graphique) ----
+  function place(cardId, slotId) {
+    for (const [s, c] of Object.entries(ex.slots)) if (c === cardId) delete ex.slots[s];
+    if (slotId) ex.slots[slotId] = cardId;   // une carte déjà présente retourne dans le bac
+    ex.sel = null; ex.checked = false; drawTheme();
+  }
+  let dg = null;
+  const pane = document.getElementById('p-themes');
+  pane.addEventListener('pointerdown', (e) => {
+    const c = e.target.closest('.card'); if (!c || !ex || e.button > 0) return;
+    e.preventDefault();
+    const r = c.getBoundingClientRect();
+    dg = { id: c.dataset.card, el: c, x: e.clientX, y: e.clientY, dx: e.clientX - r.left, dy: e.clientY - r.top, moved: false, ghost: null, over: null };
+    try { pane.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  pane.addEventListener('pointermove', (e) => {
+    if (!dg) return;
+    if (!dg.moved && Math.hypot(e.clientX - dg.x, e.clientY - dg.y) < 5) return;
+    if (!dg.moved) {
+      dg.moved = true; dg.ghost = dg.el.cloneNode(true); dg.ghost.className += ' ghost'; dg.ghost.style.width = dg.el.offsetWidth + 'px';
+      document.body.appendChild(dg.ghost); dg.el.classList.add('lift'); document.documentElement.classList.add('hgg-dragging');
+    }
+    dg.ghost.style.transform = `translate3d(${e.clientX - dg.dx}px,${e.clientY - dg.dy}px,0) rotate(-2deg)`;
+    const under = document.elementFromPoint(e.clientX, e.clientY), s = under && under.closest('.slot, .tray');
+    if (s !== dg.over) { dg.over && dg.over.classList.remove('over'); dg.over = s; s && s.classList.add('over'); }
+    // bord de l'écran : la page défile toute seule
+    if (e.clientY < 70) scrollBy(0, -12); else if (e.clientY > innerHeight - 70) scrollBy(0, 12);
+  });
+  const drop = (e) => {
+    if (!dg) return;
+    const d = dg; dg = null;
+    document.documentElement.classList.remove('hgg-dragging');
+    if (d.ghost) d.ghost.remove();
+    if (d.over) d.over.classList.remove('over');
+    if (!d.moved) {   // simple clic : on sélectionne la carte (puis clic sur une case)
+      ex.sel = ex.sel === d.id ? null : d.id; drawTheme(); return;
+    }
+    if (e.type === 'pointercancel' || !d.over) { drawTheme(); return; }
+    place(d.id, d.over.classList.contains('slot') ? d.over.dataset.slot : null);
+  };
+  pane.addEventListener('pointerup', drop); pane.addEventListener('pointercancel', drop);
+  pane.addEventListener('click', (e) => {
+    if (!ex || !ex.sel || e.target.closest('.card')) return;
+    const s = e.target.closest('.slot, .tray'); if (!s) return;
+    place(ex.sel, s.classList.contains('slot') ? s.dataset.slot : null);
+  });
+  let thW = 0;
+  addEventListener('resize', () => { if (!document.getElementById('p-themes').hidden && ft.clientWidth !== thW) { thW = ft.clientWidth; drawTheme(); } });
+
   // ---------- onglets ----------
   function route() {
-    const t = location.hash === '#mes-frises' ? 'mine' : 'cours';
+    const t = location.hash === '#mes-frises' ? 'mine' : location.hash === '#cours' ? 'cours' : 'themes';
     document.querySelectorAll('.tabs a').forEach((a) => a.setAttribute('aria-current', a.dataset.t === t));
-    document.getElementById('p-cours').hidden = t !== 'cours'; document.getElementById('p-mine').hidden = t !== 'mine';
-    if (t === 'cours') showCourse(); else { window.HGG_SUB = null; dispatchEvent(new Event('hgg-sub')); drawMine(); }
+    document.getElementById('p-cours').hidden = t !== 'cours'; document.getElementById('p-mine').hidden = t !== 'mine'; document.getElementById('p-themes').hidden = t !== 'themes';
+    if (t !== 'themes' && thMode !== 'learn') setThMode('learn');
+    if (t === 'cours') showCourse(); else { window.HGG_SUB = null; dispatchEvent(new Event('hgg-sub')); if (t === 'mine') drawMine(); else drawTheme(); }
   }
   addEventListener('hashchange', route);
   route();
