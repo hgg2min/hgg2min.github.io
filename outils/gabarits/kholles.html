@@ -13,6 +13,7 @@
 .tabs a{font-weight:600;font-size:15px;text-decoration:none;padding:10px 14px;border-bottom:3px solid transparent;color:var(--sub);white-space:nowrap}
 .tabs a[aria-current=true]{color:var(--ink);border-bottom-color:#B3372C}
 main{padding-block:22px 56px}
+html.hgg-exo{--exo-w:1100px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
 .row label{font-size:13px;color:var(--sub);font-weight:600}
 select,input[type=text],textarea{font:15px Inter,system-ui,sans-serif;padding:9px 11px;border:1.5px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)}
@@ -86,7 +87,7 @@ details.plan pre{white-space:pre-wrap;font:13.5px/1.45 Inter,system-ui,sans-seri
 
 <main class="wrap">
   <section class="pane" id="p-kholle">
-    <div class="row">
+    <div class="row setup">
       <label for="ch">Chapitre</label><select id="ch"></select>
       <label for="prep">Préparation</label><select id="prep"><option value="10">10 min</option><option value="20" selected>20 min</option><option value="30">30 min</option><option value="60">1 h (plan de dissertation)</option></select>
       <label for="oral">Exposé</label><select id="oral"><option value="10" selected>10 min</option><option value="15">15 min</option><option value="20">20 min</option></select>
@@ -135,6 +136,7 @@ details.plan pre{white-space:pre-wrap;font:13.5px/1.45 Inter,system-ui,sans-seri
     document.querySelectorAll('.tabs a').forEach((a) => a.setAttribute('aria-current', a.dataset.t === t));
     for (const [k, id] of Object.entries(panes)) document.getElementById(id).hidden = k !== t;
     if (t === 'hist') drawHist();
+    if (t !== 'kholle' && window.HGG_EXO) HGG_EXO.off();
   }
   addEventListener('hashchange', tab);
 
@@ -216,6 +218,7 @@ details.plan pre{white-space:pre-wrap;font:13.5px/1.45 Inter,system-ui,sans-seri
       return;
     }
     const st = cur.stage;
+    if (window.HGG_EXO) { if (st === 'ready') HGG_EXO.off(); else HGG_EXO.on(() => { clearInterval(timer); cur = null; draw(); }); }
     if (st === 'ready') {
       K.innerHTML = head() + `<div class="row"><button class="btn primary" type="button" data-go="prep">▶ Commencer la préparation (${prepSel.value} min)</button>${cur.from === 'annale' ? '' : '<button class="btn" type="button" data-go="other">Autre sujet</button>'}</div>`;
     } else if (st === 'prep' || st === 'oral') {
@@ -289,7 +292,7 @@ details.plan pre{white-space:pre-wrap;font:13.5px/1.45 Inter,system-ui,sans-seri
       return;
     }
     draw();
-    window.scrollTo({ top: document.querySelector('.lhead').offsetHeight, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
   document.getElementById('draw').addEventListener('click', () => start(pickRandom()));
   prepSel.addEventListener('change', () => { if (cur && cur.stage === 'ready') draw(); });

@@ -132,3 +132,11 @@ footer a{color:var(--sub)}
 .hgg-tip[hidden]{display:none}
 @media print{.hgg-bulb,.hgg-tip{display:none!important}}
 .lhead>.wrap>.tools{flex-basis:100%;margin-top:8px}
+/* mode exercice : pendant un exercice, seul l'exercice reste, placé dans le haut de l'écran (là où le regard se pose) */
+html.hgg-exo .top,html.hgg-exo .lhead,html.hgg-exo .hgg-back,html.hgg-exo .hgg-credit,html.hgg-exo .hgg-return,html.hgg-exo footer,html.hgg-exo .setup,html.hgg-exo .hgg-tip{display:none!important}
+html.hgg-exo main{padding-top:clamp(56px,9vh,110px)!important;max-width:min(var(--exo-w,820px),100%);margin-inline:auto}
+.hgg-exit{position:fixed;top:max(12px,env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));z-index:50;display:none;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--sub);font:600 13px Inter,system-ui,sans-serif;cursor:pointer;opacity:.75}
+.hgg-exit:hover{opacity:1;color:var(--ink);border-color:var(--ink)}
+html.hgg-exo .hgg-exit{display:inline-flex}
+html.hgg-focus .hgg-exit{display:none}
+@media print{.hgg-exit{display:none!important}}

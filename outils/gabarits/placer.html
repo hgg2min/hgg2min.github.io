@@ -13,6 +13,8 @@
 .tabs a{font-weight:600;font-size:15px;text-decoration:none;padding:10px 14px;border-bottom:3px solid transparent;color:var(--sub)}
 .tabs a[aria-current=true]{color:var(--ink);border-bottom-color:#0F7A82}
 main{padding-block:20px 48px}
+html.hgg-exo{--exo-w:1100px}
+html.hgg-exo #opts select{display:none}
 .pane[hidden],.row[hidden],.players[hidden]{display:none}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
 select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);max-width:100%}
@@ -144,7 +146,7 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
     <label for="kind" hidden>Type</label><select id="kind"><option value="all">Points et organisations</option><option value="points">Conflits et lieux (un point)</option><option value="orgs">Organisations (sélectionner des pays)</option></select>
     <span class="prog" id="prog"></span>
   </div>
-  <div class="players" id="players"></div>
+  <div class="players setup" id="players"></div>
   <section class="pane" id="p-frise"></section>
   <section class="pane" id="p-carte"></section>
   <section class="pane" id="p-classement"></section>
@@ -194,7 +196,7 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
     return !grade ? '🔁 à revoir demain' : `🔁 ${grade === 2 ? 'réussi' : 'année trouvée, sans le mois'} : à revoir dans ${ivl} jours`;
   }
   const dueBox = document.createElement('p');
-  dueBox.className = 'lvl due-info';
+  dueBox.className = 'lvl due-info setup';
 
   // ======================= joueurs (1 à 4 sur le même écran) =======================
   const PCOL = ['#B3372C', '#1C5FA8', '#1E7A4C', '#7A4C9C'];
@@ -225,6 +227,8 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
       if (G.P.length === 1 && isDue(G.Q[G.i])) pane.querySelector('.ask small').insertAdjacentHTML('beforeend', ' · <span style="color:#F2C94C;font-weight:700">🔁 révision programmée</span>');
     };
     G.answer = (a) => {
+      // dès la première réponse, on passe en mode exercice (sauf si l'élève l'a quitté pendant cette série)
+      if (window.HGG_EXO && !G.noExo) HGG_EXO.on(() => { G.noExo = true; });
       G.ans[G.turn] = a;
       if (G.turn + 1 < G.P.length) {
         G.turn++;
@@ -259,6 +263,7 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
     };
     function finish() {
       prog.textContent = '';
+      if (window.HGG_EXO) HGG_EXO.off();
       G.finished = true;
       try { localStorage.removeItem(SAVE(opts.kind)); } catch (e) {}
       const note = (k) => Math.round(G.score[k] / G.max * 40) / 2;
@@ -662,6 +667,7 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
   let tab = 'frise';
   function route() {
     tab = location.hash === '#carte' ? 'carte' : location.hash === '#classement' ? 'classement' : 'frise';
+    if (window.HGG_EXO) HGG_EXO.off();
     document.querySelectorAll('.tabs a').forEach((a) => a.setAttribute('aria-current', a.dataset.t === tab));
     fp.hidden = tab !== 'frise'; cp.hidden = tab !== 'carte'; bp.hidden = tab !== 'classement';
     kind.hidden = tab !== 'carte';

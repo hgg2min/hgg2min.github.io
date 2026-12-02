@@ -165,6 +165,25 @@
     });
   }
 
+  // Mode exercice : la page appelle HGG_EXO.on(sortie) quand l'exercice démarre, HGG_EXO.off() quand il se termine.
+  // Barre du haut, fil d'Ariane, titre et réglages disparaissent ; un petit bouton « Quitter » reste en haut à gauche.
+  var exoExit = null, exitBtn = null;
+  window.HGG_EXO = {
+    on: function (exit) {
+      exoExit = exit || null;
+      document.documentElement.classList.add('hgg-exo');
+      if (!exitBtn && document.body) {
+        exitBtn = document.createElement('button');
+        exitBtn.type = 'button'; exitBtn.className = 'hgg-exit'; exitBtn.innerHTML = '✕ Quitter';
+        exitBtn.title = 'Quitter l\'exercice et retrouver le menu';
+        exitBtn.addEventListener('click', function () { var f = exoExit; window.HGG_EXO.off(); if (f) f(); });
+        document.body.appendChild(exitBtn);
+      }
+    },
+    off: function () { exoExit = null; document.documentElement.classList.remove('hgg-exo'); },
+    active: function () { return document.documentElement.classList.contains('hgg-exo'); },
+  };
+
   document.addEventListener('DOMContentLoaded', function () {
     bulbs();
     var host = document.querySelector('.topbar') || document.querySelector('.top .wrap');

@@ -108,6 +108,9 @@ Les **frises du cours** se font chapitre par chapitre, avec un **niveau de déta
 ## Titres des pages
 Les pages d'outils ont un titre compact ; l'ampoule 💡 à côté explique à quoi sert la page.
 
+## Mode exercice
+Dès qu'un exercice commence (flashcards, page blanche, défi du jour, Placer après la première réponse, khôlle), la barre du haut, le fil d'Ariane, le titre, les onglets et les réglages disparaissent : l'exercice remonte dans le haut de l'écran, au centre, là où le regard se pose. Le petit bouton **✕ Quitter** en haut à gauche fait tout réapparaître. Tout revient aussi automatiquement à la fin de l'exercice.
+
 ## Ma progression
 Page **Ma progression** : chaque article des fiches est **lu** (resté au moins 3 secondes à l'écran en lisant la fiche), **travaillé** (vu en flashcard, page blanche, question ou Placer) ou **maîtrisé** (flashcard espacée d'au moins 21 jours, au moins 14/20 à l'écrit, ou réussite répétée dans Placer). Barres par chapitre, détail article par article, et liste « À travailler en priorité ».
 

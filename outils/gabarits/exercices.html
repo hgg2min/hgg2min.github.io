@@ -90,8 +90,8 @@ textarea:focus{outline:none;border-color:var(--ink)}
 
 <main class="wrap">
   <section class="pane box" id="p-page-blanche">
-    <div class="row"><span class="seg" id="mode"><button type="button" data-m="pb">Sujet complet</button><button type="button" data-m="q">Question courte</button></span><span class="count" id="modehelp"></span></div>
-    <div class="row">
+    <div class="row setup"><span class="seg" id="mode"><button type="button" data-m="pb">Sujet complet</button><button type="button" data-m="q">Question courte</button></span><span class="count" id="modehelp"></span></div>
+    <div class="row setup">
       <label for="ch" hidden>Chapitre</label><select id="ch"></select>
       <label for="su" hidden>Sujet</label><select id="su" style="max-width:100%;flex:1 1 16em"></select>
       <button class="btn" type="button" id="rand">🎲 Au hasard</button>
@@ -178,6 +178,7 @@ textarea:focus{outline:none;border-color:var(--ink)}
     answer.value = ''; count();
     document.getElementById('grade').innerHTML = '';
     answer.focus();
+    if (window.HGG_EXO) HGG_EXO.on(() => stop());
     left = +document.getElementById('dur').value;
     if (!left) return;
     showTime();
@@ -186,6 +187,8 @@ textarea:focus{outline:none;border-color:var(--ink)}
   document.getElementById('again').addEventListener('click', () => { stop(); answer.value = ''; count(); document.getElementById('grade').innerHTML = ''; answer.focus(); });
   const count = () => { const n = norm(answer.value).split(' ').filter(Boolean).length; document.getElementById('cnt').textContent = n ? n + ' mot' + (n > 1 ? 's' : '') : ''; };
   answer.addEventListener('input', count);
+  // commencer à écrire, même sans chrono, fait passer en mode exercice
+  answer.addEventListener('input', () => { if (window.HGG_EXO && !HGG_EXO.active() && answer.value.trim().length > 2) HGG_EXO.on(() => stop()); });
 
   // ---------- correcteur automatique ----------
   // 1) repère dans la réponse les éléments de la carte (dates, acteurs, lieux, chiffres, notions), avec crédit partiel ;
@@ -287,6 +290,7 @@ textarea:focus{outline:none;border-color:var(--ink)}
   const WEIGHT = { date: 1.3, chiffre: 1.2, person: 1, place: 0.8, term: 1 };
   function correct() {
     if (!sujet) return;
+    if (window.HGG_EXO) HGG_EXO.off();
     const raw = answer.value.trim();
     const box = document.getElementById('grade');
     if (norm(raw).split(' ').filter(Boolean).length < 5) { box.innerHTML = '<div class="grade"><p class="red">Écris au moins quelques phrases avant de demander la correction.</p></div>'; return; }
@@ -435,12 +439,14 @@ textarea:focus{outline:none;border-color:var(--ink)}
   function show() {
     const hist = load('hgg-defi', {});
     if (idx >= Q.length) {
+      if (window.HGG_EXO) HGG_EXO.off();
       if (hist[today()] == null) { hist[today()] = score; save('hgg-defi', hist); }
       pane.innerHTML = head(load('hgg-defi', {})) + `<div class="qcard end"><b>${score}/10</b><p>${score >= 8 ? 'Excellent !' : score >= 5 ? 'Pas mal, continue demain !' : 'Révise les flashcards et retente demain.'}</p><a class="btn" href="revision.html">Réviser les flashcards</a></div>`;
       return;
     }
     const { c, opts } = Q[idx], g = DATA.groups[c.type], f = fiche[c.f];
-    pane.innerHTML = head(hist) + `<div class="qcard"><span class="ty" style="background:${g.c}">${g.t}</span> <span style="font-size:13px;color:var(--sub)">· ${f.n}. ${esc(f.t)} · question ${idx + 1}/10</span>` +
+    if (window.HGG_EXO) HGG_EXO.on(() => { location.hash = 'page-blanche'; });
+    pane.innerHTML = (window.HGG_EXO ? '' : head(hist)) + `<div class="qcard"><span class="ty" style="background:${g.c}">${g.t}</span> <span style="font-size:13px;color:var(--sub)">· ${f.n}. ${esc(f.t)} · question ${idx + 1}/10</span>` +
       `<p class="q">${esc(c.q)}</p><div class="opts">${opts.map((o, i) => `<button class="opt" type="button" data-i="${i}">${esc(o)}</button>`).join('')}</div><div class="prog"><i style="width:${idx * 10}%"></i></div></div>`;
   }
   pane.addEventListener('click', (e) => {
@@ -458,6 +464,7 @@ textarea:focus{outline:none;border-color:var(--ink)}
     document.querySelectorAll('.tabs a').forEach((a) => a.setAttribute('aria-current', a.dataset.t === t));
     document.getElementById('p-page-blanche').hidden = t !== 'page-blanche';
     document.getElementById('p-defi').hidden = t !== 'defi';
+    if (window.HGG_EXO) HGG_EXO.off();
     if (t === 'defi') startDefi();
   }
   window.addEventListener('hashchange', route);

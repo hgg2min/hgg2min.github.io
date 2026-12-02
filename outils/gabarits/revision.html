@@ -23,6 +23,8 @@ main{padding-block:24px 40px}
 .note{font-size:13.5px;color:var(--sub);margin:14px 0 0}
 /* session */
 .study{max-width:720px;margin:0 auto}
+html.hgg-exo .flash{min-height:300px}
+html.hgg-exo .flash .q{font-size:clamp(23px,2.6vw,30px)}
 .sbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
 .flash{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:clamp(20px,4vw,36px);min-height:260px;display:flex;flex-direction:column;gap:14px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
 .flash .ty{align-self:flex-start;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#fff;padding:3px 9px;border-radius:999px}
@@ -179,6 +181,7 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
   const pane = document.getElementById('p-flashcards');
   let deck = null, card = null, shown = false;
   function decks() {
+    if (window.HGG_EXO) HGG_EXO.off();
     window.HGG_SUB = null; dispatchEvent(new Event('hgg-sub'));
     const rows = [{ f: null, t: 'Toutes les fiches', c: '#1C1C1A' }].concat(DATA.fiches.map((f) => ({ f: f.file, t: `${f.n}. ${f.t}`, c: COLORS[(f.m - 1) % 4] })));
     pane.innerHTML = '<div class="decks">' + rows.map((d) => {
@@ -195,6 +198,7 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
     shown = false;
     const name = deck ? `${fiche[deck].n}. ${fiche[deck].t}` : 'Toutes les fiches';
     window.HGG_SUB = { t: deck ? fiche[deck].t : 'Toutes les fiches', back: () => { card = null; decks(); } }; dispatchEvent(new Event('hgg-sub'));
+    if (window.HGG_EXO) HGG_EXO.on(() => { card = null; decks(); });
     const head = `<div class="sbar"><button class="btn" type="button" data-back>← Paquets</button><div class="cnt"><span class="n">${q.fresh.length}</span><span class="l">${q.learn.length}</span><span class="r">${q.review.length}</span></div></div>`;
     if (!card) {
       pane.innerHTML = '<div class="study">' + head + `<div class="flash done"><h2>Bravo, c'est fini pour aujourd'hui</h2><p>${esc(name)} : plus aucune carte à revoir pour le moment. Reviens demain, les cartes réapparaîtront au bon moment.</p></div></div>`;
