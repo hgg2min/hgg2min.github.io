@@ -45,6 +45,39 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
 .done{text-align:center;padding:40px 10px}
 .done h2{font-size:28px;margin-bottom:8px}
 .keys{font-size:12.5px;color:var(--sub);text-align:center;margin-top:10px}
+/* onglets */
+.tabs{display:flex;gap:4px}
+.tabs a{font-weight:600;font-size:15px;text-decoration:none;padding:10px 14px;border-bottom:3px solid transparent;color:var(--sub)}
+.tabs a[aria-current=true]{color:var(--ink);border-bottom-color:#B3372C}
+/* statistiques */
+#p-stats{--ok:#1C5FA8;--ko:#D9622B;--s0:#D6E3F3;--s1:#9DBFE7;--s2:#5A8FD0;--s3:#1C5FA8}
+[data-theme=dark] #p-stats{--ok:#5B9BE6;--ko:#E07A3F;--s0:#2A3444;--s1:#2F5A8C;--s2:#4C86CF;--s3:#8DB6E8}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.tile{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px}
+.tile b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile span{font-size:13px;color:var(--sub)}
+.chart{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px 16px;margin-bottom:16px;position:relative}
+.chart h3{font-size:17px;margin:0 0 2px}
+.chart .cap{font-size:13px;color:var(--sub);margin:0 0 10px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .ax{font:500 10.5px Inter,system-ui,sans-serif;fill:var(--sub)}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .hit{fill:transparent;cursor:default}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin-top:8px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font:500 12.5px/1.4 Inter,system-ui,sans-serif;padding:6px 9px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-100%);z-index:5}
+.tip[hidden]{display:none}
+.states{display:flex;gap:2px;height:26px;border-radius:6px;overflow:hidden;background:var(--card)}
+.states span{display:block;min-width:2px}
+.chtab{width:100%;border-collapse:collapse;font-size:14.5px}
+.chtab th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--sub);padding:6px;border-bottom:1px solid var(--line)}
+.chtab td{padding:8px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.chtab td.r{text-align:right}
+.pbar{position:relative;height:10px;border-radius:5px;background:var(--empty);min-width:120px;overflow:hidden}
+.pbar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.chart details{margin-top:8px;font-size:13px}
+.chart details table{border-collapse:collapse;margin-top:6px}
+.chart details td,.chart details th{padding:2px 10px 2px 0;text-align:left}
 @media(max-width:600px){.ans{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
@@ -59,11 +92,13 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
 <div class="lhead"><div class="wrap">
   <h1><span>◎</span> Flashcards</h1>
   <p>Uniquement ce qui s'apprend par cœur et se restitue mot pour mot en devoir : <b>citations, définitions, auteurs & œuvres, dates et chiffres</b> de <a href="essentiel.html">l'essentiel</a> de chaque chapitre. Les notions, acteurs et lieux sont à comprendre : ils restent sur la page L'essentiel. Répétition espacée comme dans Anki : une carte réussie revient de plus en plus tard, une carte ratée revient tout de suite.</p>
+  <nav class="tabs"><a href="#" data-t="cards">Réviser</a><a href="#stats" data-t="stats">Statistiques</a></nav>
 
 </div></div>
 
 <main class="wrap">
   <section class="pane" id="p-flashcards"></section>
+  <section class="pane" id="p-stats" hidden></section>
 </main>
 
 
@@ -169,6 +204,7 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
       return;
     }
     const f = fiche[card.f];
+    shownAt = Date.now();
     pane.innerHTML = '<div class="study">' + head +
       `<div class="flash"><span class="ty" style="background:${TYPES[card.type].c}">${TYPES[card.type].t}</span><p class="q">${esc(card.q)}</p><div id="back"></div>` +
       `<p class="src">${f.n}. ${esc(f.t)} · <a href="cours/${encodeURIComponent(card.f)}#${encodeURIComponent(card.a)}">voir la carte</a></p></div>` +
@@ -183,9 +219,22 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
     const keys = ['← Q', '↓ S', '→ D', '↑ Z'];
     document.getElementById('act').innerHTML = '<div class="ans">' + [1, 2, 3, 4].map((b) => `<button class="${cls[b - 1]}" type="button" data-b="${b}"><small>${fmt(next(s, b, now))}</small>${labels[b - 1]}<kbd>${keys[b - 1]}</kbd></button>`).join('') + '</div>';
   }
+  // journal des révisions (statistiques) : par jour, réponses, temps passé, réussite sur les cartes déjà apprises, par chapitre
+  let shownAt = Date.now();
+  function logReview(card, s, b) {
+    const L = load('hgg-srs-log', {}), d = today(), e = L[d] || { n: 0, a: [0, 0, 0, 0], sec: 0, rv: 0, rvKo: 0, nw: 0, f: {} };
+    e.n++; e.a[b - 1]++; e.sec += Math.min(60, Math.round((Date.now() - shownAt) / 1000));
+    if (s.s === 'review') { e.rv++; if (b === 1) e.rvKo++; }
+    if (s.s === 'new') e.nw++;
+    e.f[card.f] = (e.f[card.f] || 0) + 1;
+    L[d] = e;
+    const keys = Object.keys(L).sort(); while (keys.length > 400) delete L[keys.shift()];
+    save('hgg-srs-log', L);
+  }
   function answer(b) {
     if (!card || !shown) return;
     const s = st(card.id);
+    logReview(card, s, b);
     if (s.s === 'new') SRS._new = { day: today(), count: newDone() + 1 };
     const r = next(s, b, Date.now());
     delete r.m;
@@ -210,9 +259,97 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
     else if (k) { e.preventDefault(); shown ? answer(k) : reveal(); }
   });
 
-  function route() { card = null; decks(); }
+  // ---------- statistiques ----------
+  const sp = document.getElementById('p-stats');
+  const dayKey = (t) => { const d = new Date(t); if (d.getHours() < 4) d.setDate(d.getDate() - 1); return d.toISOString().slice(0, 10); };
+  const frD = (k) => new Date(k + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+  const stateOf = (id) => { const s = st(id); return s.s === 'new' ? 0 : s.s !== 'review' ? 1 : s.ivl < 21 ? 2 : 3; };
+  const STATES = ['Nouvelles', 'En apprentissage', 'Jeunes (< 21 j)', 'Maîtrisées (≥ 21 j)'];
+  function bars(vals, opt) {
+    // histogramme : une barre par jour, segments empilés (2 px d'écart), extrémités arrondies, survol = infobulle
+    const W = 1000, H = 220, pl = 28, pb = 22, n = vals.length, bw = (W - pl) / n, max = Math.max(4, ...vals.map((v) => v.parts.reduce((a, b) => a + b, 0)));
+    const step = Math.max(1, Math.ceil(max / 4)), top = Math.ceil(max / step) * step;
+    const y = (v) => H - pb - v / top * (H - pb - 8);
+    let g = '';
+    for (let t = 0; t <= top; t += step) g += `<line class="grid" x1="${pl}" x2="${W}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${pl - 6}" y="${y(t) + 3.5}" text-anchor="end">${t}</text>`;
+    vals.forEach((v, i) => {
+      const x = pl + i * bw + bw * 0.18, w = bw * 0.64;
+      let acc = 0;
+      v.parts.forEach((p, k) => {
+        if (!p) return;
+        const yb = y(acc) - (acc ? 2 : 0), yt = Math.min(y(acc + p), yb - 1); acc += p;   // 2 px d'écart avec le segment du dessous
+        const last = v.parts.slice(k + 1).every((q) => !q), hgt = yb - yt;
+        // le segment du haut a ses coins supérieurs arrondis (4 px), la base reste droite
+        g += `<rect x="${x}" y="${yt}" width="${w}" height="${hgt}" rx="${last ? Math.min(4, hgt / 2) : 0}" fill="var(${opt.colors[k]})"/>`;
+        if (last && hgt > 4) g += `<rect x="${x}" y="${yt + hgt / 2}" width="${w}" height="${hgt / 2}" fill="var(${opt.colors[k]})"/>`;
+      });
+      if (i % opt.every === 0 || i === n - 1) g += `<text class="ax" x="${x + w / 2}" y="${H - 6}" text-anchor="middle">${esc(v.label)}</text>`;
+      g += `<rect class="hit" x="${pl + i * bw}" y="0" width="${bw}" height="${H - pb}" data-tip="${esc(v.tip)}"/>`;
+    });
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opt.aria)}">${g}</svg>`;
+  }
+  function stats() {
+    const L = load('hgg-srs-log', {}), cards = allCards(), now = Date.now(), t0 = startOfToday();
+    const dk = today(), td = L[dk] || { n: 0, a: [0, 0, 0, 0], sec: 0 };
+    // série : jours consécutifs avec au moins une révision
+    let streak = 0; { const d = new Date(t0); if (!L[dk]) d.setDate(d.getDate() - 1); while (L[dayKey(d.getTime() + 5 * 3600e3)]) { streak++; d.setDate(d.getDate() - 1); } }
+    const last30 = [...Array(30)].map((_, i) => { const d = new Date(t0); d.setDate(d.getDate() - 29 + i); return d.toISOString().slice(0, 10); });
+    const rv = last30.reduce((a, k) => a + ((L[k] || {}).rv || 0), 0), rvKo = last30.reduce((a, k) => a + ((L[k] || {}).rvKo || 0), 0);
+    const cnt = [0, 0, 0, 0]; cards.forEach((c) => cnt[stateOf(c.id)]++);
+    const pct = (a, b) => (b ? Math.round(a / b * 100) : 0);
+    // prévisions : cartes en révision dues chaque jour des 14 prochains jours
+    const fc = [...Array(14)].map(() => 0);
+    cards.forEach((c) => { const s = st(c.id); if (s.s !== 'review') return; const i = Math.max(0, Math.floor((s.due - t0) / DAY)); if (i < 14) fc[i]++; });
+    const tiles = [
+      [td.n, `carte${td.n > 1 ? 's' : ''} revue${td.n > 1 ? 's' : ''} aujourd'hui`],
+      [Math.round(td.sec / 60) + ' min', 'de révision aujourd\'hui'],
+      [streak, `jour${streak > 1 ? 's' : ''} d'affilée`],
+      [rv ? pct(rv - rvKo, rv) + ' %' : '–', 'de rétention (30 jours)'],
+      [cnt[3] + ' / ' + cards.length, 'cartes maîtrisées'],
+    ];
+    const rows = DATA.fiches.map((f) => {
+      const cs = cards.filter((c) => c.f === f.file), seen = cs.filter((c) => stateOf(c.id) > 0).length, mast = cs.filter((c) => stateOf(c.id) === 3).length;
+      const due = cs.filter((c) => { const s = st(c.id); return s.s !== 'new' && s.due < t0 + DAY; }).length;
+      const done30 = last30.reduce((a, k) => a + (((L[k] || {}).f || {})[f.file] || 0), 0);
+      return { f, n: cs.length, seen, mast, due, done30 };
+    }).filter((x) => x.n);
+    sp.innerHTML = `<div class="tiles">${tiles.map(([v, l]) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`).join('')}</div>` +
+      `<div class="chart"><h3>Révisions des 30 derniers jours</h3><p class="cap">Nombre de cartes revues chaque jour, réussies ou à revoir.</p>` +
+      bars(last30.map((k) => { const e = L[k] || { a: [0, 0, 0, 0], n: 0 }; const ko = e.a[0], ok = e.n - ko; return { label: frD(k), parts: [ok, ko], tip: `${frD(k)} : ${e.n} carte${e.n > 1 ? 's' : ''} (${ok} réussie${ok > 1 ? 's' : ''}, ${ko} à revoir)` }; }), { colors: ['--ok', '--ko'], every: 6, aria: 'Révisions des 30 derniers jours' }) +
+      `<div class="legend"><span><i style="background:var(--ok)"></i>Réussies</span><span><i style="background:var(--ko)"></i>À revoir</span></div>` +
+      `<details><summary>Voir le tableau</summary><table><tr><th>Jour</th><th>Cartes</th><th>À revoir</th><th>Minutes</th></tr>${last30.filter((k) => L[k]).reverse().map((k) => `<tr><td>${frD(k)}</td><td>${L[k].n}</td><td>${L[k].a[0]}</td><td>${Math.round(L[k].sec / 60)}</td></tr>`).join('') || '<tr><td colspan="4">Aucune révision pour l\'instant.</td></tr>'}</table></details></div>` +
+      `<div class="chart"><h3>État des cartes</h3><p class="cap">Une carte est « maîtrisée » quand elle ne revient plus avant 21 jours, comme dans Anki.</p>` +
+      `<div class="states">${cnt.map((v, i) => v ? `<span style="flex:${v};background:var(--s${i})" title="${STATES[i]} : ${v}"></span>` : '').join('')}</div>` +
+      `<div class="legend">${cnt.map((v, i) => `<span><i style="background:var(--s${i})"></i>${STATES[i]} : <b>${v}</b></span>`).join('')}</div></div>` +
+      `<div class="chart"><h3>Prévisions : cartes à revoir</h3><p class="cap">Cartes déjà apprises qui reviendront chaque jour des deux prochaines semaines.</p>` +
+      bars(fc.map((v, i) => { const d = new Date(t0); d.setDate(d.getDate() + i); const k = d.toISOString().slice(0, 10); return { label: i === 0 ? 'auj.' : frD(k), parts: [v], tip: `${i === 0 ? 'Aujourd\'hui' : frD(k)} : ${v} carte${v > 1 ? 's' : ''}` }; }), { colors: ['--ok'], every: 3, aria: 'Prévisions des cartes à revoir' }) + '</div>' +
+      `<div class="chart"><h3>Par chapitre</h3><p class="cap">Cartes vues au moins une fois et cartes maîtrisées, par chapitre.</p><table class="chtab"><thead><tr><th>Chapitre</th><th class="r">Vues</th><th class="r">Maîtrisées</th><th>Progression</th><th class="r">À revoir auj.</th><th class="r">Revues (30 j)</th></tr></thead><tbody>` +
+      rows.map((x) => `<tr><td>${x.f.n}. ${esc(x.f.t)}</td><td class="r">${x.seen} / ${x.n}</td><td class="r">${x.mast}</td><td><div class="pbar" title="${pct(x.seen, x.n)} % vues, ${pct(x.mast, x.n)} % maîtrisées"><i style="width:${pct(x.seen, x.n)}%;background:var(--s1)"></i><i style="width:${pct(x.mast, x.n)}%;background:var(--s3)"></i></div></td><td class="r">${x.due}</td><td class="r">${x.done30}</td></tr>`).join('') +
+      '</tbody></table><div class="legend"><span><i style="background:var(--s1)"></i>Vues</span><span><i style="background:var(--s3)"></i>Maîtrisées</span></div></div>';
+  }
+  // infobulles des graphiques
+  const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true;
+  sp.addEventListener('pointermove', (e) => {
+    const h = e.target.closest('[data-tip]'), box = e.target.closest('.chart');
+    if (!h || !box) { tip.hidden = true; return; }
+    if (tip.parentNode !== box) box.appendChild(tip);
+    const r = box.getBoundingClientRect(), hr = h.getBoundingClientRect();
+    tip.textContent = h.dataset.tip; tip.hidden = false;
+    tip.style.left = Math.min(r.width - 90, Math.max(90, hr.left + hr.width / 2 - r.left)) + 'px'; tip.style.top = (hr.top - r.top + 40) + 'px';
+  });
+  sp.addEventListener('pointerleave', () => { tip.hidden = true; });
+
+  function route() {
+    const t = location.hash === '#stats' ? 'stats' : 'cards';
+    document.querySelectorAll('.tabs a').forEach((a) => a.setAttribute('aria-current', a.dataset.t === t));
+    pane.hidden = t !== 'cards'; sp.hidden = t !== 'stats';
+    card = null;
+    if (t === 'stats') { window.HGG_SUB = { t: 'Statistiques', back: () => { location.hash = ''; } }; dispatchEvent(new Event('hgg-sub')); stats(); } else decks();
+  }
+  window.addEventListener('hashchange', route);
   // progression reçue d'un autre appareil : on recharge, sauf au milieu d'une carte
   window.addEventListener('hgg-sync', () => { SRS = load('hgg-srs', {}); if (!card) route(); });
+  document.querySelector('.tabs a[data-t="cards"]').addEventListener('click', (e) => { e.preventDefault(); history.pushState(null, '', location.pathname); route(); });
   route();
 }
 </script>
