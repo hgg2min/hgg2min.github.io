@@ -190,6 +190,7 @@ const NAV_DATA = {
     { href: 'revision.html', t: 'Flashcards', i: 'target' },
     { href: 'exercices.html', t: 'Exercices (page blanche, défi du jour)', i: 'pen' },
     { href: 'placer.html', t: 'Placer (frise et carte)', i: 'globe' },
+    { href: 'frises.html', t: 'Frises chronologiques', i: 'timeline' },
     { href: 'progression.html', t: 'Ma progression', i: 'chart' },
     { href: 'carte-mentale.html', t: 'Cartes mentales', i: 'map' },
   ],
@@ -404,6 +405,38 @@ fs.writeFileSync(path.join(OUT, 'revision.html'), tpl('revision.html', {
 
 // Outils de révision : page de choix
 fs.writeFileSync(path.join(OUT, 'reviser.html'), tpl('reviser.html', { TITRE: esc(site.titre) }));
+
+// Frises : événements datés de placer.json + périodes et dates tirées des titres des cartes « (1936-1939) », « (1925) »
+{
+  const P = JSON.parse(fs.readFileSync(path.join(ROOT, 'placer.json'), 'utf8'));
+  const fileOf = (c) => (ordered.find((f) => f.file.startsWith(c)) || {}).file;
+  const items = [], seen = new Set();
+  for (const x of P.frise) {
+    const f = fileOf(x.c); if (!f) continue;
+    let a = '';
+    if (x.a && x.a !== '-') a = x.a.includes('#') ? x.a.split('#')[1] : x.a;
+    const ff = x.a && x.a.includes('#') ? fileOf(x.a.split('#')[0]) : f;
+    items.push({ f, t: x.t, y: x.y, m: x.m || 0, d: x.d || 0, a: a && ff === f ? a : '' });
+    if (a) seen.add(f + '#' + a);
+  }
+  const Y = '(1[5-9]\\d\\d|20[0-4]\\d)';
+  for (const f of ordered) for (const [a, e] of Object.entries(f.entries)) {
+    const m = e.titre.match(/^(.*?)\s*\((.*)\)\s*$/); if (!m) continue;
+    const name = m[1].trim(), inside = m[2];
+    const per = inside.match(new RegExp(Y + '\\s*[-–‑]\\s*' + Y));
+    const lifespan = per && inside.indexOf(',') >= 0 && inside.indexOf(',') < inside.indexOf(per[0]) && +per[2] - +per[1] > 45;   // « Ratzel, 1844-1904 » = dates de vie
+    if (per && !lifespan && +per[2] > +per[1] && +per[2] - +per[1] <= 60) { items.push({ f: f.file, t: name, y: +per[1], y2: +per[2], a }); continue; }
+    const one = inside.match(new RegExp('\\b' + Y + '\\b'));
+    // pas de doublon avec un événement de Placer de la même fiche, la même année et un mot commun
+    const words = (t) => new Set(t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z]+/).filter((w) => w.length >= 5));
+    const dup = one && items.some((x) => x.f === f.file && x.y === +one[1] && !x.y2 && [...words(name)].some((w) => words(x.t).has(w)));
+    if (one && !dup && !seen.has(f.file + '#' + a) && !new RegExp(Y + '.*' + Y).test(inside)) items.push({ f: f.file, t: name, y: +one[1], a });
+  }
+  fs.writeFileSync(path.join(OUT, 'frises.html'), tpl('frises.html', {
+    TITRE: esc(site.titre),
+    DATA: JSON.stringify({ fiches: ordered.map((f) => ({ file: f.file, t: f.court, n: f.ch })), items }).replace(/</g, '\\u003c'),
+  }));
+}
 
 // Progression : pour chaque article des fiches, lu / travaillé / maîtrisé (calculé dans le navigateur à partir des outils)
 {
