@@ -190,7 +190,7 @@ fs.copyFileSync(path.join(ASSETS, 'site.css'), path.join(OUT, 'assets', 'site.cs
 const site = programme.site;
 // Numéro de version de la feuille de style : force les navigateurs à recharger la nouvelle version
 const CSS_V = createHash('sha1').update(asset('site.css')).digest('hex').slice(0, 8);
-const THEME = `<script>\n${asset('theme.js')}</script>\n<script>\n${asset('focus.js')}</script>\n`;
+const THEME = `<script>\n${asset('theme.js')}</script>\n<script>\n${asset('focus.js')}</script>\n<script>\n${asset('gestes.js')}</script>\n`;
 // Menu latéral : plan du site commun à toutes les pages
 const MOD_COLORS = ['#1E7A4C', '#1C5FA8', '#7A4C9C', '#B3372C'];
 const NAV_DATA = {
@@ -448,6 +448,11 @@ fs.writeFileSync(path.join(OUT, 'reviser.html'), tpl('reviser.html', { TITRE: es
     const words = (t) => new Set(t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z]+/).filter((w) => w.length >= 5));
     const dup = one && items.some((x) => x.f === f.file && x.y === +one[1] && !x.y2 && [...words(name)].some((w) => words(x.t).has(w)));
     if (one && !dup && !seen.has(f.file + '#' + a) && !new RegExp(Y + '.*' + Y).test(inside)) items.push({ f: f.file, t: name, y: +one[1], a });
+  }
+  // niveau d'importance : 1 = l'essentiel du chapitre, 2 = repère important (Placer), 3 = complément tiré des cartes
+  for (const x of items) {
+    const f = ordered.find((g) => g.file === x.f);
+    x.lv = x.a && f.essIds.has(x.a) ? 1 : P.frise.some((p) => p.t === x.t) ? 2 : 3;
   }
   fs.writeFileSync(path.join(OUT, 'frises.html'), tpl('frises.html', {
     TITRE: esc(site.titre),

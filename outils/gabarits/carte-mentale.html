@@ -48,7 +48,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
 .status{font-size:12.5px;color:var(--sub);padding:5px 12px;border-bottom:1px solid var(--line);background:var(--bg);min-height:27px}
 .status b{color:#B3372C}
 /* plan de travail */
-.wrap2{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;cursor:grab;
+.wrap2{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;cursor:grab;touch-action:pan-x pan-y;
   background:radial-gradient(circle,color-mix(in srgb,var(--sub) 28%,transparent) 1px,transparent 1.5px) 0 0/22px 22px,var(--bg)}
 .wrap2.panning{cursor:grabbing}
 .sizer{position:relative}
@@ -402,6 +402,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
     if (vx || vy) drag.raf = requestAnimationFrame(dragFrame);   // on continue de défiler tant que le doigt reste au bord
   }
   wrap.addEventListener('pointermove', (e) => {
+    if (G.pinching) { if (pan) { wrap.classList.remove('panning'); pan = null; } return; }
     if (pan) {
       if (Math.abs(e.clientX - pan.x) + Math.abs(e.clientY - pan.y) > 3) pan.moved = true;
       wrap.scrollLeft = pan.l - (e.clientX - pan.x);
@@ -606,7 +607,23 @@ body{display:flex;flex-direction:column;overflow:hidden}
   document.getElementById('zin').addEventListener('click', () => setZoom(zoom + 0.15));
   document.getElementById('zout').addEventListener('click', () => setZoom(zoom - 0.15));
   document.getElementById('fit').addEventListener('click', fit);
-  wrap.addEventListener('wheel', (e) => { if (!e.ctrlKey) return; e.preventDefault(); setZoom(zoom * (e.deltaY < 0 ? 1.1 : 0.9)); }, { passive: false });
+  // zoom centré sur le curseur (ou le milieu des deux doigts) : le point visé reste sous le doigt
+  function zoomAt(f, cx, cy) {
+    const r = wrap.getBoundingClientRect(), ox = cx - r.left, oy = cy - r.top;
+    const bx = (wrap.scrollLeft + ox) / zoom, by = (wrap.scrollTop + oy) / zoom;
+    zoom = Math.max(0.35, Math.min(1.6, zoom * f));
+    board.style.transform = `scale(${zoom})`;
+    sizer.style.width = W * zoom + 'px';
+    sizer.style.height = H * zoom + 'px';
+    wrap.scrollLeft = bx * zoom - ox;
+    wrap.scrollTop = by * zoom - oy;
+  }
+  // navigation commune au site : deux doigts = se déplacer, pincer = zoomer (assets/gestes.js)
+  const G = window.HGG_GESTES ? HGG_GESTES(wrap, {
+    axis: 'xy',
+    pan: (dx, dy) => { const l = wrap.scrollLeft, t = wrap.scrollTop; wrap.scrollLeft += dx; wrap.scrollTop += dy; return l !== wrap.scrollLeft || t !== wrap.scrollTop; },
+    zoom: zoomAt,
+  }) : { pinching: false };
 
   // ---------- impression : la carte est recadrée et agrandie pour remplir la page ----------
   let saved = null;

@@ -32,7 +32,7 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
 .recap{text-align:left;max-width:640px;margin:14px auto 0;padding:0;list-style:none}
 .recap li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px}
 /* frise */
-.frise{position:relative;height:150px;margin:6px 6px 0;touch-action:none;cursor:pointer;user-select:none}
+.frise{position:relative;height:150px;margin:6px 6px 0;touch-action:pan-y;overscroll-behavior-x:contain;cursor:pointer;user-select:none}
 .frise .axis{position:absolute;left:0;right:0;top:92px;height:4px;border-radius:2px;background:var(--ink)}
 .frise .tick{position:absolute;top:88px;width:1px;height:12px;background:var(--ink)}
 .frise .tick.big{top:84px;height:20px;width:2px}
@@ -394,7 +394,7 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
       `<div class="frise" id="fz"></div>` +
       `<div class="act"><div class="fine"><button type="button" data-d="-1" aria-label="Plus tôt">−</button><span class="yr" id="yr"></span><button type="button" data-d="1" aria-label="Plus tard">+</button></div>` +
       `<button class="btn primary" type="button" id="ok">Valider</button><span class="res" id="res"></span></div><div class="scores" id="scores"></div>` +
-      `<p class="keys">Clavier : ← → pour avancer d'une unité (année, mois ou jour), Maj pour aller dix fois plus vite, + / − pour zoomer, Entrée pour valider. Molette sur la frise : zoom.</p>`;
+      `<p class="keys">Clavier : ← → pour avancer d'une unité (année, mois ou jour), Maj pour aller dix fois plus vite, + / − pour zoomer, Entrée pour valider. Pavé tactile : deux doigts pour te déplacer, pince pour zoomer.</p>`;
     drawFrise();
     const fz = fp.querySelector('#fz');
     let drag = false;
@@ -402,7 +402,17 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
     fz.addEventListener('pointerdown', (e) => { if (FG.revealed) return; drag = true; fz.setPointerCapture(e.pointerId); setV(fromX(e)); });
     fz.addEventListener('pointermove', (e) => { if (drag && !FG.revealed) setV(fromX(e)); });
     fz.addEventListener('pointerup', () => { drag = false; });
-    fz.addEventListener('wheel', (e) => { if (FG.revealed) return; e.preventDefault(); zoomFrise(e.deltaY < 0 ? 1.6 : 1 / 1.6, fromX(e)); }, { passive: false });
+    // pavé tactile : deux doigts = se déplacer, pincer = zoomer (même navigation que tout le site)
+    const panFrise = (dx) => {
+      if (FG.revealed) return false;
+      const S = span(), w = fz.clientWidth || 600;
+      let a = view[0] + dx / w * S;
+      a = Math.max(base[0], Math.min(base[1] - S, a));
+      if (a === view[0]) return false;
+      view = [a, a + S]; fv = snap(Math.max(view[0], Math.min(view[1], fv))); drawFrise(); return true;
+    };
+    const GF = window.HGG_GESTES ? HGG_GESTES(fz, { axis: 'x', pan: panFrise, zoom: (f, cx) => { if (!FG.revealed) zoomFrise(f, fromX({ clientX: cx })); } }) : { pinching: false };
+    fz.addEventListener('pointermove', (e) => { if (GF.pinching) drag = false; }, true);
     fp.querySelectorAll('[data-d]').forEach((b) => b.addEventListener('click', () => !FG.revealed && step(+b.dataset.d)));
     fp.querySelectorAll('[data-zf]').forEach((b) => b.addEventListener('click', () => !FG.revealed && zoomFrise(b.dataset.zf === 'in' ? 2.5 : 0.4)));
     fp.querySelector('#ok').onclick = () => FG.answer({ v: fv, L: level() });
@@ -539,7 +549,19 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
     };
     svg.addEventListener('pointerup', up);
     svg.addEventListener('pointercancel', up);
-    svg.addEventListener('wheel', (e) => { e.preventDefault(); const m = pt(e); zoomAt(e.deltaY < 0 ? 1.25 : 0.8, m[0], m[1]); }, { passive: false });
+    // pavé tactile : deux doigts = se déplacer (une fois zoomé), pincer = zoomer ; le pincement au doigt est géré plus haut
+    if (window.HGG_GESTES) HGG_GESTES(svg, {
+      axis: 'xy', touch: false,
+      pan: (dx, dy) => {
+        if (vb[2] >= W * 0.999) return false;   // carte entière : la page défile normalement
+        const r = svg.getBoundingClientRect(), o = vb.slice();
+        vb[0] = Math.max(-W * 0.05, Math.min(W * 1.05 - vb[2], vb[0] + dx / r.width * vb[2]));
+        vb[1] = Math.max(-H * 0.05, Math.min(H * 1.05 - vb[3], vb[1] + dy / r.height * vb[3]));
+        if (o[0] === vb[0] && o[1] === vb[1]) return false;
+        setVB(); return true;
+      },
+      zoom: (f, cx, cy) => { const m = pt({ clientX: cx, clientY: cy }); zoomAt(f, m[0], m[1]); },
+    });
     cp.querySelectorAll('[data-z]').forEach((b) => b.addEventListener('click', () => { const z = +b.dataset.z; if (!z) { vb = [0, 0, W, H]; setVB(); } else zoomAt(z, vb[0] + vb[2] / 2, vb[1] + vb[3] / 2); }));
   }
   // un clic sur un pays qui faisait partie d'un État de l'époque (selon la question) sélectionne tout l'État

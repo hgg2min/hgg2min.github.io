@@ -23,7 +23,21 @@ input[type=text]{font-weight:500}
 .zb{display:flex;gap:6px;margin-left:auto}
 .zb button{height:34px;min-width:36px;padding:0 10px;font:700 14px Inter,system-ui,sans-serif;border-radius:9px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 /* frise */
-.tl{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;touch-action:none;user-select:none;cursor:grab}
+.tl{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;touch-action:pan-y;overscroll-behavior-x:contain;user-select:none;-webkit-user-select:none;cursor:grab}
+.tl .ev.lv2{background:var(--card);border-left-width:3px}
+.tl .ev.lv3{background:var(--card);border-left-width:2px;border-left-style:dashed;font-weight:500;color:var(--sub)}
+.tl .per.lv3{opacity:.62}
+.tl .ev.new,.tl .per.new{animation:pop .5s ease}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}}
+.lod{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.lod button{border:0;background:none;color:var(--ink);font:600 13.5px Inter,system-ui,sans-serif;padding:8px 12px;cursor:pointer;border-left:1px solid var(--line);white-space:nowrap}
+.lod button:first-child{border-left:0}
+.lod button b{font-variant-numeric:tabular-nums;color:var(--sub);font-weight:600;margin-left:4px}
+.lod button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lod button[aria-pressed=true] b{color:inherit;opacity:.75}
+.lodlab{font-size:13px;font-weight:700;color:var(--sub)}
+.more{margin-top:10px}
+.gest{font-size:12.5px;color:var(--sub);margin:8px 0 0}
 .tl:active{cursor:grabbing}
 .tl .axis{position:absolute;left:0;right:0;height:3px;background:var(--ink)}
 .tl .tk{position:absolute;width:1px;height:9px;background:var(--ink)}
@@ -71,14 +85,16 @@ input[type=text]{font-weight:500}
 
 <div class="lhead"><div class="wrap">
   <h1>Frises chronologiques</h1>
-  <p>Les frises du cours, construites à partir des fiches (périodes en barres, événements en repères), et un <b>créateur</b> pour faire tes propres frises. Zoome avec la molette ou les boutons, fais glisser pour te déplacer, clique sur un élément pour ouvrir sa carte.</p>
+  <p>Une frise par chapitre, construite à partir des fiches : commence par <b>l'essentiel</b>, puis ajoute les repères de moins en moins essentiels. Et un <b>créateur</b> pour faire tes propres frises. Clique sur un élément pour ouvrir sa carte.</p>
   <nav class="tabs"><a href="#cours" data-t="cours">Frises du cours</a><a href="#mes-frises" data-t="mine">Mes frises</a></nav>
 </div></div>
 
 <main class="wrap">
   <section class="pane" id="p-cours">
-    <div class="row"><label for="ch" hidden>Chapitre</label><select id="ch"></select><span class="zb"><button type="button" data-z="out" aria-label="Dézoomer">−</button><button type="button" data-z="in" aria-label="Zoomer">+</button><button type="button" data-z="fit" aria-label="Tout voir">⟲</button><button type="button" data-z="print">🖨</button></span></div>
+    <div class="row"><label for="ch" hidden>Chapitre</label><select id="ch"></select><span class="lodlab" id="lodlab">Niveau de détail</span><span class="lod" id="lod" role="group" aria-labelledby="lodlab"></span><span class="zb"><button type="button" data-z="out" aria-label="Dézoomer">−</button><button type="button" data-z="in" aria-label="Zoomer">+</button><button type="button" data-z="fit" aria-label="Tout voir">⟲</button><button type="button" data-z="print">🖨</button></span></div>
     <div class="tl" id="tl-cours"></div>
+    <p class="gest">Pavé tactile : glisse à deux doigts vers la gauche ou la droite pour te déplacer, pince pour zoomer. Souris : fais glisser la frise, ctrl + molette pour zoomer. Téléphone : glisse et pince.</p>
+    <div class="row more" id="more"></div>
     <div class="legend" id="lg-cours"></div>
   </section>
   <section class="pane" id="p-mine" hidden>
@@ -122,12 +138,19 @@ input[type=text]{font-weight:500}
   function Timeline(el, opts) {
     let items = [], view = [1900, 2000], full = [1900, 2000];
     const T = {};
-    T.set = (list) => {
-      items = list;
+    const bounds = (list) => {
       const vs = list.flatMap((x) => [x.v, x.v2 || x.v]);
-      if (vs.length) { const a = Math.min(...vs), b = Math.max(...vs), pad = Math.max(2, (b - a) * 0.06); full = [Math.floor(a - pad), Math.ceil(b + pad)]; }
-      else full = [1900, 2000];
-      view = full.slice(); T.draw();
+      if (!vs.length) return [1900, 2000];
+      const a = Math.min(...vs), b = Math.max(...vs), pad = Math.max(2, (b - a) * 0.06);
+      return [Math.floor(a - pad), Math.ceil(b + pad)];
+    };
+    T.set = (list) => { items = list; full = bounds(list); view = full.slice(); T.draw(); };
+    // nouvelle liste sans changer le cadrage (quand on ajoute des éléments moins essentiels)
+    T.setKeep = (list) => {
+      const was = full; items = list; full = bounds(list);
+      // si on regardait toute la frise, on continue à tout voir ; sinon on garde le cadrage
+      if (Math.abs(view[0] - was[0]) < 0.01 && Math.abs(view[1] - was[1]) < 0.01) view = full.slice();
+      T.draw();
     };
     T.draw = () => {
       const W = el.clientWidth || 900, S = view[1] - view[0], X = (v) => (v - view[0]) / S * W;
@@ -158,33 +181,48 @@ input[type=text]{font-weight:500}
       for (const p of placed) {
         const top = axisY - 12 - (p.r + 1) * ROW + 6, c = p.x.c || '#1C5FA8';
         h += `<div class="stem" style="--c:${c};left:${X(p.x.v)}px;top:${top + 30}px;height:${axisY - top - 30}px"></div><div class="dot" style="--c:${c};left:${X(p.x.v)}px;top:${axisY}px"></div>`;
-        h += `<${p.x.href ? 'a href="' + esc(p.x.href) + '"' : 'span'} class="ev" style="--c:${c};left:${p.left}px;top:${top}px;width:${p.w}px" title="${esc(dlabel(p.x) + ' · ' + p.x.t)}"><small>${esc(dlabel(p.x))}</small>${esc(p.x.t)}</${p.x.href ? 'a' : 'span'}>`;
+        h += `<${p.x.href ? 'a href="' + esc(p.x.href) + '"' : 'span'} class="ev${p.x.lv > 1 ? ' lv' + p.x.lv : ''}${p.x.isNew ? ' new' : ''}" style="--c:${c};left:${p.left}px;top:${top}px;width:${p.w}px" title="${esc(dlabel(p.x) + ' · ' + p.x.t)}"><small>${esc(dlabel(p.x))}</small>${esc(p.x.t)}</${p.x.href ? 'a' : 'span'}>`;
       }
       for (const p of pplaced) {
         const c = p.x.c || '#7A4C9C';
         const a0 = Math.max(p.a, -2);   // une période commencée hors de l'écran garde son nom visible
-        h += `<${p.x.href ? 'a href="' + esc(p.x.href) + '"' : 'span'} class="per" style="--c:${c};background:${c};left:${a0}px;width:${Math.max(6, p.b - a0)}px;top:${axisY + 34 + p.r * 28}px" title="${esc(p.x.y + '-' + p.x.y2 + ' · ' + p.x.t)}">${esc(p.x.t)}</${p.x.href ? 'a' : 'span'}>`;
+        h += `<${p.x.href ? 'a href="' + esc(p.x.href) + '"' : 'span'} class="per${p.x.lv > 2 ? ' lv3' : ''}${p.x.isNew ? ' new' : ''}" style="--c:${c};background:${c};left:${a0}px;width:${Math.max(6, p.b - a0)}px;top:${axisY + 34 + p.r * 28}px" title="${esc(p.x.y + '-' + p.x.y2 + ' · ' + p.x.t)}">${esc(p.x.t)}</${p.x.href ? 'a' : 'span'}>`;
       }
       el.style.height = H + 'px';
       el.innerHTML = h;
+      items.forEach((x) => { x.isNew = false; });   // l'animation d'apparition ne joue qu'une fois
       el.dataset.axis = axisY;
     };
     T.zoom = (f, at) => {
       const S = view[1] - view[0], B = full[1] - full[0], nS = Math.max(1.5, Math.min(B * 1.5, S / f));
       at = at ?? (view[0] + view[1]) / 2;
-      const a = at - (at - view[0]) / S * nS; view = [a, a + nS]; T.draw();
+      const a = at - (at - view[0]) / S * nS; view = [a, a + nS]; T.req();
     };
     T.fit = () => { view = full.slice(); T.draw(); };
+    // une seule mise à jour par image, même si le pavé tactile envoie des dizaines d'événements
+    let raf = 0;
+    T.req = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; T.draw(); }); };
+    T.pan = (px) => {
+      const S = view[1] - view[0], B = full[1] - full[0], m = Math.max(S, B) * 0.25;
+      let a = view[0] + px / (el.clientWidth || 900) * S;
+      a = Math.max(full[0] - m, Math.min(full[1] + m - S, a));
+      const moved = a !== view[0]; view = [a, a + S]; T.req(); return moved;
+    };
     T.valueAt = (clientX) => { const r = el.getBoundingClientRect(); return view[0] + (clientX - r.left) / r.width * (view[1] - view[0]); };
-    // glisser pour se déplacer, molette pour zoomer
+    // pavé tactile, molette, pincement : navigation commune à tout le site (assets/gestes.js)
+    const G = window.HGG_GESTES ? HGG_GESTES(el, { axis: 'x', pan: (dx) => T.pan(dx), zoom: (f, cx) => T.zoom(f, T.valueAt(cx)) }) : { pinching: false };
+    // glisser pour se déplacer (souris, doigt) ; un lien n'est suivi que si on n'a pas glissé
     let drag = null;
-    el.addEventListener('pointerdown', (e) => { if (e.target.closest('a')) return; drag = { x: e.clientX, v: view.slice(), moved: false }; el.setPointerCapture(e.pointerId); });
+    el.addEventListener('pointerdown', (e) => { if (e.button > 0) return; drag = { x: e.clientX, last: e.clientX, moved: false, id: e.pointerId }; });
     el.addEventListener('pointermove', (e) => {
-      if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 4) drag.moved = true;
-      const S = view[1] - view[0], dv = dx / el.clientWidth * S; view = [drag.v[0] - dv, drag.v[1] - dv]; T.draw();
+      if (!drag || e.pointerId !== drag.id) return;
+      if (G.pinching) { drag = null; return; }
+      if (!drag.moved && Math.abs(e.clientX - drag.x) > 5) { drag.moved = true; try { el.setPointerCapture(e.pointerId); } catch (err) {} el.style.cursor = 'grabbing'; }
+      if (drag.moved) { T.pan(drag.last - e.clientX); drag.last = e.clientX; }
     });
-    el.addEventListener('pointerup', (e) => { if (drag && !drag.moved && opts.onClick) opts.onClick(T.valueAt(e.clientX)); drag = null; });
-    el.addEventListener('wheel', (e) => { e.preventDefault(); T.zoom(e.deltaY < 0 ? 1.3 : 1 / 1.3, T.valueAt(e.clientX)); }, { passive: false });
+    const end = (e) => { if (drag && !drag.moved && e.type === 'pointerup' && opts.onClick && !e.target.closest('a')) opts.onClick(T.valueAt(e.clientX)); if (drag && drag.moved) { const stop = (ev) => { ev.preventDefault(); ev.stopPropagation(); }; el.addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => el.removeEventListener('click', stop, { capture: true }), 50); } drag = null; el.style.cursor = ''; };
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+    el.addEventListener('dragstart', (e) => e.preventDefault());
     addEventListener('resize', () => T.draw());
     return T;
   }
@@ -199,16 +237,32 @@ input[type=text]{font-weight:500}
   const colOf = (file) => COLS[DATA.fiches.findIndex((f) => f.file === file)] || '#1C5FA8';
   const courseItems = DATA.items.map((x) => ({ ...x, v: dec(x.y, x.m, x.d), v2: x.y2 ? dec(x.y2) + 0.5 : 0, href: x.a ? `cours/${encodeURIComponent(x.f)}#${encodeURIComponent(x.a)}` : '', c: colOf(x.f) }));
   const ch = document.getElementById('ch');
-  ch.innerHTML = '<option value="">Toutes les fiches</option>' + DATA.fiches.map((f) => `<option value="${f.file}">${f.n}. ${esc(f.t)}</option>`).join('');
+  ch.innerHTML = DATA.fiches.map((f) => `<option value="${f.file}">${f.n}. ${esc(f.t)}</option>`).join('') + '<option value="">Tout le programme</option>';
+  const LV = [, "L'essentiel", '+ Repères importants', '+ Compléments'];
+  let lod = 1;
+  try { lod = +localStorage.getItem('hgg-frise-niv') || 1; } catch (e) {}
+  try { const c = localStorage.getItem('hgg-frise-ch'); if (c !== null && [...ch.options].some((o) => o.value === c)) ch.value = c; } catch (e) {}
   const TC = Timeline(document.getElementById('tl-cours'), {});
   wireZoom('p-cours', TC);
-  function showCourse() {
-    const list = courseItems.filter((x) => !ch.value || x.f === ch.value);
-    TC.set(list);
+  let shown = new Set(), lastCh = null;
+  function showCourse(keepView) {
+    try { localStorage.setItem('hgg-frise-ch', ch.value); localStorage.setItem('hgg-frise-niv', lod); } catch (e) {}
+    const all = courseItems.filter((x) => !ch.value || x.f === ch.value);
+    const n = [0, 1, 2, 3].map((l) => all.filter((x) => x.lv <= l).length);
+    document.getElementById('lod').innerHTML = [1, 2, 3].map((l) => `<button type="button" data-l="${l}" aria-pressed="${l === lod}" title="${l === 1 ? 'Seulement les repères de L\'essentiel du chapitre' : l === 2 ? 'Ajoute les repères importants (ceux de Placer)' : 'Ajoute tous les compléments datés des fiches'}">${LV[l]}<b>${n[l]}</b></button>`).join('');
+    const list = all.filter((x) => x.lv <= lod);
+    // les éléments qui viennent d'être ajoutés apparaissent en douceur
+    if (lastCh === ch.value) list.forEach((x) => { if (!shown.has(x)) x.isNew = true; });
+    shown = new Set(list); lastCh = ch.value;
+    if (keepView) TC.setKeep(list); else TC.set(list);
+    const nxt = [lod + 1, lod + 2].find((l) => l <= 3 && n[l] > n[lod]);   // niveau suivant qui ajoute vraiment quelque chose
+    document.getElementById('more').innerHTML = nxt ? `<button class="btn" type="button" data-more="${nxt}">+ Ajouter ${n[nxt] - n[lod]} élément${n[nxt] - n[lod] > 1 ? 's' : ''} moins essentiel${n[nxt] - n[lod] > 1 ? 's' : ''}</button>` : (lod > 1 ? '<button class="btn" type="button" data-less>Revenir à l\'essentiel</button>' : '');
     document.getElementById('lg-cours').innerHTML = (ch.value ? [fiche[ch.value]] : DATA.fiches).map((f) => `<span><i style="background:${colOf(f.file)}"></i>${f.n}. ${esc(f.t)}</span>`).join('') + '<span>· barres = périodes, étiquettes = événements</span>';
     window.HGG_SUB = ch.value ? { t: fiche[ch.value].t, back: () => { ch.value = ''; showCourse(); } } : null; dispatchEvent(new Event('hgg-sub'));
   }
-  ch.addEventListener('change', showCourse);
+  ch.addEventListener('change', () => showCourse());
+  document.getElementById('lod').addEventListener('click', (e) => { const b = e.target.closest('[data-l]'); if (!b) return; lod = +b.dataset.l; showCourse(true); });
+  document.getElementById('more').addEventListener('click', (e) => { const m = e.target.closest('[data-more]'); if (m) lod = +m.dataset.more; else if (e.target.closest('[data-less]')) lod = 1; else return; showCourse(true); });
 
   // ---------- mes frises (créateur) ----------
   let mine = load('hgg-frises', null);
