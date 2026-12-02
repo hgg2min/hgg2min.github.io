@@ -29,6 +29,10 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 @Stratégie
 - ensemble cohérent de moyens (militaires, économiques, diplomatiques, culturels) au service d'un objectif de puissance ou de sécurité
 
+@Guerre || ({p:Clausewitz})
+- conflit armé ouvert : « la continuation de la politique par d'autres moyens »
+- formes intermédiaires entre conflit et guerre : guerre froide (pas d'affrontement direct entre les grands), guerre par procuration (*proxy war*), guerre hybride (armes, économie, information, cyber)
+
 @Puissance
 - capacité d'un acteur à imposer sa volonté aux autres ({p:Raymond Aron}, *Paix et guerre entre les nations*, {d:1962})
 - toujours relative : elle se mesure face à un autre acteur, dans une situation donnée ({p:Serge Sur})
@@ -46,7 +50,7 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 @Géoéconomie || ({p:Edward Luttwak}, {d:1990})
 - usage d'armes économiques (commerce, monnaie, sanctions, technologies) à des fins de puissance
 - après la Guerre froide, « la logique du conflit dans la grammaire du commerce »
-- en France : revue *Géoéconomie* de {p:Pascal Lorot} ({d:1997})
+- en France : revue *Géoéconomie* de {p:Pascal Lorot} ({d:1997}), qui distingue trois leviers : technologies et savoirs clés, parts de marché des firmes nationales, équilibres monétaires et financiers
 
 @Acteurs des relations internationales
 - les {t:États} : acteurs centraux, seuls pleinement souverains
@@ -219,7 +223,7 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 
 @Renouveau de la géopolitique || ({p:Yves Lacoste})
 - *La géographie, ça sert d'abord à faire la guerre* ({d:1976}) : connaître le territoire, c'est un instrument de pouvoir
-- revue {t:Hérodote} ({d:1976}) ; réhabilite le mot géopolitique en France
+- revue {t:Hérodote} ({d:1976}), du nom du « premier géographe » ; réhabilite le mot géopolitique en France
 - trois géographies : « des professeurs », « spectacle », « des états-majors »
   @Digues du fleuve Rouge || ({d:1972})
   - Lacoste démontre que les bombardements américains visent les digues du Nord-Vietnam pour provoquer des inondations
@@ -234,6 +238,7 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 
 @Représentations géopolitiques
 - chaque acteur a sa propre vision, souvent opposée, du même territoire
+- {p:Lacoste} : confronter l'espace apparent (tel que les acteurs le décrivent et le vivent) et l'espace réel (les rapports de force)
 - la carte, instrument de propagande : Crimée, Sahara occidental, frontière sino-indienne selon les versions de Google Maps
 - perception d'encerclement de la {p:Russie} ; « Europe from Moscow » (*Time*, {d:1952})
 
@@ -258,17 +263,25 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 - famine provoquée par la collectivisation forcée de {p:Staline} en {l:Ukraine} : plusieurs millions de morts
 - reconnue comme génocide par de nombreux États ; pilier de la mémoire nationale ukrainienne, contre le récit russe
 
+@Mémorandum de Budapest || ({d:1994})
+- l'{l:Ukraine} renonce à l'arsenal nucléaire hérité de l'URSS contre des garanties de sécurité (non contraignantes) des {p:États-Unis}, du {p:Royaume-Uni} et de la {p:Russie}
+- garanties bafouées en {d:2014} puis en {d:2022}
+
+@Élargissement de l'OTAN || (depuis {d:1999})
+- entrée des anciens pays du bloc de l'Est : Pologne, Hongrie, Tchéquie ({d:1999}), pays baltes ({d:2004}) ; Finlande ({d:2023}) et Suède ({d:2024}) après l'invasion de l'Ukraine
+- Moscou y voit un encerclement, une menace existentielle (logique du Heartland)
+
 @Maïdan || ({d:2013-2014})
 - révolte à {l:Kiev} après le refus du président {p:Ianoukovytch} de signer un accord avec l'{p:Union européenne}
 - chute de Ianoukovytch ({d:février 2014}) : tournant pro-occidental de l'Ukraine
 
 @Annexion de la Crimée || ({d:mars 2014})
-- la {p:Russie} annexe la {l:Crimée} après un référendum non reconnu ; guerre dans le {l:Donbass}
-- les accords de Minsk ({d:2014-2015}) ne règlent pas le conflit
+- la {p:Russie} annexe la {l:Crimée} après un référendum jugé illégal : base navale de {l:Sébastopol}, accès à la mer Noire
+- guerre dans le {l:Donbass} contre des séparatistes prorusses ; accords de Minsk I ({d:2014}) et II ({d:2015}) sans effet durable
 
 @Invasion de l'Ukraine || ({d:24 février 2022})
 - « opération militaire spéciale » selon Moscou : guerre de haute intensité en Europe
-- sanctions occidentales massives ; Moscou riposte avec l'arme énergétique (gaz)
+- sanctions occidentales d'une ampleur inédite ; Moscou riposte avec l'arme du gaz (arrêt des livraisons, sabotage des gazoducs Nord Stream) : géoéconomie à l'état pur
 
 @Quatre grilles de lecture de la guerre
 - Heartland : l'Ukraine comme verrou entre la Russie et l'Europe ({p:Mackinder})

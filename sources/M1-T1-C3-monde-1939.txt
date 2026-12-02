@@ -38,7 +38,7 @@ intro: En {d:1919}, les vainqueurs redessinent l'Europe et le monde à leur avan
 
 @Traité de Versailles || ({d:28 juin 1919})
 - l'{p:Allemagne} perd l'{l:Alsace-Moselle}, ses colonies et {c:1/8} de son territoire ; le {l:corridor de Dantzig} donne la mer à la Pologne
-- {l:Rhénanie} démilitarisée, armée limitée à {c:100 000 hommes}
+- {l:Rhénanie} démilitarisée, armée limitée à {c:100 000 hommes}, sans aviation ni artillerie lourde
 - article 231 : l'Allemagne est responsable de la guerre
   @Réparations
   - payer les dommages de guerre : {c:132 milliards} de marks-or ({d:1921})
@@ -231,8 +231,9 @@ intro: En {d:1919}, les vainqueurs redessinent l'Europe et le monde à leur avan
   - accords d'{l:Ottawa} ({d:1932}) : la Grande-Bretagne se replie sur son empire
 
 @New Deal || ({p:Franklin D. Roosevelt}, {d:1933})
-- l'État fédéral intervient : grands travaux (Tennessee Valley Authority), aide aux agriculteurs, régulation des banques
-- Social Security ({d:1935}) : naissance de l'État-providence américain
+- l'État fédéral intervient : grands travaux hydroélectriques (TVA), emploi des jeunes chômeurs (CCC), aide aux agriculteurs, régulation des banques
+- NIRA : régulation de la concurrence et des salaires (en partie annulée par la Cour suprême, {d:1935})
+- Social Security Act ({d:1935}) : naissance de l'État-providence américain
 
 @Keynésianisme || ({p:John Maynard Keynes}, {d:1936})
 - *Théorie générale* : en crise, l'État doit relancer la demande par la dépense publique
@@ -246,7 +247,8 @@ intro: En {d:1919}, les vainqueurs redessinent l'Europe et le monde à leur avan
 @Grand tournant stalinien || ({d:1929})
 - {p:Staline} lance la planification (plans quinquennaux), l'industrie lourde et la collectivisation forcée des terres
 - l'URSS, peu liée au commerce mondial, échappe à la crise et s'en sert pour sa propagande
-- prix humain : déportation des koulaks, famine en Ukraine (Holodomor, {d:1932-1933}), Grande Terreur ({d:1936-1938})
+- prix humain : déportation des koulaks, famine en Ukraine (Holodomor, {d:1932-1933})
+- Grandes Purges ({d:1936-1938}) : procès de Moscou contre les cadres du parti et de l'armée, millions de détenus au Goulag
 
 # III. Démocratie(s) et totalitarisme(s)
 
@@ -262,7 +264,9 @@ intro: En {d:1919}, les vainqueurs redessinent l'Europe et le monde à leur avan
 ### 2. La meilleure réponse à la crise
 
 @Montée électorale du nazisme
-- NSDAP : {c:2,6 %} des voix en {d:1928} → {c:18 %} en {d:1930} → {c:37,3 %} en {d:juillet 1932}
+- NSDAP : {c:2,6 %} des voix en {d:1928} → {c:18,3 %} en {d:1930} → {c:37,3 %} en {d:juillet 1932} (1^{er} parti)
+- léger recul en {d:novembre 1932} ({c:33,1 %}) ; {c:43,9 %} en {d:mars 1933}, sous la contrainte, après l'incendie du Reichstag
+- 62,7 % des Allemands n'ont pas voté nazi en {d:juillet 1932} : Hitler n'est pas élu, il est nommé
 - la crise et le chômage poussent les classes moyennes vers Hitler
 - communistes et socialistes refusent de s'allier ; la droite croit pouvoir « utiliser » Hitler
 
@@ -291,7 +295,7 @@ intro: En {d:1919}, les vainqueurs redessinent l'Europe et le monde à leur avan
 
 @Front populaire || ({p:Léon Blum}, {d:1936})
 - union des socialistes, des communistes et des radicaux ; Staline passe de « classe contre classe » à la « main tendue »
-- accords Matignon : semaine de 40 heures, congés payés, conventions collectives
+- accords Matignon ({d:juin 1936}) : semaine de 40 heures, deux semaines de congés payés, conventions collectives, hausses de salaires ; réforme de la Banque de France
 - en {l:Espagne}, un Front populaire gagne aussi les élections ({d:1936})
 
 ## B. La crise renforce le révisionnisme : la remise en cause effective des traités | Les dictatures passent de la revendication aux actes.

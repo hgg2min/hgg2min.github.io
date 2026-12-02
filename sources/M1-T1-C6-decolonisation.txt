@@ -164,7 +164,7 @@ intro: L'affaiblissement des puissances européennes après la Seconde Guerre mo
 - blocus et famine : environ un million de morts ; naissance de l'humanitaire moderne (MSF)
 
 @Dernières décolonisations
-- colonies portugaises ({l:Angola}, {l:Mozambique}) indépendantes après la révolution des Œillets ({d:1974-1975})
+- le Portugal de {p:Salazar} puis de {p:Caetano} garde ses colonies jusqu'à la révolution des Œillets ({d:1974}) : {l:Angola}, {l:Mozambique} indépendants en {d:1975}
 - Angola : guerre civile entre le MPLA (soutenu par l'URSS et Cuba) et l'{p:UNITA} (soutenue par les États-Unis et l'Afrique du Sud)
 - {l:Zimbabwe} ({d:1980}), {l:Namibie} ({d:1990})
 
@@ -194,7 +194,8 @@ intro: L'affaiblissement des puissances européennes après la Seconde Guerre mo
 ## A. Les problèmes politiques de la reconstruction | Construire des États sur des frontières héritées.
 
 @Nouveaux États fragiles
-- frontières coloniales maintenues (principe d'intangibilité, {p:OUA}, {d:1964}) pour éviter des guerres sans fin
+- frontières coloniales maintenues : principe d'intangibilité (*uti possidetis*), adopté par l'{p:OUA} ({d:1964}) pour éviter des guerres sans fin
+- mais il pérennise des découpages artificiels ; l'OUA devient l'Union africaine en {d:2002}
 - partis uniques, régimes militaires, guerres civiles et sécessions
 
 ## B. L'économie et la société | Des économies héritées de la colonisation.

@@ -48,12 +48,17 @@ intro: La Première Guerre mondiale surprend un monde qui se croit en paix : l'E
 @Second âge colonial || (vers {d:1875})
 - course aux colonies : prestige, bases navales, débouchés, soldats (*La Force noire*, {p:Mangin}, {d:1910})
 - impérialismes tardifs ({p:Allemagne}, {p:Italie}) : entrer dans le « club » des grandes puissances
-- en {d:1914}, l'Europe domine directement ou indirectement près des ¾ du monde
+- en {d:1914}, l'Europe domine directement ou indirectement près des ¾ du monde ; l'empire britannique est celui « sur lequel le soleil ne se couche jamais »
 
 @Partage de l'Afrique || ({t:conférence de Berlin}, {d:1884-1885})
-- les Européens fixent les règles du partage : occuper effectivement pour revendiquer (« *Scramble for Africa* »)
+- réunie par {p:Bismarck} : les Européens fixent les règles du partage (occuper effectivement pour revendiquer) → « *Scramble for Africa* »
 - en {d:1914}, {c:90 %} de l'Afrique est colonisée (seuls le {l:Liberia} et l'{l:Éthiopie} restent indépendants)
 - frontières tracées sans les Africains : un héritage des futures indépendances
+
+@État indépendant du Congo || ({p:Léopold II}, {d:1885-1908})
+- à Berlin, le roi des Belges obtient le {l:Congo} à titre personnel
+- exploitation du caoutchouc par la terreur (travail forcé, mains coupées) : des millions de morts selon les estimations
+- dénoncée par {p:E. D. Morel} et {p:Roger Casement} : la Belgique reprend la colonie en {d:1908}
 
 @Crise de Fachoda || ({d:1898})
 - au {l:Soudan}, la mission française {p:Marchand} se heurte aux troupes britanniques de {p:Kitchener}
@@ -93,7 +98,8 @@ intro: La Première Guerre mondiale surprend un monde qui se croit en paix : l'E
 - pousse au protectionnisme et à la course aux colonies
 
 @Seconde révolution industrielle
-- électricité, chimie (l'{p:Allemagne} en tête), pétrole, moteur à explosion, acier
+- électricité (ampoule d'{p:Edison}, {d:1879}), chimie (l'{p:Allemagne} en tête), pétrole
+- acier en masse (procédé Bessemer, {d:1856}), moteur à explosion et automobile ({p:Benz}, {p:Daimler}, années {d:1880}), avion ({p:frères Wright}, {d:1903})
 - afflux d'or ({l:Afrique du Sud}, {l:Alaska}) → hausse des prix et des profits après {d:1896}
 
 @Révolution des transports et des communications
@@ -160,9 +166,11 @@ intro: La Première Guerre mondiale surprend un monde qui se croit en paix : l'E
 @Système d'alliances
 - système eurocentré : {p:États-Unis} isolationnistes, {p:Japon} limité à l'Extrême-Orient
 - héritage du « {t:concert des nations européennes} » ({d:1815}) et de l'équilibre voulu par {p:Bismarck}
-- deux blocs face à face en {d:1914}
+- deux blocs face à face en {d:1914} : pensées pour dissuader, les alliances deviennent un engrenage automatique
   @Triplice || ({d:1882})
   - {p:Allemagne}, {p:Autriche-Hongrie}, {p:Italie}
+  @Alliance franco-russe || ({d:1892})
+  - la {p:France} sort de l'isolement imposé par Bismarck
   @Triple-Entente || ({d:1907})
   - {p:France}, {p:Grande-Bretagne}, {p:Russie}
 
@@ -192,6 +200,10 @@ intro: La Première Guerre mondiale surprend un monde qui se croit en paix : l'E
   @Avant-gardes
   - {l:Paris} et {l:Vienne}, capitales de la modernité : cubisme, Sécession viennoise ({p:Klimt}), *Le Sacre du printemps* ({p:Stravinsky}, {d:1913})
   - futurisme italien ({p:Marinetti}, {d:1909}) : culte de la vitesse, de la machine et de la guerre
+
+@Expositions universelles
+- vitrines de la puissance technique et coloniale : {l:Paris} {d:1889} (tour Eiffel), {d:1900}
+- « villages indigènes » et pavillons coloniaux : la domination européenne mise en spectacle
 
 @Mission civilisatrice
 - conviction que la civilisation européenne, industrielle et « moderne », est supérieure
@@ -409,6 +421,7 @@ intro: La Première Guerre mondiale surprend un monde qui se croit en paix : l'E
 ! Theodore Roosevelt | imperialisme-americain | président des États-Unis ({d:1901-1909}) ; *big stick* et corollaire de la doctrine Monroe.
 ! Woodrow Wilson | progressisme | président des États-Unis à partir de {d:1913} ; poursuit les réformes progressistes.
 ! Mutsu Hito | ere-meiji | empereur du Japon ({d:1867-1912}) ; ère Meiji et modernisation du pays.
+! Léopold II | etat-independant-du-congo | roi des Belges ({d:1865-1909}) ; propriétaire personnel du Congo, exploité par la terreur.
 ! Jules Ferry | mission-civilisatrice | homme d'État français ; théorise le devoir des « races supérieures » de civiliser.
 ! Sun Yat-sen | revolution-chinoise | révolutionnaire chinois, fondateur du Guomindang ; « triple démisme ».
 ! Jean Jaurès | mouvement-ouvrier | socialiste français, fondateur de la SFIO ({d:1905}), pacifiste assassiné le {d:31 juillet 1914}.

@@ -90,7 +90,8 @@ intro: Un monde « polytraumatisé » mais convaincu que rien ne peut redevenir 
 - question de la responsabilité collective de l'Allemagne
 
 @Procès de Nuremberg || ({d:1945-1946})
-- tribunal militaire international : {c:12 dignitaires} condamnés à mort ({p:Göring}, {p:Ribbentrop}, {p:Keitel}…)
+- tribunal militaire international : crimes contre la paix, crimes de guerre, crimes contre l'humanité
+- {c:12 dignitaires} condamnés à mort ({p:Göring}, {p:Ribbentrop}, {p:Keitel}…)
 - symbole : la ville des parades du III^{e} Reich
 - limites : justice des vainqueurs (crimes soviétiques et bombardements alliés non jugés)
 
@@ -227,7 +228,8 @@ intro: Un monde « polytraumatisé » mais convaincu que rien ne peut redevenir 
 ## B. L'ONU | Une organisation réaliste, fondée sur l'entente des grandes puissances.
 
 @ONU || ({d:26 juin 1945}, {l:San Francisco})
-- Charte des Nations unies : {c:51 États} fondateurs (vaincus écartés)
+- conférence de {l:San Francisco} ({d:avril-juin 1945}) : Charte des Nations unies, {c:51 États} fondateurs (vaincus écartés)
+- succède à la SDN, en corrigeant ses faiblesses (Conseil de sécurité, force militaire possible)
 - missions : paix et sécurité, développement, droits de l'homme
 - Assemblée générale : un État = une voix, mais simples recommandations
   @Secrétaire général
