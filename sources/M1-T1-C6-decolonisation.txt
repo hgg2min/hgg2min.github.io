@@ -7,11 +7,25 @@ intro: L'affaiblissement des puissances européennes après la Seconde Guerre mo
 @Décolonisation
 - processus par lequel les colonies accèdent à l'indépendance, négociée ou conquise par les armes
 - deux grandes poussées : l'{l:Asie} (après {d:1945}) puis l'{l:Afrique} ({d:1955-1966})
-- prolongements jusqu'aux années {d:1990} (colonies portugaises, Namibie, ex-URSS)
+- prolongements jusqu'aux années {d:1990} (colonies portugaises, Namibie)
+
+@Indépendance ≠ décolonisation
+- l'indépendance est un acte juridique (souveraineté, entrée à l'ONU) ; la décolonisation est un processus long
+- la colonisation, vue du colonisé, c'est une conquête subie puis une domination subie (violence militaire puis administrative)
+- décoloniser ne veut pas dire revenir à la situation d'avant la colonisation
+
+@Droit des peuples à disposer d'eux-mêmes
+- principe des Quatorze Points ({d:1918}), repris par la Charte de l'Atlantique ({d:1941}) et la Charte de l'ONU ({d:1945})
+- arme juridique des colonisés : les métropoles ont signé des textes qui condamnent leurs empires
+
+@Statuts coloniaux
+- colonie de peuplement (Algérie, Afrique du Sud) : conflits plus violents, présence de colons
+- colonie d'exploitation ; protectorat (Maroc, Tunisie : souverain local maintenu) ; mandat (Syrie, Palestine)
+- dominion : colonie britannique déjà autonome (Canada, Australie)
 
 @Empires coloniaux en 1945
 - empires britannique et français à leur extension maximale
-- empires néerlandais, belge, portugais, espagnol, italien (déjà perdu)
+- empires néerlandais, belge, portugais, espagnol ; l'Italie a déjà perdu le sien
 - une domination ébranlée mais pas encore remise en cause par les métropoles
 
 # I. Les craquements de la domination coloniale
@@ -19,127 +33,244 @@ intro: L'affaiblissement des puissances européennes après la Seconde Guerre mo
 ## A. Les conséquences de la guerre | Les métropoles sortent affaiblies du conflit.
 
 @Affaiblissement des métropoles
-- défaites de {d:1940} (France, Pays-Bas) et occupation japonaise de l'Asie du Sud-Est
-- le mythe de l'invincibilité européenne s'effondre
+- défaites de {d:1940} (France, Pays-Bas), ruine économique de l'Europe
 - les colonisés ont combattu pour la liberté des métropoles et réclament la leur
+
+@Choc de l'occupation japonaise
+- {d:1941-1945} : pour la première fois, une puissance non blanche chasse les Européens d'Asie ({l:Singapour}, {l:Indochine}, {l:Indonésie})
+- le mythe de l'invincibilité européenne s'effondre
+- {p:Soekarno} et {p:Hô Chi Minh} profitent du chaos de {d:1945} pour proclamer l'indépendance
+
+@Quit India || ({d:1942})
+- {p:Gandhi} et le Congrès exigent le départ immédiat des Britanniques
+- répression massive, mais l'indépendance de l'Inde devient inévitable
 
 ## B. L'anticolonialisme en 1945 | Un contexte international hostile aux empires.
 
 @Anticolonialisme international
-- Charte de l'Atlantique ({d:1941}) et Charte de l'ONU ({d:1945}) : droit des peuples à disposer d'eux-mêmes
-- {p:États-Unis} (tradition anticoloniale, marchés) et {p:URSS} (lutte contre l'impérialisme) hostiles aux empires
+- {p:États-Unis} (tradition anticoloniale, ouverture des marchés) et {p:URSS} (lutte contre l'impérialisme) hostiles aux empires
 - l'ONU devient une tribune pour les colonisés
+- en France, seuls les communistes sont franchement anticolonialistes
+
+@Conférence de Brazzaville || ({d:1944})
+- {p:de Gaulle} promet des réformes aux colonies qui ont soutenu la France libre
+- mais refuse « toute idée d'autonomie » : on réforme l'empire, on ne l'abandonne pas
+
+@Union française || ({d:1946})
+- l'empire devient une « Union » : les colonisés deviennent citoyens, mais sans égalité réelle
+- la France veut garder ses territoires en changeant les mots
+
+@Insurrection de Madagascar || ({d:1947-1948})
+- soulèvement nationaliste réprimé par l'armée française : des dizaines de milliers de morts
+- avec Sétif ({d:1945}), montre que la France refuse alors toute indépendance
 
 ## C. L'essor des nationalismes | Des élites formées à l'école des colonisateurs.
 
 @Nationalismes colonisés
-- élites occidentalisées qui retournent contre les métropoles leurs propres valeurs
+- élites formées en Europe qui retournent contre les métropoles leurs propres valeurs (liberté, nation)
 - figures : {p:Gandhi}, {p:Nehru}, {p:Hô Chi Minh}, {p:Soekarno}, {p:Bourguiba}, {p:Nkrumah}
 - partis de masse, syndicats, presse ; parfois lutte armée
+- « L'arabe est notre langue, l'islam notre religion, l'Algérie notre patrie » (devise de l'Association des oulémas)
 
 # II. Deux poussées décolonisatrices
 
 ## A. En Asie | La première vague, de 1945 à 1954.
 
-@Partition de l'Inde || ({d:1947})
-- lutte non violente de {p:Gandhi} et du {p:Parti du Congrès}
-- partition entre {l:Inde} et {l:Pakistan} : violences, millions de réfugiés (camps de Kurukshetra)
-  @Cachemire
-  - territoire disputé depuis {d:1947}
+@Partition de l'Inde || ({d:15 août 1947})
+- lutte non violente de {p:Gandhi} et du {p:Parti du Congrès} ; le vice-roi {p:Mountbatten} propose la partition
+- {l:Inde} (majorité hindoue) et {l:Pakistan} (musulman, en deux morceaux) : 10 à 15 millions de réfugiés, des centaines de milliers de morts
+- {p:Gandhi} assassiné par un extrémiste hindou ({d:janvier 1948})
+
+@Cachemire
+- région à majorité musulmane rattachée à l'Inde par son prince en {d:1947}
+- disputée depuis par l'Inde et le Pakistan : guerres et tensions jusqu'à aujourd'hui
+
+@Bangladesh || ({d:1971})
+- le Pakistan oriental, séparé de l'occidental par l'Inde, fait sécession avec l'aide indienne
+- les frontières de {d:1947} ne règlent pas les identités
+
+@Commonwealth || ({d:1949})
+- association libre des anciennes colonies britanniques, même devenues républiques (Inde)
+- une décolonisation « réussie » selon Londres : garder l'influence et les intérêts économiques
+- refus de la {l:Birmanie} ({d:1948}) ; Londres tient la {l:Malaisie} ({d:1957}) et le détroit de Malacca, {l:Singapour} indépendant en {d:1965}
 
 @Indonésie || ({d:1945-1949})
-- indépendance proclamée par {p:Soekarno}, reconnue par les {p:Pays-Bas} en {d:1949}
+- indépendance proclamée par {p:Soekarno} ({d:17 août 1945})
+- les {p:Pays-Bas} tentent la reconquête puis cèdent sous la pression américaine et onusienne ({d:1949})
 
 @Guerre d'Indochine || ({d:1946-1954})
-- {p:Viet Minh} de {p:Hô Chi Minh} contre la France ; défaite de {l:Diên Biên Phu} ({d:1954})
-- accords de Genève : Vietnam coupé au 17^{e} parallèle ; indépendance du Laos et du Cambodge
+- {p:Hô Chi Minh} proclame l'indépendance du Vietnam ({d:2 septembre 1945}) ; la France veut garder sa colonie
+- guerre contre le {p:Viet Minh} communiste ; avec la victoire de Mao ({d:1949}), elle devient un conflit de la Guerre froide (aide américaine à la France)
+
+@Diên Biên Phu || ({d:mars-mai 1954})
+- camp retranché français encerclé dans une cuvette du Tonkin par le Viet Minh ({p:Giap})
+- capitulation le {d:7 mai 1954} : première défaite d'une armée coloniale européenne face à un peuple colonisé
+
+@Accords de Genève || ({d:juillet 1954})
+- négociés par {p:Pierre Mendès France} : la France quitte l'Indochine
+- Vietnam coupé au 17^{e} parallèle (Nord communiste, Sud pro-occidental) ; indépendance du Laos et du Cambodge
+- élections de réunification jamais tenues → guerre du Vietnam
 
 ## B. La grande vague de décolonisation africaine (1955-1966) | De l'Afrique du Nord à l'Afrique noire.
 
 @Afrique du Nord
-- {l:Maroc} et {l:Tunisie} ({p:Bourguiba}) indépendants en {d:1956}
-- guerre d'{l:Algérie} ({d:1954-1962}) : {p:FLN}, accords d'Évian, indépendance le {d:5 juillet 1962}
+- {l:Maroc} (sultan {p:Mohammed V}) et {l:Tunisie} ({p:Bourguiba}) indépendants en {d:mars 1956}, par la négociation
+- {l:Algérie} : colonie de peuplement (un million d'Européens), donc guerre
+
+@Discours de Carthage || ({p:Mendès France}, {d:31 juillet 1954})
+- promet l'autonomie interne à la Tunisie : premier pas vers les indépendances négociées au Maghreb
+- « l'indépendance dans l'interdépendance »
+
+@Guerre d'Algérie || ({d:1954-1962})
+- « Toussaint rouge » ({d:1^{er} novembre 1954}) : le {p:FLN} lance l'insurrection
+- la France répond par la guerre : envoi du contingent ({d:1956}), torture, regroupements de population
+- des centaines de milliers de morts algériens ; un million de pieds-noirs quittent l'Algérie en {d:1962}
+
+@Bataille d'Alger || ({d:1957})
+- les parachutistes du général {p:Massu} démantèlent le FLN à Alger, en généralisant la torture
+- victoire militaire, mais défaite morale et internationale (ONU, Bandung condamnent la France)
+
+@Retour de De Gaulle || ({d:mai 1958})
+- crise du 13 mai 1958 à Alger : la IV^{e} République s'effondre ; Constitution de la V^{e} République
+- {p:de Gaulle} passe de l'« Algérie française » à l'autodétermination ({d:1959}) ; putsch des généraux et OAS ({d:1961})
+
+@Accords d'Évian || ({d:18 mars 1962})
+- cessez-le-feu et reconnaissance de l'indépendance, ratifiée par référendum
+- indépendance le {d:5 juillet 1962} ; drame des harkis et des pieds-noirs
+
+@Négritude || ({p:Aimé Césaire}, {p:Léopold Sédar Senghor})
+- mouvement littéraire des années 1930 : revendiquer fièrement l'identité et la culture noires
+- prépare les nationalismes africains ; {p:Senghor} devient président du {l:Sénégal} ({d:1960})
 
 @Afrique subsaharienne
-- {l:Ghana} de {p:Kwame Nkrumah}, premier État d'Afrique noire indépendant ({d:1957})
-- {d:1960} : « année de l'Afrique », 17 indépendances
-  @Crise du Congo || ({d:1960-1965})
-  - indépendance belge improvisée, assassinat de {p:Lumumba} ({d:1961})
-  @Biafra || ({d:1967-1970})
-  - sécession au Nigeria, guerre et famine
+- {l:Ghana} de {p:Kwame Nkrumah} : premier État d'Afrique noire indépendant ({d:1957})
+- {d:1960} : « année de l'Afrique », 17 indépendances, surtout françaises, par la négociation
+- frontières coloniales conservées
+
+@Panafricanisme || ({p:Kwame Nkrumah})
+- unir les peuples africains pour peser face aux anciennes puissances : « l'Afrique doit s'unir »
+- débouche sur l'{p:OUA} ({d:1963}), mais pas sur une union politique
+
+@Le « non » de la Guinée || ({d:1958})
+- seule colonie française à refuser la Communauté proposée par de Gaulle : indépendance immédiate
+- {p:Sékou Touré} : « nous préférons la pauvreté dans la liberté à la richesse dans l'esclavage » ; la France rompt brutalement
+
+@Crise du Congo || ({d:1960-1965})
+- indépendance belge improvisée ({d:30 juin 1960}) : sécession du {l:Katanga} minier, intervention de l'ONU
+- assassinat du Premier ministre {p:Patrice Lumumba} ({d:1961}) ; coup d'État de {p:Mobutu} ({d:1965}), soutenu par l'Ouest
+
+@Guerre du Biafra || ({d:1967-1970})
+- la région du {l:Biafra} (Ibos, pétrole) fait sécession du {l:Nigeria}
+- blocus et famine : environ un million de morts ; naissance de l'humanitaire moderne (MSF)
 
 @Dernières décolonisations
-- colonies portugaises ({l:Angola}, {l:Mozambique}) après la révolution des Œillets ({d:1974-1975}) ; guerre civile en Angola ({p:UNITA})
+- colonies portugaises ({l:Angola}, {l:Mozambique}) indépendantes après la révolution des Œillets ({d:1974-1975})
+- Angola : guerre civile entre le MPLA (soutenu par l'URSS et Cuba) et l'{p:UNITA} (soutenue par les États-Unis et l'Afrique du Sud)
 - {l:Zimbabwe} ({d:1980}), {l:Namibie} ({d:1990})
+
+@Apartheid || ({d:1948-1991})
+- en {l:Afrique du Sud}, ségrégation légale entre Blancs et Noirs
+- {p:Nelson Mandela} emprisonné 27 ans ; libéré en {d:1990}, président en {d:1994}
+- condamné par l'ONU et les non-alignés
 
 # III. La décolonisation, et après ?
 
 ## A. Les problèmes politiques de la reconstruction | Construire des États sur des frontières héritées.
 
 @Nouveaux États fragiles
-- frontières coloniales maintenues (principe d'intangibilité, {p:OUA} {d:1964})
+- frontières coloniales maintenues (principe d'intangibilité, {p:OUA}, {d:1964}) pour éviter des guerres sans fin
 - partis uniques, régimes militaires, guerres civiles et sécessions
 
 ## B. L'économie et la société | Des économies héritées de la colonisation.
 
 @Économies extraverties
-- spécialisation dans l'exportation de matières premières, dépendance aux marchés du Nord
+- spécialisées dans l'exportation de matières premières, dépendantes des marchés du Nord
 - explosion démographique : « notre mortalité de 1914 et notre natalité du XVIII^{e} siècle » ({p:Alfred Sauvy})
+
+@Malédiction des ressources
+- paradoxe : des pays riches en matières premières (pétrole, minerais) restent pauvres et instables
+- les ressources attisent les convoitises, la corruption et les guerres (Congo, Biafra, Angola)
 
 ## C. Les séquelles du fait colonial | Une domination qui change de forme ?
 
 @Séquelles coloniales
-- liens maintenus avec les anciennes métropoles (accords de coopération, bases militaires, monnaie)
+- liens maintenus avec les anciennes métropoles : accords de coopération, bases militaires, monnaie
 - mémoires douloureuses et migrations vers les anciennes métropoles
+
+@Françafrique
+- réseau d'influence de la France dans ses anciennes colonies ({p:Jacques Foccart})
+- zone franc (franc CFA), accords de défense, interventions militaires (Tchad, Zaïre)
+- une souveraineté africaine sous tutelle ?
 
 # IV. Tiers-monde et non-alignement
 
 ## A. L'émergence du Tiers-monde | Un troisième monde qui veut « être quelque chose ».
 
 @Tiers-monde || ({p:Alfred Sauvy}, {d:14 août 1952})
-- « Trois mondes, une planète » (*L'Observateur*) : les pays sous-développés, oubliés des deux blocs
+- « Trois mondes, une planète » (*L'Observateur*) : les pays pauvres, oubliés des deux blocs
 - « ce Tiers-Monde ignoré, exploité, méprisé comme le Tiers-État, veut, lui aussi, être quelque chose »
 
 @Conférence de Bandung || ({d:18-24 avril 1955})
-- conférence afro-asiatique : {p:Nehru}, {p:Zhou Enlai}, {p:Nasser}, {p:Soekarno}
-- dix principes : souveraineté, égalité des races et des nations, non-ingérence, règlement pacifique des conflits
-- refus des alliances au service des grandes puissances
+- 29 pays d'Asie et d'Afrique : {p:Nehru}, {p:Zhou Enlai}, {p:Nasser}, {p:Soekarno}
+- condamnation du colonialisme ; principes : souveraineté, égalité des races et des nations, non-ingérence
+- entrée du Tiers-monde sur la scène mondiale
 
 ## B. Le non-alignement | Ni Est ni Ouest.
 
 @Non-alignement || ({l:Belgrade}, {d:septembre 1961})
 - {p:Tito}, {p:Nehru}, {p:Nasser} : refus de choisir entre les blocs
-- la guerre froide n'est pas inévitable ; coexistence pacifique
-- soutien à l'Algérie, condamnation de l'apartheid, refus des bases étrangères
+- coexistence pacifique, soutien aux luttes de libération, condamnation de l'apartheid
   @« Dignité » et « personnalité »
   - {p:Modibo Keita} (Mali) : ne pas se définir en fonction d'un bloc, sans neutralisme passif
+  @Limites
+  - beaucoup de non-alignés penchent en réalité vers un camp (Cuba vers l'URSS)
+
+@Panarabisme || ({p:Nasser})
+- unir tous les Arabes, du Maroc au Golfe, contre l'Occident et Israël
+- nationalisation du canal de Suez ({d:1956}) ; République arabe unie Égypte-Syrie ({d:1958-1961}), vite dissoute
 
 @Tricontinentale || ({l:La Havane}, {d:1966})
-- mouvement révolutionnaire anti-impérialiste (Asie, Afrique, Amérique latine)
-- {p:Che Guevara} : « deux, trois, plusieurs Vietnam »
+- mouvement révolutionnaire anti-impérialiste (Asie, Afrique, Amérique latine), proche de l'URSS
+- {p:Che Guevara} : « créer deux, trois, plusieurs Vietnam »
 
 ## C. Le poids du Tiers-monde dans les relations internationales | Peser par l'organisation collective.
 
 @Organisations du Tiers-monde
-- {t:OPEP} ({d:1960}), OPAEP ({d:1968}) : l'arme pétrolière
-- {t:Groupe des 77} et {t:CNUCED} ({d:1964}) : aide technique au développement
+- {t:OPEP} ({d:1960}), OPAEP ({d:1968}) : l'arme pétrolière (choc de {d:1973})
+- {t:Groupe des 77} et {t:CNUCED} ({d:1964}) : défendre ensemble le développement
 - majorité à l'Assemblée générale de l'ONU
+
+@Nouvel ordre économique international || (NOEI, {d:1974})
+- résolution de l'ONU portée par le Tiers-monde : prix justes pour les matières premières, contrôle de ses ressources
+- reste largement lettre morte
 
 ## D. Sous-développement et néocolonialisme | Les modalités de la domination ont-elles seulement changé ?
 
 @Néocolonialisme
-- dépendance économique, financière et monétaire envers les anciennes métropoles
-- « le néocolonialisme pourrait bientôt s'appeler Eurafrique » ({p:René Dumont})
-- dégradation des termes de l'échange ; l'Afrique : 2 % du commerce mondial en {d:1900}, 1 % en {d:2000}
+- l'indépendance politique cache une dépendance économique, financière et monétaire
+- « le néocolonialisme pourrait bientôt s'appeler Eurafrique » ({p:René Dumont}, *L'Afrique noire est mal partie*, {d:1962})
+- l'Afrique : 2 % du commerce mondial en {d:1900}, 1 % en {d:2000}
+
+@Dégradation des termes de l'échange || ({p:Raúl Prebisch})
+- les prix des matières premières exportées baissent par rapport à ceux des produits industriels importés
+- le Sud doit exporter toujours plus pour acheter autant : piège du sous-développement
 
 @Conventions de Lomé || ({d:1975})
-- CEE / pays ACP : prix garantis et accès libre au marché européen, sans réciprocité
+- CEE / pays ACP (Afrique, Caraïbes, Pacifique), anciennes colonies : accès libre au marché européen, sans réciprocité
 - {c:46} signataires, puis {c:70} en {d:1990}
 
+@Rapport Brandt || ({d:1980})
+- l'ancien chancelier {p:Willy Brandt} propose de lire le monde en Nord / Sud plutôt qu'en Est / Ouest
+- la « ligne Brandt » sépare pays riches et pays pauvres
+
+@Dragons asiatiques
+- {l:Corée du Sud}, {l:Taïwan}, {l:Hong Kong}, {l:Singapour} : industrialisation rapide par l'exportation (années {d:1960-1980})
+- preuve que le Tiers-monde n'est pas un bloc : le sous-développement n'est pas une fatalité
+
 @Aide au développement
-- de {d:1945} à {d:1970}, {c:90 %} de l'aide vient de l'Ouest, 10 % de l'Est
+- de {d:1945} à {d:1970}, {c:90 %} de l'aide vient de l'Ouest, 10 % de l'Est : un outil de la Guerre froide
   @Humanitaire
-  - Médecins sans frontières ({d:1971}), Médecins du monde ({d:1980}), fondées par {p:Bernard Kouchner}
+  - Médecins sans frontières ({d:1971}), née de la guerre du Biafra ({p:Bernard Kouchner})
 
 % acteurs | Les figures des indépendances et du Tiers-monde.
 %% Leaders des indépendances | Leaders
@@ -148,22 +279,30 @@ intro: L'affaiblissement des puissances européennes après la Seconde Guerre mo
 ! Hô Chi Minh | guerre-d-indochine | dirigeant communiste vietnamien, vainqueur de la France.
 ! Soekarno | indonesie | père de l'indépendance indonésienne, hôte de la conférence de Bandung.
 ! Bourguiba | afrique-du-nord | père de l'indépendance tunisienne ({d:1956}).
-! Kwame Nkrumah | afrique-subsaharienne | père de l'indépendance du Ghana, chantre du panafricanisme.
-! Lumumba | afrique-subsaharienne | Premier ministre du Congo indépendant, assassiné en {d:1961}.
-! Nasser | conference-de-bandung | président égyptien, figure du panarabisme et du non-alignement.
+! Kwame Nkrumah | panafricanisme | père de l'indépendance du Ghana, chantre du panafricanisme.
+! Sékou Touré | le-non-de-la-guinee | président de la Guinée, qui dit « non » à de Gaulle en {d:1958}.
+! Lumumba | crise-du-congo | Premier ministre du Congo indépendant, assassiné en {d:1961}.
+! Nasser | panarabisme | président égyptien, figure du panarabisme et du non-alignement.
 ! Zhou Enlai | conference-de-bandung | Premier ministre de la Chine populaire, présent à Bandung.
 ! Tito | non-alignement | dirigeant yougoslave, hôte de la conférence de Belgrade.
-! Modibo Keita | non-alignement | président du Mali, défenseur du non-alignement « actif ».
+! Senghor | negritude | poète de la négritude, président du Sénégal ({d:1960-1980}).
+! Nelson Mandela | apartheid | leader de la lutte contre l'apartheid, président de l'Afrique du Sud ({d:1994}).
 ! Che Guevara | tricontinentale | révolutionnaire argentin, figure de la Tricontinentale.
+%% Dirigeants français | France
+! Pierre Mendès France | accords-de-geneve | président du Conseil ({d:1954-1955}) ; paix en Indochine, discours de Carthage.
+! Charles de Gaulle | retour-de-de-gaulle | revient au pouvoir en {d:1958} et conduit l'Algérie à l'indépendance.
+! Jacques Foccart | francafrique | conseiller de De Gaulle pour l'Afrique, architecte de la Françafrique.
 %% Penseurs et mouvements | Penseurs
 ! Alfred Sauvy | tiers-monde | démographe ; invente l'expression « Tiers-Monde » ({d:1952}).
 ! René Dumont | neocolonialisme | agronome, critique du néocolonialisme en Afrique.
-! Bernard Kouchner | aide-au-developpement | médecin, cofondateur de Médecins sans frontières.
-! FLN | afrique-du-nord | Front de libération nationale, mène la guerre d'indépendance algérienne.
+! Raúl Prebisch | degradation-des-termes-de-l-echange | économiste argentin ; théorie de la dégradation des termes de l'échange.
+! FLN | guerre-d-algerie | Front de libération nationale, mène la guerre d'indépendance algérienne.
 
 % chiffres | Les ordres de grandeur des décolonisations et du Tiers-monde.
 %% Chiffres | Chiffres
+! 10 à 15 millions | partition-de-l-inde | réfugiés de la partition de l'Inde ({d:1947}).
 ! 17 | afrique-subsaharienne | indépendances africaines en {d:1960}, « année de l'Afrique ».
+! 1 million | guerre-du-biafra | morts de la guerre du Biafra, surtout de famine (environ).
 ! 90 % | aide-au-developpement | part occidentale de l'aide aux pays du Tiers-monde de {d:1945} à {d:1970}.
 ! 2 % → 1 % | neocolonialisme | part de l'Afrique dans le commerce mondial en {d:1900} puis en {d:2000}.
 ! 46 | conventions-de-lome | pays ACP signataires de la première convention de Lomé ({d:1975}).
@@ -171,8 +310,11 @@ intro: L'affaiblissement des puissances européennes après la Seconde Guerre mo
 % espaces | Les espaces-clés de la décolonisation.
 %% Lieux | Lieux
 ! Inde et Pakistan | partition-de-l-inde | partition de {d:1947}, l'une des plus meurtrières décolonisations.
-! Diên Biên Phu | guerre-d-indochine | cuvette du Tonkin où l'armée française est vaincue en {d:1954}.
+! Cachemire | cachemire | région disputée entre l'Inde et le Pakistan depuis {d:1947}.
+! Diên Biên Phu | dien-bien-phu | cuvette du Tonkin où l'armée française est vaincue en {d:1954}.
 ! Bandung | conference-de-bandung | ville indonésienne, symbole de l'entrée du Tiers-monde sur la scène mondiale.
-! Algérie | afrique-du-nord | colonie de peuplement française, indépendante en {d:1962} après huit ans de guerre.
-! Congo | afrique-subsaharienne | ex-colonie belge, symbole d'une décolonisation chaotique.
+! Algérie | guerre-d-algerie | colonie de peuplement française, indépendante en {d:1962} après huit ans de guerre.
+! Katanga | crise-du-congo | province minière du Congo, sécessionniste en {d:1960}.
+! Biafra | guerre-du-biafra | région sécessionniste du Nigeria ({d:1967-1970}).
+! Afrique du Sud | apartheid | pays de l'apartheid ({d:1948-1991}).
 ! Belgrade | non-alignement | lieu de la première conférence des non-alignés ({d:1961}).

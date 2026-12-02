@@ -1,22 +1,21 @@
 titre: Le monde en 1939 : vingt ans de crises, de revendications et de recomposition du monde
 court: Monde en 1939
-intro: En {d:1919}, les vainqueurs redessinent l'Europe et le monde à leur avantage et croient fonder la paix sur la {t:SDN}. Vingt ans plus tard, ce nouvel ordre est devenu un nouveau désordre : rancœurs des vaincus et des « vainqueurs mutilés », révolution bolchevique, révoltes du monde dominé, crises économiques à répétition, montée des totalitarismes et remise en cause des traités. D'où la question du cours : comment la paix de {d:1919} a-t-elle pu déboucher, en {d:1939}, sur un monde déjà en guerre ?
+intro: En {d:1919}, les vainqueurs redessinent l'Europe et le monde à leur avantage et croient fonder la paix sur la {t:SDN}. Vingt ans plus tard, ce nouvel ordre est devenu un nouveau désordre : rancœurs des vaincus et des « vainqueurs mutilés », révolution bolchevique, révoltes du monde dominé, crises économiques à répétition, montée des totalitarismes et remise en cause des traités. D'où la question du cours : alors que le pacifisme était l'idée la plus partagée au monde en {d:1919}, comment la paix a-t-elle pu déboucher, en {d:1939}, sur un monde déjà en guerre ?
 
 # Introduction | Cadre général et grilles de lecture | Les notions qui servent de socle pour lire l'entre-deux-guerres.
 
 @Nouvelle guerre de Trente ans || ({d:1914-1945})
-- lecture de l'entre-deux-guerres comme une simple trêve entre deux conflits mondiaux
-- expression attribuée au général {p:de Gaulle} ; reprise par les historiens
+- l'entre-deux-guerres comme simple trêve entre deux conflits mondiaux (expression du général {p:de Gaulle})
 - « l'âge des catastrophes » ({p:Eric Hobsbawm}, *L'Âge des extrêmes*)
 
 @Brutalisation || ({p:George Mosse})
-- la violence de guerre de {d:1914-1918} imprègne durablement les sociétés européennes
+- la violence extrême de {d:1914-1918} habitue les sociétés à la violence (≠ l'accepter)
 - banalisation de la mort de masse, culte du chef et de l'ancien combattant
-- terreau des violences politiques et des fascismes
+- les électeurs rejoignent en masse des partis armés : terreau des fascismes
 
 @Déclin de l'Europe
-- *Le Déclin de l'Occident* ({p:Oswald Spengler}, {d:1918-1922})
 - *Le Déclin de l'Europe* ({p:Albert Demangeon}, {d:1920}) : la guerre profite aux {p:États-Unis} et au {p:Japon}
+- *Le Déclin de l'Occident* ({p:Oswald Spengler}, {d:1918-1922})
 - « Nous autres civilisations, nous savons maintenant que nous sommes mortelles » ({p:Paul Valéry}, {d:1919})
 
 # I. Vingt ans après Versailles
@@ -26,32 +25,57 @@ intro: En {d:1919}, les vainqueurs redessinent l'Europe et le monde à leur avan
 ### 1. Une Europe redessinée par les vainqueurs, pour les vainqueurs
 
 @Conférence de la paix || ({l:Paris}, {d:1919})
-- dominée par les « Quatre » : {p:Wilson}, {p:Clemenceau}, {p:Lloyd George}, {p:Orlando}
+- 27 États, mais tout est décidé par les « Quatre » : {p:Wilson}, {p:Clemenceau}, {p:Lloyd George}, {p:Orlando}
 - les vaincus ne sont pas invités à négocier
-- {t:Quatorze Points} de {p:Woodrow Wilson} ({d:janvier 1918}) : droit des peuples, diplomatie ouverte, SDN
+- objectifs opposés : la France veut affaiblir l'Allemagne ; Londres refuse une France trop forte ; Wilson veut une paix juste
   @Traités de banlieue
-  - Saint-Germain (Autriche), Trianon (Hongrie), Neuilly (Bulgarie), Sèvres puis Lausanne ({d:1923}, Turquie)
+  - Saint-Germain (Autriche), Trianon (Hongrie), Neuilly (Bulgarie), Sèvres puis Lausanne (Turquie)
+
+@Quatorze Points || ({p:Woodrow Wilson}, {d:8 janvier 1918})
+- programme de paix idéaliste : droit des peuples à disposer d'eux-mêmes, diplomatie ouverte, libre-échange
+- dernier point : une Société des Nations
+- « les Européens sont réalistes, les Américains idéalistes »
 
 @Traité de Versailles || ({d:28 juin 1919})
-- l'{p:Allemagne} perd l'{l:Alsace-Moselle}, son empire colonial et {c:1/8} de son territoire ; {l:corridor de Dantzig}
-- démilitarisation de la {l:Rhénanie}, armée limitée à {c:100 000 hommes}
-- article 231 : responsabilité de l'Allemagne dans la guerre
+- l'{p:Allemagne} perd l'{l:Alsace-Moselle}, ses colonies et {c:1/8} de son territoire ; le {l:corridor de Dantzig} donne la mer à la Pologne
+- {l:Rhénanie} démilitarisée, armée limitée à {c:100 000 hommes}
+- article 231 : l'Allemagne est responsable de la guerre
   @Réparations
-  - payer les dommages de guerre : montant fixé à {c:132 milliards} de marks-or ({d:1921})
+  - payer les dommages de guerre : {c:132 milliards} de marks-or ({d:1921})
   @Diktat
-  - paix imposée et vécue comme une humiliation par les Allemands → révisionnisme
+  - paix imposée, vécue comme une humiliation → révisionnisme
+  @« Paix des vainqueurs »
+  - « Le refus des vainqueurs de réintégrer les vaincus gaspilla les maigres chances de paix » ({p:Eric Hobsbawm})
 
 @Nouvelle carte de l'Europe
 - disparition des empires austro-hongrois, ottoman, allemand et russe
 - naissance d'États-nations : {l:Pologne}, {l:Tchécoslovaquie}, {l:Yougoslavie}, États baltes
-- de nombreuses minorités nationales restent hors de leur « État » (Allemands des {l:Sudètes})
+- de nombreuses minorités restent hors de « leur » État (Allemands des {l:Sudètes})
 
 ### 2. Un nouveau partage du monde ?
 
+@Accords Sykes-Picot || ({d:1916})
+- accord secret franco-britannique de partage du Moyen-Orient ottoman
+- la France veut le {l:Levant} (protectrice des chrétiens d'Orient), le Royaume-Uni l'{l:Irak} et la route du pétrole
+- trahit les promesses faites aux Arabes d'un grand royaume arabe
+
+@Déclaration Balfour || ({d:2 novembre 1917})
+- Londres promet un « foyer national juif » en {l:Palestine}
+- contradictoire avec les promesses aux Arabes : origine du conflit israélo-palestinien
+
 @Mandats de la SDN
-- les colonies allemandes et les provinces arabes ottomanes confiées aux vainqueurs
+- la SDN confie aux vainqueurs les colonies allemandes et les provinces arabes ottomanes
 - {p:France} : {l:Syrie}, {l:Liban} ; {p:Grande-Bretagne} : {l:Palestine}, {l:Irak}, {l:Transjordanie}
-- colonisation qui ne dit pas son nom ; promesses contradictoires (accords Sykes-Picot {d:1916}, déclaration Balfour {d:1917})
+- une colonisation qui ne dit pas son nom
+
+@Traités de Sèvres et de Lausanne || ({d:1920} et {d:1923})
+- Sèvres dépèce la Turquie (Arménie, Kurdistan, zones grecque et italienne)
+- {p:Mustafa Kemal} reprend la guerre et l'emporte : le traité de Lausanne ({d:1923}) le reconnaît
+- seul vaincu à réviser son traité par les armes
+
+@Kémalisme || ({p:Mustafa Kemal}, « Atatürk »)
+- fonde la République turque ({d:1923}) : abolit le califat, laïcise, occidentalise (alphabet latin, droits des femmes)
+- modèle de modernisation autoritaire pour le monde musulman
 
 @Empires à leur apogée
 - empires coloniaux français et britannique à leur extension maximale
@@ -64,7 +88,7 @@ intro: En {d:1919}, les vainqueurs redessinent l'Europe et le monde à leur avan
 
 @Révisionnisme
 - volonté de réviser les traités : {p:Allemagne}, {p:Hongrie} (Trianon), {p:Bulgarie}
-- l'{p:Italie} se sent flouée : « victoire mutilée » ({p:D'Annunzio}, {l:Fiume})
+- l'{p:Italie} se sent flouée : « victoire mutilée » ({p:D'Annunzio}, {l:Fiume}) — un « vainqueur vaincu »
 - ≠ pays attachés au statu quo ({p:France}, Petite Entente)
 
 @Retrait américain
@@ -74,23 +98,49 @@ intro: En {d:1919}, les vainqueurs redessinent l'Europe et le monde à leur avan
 ### 2. Révolution(s) 1 : la « grande lueur à l'Est »
 
 @Révolution russe || ({d:1917})
-- révolution de février puis prise du pouvoir par les {p:bolcheviks} de {p:Lénine} ({d:octobre 1917})
-- paix séparée de Brest-Litovsk ({d:mars 1918}), guerre civile ({d:1918-1921})
+- révolution de février (chute du tsar) puis prise du pouvoir par les {p:bolcheviks} de {p:Lénine} ({d:octobre 1917})
 - {d:1922} : naissance de l'{p:URSS}
   @Communisme
-  - dictature du prolétariat, parti unique, abolition de la propriété privée des moyens de production
-  @Komintern || ({d:1919})
-  - Internationale communiste : exporter la révolution, contrôler les PC du monde entier
+  - dictature du prolétariat, parti unique, fin de la propriété privée des moyens de production
   @De Lénine à Staline
-  - NEP ({d:1921-1928}), puis plans quinquennaux, collectivisation forcée et terreur sous {p:Staline}
+  - NEP ({d:1921-1928}) : retour partiel au marché, avant le « grand tournant » de {p:Staline}
+
+@Traité de Brest-Litovsk || ({d:3 mars 1918})
+- paix séparée de la Russie bolchevique avec l'Allemagne : elle cède la Pologne, les pays baltes, l'Ukraine
+- Lénine sacrifie des territoires pour sauver la révolution
+
+@Guerre civile russe || ({d:1918-1921})
+- Rouges ({p:Trotski}, Armée rouge) contre Blancs, soutenus par les Occidentaux
+- les Alliés tentent d'isoler la révolution : c'est le {t:cordon sanitaire}
+
+@Komintern || (Internationale communiste, {d:1919})
+- exporter la révolution et contrôler les partis communistes du monde entier
+- les {c:21 conditions} ({d:1920}) imposent l'obéissance totale à Moscou
+- en France, congrès de Tours ({d:décembre 1920}) : scission entre socialistes (SFIO) et communistes (futur PCF)
+
+@Révolte spartakiste || ({d:janvier 1919})
+- tentative de révolution communiste à Berlin ({p:Rosa Luxemburg}, {p:Karl Liebknecht}), écrasée et ses chefs assassinés
+- vagues révolutionnaires en Bavière et en Hongrie ({p:Béla Kun}) : la guerre ne s'arrête pas en {d:1918}
+
+@Traité de Rapallo || ({d:1922})
+- rapprochement des deux parias de l'Europe : l'{p:Allemagne} de Weimar et la Russie soviétique
+- coopération militaire secrète, qui contourne Versailles ; prend fin avec Hitler
 
 ### 3. Révoltes du monde dominé
 
 @Éveil des nationalismes
-- les colonisés ont combattu pour l'Europe ; les Quatorze Points nourrissent les espoirs
-- {l:Inde} : désobéissance civile de {p:Gandhi} (marche du sel, {d:1930})
-- {l:Égypte} indépendante en {d:1922} ; révolte du Rif ({p:Abdelkrim}, {d:1921-1926})
-- {l:Chine} : mouvement du 4 mai {d:1919}, {p:Tchang Kaï-chek} (Guomindang) contre {p:Mao Zedong}
+- les colonisés ont combattu pour l'Europe ; les Quatorze Points nourrissent les espoirs, vite déçus
+- {l:Égypte} indépendante en {d:1922} (sous influence britannique)
+- {l:Chine} : mouvement du 4 mai {d:1919} contre les concessions faites au Japon
+
+@Massacre d'Amritsar || ({d:13 avril 1919})
+- l'armée britannique tire sur une foule désarmée au Pendjab : {c:379 morts} selon le bilan officiel
+- l'autonomie promise à l'Inde pour son effort de guerre n'arrive pas : le Congrès réclame l'indépendance
+- {p:Gandhi} lance la non-violence et la désobéissance civile (marche du sel, {d:1930})
+
+@Révolte du Rif || ({p:Abdelkrim}, {d:1921-1926})
+- république du Rif au Maroc espagnol : victoire d'Anoual ({d:1921}) sur l'Espagne
+- écrasée par une coalition franco-espagnole ({p:Pétain}), avec des armes chimiques
 
 ## C. Mais des avancées malgré tout | Le rêve d'une paix organisée.
 
@@ -104,98 +154,99 @@ intro: En {d:1919}, les vainqueurs redessinent l'Europe et le monde à leur avan
 ### 2. Un système mondial stabilisé ?
 
 @Esprit de Locarno || ({d:1925})
-- l'Allemagne reconnaît ses frontières occidentales
-- {p:Aristide Briand} et {p:Gustav Stresemann}, prix Nobel de la paix
+- l'Allemagne reconnaît ses frontières occidentales : apaisement réel en Europe
+- {p:Aristide Briand} (« pèlerin de la paix ») et {p:Gustav Stresemann}, prix Nobel de la paix
   @Pacte Briand-Kellogg || ({d:1928})
-  - mise « hors la loi » de la guerre… sans sanction prévue
+  - la guerre est mise « hors la loi »… sans sanction prévue
 
 # II. Vingt ans de crises économiques ?
 
 ## A. Les conséquences économiques de la guerre | La guerre bouleverse les équilibres et profite surtout aux États-Unis.
 
 @Coût de la guerre
-- coût global estimé à {c:338 Md$}
-- chute d'environ {c:10 %} du revenu national des belligérants
-- les {p:États-Unis} détiennent une créance de près de {c:10 Md$} sur les Alliés
+- coût global estimé à {c:338 Md$} ; chute d'environ {c:10 %} du revenu national des belligérants
+- les Européens sont endettés envers les {p:États-Unis} (près de {c:10 Md$})
 
 @Désordres monétaires
-- disparition des pièces d'or, circulation fiduciaire ×10 en Allemagne et en Angleterre, ×5 en France
-- abandon de fait de l'étalon-or ; prix de gros ×2 (anglo-saxons) à ×3,5 (continent) entre {d:1914} et {d:1918}
-- dettes publiques énormes : 219 Md F pour la France en {d:1919}
-  @Expédients
-  - bons de la Défense, emprunts, avances des banques centrales ; l'impôt ne couvre que 16 % des dépenses françaises
-  @Illusions monétaires
-  - le mot « inflation » ne s'impose qu'à partir de {d:1922}
+- abandon de fait de l'étalon-or ; billets ×10 en Allemagne et en Angleterre, ×5 en France
+- inflation : prix ×2 à ×3,5 entre {d:1914} et {d:1918}
+- dettes publiques énormes (219 Md F pour la France en {d:1919})
 
 @Basculement vers les États-Unis
-- les Américains prennent le relais de l'Europe en {l:Amérique latine} et deviennent créanciers du monde
-- l'espace économique européen est fragmenté (nouveaux États sans armature industrielle)
-- le dollar au cœur des rapports internationaux
+- les {p:États-Unis} deviennent les créanciers du monde et remplacent l'Europe en {l:Amérique latine}
+- le dollar au cœur des rapports internationaux ; l'espace économique européen est fragmenté
 
 ## B. Un retour trompeur de la croissance | Une prospérité fragile, sans plein emploi, minée par les rivalités nationales.
 
 @Question des réparations
-- montant non fixé en {d:1919} : de 40 Md marks-or ({p:Keynes}) à 230 Md (Lord Cunliffe)
-- *Les Conséquences économiques de la paix* ({p:John Maynard Keynes}, {d:1919}) : une paix « carthaginoise »
-- occupation de la {l:Ruhr} par la {p:France} ({d:1923}) ; plan Dawes ({d:1924}) puis plan Young ({d:1929})
+- montant débattu : de 40 Md marks-or ({p:Keynes}) à 230 Md
+- *Les Conséquences économiques de la paix* ({p:John Maynard Keynes}, {d:1919}) : une paix « carthaginoise » qui ruinera l'Europe
+
+@Occupation de la Ruhr || ({d:1923})
+- l'Allemagne ne paie plus : la {p:France} occupe son cœur industriel pour se servir
+- résistance passive des Allemands, effondrement du mark ; la France, isolée, se retire en {d:1925}
+
+@Plan Dawes || ({d:1924})
+- rééchelonne les réparations et organise des prêts américains à l'Allemagne
+- circuit : capitaux américains → Allemagne → réparations aux Alliés → remboursement des dettes aux États-Unis
+- tout repose sur les prêts américains : le système s'écroule en {d:1929} ; plan Young ({d:1929})
 
 @Crise de reconversion || ({d:1920-1921})
-- politiques déflationnistes, effondrement de la production en {d:1920}
-- l'or afflue aux États-Unis : {c:44 %} du stock mondial en {d:1924}
-- retour du protectionnisme, abandon d'un principe wilsonien
+- passage brutal d'une économie de guerre à une économie de paix : chômage, déflation
+- l'or afflue aux États-Unis ({c:44 %} du stock mondial en {d:1924}) ; retour du protectionnisme
 
 @Prospérité des années 1920
-- croissance réelle ({d:1924-1929}) portée par les industries jeunes : électricité, automobile, radio, aviation
-- concentration (Renault, Citroën, Peugeot = 65 % du marché français en {d:1927}) ; taylorisme et figure de l'expert
-- mais jamais de plein emploi : plus de {c:4 millions} de chômeurs en Europe ({d:1926-1929})
+- croissance ({d:1924-1929}) portée par l'électricité, l'automobile, la radio, l'aviation : les « années folles »
+- mais jamais de plein emploi en Europe : plus de {c:4 millions} de chômeurs ({d:1926-1929})
 
 ## C. L'impossible retour à l'étalon-or | Une stabilisation monétaire désordonnée et égoïste.
 
 @Hyperinflation allemande || ({d:1923})
 - 1 $ = 14 marks en {d:1919} → {c:4 200 milliards} de marks le 15 novembre {d:1923}
-- création du Rentenmark puis du Reichsmark ({d:1924})
-- ruine des classes moyennes et des épargnants
+- ruine des classes moyennes et des épargnants : traumatisme durable
+- nouveau mark (Rentenmark, {d:1924})
 
 @Gold Exchange Standard || (conférence de {l:Gênes}, {d:1922})
-- réserves en or ou en devises convertibles (£, $)
-- {p:Grande-Bretagne} : retour à la parité d'avant-guerre ({p:Churchill}, {d:1925}) au prix d'une forte déflation
-- {p:France} : stabilisation {p:Poincaré} ({d:1926-1928}), franc dévalué
-- système vicié par la spéculation ; désintégré en {d:1931}
-  @Dollar gap
-  - les États-Unis détiennent {c:30 %} du stock d'or mais n'assument pas le rôle de prêteur
+- les banques centrales gardent de l'or ou des devises convertibles (£, $)
+- retour de la livre à sa parité d'avant-guerre ({p:Churchill}, {d:1925}) au prix d'une forte déflation ; franc {p:Poincaré} ({d:1928}) dévalué
+- système fragile, détruit par la crise en {d:1931}
 
 ## D. 1929-1939 : ébranlement du monde capitaliste et politiques de lutte contre la crise | Une crise profonde, durable et mondiale.
 
 @Krach de Wall Street || ({d:octobre 1929})
-- bulle spéculative : valeur des titres de 27 à {c:89 Md$} ({d:1925-1929})
-- « jeudi noir » ({d:24 octobre 1929}) : 13 millions de titres vendus ; record le 29 (16 millions)
-- les cours baissent jusqu'en {d:1932}
+- bulle spéculative : valeur des titres de 27 à {c:89 Md$} ({d:1925-1929}), achats à crédit
+- « jeudi noir » ({d:24 octobre 1929}) : vente panique ; la chute continue jusqu'en {d:1932}
 
 @Grande Dépression
-- production mondiale : {c:-40 %} entre {d:1929} et {d:1932} ; commerce mondial : -¼
-- faillites bancaires en chaîne aux États-Unis puis en Europe ({p:Kreditanstalt}, {d:1931})
-- {c:30 millions} de chômeurs dans le monde ; {c:22 %} aux États-Unis en {d:1932}
-- misère : « Hoovervilles », *Les Raisins de la colère* ({p:Steinbeck})
+- chaîne : krach → faillites bancaires → crédit bloqué → moins d'investissement et de consommation → chômage
+- production mondiale : {c:-40 %} ({d:1929-1932}) ; {c:22 %} de chômeurs aux États-Unis en {d:1932}
+- la crise devient mondiale par le rapatriement des capitaux américains ({p:Kreditanstalt} de Vienne, {d:1931})
   @Crise du monde dominé
   - effondrement des prix des matières premières : exportations -50 % à -80 % ({l:Chili}, {l:Brésil})
-  @URSS à l'écart
-  - premier plan quinquennal, planification et industrie lourde
 
 @Repli et blocs monétaires
-- tarif Hawley-Smoot ({d:1930}) : droits de douane à 50 %
-- livre dévaluée ({d:1931}), dollar dévalué de 41 % ({d:1934}) ; échec de la conférence de {l:Londres} ({d:1933})
-- zones sterling, dollar, bloc-or, zones mark et yen → autarcie
+- tarif Hawley-Smoot ({d:1930}) ; livre dévaluée ({d:1931}), dollar dévalué ({d:1934})
+- le monde se divise en zones : sterling, dollar, bloc-or, mark, yen → le commerce mondial s'effondre
   @Préférence impériale
   - accords d'{l:Ottawa} ({d:1932}) : la Grande-Bretagne se replie sur son empire
 
+@New Deal || ({p:Franklin D. Roosevelt}, {d:1933})
+- l'État fédéral intervient : grands travaux (Tennessee Valley Authority), aide aux agriculteurs, régulation des banques
+- Social Security ({d:1935}) : naissance de l'État-providence américain
+
+@Keynésianisme || ({p:John Maynard Keynes}, {d:1936})
+- *Théorie générale* : en crise, l'État doit relancer la demande par la dépense publique
+- rupture avec les politiques de déflation (baisser salaires et dépenses), qui ont aggravé la crise
+
 @Politiques de lutte contre la crise
-- échec des politiques de déflation (Angleterre jusqu'en {d:1931}, Allemagne jusqu'en {d:1933}, France jusqu'en {d:1936})
-- {t:New Deal} de {p:Franklin D. Roosevelt} ({d:1933}) : grands travaux (Tennessee Valley Authority), Social Security ({d:1935})
-- {p:Keynes} : relancer la demande par la dépense publique ({d:1936})
-- {t:Front populaire} ({p:Léon Blum}, {d:1936}) : 40 heures, congés payés, dévaluation
-  @Autarcies fascistes
-  - Allemagne : grands travaux puis réarmement, {p:Schacht}, accords de clearing
-  - Italie : I.R.I., autarcie ; Japon : expansion en {l:Mandchourie} dès {d:1931}
+- échec des déflations (Angleterre jusqu'en {d:1931}, Allemagne jusqu'en {d:1933}, France jusqu'en {d:1936})
+- Suède, Nouvelle-Zélande : dépenses sociales et soutien à l'activité
+- dictatures : autarcie, grands travaux et réarmement (Allemagne, {p:Schacht}) ; Japon : expansion en {l:Mandchourie}
+
+@Grand tournant stalinien || ({d:1929})
+- {p:Staline} lance la planification (plans quinquennaux), l'industrie lourde et la collectivisation forcée des terres
+- l'URSS, peu liée au commerce mondial, échappe à la crise et s'en sert pour sa propagande
+- prix humain : déportation des koulaks, famine en Ukraine (Holodomor, {d:1932-1933}), Grande Terreur ({d:1936-1938})
 
 # III. Démocratie(s) et totalitarisme(s)
 
@@ -205,125 +256,181 @@ intro: En {d:1919}, les vainqueurs redessinent l'Europe et le monde à leur avan
 
 @Fascisme || ({p:Mussolini}, {d:1922})
 - marche sur {l:Rome} ({d:octobre 1922}) ; dictature à partir de {d:1925}
-- culte du chef, parti unique, corporatisme, nationalisme impérial
+- culte du chef (le *Duce*), parti unique, corporatisme, nationalisme impérial (« nouvel Empire romain »)
 - soutenu par les possédants contre la « menace rouge »
 
 ### 2. La meilleure réponse à la crise
 
-@Nazisme || ({p:Hitler}, {d:1933})
-- NSDAP : 2 % des voix en {d:1928} → 37 % en {d:juillet 1932}
-- {p:Hitler} chancelier le {d:30 janvier 1933} ; *Führer* en {d:1934}
-- racisme et antisémitisme d'État (lois de Nuremberg, {d:1935}), « espace vital »
+@Montée électorale du nazisme
+- NSDAP : {c:2,6 %} des voix en {d:1928} → {c:18 %} en {d:1930} → {c:37,3 %} en {d:juillet 1932}
+- la crise et le chômage poussent les classes moyennes vers Hitler
+- communistes et socialistes refusent de s'allier ; la droite croit pouvoir « utiliser » Hitler
 
-@Totalitarisme
-- État qui prétend contrôler toute la société : parti unique, terreur, propagande, idéologie
-- notion appliquée au fascisme, au nazisme et au stalinisme ({p:Hannah Arendt}, {d:1951})
+@Nazisme || ({p:Hitler}, {d:1933}) {#nazisme}
+- {p:Hitler} nommé chancelier par {p:Hindenburg} le {d:30 janvier 1933} ; *Führer* en {d:1934}
+- trois ressorts : la peur, la grandeur perdue à retrouver, un ennemi désigné (communistes, Juifs)
+- racisme et antisémitisme d'État (lois de Nuremberg, {d:1935}), « espace vital » à conquérir à l'Est
+
+@Totalitarisme || ({p:Hannah Arendt}, {d:1951})
+- un État qui veut contrôler toute la société, jusqu'aux esprits : parti unique, terreur, propagande, idéologie
+- notion appliquée au fascisme, au nazisme et au stalinisme
+  @Fascisme ≠ nazisme
+  - le fascisme est d'abord une vision nationale et sociale ; le nazisme est fondé sur la race
 
 ### 3. Une diffusion mondiale
 
 @Régimes autoritaires
-- {l:Portugal} de {p:Salazar} (*Estado Novo*, {d:1933}) ; {l:Autriche} de {p:Dollfuss}
-- {l:Espagne} : guerre civile ({d:1936-1939}), victoire de {p:Franco}
+- {l:Portugal} de {p:Salazar} (*Estado Novo*, {d:1933}) : État corporatiste et catholique ; {l:Autriche} de {p:Dollfuss} ; Grèce de {p:Metaxás}
+- {l:Japon} militariste : nationalisme et hiérarchie raciale en Asie
   @Caudillisme et populismes latino-américains
   - {p:Getúlio Vargas} au {l:Brésil} (*Estado Novo*, {d:1937}), {p:Lázaro Cárdenas} au {l:Mexique} (nationalisation du pétrole, {d:1938})
+
+@6 février 1934
+- les ligues d'extrême droite (Action française, Croix-de-Feu) manifestent contre la Chambre à {l:Paris} : une quinzaine de morts
+- la gauche y voit une tentative fasciste et s'unit contre elle
+
+@Front populaire || ({p:Léon Blum}, {d:1936})
+- union des socialistes, des communistes et des radicaux ; Staline passe de « classe contre classe » à la « main tendue »
+- accords Matignon : semaine de 40 heures, congés payés, conventions collectives
+- en {l:Espagne}, un Front populaire gagne aussi les élections ({d:1936})
 
 ## B. La crise renforce le révisionnisme : la remise en cause effective des traités | Les dictatures passent de la revendication aux actes.
 
 ### 1. Une bipolarisation du monde
 
+@Invasion de la Mandchourie || ({d:1931})
+- le {p:Japon} s'empare de la {l:Mandchourie} (incident de Moukden) et y crée un État fantoche, le Mandchoukouo
+- la SDN condamne ; le Japon la quitte ({d:1933}) : première grande faille de la sécurité collective
+
 @Axe Rome-Berlin-Tokyo
-- axe Rome-Berlin ({d:1936}), pacte anti-Komintern ({d:1936-1937})
-- démocraties libérales / dictatures fascistes / URSS communiste
+- axe Rome-Berlin ({d:1936}) ; trois camps : démocraties libérales, dictatures fascistes, URSS communiste
+  @Pacte anti-Komintern || ({d:1936-1937})
+  - Allemagne et Japon, puis Italie, s'allient contre le communisme
+  @Pacte d'acier || ({d:22 mai 1939})
+  - alliance militaire Italie-Allemagne ; élargie au Japon par le pacte tripartite ({d:1940})
 
 ### 2. Laver le « Diktat » et l'humiliation
 
 @Coups de force hitlériens
-- sortie de la SDN ({d:1933}), réarmement ({d:1935}), remilitarisation de la {l:Rhénanie} ({d:1936})
-- {t:Anschluss} : annexion de l'{l:Autriche} ({d:mars 1938})
+- sortie de la SDN ({d:1933}), rétablissement du service militaire ({d:1935})
+- remilitarisation de la {l:Rhénanie} ({d:7 mars 1936}) : la France ne réagit pas
+
+@Front de Stresa || ({d:avril 1935})
+- France, Royaume-Uni et Italie s'unissent contre le réarmement allemand
+- brisé dès {d:octobre 1935} quand {p:Mussolini} attaque l'Éthiopie
+
+@Anschluss || ({d:mars 1938})
+- annexion de l'{l:Autriche} : « un peuple, un Empire, un Führer »
+- plébiscite pour donner une apparence démocratique ; les démocraties laissent faire
 
 ### 3. Des colonies agitées
 
 @Contestation coloniale
 - {l:Inde} : le {p:Parti du Congrès} réclame l'indépendance
-- {l:Maghreb} et {l:Indochine} : premiers partis nationalistes (révolte de Yen Bai, {d:1930})
+- {l:Palestine} : grande révolte arabe ({d:1936-1939}) contre les Britanniques et l'immigration juive
+- {l:Indochine} : premiers soulèvements nationalistes (Yen Bai, {d:1930})
 
 ## C. 1935-1939 : l'humiliation des démocraties ? | Les démocraties reculent devant les coups de force.
 
 ### 1. Faire la guerre ?
 
 @Guerre d'Éthiopie || ({d:1935-1936})
-- l'{p:Italie} attaque l'{l:Éthiopie} ; sanctions de la SDN inefficaces
+- l'{p:Italie} attaque l'{l:Éthiopie}, membre de la SDN (empereur {p:Hailé Sélassié})
+- sanctions de la SDN inefficaces : Mussolini comprend que les démocraties ne réagiront pas
 
 @Guerre d'Espagne || ({d:1936-1939})
-- non-intervention de la France et du Royaume-Uni ; aide allemande et italienne à {p:Franco} (Guernica, {d:1937})
+- coup d'État de {p:Franco} contre le Front populaire espagnol ({d:juillet 1936})
+- Hitler et Mussolini aident Franco (Guernica, {d:1937}) ; l'URSS et les Brigades internationales aident les républicains
+- la France ({p:Blum}) et le Royaume-Uni choisissent la non-intervention : « répétition générale » de la guerre
+
+@Guerre civile chinoise
+- {p:Tchang Kaï-chek} (nationalistes du Guomindang) contre {p:Mao Zedong} (communistes)
+- Longue Marche ({d:1934-1935}) ; front uni contre le Japon à partir de {d:1937}
 
 @Guerre sino-japonaise || ({d:1937})
-- le {p:Japon} envahit la {l:Chine} (massacre de Nankin)
+- le {p:Japon} envahit la {l:Chine} ({d:7 juillet 1937})
+- sac de Nankin ({d:décembre 1937}) : au moins {c:200 000 morts} selon de nombreuses estimations
 
 ### 2. Comment répondre ?
 
+@Apaisement || (*appeasement*)
+- céder aux dictateurs pour éviter la guerre : pacifisme des opinions, souvenir de {d:1914-1918}
+- les démocraties croient que les dictateurs seront satisfaits
+
 @Accords de Munich || ({d:septembre 1938})
-- {p:Chamberlain} et {p:Daladier} cèdent les {l:Sudètes} à Hitler
-- politique d'{t:apaisement} : sauver la paix à tout prix
+- {p:Chamberlain} et {p:Daladier} laissent Hitler annexer les {l:Sudètes}
+- Chamberlain croit avoir sauvé la paix ; Daladier sait qu'il ne gagne que du temps
+- « munichois » devient synonyme de lâcheté
   @Démembrement de la Tchécoslovaquie || ({d:mars 1939})
   - fin des illusions : Londres et Paris garantissent la {l:Pologne}
+
+@Neutrality Acts || ({d:1935-1937})
+- les {p:États-Unis} interdisent de vendre des armes aux belligérants
+- l'opinion (« America First ») refuse l'engagement que souhaite {p:Roosevelt}
 
 ### 3. De nouveaux engrenages
 
 @Pacte germano-soviétique || ({d:23 août 1939})
 - non-agression {p:Hitler}-{p:Staline} et partage secret de la {l:Pologne}
-- invasion de la Pologne le {d:1^{er} septembre 1939} ; déclarations de guerre le 3
+- invasion de la Pologne le {d:1^{er} septembre 1939} ; la France et le Royaume-Uni déclarent la guerre le 3
   @1939 : le monde est déjà en guerre
   - guerre en Chine depuis {d:1937}, en Espagne jusqu'en {d:1939} : le conflit mondial commence avant septembre
+  - « La guerre n'est pas de ma faute, elle est celle du diktat de Versailles » ({p:Hitler})
 
 % acteurs | Qui ils étaient réellement — fonction, rôle — avant le détail des événements auxquels ils sont associés dans le cours.
 %% Dirigeants des démocraties | Démocraties
-! Woodrow Wilson | conference-de-la-paix | président des États-Unis ({d:1913-1921}) ; Quatorze Points et projet de SDN, désavoué par le Sénat.
+! Woodrow Wilson | quatorze-points | président des États-Unis ({d:1913-1921}) ; Quatorze Points et projet de SDN, désavoué par le Sénat.
+! Georges Clemenceau | conference-de-la-paix | président du Conseil français ({d:1917-1920}), le « Tigre » ; veut affaiblir l'Allemagne.
 ! Aristide Briand | esprit-de-locarno | ministre français des Affaires étrangères ; « pèlerin de la paix » (Locarno, pacte Briand-Kellogg).
-! Léon Blum | politiques-de-lutte-contre-la-crise | chef socialiste du gouvernement de Front populaire ({d:1936-1937}).
+! Gustav Stresemann | esprit-de-locarno | ministre allemand des Affaires étrangères ({d:1923-1929}) ; réconciliation avec la France.
+! Léon Blum | front-populaire | chef socialiste du gouvernement de Front populaire ({d:1936-1937}).
 ! Neville Chamberlain | accords-de-munich | Premier ministre britannique ({d:1937-1940}) ; figure de l'apaisement.
 ! Édouard Daladier | accords-de-munich | président du Conseil français ({d:1938-1940}), signataire de Munich.
-! Franklin D. Roosevelt | politiques-de-lutte-contre-la-crise | président des États-Unis à partir de {d:1933} ; New Deal.
+! Franklin D. Roosevelt | new-deal | président des États-Unis à partir de {d:1933} ; New Deal.
 %% Dictateurs et régimes autoritaires | Dictatures
 ! Lénine | revolution-russe | chef des bolcheviks, fondateur de l'État soviétique ({d:1917-1924}).
-! Staline | revolution-russe | maître de l'URSS après {d:1924} ; plans quinquennaux, collectivisation, terreur.
+! Trotski | guerre-civile-russe | chef de l'Armée rouge pendant la guerre civile ; écarté par Staline.
+! Staline | grand-tournant-stalinien | maître de l'URSS après {d:1924} ; plans quinquennaux, collectivisation, terreur.
 ! Mussolini | fascisme | fondateur du fascisme, *Duce* de l'Italie à partir de {d:1922}.
 ! Hitler | nazisme | chef du parti nazi, chancelier en {d:1933} puis *Führer* ; mène l'Allemagne à la guerre.
-! Franco | regimes-autoritaires | général vainqueur de la guerre d'Espagne, *Caudillo* à partir de {d:1939}.
+! Mustafa Kemal | kemalisme | fondateur de la Turquie moderne ({d:1923}), « Atatürk ».
+! Franco | guerre-d-espagne | général vainqueur de la guerre d'Espagne, *Caudillo* à partir de {d:1939}.
 ! Salazar | regimes-autoritaires | dictateur du Portugal ({d:1932-1968}), *Estado Novo*.
 ! Dollfuss | regimes-autoritaires | chancelier autrichien autoritaire, assassiné par les nazis en {d:1934}.
 ! Getúlio Vargas | regimes-autoritaires | président du Brésil, *Estado Novo* populiste ({d:1937}).
 ! Lázaro Cárdenas | regimes-autoritaires | président du Mexique ({d:1934-1940}) ; réforme agraire et nationalisation du pétrole.
-! Tchang Kaï-chek | eveil-des-nationalismes | chef du Guomindang nationaliste chinois, adversaire des communistes.
-! Mao Zedong | eveil-des-nationalismes | dirigeant communiste chinois (Longue Marche, {d:1934-1935}).
+! Tchang Kaï-chek | guerre-civile-chinoise | chef du Guomindang nationaliste chinois, adversaire des communistes.
+! Mao Zedong | guerre-civile-chinoise | dirigeant communiste chinois (Longue Marche, {d:1934-1935}).
 %% Économistes, auteurs et témoins | Auteurs
-! John Maynard Keynes | question-des-reparations | économiste britannique ; critique de Versailles ({d:1919}), théorie de la relance ({d:1936}).
-! Oswald Spengler | declin-de-l-europe | philosophe allemand ; *Le Déclin de l'Occident*.
+! John Maynard Keynes | keynesianisme | économiste britannique ; critique de Versailles ({d:1919}), théorie de la relance ({d:1936}).
 ! Albert Demangeon | declin-de-l-europe | géographe français ; *Le Déclin de l'Europe* ({d:1920}).
 ! George Mosse | brutalisation | historien ; forge la notion de « brutalisation » des sociétés.
 ! Hannah Arendt | totalitarisme | philosophe ; *Les Origines du totalitarisme* ({d:1951}).
-! Gandhi | eveil-des-nationalismes | leader du nationalisme indien, non-violence et désobéissance civile.
+! Gandhi | massacre-d-amritsar | leader du nationalisme indien, non-violence et désobéissance civile.
+! Abdelkrim | revolte-du-rif | chef de la république du Rif ({d:1921-1926}).
 
 % chiffres | Les ordres de grandeur de l'entre-deux-guerres.
 %% Guerre et paix | Paix
 ! 132 milliards | traite-de-versailles | marks-or de réparations fixés à l'Allemagne en {d:1921}.
 ! 100 000 hommes | traite-de-versailles | plafond de l'armée allemande imposé par le traité de Versailles.
-! 338 Md$ | cout-de-la-guerre | coût global estimé de la Première Guerre mondiale.
+! 21 conditions | komintern | conditions d'adhésion à l'Internationale communiste ({d:1920}).
+! 379 morts | massacre-d-amritsar | bilan officiel du massacre d'Amritsar ({d:1919}).
 %% Crises économiques | Crises
 ! 4 200 milliards | hyperinflation-allemande | marks pour un dollar le 15 novembre {d:1923}.
 ! 89 Md$ | krach-de-wall-street | valeur des titres de Wall Street en {d:1929}, contre 27 Md$ en {d:1925}.
 ! -40 % | grande-depression | recul de la production mondiale entre {d:1929} et {d:1932}.
-! 30 millions | grande-depression | chômeurs dans le monde au plus fort de la crise.
 ! 22 % | grande-depression | taux de chômage aux États-Unis en {d:1932}.
+! 37,3 % | montee-electorale-du-nazisme | voix du parti nazi en juillet {d:1932}.
 
 % espaces | Ce que chaque espace représente dans les crises de l'entre-deux-guerres.
 %% Europe | Europe
-! Rhénanie | traite-de-versailles | zone démilitarisée par Versailles, remilitarisée par Hitler en {d:1936}.
-! Ruhr | question-des-reparations | cœur industriel allemand occupé par la France en {d:1923}.
+! Rhénanie | coups-de-force-hitleriens | zone démilitarisée par Versailles, remilitarisée par Hitler en {d:1936}.
+! Ruhr | occupation-de-la-ruhr | cœur industriel allemand occupé par la France en {d:1923}.
 ! Sudètes | accords-de-munich | région de Tchécoslovaquie peuplée d'Allemands, cédée à Hitler à Munich.
 ! Pologne | pacte-germano-sovietique | État recréé en {d:1918}, partagé en secret par Hitler et Staline en {d:1939}.
 ! Genève | sdn | siège de la SDN, symbole du multilatéralisme de l'entre-deux-guerres.
 %% Monde | Monde
 ! Proche-Orient | mandats-de-la-sdn | anciennes provinces ottomanes placées sous mandat français et britannique.
-! Mandchourie | politiques-de-lutte-contre-la-crise | envahie par le Japon en {d:1931}, première agression de la décennie.
-! Éthiopie | guerre-d-ethiopie | seul État africain indépendant, conquis par l'Italie en {d:1936}.
+! Palestine | declaration-balfour | mandat britannique où Londres promet un « foyer national juif ».
+! Mandchourie | invasion-de-la-mandchourie | envahie par le Japon en {d:1931}, première agression de la décennie.
+! Éthiopie | guerre-d-ethiopie | seul État africain indépendant avec le Liberia, conquis par l'Italie en {d:1936}.

@@ -38,6 +38,7 @@ const md = (s) => esc(s)
 const PARTS = [
   { c: '#1E7A4C', soft: '#D9EFE3' }, { c: '#1C5FA8', soft: '#DCE8F7' },
   { c: '#B3372C', soft: '#FBE2DE' }, { c: '#7A4C9C', soft: '#EBDDF3' }, { c: '#0F7A82', soft: '#D5ECEE' },
+  { c: '#C2410C', soft: '#FBE6D9' }, { c: '#9C7A1E', soft: '#F3EBD3' },
 ];
 const INTRO = { c: '#6B6456', soft: '#EFEDE7' };
 
