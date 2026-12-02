@@ -277,3 +277,8 @@ Après chaque réponse, la fiche de l'événement s'affiche en grand, en haut de
 - Les frises se choisissent dans un carrousel vertical sobre : miniatures floues avec le nom par-dessus, et les voisines un peu plus petites et estompées. On fait défiler et on lâche : la frise du milieu s'ouvre. Un clic sur la frise du milieu, ou Entrée, l'ouvre tout de suite. La machine à sous a été retirée.
 - Sur écran tactile, les raccourcis clavier ne sont pas affichés (frises, flashcards).
 - Panneaux de lancement (page blanche, défi, khôlles, Placer) : style sobre, sans quadrillage. Ils portent l'icône de l'exercice en filigrane et sa couleur de la page Apprentissage, sur le bouton Commencer.
+
+## Carrousels de choix et cadre « verre liquide »
+
+- Dans les panneaux de lancement (Placer, Page blanche, Khôlles), chaque liste de choix est un carrousel horizontal : on fait défiler (doigt, molette ou flèches ‹ ›) et le choix au centre est pris dès qu'on lâche. Pas besoin de cliquer pour ouvrir. Réglage : `outils/assets/roulette.js`, fonction `inline` (les autres listes du site gardent la roulette classique).
+- Le cadre autour de la frise sélectionnée dans le carrousel des frises est en « verre liquide » (bord dépoli translucide avec reflet) : `.gr-mark` et `.gr-main::after` dans `outils/gabarits/frises.html`.

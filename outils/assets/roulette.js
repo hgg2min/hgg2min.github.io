@@ -45,8 +45,100 @@
   var CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"/></svg>';
   var cur = null;   // roulette ouverte
 
+  // ---------- carrousel en ligne (panneaux de lancement) : pas de clic, on fait défiler directement ----------
+  var CSS2 = document.createElement('style');
+  CSS2.textContent =
+    '.rl-car{position:relative;display:flex;align-items:center;gap:4px;min-width:0;border:1.5px solid var(--line,#ddd);border-radius:12px;background:var(--card,#fff);padding:4px}' +
+    '.rl-car[hidden]{display:none}' +
+    '.rl-track{flex:1;min-width:0;display:flex;align-items:center;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;outline:none;padding:3px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}' +
+    '.rl-track::-webkit-scrollbar{display:none}' +
+    '.rl-track::before,.rl-track::after{content:"";flex:0 0 50%}' +
+    '.rl-c{flex:none;max-width:78%;scroll-snap-align:center;padding:9px 14px;border-radius:9px;font:600 15px/1.25 Inter,system-ui,sans-serif;color:var(--ink,#1c1c1a);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;opacity:.42;user-select:none;transition:opacity .15s,background-color .15s,color .15s}' +
+    '.rl-c small{display:block;font:700 10px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.7}' +
+    '.rl-c:hover{opacity:.7}' +
+    '.rl-c.on{opacity:1;background:var(--c,var(--ink,#1c1c1a));color:#fff}' +
+    '.rl-c.dis{opacity:.2;cursor:default}' +
+    '.rl-nav{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:0;background:none;color:var(--sub,#6b6456);cursor:pointer;font:700 20px/1 Inter,system-ui,sans-serif}' +
+    '.rl-nav:hover{background:color-mix(in srgb,var(--ink,#000) 8%,transparent);color:var(--ink,#1c1c1a)}' +
+    '.rl-car:focus-within{border-color:var(--ink,#1c1c1a)}';
+  document.head.appendChild(CSS2);
+
+  function inline(sel) {
+    var car = document.createElement('div');
+    car.className = 'rl-car';
+    car.innerHTML = '<button type="button" class="rl-nav" tabindex="-1" aria-label="Précédent">‹</button><div class="rl-track" role="listbox" tabindex="0"></div><button type="button" class="rl-nav" tabindex="-1" aria-label="Suivant">›</button>';
+    var lab = sel.getAttribute('aria-label') || (sel.id && document.querySelector('label[for="' + sel.id + '"]') ? document.querySelector('label[for="' + sel.id + '"]').textContent : '');
+    var track = car.querySelector('.rl-track');
+    if (lab) track.setAttribute('aria-label', lab.trim());
+    sel.classList.add('rl-native'); sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true');
+    sel.insertAdjacentElement('afterend', car);
+    var chips = [], sig = '', applying = false, settleT = 0, raf = 0;
+    function build() {
+      var s2 = Array.prototype.map.call(sel.options, function (o) { return o.value + '|' + o.text + '|' + o.disabled; }).join('\n');
+      if (s2 === sig) return false;
+      sig = s2;
+      track.innerHTML = Array.prototype.map.call(sel.options, function (o) {
+        var g = o.parentNode.tagName === 'OPTGROUP' ? '<small>' + esc(o.parentNode.label) + '</small>' : '';
+        return '<span class="rl-c' + (o.disabled ? ' dis' : '') + '" role="option" data-i="' + o.index + '" title="' + esc(o.text) + '">' + g + esc(o.text) + '</span>';
+      }).join('');
+      chips = Array.prototype.slice.call(track.children);
+      return true;
+    }
+    function centerOf() {
+      var r = track.getBoundingClientRect(), mid = r.left + r.width / 2, best = -1, bd = 1e9;
+      chips.forEach(function (c, k) { var q = c.getBoundingClientRect(), d = Math.abs(q.left + q.width / 2 - mid); if (d < bd) { bd = d; best = k; } });
+      return best;
+    }
+    function paint() { raf = 0; var k = centerOf(); chips.forEach(function (c, j) { c.classList.toggle('on', j === k); }); }
+    function goTo(k, smooth) {
+      var c = chips[k]; if (!c || !track.clientWidth) return;
+      track.scrollTo({ left: c.offsetLeft - (track.clientWidth - c.offsetWidth) / 2, behavior: smooth ? 'smooth' : 'auto' });
+      if (!smooth) paint();
+    }
+    function settle() {
+      var k = centerOf(); if (k < 0) return;
+      var o = sel.options[+chips[k].dataset.i];
+      if (o.disabled) { goTo(k + 1 < chips.length ? k + 1 : k - 1, true); return; }
+      if (sel.selectedIndex !== o.index) {
+        applying = true; sel.selectedIndex = o.index; applying = false;
+        sel.dispatchEvent(new Event('input', { bubbles: true }));
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    }
+    var sync = function () {
+      build();
+      car.hidden = sel.hidden;
+      if (!applying) goTo(sel.selectedIndex, false);
+    };
+    track.addEventListener('scroll', function () {
+      if (!raf) raf = requestAnimationFrame(paint);
+      clearTimeout(settleT); settleT = setTimeout(settle, 140);
+    }, { passive: true });
+    // la molette verticale fait défiler le carrousel horizontalement
+    track.addEventListener('wheel', function (e) {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      e.preventDefault(); track.scrollLeft += e.deltaY;
+    }, { passive: false });
+    track.addEventListener('click', function (e) { var c = e.target.closest('.rl-c'); if (c && !c.classList.contains('dis')) goTo(chips.indexOf(c), true); });
+    track.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault(); goTo(Math.max(0, Math.min(chips.length - 1, centerOf() + (e.key === 'ArrowRight' ? 1 : -1))), true);
+    });
+    var navs = car.querySelectorAll('.rl-nav');
+    navs[0].addEventListener('click', function () { goTo(Math.max(0, centerOf() - 1), true); });
+    navs[1].addEventListener('click', function () { goTo(Math.min(chips.length - 1, centerOf() + 1), true); });
+    sel.__rl = { sync: sync, btn: car };
+    build(); car.hidden = sel.hidden;
+    new MutationObserver(sync).observe(sel, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['disabled', 'hidden'] });
+    sel.addEventListener('change', function () { if (!applying) goTo(sel.selectedIndex, false); });
+    // le panneau peut être caché au chargement : on centre le choix dès qu'il devient visible
+    var w0 = 0;
+    if (window.ResizeObserver) new ResizeObserver(function () { if (track.clientWidth && track.clientWidth !== w0) { w0 = track.clientWidth; goTo(sel.selectedIndex, false); } }).observe(track);
+  }
+
   function enhance(sel) {
     if (sel.__rl || sel.multiple || sel.hasAttribute('data-natif') || sel.closest('.rl-pop')) return;
+    if (sel.closest('.hgg-launch')) { inline(sel); return; }
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'rl-btn' + (sel.className ? ' ' + sel.className : '');
