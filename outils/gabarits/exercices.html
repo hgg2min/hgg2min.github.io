@@ -24,6 +24,9 @@ select,.row input{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;bord
 .subject small{display:block;font-size:12.5px;opacity:.7;margin-bottom:4px}
 .subject b{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(22px,3vw,28px);line-height:1.2}
 .subject .cons{display:block;font-size:14px;opacity:.85;margin-top:6px}
+.seg{display:inline-flex;gap:3px;padding:3px;border-radius:10px;background:var(--bg2);border:1px solid var(--line)}
+.seg button{font:600 13.5px Inter,system-ui,sans-serif;border:0;border-radius:8px;padding:7px 12px;background:none;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 .timer{font:700 22px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;margin-left:auto}
 .timer.low{color:#B3372C}
 textarea{width:100%;min-height:260px;font:16px/1.6 Inter,system-ui,sans-serif;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);resize:vertical}
@@ -90,6 +93,7 @@ textarea:focus{outline:none;border-color:var(--ink)}
 
 <main class="wrap">
   <section class="pane box" id="p-page-blanche">
+    <div class="row"><span class="seg" id="mode"><button type="button" data-m="pb">Sujet complet</button><button type="button" data-m="q">Question courte</button></span><span class="count" id="modehelp"></span></div>
     <div class="row">
       <label for="ch" hidden>Chapitre</label><select id="ch"></select>
       <label for="su" hidden>Sujet</label><select id="su" style="max-width:100%;flex:1 1 16em"></select>
@@ -132,11 +136,31 @@ textarea:focus{outline:none;border-color:var(--ink)}
     su.innerHTML = list.map((s) => `<option value="${DATA.sujets.indexOf(s)}">${esc(s.t)}</option>`).join('');
     pick(DATA.sujets[+su.value]);
   }
+  // mode « question courte » : une question précise sur la carte, formulée selon sa nature
+  let qmode = load('hgg-pb-mode', 'pb') === 'q';
+  function question(s) {
+    const t = s.t.replace(/\s*\([^)]*\)/g, '').trim(), l = norm(t);   // sans la parenthèse du titre, qui donnerait la date
+    if (/^(plan|doctrine|politique|pacte|traite|traites|accords?|conference|charte|declaration|resolution|programme|new deal|containment|ostpolitik|perestroika|detente|apaisement|komintern|union francaise|commonwealth|mandats?|marshall|kominform|nouvel ordre)\b/.test(l)) return `${t} : quel en était le but, et que prévoyait-il ?`;
+    if (/^(guerre|guerres|crise|crises|revolution|revolutions|insurrection|bataille|massacres?|blocus|invasion|attaque|annexion|krach|chute|construction|occupation|coups? de force|revolte|partition|independance|creation|naissance|expulsion|grande depression|hyperinflation|decouverte|proces)\b/.test(l)) return `${t} : quelles en sont les causes, le déroulement et les conséquences ?`;
+    if (/(isme|ismes)$/.test(l.split(' ')[0])) return `Définis : ${t}. Donne un exemple précis.`;
+    return `${t} : de quoi s'agit-il, et pourquoi est-ce important dans le chapitre ?`;
+  }
+  function setMode(m) {
+    qmode = m === 'q'; save('hgg-pb-mode', m);
+    document.querySelectorAll('#mode [data-m]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === m));
+    document.getElementById('modehelp').textContent = qmode ? 'Réponds en quelques phrases précises (2 minutes).' : 'Écris tout ce que tu sais sur le sujet.';
+    document.getElementById('dur').value = qmode ? '120' : '180';
+    answer.placeholder = qmode ? 'Réponds précisément : le but, les dates, les acteurs, les conséquences…' : 'Écris ici tout ce que tu sais sur le sujet : définition, dates, acteurs, lieux, chiffres, causes et conséquences…';
+    if (sujet) pick(sujet);
+  }
+  document.getElementById('mode').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (b) setMode(b.dataset.m); });
   function pick(s) {
     sujet = s;
     su.value = DATA.sujets.indexOf(s);
     const f = fiche[s.f];
-    document.getElementById('subject').innerHTML = `<small>${f.n}. ${esc(f.t)}${s.loc ? ' · ' + esc(s.loc) : ''}</small><b>${esc(s.t)}</b><span class="cons">Écris tout ce que tu sais : définition, dates, acteurs, lieux, chiffres, causes et conséquences.</span>`;
+    document.getElementById('subject').innerHTML = qmode
+      ? `<small>${f.n}. ${esc(f.t)}${s.loc ? ' · ' + esc(s.loc) : ''} · question courte</small><b>${esc(question(s))}</b>`
+      : `<small>${f.n}. ${esc(f.t)}${s.loc ? ' · ' + esc(s.loc) : ''}</small><b>${esc(s.t)}</b><span class="cons">Écris tout ce que tu sais : définition, dates, acteurs, lieux, chiffres, causes et conséquences.</span>`;
     document.getElementById('grade').innerHTML = '';
     stop();
   }
@@ -287,7 +311,8 @@ textarea:focus{outline:none;border-color:var(--ink)}
         else (missing[kind] = missing[kind] || []).push(el);
       }
     }
-    const coverage = total ? got / total : 0;
+    // question courte : on n'attend que l'essentiel (5 éléments pondérés suffisent pour tout avoir)
+    const coverage = total ? (qmode ? Math.min(1, got / Math.min(total, 5)) : got / total) : 0;
     // cohérence : vocabulaire du sujet retrouvé dans la réponse, et part de la réponse qui parle du sujet
     const ref = new Set(toks(sujet.t + ' ' + sujet.txt));
     const common = [...A.toks].filter((w) => near(w, ref));
@@ -302,10 +327,14 @@ textarea:focus{outline:none;border-color:var(--ink)}
     const doubtful = refYears.length ? [...new Set(A.years)].filter((y) => refYears.every((r) => Math.abs(r - y) > 12)) : [];
     const nWords = norm(raw).split(' ').length;
     let note = 20 * (0.62 * coverage + 0.25 * coherence + 0.13 * argu) - Math.min(2, doubtful.length * 0.5);
-    if (nWords < 25) note = Math.min(note, 10);   // réponse trop courte
+    if (nWords < (qmode ? 10 : 25)) note = Math.min(note, 10);   // réponse trop courte
     const offTopic = coherence < 0.12 && coverage < 0.15;
     if (offTopic) note = Math.min(note, 4);
     note = Math.max(0, Math.min(20, Math.round(note * 2) / 2));
+    // mémorise le résultat de cette carte (page Progression)
+    const res_ = load('hgg-pb', {}), key = sujet.f + '#' + sujet.a, prev = res_[key] || { n: 0, best: 0 };
+    res_[key] = { n: prev.n + 1, best: Math.max(prev.best, note), last: note, at: Date.now() };
+    save('hgg-pb', res_);
     const verdict = offTopic ? 'Hors sujet : ta réponse ne parle presque pas de ce sujet.' : note >= 16 ? 'Excellent : l\'essentiel y est.' : note >= 12 ? 'Bien : il manque encore quelques éléments.' : note >= 8 ? 'Moyen : relis la carte et complète les éléments en rouge.' : 'Insuffisant : la plupart des éléments attendus manquent.';
     // ta réponse : mots reconnus surlignés en vert, dates douteuses en orange
     const okToks = new Set([...common, ...hits.flatMap((h) => toks(h))]);
@@ -436,6 +465,7 @@ textarea:focus{outline:none;border-color:var(--ink)}
   }
   window.addEventListener('hashchange', route);
   fillSujets();
+  setMode(qmode ? 'q' : 'pb');
   route();
 }
 </script>
