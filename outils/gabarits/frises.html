@@ -465,6 +465,7 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
     if (m === 'learn') { if (window.HGG_EXO) HGG_EXO.off(); ex = null; }
     else { newEx(); if (window.HGG_EXO) HGG_EXO.on(() => setThMode('learn')); }
     drawTheme();
+    if (m !== 'learn' && window.HGG_GO) { HGG_GO('À toi de jouer !'); HGG_REVEAL(ft); }
   }
   document.getElementById('thmode').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (b) setThMode(b.dataset.m); });
   thSel.addEventListener('change', () => { if (thMode !== 'learn') newEx(); drawTheme(); });

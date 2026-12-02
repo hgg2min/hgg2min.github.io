@@ -82,7 +82,9 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
 .lvl{font-size:12.5px;color:var(--sub)}
 .mapbox .pin.p{fill:var(--pc)}
 /* joueurs */
-.players{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:-4px 0 14px}
+.players{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0}
+.hgg-launch .players .seg{flex:1 1 100%}
+.hgg-launch .due-info{margin:0;text-align:center}
 .seg{display:inline-flex;gap:3px;padding:3px;border-radius:10px;background:var(--bg2);border:1px solid var(--line)}
 .seg button{font:600 13.5px Inter,system-ui,sans-serif;border:0;border-radius:8px;padding:6px 11px;background:none;color:var(--ink);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.15)}
@@ -152,15 +154,18 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
   <nav class="tabs"><a href="#frise" data-t="frise">Frise chronologique</a><a href="#carte" data-t="carte">Carte</a><a href="#classement" data-t="classement">Classement</a></nav>
 </div></div>
 
-<main class="wrap">
-  <div class="row" id="opts">
-    <label for="ch" hidden>Chapitre</label><select id="ch"></select>
-    <label for="kind" hidden>Type</label><select id="kind"><option value="all">Points et organisations</option><option value="points">Conflits et lieux (un point)</option><option value="orgs">Organisations (sélectionner des pays)</option></select>
-    <span class="prog" id="prog"></span>
+<main class="wrap" id="pmain">
+  <div class="hgg-launch" id="launch">
+    <h2 id="ltitle">Placer</h2>
+    <p id="lsub"></p>
+    <div class="lf"><label class="lt" for="ch">Chapitre</label><select id="ch"></select></div>
+    <div class="lf" id="kindf"><label class="lt" for="kind">Type de questions</label><select id="kind"><option value="all">Points et organisations</option><option value="points">Conflits et lieux (un point)</option><option value="orgs">Organisations (sélectionner des pays)</option></select></div>
+    <div class="lf"><span class="lt">Joueurs</span><div class="players" id="players"></div></div>
+    <button class="go" type="button" id="lgo">Commencer</button>
   </div>
-  <div class="players setup" id="players"></div>
-  <section class="pane" id="p-frise"></section>
-  <section class="pane" id="p-carte"></section>
+  <div class="row hgg-work" id="opts"><button class="hgg-back-set" type="button" id="pback">← Réglages</button><span class="prog" id="prog"></span></div>
+  <section class="pane hgg-work" id="p-frise"></section>
+  <section class="pane hgg-work" id="p-carte"></section>
   <section class="pane" id="p-classement"></section>
 </main>
 
@@ -208,14 +213,14 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
     return !grade ? '🔁 à revoir demain' : `🔁 ${grade === 2 ? 'réussi' : 'année trouvée, sans le mois'} : à revoir dans ${ivl} jours`;
   }
   const dueBox = document.createElement('p');
-  dueBox.className = 'lvl due-info setup';
+  dueBox.className = 'lvl due-info';
 
   // ======================= joueurs (1 à 4 sur le même écran) =======================
   const PCOL = ['#B3372C', '#1C5FA8', '#1E7A4C', '#7A4C9C'];
   let nPlayers = 1, names = load('hgg-placer-noms', ['Joueur 1', 'Joueur 2', 'Joueur 3', 'Joueur 4']);
   const pbox = document.getElementById('players');
   function drawPlayers() {
-    pbox.innerHTML = '<span class="lvl">Joueurs :</span><span class="seg">' + [1, 2, 3, 4].map((n) => `<button type="button" data-n="${n}" aria-pressed="${n === nPlayers}">${n === 1 ? 'Seul' : n}</button>`).join('') + '</span>' +
+    pbox.innerHTML = '<span class="seg">' + [1, 2, 3, 4].map((n) => `<button type="button" data-n="${n}" aria-pressed="${n === nPlayers}">${n === 1 ? 'Seul' : n}</button>`).join('') + '</span>' +
       (nPlayers > 1 ? names.slice(0, nPlayers).map((n, i) => `<input type="text" maxlength="16" data-i="${i}" value="${esc(n)}" style="--pc:${PCOL[i]}" aria-label="Nom du joueur ${i + 1}">`).join('') : '');
   }
   pbox.addEventListener('click', (e) => { const b = e.target.closest('[data-n]'); if (b) { nPlayers = +b.dataset.n; drawPlayers(); route(); } });
@@ -240,7 +245,7 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
     };
     G.answer = (a) => {
       // dès la première réponse, on passe en mode exercice (sauf si l'élève l'a quitté pendant cette série)
-      if (window.HGG_EXO && !G.noExo) HGG_EXO.on(() => { G.noExo = true; });
+      if (window.HGG_EXO && !HGG_EXO.active()) HGG_EXO.on(route);
       G.ans[G.turn] = a;
       if (G.turn + 1 < G.P.length) {
         G.turn++;
@@ -694,24 +699,39 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
       : DATA.points.filter(inCh).map((x) => ({ ...x, type: 'point' })).concat(DATA.orgs.filter(inCh).map((x) => ({ ...x, type: 'org' })));
     const n = dueCount(pool), pre = tab === 'frise' ? ['f'] : ['p', 'o'], all = Object.keys(srs()).filter((k) => pre.includes(k[0])).length;
     dueBox.innerHTML = n ? `🔁 <b>${n}</b> élément${n > 1 ? 's' : ''} raté${n > 1 ? 's' : ''} à revoir aujourd'hui : ${n > 1 ? 'ils passent' : 'il passe'} en premier dans la série.` : all ? `🔁 Rien à revoir aujourd'hui (${all} élément${all > 1 ? 's' : ''} en répétition espacée).` : '';
-    pbox.after(dueBox);
+    document.getElementById('lgo').before(dueBox);
   }
 
   // ======================= onglets =======================
   let tab = 'frise';
+  const PM = document.getElementById('pmain');
+  const live = (g, k) => g && !g.finished && g.sig === sig(k);
+  // le panneau de réglages au milieu ; « Commencer » lance (ou reprend) la série
   function route() {
     tab = location.hash === '#carte' ? 'carte' : location.hash === '#classement' ? 'classement' : 'frise';
     if (window.HGG_EXO) HGG_EXO.off();
+    PM.classList.remove('is-on');
     document.querySelectorAll('.tabs a').forEach((a) => a.setAttribute('aria-current', a.dataset.t === tab));
     fp.hidden = tab !== 'frise'; cp.hidden = tab !== 'carte'; bp.hidden = tab !== 'classement';
-    kind.hidden = tab !== 'carte';
-    document.getElementById('opts').hidden = pbox.hidden = tab === 'classement';
-    const live = (g, k) => g && !g.finished && g.sig === sig(k);
-    if (tab === 'frise') { if (!live(FG, 'frise')) friseStart(); else prog.textContent = `${FG.i + 1} / ${FG.Q.length}`; }
-    else if (tab === 'carte') { if (!live(CG, 'carte')) carteStart(); else prog.textContent = `${CG.i + 1} / ${CG.Q.length}`; }
-    else board();
+    document.getElementById('kindf').hidden = tab !== 'carte';
+    document.getElementById('launch').hidden = tab === 'classement';
+    if (tab === 'classement') { board(); showDue(); return; }
+    document.getElementById('ltitle').textContent = tab === 'frise' ? 'Placer sur la frise' : 'Placer sur la carte';
+    document.getElementById('lsub').textContent = tab === 'frise' ? 'Dater chaque événement sur une frise chronologique : 10 questions, une note sur 20.' : 'Situer un conflit ou une conférence d\'un point, colorier les pays d\'une organisation : 10 questions, une note sur 20.';
+    const g = tab === 'frise' ? FG : CG, sv = load(SAVE(tab), null);
+    const n = live(g, tab) ? g.i + 1 : sv && sv.sig === sig(tab) && sv.i < sv.keys.length ? sv.i + 1 : 0;
+    document.getElementById('lgo').textContent = n > 1 ? `Reprendre la série (${n}/10)` : 'Commencer';
     showDue();
   }
+  document.getElementById('lgo').addEventListener('click', () => {
+    HGG_LAUNCH(PM, () => {
+      if (tab === 'frise') { if (!live(FG, 'frise')) friseStart(); else prog.textContent = `${FG.i + 1} / ${FG.Q.length}`; }
+      else { if (!live(CG, 'carte')) carteStart(); else prog.textContent = `${CG.i + 1} / ${CG.Q.length}`; }
+      if (window.HGG_EXO) HGG_EXO.on(route);
+      const q = (tab === 'frise' ? fp : cp).querySelector('.ask'); if (q) q.setAttribute('data-reveal', '');
+    });
+  });
+  document.getElementById('pback').addEventListener('click', route);
   ch.addEventListener('change', route);
   kind.addEventListener('change', route);
   addEventListener('hashchange', route);

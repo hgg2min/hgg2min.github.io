@@ -187,6 +187,52 @@
     active: function () { return document.documentElement.classList.contains('hgg-exo'); },
   };
 
+  // Lancement d'un exercice, le même partout :
+  //   un panneau de choix centré (.hgg-launch) → « Commencer » → tampon « C'est parti ! » → l'exercice (.hgg-work) apparaît,
+  //   et ce qui porte data-reveal (le sujet) arrive comme un coup de tampon.
+  var calm = function () { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; };
+  window.HGG_REVEAL = function (el) {
+    if (!el || calm()) return;
+    el.classList.remove('hgg-stamp'); void el.offsetWidth; el.classList.add('hgg-stamp');
+  };
+  window.HGG_GO = function (txt) {
+    if (calm() || !document.body) return;
+    var fx = document.createElement('div');
+    fx.className = 'hgg-go-fx'; fx.setAttribute('aria-hidden', 'true');
+    fx.innerHTML = '<b>' + (txt || 'C\'est parti !') + '</b>';
+    document.body.appendChild(fx);
+    setTimeout(function () { fx.remove(); }, 900);
+  };
+  window.HGG_LAUNCH = function (root, start, txt) {
+    var panel = root.querySelector('.hgg-launch');
+    var open = function () {
+      if (panel) panel.classList.remove('hgg-leaving');
+      root.classList.add('is-on');
+      if (start) start();
+      window.scrollTo(0, 0);
+      root.querySelectorAll('[data-reveal]').forEach(function (el) { if (el.offsetParent) window.HGG_REVEAL(el); });
+    };
+    if (calm() || !panel || !panel.offsetParent) { open(); return; }
+    panel.classList.add('hgg-leaving');
+    window.HGG_GO(txt);
+    setTimeout(open, 260);
+  };
+  window.HGG_LAUNCH.back = function (root) { root.classList.remove('is-on'); window.scrollTo(0, 0); };
+  // tirage au sort façon machine à sous : les titres défilent, ralentissent, puis le vrai sujet tombe
+  window.HGG_SHUFFLE = function (el, pool, last, done) {
+    if (!el) { if (done) done(); return; }
+    if (calm() || !pool || pool.length < 2) { el.textContent = last; if (done) done(); return; }
+    var n = 0, N = 12;
+    el.classList.add('hgg-spin');
+    (function step() {
+      if (n++ < N) { el.textContent = pool[Math.floor(Math.random() * pool.length)]; setTimeout(step, 35 + n * n * 2.4); return; }
+      el.classList.remove('hgg-spin');
+      el.textContent = last;
+      window.HGG_REVEAL(el.closest('[data-reveal]') || el);
+      if (done) done();
+    })();
+  };
+
   document.addEventListener('DOMContentLoaded', function () {
     bulbs();
     var host = document.querySelector('.topbar') || document.querySelector('.top .wrap');

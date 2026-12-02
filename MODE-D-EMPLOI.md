@@ -230,3 +230,26 @@ Il faut republier `firestore.rules` dans la console Firebase pour que les noms s
   - courbes de niveau en fond, couleurs d'uniformes et d'atlas ;
   - titres en pochoir et numéros « N° » façon tampon ;
   - une icône militaire ou géopolitique par exercice.
+
+## Lancement des exercices (partout pareil)
+
+Page blanche, défi du jour, khôlles et Placer commencent par un panneau de réglages au milieu de l'écran (roulettes + gros bouton « Commencer »).
+- Au clic, un tampon « C'est parti ! » (ou « Tirage ! ») s'affiche, le panneau s'efface et le sujet tombe comme un coup de tampon.
+- Khôlles et « sujet au hasard » : les titres défilent façon machine à sous avant que le vrai sujet s'arrête.
+- Flashcards et entraînement des frises : même tampon au démarrage.
+- « ✕ Quitter » ou « ← Réglages » ramène au panneau. Dans Placer, une série commencée se reprend (« Reprendre la série »).
+- Code commun : `HGG_LAUNCH`, `HGG_GO`, `HGG_REVEAL`, `HGG_SHUFFLE` dans `outils/assets/nav.js`, styles `.hgg-launch` / `.hgg-work` dans `site.css`.
+
+## Chercher un mot incompris
+
+Sélectionne un mot ou une expression (double-clic, ou glisser au doigt/à la souris) : une bulle propose Google, Wikipédia ou Définition, dans un nouvel onglet. Code : `outils/assets/recherche.js`.
+
+## Placer : carte de correction
+
+Après chaque réponse, la fiche de l'événement s'affiche en grand, en haut de l'écran, avec une image tirée de Wikipédia (et son crédit) quand il y en a une.
+
+## Frises thématiques : drapeaux et camps
+
+- Chaque case et chaque phase peut porter un drapeau (`f` dans `frises-themes.json` : fr, us, urss, cn, vn, dz, il, arab…), dessiné par `HGG_DRAPEAU` dans `icones.js`.
+- Couleurs par camp : France bleu roi, États-Unis bleu marine, communistes rouge, monde arabe vert, Japon pourpre, Allemagne noir, Italie vert.
+- `split: ["Nord", "Sud"]` coupe la frise en deux autour de l'axe : les événements `s: "n"` au-dessus, `s: "s"` en dessous (11 frises en ont un).

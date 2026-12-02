@@ -140,3 +140,42 @@ html.hgg-exo main{padding-top:clamp(56px,9vh,110px)!important;max-width:min(var(
 html.hgg-exo .hgg-exit{display:inline-flex}
 html.hgg-focus .hgg-exit{display:none}
 @media print{.hgg-exit{display:none!important}}
+/* lancement d'un exercice : panneau de choix au milieu, puis « C'est parti ! » et le sujet tombe comme un tampon */
+.hgg-launch{position:relative;max-width:640px;margin:clamp(14px,5vh,56px) auto clamp(20px,6vh,64px);padding:28px clamp(18px,4vw,34px) 24px;border:1.5px solid var(--line);border-radius:20px;background:var(--card);box-shadow:0 26px 60px -28px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:16px;text-align:left}
+.hgg-launch::before{content:"";position:absolute;inset:7px;border:1px dashed color-mix(in srgb,var(--line) 80%,transparent);border-radius:14px;pointer-events:none}
+.hgg-launch>h2{margin:0;text-align:center;font:400 clamp(21px,3vw,27px)/1.15 'Stardos Stencil',Georgia,serif;text-transform:uppercase;letter-spacing:.06em;color:var(--ink)}
+.hgg-launch>h2+p{margin:-8px 0 0;text-align:center;color:var(--sub);font-size:14.5px;line-height:1.45}
+.hgg-launch .lf{position:relative;display:flex;flex-direction:column;gap:6px;margin:0;min-width:0}
+.hgg-launch .lf>.lt{font:700 11.5px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--sub)}
+.hgg-launch .lf .rl-btn{width:100%;max-width:none!important;min-height:50px;font-size:16px}
+.hgg-launch .lf .rl-btn>:first-child{flex:1}
+.hgg-launch .lf select:not(.rl-native){width:100%;min-height:46px;font-size:16px}
+.hgg-launch .lg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.hgg-launch .lg{grid-template-columns:1fr}}
+.hgg-launch .seg{display:flex;width:100%}
+.hgg-launch .seg button{flex:1 1 0;min-height:42px}
+.hgg-launch .note{margin:0;text-align:center;color:var(--sub);font-size:13.5px}
+.hgg-launch .note:empty{display:none}
+.hgg-launch .go{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:58px;margin-top:4px;border:0;border-radius:14px;background:var(--ink);color:var(--bg);font:400 21px 'Stardos Stencil',Georgia,serif;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;transition:transform .12s,box-shadow .2s}
+.hgg-launch .go::after{content:"";width:0;height:0;border-left:13px solid currentColor;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.hgg-launch .go:hover{transform:translateY(-1px);box-shadow:0 12px 26px -10px rgba(0,0,0,.55)}
+.hgg-launch .go:active{transform:scale(.98)}
+.hgg-launch .alt{align-self:center;background:none;border:0;color:var(--sub);font:600 14px Inter,system-ui,sans-serif;text-decoration:underline;cursor:pointer;padding:4px}
+.hgg-launch.hgg-leaving{animation:hggLeave .26s ease-in forwards;pointer-events:none}
+@keyframes hggLeave{to{opacity:0;transform:scale(.94) translateY(-12px);filter:blur(3px)}}
+.is-on .hgg-launch{display:none!important}
+.hgg-work{display:none!important}
+.is-on .hgg-work:not([hidden]){display:block!important;animation:hggWork .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes hggWork{from{opacity:0;transform:translateY(18px)}}
+.hgg-back-set{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:4px 0;color:var(--sub);font:600 13.5px Inter,system-ui,sans-serif;cursor:pointer}
+.hgg-back-set:hover{color:var(--ink)}
+.hgg-stamp{animation:hggStamp .6s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes hggStamp{0%{opacity:0;transform:scale(1.32) rotate(-2.5deg);filter:blur(2px)}55%{opacity:1;transform:scale(.985) rotate(.4deg);filter:none}100%{transform:none}}
+.hgg-spin{opacity:.55;filter:blur(.7px)}
+.hgg-go-fx{position:fixed;inset:0;z-index:70;display:grid;place-items:center;pointer-events:none}
+.hgg-go-fx b{display:block;font:400 clamp(30px,6vw,58px)/1 'Stardos Stencil',Georgia,serif;text-transform:uppercase;letter-spacing:.1em;color:#B3372C;border:5px double currentColor;border-radius:10px;padding:12px 26px 10px;background:color-mix(in srgb,var(--bg) 82%,transparent);box-shadow:0 20px 50px -20px rgba(0,0,0,.4);animation:hggGoFx .85s cubic-bezier(.2,1,.4,1) forwards}
+@keyframes hggGoFx{0%{opacity:0;transform:rotate(-7deg) scale(1.9)}22%{opacity:1;transform:rotate(-7deg) scale(1)}30%{transform:rotate(-7deg) scale(1.04)}72%{opacity:1;transform:rotate(-7deg) scale(1)}100%{opacity:0;transform:rotate(-7deg) scale(.96) translateY(-14px)}}
+@media(prefers-reduced-motion:reduce){.hgg-stamp,.hgg-go-fx b,.is-on .hgg-work:not([hidden]),.hgg-launch.hgg-leaving{animation:none!important}}
+@media print{.hgg-launch,.hgg-go-fx{display:none!important}.hgg-work{display:block!important}}
+html.hgg-exo .hgg-back-set{display:none}
+.hgg-launch[hidden],.hgg-launch .lf[hidden]{display:none!important}

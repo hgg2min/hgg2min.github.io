@@ -285,7 +285,7 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
   }
   pane.addEventListener('click', (e) => {
     const d = e.target.closest('.deck');
-    if (d) { deck = d.dataset.f || null; study(); return; }
+    if (d) { deck = d.dataset.f || null; if (window.HGG_GO) HGG_GO(); study(); if (window.HGG_REVEAL) HGG_REVEAL(pane.querySelector('.flash')); return; }
     if (e.target.closest('[data-back]')) { card = null; decks(); return; }
     if (e.target.closest('[data-show]')) { reveal(); return; }
     const b = e.target.closest('[data-b]');

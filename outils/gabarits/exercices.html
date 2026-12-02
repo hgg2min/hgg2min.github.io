@@ -24,6 +24,8 @@ select,.row input{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;bord
 .seg{display:inline-flex;gap:3px;padding:3px;border-radius:10px;background:var(--bg2);border:1px solid var(--line)}
 .seg button{font:600 13.5px Inter,system-ui,sans-serif;border:0;border-radius:8px;padding:7px 12px;background:none;color:var(--ink);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+html.hgg-exo .hgg-back-set{display:none}
+#subject{margin-top:6px}
 .timer{font:700 22px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;margin-left:auto}
 .timer.low{color:#B3372C}
 textarea{width:100%;min-height:260px;font:16px/1.6 Inter,system-ui,sans-serif;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);resize:vertical}
@@ -54,6 +56,9 @@ textarea:focus{outline:none;border-color:var(--ink)}
 .disc{font-size:12.5px;color:var(--sub);margin-top:12px}
 /* défi du jour */
 .dhead{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.hgg-launch .dhead{flex-direction:column;text-align:center}
+.hgg-launch .dhead h2{font-family:"Stardos Stencil",Georgia,serif!important;font-weight:400;text-transform:uppercase;letter-spacing:.05em}
+.hgg-launch .days{justify-content:center}
 .streak{display:flex;gap:16px}
 .streak div{font-size:13px;color:var(--sub)}
 .streak b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:30px;color:var(--ink);line-height:1}
@@ -88,25 +93,29 @@ textarea:focus{outline:none;border-color:var(--ink)}
 </div></div>
 
 <main class="wrap">
-  <section class="pane box" id="p-page-blanche">
-    <div class="row setup"><span class="seg" id="mode"><button type="button" data-m="pb">Sujet complet</button><button type="button" data-m="q">Question courte</button></span><span class="count" id="modehelp"></span></div>
-    <div class="row setup">
-      <label for="ch" hidden>Chapitre</label><select id="ch"></select>
-      <label for="su" hidden>Sujet</label><select id="su" style="max-width:100%;flex:1 1 16em"></select>
-      <button class="btn" type="button" id="rand">🎲 Au hasard</button>
+  <section class="pane" id="p-page-blanche">
+    <div class="hgg-launch">
+      <h2>Page blanche</h2>
+      <p>Choisis ton sujet et ton temps, puis lance-toi : écris tout ce que tu sais.</p>
+      <div class="lf"><span class="lt">Format</span><span class="seg" id="mode"><button type="button" data-m="pb">Sujet complet</button><button type="button" data-m="q">Question courte</button></span></div>
+      <p class="note" id="modehelp"></p>
+      <div class="lg">
+        <div class="lf"><label class="lt" for="ch">Chapitre</label><select id="ch"></select></div>
+        <div class="lf"><label class="lt" for="dur">Chrono</label><select id="dur"><option value="120">2 minutes</option><option value="180" selected>3 minutes</option><option value="300">5 minutes</option><option value="0">Sans chrono</option></select></div>
+      </div>
+      <div class="lf"><label class="lt" for="su">Sujet</label><select id="su"></select></div>
+      <button class="go" type="button" id="go">Commencer</button>
+      <button class="alt" type="button" id="rand">🎲 Ou tire un sujet au hasard</button>
     </div>
-    <div class="subject" id="subject"></div>
-    <div class="row">
-      <label for="dur" hidden>Durée</label>
-      <select id="dur"><option value="120">2 minutes</option><option value="180" selected>3 minutes</option><option value="300">5 minutes</option><option value="0">Sans chrono</option></select>
-      <button class="btn primary" type="button" id="go">Commencer</button>
-      <span class="timer" id="timer"></span>
+    <div class="hgg-work box">
+      <button class="hgg-back-set" type="button" id="back">← Changer de sujet</button>
+      <div class="subject" id="subject" data-reveal></div>
+      <div class="row"><span class="count" id="cnt"></span><span class="timer" id="timer"></span></div>
+      <label for="answer" hidden>Ta réponse</label>
+      <textarea id="answer" placeholder="Écris ici tout ce que tu sais sur le sujet : définition, dates, acteurs, lieux, chiffres, causes et conséquences…"></textarea>
+      <div class="row" style="margin-top:10px"><button class="btn primary" type="button" id="check">Corriger</button><button class="btn" type="button" id="again">Recommencer</button></div>
+      <div id="grade"></div>
     </div>
-    <p class="count" id="cnt"></p>
-    <label for="answer" hidden>Ta réponse</label>
-    <textarea id="answer" placeholder="Écris ici tout ce que tu sais sur le sujet : définition, dates, acteurs, lieux, chiffres, causes et conséquences…"></textarea>
-    <div class="row" style="margin-top:10px"><button class="btn primary" type="button" id="check">Corriger</button><button class="btn" type="button" id="again">Recommencer</button></div>
-    <div id="grade"></div>
   </section>
 
   <section class="pane box" id="p-defi"></section>
@@ -162,27 +171,32 @@ textarea:focus{outline:none;border-color:var(--ink)}
   }
   ch.addEventListener('change', fillSujets);
   su.addEventListener('change', () => pick(DATA.sujets[+su.value]));
+  // au hasard : on lance directement, les titres défilent façon machine à sous avant que le sujet tombe
   document.getElementById('rand').addEventListener('click', () => {
     const list = DATA.sujets.filter((s) => !ch.value || s.f === ch.value);
     pick(list[Math.floor(Math.random() * list.length)]);
-    answer.value = ''; count();
+    const b = document.querySelector('#subject b'), last = b.textContent;
+    HGG_LAUNCH(pbSec, () => { begin(); HGG_SHUFFLE(b, list.map((s) => s.t), last); }, 'Tirage !');
   });
 
   // chronomètre
   const timerEl = document.getElementById('timer');
   function stop() { clearInterval(tick); tick = 0; timerEl.textContent = ''; timerEl.classList.remove('low'); }
   function showTime() { timerEl.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`; timerEl.classList.toggle('low', left <= 20); }
-  document.getElementById('go').addEventListener('click', () => {
+  const pbSec = document.getElementById('p-page-blanche');
+  function begin() {
     stop();
     answer.value = ''; count();
     document.getElementById('grade').innerHTML = '';
-    answer.focus();
-    if (window.HGG_EXO) HGG_EXO.on(() => stop());
+    if (window.HGG_EXO) HGG_EXO.on(() => { stop(); HGG_LAUNCH.back(pbSec); });
+    setTimeout(() => answer.focus({ preventScroll: true }), 350);
     left = +document.getElementById('dur').value;
     if (!left) return;
     showTime();
     tick = setInterval(() => { left--; showTime(); if (left <= 0) { stop(); timerEl.textContent = 'Temps écoulé'; correct(); } }, 1000);
-  });
+  }
+  document.getElementById('go').addEventListener('click', () => { if (sujet) HGG_LAUNCH(pbSec, begin); });
+  document.getElementById('back').addEventListener('click', () => { stop(); if (window.HGG_EXO) HGG_EXO.off(); HGG_LAUNCH.back(pbSec); });
   document.getElementById('again').addEventListener('click', () => { stop(); answer.value = ''; count(); document.getElementById('grade').innerHTML = ''; answer.focus(); });
   const count = () => { const n = norm(answer.value).split(' ').filter(Boolean).length; document.getElementById('cnt').textContent = n ? n + ' mot' + (n > 1 ? 's' : '') : ''; };
   answer.addEventListener('input', count);
@@ -432,8 +446,13 @@ textarea:focus{outline:none;border-color:var(--ink)}
       document.getElementById('replay').addEventListener('click', () => { startDefi.replay = true; startDefi(); });
       return;
     }
-    Q = questions(); idx = 0; score = 0;
-    show();
+    // panneau de lancement centré, puis « C'est parti ! » et la première question tombe
+    pane.innerHTML = `<div class="hgg-launch">${head(hist)}<button class="go" type="button" id="dgo">${startDefi.replay ? 'Rejouer le défi' : 'Commencer le défi'}</button></div>`;
+    document.getElementById('dgo').addEventListener('click', () => {
+      const L = pane.querySelector('.hgg-launch');
+      HGG_GO(); L.classList.add('hgg-leaving');
+      setTimeout(() => { Q = questions(); idx = 0; score = 0; show(); HGG_REVEAL(pane.querySelector('.qcard')); scrollTo(0, 0); }, 260);
+    });
   }
   function show() {
     const hist = load('hgg-defi', {});
@@ -444,7 +463,7 @@ textarea:focus{outline:none;border-color:var(--ink)}
       return;
     }
     const { c, opts } = Q[idx], g = DATA.groups[c.type], f = fiche[c.f];
-    if (window.HGG_EXO) HGG_EXO.on(() => { location.hash = 'page-blanche'; });
+    if (window.HGG_EXO) HGG_EXO.on(() => { startDefi(); });
     pane.innerHTML = (window.HGG_EXO ? '' : head(hist)) + `<div class="qcard"><span class="ty" style="background:${g.c}">${g.t}</span> <span style="font-size:13px;color:var(--sub)">· ${f.n}. ${esc(f.t)} · question ${idx + 1}/10</span>` +
       `<p class="q">${esc(c.q)}</p><div class="opts">${opts.map((o, i) => `<button class="opt" type="button" data-i="${i}">${esc(o)}</button>`).join('')}</div><div class="prog"><i style="width:${idx * 10}%"></i></div></div>`;
   }
