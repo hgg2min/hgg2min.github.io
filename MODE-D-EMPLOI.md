@@ -208,3 +208,16 @@ En haut de la page, le bandeau « Tableau de bord » (avec l'avion) mène à la 
 - la progression dans le programme : articles lus, travaillés et maîtrisés.
 
 L'onglet « Statistiques » des flashcards mène au tableau de bord.
+
+## Roulettes de sélection
+
+Tous les menus déroulants du site (chapitre, thème de khôlle, durée, frise, etc.) sont remplacés par une roulette qui tourne à la molette, au pavé tactile, au doigt ou avec les flèches du clavier.
+- Le choix au centre est pris dès que la roulette s'arrête.
+- Un clic sur une ligne la choisit, et Entrée ou OK ferme la roulette.
+- Le code est dans `outils/assets/roulette.js`. Pour garder un menu classique, il suffit d'ajouter `data-natif` à la balise `<select>`.
+
+## Liste des personnes connectées (administrateur)
+
+Dans le menu ☰, un clic sur « N en ligne maintenant » déplie la liste des comptes connectés aujourd'hui (point vert = en ligne, sinon l'heure de la dernière visite), plus le nombre de visiteurs sans compte.
+Les utilisateurs en sont informés dans la section Compte.
+Il faut republier `firestore.rules` dans la console Firebase pour que les noms soient enregistrés.

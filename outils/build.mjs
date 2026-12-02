@@ -190,7 +190,7 @@ fs.copyFileSync(path.join(ASSETS, 'site.css'), path.join(OUT, 'assets', 'site.cs
 const site = programme.site;
 // Numéro de version de la feuille de style : force les navigateurs à recharger la nouvelle version
 const CSS_V = createHash('sha1').update(asset('site.css')).digest('hex').slice(0, 8);
-const THEME = `<script>\n${asset('theme.js')}</script>\n<script>\n${asset('focus.js')}</script>\n<script>\n${asset('gestes.js')}</script>\n`;
+const THEME = `<script>\n${asset('theme.js')}</script>\n<script>\n${asset('focus.js')}</script>\n<script>\n${asset('gestes.js')}</script>\n<script>\n${asset('roulette.js')}</script>\n`;
 // Menu latéral : plan du site commun à toutes les pages
 const MOD_COLORS = ['#1E7A4C', '#1C5FA8', '#7A4C9C', '#B3372C'];
 const NAV_DATA = {

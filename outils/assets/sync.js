@@ -117,10 +117,13 @@ const PID = (() => {
   } catch (e) { return null; }
 })();
 let lastBeat = 0;
-function beat() {
-  if (!PID || document.visibilityState !== 'visible' || Date.now() - lastBeat < 50000) return;
+// Connecté : on ajoute son nom (visible seulement par l'administrateur, c'est indiqué dans la section Compte).
+function beat(force) {
+  if (!PID || document.visibilityState !== 'visible' || (!force && Date.now() - lastBeat < 50000)) return;
   lastBeat = Date.now();
-  setDoc(doc(db, 'presence', PID), { at: serverTimestamp() }).catch(() => {});
+  const ref_ = doc(db, 'presence', PID);
+  const who = user ? { uid: user.uid, nom: String(user.displayName || pseudo()).slice(0, 40) } : {};
+  setDoc(ref_, { at: serverTimestamp(), ...who }).catch(() => { if (user) setDoc(ref_, { at: serverTimestamp() }).catch(() => {}); });
 }
 beat();
 setInterval(beat, 60000);
@@ -139,11 +142,38 @@ async function countLive() {
   } catch (e) { live = { err: true }; }
   showLive();
 }
+// liste des personnes : en ligne maintenant, puis venues aujourd'hui
+let who = null, whoOpen = false;
+async function loadWho() {
+  const midnight = new Date(); midnight.setHours(0, 0, 0, 0);
+  try {
+    const snap = await getDocs(query(collection(db, 'presence'), where('at', '>', Timestamp.fromMillis(midnight.getTime())), orderBy('at', 'desc'), limit(500)));
+    const now = Date.now(), people = new Map(); let anonOn = 0, anonDay = 0;
+    snap.docs.forEach((d) => {
+      const x = d.data(), t = x.at ? x.at.toMillis() : 0, on = now - t < 150000;
+      if (!x.uid) { anonDay++; if (on) anonOn++; return; }
+      const p = people.get(x.uid);
+      if (!p || p.t < t) people.set(x.uid, { nom: x.nom || 'Sans nom', t, on: on || (p && p.on) });
+      else if (on) p.on = true;
+    });
+    who = { list: [...people.values()].sort((a, b) => (b.on - a.on) || (b.t - a.t)), anonOn, anonDay };
+  } catch (e) { who = { err: e.code || e.message }; }
+  showLive();
+}
 function showLive() {
   const el = box && box.querySelector('.live');
   if (!el) return;
   el.innerHTML = !live ? 'Comptage…' : live.err ? 'Comptage impossible (règles Firestore ?)'
-    : `<i></i><b>${live.now}</b> en ligne maintenant <span>· ${live.today} aujourd'hui</span>`;
+    : `<button type="button" class="whobtn" aria-expanded="${whoOpen}"><i></i><b>${live.now}</b> en ligne maintenant <span>· ${live.today} aujourd'hui</span><em>${whoOpen ? '▴' : '▾'}</em></button>`;
+  const w = box.querySelector('.who');
+  if (!w) return;
+  w.hidden = !whoOpen;
+  if (!whoOpen) return;
+  const hm = (t) => new Date(t).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+  const e = (x) => String(x).replace(/[<>&"]/g, '');
+  w.innerHTML = !who ? 'Chargement…' : who.err ? 'Liste impossible (' + e(who.err) + ') : republie les règles Firestore.'
+    : (who.list.length ? '<ul>' + who.list.map((p) => `<li class="${p.on ? 'on' : ''}"><i></i><span>${e(p.nom)}</span><small>${p.on ? 'en ligne' : 'vu à ' + hm(p.t)}</small></li>`).join('') + '</ul>' : '<p>Aucun compte connecté aujourd\'hui.</p>') +
+      `<p class="anon">+ ${who.anonOn} visiteur${who.anonOn > 1 ? 's' : ''} sans compte en ligne · ${who.anonDay} aujourd'hui</p>`;
 }
 
 onAuthStateChanged(auth, async (u) => {
@@ -154,13 +184,14 @@ onAuthStateChanged(auth, async (u) => {
   render();
   if (!u) return;
   ref = doc(db, 'users', u.uid);
+  beat(true);   // la présence porte maintenant le nom du compte
   diag = 'vérification…'; render();
   getDoc(doc(db, 'admins', u.uid)).then((d) => {
     if (user !== u) return;
     if (!d.exists()) { diag = 'aucun document admins/' + u.uid + ' trouvé'; render(); return; }
     diag = 'administrateur reconnu';
     admin = true; render(); countLive();
-    liveTimer = setInterval(() => { if (document.visibilityState === 'visible') countLive(); }, 30000);
+    liveTimer = setInterval(() => { if (document.visibilityState === 'visible') { countLive(); if (whoOpen) loadWho(); } }, 30000);
   }).catch((e) => { diag = 'lecture refusée (' + (e.code || e.message) + ') : les règles ne sont pas publiées ?'; render(); });
   try {
     const snap = await getDoc(ref);
@@ -179,7 +210,8 @@ function render() {
     ? `<p class="lab">Compte</p><div class="acc"><b>${(user.displayName || user.email || '').replace(/[<>&]/g, '')}</b><span class="st">Synchronisé</span>` +
       `<button type="button" class="out">Se déconnecter</button></div>` +
       (DIAG ? `<p class="diag">UID : <code>${user.uid}</code><br>Compteur : ${diag.replace(/[<>&]/g, '')}</p>` : '') +
-      (admin ? '<p class="live" title="Navigateurs ayant le site ouvert dans les 2 dernières minutes (visible seulement par toi)"></p>' : '')
+      (admin ? '<div class="live" title="Navigateurs ayant le site ouvert dans les 2 dernières minutes (visible seulement par toi)"></div><div class="who" hidden></div>' : '') +
+      '<p class="why">Quand tu es connecté, ton nom apparaît dans la liste des personnes en ligne, visible seulement par l\'administrateur du site.</p>'
     : '<p class="lab">Compte</p><button type="button" class="in">Se connecter avec Google</button>' +
       '<p class="why">Pour retrouver tes cibles « par cœur » et ta progression des flashcards sur tous tes appareils. Données de révision stockées dans Firebase (Google), supprimables sur demande.</p>';
   showLive();
@@ -197,7 +229,15 @@ function mount() {
     '.hgg-account .st{font-size:12.5px;color:#1E7A4C}' +
     '.hgg-account .out{margin-left:auto;border:0;background:none;color:#6B6456;font-size:12.5px;text-decoration:underline;cursor:pointer}' +
     '.hgg-account .diag{margin:4px;font-size:12px;line-height:1.5;word-break:break-all;color:#6B6456}.hgg-account .diag code{user-select:all;font-size:11.5px}' +
-    '.hgg-account .live{display:flex;align-items:center;gap:7px;margin:4px 4px 6px;padding:8px 10px;border-radius:9px;background:rgba(30,122,76,.09);font-size:13.5px}' +
+    '.hgg-account .live{margin:4px 4px 6px;border-radius:9px;background:rgba(30,122,76,.09);font-size:13.5px}' +
+    '.hgg-account .whobtn{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:7px;padding:8px 10px;cursor:pointer;border-radius:9px}' +
+    '.hgg-account .whobtn:hover{background:rgba(30,122,76,.08)}.hgg-account .whobtn em{margin-left:auto;font-style:normal;opacity:.6}' +
+    '.hgg-account .who{margin:0 4px 8px;padding:4px 10px 8px;border-left:2px solid rgba(30,122,76,.35);font-size:13px}' +
+    '.hgg-account .who ul{list-style:none;margin:0;padding:0;max-height:260px;overflow:auto}' +
+    '.hgg-account .who li{display:flex;align-items:center;gap:8px;padding:4px 0}' +
+    '.hgg-account .who li i{width:7px;height:7px;border-radius:50%;background:#B8B2A6;flex:none}.hgg-account .who li.on i{background:#1E9A5C}' +
+    '.hgg-account .who li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+    '.hgg-account .who small,.hgg-account .who .anon{color:#6B6456;font-size:12px}.hgg-account .who .anon{margin:6px 0 0}' +
     '.hgg-account .live i{width:8px;height:8px;border-radius:50%;background:#1E9A5C;box-shadow:0 0 0 3px rgba(30,154,92,.22);flex:none}' +
     '.hgg-account .live b{font-size:15px}.hgg-account .live span{color:#6B6456}' +
     '[data-theme=dark] .hgg-account .live span{color:#A8A297}' +
@@ -217,6 +257,7 @@ function mount() {
       }
     }
     if (e.target.closest('.out')) signOut(auth);
+    if (e.target.closest('.whobtn')) { whoOpen = !whoOpen; showLive(); if (whoOpen) loadWho(); }
   });
   render();
 }
