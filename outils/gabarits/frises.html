@@ -6,7 +6,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Frises — {{TITRE}}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Stardos+Stencil:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <style>
 .tabs{display:flex;gap:4px}
@@ -67,6 +67,20 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
 .th-act .score{font-size:14px}.th-act .score small{color:var(--sub);margin-left:8px}
 .th-act .ok{color:#1E7A4C}.th-act .mid{color:#C2410C}.th-act .ko{color:#C62828}
 .th-lg i{width:22px;height:13px}
+/* style « carte d'état-major » : papier quadrillé, lettres pochoir, icône en filigrane */
+.ft{--paper:#F4EFE1;--grid:rgba(110,95,55,.10);--boxbg:#FBF8EF;position:relative;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;border-color:color-mix(in srgb,var(--ink) 25%,transparent)}
+[data-theme=dark] .ft{--paper:#1D201B;--grid:rgba(190,200,160,.07);--boxbg:#262A24}
+.ft .ftsvg .bgc,.ft .ftsvg .band:not(.edge){fill:var(--boxbg)}
+.ft-title{position:sticky;left:0;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 16px 2px;text-align:center}
+.ft-title h2{margin:0;font:700 clamp(17px,1.9vw,24px)/1.15 "Stardos Stencil",Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--ink)}
+.ft-title small{font:700 13px "Stardos Stencil",Inter,sans-serif;color:var(--sub);letter-spacing:.08em}
+.ft-badge{display:inline-flex;width:38px;height:38px;border-radius:50%;align-items:center;justify-content:center;border:2px solid var(--ink);color:var(--ink);flex:none}
+.ft-badge svg{width:22px;height:22px}
+.ft-wm{position:absolute;right:18px;bottom:6px;width:min(26vw,250px);height:min(26vw,250px);color:var(--ink);opacity:.06;pointer-events:none}
+.ft-wm svg{width:100%;height:100%}
+.ft .box{background:var(--boxbg);box-shadow:3px 3px 0 color-mix(in srgb,var(--ink) 18%,transparent)}
+.ftsvg .yr{font-family:"Stardos Stencil",Inter,sans-serif!important;font-weight:700!important;font-size:17px!important;stroke:var(--paper)!important}
+.ft .box>b{font-family:"Stardos Stencil",Inter,sans-serif;font-size:15px;letter-spacing:.02em}
 /* frise */
 .tl{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;touch-action:pan-y;overscroll-behavior-x:contain;user-select:none;-webkit-user-select:none;cursor:grab}
 .tl .ev.lv2{background:var(--card);border-left-width:3px}
@@ -132,8 +146,8 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
 
 <div class="lhead"><div class="wrap">
   <h1>Frises chronologiques</h1>
-  <p><b>Frises thématiques</b> : les grandes phases d'un sujet, à apprendre puis à reconstituer en glissant les cartes dans les cases. Une frise par chapitre, construite à partir des fiches : commence par <b>l'essentiel</b>, puis ajoute les repères de moins en moins essentiels. Et un <b>créateur</b> pour faire tes propres frises. Clique sur un élément pour ouvrir sa carte.</p>
-  <nav class="tabs"><a href="#themes" data-t="themes">Frises thématiques</a><a href="#cours" data-t="cours">Frises du cours</a><a href="#mes-frises" data-t="mine">Mes frises</a></nav>
+  <p><b>Frises thématiques</b> : les grandes phases d'un sujet, à apprendre puis à reconstituer en glissant les cartes dans les cases. Et <b>Mes frises</b> pour créer les tiennes.</p>
+  <nav class="tabs"><a href="#themes" data-t="themes">Frises thématiques</a><a href="#mes-frises" data-t="mine">Mes frises</a></nav>
 </div></div>
 
 <main class="wrap">
@@ -143,13 +157,6 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
     <div class="legend th-lg" id="th-lg"></div>
     <div class="row th-act" id="th-act"></div>
     <div class="tray" id="tray" hidden></div>
-  </section>
-  <section class="pane" id="p-cours" hidden>
-    <div class="row"><label for="ch" hidden>Chapitre</label><select id="ch"></select><span class="lodlab" id="lodlab">Niveau de détail</span><span class="lod" id="lod" role="group" aria-labelledby="lodlab"></span><span class="zb"><button type="button" data-z="out" aria-label="Dézoomer">−</button><button type="button" data-z="in" aria-label="Zoomer">+</button><button type="button" data-z="fit" aria-label="Tout voir">⟲</button><button type="button" data-z="print">🖨</button></span></div>
-    <div class="tl" id="tl-cours"></div>
-    <p class="gest">Pavé tactile : glisse à deux doigts vers la gauche ou la droite pour te déplacer, pince pour zoomer. Souris : fais glisser la frise, ctrl + molette pour zoomer. Téléphone : glisse et pince.</p>
-    <div class="row more" id="more"></div>
-    <div class="legend" id="lg-cours"></div>
   </section>
   <section class="pane" id="p-mine" hidden>
     <div class="row"><label for="mysel" hidden>Frise</label><select id="mysel"></select><button class="btn" type="button" id="new">+ Nouvelle frise</button><button class="btn" type="button" id="ren">Renommer</button><button class="btn" type="button" id="del">Supprimer</button><span class="zb"><button type="button" data-z="out" aria-label="Dézoomer">−</button><button type="button" data-z="in" aria-label="Zoomer">+</button><button type="button" data-z="fit" aria-label="Tout voir">⟲</button><button type="button" data-z="print">🖨</button></span></div>
@@ -295,33 +302,6 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
   const COLS = DATA.fiches.map((f, i) => PALETTE[i % PALETTE.length]);
   const colOf = (file) => COLS[DATA.fiches.findIndex((f) => f.file === file)] || '#1C5FA8';
   const courseItems = DATA.items.map((x) => ({ ...x, v: dec(x.y, x.m, x.d), v2: x.y2 ? dec(x.y2) + 0.5 : 0, href: x.a ? `cours/${encodeURIComponent(x.f)}#${encodeURIComponent(x.a)}` : '', c: colOf(x.f) }));
-  const ch = document.getElementById('ch');
-  ch.innerHTML = DATA.fiches.map((f) => `<option value="${f.file}">${f.n}. ${esc(f.t)}</option>`).join('') + '<option value="">Tout le programme</option>';
-  const LV = [, "L'essentiel", '+ Repères importants', '+ Compléments'];
-  let lod = 1;
-  try { lod = +localStorage.getItem('hgg-frise-niv') || 1; } catch (e) {}
-  try { const c = localStorage.getItem('hgg-frise-ch'); if (c !== null && [...ch.options].some((o) => o.value === c)) ch.value = c; } catch (e) {}
-  const TC = Timeline(document.getElementById('tl-cours'), {});
-  wireZoom('p-cours', TC);
-  let shown = new Set(), lastCh = null;
-  function showCourse(keepView) {
-    try { localStorage.setItem('hgg-frise-ch', ch.value); localStorage.setItem('hgg-frise-niv', lod); } catch (e) {}
-    const all = courseItems.filter((x) => !ch.value || x.f === ch.value);
-    const n = [0, 1, 2, 3].map((l) => all.filter((x) => x.lv <= l).length);
-    document.getElementById('lod').innerHTML = [1, 2, 3].map((l) => `<button type="button" data-l="${l}" aria-pressed="${l === lod}" title="${l === 1 ? 'Seulement les repères de L\'essentiel du chapitre' : l === 2 ? 'Ajoute les repères importants (ceux de Placer)' : 'Ajoute tous les compléments datés des fiches'}">${LV[l]}<b>${n[l]}</b></button>`).join('');
-    const list = all.filter((x) => x.lv <= lod);
-    // les éléments qui viennent d'être ajoutés apparaissent en douceur
-    if (lastCh === ch.value) list.forEach((x) => { if (!shown.has(x)) x.isNew = true; });
-    shown = new Set(list); lastCh = ch.value;
-    if (keepView) TC.setKeep(list); else TC.set(list);
-    const nxt = [lod + 1, lod + 2].find((l) => l <= 3 && n[l] > n[lod]);   // niveau suivant qui ajoute vraiment quelque chose
-    document.getElementById('more').innerHTML = nxt ? `<button class="btn" type="button" data-more="${nxt}">+ Ajouter ${n[nxt] - n[lod]} élément${n[nxt] - n[lod] > 1 ? 's' : ''} moins essentiel${n[nxt] - n[lod] > 1 ? 's' : ''}</button>` : (lod > 1 ? '<button class="btn" type="button" data-less>Revenir à l\'essentiel</button>' : '');
-    document.getElementById('lg-cours').innerHTML = (ch.value ? [fiche[ch.value]] : DATA.fiches).map((f) => `<span><i style="background:${colOf(f.file)}"></i>${f.n}. ${esc(f.t)}</span>`).join('') + '<span>· barres = périodes, étiquettes = événements</span>';
-    window.HGG_SUB = ch.value ? { t: fiche[ch.value].t, back: () => { ch.value = ''; showCourse(); } } : null; dispatchEvent(new Event('hgg-sub'));
-  }
-  ch.addEventListener('change', () => showCourse());
-  document.getElementById('lod').addEventListener('click', (e) => { const b = e.target.closest('[data-l]'); if (!b) return; lod = +b.dataset.l; showCourse(true); });
-  document.getElementById('more').addEventListener('click', (e) => { const m = e.target.closest('[data-more]'); if (m) lod = +m.dataset.more; else if (e.target.closest('[data-less]')) lod = 1; else return; showCourse(true); });
 
   // ---------- mes frises (créateur) ----------
   let mine = load('hgg-frises', null);
@@ -453,7 +433,8 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
       html += `<div class="box" style="left:${p.left}px;top:${rowTop(p.row)}px;width:${bw}px;height:${bh}px">` +
         (thMode === 'ev' ? date + slotHtml('e' + p.i, 'se') : thMode === 'dt' ? slotHtml('e' + p.i, 'sd') + txt : date + txt) + '</div>';
     }
-    ft.innerHTML = `<div class="ftin" style="width:${W}px;height:${H}px">${html}</div>`;
+    const ico = window.HGG_ICONE ? HGG_ICONE(t.ic || 'globe') : '';
+    ft.innerHTML = `<div class="ft-wm">${ico}</div><div class="ft-title"><span class="ft-badge">${ico}</span><h2>${esc(t.t)}</h2><small>${t.from} – ${t.to}</small></div><div class="ftin" style="width:${W}px;height:${H}px">${html}</div>`;
     document.getElementById('th-lg').innerHTML = Object.values(t.kinds).map((K) => `<span><i style="${K.s === 'hatch' ? `background:repeating-linear-gradient(45deg,${K.c} 0 2px,transparent 2px 6px);border:1.5px solid ${K.c}` : `background:${K.c}`}"></i>${esc(K.t)}</span>`).join('');
     // bac des cartes et boutons de l'entraînement
     tray.hidden = !train;
@@ -542,11 +523,11 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
 
   // ---------- onglets ----------
   function route() {
-    const t = location.hash === '#mes-frises' ? 'mine' : location.hash === '#cours' ? 'cours' : 'themes';
+    const t = location.hash === '#mes-frises' ? 'mine' : 'themes';
     document.querySelectorAll('.tabs a').forEach((a) => a.setAttribute('aria-current', a.dataset.t === t));
-    document.getElementById('p-cours').hidden = t !== 'cours'; document.getElementById('p-mine').hidden = t !== 'mine'; document.getElementById('p-themes').hidden = t !== 'themes';
+    document.getElementById('p-mine').hidden = t !== 'mine'; document.getElementById('p-themes').hidden = t !== 'themes';
     if (t !== 'themes' && thMode !== 'learn') setThMode('learn');
-    if (t === 'cours') showCourse(); else { window.HGG_SUB = null; dispatchEvent(new Event('hgg-sub')); if (t === 'mine') drawMine(); else drawTheme(); }
+    window.HGG_SUB = null; dispatchEvent(new Event('hgg-sub')); if (t === 'mine') drawMine(); else drawTheme();
   }
   addEventListener('hashchange', route);
   route();

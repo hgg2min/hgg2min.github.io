@@ -1,197 +1,2470 @@
 [
-  {
-    "id": "1gm",
-    "t": "Les grandes phases de la Première Guerre mondiale",
-    "ch": 3,
-    "from": 1914,
-    "to": 1920,
-    "kinds": {
-      "mvt": { "t": "Guerre de mouvement", "s": "fill", "c": "#1C6FC4" },
-      "pos": { "t": "Guerre de position", "s": "hatch", "c": "#5B6170" }
-    },
-    "phases": [
-      { "a": [1914, 8], "b": [1914, 11], "t": "Guerre de mouvement", "k": "mvt" },
-      { "a": [1914, 11], "b": [1918, 3], "t": "Guerre de position (tranchées)", "k": "pos" },
-      { "a": [1918, 3], "b": [1918, 11, 11], "t": "Retour du mouvement", "k": "mvt" }
-    ],
-    "events": [
-      { "y": 1914, "m": 6, "d": 28, "t": "Attentat de Sarajevo" },
-      { "y": 1914, "m": 9, "t": "Bataille de la Marne" },
-      { "y": 1916, "m": 2, "d": 21, "t": "Début de la bataille de Verdun" },
-      { "y": 1916, "m": 7, "d": 1, "t": "Offensive de la Somme" },
-      { "y": 1917, "m": 4, "d": 6, "t": "Entrée en guerre des États-Unis" },
-      { "y": 1918, "m": 3, "d": 3, "t": "Traité de Brest-Litovsk (paix Allemagne-Russie)" },
-      { "y": 1918, "m": 11, "d": 11, "t": "Armistice (Rethondes)" },
-      { "y": 1919, "m": 6, "d": 28, "t": "Traité de Versailles" }
-    ]
+ {
+  "id": "av1914",
+  "t": "Vers la Grande Guerre : impérialismes et tensions",
+  "ch": 2,
+  "ic": "drapeau",
+  "from": 1870,
+  "to": 1915,
+  "kinds": {
+   "equi": {
+    "t": "Équilibre européen",
+    "s": "hatch",
+    "c": "#1C6FC4"
+   },
+   "imp": {
+    "t": "Course aux colonies",
+    "s": "fill",
+    "c": "#8A6A00"
+   },
+   "cris": {
+    "t": "Crises et armements",
+    "s": "fill",
+    "c": "#B3372C"
+   }
   },
-  {
-    "id": "e2g",
-    "t": "L'entre-deux-guerres : de la paix à la guerre",
-    "ch": 3,
-    "from": 1919,
-    "to": 1940,
-    "kinds": {
-      "stab": { "t": "Années de stabilisation", "s": "hatch", "c": "#1E7A4C" },
-      "crise": { "t": "Grande Dépression", "s": "fill", "c": "#C2410C" },
-      "tens": { "t": "Montée des tensions", "s": "fill", "c": "#B3372C" }
-    },
-    "phases": [
-      { "a": [1924], "b": [1929, 10], "t": "Stabilisation, esprit de Locarno", "k": "stab" },
-      { "a": [1929, 10], "b": [1933, 1], "t": "Grande Dépression", "k": "crise" },
-      { "a": [1933, 1], "b": [1939, 9], "t": "Montée des tensions", "k": "tens" }
+  "phases": [
+   {
+    "a": [
+     1871
     ],
-    "events": [
-      { "y": 1919, "m": 6, "d": 28, "t": "Traité de Versailles" },
-      { "y": 1922, "m": 10, "t": "Marche sur Rome : Mussolini au pouvoir" },
-      { "y": 1925, "m": 10, "t": "Accords de Locarno" },
-      { "y": 1929, "m": 10, "d": 24, "t": "Krach de Wall Street (« jeudi noir »)" },
-      { "y": 1933, "m": 1, "d": 30, "t": "Hitler chancelier" },
-      { "y": 1936, "m": 7, "t": "Début de la guerre d'Espagne" },
-      { "y": 1938, "m": 9, "d": 30, "t": "Accords de Munich" },
-      { "y": 1939, "m": 8, "d": 23, "t": "Pacte germano-soviétique" },
-      { "y": 1939, "m": 9, "d": 1, "t": "Invasion de la Pologne" }
-    ]
+    "b": [
+     1890
+    ],
+    "t": "Système bismarckien",
+    "k": "equi"
+   },
+   {
+    "a": [
+     1890
+    ],
+    "b": [
+     1904
+    ],
+    "t": "Rivalités coloniales",
+    "k": "imp"
+   },
+   {
+    "a": [
+     1904
+    ],
+    "b": [
+     1914,
+     8
+    ],
+    "t": "Crises et course aux armements",
+    "k": "cris"
+   }
+  ],
+  "events": [
+   {
+    "y": 1871,
+    "t": "Proclamation de l'Empire allemand",
+    "m": 1,
+    "d": 18
+   },
+   {
+    "y": 1882,
+    "t": "Triple Alliance",
+    "m": 5,
+    "d": 20
+   },
+   {
+    "y": 1884,
+    "t": "Conférence de Berlin sur l'Afrique",
+    "m": 11,
+    "d": 15
+   },
+   {
+    "y": 1898,
+    "t": "Crise de Fachoda",
+    "m": 9
+   },
+   {
+    "y": 1904,
+    "t": "Entente cordiale",
+    "m": 4,
+    "d": 8
+   },
+   {
+    "y": 1905,
+    "t": "Première crise marocaine (Tanger)",
+    "m": 3,
+    "d": 31
+   },
+   {
+    "y": 1907,
+    "t": "Accord anglo-russe : Triple Entente",
+    "m": 8,
+    "d": 31
+   },
+   {
+    "y": 1911,
+    "t": "Crise d'Agadir",
+    "m": 7,
+    "d": 1
+   },
+   {
+    "y": 1912,
+    "t": "Guerres balkaniques",
+    "m": 10
+   }
+  ]
+ },
+ {
+  "id": "1gm",
+  "t": "Les grandes phases de la Première Guerre mondiale",
+  "ch": 3,
+  "from": 1914,
+  "to": 1920,
+  "kinds": {
+   "mvt": {
+    "t": "Guerre de mouvement",
+    "s": "fill",
+    "c": "#1C6FC4"
+   },
+   "pos": {
+    "t": "Guerre de position",
+    "s": "hatch",
+    "c": "#5B6170"
+   }
   },
-  {
-    "id": "2gm",
-    "t": "Les grandes phases de la Seconde Guerre mondiale",
-    "ch": 4,
-    "from": 1939,
-    "to": 1946,
-    "kinds": {
-      "axe": { "t": "Victoires de l'Axe", "s": "fill", "c": "#B3372C" },
-      "tour": { "t": "Tournant de la guerre", "s": "hatch", "c": "#5B6170" },
-      "all": { "t": "Victoires des Alliés", "s": "fill", "c": "#1C6FC4" }
-    },
-    "phases": [
-      { "a": [1939, 9], "b": [1942, 11], "t": "L'Axe domine", "k": "axe" },
-      { "a": [1942, 11], "b": [1943, 7], "t": "Le tournant", "k": "tour" },
-      { "a": [1943, 7], "b": [1945, 9, 2], "t": "Reflux de l'Axe", "k": "all" }
+  "phases": [
+   {
+    "a": [
+     1914,
+     8
     ],
-    "events": [
-      { "y": 1939, "m": 9, "d": 1, "t": "Invasion de la Pologne" },
-      { "y": 1940, "m": 6, "d": 22, "t": "Armistice : défaite de la France" },
-      { "y": 1941, "m": 6, "d": 22, "t": "Opération Barbarossa (invasion de l'URSS)" },
-      { "y": 1941, "m": 12, "d": 7, "t": "Pearl Harbor : entrée en guerre des États-Unis" },
-      { "y": 1943, "m": 2, "d": 2, "t": "Capitulation allemande à Stalingrad" },
-      { "y": 1944, "m": 6, "d": 6, "t": "Débarquement en Normandie" },
-      { "y": 1945, "m": 5, "d": 8, "t": "Capitulation de l'Allemagne" },
-      { "y": 1945, "m": 8, "d": 6, "t": "Bombe atomique sur Hiroshima" },
-      { "y": 1945, "m": 9, "d": 2, "t": "Capitulation du Japon" }
-    ]
+    "b": [
+     1914,
+     11
+    ],
+    "t": "Guerre de mouvement",
+    "k": "mvt"
+   },
+   {
+    "a": [
+     1914,
+     11
+    ],
+    "b": [
+     1918,
+     3
+    ],
+    "t": "Guerre de position (tranchées)",
+    "k": "pos"
+   },
+   {
+    "a": [
+     1918,
+     3
+    ],
+    "b": [
+     1918,
+     11,
+     11
+    ],
+    "t": "Retour du mouvement",
+    "k": "mvt"
+   }
+  ],
+  "events": [
+   {
+    "y": 1914,
+    "m": 6,
+    "d": 28,
+    "t": "Attentat de Sarajevo"
+   },
+   {
+    "y": 1914,
+    "m": 9,
+    "t": "Bataille de la Marne"
+   },
+   {
+    "y": 1916,
+    "m": 2,
+    "d": 21,
+    "t": "Début de la bataille de Verdun"
+   },
+   {
+    "y": 1916,
+    "m": 7,
+    "d": 1,
+    "t": "Offensive de la Somme"
+   },
+   {
+    "y": 1917,
+    "m": 4,
+    "d": 6,
+    "t": "Entrée en guerre des États-Unis"
+   },
+   {
+    "y": 1918,
+    "m": 3,
+    "d": 3,
+    "t": "Traité de Brest-Litovsk (paix Allemagne-Russie)"
+   },
+   {
+    "y": 1918,
+    "m": 11,
+    "d": 11,
+    "t": "Armistice (Rethondes)"
+   },
+   {
+    "y": 1919,
+    "m": 6,
+    "d": 28,
+    "t": "Traité de Versailles"
+   }
+  ],
+  "ic": "casque"
+ },
+ {
+  "id": "urss",
+  "t": "La révolution russe et l'URSS de Staline",
+  "ch": 3,
+  "ic": "drapeau",
+  "from": 1917,
+  "to": 1954,
+  "kinds": {
+   "guerre": {
+    "t": "Guerre",
+    "s": "fill",
+    "c": "#B3372C"
+   },
+   "nep": {
+    "t": "NEP",
+    "s": "hatch",
+    "c": "#8A6A00"
+   },
+   "stal": {
+    "t": "Stalinisme",
+    "s": "fill",
+    "c": "#5B6170"
+   }
   },
-  {
-    "id": "paix45",
-    "t": "Construire la paix et le nouvel ordre mondial",
-    "ch": 4,
-    "from": 1941,
-    "to": 1949,
-    "kinds": {
-      "guerre": { "t": "Guerre", "s": "hatch", "c": "#5B6170" },
-      "ordre": { "t": "Mise en place du nouvel ordre", "s": "fill", "c": "#0F7A82" },
-      "rupt": { "t": "Rupture Est-Ouest", "s": "fill", "c": "#B3372C" }
-    },
-    "phases": [
-      { "a": [1941], "b": [1945, 9], "t": "Guerre mondiale", "k": "guerre" },
-      { "a": [1945, 9], "b": [1947, 3], "t": "Nouvel ordre mondial", "k": "ordre" },
-      { "a": [1947, 3], "b": [1949, 12], "t": "Début de la guerre froide", "k": "rupt" }
+  "phases": [
+   {
+    "a": [
+     1917,
+     11
     ],
-    "events": [
-      { "y": 1941, "m": 8, "d": 14, "t": "Charte de l'Atlantique" },
-      { "y": 1944, "m": 7, "t": "Accords de Bretton Woods (FMI, Banque mondiale)" },
-      { "y": 1945, "m": 2, "t": "Conférence de Yalta" },
-      { "y": 1945, "m": 6, "d": 26, "t": "Charte des Nations unies (San Francisco)" },
-      { "y": 1945, "m": 7, "t": "Conférence de Potsdam" },
-      { "y": 1945, "m": 11, "t": "Ouverture du procès de Nuremberg" },
-      { "y": 1947, "m": 3, "d": 12, "t": "Doctrine Truman" },
-      { "y": 1947, "m": 6, "d": 5, "t": "Annonce du plan Marshall" },
-      { "y": 1948, "m": 12, "d": 10, "t": "Déclaration universelle des droits de l'homme" }
-    ]
+    "b": [
+     1921,
+     3
+    ],
+    "t": "Guerre civile",
+    "k": "guerre"
+   },
+   {
+    "a": [
+     1921,
+     3
+    ],
+    "b": [
+     1928
+    ],
+    "t": "NEP",
+    "k": "nep"
+   },
+   {
+    "a": [
+     1928
+    ],
+    "b": [
+     1941,
+     6
+    ],
+    "t": "Plans quinquennaux et terreur",
+    "k": "stal"
+   },
+   {
+    "a": [
+     1941,
+     6
+    ],
+    "b": [
+     1945,
+     5
+    ],
+    "t": "Grande Guerre patriotique",
+    "k": "guerre"
+   },
+   {
+    "a": [
+     1945,
+     5
+    ],
+    "b": [
+     1953,
+     3
+    ],
+    "t": "Apogée du stalinisme",
+    "k": "stal"
+   }
+  ],
+  "events": [
+   {
+    "y": 1917,
+    "t": "Révolution de février : abdication du tsar",
+    "m": 3
+   },
+   {
+    "y": 1917,
+    "t": "Révolution d'octobre : les bolcheviks au pouvoir",
+    "m": 11,
+    "d": 7
+   },
+   {
+    "y": 1918,
+    "t": "Traité de Brest-Litovsk",
+    "m": 3,
+    "d": 3
+   },
+   {
+    "y": 1922,
+    "t": "Création de l'URSS",
+    "m": 12,
+    "d": 30
+   },
+   {
+    "y": 1924,
+    "t": "Mort de Lénine",
+    "m": 1,
+    "d": 21
+   },
+   {
+    "y": 1928,
+    "t": "Premier plan quinquennal",
+    "m": 10
+   },
+   {
+    "y": 1932,
+    "t": "Grande famine en Ukraine"
+   },
+   {
+    "y": 1937,
+    "t": "Grande Terreur"
+   },
+   {
+    "y": 1939,
+    "t": "Pacte germano-soviétique",
+    "m": 8,
+    "d": 23
+   },
+   {
+    "y": 1953,
+    "t": "Mort de Staline",
+    "m": 3,
+    "d": 5
+   }
+  ]
+ },
+ {
+  "id": "e2g",
+  "t": "L'entre-deux-guerres : de la paix à la guerre",
+  "ch": 3,
+  "from": 1919,
+  "to": 1940,
+  "kinds": {
+   "stab": {
+    "t": "Années de stabilisation",
+    "s": "hatch",
+    "c": "#1E7A4C"
+   },
+   "crise": {
+    "t": "Grande Dépression",
+    "s": "fill",
+    "c": "#C2410C"
+   },
+   "tens": {
+    "t": "Montée des tensions",
+    "s": "fill",
+    "c": "#B3372C"
+   }
   },
-  {
-    "id": "gf",
-    "t": "Les grandes phases de la guerre froide",
-    "ch": 5,
-    "from": 1945,
-    "to": 1992,
-    "kinds": {
-      "tens": { "t": "Fortes tensions", "s": "fill", "c": "#B3372C" },
-      "coex": { "t": "Coexistence pacifique", "s": "hatch", "c": "#C2410C" },
-      "det": { "t": "Détente", "s": "fill", "c": "#1E7A4C" },
-      "fin": { "t": "Fin de la guerre froide", "s": "hatch", "c": "#1C6FC4" }
-    },
-    "phases": [
-      { "a": [1947], "b": [1953], "t": "Première guerre froide", "k": "tens" },
-      { "a": [1953], "b": [1962, 11], "t": "Coexistence pacifique et crises", "k": "coex" },
-      { "a": [1962, 11], "b": [1975], "t": "Détente", "k": "det" },
-      { "a": [1975], "b": [1985], "t": "« Guerre fraîche »", "k": "tens" },
-      { "a": [1985], "b": [1991, 12, 26], "t": "Fin de la guerre froide", "k": "fin" }
+  "phases": [
+   {
+    "a": [
+     1924
     ],
-    "events": [
-      { "y": 1947, "m": 3, "d": 12, "t": "Doctrine Truman (endiguement)" },
-      { "y": 1948, "m": 6, "t": "Blocus de Berlin" },
-      { "y": 1950, "m": 6, "t": "Début de la guerre de Corée" },
-      { "y": 1961, "m": 8, "d": 13, "t": "Construction du mur de Berlin" },
-      { "y": 1962, "m": 10, "t": "Crise des missiles de Cuba" },
-      { "y": 1972, "m": 5, "t": "Accords SALT I" },
-      { "y": 1979, "m": 12, "t": "Invasion soviétique de l'Afghanistan" },
-      { "y": 1989, "m": 11, "d": 9, "t": "Chute du mur de Berlin" },
-      { "y": 1991, "m": 12, "d": 26, "t": "Disparition de l'URSS" }
-    ]
+    "b": [
+     1929,
+     10
+    ],
+    "t": "Stabilisation, esprit de Locarno",
+    "k": "stab"
+   },
+   {
+    "a": [
+     1929,
+     10
+    ],
+    "b": [
+     1933,
+     1
+    ],
+    "t": "Grande Dépression",
+    "k": "crise"
+   },
+   {
+    "a": [
+     1933,
+     1
+    ],
+    "b": [
+     1939,
+     9
+    ],
+    "t": "Montée des tensions",
+    "k": "tens"
+   }
+  ],
+  "events": [
+   {
+    "y": 1919,
+    "m": 6,
+    "d": 28,
+    "t": "Traité de Versailles"
+   },
+   {
+    "y": 1922,
+    "m": 10,
+    "t": "Marche sur Rome : Mussolini au pouvoir"
+   },
+   {
+    "y": 1925,
+    "m": 10,
+    "t": "Accords de Locarno"
+   },
+   {
+    "y": 1929,
+    "m": 10,
+    "d": 24,
+    "t": "Krach de Wall Street (« jeudi noir »)"
+   },
+   {
+    "y": 1933,
+    "m": 1,
+    "d": 30,
+    "t": "Hitler chancelier"
+   },
+   {
+    "y": 1936,
+    "m": 7,
+    "t": "Début de la guerre d'Espagne"
+   },
+   {
+    "y": 1938,
+    "m": 9,
+    "d": 30,
+    "t": "Accords de Munich"
+   },
+   {
+    "y": 1939,
+    "m": 8,
+    "d": 23,
+    "t": "Pacte germano-soviétique"
+   },
+   {
+    "y": 1939,
+    "m": 9,
+    "d": 1,
+    "t": "Invasion de la Pologne"
+   }
+  ],
+  "ic": "drapeau"
+ },
+ {
+  "id": "fascismes",
+  "t": "Fascisme italien et nazisme",
+  "ch": 3,
+  "ic": "casque",
+  "from": 1919,
+  "to": 1946,
+  "kinds": {
+   "crise": {
+    "t": "Crise de l'après-guerre",
+    "s": "hatch",
+    "c": "#8A6A00"
+   },
+   "it": {
+    "t": "Italie fasciste",
+    "s": "fill",
+    "c": "#5B6170"
+   },
+   "de": {
+    "t": "Allemagne nazie",
+    "s": "fill",
+    "c": "#B3372C"
+   }
   },
-  {
-    "id": "deco-asie",
-    "t": "La décolonisation en Asie",
-    "ch": 6,
-    "from": 1945,
-    "to": 1958,
-    "kinds": {
-      "guerre": { "t": "Guerre d'indépendance", "s": "fill", "c": "#B3372C" },
-      "nego": { "t": "Indépendances négociées", "s": "hatch", "c": "#1E7A4C" }
-    },
-    "phases": [
-      { "a": [1945, 8], "b": [1949, 12], "t": "Guerre d'indépendance indonésienne", "k": "guerre", "l": 0 },
-      { "a": [1946, 12], "b": [1954, 7], "t": "Guerre d'Indochine", "k": "guerre", "l": 1 },
-      { "a": [1950], "b": [1957, 8], "t": "Indépendances négociées", "k": "nego", "l": 0 }
+  "phases": [
+   {
+    "a": [
+     1919
     ],
-    "events": [
-      { "y": 1945, "m": 9, "d": 2, "t": "Hô Chi Minh proclame l'indépendance du Vietnam" },
-      { "y": 1947, "m": 8, "d": 15, "t": "Indépendance et partition de l'Inde et du Pakistan" },
-      { "y": 1948, "m": 1, "t": "Indépendance de la Birmanie" },
-      { "y": 1949, "m": 12, "d": 27, "t": "Les Pays-Bas reconnaissent l'indépendance de l'Indonésie" },
-      { "y": 1954, "m": 5, "d": 7, "t": "Défaite française à Diên Biên Phu" },
-      { "y": 1954, "m": 7, "t": "Accords de Genève : partition du Vietnam" },
-      { "y": 1955, "m": 4, "t": "Conférence de Bandung" },
-      { "y": 1957, "m": 8, "d": 31, "t": "Indépendance de la Malaisie" }
-    ]
+    "b": [
+     1922,
+     10
+    ],
+    "t": "Crise de l'après-guerre",
+    "k": "crise",
+    "l": 0
+   },
+   {
+    "a": [
+     1922,
+     10
+    ],
+    "b": [
+     1943,
+     7
+    ],
+    "t": "Italie fasciste",
+    "k": "it",
+    "l": 0
+   },
+   {
+    "a": [
+     1933,
+     1
+    ],
+    "b": [
+     1945,
+     5
+    ],
+    "t": "Allemagne nazie",
+    "k": "de",
+    "l": 1
+   }
+  ],
+  "events": [
+   {
+    "y": 1919,
+    "t": "Fondation des Faisceaux de combat",
+    "m": 3,
+    "d": 23
+   },
+   {
+    "y": 1922,
+    "t": "Marche sur Rome",
+    "m": 10,
+    "d": 28
+   },
+   {
+    "y": 1923,
+    "t": "Putsch de la Brasserie (Munich)",
+    "m": 11,
+    "d": 8
+   },
+   {
+    "y": 1925,
+    "t": "Mussolini instaure la dictature",
+    "m": 1,
+    "d": 3
+   },
+   {
+    "y": 1933,
+    "t": "Hitler chancelier",
+    "m": 1,
+    "d": 30
+   },
+   {
+    "y": 1933,
+    "t": "Loi des pleins pouvoirs",
+    "m": 3,
+    "d": 23
+   },
+   {
+    "y": 1935,
+    "t": "Lois de Nuremberg",
+    "m": 9,
+    "d": 15
+   },
+   {
+    "y": 1935,
+    "t": "Invasion de l'Éthiopie",
+    "m": 10,
+    "d": 3
+   },
+   {
+    "y": 1936,
+    "t": "Axe Rome-Berlin",
+    "m": 11,
+    "d": 1
+   },
+   {
+    "y": 1938,
+    "t": "Nuit de cristal",
+    "m": 11,
+    "d": 9
+   }
+  ]
+ },
+ {
+  "id": "crise29",
+  "t": "La crise des années 1930",
+  "ch": 3,
+  "ic": "usine",
+  "from": 1929,
+  "to": 1940,
+  "kinds": {
+   "krach": {
+    "t": "Krach et dépression",
+    "s": "fill",
+    "c": "#B3372C"
+   },
+   "rep": {
+    "t": "Réponses à la crise",
+    "s": "hatch",
+    "c": "#1C6FC4"
+   }
   },
-  {
-    "id": "deco-afrique",
-    "t": "La décolonisation en Afrique",
-    "ch": 6,
-    "from": 1950,
-    "to": 1992,
-    "kinds": {
-      "guerre": { "t": "Guerre d'indépendance", "s": "fill", "c": "#B3372C" },
-      "vague": { "t": "Vague des indépendances", "s": "hatch", "c": "#1E7A4C" }
-    },
-    "phases": [
-      { "a": [1954, 11], "b": [1962, 7], "t": "Guerre d'Algérie", "k": "guerre", "l": 0 },
-      { "a": [1956], "b": [1960, 12], "t": "Vague des indépendances", "k": "vague", "l": 1 },
-      { "a": [1961, 2], "b": [1974, 4], "t": "Guerres coloniales portugaises", "k": "guerre", "l": 1 }
+  "phases": [
+   {
+    "a": [
+     1929,
+     10
     ],
-    "events": [
-      { "y": 1951, "m": 12, "t": "Indépendance de la Libye" },
-      { "y": 1956, "m": 3, "t": "Indépendance du Maroc et de la Tunisie" },
-      { "y": 1957, "m": 3, "d": 6, "t": "Indépendance du Ghana" },
-      { "y": 1958, "m": 10, "t": "La Guinée choisit l'indépendance" },
-      { "y": 1960, "t": "« Année de l'Afrique » : 17 indépendances" },
-      { "y": 1962, "m": 3, "d": 18, "t": "Accords d'Évian" },
-      { "y": 1963, "m": 5, "t": "Création de l'OUA" },
-      { "y": 1975, "t": "Indépendance de l'Angola et du Mozambique" },
-      { "y": 1980, "m": 4, "t": "Indépendance du Zimbabwe" },
-      { "y": 1990, "m": 3, "t": "Indépendance de la Namibie" }
-    ]
-  }
+    "b": [
+     1933,
+     3
+    ],
+    "t": "Krach et dépression",
+    "k": "krach"
+   },
+   {
+    "a": [
+     1933,
+     3
+    ],
+    "b": [
+     1939,
+     9
+    ],
+    "t": "Réponses à la crise",
+    "k": "rep"
+   }
+  ],
+  "events": [
+   {
+    "y": 1929,
+    "t": "Krach de Wall Street (« jeudi noir »)",
+    "m": 10,
+    "d": 24
+   },
+   {
+    "y": 1930,
+    "t": "Tarif Hawley-Smoot (protectionnisme)",
+    "m": 6,
+    "d": 17
+   },
+   {
+    "y": 1931,
+    "t": "Faillite du Kredit-Anstalt (Vienne)",
+    "m": 5,
+    "d": 11
+   },
+   {
+    "y": 1931,
+    "t": "Le Royaume-Uni abandonne l'étalon-or",
+    "m": 9,
+    "d": 21
+   },
+   {
+    "y": 1932,
+    "t": "Conférence d'Ottawa : préférence impériale",
+    "m": 7
+   },
+   {
+    "y": 1933,
+    "t": "Roosevelt lance le New Deal",
+    "m": 3,
+    "d": 4
+   },
+   {
+    "y": 1933,
+    "t": "Échec de la conférence de Londres",
+    "m": 6,
+    "d": 12
+   },
+   {
+    "y": 1936,
+    "t": "Keynes publie la Théorie générale",
+    "m": 2
+   },
+   {
+    "y": 1936,
+    "t": "Front populaire : accords de Matignon",
+    "m": 6,
+    "d": 7
+   }
+  ]
+ },
+ {
+  "id": "shoah",
+  "t": "La Shoah : persécution et extermination des Juifs d'Europe",
+  "ch": 4,
+  "ic": "bougie",
+  "from": 1933,
+  "to": 1946,
+  "kinds": {
+   "excl": {
+    "t": "Exclusion et persécutions",
+    "s": "hatch",
+    "c": "#5B6170"
+   },
+   "ghetto": {
+    "t": "Ghettos",
+    "s": "fill",
+    "c": "#8A6A00"
+   },
+   "ext": {
+    "t": "Extermination",
+    "s": "fill",
+    "c": "#2A2A28"
+   }
+  },
+  "phases": [
+   {
+    "a": [
+     1933,
+     1
+    ],
+    "b": [
+     1939,
+     9
+    ],
+    "t": "Exclusion et persécutions",
+    "k": "excl"
+   },
+   {
+    "a": [
+     1939,
+     9
+    ],
+    "b": [
+     1941,
+     6
+    ],
+    "t": "Ghettos",
+    "k": "ghetto"
+   },
+   {
+    "a": [
+     1941,
+     6
+    ],
+    "b": [
+     1945,
+     5
+    ],
+    "t": "Extermination",
+    "k": "ext"
+   }
+  ],
+  "events": [
+   {
+    "y": 1933,
+    "t": "Boycott des commerces juifs",
+    "m": 4,
+    "d": 1
+   },
+   {
+    "y": 1935,
+    "t": "Lois de Nuremberg",
+    "m": 9,
+    "d": 15
+   },
+   {
+    "y": 1938,
+    "t": "Nuit de cristal",
+    "m": 11,
+    "d": 9
+   },
+   {
+    "y": 1940,
+    "t": "Fermeture du ghetto de Varsovie",
+    "m": 11,
+    "d": 15
+   },
+   {
+    "y": 1941,
+    "t": "Massacres par les Einsatzgruppen",
+    "m": 6
+   },
+   {
+    "y": 1942,
+    "t": "Conférence de Wannsee",
+    "m": 1,
+    "d": 20
+   },
+   {
+    "y": 1942,
+    "t": "Rafle du Vél' d'Hiv",
+    "m": 7,
+    "d": 16
+   },
+   {
+    "y": 1943,
+    "t": "Insurrection du ghetto de Varsovie",
+    "m": 4,
+    "d": 19
+   },
+   {
+    "y": 1945,
+    "t": "Libération d'Auschwitz",
+    "m": 1,
+    "d": 27
+   }
+  ]
+ },
+ {
+  "id": "pacifique",
+  "t": "La guerre en Asie et dans le Pacifique",
+  "ch": 4,
+  "ic": "avion",
+  "from": 1937,
+  "to": 1946,
+  "kinds": {
+   "chine": {
+    "t": "Guerre sino-japonaise",
+    "s": "hatch",
+    "c": "#8A6A00"
+   },
+   "jap": {
+    "t": "Expansion japonaise",
+    "s": "fill",
+    "c": "#B3372C"
+   },
+   "us": {
+    "t": "Reconquête alliée",
+    "s": "fill",
+    "c": "#1C6FC4"
+   }
+  },
+  "phases": [
+   {
+    "a": [
+     1937,
+     7
+    ],
+    "b": [
+     1945,
+     8
+    ],
+    "t": "Guerre sino-japonaise",
+    "k": "chine",
+    "l": 0
+   },
+   {
+    "a": [
+     1941,
+     12
+    ],
+    "b": [
+     1942,
+     6
+    ],
+    "t": "Expansion japonaise",
+    "k": "jap",
+    "l": 1
+   },
+   {
+    "a": [
+     1942,
+     6
+    ],
+    "b": [
+     1945,
+     9,
+     2
+    ],
+    "t": "Reconquête américaine",
+    "k": "us",
+    "l": 1
+   }
+  ],
+  "events": [
+   {
+    "y": 1937,
+    "t": "Incident du pont Marco-Polo",
+    "m": 7,
+    "d": 7
+   },
+   {
+    "y": 1937,
+    "t": "Massacre de Nankin",
+    "m": 12,
+    "d": 13
+   },
+   {
+    "y": 1941,
+    "t": "Pearl Harbor",
+    "m": 12,
+    "d": 7
+   },
+   {
+    "y": 1942,
+    "t": "Chute de Singapour",
+    "m": 2,
+    "d": 15
+   },
+   {
+    "y": 1942,
+    "t": "Bataille de Midway",
+    "m": 6,
+    "d": 4
+   },
+   {
+    "y": 1942,
+    "t": "Débarquement à Guadalcanal",
+    "m": 8,
+    "d": 7
+   },
+   {
+    "y": 1944,
+    "t": "Bataille du golfe de Leyte",
+    "m": 10,
+    "d": 23
+   },
+   {
+    "y": 1945,
+    "t": "Bataille d'Okinawa",
+    "m": 4,
+    "d": 1
+   },
+   {
+    "y": 1945,
+    "t": "Bombe atomique sur Hiroshima",
+    "m": 8,
+    "d": 6
+   },
+   {
+    "y": 1945,
+    "t": "Capitulation du Japon",
+    "m": 9,
+    "d": 2
+   }
+  ]
+ },
+ {
+  "id": "2gm",
+  "t": "Les grandes phases de la Seconde Guerre mondiale",
+  "ch": 4,
+  "from": 1939,
+  "to": 1946,
+  "kinds": {
+   "axe": {
+    "t": "Victoires de l'Axe",
+    "s": "fill",
+    "c": "#B3372C"
+   },
+   "tour": {
+    "t": "Tournant de la guerre",
+    "s": "hatch",
+    "c": "#5B6170"
+   },
+   "all": {
+    "t": "Victoires des Alliés",
+    "s": "fill",
+    "c": "#1C6FC4"
+   }
+  },
+  "phases": [
+   {
+    "a": [
+     1939,
+     9
+    ],
+    "b": [
+     1942,
+     11
+    ],
+    "t": "L'Axe domine",
+    "k": "axe"
+   },
+   {
+    "a": [
+     1942,
+     11
+    ],
+    "b": [
+     1943,
+     7
+    ],
+    "t": "Le tournant",
+    "k": "tour"
+   },
+   {
+    "a": [
+     1943,
+     7
+    ],
+    "b": [
+     1945,
+     9,
+     2
+    ],
+    "t": "Reflux de l'Axe",
+    "k": "all"
+   }
+  ],
+  "events": [
+   {
+    "y": 1939,
+    "m": 9,
+    "d": 1,
+    "t": "Invasion de la Pologne"
+   },
+   {
+    "y": 1940,
+    "m": 6,
+    "d": 22,
+    "t": "Armistice : défaite de la France"
+   },
+   {
+    "y": 1941,
+    "m": 6,
+    "d": 22,
+    "t": "Opération Barbarossa (invasion de l'URSS)"
+   },
+   {
+    "y": 1941,
+    "m": 12,
+    "d": 7,
+    "t": "Pearl Harbor : entrée en guerre des États-Unis"
+   },
+   {
+    "y": 1943,
+    "m": 2,
+    "d": 2,
+    "t": "Capitulation allemande à Stalingrad"
+   },
+   {
+    "y": 1944,
+    "m": 6,
+    "d": 6,
+    "t": "Débarquement en Normandie"
+   },
+   {
+    "y": 1945,
+    "m": 5,
+    "d": 8,
+    "t": "Capitulation de l'Allemagne"
+   },
+   {
+    "y": 1945,
+    "m": 8,
+    "d": 6,
+    "t": "Bombe atomique sur Hiroshima"
+   },
+   {
+    "y": 1945,
+    "m": 9,
+    "d": 2,
+    "t": "Capitulation du Japon"
+   }
+  ],
+  "ic": "char"
+ },
+ {
+  "id": "paix45",
+  "t": "Construire la paix et le nouvel ordre mondial",
+  "ch": 4,
+  "from": 1941,
+  "to": 1949,
+  "kinds": {
+   "guerre": {
+    "t": "Guerre",
+    "s": "hatch",
+    "c": "#5B6170"
+   },
+   "ordre": {
+    "t": "Mise en place du nouvel ordre",
+    "s": "fill",
+    "c": "#0F7A82"
+   },
+   "rupt": {
+    "t": "Rupture Est-Ouest",
+    "s": "fill",
+    "c": "#B3372C"
+   }
+  },
+  "phases": [
+   {
+    "a": [
+     1941
+    ],
+    "b": [
+     1945,
+     9
+    ],
+    "t": "Guerre mondiale",
+    "k": "guerre"
+   },
+   {
+    "a": [
+     1945,
+     9
+    ],
+    "b": [
+     1947,
+     3
+    ],
+    "t": "Nouvel ordre mondial",
+    "k": "ordre"
+   },
+   {
+    "a": [
+     1947,
+     3
+    ],
+    "b": [
+     1949,
+     12
+    ],
+    "t": "Début de la guerre froide",
+    "k": "rupt"
+   }
+  ],
+  "events": [
+   {
+    "y": 1941,
+    "m": 8,
+    "d": 14,
+    "t": "Charte de l'Atlantique"
+   },
+   {
+    "y": 1944,
+    "m": 7,
+    "t": "Accords de Bretton Woods (FMI, Banque mondiale)"
+   },
+   {
+    "y": 1945,
+    "m": 2,
+    "t": "Conférence de Yalta"
+   },
+   {
+    "y": 1945,
+    "m": 6,
+    "d": 26,
+    "t": "Charte des Nations unies (San Francisco)"
+   },
+   {
+    "y": 1945,
+    "m": 7,
+    "t": "Conférence de Potsdam"
+   },
+   {
+    "y": 1945,
+    "m": 11,
+    "t": "Ouverture du procès de Nuremberg"
+   },
+   {
+    "y": 1947,
+    "m": 3,
+    "d": 12,
+    "t": "Doctrine Truman"
+   },
+   {
+    "y": 1947,
+    "m": 6,
+    "d": 5,
+    "t": "Annonce du plan Marshall"
+   },
+   {
+    "y": 1948,
+    "m": 12,
+    "d": 10,
+    "t": "Déclaration universelle des droits de l'homme"
+   }
+  ],
+  "ic": "colombe"
+ },
+ {
+  "id": "chine",
+  "t": "La Chine : de l'empire à l'ouverture",
+  "ch": 5,
+  "ic": "drapeau",
+  "from": 1911,
+  "to": 1990,
+  "kinds": {
+   "rep": {
+    "t": "République de Chine",
+    "s": "hatch",
+    "c": "#1C6FC4"
+   },
+   "mao": {
+    "t": "Chine de Mao",
+    "s": "fill",
+    "c": "#B3372C"
+   },
+   "deng": {
+    "t": "Réformes de Deng",
+    "s": "fill",
+    "c": "#8A6A00"
+   }
+  },
+  "phases": [
+   {
+    "a": [
+     1912
+    ],
+    "b": [
+     1949,
+     10
+    ],
+    "t": "République de Chine",
+    "k": "rep"
+   },
+   {
+    "a": [
+     1949,
+     10
+    ],
+    "b": [
+     1976,
+     9
+    ],
+    "t": "Chine de Mao",
+    "k": "mao"
+   },
+   {
+    "a": [
+     1978,
+     12
+    ],
+    "b": [
+     1990
+    ],
+    "t": "Réformes de Deng Xiaoping",
+    "k": "deng"
+   }
+  ],
+  "events": [
+   {
+    "y": 1911,
+    "t": "Révolution : fin de l'empire",
+    "m": 10,
+    "d": 10
+   },
+   {
+    "y": 1921,
+    "t": "Fondation du Parti communiste chinois",
+    "m": 7
+   },
+   {
+    "y": 1934,
+    "t": "Longue Marche",
+    "m": 10
+   },
+   {
+    "y": 1949,
+    "t": "Mao proclame la République populaire",
+    "m": 10,
+    "d": 1
+   },
+   {
+    "y": 1958,
+    "t": "Grand Bond en avant"
+   },
+   {
+    "y": 1966,
+    "t": "Révolution culturelle",
+    "m": 5,
+    "d": 16
+   },
+   {
+    "y": 1972,
+    "t": "Nixon à Pékin",
+    "m": 2
+   },
+   {
+    "y": 1976,
+    "t": "Mort de Mao",
+    "m": 9,
+    "d": 9
+   },
+   {
+    "y": 1978,
+    "t": "Deng lance les réformes",
+    "m": 12
+   },
+   {
+    "y": 1989,
+    "t": "Répression de Tian'anmen",
+    "m": 6,
+    "d": 4
+   }
+  ]
+ },
+ {
+  "id": "gf",
+  "t": "Les grandes phases de la guerre froide",
+  "ch": 5,
+  "from": 1945,
+  "to": 1992,
+  "kinds": {
+   "tens": {
+    "t": "Fortes tensions",
+    "s": "fill",
+    "c": "#B3372C"
+   },
+   "coex": {
+    "t": "Coexistence pacifique",
+    "s": "hatch",
+    "c": "#C2410C"
+   },
+   "det": {
+    "t": "Détente",
+    "s": "fill",
+    "c": "#1E7A4C"
+   },
+   "fin": {
+    "t": "Fin de la guerre froide",
+    "s": "hatch",
+    "c": "#1C6FC4"
+   }
+  },
+  "phases": [
+   {
+    "a": [
+     1947
+    ],
+    "b": [
+     1953
+    ],
+    "t": "Première guerre froide",
+    "k": "tens"
+   },
+   {
+    "a": [
+     1953
+    ],
+    "b": [
+     1962,
+     11
+    ],
+    "t": "Coexistence pacifique et crises",
+    "k": "coex"
+   },
+   {
+    "a": [
+     1962,
+     11
+    ],
+    "b": [
+     1975
+    ],
+    "t": "Détente",
+    "k": "det"
+   },
+   {
+    "a": [
+     1975
+    ],
+    "b": [
+     1985
+    ],
+    "t": "« Guerre fraîche »",
+    "k": "tens"
+   },
+   {
+    "a": [
+     1985
+    ],
+    "b": [
+     1991,
+     12,
+     26
+    ],
+    "t": "Fin de la guerre froide",
+    "k": "fin"
+   }
+  ],
+  "events": [
+   {
+    "y": 1947,
+    "m": 3,
+    "d": 12,
+    "t": "Doctrine Truman (endiguement)"
+   },
+   {
+    "y": 1948,
+    "m": 6,
+    "t": "Blocus de Berlin"
+   },
+   {
+    "y": 1950,
+    "m": 6,
+    "t": "Début de la guerre de Corée"
+   },
+   {
+    "y": 1961,
+    "m": 8,
+    "d": 13,
+    "t": "Construction du mur de Berlin"
+   },
+   {
+    "y": 1962,
+    "m": 10,
+    "t": "Crise des missiles de Cuba"
+   },
+   {
+    "y": 1972,
+    "m": 5,
+    "t": "Accords SALT I"
+   },
+   {
+    "y": 1979,
+    "m": 12,
+    "t": "Invasion soviétique de l'Afghanistan"
+   },
+   {
+    "y": 1989,
+    "m": 11,
+    "d": 9,
+    "t": "Chute du mur de Berlin"
+   },
+   {
+    "y": 1991,
+    "m": 12,
+    "d": 26,
+    "t": "Disparition de l'URSS"
+   }
+  ],
+  "ic": "mur"
+ },
+ {
+  "id": "berlin",
+  "t": "Berlin, ville symbole de la guerre froide",
+  "ch": 5,
+  "ic": "mur",
+  "from": 1945,
+  "to": 1991,
+  "kinds": {
+   "occ": {
+    "t": "Occupation à quatre",
+    "s": "hatch",
+    "c": "#5B6170"
+   },
+   "deux": {
+    "t": "Deux Allemagnes",
+    "s": "fill",
+    "c": "#1C6FC4"
+   },
+   "mur": {
+    "t": "Le Mur",
+    "s": "fill",
+    "c": "#B3372C"
+   },
+   "reu": {
+    "t": "Réunification",
+    "s": "fill",
+    "c": "#1E7A4C"
+   }
+  },
+  "phases": [
+   {
+    "a": [
+     1945,
+     5
+    ],
+    "b": [
+     1949,
+     5
+    ],
+    "t": "Occupation à quatre",
+    "k": "occ"
+   },
+   {
+    "a": [
+     1949,
+     5
+    ],
+    "b": [
+     1961,
+     8
+    ],
+    "t": "Deux Allemagnes",
+    "k": "deux"
+   },
+   {
+    "a": [
+     1961,
+     8
+    ],
+    "b": [
+     1989,
+     11
+    ],
+    "t": "Le Mur",
+    "k": "mur"
+   },
+   {
+    "a": [
+     1989,
+     11
+    ],
+    "b": [
+     1990,
+     10
+    ],
+    "t": "Réunification",
+    "k": "reu"
+   }
+  ],
+  "events": [
+   {
+    "y": 1945,
+    "t": "Conférence de Potsdam",
+    "m": 7
+   },
+   {
+    "y": 1948,
+    "t": "Début du blocus de Berlin",
+    "m": 6,
+    "d": 24
+   },
+   {
+    "y": 1949,
+    "t": "Naissance de la RFA",
+    "m": 5,
+    "d": 23
+   },
+   {
+    "y": 1949,
+    "t": "Naissance de la RDA",
+    "m": 10,
+    "d": 7
+   },
+   {
+    "y": 1953,
+    "t": "Insurrection ouvrière à Berlin-Est",
+    "m": 6,
+    "d": 17
+   },
+   {
+    "y": 1961,
+    "t": "Construction du Mur",
+    "m": 8,
+    "d": 13
+   },
+   {
+    "y": 1963,
+    "t": "Kennedy : « Ich bin ein Berliner »",
+    "m": 6,
+    "d": 26
+   },
+   {
+    "y": 1987,
+    "t": "Reagan : « Tear down this wall »",
+    "m": 6,
+    "d": 12
+   },
+   {
+    "y": 1989,
+    "t": "Chute du Mur",
+    "m": 11,
+    "d": 9
+   },
+   {
+    "y": 1990,
+    "t": "Réunification de l'Allemagne",
+    "m": 10,
+    "d": 3
+   }
+  ]
+ },
+ {
+  "id": "europe",
+  "t": "La construction européenne",
+  "ch": 5,
+  "ic": "etoile",
+  "from": 1947,
+  "to": 1993,
+  "kinds": {
+   "ceca": {
+    "t": "Europe du charbon et de l'acier",
+    "s": "hatch",
+    "c": "#5B6170"
+   },
+   "cee": {
+    "t": "Communautés européennes",
+    "s": "fill",
+    "c": "#1C6FC4"
+   },
+   "ue": {
+    "t": "Vers l'Union européenne",
+    "s": "fill",
+    "c": "#8A6A00"
+   }
+  },
+  "phases": [
+   {
+    "a": [
+     1951,
+     4
+    ],
+    "b": [
+     1957,
+     3
+    ],
+    "t": "CECA",
+    "k": "ceca"
+   },
+   {
+    "a": [
+     1957,
+     3
+    ],
+    "b": [
+     1986,
+     2
+    ],
+    "t": "Communautés européennes",
+    "k": "cee"
+   },
+   {
+    "a": [
+     1986,
+     2
+    ],
+    "b": [
+     1992,
+     2
+    ],
+    "t": "Vers l'Union",
+    "k": "ue"
+   }
+  ],
+  "events": [
+   {
+    "y": 1948,
+    "t": "Création de l'OECE (plan Marshall)",
+    "m": 4,
+    "d": 16
+   },
+   {
+    "y": 1949,
+    "t": "Conseil de l'Europe",
+    "m": 5,
+    "d": 5
+   },
+   {
+    "y": 1950,
+    "t": "Déclaration Schuman",
+    "m": 5,
+    "d": 9
+   },
+   {
+    "y": 1951,
+    "t": "Traité de Paris : la CECA",
+    "m": 4,
+    "d": 18
+   },
+   {
+    "y": 1954,
+    "t": "Échec de la CED",
+    "m": 8,
+    "d": 30
+   },
+   {
+    "y": 1957,
+    "t": "Traités de Rome : la CEE",
+    "m": 3,
+    "d": 25
+   },
+   {
+    "y": 1963,
+    "t": "Traité de l'Élysée",
+    "m": 1,
+    "d": 22
+   },
+   {
+    "y": 1973,
+    "t": "Premier élargissement (Royaume-Uni)",
+    "m": 1,
+    "d": 1
+   },
+   {
+    "y": 1986,
+    "t": "Acte unique européen",
+    "m": 2
+   },
+   {
+    "y": 1992,
+    "t": "Traité de Maastricht",
+    "m": 2,
+    "d": 7
+   }
+  ]
+ },
+ {
+  "id": "israel",
+  "t": "Le conflit israélo-arabe",
+  "ch": 5,
+  "ic": "globe",
+  "from": 1947,
+  "to": 1994,
+  "kinds": {
+   "guerre": {
+    "t": "Guerres israélo-arabes",
+    "s": "fill",
+    "c": "#B3372C"
+   },
+   "paix": {
+    "t": "Négociations de paix",
+    "s": "fill",
+    "c": "#1E7A4C"
+   },
+   "inti": {
+    "t": "Intifada",
+    "s": "hatch",
+    "c": "#8A6A00"
+   }
+  },
+  "phases": [
+   {
+    "a": [
+     1948,
+     5
+    ],
+    "b": [
+     1973,
+     10
+    ],
+    "t": "Guerres israélo-arabes",
+    "k": "guerre"
+   },
+   {
+    "a": [
+     1977,
+     11
+    ],
+    "b": [
+     1979,
+     3
+    ],
+    "t": "Paix égypto-israélienne",
+    "k": "paix"
+   },
+   {
+    "a": [
+     1987,
+     12
+    ],
+    "b": [
+     1993,
+     9
+    ],
+    "t": "Première intifada",
+    "k": "inti"
+   }
+  ],
+  "events": [
+   {
+    "y": 1947,
+    "t": "Plan de partage de l'ONU",
+    "m": 11,
+    "d": 29
+   },
+   {
+    "y": 1948,
+    "t": "Proclamation de l'État d'Israël",
+    "m": 5,
+    "d": 14
+   },
+   {
+    "y": 1956,
+    "t": "Crise de Suez",
+    "m": 10
+   },
+   {
+    "y": 1964,
+    "t": "Création de l'OLP",
+    "m": 5,
+    "d": 28
+   },
+   {
+    "y": 1967,
+    "t": "Guerre des Six Jours",
+    "m": 6,
+    "d": 5
+   },
+   {
+    "y": 1973,
+    "t": "Guerre du Kippour",
+    "m": 10,
+    "d": 6
+   },
+   {
+    "y": 1978,
+    "t": "Accords de Camp David",
+    "m": 9,
+    "d": 17
+   },
+   {
+    "y": 1982,
+    "t": "Intervention israélienne au Liban",
+    "m": 6
+   },
+   {
+    "y": 1987,
+    "t": "Première intifada",
+    "m": 12
+   },
+   {
+    "y": 1993,
+    "t": "Accords d'Oslo",
+    "m": 9,
+    "d": 13
+   }
+  ]
+ },
+ {
+  "id": "finGF",
+  "t": "La fin de la guerre froide",
+  "ch": 5,
+  "ic": "mur",
+  "from": 1985,
+  "to": 1992,
+  "kinds": {
+   "per": {
+    "t": "Perestroïka et glasnost",
+    "s": "fill",
+    "c": "#1C6FC4"
+   },
+   "eff": {
+    "t": "Effondrement du bloc soviétique",
+    "s": "hatch",
+    "c": "#B3372C"
+   }
+  },
+  "phases": [
+   {
+    "a": [
+     1985,
+     3
+    ],
+    "b": [
+     1989,
+     6
+    ],
+    "t": "Perestroïka et glasnost",
+    "k": "per"
+   },
+   {
+    "a": [
+     1989,
+     6
+    ],
+    "b": [
+     1991,
+     12,
+     26
+    ],
+    "t": "Effondrement du bloc",
+    "k": "eff"
+   }
+  ],
+  "events": [
+   {
+    "y": 1985,
+    "t": "Gorbatchev au pouvoir",
+    "m": 3,
+    "d": 11
+   },
+   {
+    "y": 1986,
+    "t": "Catastrophe de Tchernobyl",
+    "m": 4,
+    "d": 26
+   },
+   {
+    "y": 1987,
+    "t": "Traité FNI",
+    "m": 12,
+    "d": 8
+   },
+   {
+    "y": 1989,
+    "t": "Retrait soviétique d'Afghanistan",
+    "m": 2,
+    "d": 15
+   },
+   {
+    "y": 1989,
+    "t": "Élections libres en Pologne",
+    "m": 6,
+    "d": 4
+   },
+   {
+    "y": 1989,
+    "t": "Chute du mur de Berlin",
+    "m": 11,
+    "d": 9
+   },
+   {
+    "y": 1989,
+    "t": "Sommet de Malte",
+    "m": 12,
+    "d": 2
+   },
+   {
+    "y": 1990,
+    "t": "Réunification de l'Allemagne",
+    "m": 10,
+    "d": 3
+   },
+   {
+    "y": 1991,
+    "t": "Putsch de Moscou",
+    "m": 8,
+    "d": 19
+   },
+   {
+    "y": 1991,
+    "t": "Disparition de l'URSS",
+    "m": 12,
+    "d": 26
+   }
+  ]
+ },
+ {
+  "id": "deco-asie",
+  "t": "La décolonisation en Asie",
+  "ch": 6,
+  "from": 1945,
+  "to": 1958,
+  "kinds": {
+   "guerre": {
+    "t": "Guerre d'indépendance",
+    "s": "fill",
+    "c": "#B3372C"
+   },
+   "nego": {
+    "t": "Indépendances négociées",
+    "s": "hatch",
+    "c": "#1E7A4C"
+   }
+  },
+  "phases": [
+   {
+    "a": [
+     1945,
+     8
+    ],
+    "b": [
+     1949,
+     12
+    ],
+    "t": "Guerre d'indépendance indonésienne",
+    "k": "guerre",
+    "l": 0
+   },
+   {
+    "a": [
+     1946,
+     12
+    ],
+    "b": [
+     1954,
+     7
+    ],
+    "t": "Guerre d'Indochine",
+    "k": "guerre",
+    "l": 1
+   },
+   {
+    "a": [
+     1950
+    ],
+    "b": [
+     1957,
+     8
+    ],
+    "t": "Indépendances négociées",
+    "k": "nego",
+    "l": 0
+   }
+  ],
+  "events": [
+   {
+    "y": 1945,
+    "m": 9,
+    "d": 2,
+    "t": "Hô Chi Minh proclame l'indépendance du Vietnam"
+   },
+   {
+    "y": 1947,
+    "m": 8,
+    "d": 15,
+    "t": "Indépendance et partition de l'Inde et du Pakistan"
+   },
+   {
+    "y": 1948,
+    "m": 1,
+    "t": "Indépendance de la Birmanie"
+   },
+   {
+    "y": 1949,
+    "m": 12,
+    "d": 27,
+    "t": "Les Pays-Bas reconnaissent l'indépendance de l'Indonésie"
+   },
+   {
+    "y": 1954,
+    "m": 5,
+    "d": 7,
+    "t": "Défaite française à Diên Biên Phu"
+   },
+   {
+    "y": 1954,
+    "m": 7,
+    "t": "Accords de Genève : partition du Vietnam"
+   },
+   {
+    "y": 1955,
+    "m": 4,
+    "t": "Conférence de Bandung"
+   },
+   {
+    "y": 1957,
+    "m": 8,
+    "d": 31,
+    "t": "Indépendance de la Malaisie"
+   }
+  ],
+  "ic": "chaine"
+ },
+ {
+  "id": "vietnam",
+  "t": "Les guerres d'Indochine et du Vietnam",
+  "ch": 6,
+  "ic": "casque",
+  "from": 1945,
+  "to": 1976,
+  "kinds": {
+   "ind": {
+    "t": "Guerre d'Indochine",
+    "s": "fill",
+    "c": "#B3372C"
+   },
+   "vn": {
+    "t": "Guerre du Vietnam",
+    "s": "fill",
+    "c": "#1C6FC4"
+   },
+   "us": {
+    "t": "Engagement massif américain",
+    "s": "hatch",
+    "c": "#5B6170"
+   }
+  },
+  "phases": [
+   {
+    "a": [
+     1946,
+     12
+    ],
+    "b": [
+     1954,
+     7
+    ],
+    "t": "Guerre d'Indochine",
+    "k": "ind",
+    "l": 0
+   },
+   {
+    "a": [
+     1955,
+     11
+    ],
+    "b": [
+     1975,
+     4
+    ],
+    "t": "Guerre du Vietnam",
+    "k": "vn",
+    "l": 0
+   },
+   {
+    "a": [
+     1965,
+     3
+    ],
+    "b": [
+     1973,
+     3
+    ],
+    "t": "Engagement américain",
+    "k": "us",
+    "l": 1
+   }
+  ],
+  "events": [
+   {
+    "y": 1945,
+    "t": "Hô Chi Minh proclame l'indépendance",
+    "m": 9,
+    "d": 2
+   },
+   {
+    "y": 1946,
+    "t": "Bombardement de Haiphong",
+    "m": 11,
+    "d": 23
+   },
+   {
+    "y": 1954,
+    "t": "Diên Biên Phu",
+    "m": 5,
+    "d": 7
+   },
+   {
+    "y": 1954,
+    "t": "Accords de Genève",
+    "m": 7,
+    "d": 21
+   },
+   {
+    "y": 1964,
+    "t": "Incident du golfe du Tonkin",
+    "m": 8
+   },
+   {
+    "y": 1968,
+    "t": "Offensive du Têt",
+    "m": 1,
+    "d": 30
+   },
+   {
+    "y": 1973,
+    "t": "Accords de Paris",
+    "m": 1,
+    "d": 27
+   },
+   {
+    "y": 1975,
+    "t": "Chute de Saïgon",
+    "m": 4,
+    "d": 30
+   }
+  ]
+ },
+ {
+  "id": "deco-afrique",
+  "t": "La décolonisation en Afrique",
+  "ch": 6,
+  "from": 1950,
+  "to": 1992,
+  "kinds": {
+   "guerre": {
+    "t": "Guerre d'indépendance",
+    "s": "fill",
+    "c": "#B3372C"
+   },
+   "vague": {
+    "t": "Vague des indépendances",
+    "s": "hatch",
+    "c": "#1E7A4C"
+   }
+  },
+  "phases": [
+   {
+    "a": [
+     1954,
+     11
+    ],
+    "b": [
+     1962,
+     7
+    ],
+    "t": "Guerre d'Algérie",
+    "k": "guerre",
+    "l": 0
+   },
+   {
+    "a": [
+     1956
+    ],
+    "b": [
+     1960,
+     12
+    ],
+    "t": "Vague des indépendances",
+    "k": "vague",
+    "l": 1
+   },
+   {
+    "a": [
+     1961,
+     2
+    ],
+    "b": [
+     1974,
+     4
+    ],
+    "t": "Guerres coloniales portugaises",
+    "k": "guerre",
+    "l": 1
+   }
+  ],
+  "events": [
+   {
+    "y": 1951,
+    "m": 12,
+    "t": "Indépendance de la Libye"
+   },
+   {
+    "y": 1956,
+    "m": 3,
+    "t": "Indépendance du Maroc et de la Tunisie"
+   },
+   {
+    "y": 1957,
+    "m": 3,
+    "d": 6,
+    "t": "Indépendance du Ghana"
+   },
+   {
+    "y": 1958,
+    "m": 10,
+    "t": "La Guinée choisit l'indépendance"
+   },
+   {
+    "y": 1960,
+    "t": "« Année de l'Afrique » : 17 indépendances"
+   },
+   {
+    "y": 1962,
+    "m": 3,
+    "d": 18,
+    "t": "Accords d'Évian"
+   },
+   {
+    "y": 1963,
+    "m": 5,
+    "t": "Création de l'OUA"
+   },
+   {
+    "y": 1975,
+    "t": "Indépendance de l'Angola et du Mozambique"
+   },
+   {
+    "y": 1980,
+    "m": 4,
+    "t": "Indépendance du Zimbabwe"
+   },
+   {
+    "y": 1990,
+    "m": 3,
+    "t": "Indépendance de la Namibie"
+   }
+  ],
+  "ic": "chaine"
+ },
+ {
+  "id": "algerie",
+  "t": "La guerre d'Algérie",
+  "ch": 6,
+  "ic": "chaine",
+  "from": 1954,
+  "to": 1963,
+  "kinds": {
+   "iv": {
+    "t": "IVe République dans la guerre",
+    "s": "fill",
+    "c": "#B3372C"
+   },
+   "dg": {
+    "t": "De Gaulle : vers l'indépendance",
+    "s": "hatch",
+    "c": "#1C6FC4"
+   }
+  },
+  "phases": [
+   {
+    "a": [
+     1954,
+     11
+    ],
+    "b": [
+     1958,
+     6
+    ],
+    "t": "IVe République dans la guerre",
+    "k": "iv"
+   },
+   {
+    "a": [
+     1958,
+     6
+    ],
+    "b": [
+     1962,
+     7,
+     5
+    ],
+    "t": "Vers l'indépendance",
+    "k": "dg"
+   }
+  ],
+  "events": [
+   {
+    "y": 1954,
+    "t": "« Toussaint rouge » : début de la guerre",
+    "m": 11,
+    "d": 1
+   },
+   {
+    "y": 1955,
+    "t": "Massacres du Constantinois",
+    "m": 8,
+    "d": 20
+   },
+   {
+    "y": 1956,
+    "t": "Vote des pouvoirs spéciaux",
+    "m": 3,
+    "d": 12
+   },
+   {
+    "y": 1957,
+    "t": "Bataille d'Alger",
+    "m": 1
+   },
+   {
+    "y": 1958,
+    "t": "Crise du 13 mai à Alger",
+    "m": 5,
+    "d": 13
+   },
+   {
+    "y": 1959,
+    "t": "De Gaulle propose l'autodétermination",
+    "m": 9,
+    "d": 16
+   },
+   {
+    "y": 1961,
+    "t": "Putsch des généraux",
+    "m": 4,
+    "d": 21
+   },
+   {
+    "y": 1961,
+    "t": "Massacre du 17 octobre à Paris",
+    "m": 10,
+    "d": 17
+   },
+   {
+    "y": 1962,
+    "t": "Accords d'Évian",
+    "m": 3,
+    "d": 18
+   },
+   {
+    "y": 1962,
+    "t": "Indépendance de l'Algérie",
+    "m": 7,
+    "d": 5
+   }
+  ]
+ },
+ {
+  "id": "tiers",
+  "t": "Le Tiers-monde et le non-alignement",
+  "ch": 6,
+  "ic": "globe",
+  "from": 1955,
+  "to": 1975,
+  "kinds": {
+   "aff": {
+    "t": "Affirmation du Tiers-monde",
+    "s": "hatch",
+    "c": "#8A6A00"
+   },
+   "na": {
+    "t": "Non-alignement et revendications",
+    "s": "fill",
+    "c": "#1E7A4C"
+   }
+  },
+  "phases": [
+   {
+    "a": [
+     1955,
+     4
+    ],
+    "b": [
+     1961,
+     9
+    ],
+    "t": "Affirmation du Tiers-monde",
+    "k": "aff"
+   },
+   {
+    "a": [
+     1961,
+     9
+    ],
+    "b": [
+     1974,
+     5
+    ],
+    "t": "Non-alignés et nouvel ordre",
+    "k": "na"
+   }
+  ],
+  "events": [
+   {
+    "y": 1955,
+    "t": "Conférence de Bandung",
+    "m": 4
+   },
+   {
+    "y": 1956,
+    "t": "Nasser nationalise le canal de Suez",
+    "m": 7,
+    "d": 26
+   },
+   {
+    "y": 1960,
+    "t": "Résolution 1514 de l'ONU sur la décolonisation",
+    "m": 12,
+    "d": 14
+   },
+   {
+    "y": 1961,
+    "t": "Conférence de Belgrade : non-alignés",
+    "m": 9
+   },
+   {
+    "y": 1964,
+    "t": "CNUCED et groupe des 77",
+    "m": 6,
+    "d": 15
+   },
+   {
+    "y": 1966,
+    "t": "Conférence tricontinentale (La Havane)",
+    "m": 1
+   },
+   {
+    "y": 1973,
+    "t": "Premier choc pétrolier",
+    "m": 10
+   },
+   {
+    "y": 1974,
+    "t": "Appel à un nouvel ordre économique international",
+    "m": 5,
+    "d": 1
+   }
+  ]
+ }
 ]
