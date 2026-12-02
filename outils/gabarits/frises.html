@@ -81,6 +81,14 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
 .ft .box{background:var(--boxbg);box-shadow:3px 3px 0 color-mix(in srgb,var(--ink) 18%,transparent)}
 .ftsvg .yr{font-family:"Stardos Stencil",Inter,sans-serif!important;font-weight:700!important;font-size:17px!important;stroke:var(--paper)!important}
 .ft .box>b{font-family:"Stardos Stencil",Inter,sans-serif;font-size:15px;letter-spacing:.02em}
+/* drapeaux et deux camps */
+.ft .flag{width:24px;height:16px;flex:none;border-radius:2px;vertical-align:-3px;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.ft .phl>span .flag{margin-right:6px;width:20px;height:13px}
+.ft .box .bf{position:absolute;top:-9px;right:-9px;width:30px;height:20px;transform:rotate(4deg)}
+.ft .box.hasf{overflow:visible}
+.ftsvg .zn{fill:#1C6FC4;fill-opacity:.055}.ftsvg .zs{fill:#C2410C;fill-opacity:.06}
+.ft .side{position:absolute;left:14px;font:700 12px "Stardos Stencil",Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:4px;color:#fff;z-index:1}
+.ft .side.n{background:#1C4F8F}.ft .side.s{background:#9A3A0C}
 /* frise */
 .tl{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;touch-action:pan-y;overscroll-behavior-x:contain;user-select:none;-webkit-user-select:none;cursor:grab}
 .tl .ev.lv2{background:var(--card);border-left-width:3px}
@@ -397,18 +405,21 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
     const evs = t.events.map((e, i) => ({ e, i, v: dec(e.y, e.m || 0, e.d || 0) })).sort((a, b) => a.v - b.v);
     for (const p of evs) {
       const want = Math.max(4, Math.min(W - bw - 4, X(p.v) - bw / 2));
-      let row = order.find((r) => (last[r] ?? -1e9) + 12 <= want);
-      if (!row) row = order.reduce((a, b) => ((last[a] ?? -1e9) <= (last[b] ?? -1e9) ? a : b));
+      // frise en deux camps : le premier camp (nord) au-dessus de l'axe, le second (sud) au-dessous
+      const rows = t.split ? (p.e.s === 's' ? ['b0', 'b1', 'b2', 'b3'] : ['a0', 'a1', 'a2', 'a3']) : order;
+      let row = rows.find((r) => (last[r] ?? -1e9) + 12 <= want);
+      if (!row) row = rows.reduce((a, b) => ((last[a] ?? -1e9) <= (last[b] ?? -1e9) ? a : b));
       p.row = row; p.left = Math.min(W - bw - 4, Math.max(want, (last[row] ?? -1e9) + 12)); last[row] = p.left + bw;
     }
     const na = Math.max(1, ...evs.filter((p) => p.row[0] === 'a').map((p) => +p.row[1] + 1)), nb = Math.max(0, ...evs.filter((p) => p.row[0] === 'b').map((p) => +p.row[1] + 1));
-    const bt = 10 + na * (bh + gapY) + 6, bb = bt + lanes * LH, lab = bb + 30, H = lab + 10 + nb * (bh + gapY) + 4;
-    const rowTop = (r) => r[0] === 'a' ? 10 + (na - 1 - +r[1]) * (bh + gapY) : lab + 16 + +r[1] * (bh + gapY);
+    const bt = 10 + na * (bh + gapY) + 6 + (t.split ? 18 : 0), bb = bt + lanes * LH, lab = bb + 30, H = lab + 10 + (t.split ? 22 : 0) + nb * (bh + gapY) + 4;
+    const rowTop = (r) => r[0] === 'a' ? 10 + (na - 1 - +r[1]) * (bh + gapY) : lab + 16 + (t.split ? 22 : 0) + +r[1] * (bh + gapY);
     // graduations : une case par année si la frise est courte, sinon tous les 2, 5 ou 10 ans
     const span = t.to - t.from, step = [1, 2, 5, 10].find((s) => (x1 - x0) / (span / s) >= 70) || 10;
     let svg = `<svg class="ftsvg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs>` +
       `<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>` +
       Object.entries(t.kinds).map(([k, K]) => `<pattern id="h-${k}" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" class="bgc"/><line x1="0" y1="0" x2="0" y2="9" stroke="${K.c}" stroke-width="2.2"/></pattern>`).join('') + '</defs>';
+    if (t.split) svg += `<rect class="zn" x="0" y="0" width="${W}" height="${bt}"/><rect class="zs" x="0" y="${bb}" width="${W}" height="${H - bb}"/>`;
     svg += `<path class="band" d="M${x0} ${bt}H${x1}L${tip} ${(bt + bb) / 2}L${x1} ${bb}H${x0}Z"/>`;
     const ph = t.phases.map((p, i) => { const a = X(dv(p.a)), b = X(dv(p.b)), K = t.kinds[p.k]; return { p, i, a, b, K, y: bt + (p.l || 0) * LH }; });
     for (const q of ph) svg += `<rect x="${q.a}" y="${q.y}" width="${Math.max(2, q.b - q.a)}" height="${LH}" fill="${q.K.s === 'hatch' ? `url(#h-${q.p.k})` : q.K.c}"/>`;
@@ -426,14 +437,15 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
     for (const q of ph) {
       const w = q.b - q.a, dark = q.K.s !== 'hatch';
       html += `<div class="phl${dark ? ' dark' : ''}${w < Math.min(160, q.p.t.length * 7.2 + 20) && thMode !== 'ev' ? ' vert' : ''}" style="left:${q.a}px;top:${q.y}px;width:${w}px;height:${LH}px">` +
-        (thMode === 'ev' ? slotHtml('p' + q.i, 'sp') : `<span title="${esc(q.p.t)}">${esc(q.p.t)}</span>`) + '</div>';
+        (thMode === 'ev' ? slotHtml('p' + q.i, 'sp') : `<span title="${esc(q.p.t)}">${q.p.f && window.HGG_DRAPEAU ? HGG_DRAPEAU(q.p.f) : ''}${esc(q.p.t)}</span>`) + '</div>';
     }
     for (const p of evs) {
       const date = `<b>${esc(dlabel(p.e))}</b>`, txt = `<span>${esc(p.e.t)}</span>`;
-      html += `<div class="box" style="left:${p.left}px;top:${rowTop(p.row)}px;width:${bw}px;height:${bh}px">` +
+      html += `<div class="box${p.e.f ? ' hasf' : ''}" style="left:${p.left}px;top:${rowTop(p.row)}px;width:${bw}px;height:${bh}px${p.e.f && window.HGG_DRAPEAU ? '' : ''}">` + (p.e.f && window.HGG_DRAPEAU ? HGG_DRAPEAU(p.e.f, 'flag bf') : '') +
         (thMode === 'ev' ? date + slotHtml('e' + p.i, 'se') : thMode === 'dt' ? slotHtml('e' + p.i, 'sd') + txt : date + txt) + '</div>';
     }
     const ico = window.HGG_ICONE ? HGG_ICONE(t.ic || 'globe') : '';
+    if (t.split) html += `<div class="side n" style="top:${bt - 22}px">▲ ${esc(t.split[0])}</div><div class="side s" style="top:${lab + 6}px">▼ ${esc(t.split[1])}</div>`;
     ft.innerHTML = `<div class="ft-wm">${ico}</div><div class="ft-title"><span class="ft-badge">${ico}</span><h2>${esc(t.t)}</h2><small>${t.from} – ${t.to}</small></div><div class="ftin" style="width:${W}px;height:${H}px">${html}</div>`;
     document.getElementById('th-lg').innerHTML = Object.values(t.kinds).map((K) => `<span><i style="${K.s === 'hatch' ? `background:repeating-linear-gradient(45deg,${K.c} 0 2px,transparent 2px 6px);border:1.5px solid ${K.c}` : `background:${K.c}`}"></i>${esc(K.t)}</span>`).join('');
     // bac des cartes et boutons de l'entraînement

@@ -24,3 +24,46 @@
     return '<svg class="' + (cls || 'ico') + '" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="' + (I[n] || I.globe) + '"/></svg>';
   };
 })();
+// Drapeaux simplifiés (30 × 20) pour les frises : un coup d'œil suffit pour savoir qui agit.
+(function () {
+  var st = function (cs, vert) { var n = cs.length; return cs.map(function (c, i) { return vert ? '<rect x="' + (30 / n * i) + '" width="' + (30 / n + .2) + '" height="20" fill="' + c + '"/>' : '<rect y="' + (20 / n * i) + '" width="30" height="' + (20 / n + .2) + '" fill="' + c + '"/>'; }).join(''); };
+  var star = function (cx, cy, r, c) { var p = []; for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .42 : r; p.push((cx + rr * Math.cos(a)).toFixed(2) + ',' + (cy + rr * Math.sin(a)).toFixed(2)); } return '<polygon points="' + p.join(' ') + '" fill="' + c + '"/>'; };
+  var F = {
+    fr: st(['#0055A4', '#fff', '#EF4135'], 1),
+    us: st(['#B22234', '#fff', '#B22234', '#fff', '#B22234', '#fff', '#B22234']) + '<rect width="13" height="11" fill="#3C3B6E"/>' + star(4, 3.5, 1.6, '#fff') + star(9, 3.5, 1.6, '#fff') + star(6.5, 7.5, 1.6, '#fff'),
+    gb: '<rect width="30" height="20" fill="#012169"/><path d="M0 0l30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0l30 20M30 0L0 20" stroke="#C8102E" stroke-width="1.4"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="6"/><path d="M15 0v20M0 10h30" stroke="#C8102E" stroke-width="3.4"/>',
+    urss: '<rect width="30" height="20" fill="#CC0000"/>' + star(6, 4.5, 2.2, '#FFD700') + '<path d="M4 12.5l4 4M8 12.5l-3 3.5" stroke="#FFD700" stroke-width="1.2"/>',
+    ru: st(['#fff', '#0039A6', '#D52B1E']),
+    de1: st(['#111', '#fff', '#DD0000']),
+    de: st(['#111', '#DD0000', '#FFCE00']),
+    rda: st(['#111', '#DD0000', '#FFCE00']) + '<circle cx="15" cy="10" r="3.2" fill="#7AB648" stroke="#FFCE00" stroke-width=".8"/>',
+    at: st(['#ED2939', '#fff', '#ED2939']),
+    it: st(['#009246', '#fff', '#CE2B37'], 1),
+    es: st(['#C60B1E', '#FFC400', '#6C3B8B']),
+    jp: '<rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#BC002D"/>',
+    cn: '<rect width="30" height="20" fill="#DE2910"/>' + star(6, 6, 3.2, '#FFDE00') + star(11.5, 2.8, 1, '#FFDE00') + star(13, 6, 1, '#FFDE00') + star(11.5, 9.2, 1, '#FFDE00'),
+    roc: '<rect width="30" height="20" fill="#FE0000"/><rect width="15" height="10" fill="#000095"/><circle cx="7.5" cy="5" r="2.6" fill="#fff"/>',
+    vn: '<rect width="30" height="20" fill="#DA251D"/>' + star(15, 10.5, 5.5, '#FFFF00'),
+    kp: st(['#024FA2', '#ED1C27', '#ED1C27', '#ED1C27', '#024FA2']) + '<circle cx="10" cy="10" r="3.6" fill="#fff"/>' + star(10, 10.3, 3.1, '#ED1C27'),
+    dz: st(['#006233', '#fff'], 1) + '<circle cx="15" cy="10" r="5" fill="#D21034"/><circle cx="16.6" cy="10" r="4.1" fill="#fff"/><rect x="15" width="0" height="0"/>' + star(17.6, 10, 2.2, '#D21034'),
+    il: '<rect width="30" height="20" fill="#fff"/><rect y="2" width="30" height="2.6" fill="#0038B8"/><rect y="15.4" width="30" height="2.6" fill="#0038B8"/><path d="M15 6.2l3.3 5.7h-6.6zM15 13.8l-3.3-5.7h6.6z" fill="none" stroke="#0038B8" stroke-width=".9"/>',
+    arab: st(['#111', '#fff', '#007A3D']) + '<path d="M0 0l11 10L0 20z" fill="#CE1126"/>',
+    eg: st(['#CE1126', '#fff', '#111']) + '<circle cx="15" cy="10" r="1.6" fill="#C09300"/>',
+    onu: '<rect width="30" height="20" fill="#5B92E5"/><circle cx="15" cy="10" r="5.5" fill="none" stroke="#fff" stroke-width="1.2"/><path d="M15 4.5v11M9.5 10h11" stroke="#fff" stroke-width=".8"/>',
+    eu: '<rect width="30" height="20" fill="#003399"/>' + (function () { var h = ''; for (var i = 0; i < 12; i++) { var a = i * Math.PI / 6; h += star(15 + 6 * Math.cos(a), 10 + 6 * Math.sin(a), 1, '#FFCC00'); } return h; })(),
+    in: st(['#FF9933', '#fff', '#138808']) + '<circle cx="15" cy="10" r="2.4" fill="none" stroke="#000080" stroke-width=".8"/>',
+    id: st(['#CE1126', '#fff']),
+    mm: st(['#FECB00', '#34B233', '#EA2839']) + star(15, 10.8, 5.5, '#fff'),
+    my: st(['#CC0001', '#fff', '#CC0001', '#fff', '#CC0001', '#fff', '#CC0001']) + '<rect width="15" height="11.5" fill="#010066"/><circle cx="6.5" cy="5.8" r="3.6" fill="#FC0"/><circle cx="7.6" cy="5.8" r="3" fill="#010066"/>' + star(11.3, 5.8, 1.8, '#FC0'),
+    nl: st(['#AE1C28', '#fff', '#21468B']),
+    pl: st(['#fff', '#DC143C']),
+    pt: '<rect width="12" height="20" fill="#006600"/><rect x="12" width="18" height="20" fill="#FF0000"/><circle cx="12" cy="10" r="3.4" fill="#FFCC00"/>',
+    ma: '<rect width="30" height="20" fill="#C1272D"/>' + '<polygon points="15,5 16.3,9 20.5,9 17.1,11.4 18.4,15.4 15,13 11.6,15.4 12.9,11.4 9.5,9 13.7,9" fill="none" stroke="#006233" stroke-width=".9"/>',
+    gh: st(['#CE1126', '#FCD116', '#006B3F']) + star(15, 10.3, 3.2, '#111'),
+    afr: st(['#078930', '#FCDD09', '#DA121A']),
+    cu: st(['#002A8F', '#fff', '#002A8F', '#fff', '#002A8F']) + '<path d="M0 0l13 10L0 20z" fill="#CF142B"/>' + star(4.5, 10, 2.4, '#fff'),
+    yu: st(['#003893', '#fff', '#DE0000']) + star(15, 10, 3.6, '#DE0000'),
+  };
+  window.HGG_DRAPEAUX = F;
+  window.HGG_DRAPEAU = function (c, cls) { return F[c] ? '<svg class="' + (cls || 'flag') + '" viewBox="0 0 30 20" aria-hidden="true"><g>' + F[c] + '</g><rect width="30" height="20" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1"/></svg>' : ''; };
+})();

@@ -112,17 +112,28 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
 .mine{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--bg2);font-size:14.5px}
 .linkbtn{border:0;background:none;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}
 @media(max-width:800px){.boards{grid-template-columns:minmax(0,1fr)}}
-.art-veil{position:fixed;inset:0;z-index:10010;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(20,20,19,.45);-webkit-backdrop-filter:blur(9px) saturate(.8);backdrop-filter:blur(9px) saturate(.8);animation:artIn .25s ease}
-.art{width:min(560px,100%);max-height:calc(100vh - 36px);overflow:auto;border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.35);padding:22px 24px 20px;animation:artUp .3s ease}
-.art small{display:block;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#0F7A82}
-.art h2{font-size:clamp(21px,3vw,26px);margin:4px 0 12px}
-.art ul{margin:0 0 14px;padding-left:20px;font-size:15.5px;line-height:1.55}
-.art li{margin:4px 0}
-.art .date{color:#B3372C;font-weight:600}.art .person{color:#1E7A4C;font-weight:600}.art .place{color:#C23B82;font-weight:600}.art .chiffre{color:#9C7A1E;font-weight:600}.art .term{font-weight:700}
+.art-veil{position:fixed;inset:0;z-index:10010;display:flex;align-items:flex-start;justify-content:center;padding:clamp(18px,7vh,80px) 18px 18px;background:rgba(20,20,19,.5);-webkit-backdrop-filter:blur(10px) saturate(.8);backdrop-filter:blur(10px) saturate(.8);animation:artIn .25s ease}
+/* carte « pour retenir » : grande, haut dans l'écran, avec une image (Wikipédia) pour mieux mémoriser */
+.art{width:min(860px,100%);max-height:calc(100vh - 36px);overflow:auto;border-radius:22px;background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.4);animation:artUp .45s cubic-bezier(.2,.9,.25,1.15);display:grid;grid-template-columns:minmax(0,1fr)}
+.art.has-img{grid-template-columns:minmax(0,1fr) minmax(0,300px)}
+.art .txt{padding:26px 30px 22px;min-width:0}
+.art figure{margin:0;position:relative;min-height:220px;background:#1C1C1A;overflow:hidden}
+.art figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:artImg 1.2s ease both}
+.art figure figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 8px;font-size:11px;color:rgba(255,255,255,.85);background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.art figure figcaption a{color:inherit}
+.art small{display:block;font-size:12.5px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:#0F7A82}
+.art h2{font-family:"Stardos Stencil","Source Serif 4",Georgia,serif;text-transform:uppercase;letter-spacing:.03em;font-size:clamp(26px,3.6vw,38px);line-height:1.08;margin:6px 0 16px}
+.art ul{margin:0 0 18px;padding-left:22px;font-size:17.5px;line-height:1.55}
+.art li{margin:6px 0}
+.art li:first-child{font-size:19px;font-weight:600}
+.art .date{color:#B3372C;font-weight:700}.art .person{color:#1E7A4C;font-weight:700}.art .place{color:#C23B82;font-weight:700}.art .chiffre{color:#9C7A1E;font-weight:700}.art .term{font-weight:700}
 .art .go{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .art .go a{font-size:14px;font-weight:600}
-.art .ok-btn{min-width:9em}
-@keyframes artIn{from{opacity:0}}@keyframes artUp{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.art .ok-btn{min-width:10em;font-size:16px;padding:11px 18px}
+@media(max-width:700px){.art.has-img{grid-template-columns:minmax(0,1fr)}.art figure{min-height:170px;order:-1}}
+@keyframes artImg{from{transform:scale(1.12);filter:saturate(.3)}}
+@keyframes artIn{from{opacity:0}}@keyframes artUp{from{opacity:0;transform:translateY(40px) scale(.92)}}
+@media (prefers-reduced-motion:reduce){.art,.art figure img,.art-veil{animation:none}}
 @media (hover:none){.keys{display:none}}
 @media(max-width:600px){.frise{height:140px}.frise .lab{font-size:10.5px}}
 </style>
@@ -296,9 +307,19 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
   function showArticle(art) {
     const v = document.createElement('div');
     v.className = 'art-veil';
-    v.innerHTML = `<div class="art" role="dialog" aria-modal="true" aria-label="${esc(art.t)}"><small>Pour retenir · ${esc(fiche[art.f] ? fiche[art.f].n + '. ' + fiche[art.f].t : '')}</small><h2>${esc(art.t)}</h2>` +
+    v.innerHTML = `<div class="art" role="dialog" aria-modal="true" aria-label="${esc(art.t)}"><div class="txt"><small>Pour retenir · ${esc(fiche[art.f] ? fiche[art.f].n + '. ' + fiche[art.f].t : '')}</small><h2>${esc(art.t)}</h2>` +
       `<ul>${art.l.map((li) => `<li>${li}</li>`).join('')}</ul>` +
-      `<div class="go"><a href="cours/${encodeURIComponent(art.f)}#${encodeURIComponent(art.a)}">Lire la carte dans la fiche →</a><button class="btn primary ok-btn" type="button">Compris</button></div></div>`;
+      `<div class="go"><a href="cours/${encodeURIComponent(art.f)}#${encodeURIComponent(art.a)}">Lire la carte dans la fiche →</a><button class="btn primary ok-btn" type="button">Compris</button></div></div></div>`;
+    // une image aide à retenir : on prend celle de l'article Wikipédia le plus proche (si elle existe)
+    const term = art.t.replace(/\s*\(.*?\)\s*/g, ' ').replace(/[«»"]/g, '').trim();
+    fetch('https://fr.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=1&prop=pageimages|info&inprop=url&piprop=thumbnail&pithumbsize=640&gsrsearch=' + encodeURIComponent(term))
+      .then((r) => r.json()).then((j) => {
+        const pg = j.query && Object.values(j.query.pages)[0];
+        if (!pg || !pg.thumbnail || !v.isConnected) return;
+        const box = v.querySelector('.art');
+        box.classList.add('has-img');
+        box.insertAdjacentHTML('beforeend', `<figure><img src="${esc(pg.thumbnail.source)}" alt="${esc(pg.title)}"><figcaption>Image : <a href="${esc(pg.fullurl)}" target="_blank" rel="noopener">${esc(pg.title)}</a> (Wikipédia)</figcaption></figure>`);
+      }).catch(() => {});
     const close = () => { v.remove(); removeEventListener('keydown', key, true); };
     const key = (e) => { if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); close(); } };
     v.addEventListener('click', (e) => { if (e.target === v || e.target.closest('.ok-btn')) close(); });
