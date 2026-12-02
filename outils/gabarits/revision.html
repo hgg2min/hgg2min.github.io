@@ -130,7 +130,7 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
 <div class="lhead"><div class="wrap">
   <h1><span>◎</span> Flashcards</h1>
   <p>Uniquement ce qui s'apprend par cœur et se restitue mot pour mot en devoir : <b>citations, définitions, auteurs & œuvres, dates et chiffres</b> de <a href="essentiel.html">l'essentiel</a> de chaque chapitre. Les notions, acteurs et lieux sont à comprendre : ils restent sur la page L'essentiel. Répétition espacée comme dans Anki : une carte réussie revient de plus en plus tard, une carte ratée revient tout de suite.</p>
-  <nav class="tabs"><a href="#" data-t="cards">Réviser</a><a href="#stats" data-t="stats">Statistiques</a></nav>
+  <nav class="tabs"><a href="#" data-t="cards">Réviser</a><a href="progression.html" data-t="stats">Statistiques ↗</a></nav>
 
 </div></div>
 
@@ -431,6 +431,7 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
   sp.addEventListener('pointerleave', () => { tip.hidden = true; });
 
   function route() {
+    if (location.hash === '#stats') { location.replace('progression.html'); return; }   // les statistiques sont dans le tableau de bord
     const t = location.hash === '#stats' ? 'stats' : 'cards';
     document.querySelectorAll('.tabs a').forEach((a) => a.setAttribute('aria-current', a.dataset.t === t));
     pane.hidden = t !== 'cards'; sp.hidden = t !== 'stats';

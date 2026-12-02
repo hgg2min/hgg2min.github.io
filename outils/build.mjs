@@ -202,14 +202,15 @@ const NAV_DATA = {
   ],
   // pages rangées dans « Outils de révision » (menu ☰ et page de choix)
   revision: [
-    { href: 'essentiel.html', t: "L'essentiel", i: 'star' },
+    { href: 'progression.html', t: 'Tableau de bord', i: 'chart' },
     { href: 'revision.html', t: 'Flashcards', i: 'target' },
-    { href: 'exercices.html', t: 'Exercices (page blanche, défi du jour)', i: 'pen' },
-    { href: 'placer.html', t: 'Placer (frise et carte)', i: 'globe' },
-    { href: 'frises.html', t: 'Frises chronologiques', i: 'timeline' },
+    { href: 'exercices.html#defi', t: 'Défi du jour', i: 'cal' },
+    { href: 'exercices.html#page-blanche', t: 'Page blanche', i: 'pen' },
     { href: 'kholles.html', t: 'Khôlles & annales', i: 'mic' },
-    { href: 'progression.html', t: 'Ma progression', i: 'chart' },
+    { href: 'frises.html', t: 'Frises chronologiques', i: 'timeline' },
+    { href: 'placer.html', t: 'Placer (frise et carte)', i: 'globe' },
     { href: 'carte-mentale.html', t: 'Cartes mentales', i: 'map' },
+    { href: 'essentiel.html', t: "L'essentiel", i: 'star' },
   ],
   outils: [{ href: 'verification.html', t: 'Vérification des fiches', i: 'check' }],
 };

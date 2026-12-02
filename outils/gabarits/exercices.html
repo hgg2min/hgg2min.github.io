@@ -83,9 +83,8 @@ textarea:focus{outline:none;border-color:var(--ink)}
 </header>
 
 <div class="lhead"><div class="wrap">
-  <h1>Exercices</h1>
-  <p>Deux entraînements rapides : la <b>page blanche</b> (écrire tout ce que tu sais sur un sujet, puis correction automatique) et le <b>défi du jour</b> (10 questions, une nouvelle série chaque jour).</p>
-  <nav class="tabs"><a href="#page-blanche" data-t="page-blanche">Page blanche</a><a href="#defi" data-t="defi">Défi du jour</a></nav>
+  <h1 id="xh">Page blanche</h1>
+  <p id="xp">Un sujet, un chrono : écris tout ce que tu sais, puis correction automatique avec une note sur 20 et les éléments manquants.</p>
 </div></div>
 
 <main class="wrap">
@@ -461,7 +460,13 @@ textarea:focus{outline:none;border-color:var(--ink)}
   // ================= onglets =================
   function route() {
     const t = location.hash === '#defi' ? 'defi' : 'page-blanche';
-    document.querySelectorAll('.tabs a').forEach((a) => a.setAttribute('aria-current', a.dataset.t === t));
+    // chaque exercice a sa propre page : titre, explication (💡) et onglet du navigateur
+    const xh = document.getElementById('xh'), T = t === 'defi' ? 'Défi du jour' : 'Page blanche';
+    if (xh && xh.firstChild && xh.firstChild.nodeType === 3) xh.firstChild.nodeValue = T;
+    const xp = document.getElementById('xp') || document.querySelector('.hgg-tip');
+    if (xp) xp.textContent = t === 'defi' ? '10 questions tirées de tes flashcards, une nouvelle série chaque jour.' : 'Un sujet, un chrono : écris tout ce que tu sais, puis correction automatique avec une note sur 20 et les éléments manquants.';
+    document.title = T + document.title.replace(/^[^—]*/, ' ');
+    document.querySelectorAll('.hgg-drawer a[href*="exercices.html"]').forEach((a) => { const h = a.getAttribute('href').split('#')[1]; const on = h === t; a.classList.toggle('here', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     document.getElementById('p-page-blanche').hidden = t !== 'page-blanche';
     document.getElementById('p-defi').hidden = t !== 'defi';
     if (window.HGG_EXO) HGG_EXO.off();

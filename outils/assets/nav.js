@@ -3,6 +3,8 @@
 // Le plan du site (window.HGG_NAV) est écrit dans chaque page par outils/build.mjs.
 (function () {
   var NAV = window.HGG_NAV, BASE = window.HGG_BASE || '', HERE = window.HGG_HERE || '';
+  // une page peut contenir plusieurs exercices (exercices.html#defi, #page-blanche) : le # choisit lequel
+  function isHere(href) { var hp = href.split('#'); return hp[0] === HERE && (!hp[1] || location.hash === '#' + hp[1] || (!location.hash && hp[1] === 'page-blanche')); }
   if (!NAV) return;
   var ICONS = {
     menu: '<path d="M4 6.5h16M4 12h16M4 17.5h16"/>',
@@ -15,6 +17,7 @@
     pen: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>',
     timeline: '<path d="M2 12h20"/><circle cx="6" cy="12" r="2"/><circle cx="13" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M6 10V5M13 14v5M19 10V6"/>',
     chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    cal: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/>',
     mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/>',
     globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 3.6 5.4 3.6 8.5s-1 5.9-3.6 8.5c-2.6-2.6-3.6-5.4-3.6-8.5s1-5.9 3.6-8.5z"/>',
     map: '<circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5.5" r="2"/><circle cx="19.5" cy="5.5" r="2"/><circle cx="4.5" cy="18.5" r="2"/><circle cx="19.5" cy="18.5" r="2"/><path d="M6 7l3.6 3M18 7l-3.6 3M6 17l3.6-3M18 17l-3.6-3"/>',
@@ -110,7 +113,7 @@
     '@media (prefers-reduced-motion:reduce){.hgg-drawer,.hgg-veil{transition:none}}';
 
   function link(href, cls, inner) {
-    var here = href === HERE;
+    var here = isHere(href);
     return '<a class="' + cls + (here ? ' here' : '') + '" href="' + esc(BASE + href) + '"' + (here ? ' aria-current="page"' : '') + '>' + inner + '</a>';
   }
 
@@ -187,7 +190,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     bulbs();
     var host = document.querySelector('.topbar') || document.querySelector('.top .wrap');
-    var inRev = (NAV.revision || []).some(function (p) { return p.href === HERE; });
+    var inRev = (NAV.revision || []).some(function (p) { return isHere(p.href); });
     if (!host) return;
     var st = document.createElement('style');
     st.textContent = CSS;
@@ -206,7 +209,7 @@
       set: function (k, v) { try { if (v == null) localStorage.removeItem(k); else { v.at = Date.now(); localStorage.setItem(k, JSON.stringify(v)); } } catch (e) {} }
     };
     var inFiche = HERE.indexOf('cours/') === 0;
-    var pageName = (NAV.pages.concat(NAV.revision || [], NAV.outils || []).filter(function (p) { return p.href === HERE; })[0] || {}).t;
+    var pageName = (NAV.pages.concat(NAV.revision || [], NAV.outils || []).filter(function (p) { return isHere(p.href); })[0] || {}).t;
     // liens visibles vers la même adresse (plusieurs éléments peuvent renvoyer au même article)
     var sameLinks = function (href) { return [].filter.call(document.querySelectorAll('a[href]'), function (x) { return x.getAttribute('href') === href && x.offsetParent; }); };
     if (!inFiche) {
@@ -282,7 +285,7 @@
     var logo = host.querySelector('.logo');
     if (logo) {
       var trail = [], rev = NAV.pages.filter(function (p) { return p.href === 'reviser.html'; })[0];
-      var mine = NAV.pages.concat(NAV.revision || [], NAV.outils || []).filter(function (p) { return p.href === HERE; })[0];
+      var mine = NAV.pages.concat(NAV.revision || [], NAV.outils || []).filter(function (p) { return isHere(p.href); })[0];
       if (inRev && rev) trail.push('<a href="' + esc(BASE + rev.href) + '">' + esc(rev.t) + '</a>');
       if (mine && HERE !== 'index.html') trail.push('<b>' + esc(mine.t.replace(/ \(.*\)$/, '')) + '</b>');
       if (trail.length) {

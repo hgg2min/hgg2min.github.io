@@ -111,7 +111,7 @@ Les pages d'outils ont un titre compact ; l'ampoule 💡 à côté explique à q
 ## Mode exercice
 Dès qu'un exercice commence (flashcards, page blanche, défi du jour, Placer après la première réponse, khôlle), la barre du haut, le fil d'Ariane, le titre, les onglets et les réglages disparaissent : l'exercice remonte dans le haut de l'écran, au centre, là où le regard se pose. Le petit bouton **✕ Quitter** en haut à gauche fait tout réapparaître. Tout revient aussi automatiquement à la fin de l'exercice.
 
-## Ma progression
+## Tableau de bord (ex-« Ma progression »)
 Page **Ma progression** : chaque article des fiches est **lu** (resté au moins 3 secondes à l'écran en lisant la fiche), **travaillé** (vu en flashcard, page blanche, question ou Placer) ou **maîtrisé** (flashcard espacée d'au moins 21 jours, au moins 14/20 à l'écrit, ou réussite répétée dans Placer). Barres par chapitre, détail article par article, et liste « À travailler en priorité ».
 
 ## Mode concentration
@@ -186,3 +186,25 @@ Les frises sont définies dans `frises-themes.json`, qu'on peut compléter. Pour
 - `events` : `y`, `m`, `d` et le texte `t`.
 
 Navigation : sur PC, les frises et le jeu Placer utilisent toute la largeur de l'écran. Les frises du cours glissent par la carte graphique : le dessin n'est pas recalculé pendant le déplacement, il est seulement redessiné net après un zoom.
+
+## Organisation des outils de révision
+
+La page « Outils de révision » regroupe tous les exercices dans une seule grille, rangés par ordre d'importance :
+1. Flashcards
+2. Défi du jour
+3. Page blanche
+4. Khôlles & annales
+5. Frises
+6. Placer
+7. Cartes mentales
+8. L'essentiel
+
+Chaque carte a le même bouton « Commencer ». Le menu ☰ suit le même ordre.
+
+La page blanche et le défi du jour sont deux exercices séparés : chacun a son titre et son explication 💡, et il n'y a plus d'onglets pour passer de l'un à l'autre.
+
+En haut de la page, le bandeau « Tableau de bord » (avec l'avion) mène à la page qui regroupe :
+- les statistiques des flashcards. Un avion traverse le bandeau en laissant sa traînée, puis les compteurs défilent. L'animation est coupée si « réduire les animations » est activé sur l'appareil.
+- la progression dans le programme : articles lus, travaillés et maîtrisés.
+
+L'onglet « Statistiques » des flashcards mène au tableau de bord.

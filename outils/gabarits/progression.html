@@ -4,14 +4,113 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<title>Ma progression — {{TITRE}}</title>
+<title>Tableau de bord — {{TITRE}}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <style>
 :root{--l1:#D6E3F3;--l2:#5A8FD0;--l3:#1C5FA8}
 [data-theme=dark]{--l1:#2F5A8C;--l2:#4C86CF;--l3:#8DB6E8}
-main{padding-block:22px 48px}
+main{padding-block:18px 48px}
+.wrap{max-width:min(1600px,100%)}
+/* statistiques */
+#fc{--ok:#1C5FA8;--ko:#D9622B;--s0:#D6E3F3;--s1:#9DBFE7;--s2:#5A8FD0;--s3:#1C5FA8;--c0:#257de0;--c1:#f2a600;--c2:#e0457f;--c3:#008a17;--c4:#6a4ce2}
+/* tableau de bord : tout sur un écran d'ordinateur portable, sans défiler */
+.dash{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.dash .tiles{grid-column:1/-1;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:0}
+.dash .tile{padding:9px 12px}
+.dash .tile b{font-size:24px}
+.dash .tile span{font-size:12.5px;line-height:1.3;display:block}
+.dash .tile b{font-size:22px}
+.dash .tile.hl{border-color:#1C5FA8;background:color-mix(in srgb,#1C5FA8 7%,var(--card))}
+.dash .chart{margin:0;padding:12px 14px}
+.dash .chart h3{font-size:15.5px;margin:0 0 6px}
+.dash .p-cards{grid-column:span 5}.dash .p-cal{grid-column:span 7}
+.dash .p-hist{grid-column:span 5}.dash .p-fc{grid-column:span 3}.dash .p-ch{grid-column:span 4}
+@media(max-width:1100px){.dash .p-cards,.dash .p-cal,.dash .p-hist,.dash .p-ch{grid-column:span 12}.dash .p-fc{grid-column:span 12}.dash .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.dash .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pie{display:flex;align-items:center;gap:12px}
+.pie .ptab{flex:1;min-width:0}
+.chart .pie svg{flex:none;width:124px;height:124px}
+.pie .tot{font:700 22px "Source Serif 4",Georgia,serif;fill:var(--ink)}
+.pie .totl{font:500 10px Inter,system-ui,sans-serif;fill:var(--sub)}
+.ptab{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+.ptab td{padding:3px 4px;border-bottom:1px solid var(--line);white-space:nowrap}
+.ptab tr:last-child td{border-bottom:0;font-weight:700}
+.ptab td.r{text-align:right}.ptab td.p{text-align:right;color:var(--sub);width:4.2em}
+.ptab i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.calhd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.calhd h3{margin:0!important}
+.yr{display:flex;align-items:center;gap:6px;font:700 14px Inter,system-ui,sans-serif}
+.yr button{width:28px;height:26px;border-radius:7px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:12px}
+.yr button:disabled{opacity:.35;cursor:default}
+.cal rect.d{rx:2.5}
+.cal text{font:500 9.5px Inter,system-ui,sans-serif;fill:var(--sub)}
+.calsum{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--sub);margin-top:6px}
+.calsum b{color:var(--ink);font-variant-numeric:tabular-nums}
+.chl{list-style:none;margin:0;padding:0}
+.chl li{display:grid;grid-template-columns:minmax(0,1fr) 92px 4.6em;gap:8px;align-items:center;font-size:13px;padding:5px 0;border-bottom:1px solid var(--line)}
+.chl li:last-child{border-bottom:0}
+.chl li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chl li em{font-style:normal;text-align:right;color:var(--sub);font-variant-numeric:tabular-nums}
+.chl .pbar{min-width:0}
+[data-theme=dark] #fc{--ok:#5B9BE6;--ko:#E07A3F;--s0:#2A3444;--s1:#2F5A8C;--s2:#4C86CF;--s3:#8DB6E8;--c0:#338ced;--c1:#d28e05;--c2:#e24d8b;--c3:#0aac23;--c4:#9887ef}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.tile{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px}
+.tile b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile span{font-size:13px;color:var(--sub)}
+.chart{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px 16px;margin-bottom:16px;position:relative}
+.chart h3{font-size:17px;margin:0 0 2px}
+.chart .cap{font-size:13px;color:var(--sub);margin:0 0 10px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .ax{font:500 10.5px Inter,system-ui,sans-serif;fill:var(--sub)}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .hit{fill:transparent;cursor:default}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin-top:8px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font:500 12.5px/1.4 Inter,system-ui,sans-serif;padding:6px 9px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-100%);z-index:5}
+.tip[hidden]{display:none}
+.states{display:flex;gap:2px;height:26px;border-radius:6px;overflow:hidden;background:var(--card)}
+.states span{display:block;min-width:2px}
+.chtab{width:100%;border-collapse:collapse;font-size:14.5px}
+.chtab th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--sub);padding:6px;border-bottom:1px solid var(--line)}
+.chtab td{padding:8px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.chtab td.r{text-align:right}
+.pbar{position:relative;height:10px;border-radius:5px;background:var(--empty);min-width:120px;overflow:hidden}
+.pbar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.chart details{margin-top:8px;font-size:13px}
+.chart details table{border-collapse:collapse;margin-top:6px}
+.chart details td,.chart details th{padding:2px 10px 2px 0;text-align:left}
+
+/* bandeau « ciel » : un avion le traverse en laissant sa traînée, puis les compteurs défilent */
+.hero{position:relative;border-radius:20px;padding:16px 18px 16px;margin-bottom:14px;overflow:hidden;color:#fff;
+  background:radial-gradient(120% 140% at 85% -20%,#7FB5EE 0%,rgba(127,181,238,0) 55%),linear-gradient(105deg,#0B2443 0%,#14467F 45%,#1C5FA8 75%,#3F86D6 100%);box-shadow:0 14px 34px rgba(20,70,127,.28)}
+.hero .sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .cloud{fill:rgba(255,255,255,.08)}
+.hero .trail{fill:none;stroke:rgba(255,255,255,.7);stroke-width:2.4;stroke-linecap:round}
+.hero .trail.done{stroke:rgba(255,255,255,.35);stroke-dasharray:5 8!important;stroke-dashoffset:0!important;transition:stroke .8s}
+.hero .plane{position:absolute;left:0;top:0;width:34px;height:34px;offset-rotate:auto;offset-distance:0%;color:#fff;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35));pointer-events:none;opacity:0}
+.hero .plane svg{width:100%;height:100%;transform:rotate(90deg)}
+.hero .plane.go{opacity:1;animation:flight 2.6s cubic-bezier(.45,.05,.35,1) forwards}
+@keyframes flight{to{offset-distance:100%}}
+.hero .hh{position:relative;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin:0 0 12px}
+.hero .hh h2{color:#fff;margin:0;font-size:24px}
+.hero .hh span{font-size:14px;opacity:.85}
+.hero .tiles{position:relative;margin:0;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.hero .tile{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;padding:10px 12px;opacity:0;transform:translateY(10px)}
+.hero .tile span{color:rgba(255,255,255,.82);font-size:12.5px;line-height:1.3;display:block}
+.hero .tile b{font-size:26px}
+.hero .tile.hl{background:#fff;color:#14467F;border-color:#fff}
+.hero .tile.hl span{color:#14467F}
+.hero.in .tile{opacity:1;transform:none;transition:opacity .45s,transform .45s}
+.dash>.chart{animation:rise .5s both}
+.dash>.chart:nth-child(2){animation-delay:.05s}.dash>.chart:nth-child(3){animation-delay:.1s}.dash>.chart:nth-child(4){animation-delay:.15s}.dash>.chart:nth-child(5){animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@media(max-width:1100px){.hero .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.hero .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.hero .plane.go{animation:none;opacity:0}.hero .tile{opacity:1;transform:none}.dash>.chart{animation:none}}
+.sect{font-size:21px;margin:26px 0 10px}
+
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:18px}
 .tile{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px}
 .tile b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
@@ -50,11 +149,21 @@ main{padding-block:22px 48px}
 </header>
 
 <div class="lhead"><div class="wrap">
-  <h1>Ma progression</h1>
-  <p>Chaque article des fiches passe par trois niveaux : <b>lu</b> (affiché au moins 3 secondes en lisant la fiche), <b>travaillé</b> (vu en flashcard, page blanche, question courte ou Placer) et <b>maîtrisé</b> (flashcard espacée d'au moins 21 jours, note d'au moins 14/20 à l'écrit, ou réussite répétée dans Placer).</p>
+  <h1>Tableau de bord</h1>
+  <p>Tes flashcards (cartes, calendrier, prévisions) puis la progression dans le programme. Chaque article des fiches passe par trois niveaux : <b>lu</b> (affiché au moins 3 secondes en lisant la fiche), <b>travaillé</b> (vu en flashcard, page blanche, question courte ou Placer) et <b>maîtrisé</b> (flashcard espacée d'au moins 21 jours, note d'au moins 14/20 à l'écrit, ou réussite répétée dans Placer).</p>
 </div></div>
 
-<main class="wrap" id="main"></main>
+<main class="wrap">
+  <section class="hero" id="hero">
+    <svg class="sky" id="sky" aria-hidden="true"></svg>
+    <div class="plane" id="plane" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" fill="currentColor"/></svg></div>
+    <div class="hh"><h2>Flashcards</h2><span id="hh-s"></span></div>
+    <div class="tiles" id="htiles"></div>
+  </section>
+  <div id="fc"></div>
+  <h2 class="sect">Progression dans le programme</h2>
+  <div id="main"></div>
+</main>
 
 <script id="data" type="application/json">{{DATA}}</script>
 <script>
@@ -62,6 +171,187 @@ main{padding-block:22px 48px}
   const DATA = JSON.parse(document.getElementById('data').textContent);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+  const fiche = Object.fromEntries(DATA.fiches.map((f) => [f.file, f]));
+  function allCards() {
+    const perso = load('hgg-pc-perso', []).filter((p) => fiche[p.f]).map((p) => ({ id: 'p:' + p.k, f: p.f, a: p.a }));
+    const off = load('hgg-pc-off', []);
+    return DATA.cards.filter((c) => off.indexOf(c.f + '#' + c.a) < 0).concat(perso);
+  }
+  const DAY = 86400000;
+  let SRS = load('hgg-srs', {});
+  const today = () => { const d = new Date(); if (d.getHours() < 4) d.setDate(d.getDate() - 1); return d.toISOString().slice(0, 10); };
+  const startOfToday = () => { const d = new Date(); if (d.getHours() < 4) d.setDate(d.getDate() - 1); d.setHours(4, 0, 0, 0); return d.getTime(); };
+  const st = (id) => SRS[id] || { s: 'new' };
+  // ---------- statistiques ----------
+  const sp = document.getElementById('fc');
+  const dayKey = (t) => { const d = new Date(t); if (d.getHours() < 4) d.setDate(d.getDate() - 1); return d.toISOString().slice(0, 10); };
+  const frD = (k) => new Date(k + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+  const stateOf = (id) => { const s = st(id); return s.s === 'new' ? 0 : s.s !== 'review' ? 1 : s.ivl < 21 ? 2 : 3; };
+  const STATES = ['Nouvelles', 'En apprentissage', 'Jeunes (< 21 j)', 'Maîtrisées (≥ 21 j)'];
+  function bars(vals, opt) {
+    // histogramme : une barre par jour, segments empilés (2 px d'écart), extrémités arrondies, survol = infobulle
+    const W = opt.W || 1000, H = opt.H || 220, pl = 28, pb = 22, n = vals.length, bw = (W - pl) / n, max = Math.max(4, ...vals.map((v) => v.parts.reduce((a, b) => a + b, 0)));
+    const step = Math.max(1, Math.ceil(max / 4)), top = Math.ceil(max / step) * step;
+    const y = (v) => H - pb - v / top * (H - pb - 8);
+    let g = '';
+    for (let t = 0; t <= top; t += step) g += `<line class="grid" x1="${pl}" x2="${W}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${pl - 6}" y="${y(t) + 3.5}" text-anchor="end">${t}</text>`;
+    vals.forEach((v, i) => {
+      const x = pl + i * bw + bw * 0.18, w = bw * 0.64;
+      let acc = 0;
+      v.parts.forEach((p, k) => {
+        if (!p) return;
+        const yb = y(acc) - (acc ? 2 : 0), yt = Math.min(y(acc + p), yb - 1); acc += p;   // 2 px d'écart avec le segment du dessous
+        const last = v.parts.slice(k + 1).every((q) => !q), hgt = yb - yt;
+        // le segment du haut a ses coins supérieurs arrondis (4 px), la base reste droite
+        g += `<rect x="${x}" y="${yt}" width="${w}" height="${hgt}" rx="${last ? Math.min(4, hgt / 2) : 0}" fill="var(${opt.colors[k]})"/>`;
+        if (last && hgt > 4) g += `<rect x="${x}" y="${yt + hgt / 2}" width="${w}" height="${hgt / 2}" fill="var(${opt.colors[k]})"/>`;
+      });
+      if (i % opt.every === 0 || (i === n - 1 && (n - 1) % opt.every >= opt.every * 0.6)) g += `<text class="ax" x="${x + w / 2}" y="${H - 6}" text-anchor="middle">${esc(v.label)}</text>`;
+      g += `<rect class="hit" x="${pl + i * bw}" y="0" width="${bw}" height="${H - pb}" data-tip="${esc(v.tip)}"/>`;
+    });
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opt.aria)}">${g}</svg>`;
+  }
+  // états des cartes, comme dans Anki
+  const STATE5 = ['Inédites', 'À repasser', 'Réapprentissage', 'Récentes', 'Matures'];
+  const state5 = (id) => { const s = st(id); return s.s === 'new' ? 0 : s.s === 'learn' ? 1 : s.s === 'relearn' ? 2 : s.ivl < 21 ? 3 : 4; };
+  let calYear = new Date().getFullYear();
+  function donut(cnt) {
+    const tot = cnt.reduce((a, b) => a + b, 0), R = 62, r = 38, C = 70;
+    let a0 = -Math.PI / 2, g = '';
+    const pt = (rad, a) => [C + rad * Math.cos(a), C + rad * Math.sin(a)];
+    cnt.forEach((v, i) => {
+      if (!v) return;
+      const a1 = a0 + v / tot * Math.PI * 2 - (v === tot ? 1e-4 : 0), big = a1 - a0 > Math.PI ? 1 : 0;
+      const [x0, y0] = pt(R, a0), [x1, y1] = pt(R, a1), [x2, y2] = pt(r, a1), [x3, y3] = pt(r, a0);
+      // 2 px de fond entre les parts
+      g += `<path d="M${x0} ${y0}A${R} ${R} 0 ${big} 1 ${x1} ${y1}L${x2} ${y2}A${r} ${r} 0 ${big} 0 ${x3} ${y3}Z" fill="var(--c${i})" stroke="var(--card)" stroke-width="2" data-tip="${STATE5[i]} : ${v} (${(v / tot * 100).toFixed(1).replace('.', ',')} %)"/>`;
+      a0 = a1;
+    });
+    return `<svg viewBox="0 0 140 140" role="img" aria-label="Répartition des ${tot} cartes">${g}<text class="tot" x="70" y="72" text-anchor="middle">${tot}</text><text class="totl" x="70" y="88" text-anchor="middle">cartes</text></svg>`;
+  }
+  function calendar(L, year) {
+    // une case par jour, semaines en colonnes, du lundi au dimanche ; plus c'est foncé, plus il y a eu de cartes
+    const jan1 = new Date(year, 0, 1), start = new Date(jan1); start.setDate(1 - ((jan1.getDay() + 6) % 7));
+    const end = new Date(year, 11, 31), cs = 13, gp = 3, ox = 18, oy = 14;
+    const key = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const vals = []; for (let d = new Date(jan1); d <= end; d.setDate(d.getDate() + 1)) { const e = L[key(d)]; if (e) vals.push(e.n); }
+    const max = Math.max(1, ...vals), lvl = (n) => (!n ? -1 : n <= max * 0.25 ? 0 : n <= max * 0.5 ? 1 : n <= max * 0.75 ? 2 : 3);
+    let g = '', w = 0, lastM = -1;
+    const MO = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+    for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+      const dow = (d.getDay() + 6) % 7; w = Math.round((d - start) / DAY / 7 - dow / 7);
+      if (d.getFullYear() !== year) continue;
+      if (d.getDate() === 1) { lastM = d.getMonth(); g += `<text x="${ox + (dow ? w + 1 : w) * (cs + gp)}" y="9">${MO[lastM]}</text>`; }   // nom du mois au-dessus de sa première semaine complète
+      const e = L[key(d)], n = e ? e.n : 0, l = lvl(n);
+      const tip = `${d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'long' })} : ${n ? n + ' carte' + (n > 1 ? 's' : '') + ', ' + Math.round(e.sec / 60) + ' min' : 'aucune révision'}`;
+      g += `<rect class="d" x="${ox + w * (cs + gp)}" y="${oy + dow * (cs + gp)}" width="${cs}" height="${cs}" fill="${l < 0 ? 'var(--empty)' : `var(--s${l})`}" data-tip="${esc(tip)}"/>`;
+    }
+    ['L', '', 'M', '', 'V', '', 'D'].forEach((t, i) => { if (t) g += `<text x="0" y="${oy + i * (cs + gp) + 10}">${t}</text>`; });
+    const W = ox + (w + 1) * (cs + gp), H = oy + 7 * (cs + gp);
+    return `<svg class="cal" viewBox="0 0 ${W} ${H}" role="img" aria-label="Calendrier des révisions ${year}">${g}</svg>`;
+  }
+  function stats() {
+    const L = load('hgg-srs-log', {}), cards = allCards(), now = Date.now(), t0 = startOfToday();
+    const dk = today(), td = L[dk] || { n: 0, a: [0, 0, 0, 0], sec: 0 };
+    // série : jours consécutifs avec au moins une révision ; record sur tout l'historique
+    let streak = 0; { const d = new Date(t0); if (!L[dk]) d.setDate(d.getDate() - 1); while (L[dayKey(d.getTime() + 5 * 3600e3)]) { streak++; d.setDate(d.getDate() - 1); } }
+    const days = Object.keys(L).sort();
+    let best = 0, run = 0, prev = null;
+    for (const k of days) { const t = new Date(k + 'T12:00:00').getTime(); run = prev && Math.round((t - prev) / DAY) === 1 ? run + 1 : 1; best = Math.max(best, run); prev = t; }
+    const last30 = [...Array(30)].map((_, i) => { const d = new Date(t0); d.setDate(d.getDate() - 29 + i); return d.toISOString().slice(0, 10); });
+    const rv = last30.reduce((a, k) => a + ((L[k] || {}).rv || 0), 0), rvKo = last30.reduce((a, k) => a + ((L[k] || {}).rvKo || 0), 0);
+    const cnt = [0, 0, 0, 0, 0]; cards.forEach((c) => cnt[state5(c.id)]++);
+    const pct = (a, b) => (b ? Math.round(a / b * 100) : 0), fr = (x) => x.toFixed(2).replace('.', ',');
+    // prévisions : cartes déjà apprises qui reviennent chaque jour des 14 prochains jours
+    const fc = [...Array(14)].map(() => 0);
+    cards.forEach((c) => { const s = st(c.id); if (s.s === 'new') return; const i = Math.max(0, Math.floor((s.due - t0) / DAY)); if (i < 14) fc[i]++; });
+    const tomorrow = cards.filter((c) => { const s = st(c.id); return s.s !== 'new' && s.due >= t0 + DAY && s.due < t0 + 2 * DAY; }).length;
+    // calendrier : année affichée et résumé
+    const years = days.map((k) => +k.slice(0, 4)), y0 = Math.min(new Date().getFullYear(), ...years);
+    const inYear = days.filter((k) => +k.slice(0, 4) === calYear), passed = calYear < new Date().getFullYear() ? (new Date(calYear, 11, 31) - new Date(calYear, 0, 1)) / DAY + 1 : Math.floor((t0 - new Date(calYear, 0, 1)) / DAY) + 1;
+    const yN = inYear.reduce((a, k) => a + L[k].n, 0);
+    const tiles = [
+      [td.n, `carte${td.n > 1 ? 's' : ''} aujourd'hui · ${Math.round(td.sec / 60)} min`],
+      [tomorrow, `révision${tomorrow > 1 ? 's' : ''} prévue${tomorrow > 1 ? 's' : ''} pour demain`, 'hl'],
+      [streak, `jour${streak > 1 ? 's' : ''} d'affilée · record ${best}`],
+      [rv ? pct(rv - rvKo, rv) + ' %' : '–', 'de réussite sur 30 jours'],
+      [cnt[4], 'cartes matures (≥ 21 j)'],
+      [cards.length, 'cartes au total'],
+    ];
+    const rows = DATA.fiches.map((f) => {
+      const cs = cards.filter((c) => c.f === f.file), seen = cs.filter((c) => state5(c.id) > 0).length, mast = cs.filter((c) => state5(c.id) === 4).length;
+      return { f, n: cs.length, seen, mast };
+    }).filter((x) => x.n);
+    const tot = cards.length || 1;
+    sp.innerHTML = `<div class="dash">` +
+      `<div class="tiles">${tiles.map(([v, l, c]) => `<div class="tile${c ? ' ' + c : ''}"><b>${v}</b><span>${l}</span></div>`).join('')}</div>` +
+      `<div class="chart p-cards"><h3>Nombre de cartes</h3><div class="pie">${donut(cnt)}<table class="ptab">${cnt.map((v, i) => `<tr><td><i style="background:var(--c${i})"></i>${STATE5[i]}</td><td class="r">${v}</td><td class="p">${(v / tot * 100).toFixed(1).replace('.', ',')} %</td></tr>`).join('')}<tr><td>Total</td><td class="r">${cards.length}</td><td></td></tr></table></div></div>` +
+      `<div class="chart p-cal"><div class="calhd"><h3>Calendrier des révisions</h3><span class="yr"><button type="button" data-y="-1" aria-label="Année précédente"${calYear <= y0 ? ' disabled' : ''}>◀</button>${calYear}<button type="button" data-y="1" aria-label="Année suivante"${calYear >= new Date().getFullYear() ? ' disabled' : ''}>▶</button></span></div>` +
+      calendar(L, calYear) +
+      `<div class="calsum"><span>Jours révisés : <b>${inYear.length}</b> sur ${Math.max(1, passed)} (${pct(inYear.length, Math.max(1, passed))} %)</span><span>Moyenne : <b>${inYear.length ? Math.round(yN / inYear.length) : 0}</b> cartes par jour révisé</span><span>Total ${calYear} : <b>${yN}</b> cartes</span></div></div>` +
+      `<div class="chart p-hist"><h3>30 derniers jours</h3>` +
+      bars(last30.map((k) => { const e = L[k] || { a: [0, 0, 0, 0], n: 0 }; const ko = e.a[0], ok = e.n - ko; return { label: frD(k), parts: [ok, ko], tip: `${frD(k)} : ${e.n} carte${e.n > 1 ? 's' : ''} (${ok} réussie${ok > 1 ? 's' : ''}, ${ko} à revoir)` }; }), { colors: ['--ok', '--ko'], every: 7, aria: 'Révisions des 30 derniers jours', W: 520, H: 170 }) +
+      `<div class="legend"><span><i style="background:var(--ok)"></i>Réussies</span><span><i style="background:var(--ko)"></i>À revoir</span></div></div>` +
+      `<div class="chart p-fc"><h3>Prévisions (14 jours)</h3>` +
+      bars(fc.map((v, i) => { const d = new Date(t0); d.setDate(d.getDate() + i); const k = d.toISOString().slice(0, 10); return { label: i === 0 ? 'auj.' : i === 1 ? 'dem.' : frD(k), parts: [v], tip: `${i === 0 ? 'Aujourd\'hui' : i === 1 ? 'Demain' : frD(k)} : ${v} carte${v > 1 ? 's' : ''}` }; }), { colors: ['--ok'], every: 4, aria: 'Prévisions des cartes à revoir', W: 320, H: 170 }) +
+      `<div class="legend"><span>Demain : <b>${tomorrow}</b> révisions</span></div></div>` +
+      `<div class="chart p-ch"><h3>Par chapitre</h3><ul class="chl">` +
+      rows.map((x) => `<li title="${x.seen} vues, ${x.mast} matures sur ${x.n}"><span>${x.f.n}. ${esc(x.f.t)}</span><div class="pbar"><i style="width:${pct(x.seen, x.n)}%;background:var(--s1)"></i><i style="width:${pct(x.mast, x.n)}%;background:var(--s3)"></i></div><em>${x.seen}/${x.n}</em></li>`).join('') +
+      `</ul><div class="legend"><span><i style="background:var(--s1)"></i>Vues</span><span><i style="background:var(--s3)"></i>Matures</span></div></div>` +
+      `</div>`;
+  }
+  sp.addEventListener('click', (e) => { const b = e.target.closest('[data-y]'); if (b && !b.disabled) { calYear += +b.dataset.y; renderFc(); } });
+  // infobulles des graphiques
+  const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true;
+  sp.addEventListener('pointermove', (e) => {
+    const h = e.target.closest('[data-tip]'), box = e.target.closest('.chart');
+    if (!h || !box) { tip.hidden = true; return; }
+    if (tip.parentNode !== box) box.appendChild(tip);
+    const r = box.getBoundingClientRect(), hr = h.getBoundingClientRect();
+    tip.textContent = h.dataset.tip; tip.hidden = false;
+    tip.style.left = Math.min(r.width - 90, Math.max(90, hr.left + hr.width / 2 - r.left)) + 'px'; tip.style.top = (hr.top - r.top + 40) + 'px';
+  });
+  sp.addEventListener('pointerleave', () => { tip.hidden = true; });
+
+
+  // les compteurs du haut vont dans le bandeau « ciel »
+  let first = true;
+  function renderFc() {
+    stats();
+    const t = sp.querySelector('.tiles'), ht = document.getElementById('htiles');
+    ht.replaceChildren(...t.children); t.remove();
+    const hl = ht.querySelector('.hl b');
+    document.getElementById('hh-s').textContent = hl ? `Demain : ${hl.textContent} révision${+hl.textContent > 1 ? 's' : ''}` : '';
+    if (first) { first = false; takeOff(); }
+  }
+  function countUp() {
+    document.querySelectorAll('#htiles .tile b').forEach((b) => {
+      const m = b.textContent.match(/^(\d+)(.*)$/); if (!m) return;
+      const to = +m[1], rest = m[2], t0 = performance.now();
+      const step = (t) => { const k = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - k, 3); b.textContent = Math.round(to * e) + rest; if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+  }
+  function takeOff() {
+    const hero = document.getElementById('hero'), sky = document.getElementById('sky'), plane = document.getElementById('plane');
+    const W = hero.clientWidth, H = hero.clientHeight, y = Math.min(H * 0.32, 40);
+    const d = `M -60 ${y + 26} C ${W * 0.22} ${y + 34}, ${W * 0.38} ${y - 22}, ${W * 0.58} ${y - 6} S ${W * 0.86} ${y - 8}, ${W + 60} ${y - 34}`;
+    sky.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    sky.innerHTML = `<ellipse class="cloud" cx="${W * 0.78}" cy="${H * 0.2}" rx="90" ry="18"/><ellipse class="cloud" cx="${W * 0.86}" cy="${H * 0.28}" rx="60" ry="12"/><ellipse class="cloud" cx="${W * 0.3}" cy="${H * 0.12}" rx="70" ry="13"/><path class="trail" id="trail" d="${d}"/>`;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !CSS.supports('offset-path', 'path("M0 0L1 1")')) { sky.querySelector('#trail').classList.add('done'); hero.classList.add('in'); return; }
+    const tr = sky.querySelector('#trail'), L = tr.getTotalLength();
+    tr.style.strokeDasharray = L; tr.style.strokeDashoffset = L;
+    tr.getBoundingClientRect();
+    tr.style.transition = 'stroke-dashoffset 2.6s cubic-bezier(.45,.05,.35,1)'; tr.style.strokeDashoffset = 0;
+    plane.style.offsetPath = `path("${d}")`;
+    plane.classList.remove('go'); void plane.offsetWidth; plane.classList.add('go');
+    setTimeout(() => { hero.classList.add('in'); countUp(); }, 650);
+    setTimeout(() => { tr.style.transition = ''; tr.classList.add('done'); }, 2700);
+  }
+  renderFc();
+  addEventListener('hgg-sync', () => { SRS = load('hgg-srs', {}); renderFc(); });
+  let rw = innerWidth; addEventListener('resize', () => { if (Math.abs(innerWidth - rw) > 40) { rw = innerWidth; takeOff(); } });
   const LV = ['Pas encore vu', 'Lu', 'Travaillé', 'Maîtrisé'];
   const COL = ['var(--empty)', 'var(--l1)', 'var(--l2)', 'var(--l3)'];
 
@@ -104,7 +394,7 @@ main{padding-block:22px 48px}
       `<div class="box"><h2>À travailler en priorité</h2><p class="cap">Articles déjà travaillés mais pas encore maîtrisés.</p>` +
       (prio.length ? `<ol class="prio">${prio.map((x) => { const f = chs.find((c) => c.items.includes(x)).f; return `<li><a href="cours/${encodeURIComponent(f.file)}#${encodeURIComponent(x.a)}">${esc(x.t)}</a><span>${f.n}. ${esc(f.t)} · ${esc(x.why.join(', '))}</span></li>`; }).join('')}</ol>`
         : '<p>Rien pour l\'instant : lance un exercice pour que tes points faibles apparaissent ici.</p>') +
-      `<div class="tools"><a class="btn" href="revision.html">◎ Flashcards</a><a class="btn" href="exercices.html">✎ Page blanche</a><a class="btn" href="placer.html">🌍 Placer</a><a class="btn" href="revision.html#stats">Statistiques des flashcards</a></div></div>`;
+      `<div class="tools"><a class="btn" href="revision.html">◎ Flashcards</a><a class="btn" href="exercices.html#page-blanche">✎ Page blanche</a><a class="btn" href="placer.html">🌍 Placer</a></div></div>`;
   }
   draw();
   addEventListener('hgg-sync', draw);
