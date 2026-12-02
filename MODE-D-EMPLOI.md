@@ -143,3 +143,27 @@ Page **Placer** (dans Outils de révision), séries de 10 notées sur 20, filtra
 - **À plusieurs (2 à 4 joueurs, même écran)** : choisis le nombre de joueurs et leurs noms au-dessus de l'exercice. Chacun répond à son tour (la réponse précédente est cachée), puis la correction montre les réponses de tous, en couleur. Podium à la fin.
 - **Classement** (onglet) : les joueurs connectés avec Google qui ont fait au moins 3 séries seuls sont classés par moyenne de réussite, avec leur écart moyen (en années pour la frise, en km pour la carte). Tu peux changer ton pseudo. Pour qu'il fonctionne, il faut publier une fois les nouvelles règles : copie le contenu de **`firestore.rules`** dans la console Firebase (Firestore Database → Règles → Publier).
 Les événements (avec mois et jour quand ils sont connus), lieux et organisations sont dans **`placer.json`** (un par ligne, rattachés à un chapitre). Le fond de carte (frontières actuelles, Natural Earth) est dans `outils/carte/monde.json`.
+
+## Tableau de bord des flashcards
+
+Onglet « Statistiques » des flashcards : tout tient sur un seul écran, sans défiler.
+- Chiffres clés : cartes du jour, révisions prévues demain, série de jours, réussite sur 30 jours, cartes matures, total.
+- Répartition des cartes (Inédites, À repasser, Réapprentissage, Récentes, Matures).
+- Calendrier de l'année, qu'on change avec ◀ ▶.
+- Les 30 derniers jours, les prévisions sur 14 jours et la progression par chapitre.
+
+## Personnes en ligne (réservé à l'administrateur)
+
+Chaque navigateur ouvert sur le site envoie un signal anonyme toutes les minutes. Ce signal ne contient que l'heure, aucune donnée personnelle.
+Seuls les comptes déclarés administrateurs voient, dans le menu ☰ (section Compte), le nombre de personnes en ligne et le nombre de visiteurs du jour.
+
+Mise en place (une seule fois, dans la console Firebase, projet hgg-cb0c6) :
+1. **Firestore → Règles** : coller le contenu du fichier `firestore.rules` puis « Publier ».
+2. **Authentication → Users** : copier l'« UID » de ton compte Google.
+3. **Firestore → Données** :
+   - « Commencer une collection » nommée `admins` ;
+   - ID du document = cet UID ;
+   - ajouter un champ quelconque, par exemple `ok` = `true`.
+4. Recharger le site : le compteur apparaît dans le menu ☰.
+
+L'identifiant n'est jamais écrit dans le code du site : pour retirer l'accès, il suffit de supprimer ce document.
