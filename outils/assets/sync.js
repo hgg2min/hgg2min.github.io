@@ -126,7 +126,9 @@ beat();
 setInterval(beat, 60000);
 document.addEventListener('visibilitychange', beat);
 
-let admin = false, live = null, liveTimer = 0;
+let admin = false, live = null, liveTimer = 0, diag = '';
+// diagnostic du compteur : ajouter #admin à l'adresse d'une page affiche l'UID et l'état de la vérification
+const DIAG = /admin/.test(location.hash + location.search);
 async function countLive() {
   if (!admin) return;
   const since = (ms) => getCountFromServer(query(collection(db, 'presence'), where('at', '>', Timestamp.fromMillis(ms))));
@@ -152,11 +154,14 @@ onAuthStateChanged(auth, async (u) => {
   render();
   if (!u) return;
   ref = doc(db, 'users', u.uid);
+  diag = 'vérification…'; render();
   getDoc(doc(db, 'admins', u.uid)).then((d) => {
-    if (!d.exists() || user !== u) return;
+    if (user !== u) return;
+    if (!d.exists()) { diag = 'aucun document admins/' + u.uid + ' trouvé'; render(); return; }
+    diag = 'administrateur reconnu';
     admin = true; render(); countLive();
     liveTimer = setInterval(() => { if (document.visibilityState === 'visible') countLive(); }, 30000);
-  }).catch(() => {});
+  }).catch((e) => { diag = 'lecture refusée (' + (e.code || e.message) + ') : les règles ne sont pas publiées ?'; render(); });
   try {
     const snap = await getDoc(ref);
     apply(snap.exists() ? snap.data() : null);
@@ -173,6 +178,7 @@ function render() {
   box.innerHTML = user
     ? `<p class="lab">Compte</p><div class="acc"><b>${(user.displayName || user.email || '').replace(/[<>&]/g, '')}</b><span class="st">Synchronisé</span>` +
       `<button type="button" class="out">Se déconnecter</button></div>` +
+      (DIAG ? `<p class="diag">UID : <code>${user.uid}</code><br>Compteur : ${diag.replace(/[<>&]/g, '')}</p>` : '') +
       (admin ? '<p class="live" title="Navigateurs ayant le site ouvert dans les 2 dernières minutes (visible seulement par toi)"></p>' : '')
     : '<p class="lab">Compte</p><button type="button" class="in">Se connecter avec Google</button>' +
       '<p class="why">Pour retrouver tes cibles « par cœur » et ta progression des flashcards sur tous tes appareils. Données de révision stockées dans Firebase (Google), supprimables sur demande.</p>';
@@ -190,6 +196,7 @@ function mount() {
     '.hgg-account .acc b{font-size:14px}' +
     '.hgg-account .st{font-size:12.5px;color:#1E7A4C}' +
     '.hgg-account .out{margin-left:auto;border:0;background:none;color:#6B6456;font-size:12.5px;text-decoration:underline;cursor:pointer}' +
+    '.hgg-account .diag{margin:4px;font-size:12px;line-height:1.5;word-break:break-all;color:#6B6456}.hgg-account .diag code{user-select:all;font-size:11.5px}' +
     '.hgg-account .live{display:flex;align-items:center;gap:7px;margin:4px 4px 6px;padding:8px 10px;border-radius:9px;background:rgba(30,122,76,.09);font-size:13.5px}' +
     '.hgg-account .live i{width:8px;height:8px;border-radius:50%;background:#1E9A5C;box-shadow:0 0 0 3px rgba(30,154,92,.22);flex:none}' +
     '.hgg-account .live b{font-size:15px}.hgg-account .live span{color:#6B6456}' +
