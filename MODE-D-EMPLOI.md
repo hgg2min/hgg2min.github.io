@@ -287,4 +287,4 @@ Après chaque réponse, la fiche de l'événement s'affiche en grand, en haut de
 
 - Frises : quand une zone est trop chargée, on clique dessus (ou sur la pastille 🔍) et elle s'agrandit dans une fenêtre par-dessus la frise. On change de zone avec ‹ ›, on ferme avec × ou Échap. En entraînement, le bac de cartes reste visible sous le zoom pour y déposer les cartes. Code : `zoomOpen` / `zoomClose` dans `outils/gabarits/frises.html`.
 - Choix des frises sur téléphone : pile de cartes. Swipe à gauche pour la frise suivante, à droite pour la précédente, on touche la carte pour l'ouvrir (`stackPaint`).
-- Flashcards sur téléphone : toucher la carte la retourne, puis swipe → facile, ↑ correct, ↓ difficile, ← à revoir. La légende (texte coloré discret) apparaît dès qu'on commence à glisser. Les flèches du clavier suivent les mêmes sens (↑ Z correct, → D facile).
+- Flashcards sur téléphone : les boutons de note et la consigne sont masqués ; toucher la carte la retourne, puis swipe → facile, ↑ correct, ↓ difficile, ← à revoir. La légende (texte coloré discret) apparaît dès qu'on commence à glisser. Les flèches du clavier suivent les mêmes sens (↑ Z correct, → D facile).
