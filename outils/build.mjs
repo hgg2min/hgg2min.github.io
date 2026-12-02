@@ -82,7 +82,23 @@ for (const file of fs.readdirSync(COURS).sort()) {
   const nbCartes = Object.keys(entries).length;
   // titre court pour les étiquettes (lexique) : la partie avant « : »
   const court = titre.split(' : ')[0];
-  fiches.push({ file, mod, th, ch, slug: m[4], titre, court, tagline: tag ? text(tag[1]) : '', intro, html, desc, entries, lex, nbCartes });
+  // Plan de la fiche (parties I., II. → sous-parties A., B. → cartes) : sert aux cartes mentales toutes faites
+  const plan = [];
+  let part = null, sub = null;
+  for (const t of html.matchAll(/<div class="partband[^"]*"(?: style="[^"]*background:([^;"]+)[^"]*")?>([\s\S]*?)(?:<span class="sub">[\s\S]*?<\/span>)?\s*<\/div>|<h1>([\s\S]*?)<\/h1>|<div class="entry" id="([^"]+)">/g)) {
+    if (t[2] !== undefined) {
+      const tt = text(t[2]);
+      part = /^[IVX]+\./.test(tt) ? { t: tt, c: (t[1] || '').trim(), subs: [] } : null;
+      sub = null;
+      if (part) plan.push(part);
+    } else if (t[3] !== undefined) {
+      if (part) { sub = { t: text(t[3]), ids: [] }; part.subs.push(sub); }
+    } else if (part) {
+      if (!sub) { sub = { t: '', ids: [] }; part.subs.push(sub); }
+      sub.ids.push(t[4]);
+    }
+  }
+  fiches.push({ file, mod, th, ch, slug: m[4], titre, court, tagline: tag ? text(tag[1]) : '', intro, html, desc, entries, lex, nbCartes, plan });
 }
 
 // ---------- l'essentiel de chaque chapitre (essentiel.json) ----------
@@ -488,7 +504,18 @@ fs.writeFileSync(path.join(OUT, 'exercices.html'), tpl('exercices.html', {
 // Cartes mentales : recherche dans le lexique de toutes les fiches
 fs.writeFileSync(path.join(OUT, 'carte-mentale.html'), tpl('carte-mentale.html', {
   TITRE: esc(site.titre),
-  DATA: JSON.stringify({ items: lexique.map((e) => ({ t: e.t, c: e.c, d: e.d, v: e.v, s: e.s ? 1 : 0 })) }).replace(/</g, '\\u003c'),
+  DATA: JSON.stringify({
+    items: lexique.map((e) => ({ t: e.t, c: e.c, d: e.d, v: e.v, s: e.s ? 1 : 0, o: e.o.map((o) => o.f + '#' + o.a) })),
+    // modèles : une carte par chapitre, construite d'après le plan du cours
+    plans: ordered.map((f) => ({
+      file: f.file, t: f.court, n: f.ch,
+      parts: f.plan.map((p) => ({ t: p.t, c: p.c, subs: p.subs.map((s) => {
+        const ids = s.ids.filter((id) => f.entries[id]);
+        const key = ids.filter((id) => f.essIds.has(id));
+        return { t: s.t, ids, keys: (key.length ? key : ids).slice(0, 3).map((id) => ({ a: id, t: f.entries[id].titre, d: f.entries[id].point })) };
+      }) })),
+    })),
+  }).replace(/</g, '\\u003c'),
 }));
 
 // Page de vérification (pour l'auteur du site)

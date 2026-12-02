@@ -27,6 +27,11 @@ body{display:flex;flex-direction:column;overflow:hidden}
 .hit small{display:block;font-size:12px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hit.added{opacity:.45}
 .hit.added b::after{content:" ✓";color:#1E7A4C}
+.sugg{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:10px 2px 2px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--sub)}
+.sugg button{flex:none;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:600 12px Inter,system-ui,sans-serif;padding:4px 9px;cursor:pointer;text-transform:none;letter-spacing:0}
+.sugg button:hover{border-color:var(--ink)}
+.hit em{display:block;font-style:normal;font-size:11.5px;color:var(--c);font-weight:600;margin-top:1px}
+.sugg-q{font-size:13px;color:var(--ink);text-transform:none;letter-spacing:0;font-weight:600}
 /* barre d'outils */
 .main{display:flex;flex-direction:column;min-width:0;min-height:0}
 .tools{display:flex;gap:6px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--bg);overflow-x:auto;scrollbar-width:none}
@@ -47,14 +52,17 @@ body{display:flex;flex-direction:column;overflow:hidden}
   background:radial-gradient(circle,color-mix(in srgb,var(--sub) 28%,transparent) 1px,transparent 1.5px) 0 0/22px 22px,var(--bg)}
 .wrap2.panning{cursor:grabbing}
 .sizer{position:relative}
-.board{position:absolute;left:0;top:0;width:2400px;height:1600px;transform-origin:0 0}
+.board{position:absolute;left:0;top:0;width:3600px;height:2400px;transform-origin:0 0}
 .board svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .board line{stroke:var(--sub);stroke-width:2.5;pointer-events:stroke;cursor:pointer}
 .board line.hit{stroke:transparent;stroke-width:18}
 .board line.sel{stroke:#B3372C;stroke-width:4}
 .node{position:absolute;max-width:240px;min-width:110px;padding:9px 12px 10px;border-radius:11px;background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--c,#8A8371);
   box-shadow:0 3px 10px rgba(0,0,0,.08);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;font-size:14px;line-height:1.35}
-.node.dragging{cursor:grabbing;box-shadow:0 10px 24px rgba(0,0,0,.18);z-index:5}
+.node.dragging{cursor:grabbing;box-shadow:0 10px 24px rgba(0,0,0,.18);z-index:5;will-change:left,top}
+.node.lvl1{background:color-mix(in srgb,var(--c) 13%,var(--card));border-color:color-mix(in srgb,var(--c) 45%,var(--line));font-size:15.5px;max-width:260px}
+.node.lvl3{font-size:13.5px}
+.nact .go{background:#1E7A4C;text-decoration:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;color:#fff;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .node .k{display:block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--c,#8A8371);margin-bottom:2px}
 .node .t{font-weight:700;outline:0}
 .node .t[contenteditable=true]{cursor:text;user-select:text;-webkit-user-select:text;background:color-mix(in srgb,var(--c,#8A8371) 12%,transparent);border-radius:4px;padding:0 3px}
@@ -77,6 +85,9 @@ body{display:flex;flex-direction:column;overflow:hidden}
   .side .hd{display:flex;align-items:center;gap:8px}.side .ttl{margin:0}.side .hd input{flex:1;min-width:0}
   .res{max-height:26vh;display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:0 12px 10px}
   .res .hit{flex:none;width:180px;margin:0}
+  .res{align-items:flex-start}
+  .sugg{flex:none;width:118px;flex-direction:column;align-items:flex-start;margin:0;font-size:11px}
+  .sugg .sugg-q{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .res p{flex:none}
   .tb .lb{display:none}
   .tb{padding:0 9px}
@@ -111,7 +122,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
       <div class="ttl"><span class="hgg-back-slot"></span><h1>Cartes mentales</h1></div>
       <label for="q" hidden>Chercher</label>
       <input id="q" type="search" placeholder="Chercher : Yalta, containment, Keynes…" autocomplete="off">
-      <p class="help">Clique sur un résultat pour l'ajouter à ta carte.</p>
+      <p class="help">Clique sur un résultat pour l'ajouter. Sans recherche, la liste te <b>suggère</b> les éléments liés à ton sujet (ou à la bulle sélectionnée).</p>
     </div>
     <div class="res" id="res"></div>
   </aside>
@@ -145,13 +156,13 @@ body{display:flex;flex-direction:column;overflow:hidden}
   const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const COLORS = { notion: '#1C5FA8', auteur: '#1E7A4C', echelle: '#C23B82', chiffre: '#9C7A1E' };
   const KINDS = { notion: 'Notion', auteur: 'Acteur', echelle: 'Lieu', chiffre: 'Chiffre' };
-  const W = 2400, H = 1600;
+  const W = 3600, H = 2400;
   const items = DATA.items.map((e, i) => ({ ...e, i, k: norm(e.t + ' ' + (e.d || '')) }));
 
   // ---------- données : plusieurs cartes, enregistrées dans le navigateur (et le compte si connecté) ----------
   const KEY = 'hgg-maps';
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } };
-  const blank = (t) => ({ t, nodes: [{ id: 'c', x: 1080, y: 760, t, center: true }], links: [] });
+  const blank = (t) => ({ t, nodes: [{ id: 'c', x: 1680, y: 1140, t, center: true }], links: [] });
   let store = read();
   if (!store || !store.maps || !Object.keys(store.maps).length) store = { cur: 'm1', maps: { m1: blank('Ma première carte') } };
   if (!store.maps[store.cur]) store.cur = Object.keys(store.maps)[0];
@@ -177,36 +188,110 @@ body{display:flex;flex-direction:column;overflow:hidden}
 
   // ---------- recherche ----------
   const q = document.getElementById('q'), res = document.getElementById('res');
+  const hitHtml = (e, inMap, why) => `<button class="hit${inMap.has(e.i) ? ' added' : ''}" type="button" data-i="${e.i}" style="--c:${COLORS[e.c]}"><b>${esc(e.t)}</b><small>${esc(e.d || e.v || '')}</small>${why ? `<em>${why}</em>` : ''}</button>`;
+  // ---------- suggestions : éléments du cours liés au sujet de la carte (ou à la bulle sélectionnée) ----------
+  const STOP = new Set('dans pour avec entre vers apres avant sous leur leurs plus sont comme mais dont cette tout tous toute monde carte nouvelle premiere idee sujet entre their quel quelle quels quelles depuis contre selon chez etre avoir fait faire bien encore autre autres deux trois'.split(' '));
+  const wordsOf = (t) => norm(t || '').replace(/[^a-z0-9' -]/g, ' ').split(/[\s'-]+/).filter((w) => w.length > 3 && !STOP.has(w) && !/^\d+$/.test(w));
+  // chaque article (fichier#ancre) → sa sous-partie du cours, pour repérer les éléments voisins
+  const SEC = {};
+  DATA.plans.forEach((p) => p.parts.forEach((pa, i) => pa.subs.forEach((su, j) => su.ids.forEach((a) => { SEC[p.file + '#' + a] = p.file + '|' + i + '|' + j; }))));
+  const itemWords = items.map((e) => new Set(wordsOf(e.t)));
+  // un mot rare (« Marshall ») compte plus qu'un mot courant (« plan », « crise »)
+  const DF = {};
+  itemWords.forEach((ws) => ws.forEach((w) => { DF[w] = (DF[w] || 0) + 1; }));
+  const rare = (w) => 1 / Math.sqrt(DF[w] || 1);
+  function suggest() {
+    const m = map(), inMap = new Set(m.nodes.map((n) => n.ref));
+    const focus = sel && sel.type === 'node' ? m.nodes.find((n) => n.id === sel.id) : null;
+    const center = m.nodes.find((n) => n.center);
+    const anchors = new Map(), secs = new Map(), words = new Map();
+    const feed = (n, w) => {
+      const os = n.ref != null && items[n.ref] ? items[n.ref].o : n.a ? [n.a] : [];
+      for (const o of os) { anchors.set(o, Math.max(anchors.get(o) || 0, w)); if (SEC[o]) secs.set(SEC[o], Math.max(secs.get(SEC[o]) || 0, w)); }
+      for (const x of wordsOf(n.t + (n.center || n.free ? '' : ''))) words.set(x, Math.max(words.get(x) || 0, w));
+    };
+    for (const n of m.nodes) feed(n, 0.6);
+    if (center) feed(center, 2.5);
+    if (focus && !focus.center) feed(focus, 3);
+    const out = [], titles = new Set(m.nodes.map((n) => norm(n.t)));
+    for (const e of items) {
+      if (inMap.has(e.i) || titles.has(norm(e.t))) continue;   // déjà sur la carte (bulle du lexique ou article du plan)
+      let sc = 0, why = '';
+      for (const o of e.o) {
+        if (anchors.has(o)) { sc += 3 * anchors.get(o); why = why || 'même article du cours'; }
+        else if (secs.has(SEC[o])) { sc += 1 * secs.get(SEC[o]); why = why || 'même partie du cours'; }
+      }
+      let wt = 0;
+      for (const x of itemWords[e.i]) if (words.has(x)) wt += 2 * words.get(x) * rare(x);
+      if (wt) { sc += wt; why = why || 'mot du sujet'; }
+      if (!wt && words.size) { const k = e.k; let dk = 0; for (const [x, w] of words) if (w >= 2.5 && k.includes(x)) dk += 0.6 * w * rare(x); if (dk) { sc += dk; why = why || 'cité dans sa définition'; } }
+      if (sc > 0) out.push({ e, sc: sc + (e.s ? 0.5 : 0), why });
+    }
+    out.sort((a, b) => b.sc - a.sc);
+    return { list: out.slice(0, 18), about: focus && !focus.center ? focus.t : center ? center.t : '' };
+  }
+  let sugList = [];
   function search() {
     const words = norm(q.value.trim()).split(/\s+/).filter(Boolean);
     const inMap = new Set(map().nodes.map((n) => n.ref));
+    if (!words.length && map().nodes.length) {
+      const { list, about } = suggest();
+      sugList = list;
+      if (list.length) {
+        res.innerHTML = `<div class="sugg"><span>Suggestions pour <span class="sugg-q">« ${esc(about)} »</span></span><button type="button" id="addsug" title="Ajouter les 5 premières suggestions">+ 5 premières</button></div>` +
+          list.map((x) => hitHtml(x.e, inMap, x.why)).join('');
+        return;
+      }
+    }
     // les éléments dont le titre correspond passent avant ceux qui ne le citent que dans leur définition
     const phrase = words.join(' ');
     const rank = (e) => { const t = norm(e.t); return t.startsWith(phrase) ? 0 : words.every((w) => t.includes(w)) ? 1 : 2; };
     const hits = (words.length ? items.filter((e) => words.every((w) => e.k.includes(w))).sort((a, b) => rank(a) - rank(b)) : items.filter((e) => e.s)).slice(0, 60);
-    res.innerHTML = hits.map((e) => `<button class="hit${inMap.has(e.i) ? ' added' : ''}" type="button" data-i="${e.i}" style="--c:${COLORS[e.c]}"><b>${esc(e.t)}</b><small>${esc(e.d || e.v || '')}</small></button>`).join('') ||
+    res.innerHTML = (words.length ? '' : '<div class="sugg"><span>Éléments essentiels</span></div>') + hits.map((e) => hitHtml(e, inMap)).join('') ||
       '<p style="font-size:13px;color:var(--sub);margin:6px 2px">Aucun résultat.</p>';
   }
   q.addEventListener('input', search);
+  // ajoute un élément du lexique ; s'il y a une bulle sélectionnée, il s'y rattache par un lien
+  function addItem(it, quiet) {
+    const m = map();
+    const parent = sel && sel.type === 'node' ? m.nodes.find((n) => n.id === sel.id) : null;
+    const n = { id: 'n' + Date.now() + Math.random().toString(36).slice(2, 5), ...spot(parent), t: it.t, c: it.c, d: it.d || it.v || '', ref: it.i };
+    m.nodes.push(n);
+    const p = parent || m.nodes.find((v) => v.center);
+    if (p) m.links.push([p.id, n.id]);
+    return n;
+  }
   res.addEventListener('click', (e) => {
+    if (e.target.closest('#addsug')) {
+      const todo = sugList.slice(0, 5);
+      if (!todo.length) return;
+      snapshot();
+      const keep = sel;
+      todo.forEach((x) => addItem(x.e));
+      persist(); render(); search(); say(`${todo.length} éléments ajoutés et reliés à « ${esc((keep && map().nodes.find((n) => n.id === keep.id) || map().nodes.find((n) => n.center)).t)} ».`);
+      return;
+    }
     const b = e.target.closest('.hit');
     if (!b) return;
     const it = items[+b.dataset.i];
     if (map().nodes.some((n) => n.ref === it.i)) { flash(map().nodes.find((n) => n.ref === it.i).id); return; }   // déjà sur la carte : on la montre
     snapshot();
-    const n = { id: 'n' + Date.now(), ...spot(), t: it.t, c: it.c, d: it.d || it.v || '', ref: it.i };
-    map().nodes.push(n);
-    persist(); render(); search(); flash(n.id);
+    const keep = sel;
+    const n = addItem(it);
+    persist(); render(); search();
+    // on garde la sélection sur le parent : on peut enchaîner les ajouts autour de lui
+    if (keep && keep.type === 'node') { sel = keep; render(); search(); const el = board.querySelector(`.node[data-id="${n.id}"]`); el && el.animate([{ transform: 'scale(1.15)' }, { transform: 'none' }], 400); }
+    else flash(n.id);
   });
 
   // place libre pour une nouvelle bulle : en couronne autour du sujet, sans chevaucher les autres
-  function spot() {
-    const m = map(), c = m.nodes.find((n) => n.center);
+  function spot(parent) {
+    const m = map(), c = parent || m.nodes.find((n) => n.center);
     const box = (n) => { const el = board.querySelector(`.node[data-id="${n.id}"]`); return el ? [el.offsetWidth, el.offsetHeight] : [200, 70]; };
     const free = (x, y) => m.nodes.every((n) => { const [w, h] = box(n); return x > n.x + w + 24 || x + 230 < n.x - 24 || y > n.y + h + 24 || y + 90 < n.y - 24; });
     for (let ring = 1; ring < 7; ring++) for (let k = 0; k < 6 * ring; k++) {
       const a = (k / (6 * ring)) * Math.PI * 2 - Math.PI / 2;
-      const x = c.x + Math.cos(a) * 300 * ring, y = c.y + 10 + Math.sin(a) * 190 * ring;
+      const x = c.x + Math.cos(a) * (parent ? 260 : 300) * ring, y = c.y + 10 + Math.sin(a) * (parent ? 150 : 190) * ring;
       if (x > 10 && y > 10 && x < W - 250 && y < H - 120 && free(x, y)) return { x: Math.round(x), y: Math.round(y) };
     }
     return { x: c.x + 40, y: c.y + 120 };
@@ -225,15 +310,16 @@ body{display:flex;flex-direction:column;overflow:hidden}
     board.querySelectorAll('.node,.empty').forEach((n) => n.remove());
     for (const n of m.nodes) {
       const el = document.createElement('div');
-      el.className = 'node' + (n.center ? ' center' : '') + (n.free ? ' free' : '') + (sel && sel.type === 'node' && sel.id === n.id ? ' sel' : '') + (from === n.id ? ' from' : '');
+      el.className = 'node' + (n.center ? ' center' : '') + (n.free ? ' free' : '') + (n.lvl ? ' lvl' + n.lvl : '') + (sel && sel.type === 'node' && sel.id === n.id ? ' sel' : '') + (from === n.id ? ' from' : '');
       el.dataset.id = n.id;
       el.style.left = n.x + 'px';
       el.style.top = n.y + 'px';
-      if (n.c) el.style.setProperty('--c', COLORS[n.c]);
-      const kind = n.center ? 'Sujet' : n.free ? 'Note' : KINDS[n.c];
-      const editable = n.center || n.free;
-      el.innerHTML = `<span class="k">${kind}</span><div class="t">${esc(n.t)}</div>${n.d ? `<div class="d">${esc(n.d)}</div>` : ''}` +
-        `<div class="nact">${editable ? '<button class="ed" type="button" title="Modifier le texte" aria-label="Modifier le texte">✎</button>' : ''}${n.center ? '' : '<button class="rm" type="button" title="Supprimer la bulle" aria-label="Supprimer la bulle">×</button>'}</div>`;
+      if (n.col || n.c) el.style.setProperty('--c', n.col || COLORS[n.c]);
+      const kind = n.center ? 'Sujet' : n.free ? 'Note' : n.k || KINDS[n.c];
+      const editable = n.center || n.free || n.lvl;
+      const href = n.a ? 'cours/' + n.a.split('#').map(encodeURIComponent).join('#') : '';
+      el.innerHTML = `<span class="k">${esc(kind)}</span><div class="t">${esc(n.t)}</div>${n.d ? `<div class="d">${esc(n.d)}</div>` : ''}` +
+        `<div class="nact">${href ? `<a class="go" href="${href}" title="Ouvrir l'article dans la fiche" aria-label="Ouvrir l'article dans la fiche">↗</a>` : ''}${editable ? '<button class="ed" type="button" title="Modifier le texte" aria-label="Modifier le texte">✎</button>' : ''}${n.center ? '' : '<button class="rm" type="button" title="Supprimer la bulle" aria-label="Supprimer la bulle">×</button>'}</div>`;
       board.appendChild(el);
     }
     if (m.nodes.length < 2) {
@@ -252,8 +338,14 @@ body{display:flex;flex-direction:column;overflow:hidden}
       const p = mid(a), r = mid(b);
       if (!p || !r) return '';
       const s = sel && sel.type === 'link' && sel.id === i ? ' sel' : '';
-      return `<line class="${s}" x1="${p[0]}" y1="${p[1]}" x2="${r[0]}" y2="${r[1]}"/><line class="hit" data-l="${i}" x1="${p[0]}" y1="${p[1]}" x2="${r[0]}" y2="${r[1]}"/>`;
+      return `<line class="${s}" data-a="${a}" data-b="${b}" x1="${p[0]}" y1="${p[1]}" x2="${r[0]}" y2="${r[1]}"/><line class="hit" data-l="${i}" data-a="${a}" data-b="${b}" x1="${p[0]}" y1="${p[1]}" x2="${r[0]}" y2="${r[1]}"/>`;
     }).join('');
+  }
+
+  // pendant un déplacement : on ne bouge que les liens de la bulle déplacée (pas de redessin complet)
+  function moveLinks(id, cx, cy) {
+    for (const l of svg.querySelectorAll(`line[data-a="${id}"]`)) { l.setAttribute('x1', cx); l.setAttribute('y1', cy); }
+    for (const l of svg.querySelectorAll(`line[data-b="${id}"]`)) { l.setAttribute('x2', cx); l.setAttribute('y2', cy); }
   }
 
   // ---------- interactions : déplacer une bulle, déplacer le fond, relier, sélectionner ----------
@@ -287,11 +379,28 @@ body{display:flex;flex-direction:column;overflow:hidden}
       }
       render(); return;
     }
+    if (e.target.closest('.nact a')) return;   // lien « ouvrir l'article »
+    e.preventDefault();
     const n = map().nodes.find((v) => v.id === id), [px, py] = point(e);
-    drag = { id, el, dx: px - n.x, dy: py - n.y, moved: false };
-    el.setPointerCapture(e.pointerId);
-    if (!(sel && sel.id === id)) { sel = { type: 'node', id }; board.querySelectorAll('.node.sel').forEach((o) => o.classList.remove('sel')); el.classList.add('sel'); drawLinks(); }
+    drag = { id, el, n, dx: px - n.x, dy: py - n.y, w: el.offsetWidth, h: el.offsetHeight, sx: e.clientX, sy: e.clientY, cx: e.clientX, cy: e.clientY, moved: false, raf: 0, pid: e.pointerId };
+    try { el.setPointerCapture(e.pointerId); } catch (err) {}
+    if (!(sel && sel.id === id)) { sel = { type: 'node', id }; board.querySelectorAll('.node.sel').forEach((o) => o.classList.remove('sel')); el.classList.add('sel'); drawLinks(); search(); }
   });
+  // une image par rafraîchissement d'écran, et défilement automatique quand la bulle approche du bord
+  function dragFrame() {
+    if (!drag) return;
+    drag.raf = 0;
+    const r = wrap.getBoundingClientRect(), E = 48;
+    const vx = drag.cx < r.left + E ? -1 : drag.cx > r.right - E ? 1 : 0, vy = drag.cy < r.top + E ? -1 : drag.cy > r.bottom - E ? 1 : 0;
+    if (vx || vy) { wrap.scrollLeft += vx * 14; wrap.scrollTop += vy * 14; }
+    const b = board.getBoundingClientRect(), n = drag.n;
+    n.x = Math.round(Math.max(0, Math.min(W - drag.w, (drag.cx - b.left) / zoom - drag.dx)));
+    n.y = Math.round(Math.max(0, Math.min(H - drag.h, (drag.cy - b.top) / zoom - drag.dy)));
+    drag.el.style.left = n.x + 'px';
+    drag.el.style.top = n.y + 'px';
+    moveLinks(drag.id, n.x + drag.w / 2, n.y + drag.h / 2);
+    if (vx || vy) drag.raf = requestAnimationFrame(dragFrame);   // on continue de défiler tant que le doigt reste au bord
+  }
   wrap.addEventListener('pointermove', (e) => {
     if (pan) {
       if (Math.abs(e.clientX - pan.x) + Math.abs(e.clientY - pan.y) > 3) pan.moved = true;
@@ -299,27 +408,36 @@ body{display:flex;flex-direction:column;overflow:hidden}
       wrap.scrollTop = pan.t - (e.clientY - pan.y);
       return;
     }
-    if (!drag) return;
-    const n = map().nodes.find((v) => v.id === drag.id), [px, py] = point(e);
-    if (!drag.moved) { snapshot(); drag.moved = true; drag.el.classList.add('dragging'); }
-    n.x = Math.round(Math.max(0, Math.min(W - drag.el.offsetWidth, px - drag.dx)));
-    n.y = Math.round(Math.max(0, Math.min(H - drag.el.offsetHeight, py - drag.dy)));
-    drag.el.style.left = n.x + 'px';
-    drag.el.style.top = n.y + 'px';
-    drawLinks();
+    if (!drag || e.pointerId !== drag.pid) return;
+    if (e.pointerType === 'mouse' && !(e.buttons & 1)) { release(); return; }   // bouton relâché hors de la fenêtre
+    drag.cx = e.clientX; drag.cy = e.clientY;
+    if (!drag.moved) {
+      if (Math.abs(e.clientX - drag.sx) + Math.abs(e.clientY - drag.sy) < 4) return;   // simple clic : pas de déplacement
+      snapshot(); drag.moved = true; drag.el.classList.add('dragging');
+    }
+    if (!drag.raf) drag.raf = requestAnimationFrame(dragFrame);
   });
   function release() {
-    if (pan) { wrap.classList.remove('panning'); if (!pan.moved) { sel = from = null; render(); say(linking ? 'Mode « Relier » : choisis la <b>première bulle</b>.' : ''); } pan = null; }
-    if (drag) { drag.el.classList.remove('dragging'); if (drag.moved) persist(); else say(); drag = null; }
+    if (pan) { wrap.classList.remove('panning'); if (!pan.moved) { sel = from = null; render(); search(); say(linking ? 'Mode « Relier » : choisis la <b>première bulle</b>.' : ''); } pan = null; }
+    if (drag) {
+      if (drag.raf) cancelAnimationFrame(drag.raf);
+      drag.el.classList.remove('dragging');
+      if (drag.moved) { drawLinks(); persist(); } else say();
+      drag = null;
+    }
+    if (pendingSync) { pendingSync = false; applySync(); }
   }
+  let pendingSync = false;
   wrap.addEventListener('pointerup', release);
   wrap.addEventListener('pointercancel', release);
+  wrap.addEventListener('lostpointercapture', () => { if (drag || pan) release(); });
+  window.addEventListener('blur', () => { if (drag || pan) release(); });
   wrap.addEventListener('dblclick', (e) => { const el = e.target.closest('.node'); if (el) editNode(el.dataset.id); });
 
   // modifier le texte directement dans la bulle (sujet ou bulle libre)
   function editNode(id) {
     const n = map().nodes.find((v) => v.id === id);
-    if (!n || !(n.center || n.free)) return;
+    if (!n || !(n.center || n.free || n.lvl)) return;
     const t = board.querySelector(`.node[data-id="${id}"] .t`);
     t.contentEditable = 'true';
     t.focus();
@@ -329,7 +447,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
       t.removeEventListener('blur', done);
       const v = t.textContent.trim();
       if (v && v !== n.t) { snapshot(); n.t = v; if (n.center) map().t = v; persist(); }
-      render(); say();
+      render(); search(); say();
     };
     t.addEventListener('blur', done);
     t.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); t.blur(); } if (e.key === 'Escape') { t.textContent = n.t; t.blur(); } });
@@ -353,9 +471,87 @@ body{display:flex;flex-direction:column;overflow:hidden}
   // ---------- barre d'outils ----------
   const mapsSel = document.getElementById('maps');
   function fillMaps() {
-    mapsSel.innerHTML = Object.entries(store.maps).map(([id, m]) => `<option value="${id}"${id === store.cur ? ' selected' : ''}>${esc(m.t)}</option>`).join('');
+    mapsSel.innerHTML = `<optgroup label="Mes cartes">` +
+      Object.entries(store.maps).map(([id, m]) => `<option value="${id}"${id === store.cur ? ' selected' : ''}>${esc(m.t)}</option>`).join('') +
+      `</optgroup><optgroup label="Cartes du cours (toutes faites)">` +
+      DATA.plans.filter((p) => !store.maps['cours-' + p.file]).map((p) => `<option value="tpl:${esc(p.file)}">${p.n}. ${esc(p.t)}</option>`).join('') + `</optgroup>`;
   }
-  mapsSel.addEventListener('change', () => { store.cur = mapsSel.value; history.length = 0; undoBtn.disabled = true; sel = from = null; persist(); render(); search(); fit(); });
+  function openMap(id) { store.cur = id; history.length = 0; undoBtn.disabled = true; sel = from = null; persist(); render(); search(); fit(); }
+  mapsSel.addEventListener('change', () => {
+    const v = mapsSel.value;
+    if (v.startsWith('tpl:')) {
+      const p = DATA.plans.find((x) => x.file === v.slice(4));
+      store.maps['cours-' + p.file] = planMap(p);
+      openMap('cours-' + p.file);
+      say('Carte construite d\'après le plan du cours : <b>parties → sous-parties → articles clés</b>. Elle est à toi : déplace, complète, supprime. ↗ ouvre l\'article dans la fiche.');
+      return;
+    }
+    openMap(v);
+  });
+
+  // ---------- carte toute faite : le plan du chapitre en arbre à deux ailes (parties à droite, puis à gauche) ----------
+  function planMap(p) {
+    const nodes = [], links = [], CX = W / 2, CY = H / 2;
+    const short = (t) => t.replace(/\s*\([^)]*\)\s*$/, '').trim() || t;
+    const est = (t, max) => Math.min(max, Math.max(110, t.length * 7.4 + 34));
+    const lines = (t, w) => Math.max(1, Math.ceil(t.length * 7.4 / (w - 30)));
+    const hOf = (t, max, big) => 30 + (big ? 21 : 19) * lines(t, est(t, max)) + 14;
+    let uid = 0;
+    const id = () => 'p' + (++uid);
+    // hauteur de chaque partie (empilement des articles)
+    const parts = p.parts.map((pa, i) => {
+      const subs = pa.subs.map((su) => {
+        const leaves = su.keys.map((k) => ({ ...k, t2: short(k.t), h: hOf(short(k.t), 240) }));
+        const lh = leaves.reduce((a, l) => a + l.h, 0);
+        return { ...su, leaves, h: Math.max(su.t ? hOf(su.t, 240) : 0, lh) + 18 };
+      });
+      return { ...pa, i, subs, h: Math.max(hOf(pa.t, 260, 1), subs.reduce((a, s) => a + s.h, 0)) + 26 };
+    });
+    // partage droite / gauche le plus équilibré, en gardant l'ordre du cours
+    let cut = parts.length, best = Infinity;
+    for (let k = 1; k <= parts.length; k++) {
+      const a = parts.slice(0, k).reduce((x, q) => x + q.h, 0), b = parts.slice(k).reduce((x, q) => x + q.h, 0);
+      if (Math.abs(a - b) < best) { best = Math.abs(a - b); cut = k; }
+    }
+    const center = { id: 'c', t: p.t, center: true, x: 0, y: 0 };
+    const cw = est(p.t, 300);
+    center.x = Math.round(CX - cw / 2); center.y = CY - 40;
+    nodes.push(center);
+    [[parts.slice(0, cut), 1], [parts.slice(cut), -1]].forEach(([side, dir]) => {
+      const total = side.reduce((x, q) => x + q.h, 0);
+      let y = CY - total / 2;
+      const X = (col, w) => Math.round(dir > 0 ? CX + col : CX - col - w);
+      for (const pa of side) {
+        const pw = est(pa.t, 260), pid = id();
+        nodes.push({ id: pid, t: pa.t, k: 'Partie ' + (pa.t.match(/^[IVX]+/) || [''])[0], col: pa.c, lvl: 1, x: X(cw / 2 + 90, pw), y: Math.round(y + pa.h / 2 - hOf(pa.t, 260, 1) / 2) });
+        links.push(['c', pid]);
+        let ys = y;
+        for (const su of pa.subs) {
+          let parent = pid, leafCol = 640;
+          if (su.t) {
+            const sid = id(), sw = est(su.t, 240);
+            nodes.push({ id: sid, t: su.t, k: 'Sous-partie', col: pa.c, lvl: 2, x: X(cw / 2 + 380, sw), y: Math.round(ys + su.h / 2 - hOf(su.t, 240) / 2) });
+            links.push([pid, sid]);
+            parent = sid; leafCol = 680;
+          } else leafCol = 420;
+          let yl = ys + (su.h - su.leaves.reduce((a, l) => a + l.h, 0)) / 2;
+          for (const l of su.leaves) {
+            const lid = id(), lw = est(l.t2, 240);
+            nodes.push({ id: lid, t: l.t2, k: 'Article', col: pa.c, lvl: 3, d: l.d, a: p.file + '#' + l.a, x: X(cw / 2 + leafCol, lw), y: Math.round(yl) });
+            links.push([parent, lid]);
+            yl += l.h;
+          }
+          ys += su.h;
+        }
+        y += pa.h;
+      }
+    });
+    // on garde tout dans le plan de travail
+    const minY = Math.min(...nodes.map((n) => n.y)), maxY = Math.max(...nodes.map((n) => n.y));
+    const shift = minY < 20 ? 20 - minY : maxY > H - 140 ? H - 140 - maxY : 0;
+    nodes.forEach((n) => { n.y += shift; n.x = Math.max(10, Math.min(W - 270, n.x)); });
+    return { t: p.n + '. ' + p.t, nodes, links, tpl: p.file };
+  }
   document.getElementById('new').addEventListener('click', () => {
     const id = 'm' + Date.now();
     store.maps[id] = blank('Nouvelle carte');
@@ -425,7 +621,9 @@ body{display:flex;flex-direction:column;overflow:hidden}
   window.addEventListener('afterprint', () => { if (saved) wrap.scrollTo(saved[0], saved[1]); });
   document.getElementById('print').addEventListener('click', () => window.print());
 
-  window.addEventListener('hgg-sync', () => { const s = read(); if (s && s.maps) { store = s; if (!store.maps[store.cur]) store.cur = Object.keys(store.maps)[0]; render(); search(); } });
+  // synchronisation avec le compte : jamais au milieu d'un déplacement (c'était la cause des bulles « qui sautent »)
+  function applySync() { const s = read(); if (s && s.maps) { store = s; if (!store.maps[store.cur]) store.cur = Object.keys(store.maps)[0]; render(); search(); } }
+  window.addEventListener('hgg-sync', () => { if (drag || pan || document.querySelector('[contenteditable=true]')) pendingSync = true; else applySync(); });
   render(); search(); say(); setZoom(1); fit();
 }
 </script>
