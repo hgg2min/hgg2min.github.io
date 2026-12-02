@@ -34,6 +34,9 @@
     '[data-theme=dark] .hgg-seg{background:#2A2825}' +
     '[data-theme=dark] .hgg-seg button{color:#EDEBE6}' +
     '[data-theme=dark] .hgg-seg button[aria-pressed=true]{background:#3A3833}' +
+    '.hgg-focusbtn{width:100%;text-align:left;font:600 13.5px Inter,system-ui,sans-serif;border:1.5px solid #E4E0D8;border-radius:9px;padding:9px 10px;background:none;color:inherit;cursor:pointer}' +
+    '.hgg-focusbtn small{font-weight:500;opacity:.6}.hgg-focusbtn:hover{border-color:currentColor}' +
+    '[data-theme=dark] .hgg-focusbtn{border-color:#3A3832}' +
     '@media print{.hgg-set,.hgg-menu{display:none!important}}';
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -49,11 +52,12 @@
     menu.hidden = true;
     menu.setAttribute('role', 'dialog');
     menu.innerHTML = '<p>Apparence</p><div class="hgg-seg">' +
-      '<button type="button" data-t="light">☀ Jour</button><button type="button" data-t="dark">☾ Nuit</button><button type="button" data-t="auto">Auto</button></div>';
+      '<button type="button" data-t="light">☀ Jour</button><button type="button" data-t="dark">☾ Nuit</button><button type="button" data-t="auto">Auto</button></div>' +
+      '<p style="margin-top:12px">Travail</p><button type="button" class="hgg-focusbtn">🎯 Mode concentration <small>(Maj + F)</small></button>';
     document.body.appendChild(menu);
     var gear = host.querySelector('.hgg-gear');
 
-    function mark() { menu.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.t === get()); }); }
+    function mark() { menu.querySelectorAll('[data-t]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.t === get()); }); }
     function close() { menu.hidden = true; gear.setAttribute('aria-expanded', 'false'); }
     gear.addEventListener('click', function (e) {
       e.stopPropagation();
@@ -66,6 +70,7 @@
       gear.setAttribute('aria-expanded', 'true');
     });
     menu.addEventListener('click', function (e) {
+      if (e.target.closest('.hgg-focusbtn')) { close(); if (window.HGG_FOCUS) window.HGG_FOCUS.toggle(); return; }
       e.stopPropagation();
       var b = e.target.closest('button');
       if (!b) return;

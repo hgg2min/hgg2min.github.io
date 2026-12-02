@@ -49,6 +49,8 @@
     '.hgg-drawer .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#E4E0D8;border-radius:9px;padding:3px}' +
     '.hgg-drawer .seg button{font:600 13px Inter,system-ui,sans-serif;border:0;border-radius:7px;padding:8px 4px;background:none;color:#1C1C1A;cursor:pointer}' +
     '.hgg-drawer .seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18)}' +
+    '.hgg-drawer .focus{width:100%;text-align:left;font:600 14px Inter,system-ui,sans-serif;border:1.5px solid #D6D1C6;border-radius:9px;padding:9px 10px;background:#fff;color:#1C1C1A;cursor:pointer}' +
+    '[data-theme=dark] .hgg-drawer .focus{background:#232220;color:#EDEBE6;border-color:#3A3832}' +
     '[data-theme=dark] .hgg-drawer .sets{background:#1E1D1B;border-color:#2E2C28}' +
     '[data-theme=dark] .hgg-drawer .seg{background:#2A2825}[data-theme=dark] .hgg-drawer .seg button{color:#EDEBE6}[data-theme=dark] .hgg-drawer .seg button[aria-pressed=true]{background:#3A3833}' +
     // flèche retour
@@ -251,7 +253,8 @@
     }
 
     var html = '<div class="dh"><button class="set" type="button" aria-expanded="false">' + svg('gear') + 'Réglages</button><button class="x" type="button" aria-label="Fermer le menu">' + svg('close') + '</button></div>' +
-      '<div class="sets" hidden><p class="lab">Apparence</p><div class="seg"><button type="button" data-t="light">☀ Jour</button><button type="button" data-t="dark">☾ Nuit</button><button type="button" data-t="auto">Auto</button></div></div>' +
+      '<div class="sets" hidden><p class="lab">Apparence</p><div class="seg"><button type="button" data-t="light">☀ Jour</button><button type="button" data-t="dark">☾ Nuit</button><button type="button" data-t="auto">Auto</button></div>' +
+      '<p class="lab" style="margin-top:12px">Travail</p><button type="button" class="focus">🎯 Mode concentration</button></div>' +
       '<div class="db">';
     html += plan();
     html += '<div class="sec">' + NAV.pages.map(function (p) { return link(p.href, 'pg', svg(p.i) + esc(p.t)); }).join('') +
@@ -275,7 +278,7 @@
     var sets = drawer.querySelector('.sets'), setBtn = drawer.querySelector('.set');
     function markTheme() { var t = window.HGG_THEME ? window.HGG_THEME.get() : 'light'; sets.querySelectorAll('[data-t]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.t === t); }); }
     setBtn.addEventListener('click', function () { sets.hidden = !sets.hidden; setBtn.setAttribute('aria-expanded', !sets.hidden); markTheme(); });
-    sets.addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (b && window.HGG_THEME) { window.HGG_THEME.set(b.dataset.t); markTheme(); } });
+    sets.addEventListener('click', function (e) { if (e.target.closest('.focus')) { close(); if (window.HGG_FOCUS) window.HGG_FOCUS.toggle(); return; } var b = e.target.closest('[data-t]'); if (b && window.HGG_THEME) { window.HGG_THEME.set(b.dataset.t); markTheme(); } });
     window.addEventListener('hgg-sync', markTheme);
     drawer.addEventListener('click', function (e) { if (e.target.closest('a[href^="#"]')) close(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
