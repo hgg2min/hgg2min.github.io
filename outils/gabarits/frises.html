@@ -190,6 +190,7 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
 @keyframes won{50%{box-shadow:0 0 0 5px #FFD866}}
 .sm-foot{position:relative;display:flex;justify-content:center;gap:14px;margin-top:12px;font:600 11px Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.75)}
 .sm-foot span:first-child,.sm-foot span:last-child{color:#FFD866}
+
 /* le levier : un trait, une boule, dessinés */
 .sm-lever{position:relative;display:flex;justify-content:center}
 .sm-slot{position:absolute;left:8px;top:50%;width:18px;height:86px;transform:translateY(-50%);border:2.5px solid var(--line);border-left:0;border-radius:0 10px 10px 0}
@@ -305,7 +306,7 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
         </div>
         <div class="sm-foot" aria-hidden="true"><span>★</span><span>Chapitres 2 à 6</span><span>★</span></div>
       </div>
-      <p class="gr-hint">Fais tourner la roulette (molette, doigt) et lâche : la frise s'ouvre. <kbd>Espace</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Z</kbd> <kbd>S</kbd> : changer de chapitre · <kbd>Entrée</kbd> : ouvrir · <kbd>L</kbd> : tirer le levier.</p>
+      <p class="gr-hint">Fais tourner le rouleau (ou tire le levier) et lâche : la frise s'ouvre.<span class="kb"> <kbd>Espace</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Z</kbd> <kbd>S</kbd> : changer de chapitre · <kbd>Entrée</kbd> : ouvrir · <kbd>L</kbd> : tirer le levier.</span></p>
     </div>
     <div class="frview" id="frview">
     <div class="row"><button class="btn" type="button" id="grback">← Toutes les frises</button><label for="th" hidden>Frise</label><select id="th" hidden data-natif></select><span class="lod" id="thmode" role="group" aria-label="Mode"><button type="button" data-m="learn" aria-pressed="true">Apprendre</button><button type="button" data-m="ev" aria-pressed="false">S'entraîner : placer les événements</button><button type="button" data-m="dt" aria-pressed="false">S'entraîner : placer les dates</button></span></div>

@@ -185,3 +185,5 @@ html.hgg-exo .hgg-back-set{display:none}
 .hgg-launch>*{position:relative}
 .hgg-launch>.lw{position:absolute;right:-30px;bottom:-34px;width:190px;height:190px;color:var(--c,var(--ink));opacity:.07;pointer-events:none;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
 .hgg-launch .go{background:var(--c,var(--ink));color:#fff}
+/* écrans tactiles : pas de raccourcis clavier (inutiles au doigt) */
+@media (hover:none) and (pointer:coarse){.kb,.keys,button kbd{display:none!important}}
