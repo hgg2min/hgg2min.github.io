@@ -239,6 +239,7 @@ main{padding-block:18px 48px}
 .cockpit.go .plan{animation-delay:.1s}
 .cockpit.go .dash>.chart:nth-child(1){animation-delay:.25s}.cockpit.go .dash>.chart:nth-child(2){animation-delay:.35s}.cockpit.go .dash>.chart:nth-child(3){animation-delay:.45s}.cockpit.go .dash>.chart:nth-child(4){animation-delay:.55s}.cockpit.go .dash>.chart:nth-child(5){animation-delay:.65s}
 @keyframes boot{0%{opacity:0;transform:translateY(14px) scale(.985);filter:brightness(1.5) saturate(.3)}55%{opacity:1;filter:brightness(1.15)}70%{filter:brightness(.92)}100%{opacity:1;transform:none;filter:none}}
+.cockpit.go .pie .dm{animation:sweep 1.6s cubic-bezier(.45,.05,.25,1) .45s both}
 .cockpit.go .gauge .arc{animation:sweep 1.5s cubic-bezier(.3,.7,.2,1) both;animation-delay:calc(.5s + var(--d,0s))}
 @keyframes sweep{from{stroke-dashoffset:var(--len)}}
 .cockpit.go .gauge .ndl{animation:rev 2.1s cubic-bezier(.25,.8,.25,1) .45s both}
@@ -510,7 +511,9 @@ main{padding-block:18px 48px}
       g += `<path d="M${x0} ${y0}A${R} ${R} 0 ${big} 1 ${x1} ${y1}L${x2} ${y2}A${r} ${r} 0 ${big} 0 ${x3} ${y3}Z" fill="var(--c${i})" stroke="var(--card)" stroke-width="2" data-tip="${STATE5[i]} : ${v} (${(v / tot * 100).toFixed(1).replace('.', ',')} %)"/>`;
       a0 = a1;
     });
-    return `<svg viewBox="0 0 140 140" role="img" aria-label="Répartition des ${tot} cartes">${g}<text class="tot" x="70" y="72" text-anchor="middle">${tot}</text><text class="totl" x="70" y="88" text-anchor="middle">cartes</text></svg>`;
+    // déroulé circulaire à l'arrivée : un masque découvre l'anneau dans le sens des aiguilles d'une montre
+    const L = (2 * Math.PI * 50).toFixed(1);
+    return `<svg viewBox="0 0 140 140" role="img" aria-label="Répartition des ${tot} cartes"><mask id="dmask"><circle class="dm" cx="70" cy="70" r="50" fill="none" stroke="#fff" stroke-width="34" transform="rotate(-90 70 70)" style="--len:${L};stroke-dasharray:${L}"/></mask><g mask="url(#dmask)">${g}</g><text class="tot" x="70" y="72" text-anchor="middle" data-count="${tot}">${tot}</text><text class="totl" x="70" y="88" text-anchor="middle">cartes</text></svg>`;
   }
   // compteur de vitesse : l'arc est découpé selon l'état des cartes, l'aiguille montre la part déjà vue
   function gauge(cnt) {
@@ -589,7 +592,7 @@ main{padding-block:18px 48px}
     const tot = cards.length || 1;
     sp.innerHTML = `<div class="dash">` +
       `<div class="tiles">${tiles.map(([v, l, c]) => `<div class="tile${c ? ' ' + c : ''}"><b>${v}</b><span>${l}</span></div>`).join('')}</div>` +
-      `<div class="chart p-cards"><h3>Nombre de cartes</h3><div class="gauge">${gauge(cnt)}<table class="ptab">${cnt.map((v, i) => `<tr><td><i style="background:var(--c${i})"></i>${STATE5[i]}</td><td class="r">${v}</td><td class="p">${(v / tot * 100).toFixed(1).replace('.', ',')} %</td></tr>`).join('')}<tr><td>Total</td><td class="r">${cards.length}</td><td></td></tr></table></div></div>` +
+      `<div class="chart p-cards"><h3>Nombre de cartes</h3><div class="pie">${donut(cnt)}<table class="ptab">${cnt.map((v, i) => `<tr><td><i style="background:var(--c${i})"></i>${STATE5[i]}</td><td class="r">${v}</td><td class="p">${(v / tot * 100).toFixed(1).replace('.', ',')} %</td></tr>`).join('')}<tr><td>Total</td><td class="r">${cards.length}</td><td></td></tr></table></div></div>` +
       `<div class="chart p-cal"><div class="calhd"><h3>Calendrier des révisions</h3><span class="yr"><button type="button" data-y="-1" aria-label="Année précédente"${calYear <= y0 ? ' disabled' : ''}>◀</button>${calYear}<button type="button" data-y="1" aria-label="Année suivante"${calYear >= new Date().getFullYear() ? ' disabled' : ''}>▶</button></span></div>` +
       calendar(L, calYear) +
       `<div class="calsum"><span>Jours révisés : <b>${inYear.length}</b> sur ${Math.max(1, passed)} (${pct(inYear.length, Math.max(1, passed))} %)</span><span>Moyenne : <b>${inYear.length ? Math.round(yN / inYear.length) : 0}</b> cartes par jour révisé</span><span>Total ${calYear} : <b>${yN}</b> cartes</span></div></div>` +

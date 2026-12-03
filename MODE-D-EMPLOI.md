@@ -453,7 +453,7 @@ Dans **Placer → Frise**, une série de 10 dates est toujours tirée dans **un 
   - La page utilise toute la largeur de l'écran.
 - **Animation de démarrage**
   - Chaque instrument s'allume l'un après l'autre.
-  - La jauge « Nombre de cartes » est un compteur de vitesse : l'arc se remplit, l'aiguille monte au maximum puis revient sur la part de cartes déjà vues.
+  - L'anneau « Nombre de cartes » garde son dessin et se déroule en cercle, dans le sens des aiguilles d'une montre, pendant que le total défile.
   - Les barres poussent, le calendrier se remplit et tous les nombres défilent depuis 0.
   - Rien de tout cela ne s'anime si l'appareil demande de réduire les animations.
 - **Mon agenda** (dans le plan) : le site repère tes **DS et colles de géopolitique** et en fait ton échéance.
