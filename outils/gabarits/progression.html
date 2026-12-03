@@ -12,7 +12,8 @@
 :root{--l1:#D6E3F3;--l2:#5A8FD0;--l3:#1C5FA8}
 [data-theme=dark]{--l1:#2F5A8C;--l2:#4C86CF;--l3:#8DB6E8}
 main{padding-block:18px 48px}
-.wrap{max-width:min(1600px,100%)}
+.wrap{max-width:min(1800px,100%)}
+@media(min-width:900px){main.wrap,.lhead>.wrap{padding-left:max(24px,2vw);padding-right:max(24px,2vw)}}
 /* statistiques */
 #fc{--ok:#1C5FA8;--ko:#D9622B;--s0:#D6E3F3;--s1:#9DBFE7;--s2:#5A8FD0;--s3:#1C5FA8;--c0:#257de0;--c1:#f2a600;--c2:#e0457f;--c3:#008a17;--c4:#6a4ce2}
 /* tableau de bord : tout sur un écran d'ordinateur portable, sans défiler */
@@ -154,14 +155,13 @@ main{padding-block:18px 48px}
 </div></div>
 
 <main class="wrap">
-  <section class="plan" id="plan"></section>
   <section class="hero" id="hero">
     <svg class="sky" id="sky" aria-hidden="true"></svg>
     <div class="plane" id="plane" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" fill="currentColor"/></svg></div>
     <div class="hh"><h2>Flashcards</h2><span id="hh-s"></span></div>
     <div class="tiles" id="htiles"></div>
   </section>
-  <div id="fc"></div>
+  <div class="cockpit" id="cockpit"><section class="plan" id="plan"></section><div id="fc"></div></div>
   <h2 class="sect">Progression dans le programme</h2>
   <div id="main"></div>
 </main>
@@ -200,6 +200,76 @@ main{padding-block:18px 48px}
 .plan .chs input{accent-color:#0E2A4D}
 .plan .row2{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
 .plan .row2>div{display:grid;gap:6px;flex:1 1 200px}
+</style>
+<style>
+/* ===== cockpit : le plan à gauche (élément principal), les compteurs à droite ===== */
+.cockpit{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:1000px){.cockpit{grid-template-columns:minmax(0,1fr)}}
+.cockpit .plan{margin:0}
+@media(min-width:1001px){.cockpit .plan{position:sticky;top:64px}}
+.plan .ph{padding:22px 24px}
+.plan .ph h2{font-size:clamp(24px,2.4vw,32px)}
+.plan .ph .j{font-size:clamp(38px,4vw,54px)}
+.plan .pb{padding:18px 24px 22px}
+.plan .todo{gap:10px}
+.plan .todo li a{padding:14px 16px;border-radius:14px}
+.plan .todo b{font-size:17px}.plan .todo small{font-size:13.5px}
+.plan .todo i{width:30px;height:30px}
+.cockpit .dash{grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-flow:row dense}
+.cockpit .dash .p-cards{grid-column:span 7}.cockpit .dash .p-fc{grid-column:span 5}
+.cockpit .dash .p-hist,.cockpit .dash .p-ch,.cockpit .dash .p-cal{grid-column:span 12}
+@media(max-width:1300px) and (min-width:1001px){.cockpit .dash .p-cards,.cockpit .dash .p-fc{grid-column:span 12}}
+@media(max-width:620px){.cockpit .dash .p-cards,.cockpit .dash .p-fc{grid-column:span 12}}
+/* jauge « compteur de vitesse » */
+.gauge{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.gauge svg{flex:none;width:min(240px,100%);height:auto;overflow:visible}
+.gauge .ptab{flex:1;min-width:170px}
+.gauge .arc{fill:none;stroke-width:15;stroke-linecap:butt}
+.gauge .trk{fill:none;stroke:var(--empty);stroke-width:15}
+.gauge .tk{stroke:var(--sub);stroke-width:1.4;opacity:.6}
+.gauge .tk.b{stroke-width:2.2;opacity:.9}
+.gauge .tl{font:600 8.5px Inter,system-ui,sans-serif;fill:var(--sub)}
+.gauge .ndl{transform-origin:100px 100px;transform:rotate(var(--a))}
+.gauge .ndl line{stroke:#C62828;stroke-width:3;stroke-linecap:round}
+.gauge .hub{fill:var(--ink)}
+.gauge .big{font:700 30px "Source Serif 4",Georgia,serif;fill:var(--ink)}
+.gauge .lbl{font:600 9.5px Inter,system-ui,sans-serif;fill:var(--sub);text-transform:uppercase;letter-spacing:.06em}
+/* démarrage : chaque instrument s'allume comme dans un cockpit */
+.cockpit.go .chart,.cockpit.go .plan{animation:boot .7s cubic-bezier(.2,.8,.2,1) both}
+.cockpit.go .plan{animation-delay:.1s}
+.cockpit.go .dash>.chart:nth-child(1){animation-delay:.25s}.cockpit.go .dash>.chart:nth-child(2){animation-delay:.35s}.cockpit.go .dash>.chart:nth-child(3){animation-delay:.45s}.cockpit.go .dash>.chart:nth-child(4){animation-delay:.55s}.cockpit.go .dash>.chart:nth-child(5){animation-delay:.65s}
+@keyframes boot{0%{opacity:0;transform:translateY(14px) scale(.985);filter:brightness(1.5) saturate(.3)}55%{opacity:1;filter:brightness(1.15)}70%{filter:brightness(.92)}100%{opacity:1;transform:none;filter:none}}
+.cockpit.go .gauge .arc{animation:sweep 1.5s cubic-bezier(.3,.7,.2,1) both;animation-delay:calc(.5s + var(--d,0s))}
+@keyframes sweep{from{stroke-dashoffset:var(--len)}}
+.cockpit.go .gauge .ndl{animation:rev 2.1s cubic-bezier(.25,.8,.25,1) .45s both}
+@keyframes rev{0%{transform:rotate(0deg)}45%{transform:rotate(240deg)}62%{transform:rotate(calc(var(--a) - 12deg))}80%{transform:rotate(calc(var(--a) + 5deg))}100%{transform:rotate(var(--a))}}
+.cockpit.go .gauge .tk{animation:blink .5s steps(2) both;animation-delay:calc(.3s + var(--d,0s))}
+@keyframes blink{0%{opacity:0}100%{opacity:.6}}
+.cockpit.go .bar-g{transform-box:fill-box;transform-origin:50% 100%;animation:growY .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.6s + var(--d,0s))}
+@keyframes growY{from{transform:scaleY(0)}}
+.cockpit.go .cal rect.d{animation:pop .35s both;animation-delay:calc(.7s + var(--d,0s))}
+@keyframes pop{from{opacity:0}}
+.cockpit.go .pbar i,.cockpit.go .plan .bar i{animation:growX 1.1s cubic-bezier(.2,.8,.2,1) both;animation-delay:.9s}
+@keyframes growX{from{width:0}}
+.cockpit.go .plan .todo li{animation:slide .5s cubic-bezier(.2,.8,.2,1) both}
+.cockpit.go .plan .todo li:nth-child(1){animation-delay:.35s}.cockpit.go .plan .todo li:nth-child(2){animation-delay:.45s}.cockpit.go .plan .todo li:nth-child(3){animation-delay:.55s}.cockpit.go .plan .todo li:nth-child(4){animation-delay:.65s}.cockpit.go .plan .todo li:nth-child(5){animation-delay:.75s}
+@keyframes slide{from{opacity:0;transform:translateX(-18px)}}
+@media (prefers-reduced-motion:reduce){.cockpit.go *{animation:none!important}}
+/* agenda */
+.agenda{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:14px}
+.agenda .ag-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.agenda .ag-h b{font-size:14.5px;margin-right:auto}
+.agenda button,.agenda label.btn{font:600 13px Inter,system-ui,sans-serif;padding:7px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.agenda button.g{background:#1C5FA8;border-color:#1C5FA8;color:#fff}
+.agenda ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.agenda li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:var(--bg2,rgba(0,0,0,.03))}
+.agenda li .k{flex:none;font:800 11px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:#fff;background:#B3372C;border-radius:999px;padding:3px 8px}
+.agenda li .k.c{background:#4A2E4F}
+.agenda li span{flex:1;min-width:0}
+.agenda li small{display:block;color:var(--sub);font-size:12px}
+.agenda li button{padding:5px 10px;font-size:12px}
+.agenda .msg{color:var(--sub);font-size:12.5px;margin:6px 0 0}
+.agenda .msg:empty{display:none}
 </style>
 <script id="data" type="application/json">{{DATA}}</script>
 <script>
@@ -240,6 +310,101 @@ main{padding-block:18px 48px}
     });
     on.addEventListener('change', go); h.addEventListener('change', () => { if (on.checked) go(); });
   }
+
+  // ---------- agenda : les DS et colles de géopolitique deviennent les échéances du plan ----------
+  // Google Agenda (connexion, lecture seule) ou fichier .ics (export d'Apple Calendrier, de Google Agenda, de l'ENT…)
+  const EKEY = 'hgg-echeances';
+  const EVAL = /\b(ds|d\.s\.?|devoirs?\s+surveill[ée]s?|devoir sur table|colles?|kh[oô]ll?es?|interros?|interrogations?|concours blanc|cb)\b/i;
+  const GG = /(\bhgg\b|\bgg\b|g[ée]o\s*-?\s*po|g[ée]opolitique|histoire|g[ée]ographie|\bg[ée]o\b|\bhg\b|monde contemporain)/i;
+  const OTHER = /(maths?|math[ée]matiques|anglais|espagnol|allemand|eco(nomie)?\b|esh\b|culture g[ée]n[ée]rale|philo|fran[çc]ais|lv[12]|informatique)/i;
+  const isoDay = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  function classify(title, desc) {
+    const t = `${title || ''} ${desc || ''}`;
+    if (!EVAL.test(t)) return null;
+    // uniquement la géopolitique : le titre (ou la description) doit la nommer, et ne pas désigner une autre matière
+    if (!GG.test(t) || (OTHER.test(title || '') && !GG.test(title || ''))) return null;
+    return /(colles?|kh[oô]ll?es?|interro)/i.test(t) ? 'colle' : 'ds';
+  }
+  const echs = () => load(EKEY, { list: [], src: '', at: 0 });
+  function keepEchs(list, src) {
+    const t = today(), seen = new Set();
+    list = list.filter((e) => e.d >= t && !seen.has(e.d + e.t) && seen.add(e.d + e.t)).sort((a, b) => a.d.localeCompare(b.d)).slice(0, 30);
+    try { localStorage.setItem(EKEY, JSON.stringify({ list, src, at: Date.now() })); } catch (e) {}
+    autoPlan();
+    return list;
+  }
+  // la prochaine échéance repérée devient le plan, sauf si tu as réglé toi-même un plan qui n'est pas encore passé
+  function autoPlan() {
+    const E = echs().list.filter((e) => e.d >= today()), P = load(PKEY, null);
+    if (!E.length) return;
+    const n = E[0];
+    if (P && !P.auto && P.date >= today()) return;
+    if (P && P.auto && P.date === n.d && P.label === n.lab) return;
+    savePlan({ label: n.lab, date: n.d, ch: P && P.ch && P.ch.length ? P.ch : DATA.fiches.map((f) => f.file), from: today(), auto: true });
+  }
+  const labOf = (kind) => (kind === 'colle' ? 'Colle de géopolitique' : 'DS de géopolitique');
+  async function fromGoogle(msg) {
+    if (!window.HGG_CLOUD || !HGG_CLOUD.calendarToken) { msg.textContent = 'Connexion indisponible : vérifie ta connexion internet.'; return; }
+    msg.textContent = 'Connexion à Google Agenda…';
+    let tok;
+    try { tok = await HGG_CLOUD.calendarToken(); } catch (e) { msg.textContent = e.code === 'auth/popup-closed-by-user' ? 'Connexion annulée.' : 'Connexion refusée (' + (e.code || e.message) + ').'; return; }
+    if (!tok) { msg.textContent = 'Google n\'a pas donné l\'accès à l\'agenda.'; return; }
+    msg.textContent = 'Lecture de tes agendas…';
+    const H = { Authorization: 'Bearer ' + tok }, now = new Date(), max = new Date(Date.now() + 200 * DAY);
+    try {
+      const cl = await (await fetch('https://www.googleapis.com/calendar/v3/users/me/calendarList?minAccessRole=reader', { headers: H })).json();
+      if (cl.error) throw new Error(cl.error.message);
+      const out = [];
+      for (const c of (cl.items || []).slice(0, 25)) {
+        const u = `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(c.id)}/events?singleEvents=true&orderBy=startTime&maxResults=500&timeMin=${now.toISOString()}&timeMax=${max.toISOString()}`;
+        const r = await (await fetch(u, { headers: H })).json();
+        for (const ev of r.items || []) {
+          const kind = classify(ev.summary, ev.description); if (!kind) continue;
+          const st = ev.start && (ev.start.dateTime || ev.start.date); if (!st) continue;
+          out.push({ d: isoDay(new Date(ev.start.date ? st + 'T12:00:00' : st)), t: (ev.summary || '').slice(0, 80), k: kind, lab: labOf(kind) });
+        }
+      }
+      const list = keepEchs(out, 'Google Agenda');
+      msg.textContent = list.length ? `${list.length} DS ou colle${list.length > 1 ? 's' : ''} de géopolitique trouvé${list.length > 1 ? 's' : ''}.` : 'Aucun DS ni colle de géopolitique dans les 200 prochains jours. Les événements doivent contenir « DS » ou « colle » et « géopo », « HGG » ou « GG ».';
+    } catch (e) { msg.textContent = 'Lecture impossible : ' + e.message; return; }
+    drawPlan();
+  }
+  function parseIcs(txt) {
+    const lines = txt.replace(/\r?\n[ \t]/g, '').split(/\r?\n/), out = [];
+    let ev = null;
+    const un = (v) => v.replace(/\\n/gi, ' ').replace(/\\([,;\\])/g, '$1');
+    for (const l of lines) {
+      if (l === 'BEGIN:VEVENT') ev = {};
+      else if (l === 'END:VEVENT' && ev) { if (ev.s) { const m = ev.s.match(/^(\d{4})(\d{2})(\d{2})/); if (m) { const kind = classify(ev.t, ev.x); if (kind) out.push({ d: `${m[1]}-${m[2]}-${m[3]}`, t: (ev.t || '').slice(0, 80), k: kind, lab: labOf(kind) }); } } ev = null; }
+      else if (ev) {
+        const i = l.indexOf(':'); if (i < 0) continue;
+        const key = l.slice(0, i).split(';')[0], val = l.slice(i + 1);
+        if (key === 'SUMMARY') ev.t = un(val); else if (key === 'DESCRIPTION') ev.x = un(val); else if (key === 'DTSTART') ev.s = val;
+      }
+    }
+    return out;
+  }
+  function agendaHtml() {
+    const E = echs(), list = E.list.filter((e) => e.d >= today());
+    const fmtD = (d) => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
+    return `<div class="agenda"><div class="ag-h"><b>📅 Mon agenda</b><button class="g" type="button" id="ag-g">${E.src === 'Google Agenda' ? 'Actualiser' : 'Connecter'} Google Agenda</button><label class="btn" for="ag-f">Importer un .ics (Apple)</label><input type="file" id="ag-f" accept=".ics,text/calendar" hidden></div>` +
+      (list.length ? `<ul>${list.slice(0, 5).map((e, i) => `<li><span class="k${e.k === 'colle' ? ' c' : ''}">${e.k === 'colle' ? 'Colle' : 'DS'}</span><span>${esc(e.t || e.lab)}<small>${fmtD(e.d)} · J-${Math.max(0, Math.round((new Date(e.d + 'T12:00:00') - new Date(today() + 'T12:00:00')) / DAY))}</small></span>${i ? `<button type="button" data-use="${e.d}">Viser celle-ci</button>` : ''}</li>`).join('')}</ul>` : '') +
+      `<p class="msg" id="ag-m">${E.at ? `Dernière lecture : ${E.src}, ${new Date(E.at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}. La prochaine échéance devient ton plan automatiquement.` : 'Le site repère dans ton agenda les DS et colles de géopolitique (titre avec « DS » ou « colle » et « géopo », « HGG » ou « GG ») et en fait ton échéance.'}</p></div>`;
+  }
+  function bindAgenda() {
+    const g = planEl.querySelector('#ag-g'), f = planEl.querySelector('#ag-f'), m = planEl.querySelector('#ag-m');
+    if (!g) return;
+    g.addEventListener('click', () => fromGoogle(m));
+    f.addEventListener('change', () => {
+      const file = f.files[0]; if (!file) return;
+      file.text().then((t) => { const list = keepEchs(parseIcs(t), 'fichier ' + file.name.slice(0, 30)); drawPlan(); const mm = planEl.querySelector('#ag-m'); if (mm) mm.textContent = list.length ? `${list.length} DS ou colle${list.length > 1 ? 's' : ''} de géopolitique trouvé${list.length > 1 ? 's' : ''} dans le fichier.` : 'Aucun DS ni colle de géopolitique à venir dans ce fichier.'; });
+    });
+    planEl.querySelectorAll('[data-use]').forEach((b) => b.addEventListener('click', () => {
+      const e = echs().list.find((x) => x.d === b.dataset.use), P = load(PKEY, null); if (!e) return;
+      savePlan({ label: e.lab, date: e.d, ch: P && P.ch ? P.ch : DATA.fiches.map((x) => x.file), from: today(), auto: false });
+      drawPlan();
+    }));
+  }
   function drawPlan() {
     const P = load(PKEY, null);
     const chOpts = (sel) => DATA.fiches.map((f) => `<label><input type="checkbox" name="ch" value="${esc(f.file)}"${!sel || sel.includes(f.file) ? ' checked' : ''}>${f.n}. ${esc(f.t)}</label>`).join('');
@@ -250,13 +415,13 @@ main{padding-block:18px 48px}
         `<div><label for="pl-d">Date</label><input type="date" id="pl-d" value="${esc(d0)}" min="${today()}" required></div></div>` +
         `<label>Chapitres à réviser</label><div class="chs">${chOpts(P && P.ch)}</div>` +
         `<div class="row2"><button class="btn primary" type="submit">${P ? 'Mettre à jour le plan' : 'Créer mon plan'}</button>${P ? '<button class="btn" type="button" id="pl-x">Supprimer le plan</button>' : ''}</div></form>` +
-        `<p class="note">Le site découpe ce qu'il te reste à apprendre en doses quotidiennes jusqu'à la date, et les coche tout seul quand tu les fais.</p>${rappelHtml()}</div>`;
-      bindRappel();
+        `<p class="note">Le site découpe ce qu'il te reste à apprendre en doses quotidiennes jusqu'à la date, et les coche tout seul quand tu les fais.</p>${agendaHtml()}${rappelHtml()}</div>`;
+      bindRappel(); bindAgenda();
       planEl.querySelector('#pf').addEventListener('submit', (e) => {
         e.preventDefault();
         const ch = [...planEl.querySelectorAll('input[name=ch]:checked')].map((x) => x.value);
         if (!ch.length) { alert('Choisis au moins un chapitre.'); return; }
-        savePlan({ label: planEl.querySelector('#pl-l').value.trim() || 'Échéance', date: planEl.querySelector('#pl-d').value, ch, from: P && P.from || today() });
+        savePlan({ label: planEl.querySelector('#pl-l').value.trim() || 'Échéance', date: planEl.querySelector('#pl-d').value, ch, from: P && P.from || today(), auto: false });
         planEdit = false; drawPlan();
       });
       const x = planEl.querySelector('#pl-x'); if (x) x.addEventListener('click', () => { localStorage.removeItem(PKEY); planEdit = false; drawPlan(); });
@@ -287,15 +452,15 @@ main{padding-block:18px 48px}
       { b: 'Mode 2 minutes', s: 'un sprint de rappel, n\'importe quand', u: 'exercices.html#deux-minutes', d: !!doneLog['2min'], e: '', k: '2min' },
     ].filter(Boolean);
     const nd = tasks.filter((t) => t.d).length;
-    planEl.innerHTML = `<div class="ph"><div><h2>${esc(P.label)}</h2><span style="opacity:.85;font-size:13.5px">${new Date(P.date + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</span></div>` +
+    planEl.innerHTML = `<div class="ph"><div><h2>${esc(P.label)}</h2><span style="opacity:.85;font-size:13.5px">${new Date(P.date + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}${P.auto ? ' · 📅 repéré dans ton agenda' : ''}</span></div>` +
       `<div class="j">J-${left}<small>${left > 1 ? 'jours restants' : 'c\'est demain !'}</small></div><button class="ed" type="button" id="pl-e">Modifier</button></div>` +
       `<div class="pb"><ul class="todo">${tasks.map((t) => `<li class="${t.d ? 'done' : ''}"><a href="${t.u}"${t.k ? ` data-k="${t.k}"` : ''}><i>${t.d ? '✓' : ''}</i><span><b>${esc(t.b)}</b><small>${esc(t.s)}</small></span><em>${t.e}</em></a></li>`).join('')}</ul>` +
-      `<div class="bar"><i style="width:${Math.round(nd / tasks.length * 100)}%"></i></div><p class="note">Aujourd'hui : ${nd}/${tasks.length} fait${nd > 1 ? 's' : ''}. Les flashcards et le défi se cochent tout seuls ; le reste se coche quand tu ouvres l'exercice.</p>${rappelHtml()}</div>`;
-    bindRappel();
+      `<div class="bar"><i style="width:${Math.round(nd / tasks.length * 100)}%"></i></div><p class="note">Aujourd'hui : ${nd}/${tasks.length} fait${nd > 1 ? 's' : ''}. Les flashcards et le défi se cochent tout seuls ; le reste se coche quand tu ouvres l'exercice.</p>${agendaHtml()}${rappelHtml()}</div>`;
+    bindRappel(); bindAgenda();
     planEl.querySelector('#pl-e').addEventListener('click', () => { planEdit = true; drawPlan(); });
     planEl.querySelectorAll('a[data-k]').forEach((a) => a.addEventListener('click', () => { const all = load('hgg-plan-done', {}); all[today()] = Object.assign(all[today()] || {}, { [a.dataset.k]: 1 }); for (const k of Object.keys(all)) if (k < today()) delete all[k]; try { localStorage.setItem('hgg-plan-done', JSON.stringify(all)); } catch (e) {} }));
   }
-  setTimeout(drawPlan, 0);   // après la définition des fonctions de statistiques
+  setTimeout(() => { autoPlan(); drawPlan(); }, 0);   // après la définition des fonctions de statistiques
   addEventListener('hgg-sync', () => { SRS = load('hgg-srs', {}); if (!planEdit) drawPlan(); });
   if (location.hash === '#plan') setTimeout(() => planEl.scrollIntoView({ block: 'start' }), 50);
 
@@ -315,6 +480,7 @@ main{padding-block:18px 48px}
     vals.forEach((v, i) => {
       const x = pl + i * bw + bw * 0.18, w = bw * 0.64;
       let acc = 0;
+      g += `<g class="bar-g" style="--d:${(i * 0.03).toFixed(2)}s">`;
       v.parts.forEach((p, k) => {
         if (!p) return;
         const yb = y(acc) - (acc ? 2 : 0), yt = Math.min(y(acc + p), yb - 1); acc += p;   // 2 px d'écart avec le segment du dessous
@@ -324,7 +490,7 @@ main{padding-block:18px 48px}
         if (last && hgt > 4) g += `<rect x="${x}" y="${yt + hgt / 2}" width="${w}" height="${hgt / 2}" fill="var(${opt.colors[k]})"/>`;
       });
       if (i % opt.every === 0 || (i === n - 1 && (n - 1) % opt.every >= opt.every * 0.6)) g += `<text class="ax" x="${x + w / 2}" y="${H - 6}" text-anchor="middle">${esc(v.label)}</text>`;
-      g += `<rect class="hit" x="${pl + i * bw}" y="0" width="${bw}" height="${H - pb}" data-tip="${esc(v.tip)}"/>`;
+      g += `</g><rect class="hit" x="${pl + i * bw}" y="0" width="${bw}" height="${H - pb}" data-tip="${esc(v.tip)}"/>`;
     });
     return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opt.aria)}">${g}</svg>`;
   }
@@ -346,6 +512,27 @@ main{padding-block:18px 48px}
     });
     return `<svg viewBox="0 0 140 140" role="img" aria-label="Répartition des ${tot} cartes">${g}<text class="tot" x="70" y="72" text-anchor="middle">${tot}</text><text class="totl" x="70" y="88" text-anchor="middle">cartes</text></svg>`;
   }
+  // compteur de vitesse : l'arc est découpé selon l'état des cartes, l'aiguille montre la part déjà vue
+  function gauge(cnt) {
+    const tot = cnt.reduce((a, b) => a + b, 0) || 1, C = 100, R = 78, A0 = -210, SW = 240;
+    const rad = (d) => d * Math.PI / 180, P = (r, d) => [C + r * Math.cos(rad(d)), C + r * Math.sin(rad(d))];
+    const arc = (r, a, b) => { const [x0, y0] = P(r, a), [x1, y1] = P(r, b); return `M${x0.toFixed(2)} ${y0.toFixed(2)}A${r} ${r} 0 ${b - a > 180 ? 1 : 0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`; };
+    let g = `<path class="trk" d="${arc(R, A0, A0 + SW)}"/>`, a = A0, k = 0;
+    cnt.forEach((v, i) => {
+      if (!v) return;
+      const b = a + v / tot * SW, gap = b - a > 3 ? 1 : 0, len = (rad(b - a - gap) * R).toFixed(1);
+      g += `<path class="arc" d="${arc(R, a, b - gap)}" stroke="var(--c${i})" style="--len:${len};--d:${(k++ * 0.18).toFixed(2)}s;stroke-dasharray:${len}" data-tip="${STATE5[i]} : ${v} (${(v / tot * 100).toFixed(1).replace('.', ',')} %)"/>`;
+      a = b;
+    });
+    for (let t = 0; t <= 10; t++) {
+      const d = A0 + t * SW / 10, [x0, y0] = P(R - 13, d), [x1, y1] = P(R - (t % 5 ? 19 : 23), d), [xl, yl] = P(R + 17, d);
+      g += `<line class="tk${t % 5 ? '' : ' b'}" style="--d:${(t * 0.04).toFixed(2)}s" x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}"/>` + (t % 5 ? '' : `<text class="tl" x="${xl}" y="${yl + 3}" text-anchor="middle">${t * 10}</text>`);
+    }
+    const seen = tot - cnt[0], ang = seen / tot * SW;
+    g += `<g class="ndl" style="--a:${ang.toFixed(1)}deg"><line x1="${C}" y1="${C}" x2="${P(R - 20, A0)[0]}" y2="${P(R - 20, A0)[1]}"/></g><circle class="hub" cx="${C}" cy="${C}" r="5"/>`;
+    g += `<text class="big" x="${C}" y="${C + 44}" text-anchor="middle" data-count="${Math.round(seen / tot * 100)}">${Math.round(seen / tot * 100)} %</text><text class="lbl" x="${C}" y="${C + 58}" text-anchor="middle">des ${tot} cartes vues</text>`;
+    return `<svg viewBox="0 -2 200 168" role="img" aria-label="${seen} cartes vues sur ${tot}">${g}</svg>`;
+  }
   function calendar(L, year) {
     // une case par jour, semaines en colonnes, du lundi au dimanche ; plus c'est foncé, plus il y a eu de cartes
     const jan1 = new Date(year, 0, 1), start = new Date(jan1); start.setDate(1 - ((jan1.getDay() + 6) % 7));
@@ -361,7 +548,7 @@ main{padding-block:18px 48px}
       if (d.getDate() === 1) { lastM = d.getMonth(); g += `<text x="${ox + (dow ? w + 1 : w) * (cs + gp)}" y="9">${MO[lastM]}</text>`; }   // nom du mois au-dessus de sa première semaine complète
       const e = L[key(d)], n = e ? e.n : 0, l = lvl(n);
       const tip = `${d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'long' })} : ${n ? n + ' carte' + (n > 1 ? 's' : '') + ', ' + Math.round(e.sec / 60) + ' min' : 'aucune révision'}`;
-      g += `<rect class="d" x="${ox + w * (cs + gp)}" y="${oy + dow * (cs + gp)}" width="${cs}" height="${cs}" fill="${l < 0 ? 'var(--empty)' : `var(--s${l})`}" data-tip="${esc(tip)}"/>`;
+      g += `<rect class="d" style="--d:${(w * 0.012).toFixed(3)}s" x="${ox + w * (cs + gp)}" y="${oy + dow * (cs + gp)}" width="${cs}" height="${cs}" fill="${l < 0 ? 'var(--empty)' : `var(--s${l})`}" data-tip="${esc(tip)}"/>`;
     }
     ['L', '', 'M', '', 'V', '', 'D'].forEach((t, i) => { if (t) g += `<text x="0" y="${oy + i * (cs + gp) + 10}">${t}</text>`; });
     const W = ox + (w + 1) * (cs + gp), H = oy + 7 * (cs + gp);
@@ -402,7 +589,7 @@ main{padding-block:18px 48px}
     const tot = cards.length || 1;
     sp.innerHTML = `<div class="dash">` +
       `<div class="tiles">${tiles.map(([v, l, c]) => `<div class="tile${c ? ' ' + c : ''}"><b>${v}</b><span>${l}</span></div>`).join('')}</div>` +
-      `<div class="chart p-cards"><h3>Nombre de cartes</h3><div class="pie">${donut(cnt)}<table class="ptab">${cnt.map((v, i) => `<tr><td><i style="background:var(--c${i})"></i>${STATE5[i]}</td><td class="r">${v}</td><td class="p">${(v / tot * 100).toFixed(1).replace('.', ',')} %</td></tr>`).join('')}<tr><td>Total</td><td class="r">${cards.length}</td><td></td></tr></table></div></div>` +
+      `<div class="chart p-cards"><h3>Nombre de cartes</h3><div class="gauge">${gauge(cnt)}<table class="ptab">${cnt.map((v, i) => `<tr><td><i style="background:var(--c${i})"></i>${STATE5[i]}</td><td class="r">${v}</td><td class="p">${(v / tot * 100).toFixed(1).replace('.', ',')} %</td></tr>`).join('')}<tr><td>Total</td><td class="r">${cards.length}</td><td></td></tr></table></div></div>` +
       `<div class="chart p-cal"><div class="calhd"><h3>Calendrier des révisions</h3><span class="yr"><button type="button" data-y="-1" aria-label="Année précédente"${calYear <= y0 ? ' disabled' : ''}>◀</button>${calYear}<button type="button" data-y="1" aria-label="Année suivante"${calYear >= new Date().getFullYear() ? ' disabled' : ''}>▶</button></span></div>` +
       calendar(L, calYear) +
       `<div class="calsum"><span>Jours révisés : <b>${inYear.length}</b> sur ${Math.max(1, passed)} (${pct(inYear.length, Math.max(1, passed))} %)</span><span>Moyenne : <b>${inYear.length ? Math.round(yN / inYear.length) : 0}</b> cartes par jour révisé</span><span>Total ${calYear} : <b>${yN}</b> cartes</span></div></div>` +
@@ -449,6 +636,17 @@ main{padding-block:18px 48px}
       requestAnimationFrame(step);
     });
   }
+  // tous les nombres du tableau de bord défilent depuis 0 au démarrage
+  function countAll(root, delay) {
+    const els = root.querySelectorAll('[data-count], .plan .j, .ptab td.r, .calsum b, .chl em, .plan .todo em');
+    els.forEach((el) => {
+      const node = el.tagName === 'text' || !el.firstChild || el.firstChild.nodeType !== 3 ? el : el.firstChild;
+      const txt = node.textContent, m = txt.match(/^(\D*?)(\d+)(.*)$/s); if (!m) return;
+      const to = +m[2]; if (!to) return;
+      node.textContent = m[1] + '0' + m[3];
+      setTimeout(() => { const t0 = performance.now(); const step = (t) => { const k = Math.min(1, (t - t0) / 1300), e = 1 - Math.pow(1 - k, 3); node.textContent = m[1] + Math.round(to * e) + m[3]; if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }, delay);
+    });
+  }
   function takeOff() {
     const hero = document.getElementById('hero'), sky = document.getElementById('sky'), plane = document.getElementById('plane');
     const W = hero.clientWidth, H = hero.clientHeight, y = Math.min(H * 0.32, 40);
@@ -463,6 +661,7 @@ main{padding-block:18px 48px}
     tr.style.transition = 'stroke-dashoffset 2.6s cubic-bezier(.45,.05,.35,1)'; tr.style.strokeDashoffset = 0;
     plane.style.offsetPath = `path("${d}")`;
     plane.classList.remove('go'); void plane.offsetWidth; plane.classList.add('go');
+    setTimeout(() => { const ck = document.getElementById('cockpit'); ck.classList.remove('go'); void ck.offsetWidth; ck.classList.add('go'); countAll(ck, 650); }, 20);
     setTimeout(() => { hero.classList.add('in'); countUp(); }, 650);
     setTimeout(() => { tr.style.transition = ''; tr.classList.add('done'); }, 2700);
   }

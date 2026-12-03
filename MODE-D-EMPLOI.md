@@ -445,3 +445,26 @@ Dans **Placer → Frise**, une série de 10 dates est toujours tirée dans **un 
   - en dessous, une carte par chapitre avec ses compteurs et sa barre de cartes maîtrisées.
 - Si tu ouvres « voir la carte » pour lire l'article puis reviens, tu retombes sur **la même flashcard**, retournée si elle l'était. Cela marche aussi après un rechargement, pendant 6 heures dans le même onglet.
 - Sur l'accueil du site, « Reprendre où j'en étais » n'affiche plus que la dernière page ouverte, avec les erreurs et le plan s'il y en a.
+
+## Tableau de bord : cockpit et agenda
+- **Disposition**
+  - L'avion et les compteurs des flashcards restent en haut.
+  - En dessous, l'écran est coupé en deux : à gauche, le plan jusqu'à la prochaine échéance, en grand, qui reste visible quand on fait défiler ; à droite, les statistiques.
+  - La page utilise toute la largeur de l'écran.
+- **Animation de démarrage**
+  - Chaque instrument s'allume l'un après l'autre.
+  - La jauge « Nombre de cartes » est un compteur de vitesse : l'arc se remplit, l'aiguille monte au maximum puis revient sur la part de cartes déjà vues.
+  - Les barres poussent, le calendrier se remplit et tous les nombres défilent depuis 0.
+  - Rien de tout cela ne s'anime si l'appareil demande de réduire les animations.
+- **Mon agenda** (dans le plan) : le site repère tes **DS et colles de géopolitique** et en fait ton échéance.
+  - Il retient un événement dont le titre ou la description contient « DS », « devoir surveillé », « colle », « khôlle », « interro » ou « concours blanc », **et** « géopo », « HGG », « GG », « histoire » ou « géographie ».
+  - Les autres matières (maths, anglais…) sont ignorées.
+  - Google Agenda : bouton « Connecter Google Agenda ». Google demande l'autorisation de lire ton agenda, sans rien modifier. L'accès dure une heure et n'est pas enregistré : clique sur « Actualiser » quand ton agenda change.
+  - Apple Calendrier : il n'existe pas d'accès direct depuis un site. Exporte ton calendrier en fichier .ics (sur Mac : app Calendrier → Fichier → Exporter) puis « Importer un .ics ». Les fichiers .ics de Google ou de l'ENT marchent aussi.
+  - La prochaine échéance devient ton plan automatiquement, avec la mention « 📅 repéré dans ton agenda ».
+  - Un plan que tu as réglé toi-même n'est jamais remplacé avant sa date.
+  - « Viser celle-ci » choisit une autre échéance.
+- **Réglage à faire une fois** (console Google Cloud du projet Firebase `hgg-cb0c6`) :
+  1. API et services → Bibliothèque → activer **Google Calendar API**.
+  2. Écran de consentement OAuth → ajouter la portée `.../auth/calendar.readonly`.
+  3. Tant que l'application n'est pas validée par Google, ajouter les comptes qui s'en servent comme « utilisateurs de test ». Google affiche alors un avertissement « application non validée » : clique sur « Continuer ».

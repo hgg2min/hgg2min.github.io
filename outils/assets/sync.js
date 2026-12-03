@@ -2,7 +2,7 @@
 // Sans connexion, le site marche comme avant (tout reste dans le navigateur).
 // Une fois connecté, ces données suivent le compte : cibles « par cœur », progression des flashcards, thème.
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signOut, onAuthStateChanged, reauthenticateWithPopup } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import { getFirestore, doc, getDoc, setDoc, onSnapshot, collection, query, orderBy, limit, getDocs, where, getCountFromServer, serverTimestamp, Timestamp, deleteDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const app = initializeApp({
@@ -16,7 +16,7 @@ const app = initializeApp({
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-const KEYS = ['hgg-srs', 'hgg-pc-perso', 'hgg-pc-off', 'hgg-ess-perso', 'hgg-ess-off', 'hgg-theme', 'hgg-maps', 'hgg-defi', 'hgg-placer', 'hgg-placer-srs', 'hgg-pseudo', 'hgg-pb', 'hgg-srs-log', 'hgg-read', 'hgg-frises', 'hgg-kholles', 'hgg-annales', 'hgg-frises-ex', 'hgg-ambiance', 'hgg-texte', 'hgg-erreurs', 'hgg-last', 'hgg-plan', 'hgg-plan-done', 'hgg-sprint', 'hgg-ordres', 'hgg-rappel', 'hgg-seances', 'hgg-xp', 'hgg-quiz'];
+const KEYS = ['hgg-srs', 'hgg-pc-perso', 'hgg-pc-off', 'hgg-ess-perso', 'hgg-ess-off', 'hgg-theme', 'hgg-maps', 'hgg-defi', 'hgg-placer', 'hgg-placer-srs', 'hgg-pseudo', 'hgg-pb', 'hgg-srs-log', 'hgg-read', 'hgg-frises', 'hgg-kholles', 'hgg-annales', 'hgg-frises-ex', 'hgg-ambiance', 'hgg-texte', 'hgg-erreurs', 'hgg-last', 'hgg-plan', 'hgg-plan-done', 'hgg-sprint', 'hgg-ordres', 'hgg-rappel', 'hgg-seances', 'hgg-xp', 'hgg-quiz', 'hgg-echeances'];
 const MOD = 'hgg-mod';   // date de dernière modification locale de chaque donnée
 const ls = {
   get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -119,6 +119,15 @@ window.HGG_CLOUD.login = async () => {
       else alert('Connexion impossible : ' + err.code);
     }
   }
+};
+// Google Agenda (lecture seule) : jeton d'accès demandé à la volée, jamais enregistré (il expire au bout d'une heure).
+// Sert au tableau de bord à repérer les DS et colles de géopolitique comme prochaine échéance.
+window.HGG_CLOUD.calendarToken = async () => {
+  const provider = new GoogleAuthProvider();
+  provider.addScope('https://www.googleapis.com/auth/calendar.readonly');
+  const res = auth.currentUser ? await reauthenticateWithPopup(auth.currentUser, provider) : await signInWithPopup(auth, provider);
+  const cred = GoogleAuthProvider.credentialFromResult(res);
+  return cred && cred.accessToken;
 };
 window.dispatchEvent(new Event('hgg-cloud'));
 
