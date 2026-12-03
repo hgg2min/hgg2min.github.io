@@ -191,6 +191,13 @@
   //   un panneau de choix centré (.hgg-launch) → « Commencer » → tampon « C'est parti ! » → l'exercice (.hgg-work) apparaît,
   //   et ce qui porte data-reveal (le sujet) arrive comme un coup de tampon.
   var calm = function () { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; };
+  // couleur de l'outil courant (bandeau sous le titre, mêmes couleurs que les cartes « Outils de révision »)
+  (function () {
+    var C = { 'revision.html': '#7A1F2B', 'exercices.html': '#1F3A5F', 'kholles.html': '#4A2E4F', 'frises.html': '#4B5320', 'placer.html': '#2E5A57', 'carte-mentale.html': '#3E4A2F', 'essentiel.html': '#7A6420', 'progression.html': '#1C5FA8', 'reviser.html': '#1C5FA8', 'lexique.html': '#1C5FA8', 'erreurs.html': '#B3372C', 'plan.html': '#0E2A4D', 'exos.html': '#5A3A12' };
+    var h = (window.HGG_HERE || '').split('#')[0], c = C[h];
+    if (h === 'exercices.html' && location.hash === '#defi') c = '#8B4A1C';
+    if (c) document.documentElement.style.setProperty('--tool', c);
+  })();
   window.HGG_REVEAL = function (el) {
     if (!el || calm()) return;
     el.classList.remove('hgg-stamp'); void el.offsetWidth; el.classList.add('hgg-stamp');
@@ -351,7 +358,7 @@
 
     var html = '<div class="dh"><button class="set" type="button" aria-expanded="false">' + svg('gear') + 'Réglages</button><button class="x" type="button" aria-label="Fermer le menu">' + svg('close') + '</button></div>' +
       '<div class="sets" hidden><p class="lab">Apparence</p><div class="seg"><button type="button" data-t="light">☀ Jour</button><button type="button" data-t="dark">☾ Nuit</button><button type="button" data-t="auto">Auto</button></div>' +
-      '<p class="lab" style="margin-top:12px">Travail</p><button type="button" class="focus">🎯 Mode concentration</button></div>' +
+      (window.HGG_THEME ? window.HGG_THEME.extraHtml() : '') + '<p class="lab" style="margin-top:12px">Travail</p><button type="button" class="focus">🎯 Mode concentration</button></div>' +
       '<div class="db">';
     html += plan();
     html += '<div class="sec">' + NAV.pages.map(function (p) { return link(p.href, 'pg', svg(p.i) + esc(p.t)); }).join('') +
@@ -373,9 +380,9 @@
     drawer.querySelector('.x').addEventListener('click', close);
     // réglages dans le menu (mêmes que la roue crantée)
     var sets = drawer.querySelector('.sets'), setBtn = drawer.querySelector('.set');
-    function markTheme() { var t = window.HGG_THEME ? window.HGG_THEME.get() : 'light'; sets.querySelectorAll('[data-t]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.t === t); }); }
+    function markTheme() { var t = window.HGG_THEME ? window.HGG_THEME.get() : 'light'; sets.querySelectorAll('[data-t]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.t === t); }); if (window.HGG_THEME) window.HGG_THEME.markExtra(sets); }
     setBtn.addEventListener('click', function () { sets.hidden = !sets.hidden; setBtn.setAttribute('aria-expanded', !sets.hidden); markTheme(); });
-    sets.addEventListener('click', function (e) { if (e.target.closest('.focus')) { close(); if (window.HGG_FOCUS) window.HGG_FOCUS.toggle(); return; } var b = e.target.closest('[data-t]'); if (b && window.HGG_THEME) { window.HGG_THEME.set(b.dataset.t); markTheme(); } });
+    sets.addEventListener('click', function (e) { if (window.HGG_THEME && window.HGG_THEME.onExtra(e, sets)) return; if (e.target.closest('.focus')) { close(); if (window.HGG_FOCUS) window.HGG_FOCUS.toggle(); return; } var b = e.target.closest('[data-t]'); if (b && window.HGG_THEME) { window.HGG_THEME.set(b.dataset.t); markTheme(); } });
     window.addEventListener('hgg-sync', markTheme);
     drawer.addEventListener('click', function (e) { if (e.target.closest('a[href^="#"]')) close(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
