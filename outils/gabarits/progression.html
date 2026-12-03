@@ -161,9 +161,9 @@ main{padding-block:18px 48px}
     <div class="hh"><h2>Flashcards</h2><span id="hh-s"></span></div>
     <div class="tiles" id="htiles"></div>
   </section>
-  <div class="cockpit" id="cockpit"><section class="plan" id="plan"></section><div id="fc"></div></div>
+  <div class="cockpit" id="cockpit"><section class="plan" id="plan"></section><div class="ck-r"><div id="fc"></div>
   <h2 class="sect">Progression dans le programme</h2>
-  <div id="main"></div>
+  <div id="main"></div></div></div>
 </main>
 
 <style>
@@ -203,10 +203,11 @@ main{padding-block:18px 48px}
 </style>
 <style>
 /* ===== cockpit : le plan à gauche (élément principal), les compteurs à droite ===== */
-.cockpit{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:16px;align-items:start}
+.cockpit{display:grid;grid-template-columns:minmax(0,.68fr) minmax(0,1fr);gap:18px;align-items:start}
+.ck-r{min-width:0}.ck-r>.sect:first-of-type{margin-top:22px}
 @media(max-width:1000px){.cockpit{grid-template-columns:minmax(0,1fr)}}
 .cockpit .plan{margin:0}
-@media(min-width:1001px){.cockpit .plan{position:sticky;top:64px}}
+@media(min-width:1001px){.cockpit{align-items:stretch}.cockpit .plan{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}}
 .plan .ph{padding:22px 24px}
 .plan .ph h2{font-size:clamp(24px,2.4vw,32px)}
 .plan .ph .j{font-size:clamp(38px,4vw,54px)}
@@ -388,9 +389,9 @@ main{padding-block:18px 48px}
   function agendaHtml() {
     const E = echs(), list = E.list.filter((e) => e.d >= today());
     const fmtD = (d) => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
-    return `<div class="agenda"><div class="ag-h"><b>📅 Mon agenda</b><button class="g" type="button" id="ag-g">${E.src === 'Google Agenda' ? 'Actualiser' : 'Connecter'} Google Agenda</button><label class="btn" for="ag-f">Importer un .ics (Apple)</label><input type="file" id="ag-f" accept=".ics,text/calendar" hidden></div>` +
+    return `<div class="agenda"><div class="ag-h"><b>📅 Mon agenda <span data-bulb="">Le site repère dans ton agenda les DS et colles de géopolitique (titre avec « DS » ou « colle » et « géopo », « HGG » ou « GG ») et la prochaine devient automatiquement ton échéance.</span></b><button class="g" type="button" id="ag-g">${E.src === 'Google Agenda' ? 'Actualiser' : 'Connecter'} Google Agenda</button><label class="btn" for="ag-f">Importer un .ics (Apple)</label><input type="file" id="ag-f" accept=".ics,text/calendar" hidden></div>` +
       (list.length ? `<ul>${list.slice(0, 5).map((e, i) => `<li><span class="k${e.k === 'colle' ? ' c' : ''}">${e.k === 'colle' ? 'Colle' : 'DS'}</span><span>${esc(e.t || e.lab)}<small>${fmtD(e.d)} · J-${Math.max(0, Math.round((new Date(e.d + 'T12:00:00') - new Date(today() + 'T12:00:00')) / DAY))}</small></span>${i ? `<button type="button" data-use="${e.d}">Viser celle-ci</button>` : ''}</li>`).join('')}</ul>` : '') +
-      `<p class="msg" id="ag-m">${E.at ? `Lu : ${E.src}, ${new Date(E.at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}.` : ''}</p><span data-bulb="">Le site repère dans ton agenda les DS et colles de géopolitique (titre avec « DS » ou « colle » et « géopo », « HGG » ou « GG ») et la prochaine devient automatiquement ton échéance.</span></div>`;
+      `<p class="msg" id="ag-m">${E.at ? `Lu : ${E.src}, ${new Date(E.at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}.` : ''}</p></div>`;
   }
   function bindAgenda() {
     const g = planEl.querySelector('#ag-g'), f = planEl.querySelector('#ag-f'), m = planEl.querySelector('#ag-m');
