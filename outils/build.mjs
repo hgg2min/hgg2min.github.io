@@ -207,6 +207,8 @@ const NAV_DATA = {
     { href: 'exercices.html#defi', t: 'Défi du jour', i: 'cal' },
     { href: 'exercices.html#page-blanche', t: 'Page blanche', i: 'pen' },
     { href: 'exercices.html#deux-minutes', t: 'Mode 2 minutes', i: 'cal' },
+    { href: 'exercices.html#plan-dissertation', t: 'Plan de dissertation', i: 'pen' },
+    { href: 'exercices.html#ordres-de-grandeur', t: 'Ordre de grandeur', i: 'chart' },
     { href: 'kholles.html', t: 'Khôlles & annales', i: 'mic' },
     { href: 'frises.html', t: 'Frises chronologiques', i: 'timeline' },
     { href: 'placer.html', t: 'Placer (frise et carte)', i: 'globe' },
@@ -582,6 +584,19 @@ fs.writeFileSync(path.join(OUT, 'exercices.html'), tpl('exercices.html', {
     groups: Object.fromEntries(ESS_GROUPS.map((g) => [g.k, { t: g.label, c: g.c }])),
     cards: ordered.flatMap((f) => f.ess.filter((g) => FLASH.includes(g.k)).flatMap((g) => g.items.map((it, i) => ({ id: `${f.file}#${g.k}#${i}`, f: f.file, a: it.id, type: g.k, q: it.q, r: it.r })))),
     sujets,
+    // plans des fiches (parties → cartes) : exercice « plan de dissertation »
+    plans: ordered.filter((f) => f.plan.length >= 2).map((f) => ({ f: f.file, t: f.titre, parts: f.plan.map((p) => ({ t: p.t.replace(/^[IVX]+\.\s*/, ''), ids: p.subs.flatMap((x) => x.ids).filter((id) => f.entries[id]).map((id) => [id, f.entries[id].titre]) })).filter((p) => p.ids.length) })).filter((p) => p.parts.length >= 2),
+    // chiffres clés : exercice « ordre de grandeur »
+    chiffres: ordered.flatMap((f) => [...f.html.matchAll(/<div id="(chf-[^"]+)">([\s\S]*?)<\/div>\s*\n/g)].map((m) => {
+      const t = text(m[2]), i = t.indexOf(' — '), link = m[2].match(/href="#([^"]+)"/);
+      if (i < 0) return null;
+      const nom = t.slice(0, i).trim(), num = nom.match(/^(\d+(?:[\u00a0\u202f ]\d{3})*(?:,\d+)?)\s*(.*)$/);
+      if (!num) return null;
+      const v = parseFloat(num[1].replace(/[\u00a0\u202f ]/g, '').replace(',', '.')), unit = num[2].trim();
+      if (!/^(%|millions?|milliards?|Md ?[F$€]?|Md\$|Mt|hommes|morts|victimes|États|km²?|\$|avions\/jour)$/.test(unit)) return null;   // chiffres simples seulement (pas de dates ni d'évolutions)
+      if (!(v > 0)) return null;
+      return { f: f.file, a: link ? link[1] : '', v, unit, nom, txt: t.slice(i + 3).trim() };
+    }).filter(Boolean)),
   }).replace(/</g, '\\u003c'),
 }));
 

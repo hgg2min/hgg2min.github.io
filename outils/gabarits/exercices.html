@@ -50,6 +50,8 @@ textarea:focus{outline:none;border-color:var(--ink)}
 .miss small{color:var(--sub)}
 .mark.warn{background:color-mix(in srgb,#C2410C 22%,transparent)}
 .mark{background:color-mix(in srgb,#1E7A4C 18%,transparent);border-radius:3px;padding:0 2px}
+.mark.k-date{background:color-mix(in srgb,#B3372C 18%,transparent)}.mark.k-person{background:color-mix(in srgb,#1E7A4C 22%,transparent)}
+.mark.k-place{background:color-mix(in srgb,#C23B82 18%,transparent)}.mark.k-chiffre{background:color-mix(in srgb,#C9A227 28%,transparent)}.mark.k-term{background:color-mix(in srgb,#1C5FA8 18%,transparent)}
 .yours{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--bg2);font-size:15px;line-height:1.6;white-space:pre-wrap}
 .ref{margin-top:14px;font-size:14px;color:var(--sub)}
 .ref summary{cursor:pointer;font-weight:600;color:var(--ink)}
@@ -87,6 +89,28 @@ textarea:focus{outline:none;border-color:var(--ink)}
 .sp-score{font:800 26px Inter,system-ui,sans-serif}.sp-score small{display:block;font:600 12px Inter,system-ui,sans-serif;color:var(--sub)}
 .sp-combo{margin-left:auto;font:800 14px Inter,system-ui,sans-serif;color:#B8860B}
 .sp-best{color:var(--sub);font-size:14px}
+/* plan de dissertation */
+.ds-parts{display:grid;gap:8px;margin-top:12px}
+.ds-parts button{display:flex;align-items:center;gap:12px;text-align:left;font:600 15.5px/1.35 Inter,system-ui,sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.ds-parts button i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px dashed var(--line);font:400 16px "Stardos Stencil",Georgia,serif;font-style:normal}
+.ds-parts button.on i{border-style:solid;border-color:transparent;color:#fff;--c:#5A3A12;background:var(--hgg-grad)}
+.ds-parts button.ok{border-color:#1E7A4C}.ds-parts button.ko{border-color:#C62828}
+.ds-ex{display:grid;gap:10px;margin-top:12px}
+.ds-ex .it{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.ds-ex .it>b{display:block;font-size:15px;margin-bottom:8px}
+.ds-ex .ch{display:flex;flex-wrap:wrap;gap:6px}
+.ds-ex .ch button{font:700 13px Inter,system-ui,sans-serif;padding:6px 11px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);cursor:pointer;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ds-ex .ch button[aria-pressed=true]{border-color:transparent;color:#fff;--c:#5A3A12;background:var(--hgg-grad)}
+.ds-ex .it.ok{border-color:#1E7A4C}.ds-ex .it.ko{border-color:#C62828}
+.ds-ex .it small{display:block;margin-top:6px;font-size:12.5px}
+.ds-step{font:700 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);margin:16px 0 0}
+/* ordre de grandeur */
+.og-val{font:800 clamp(30px,6vw,46px)/1 Inter,system-ui,sans-serif;text-align:center;margin:18px 0 6px;font-variant-numeric:tabular-nums}
+.og-val small{font-size:.45em;font-weight:700;color:var(--sub);margin-left:6px}
+.og input[type=range]{width:100%;accent-color:#0E6E6A;height:34px}
+.og .sc{display:flex;justify-content:space-between;font-size:12px;color:var(--sub)}
+.og .res{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--bg2);font-size:15px}
+.og .res b{font-size:18px}
 </style>
 </head>
 <body>
@@ -130,6 +154,8 @@ textarea:focus{outline:none;border-color:var(--ink)}
 
   <section class="pane box" id="p-defi"></section>
   <section class="pane box" id="p-sprint" hidden></section>
+  <section class="pane box" id="p-dissert" hidden></section>
+  <section class="pane box" id="p-ordres" hidden></section>
 </main>
 
 
@@ -321,7 +347,7 @@ textarea:focus{outline:none;border-color:var(--ink)}
     stop();
     const A = { text: ' ' + norm(raw) + ' ', toks: new Set(toks(raw)), years: yearsOf(raw), nums: numsOf(raw) };
     A.text = ' ' + alias(A.text.trim()) + ' ' + norm(raw) + ' ';
-    const res = {}, missing = {}, partial = [], hits = [];
+    const res = {}, missing = {}, partial = [], hits = [], hitK = [];
     let got = 0, total = 0;
     for (const [kind, list] of Object.entries(sujet.k)) {
       const uniq = [...new Set(list)];
@@ -331,7 +357,7 @@ textarea:focus{outline:none;border-color:var(--ink)}
         const { c, why } = credit(kind, el, A);
         got += WEIGHT[kind] * c;
         res[kind][0] += c;
-        if (c >= 1) hits.push(el);
+        if (c >= 1) { hits.push(el); hitK.push([kind, el]); }
         else if (c > 0) partial.push([kind, el, why]);
         else (missing[kind] = missing[kind] || []).push(el);
       }
@@ -356,6 +382,11 @@ textarea:focus{outline:none;border-color:var(--ink)}
     const offTopic = coherence < 0.12 && coverage < 0.15;
     if (offTopic) note = Math.min(note, 4);
     note = Math.max(0, Math.min(20, Math.round(note * 2) / 2));
+    if (window.HGG_ERR) {
+      const miss = Object.entries(missing).map(([k, l]) => `${LABELS[k]} : ${l.join(', ')}`).join(' · ');
+      if (miss && note < 14) HGG_ERR.add({ id: 'pb:' + sujet.f + '#' + sujet.a, q: `Page blanche : « ${sujet.t} » — que te manquait-il ?`, r: miss, src: 'Page blanche', u: `cours/${sujet.f}#${sujet.a}` });
+      else HGG_ERR.ok('pb:' + sujet.f + '#' + sujet.a);
+    }
     // mémorise le résultat de cette carte (page Progression)
     const res_ = load('hgg-pb', {}), key = sujet.f + '#' + sujet.a, prev = res_[key] || { n: 0, best: 0 };
     res_[key] = { n: prev.n + 1, best: Math.max(prev.best, note), last: note, at: Date.now() };
@@ -363,12 +394,14 @@ textarea:focus{outline:none;border-color:var(--ink)}
     const verdict = offTopic ? 'Hors sujet : ta réponse ne parle presque pas de ce sujet.' : note >= 16 ? 'Excellent : l\'essentiel y est.' : note >= 12 ? 'Bien : il manque encore quelques éléments.' : note >= 8 ? 'Moyen : relis la carte et complète les éléments en rouge.' : 'Insuffisant : la plupart des éléments attendus manquent.';
     // ta réponse : mots reconnus surlignés en vert, dates douteuses en orange
     const okToks = new Set([...common, ...hits.flatMap((h) => toks(h))]);
+    // couleur du code du site selon le type de l'élément retrouvé (date rouge, acteur vert, lieu rose, chiffre jaune, notion bleue)
+    const tokKind = {}; for (const [k, el] of hitK) for (const w of toks(el)) tokKind[w] = k;
     const okNums = new Set(A.nums.filter((n) => [...hits, ...partial.map((p) => p[1])].some((h) => numsOf(h).includes(n))));
     const shown = raw.split(/([\p{L}\d][\p{L}\d’'-]*)/u).map((part, i) => {
       if (i % 2 === 0) return esc(part);
       if (/^\d/.test(part)) { const n = parseFloat(part.replace(',', '.')); return doubtful.includes(n) ? `<span class="mark warn">${esc(part)}</span>` : okNums.has(n) ? `<span class="mark">${esc(part)}</span>` : esc(part); }
       const t = toks(part)[0];
-      return t && okToks.has(t) ? `<span class="mark">${esc(part)}</span>` : esc(part);
+      return t && okToks.has(t) ? `<span class="mark${tokKind[t] ? ' k-' + tokKind[t] : ''}">${esc(part)}</span>` : esc(part);
     }).join('');
     const color = note >= 12 ? '#1E7A4C' : note >= 8 ? '#C2410C' : '#C62828';
     const bar = (label, v) => `<span>${label}</span><span class="bar"><i style="width:${Math.round(v * 100)}%;background:${v >= 0.6 ? '#1E7A4C' : v >= 0.3 ? '#C2410C' : '#C62828'}"></i></span>`;
@@ -380,6 +413,7 @@ textarea:focus{outline:none;border-color:var(--ink)}
       ${Object.keys(missing).length ? `<div class="miss"><h3 class="red">Éléments manquants</h3><ul>${Object.entries(missing).map(([k, l]) => `<li><b>${LABELS[k]} :</b> <span class="red">${l.map(esc).join(' · ')}</span></li>`).join('')}</ul></div>` : '<p class="green" style="margin-top:12px">Aucun élément important ne manque !</p>'}
       ${partial.length ? `<div class="miss"><h3 class="orange">À préciser</h3><ul>${partial.map(([k, el, why]) => `<li><span class="orange">${esc(el)}</span> <small>(${esc(why)})</small></li>`).join('')}</ul></div>` : ''}
       ${doubtful.length ? `<p class="orange" style="margin:10px 0 0">Dates à vérifier : ${doubtful.join(', ')}, elles ne correspondent à aucune date du cours sur ce sujet.</p>` : ''}
+      <p style="margin:12px 0 0"><a class="btn" href="cours/${encodeURIComponent(sujet.f)}#${encodeURIComponent(sujet.a)}">📖 Relire la carte du cours</a>${Object.keys(missing).length && note < 14 ? ' <small class="disc">Les éléments manquants sont ajoutés à « Mes erreurs » pour demain.</small>' : ''}</p>
       ${hits.length ? `<p class="green" style="margin:10px 0 0">Bien retrouvé : ${[...new Set(hits)].map(esc).join(' · ')}</p>` : ''}
       ${nConn < 2 ? '<p class="disc" style="margin-top:8px">Conseil : relie tes idées avec des connecteurs (car, donc, en effet, alors que, par conséquent…) pour montrer les causes et les conséquences.</p>' : ''}
       <div class="yours">${shown}</div>
@@ -540,24 +574,142 @@ textarea:focus{outline:none;border-color:var(--ink)}
     S = null;
   }
 
+  // ================= plan de dissertation : ordonner les parties, puis ranger les exemples =================
+  const dsEl = document.getElementById('p-dissert');
+  let DS = null;
+  const shuf = (a) => shuffle(a, Math.random);
+  const ROM = ['I', 'II', 'III', 'IV', 'V'];
+  function dsLaunch() {
+    const opts = DATA.plans.map((p, i) => `<option value="${i}">${esc(p.t)}</option>`).join('');
+    dsEl.innerHTML = `<div class="hgg-launch" style="--c:#5A3A12">${window.HGG_ICONE ? HGG_ICONE('plume', 'lw') : ''}<h2 class="lt">Plan de dissertation</h2><p style="text-align:center;color:var(--sub);margin:0">Un sujet, ses grandes parties dans le désordre : remets le plan dans l'ordre, puis range chaque exemple dans la bonne partie.</p>` +
+      `<div class="lf"><label for="dsch">Sujet</label><select id="dsch"><option value="r">Au hasard</option>${opts}</select></div><button class="go" type="button" id="dsgo">Commencer</button></div>`;
+    document.getElementById('dsgo').addEventListener('click', () => {
+      const v = document.getElementById('dsch').value, P = DATA.plans[v === 'r' ? Math.floor(Math.random() * DATA.plans.length) : +v];
+      const ex = shuf(P.parts.flatMap((p, k) => p.ids.map(([id, t]) => ({ id, t, k })))).slice(0, 6);
+      DS = { P, order: shuf(P.parts.map((p, k) => k)), pick: [], ex, ans: {}, step: 1 };
+      HGG_GO('Au plan !');
+      if (window.HGG_EXO) HGG_EXO.on(() => { DS = null; dsLaunch(); });
+      dsDraw();
+    });
+  }
+  function dsDraw() {
+    const { P, order, pick, ex, ans, step } = DS;
+    let h = `<div class="qcard"><span class="ty" style="background:#5A3A12">Plan de dissertation</span><p class="q">${esc(P.t)}</p>` +
+      `<p class="ds-step">Étape 1 · touche les parties dans l'ordre du plan</p><div class="ds-parts">${order.map((k) => {
+        const n = pick.indexOf(k), cls = step > 1 ? (pick.indexOf(k) === k ? 'on ok' : 'on ko') : n >= 0 ? 'on' : '';
+        return `<button type="button" data-p="${k}" class="${cls}"${step > 1 ? ' disabled' : ''}><i>${n >= 0 ? ROM[n] : ''}</i><span>${esc(P.parts[k].t)}${step > 1 && pick.indexOf(k) !== k ? ` <small class="red">→ partie ${ROM[k]}</small>` : ''}</span></button>`;
+      }).join('')}</div>`;
+    if (step >= 2) {
+      h += `<p class="ds-step">Étape 2 · dans quelle partie ranges-tu chaque exemple ?</p><div class="ds-ex">${ex.map((e, i) => {
+        const a = ans[i], done = step > 2, cls = done ? (a === e.k ? 'ok' : 'ko') : '';
+        return `<div class="it ${cls}"><b>${esc(e.t)}</b><div class="ch">${P.parts.map((p, k) => `<button type="button" data-e="${i}" data-k="${k}" aria-pressed="${a === k}"${done ? ' disabled' : ''} title="${esc(p.t)}">${ROM[k]}. ${esc(p.t.length > 26 ? p.t.slice(0, 25) + '…' : p.t)}</button>`).join('')}</div>${done && a !== e.k ? `<small class="red">C'était la partie ${ROM[e.k]} : ${esc(P.parts[e.k].t)}</small>` : ''}</div>`;
+      }).join('')}</div>`;
+      if (step === 2) h += `<p style="margin-top:12px"><button class="btn primary" type="button" id="dscheck"${Object.keys(ans).length < ex.length ? ' disabled' : ''}>Vérifier</button></p>`;
+    }
+    if (step > 2) {
+      const okP = pick.filter((k, i) => k === i).length, okE = ex.filter((e, i) => ans[i] === e.k).length, tot = P.parts.length + ex.length, sc = Math.round((okP + okE) / tot * 20 * 2) / 2;
+      h += `<div class="qcard end" style="margin-top:14px"><b>${String(sc).replace('.', ',')}<small style="font-size:24px">/20</small></b><p>Plan : ${okP}/${P.parts.length} · exemples : ${okE}/${ex.length}</p><button class="btn primary" type="button" id="dsagain">Un autre sujet</button> <a class="btn" href="cours/${encodeURIComponent(P.f)}">Relire la fiche</a></div>`;
+    }
+    dsEl.innerHTML = h + '</div>';
+  }
+  dsEl.addEventListener('click', (e) => {
+    if (!DS) return;
+    const p = e.target.closest('[data-p]');
+    if (p && DS.step === 1) {
+      const k = +p.dataset.p, i = DS.pick.indexOf(k);
+      if (i >= 0) DS.pick.splice(i); else DS.pick.push(k);
+      if (DS.pick.length === DS.P.parts.length) DS.step = 2;
+      dsDraw(); return;
+    }
+    const b = e.target.closest('[data-e]');
+    if (b && DS.step === 2) { DS.ans[+b.dataset.e] = +b.dataset.k; dsDraw(); return; }
+    if (e.target.closest('#dscheck')) {
+      DS.step = 3;
+      DS.ex.forEach((x, i) => { if (window.HGG_ERR && DS.ans[i] !== x.k) HGG_ERR.add({ id: 'ds:' + DS.P.f + '#' + x.id, q: `Plan « ${DS.P.t} » : dans quelle partie ranger « ${x.t} » ?`, r: `Partie ${ROM[x.k]} : ${DS.P.parts[x.k].t}`, src: 'Plan de dissertation', u: `cours/${DS.P.f}#${x.id}` }); });
+      if (window.HGG_EXO) HGG_EXO.off();
+      dsDraw(); return;
+    }
+    if (e.target.closest('#dsagain')) { DS = null; dsLaunch(); }
+  });
+
+  // ================= ordre de grandeur : situer un chiffre clé sur une règle =================
+  const ogEl = document.getElementById('p-ordres');
+  let OG = null;
+  const fmtN = (v) => (v >= 100 ? Math.round(v).toLocaleString('fr-FR') : v >= 10 ? (Math.round(v * 10) / 10).toLocaleString('fr-FR') : (Math.round(v * 100) / 100).toLocaleString('fr-FR'));
+  function ogLaunch() {
+    const best = load('hgg-ordres', {}).best || 0;
+    ogEl.innerHTML = `<div class="hgg-launch" style="--c:#0E6E6A">${window.HGG_ICONE ? HGG_ICONE('chrono', 'lw') : ''}<h2 class="lt">Ordre de grandeur</h2><p style="text-align:center;color:var(--sub);margin:0">Les chiffres clés des fiches, sans le chiffre : fais glisser la règle jusqu'à ton estimation. Pile dessus = 10 points.</p>${best ? `<p class="sp-best" style="text-align:center">Record : <b>${best} / 100</b></p>` : ''}<button class="go" type="button" id="oggo">10 chiffres, c'est parti</button></div>`;
+    document.getElementById('oggo').addEventListener('click', () => {
+      OG = { Q: shuf(DATA.chiffres).slice(0, 10), i: 0, pts: 0 };
+      HGG_GO('Estime !'); if (window.HGG_EXO) HGG_EXO.on(() => { OG = null; ogLaunch(); });
+      ogAsk();
+    });
+  }
+  function ogAsk() {
+    const c = OG.Q[OG.i], pct = c.unit === '%' || c.unit === '-30 %';
+    // la règle n'est pas centrée sur la réponse : bornes tirées au hasard autour d'elle
+    const lo = pct ? 0 : Math.log10(c.v) - (0.8 + Math.random()), hi = pct ? 100 : Math.log10(c.v) + (0.8 + Math.random());
+    OG.cur = { c, pct, lo, hi, done: false };
+    ogEl.innerHTML = `<div class="qcard og"><span class="ty" style="background:#0E6E6A">Ordre de grandeur · ${OG.i + 1}/${OG.Q.length}</span> <span style="font-size:13px;color:var(--sub)">${OG.pts} pts</span>` +
+      `<p class="q">${esc(c.txt.replace(/^./, (x) => x.toUpperCase()))}</p><div class="og-val"><span id="ogv"></span><small>${esc(c.unit)}</small></div>` +
+      `<input type="range" id="ogr" min="0" max="1000" value="500" aria-label="Ton estimation"><div class="sc"><span>${pct ? '0' : fmtN(10 ** lo)}</span><span>${pct ? '100' : fmtN(10 ** hi)}</span></div>` +
+      `<div id="ogres"></div><p style="margin-top:12px"><button class="btn primary" type="button" id="ogok">Valider</button></p></div>`;
+    const r = document.getElementById('ogr'), out = document.getElementById('ogv');
+    const val = () => { const t = +r.value / 1000; return pct ? Math.round(t * 100) : 10 ** (lo + t * (hi - lo)); };
+    const paint = () => { out.textContent = fmtN(val()); };
+    r.addEventListener('input', paint); paint();
+    OG.val = val;
+  }
+  ogEl.addEventListener('click', (e) => {
+    if (!OG) return;
+    if (e.target.closest('#ogok')) {
+      const cur = OG.cur;
+      if (cur.done) { OG.i++; if (OG.i >= OG.Q.length) return ogEnd(); return ogAsk(); }
+      cur.done = true;
+      const g = OG.val(), c = cur.c;
+      const err = cur.pct ? Math.abs(g - c.v) : Math.abs(Math.log10(g / c.v));
+      const T = cur.pct ? [3, 8, 15] : [0.06, 0.15, 0.3];
+      const p = err <= T[0] ? 10 : err <= T[1] ? 7 : err <= T[2] ? 4 : 0;
+      OG.pts += p;
+      const msg = p === 10 ? '🎯 Pile !' : p === 7 ? 'Très proche' : p === 4 ? 'Bon ordre de grandeur' : 'Trop loin';
+      document.getElementById('ogres').innerHTML = `<div class="res"><b>${msg}</b> · +${p} pts<br>La bonne réponse : <b>${esc(c.nom)}</b> (toi : ${fmtN(g)} ${esc(c.unit)})${c.a ? ` · <a href="cours/${encodeURIComponent(c.f)}#${encodeURIComponent(c.a)}">voir la carte</a>` : ''}</div>`;
+      document.getElementById('ogr').disabled = true;
+      e.target.closest('#ogok').textContent = OG.i + 1 < OG.Q.length ? 'Suivant →' : 'Voir le score';
+      if (window.HGG_ERR) { const id = 'og:' + c.f + '#' + c.nom; if (!p) HGG_ERR.add({ id, q: `Ordre de grandeur : ${c.txt}`, r: c.nom, src: 'Ordre de grandeur', u: c.a ? `cours/${c.f}#${c.a}` : '' }); else if (p >= 7) HGG_ERR.ok(id); }
+      try { if (navigator.vibrate) navigator.vibrate(p ? 12 : [8, 40, 8]); } catch (err2) {}
+      return;
+    }
+    if (e.target.closest('#ogagain')) ogLaunch();
+  });
+  function ogEnd() {
+    if (window.HGG_EXO) HGG_EXO.off();
+    const st = load('hgg-ordres', {}), rec = OG.pts > (st.best || 0); if (rec) st.best = OG.pts; save('hgg-ordres', st);
+    ogEl.innerHTML = `<div class="qcard end"><b>${OG.pts}</b><p>points sur 100${rec ? ' · 🏆 nouveau record !' : ` · record : ${st.best}`}</p><button class="btn primary" type="button" id="ogagain">Rejouer</button></div>`;
+    OG = null;
+  }
+
   // ================= onglets =================
   function route() {
     if (S) { clearInterval(S.tick); S = null; }
-    const t = location.hash === '#defi' ? 'defi' : location.hash === '#deux-minutes' ? 'deux-minutes' : 'page-blanche';
+    const t = { '#defi': 'defi', '#deux-minutes': 'deux-minutes', '#plan-dissertation': 'dissert', '#ordres-de-grandeur': 'ordres' }[location.hash] || 'page-blanche';
     // chaque exercice a sa propre page : titre, explication (💡) et onglet du navigateur
-    const xh = document.getElementById('xh'), T = t === 'defi' ? 'Défi du jour' : t === 'deux-minutes' ? 'Mode 2 minutes' : 'Page blanche';
+    const xh = document.getElementById('xh'), T = { defi: 'Défi du jour', 'deux-minutes': 'Mode 2 minutes', dissert: 'Plan de dissertation', ordres: 'Ordre de grandeur' }[t] || 'Page blanche';
     if (xh && xh.firstChild && xh.firstChild.nodeType === 3) xh.firstChild.nodeValue = T;
     const xp = document.getElementById('xp') || document.querySelector('.hgg-tip');
-    if (xp) xp.textContent = t === 'deux-minutes' ? 'Deux minutes chrono : un maximum de bonnes réponses, bonus pour les séries.' : t === 'defi' ? '10 questions tirées de tes flashcards, une nouvelle série chaque jour.' : 'Un sujet, un chrono : écris tout ce que tu sais, puis correction automatique avec une note sur 20 et les éléments manquants.';
+    if (xp) xp.textContent = t === 'dissert' ? 'Remets le plan d\'un sujet dans l\'ordre, puis range les exemples dans la bonne partie.' : t === 'ordres' ? 'Estime les chiffres clés du cours sur une règle : pile dessus = 10 points.' : t === 'deux-minutes' ? 'Deux minutes chrono : un maximum de bonnes réponses, bonus pour les séries.' : t === 'defi' ? '10 questions tirées de tes flashcards, une nouvelle série chaque jour.' : 'Un sujet, un chrono : écris tout ce que tu sais, puis correction automatique avec une note sur 20 et les éléments manquants.';
     document.title = T + document.title.replace(/^[^—]*/, ' ');
     document.querySelectorAll('.hgg-drawer a[href*="exercices.html"]').forEach((a) => { const h = a.getAttribute('href').split('#')[1]; const on = h === t; a.classList.toggle('here', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     document.getElementById('p-page-blanche').hidden = t !== 'page-blanche';
     document.getElementById('p-defi').hidden = t !== 'defi';
     sp.hidden = t !== 'deux-minutes';
-    if (window.HGG_TOOL) HGG_TOOL(t === 'defi' ? '#8B4A1C' : t === 'deux-minutes' ? '#B8860B' : '#1F3A5F');
+    dsEl.hidden = t !== 'dissert'; ogEl.hidden = t !== 'ordres';
+    if (t !== 'dissert') DS = null; if (t !== 'ordres') OG = null;
+    if (window.HGG_TOOL) HGG_TOOL({ defi: '#8B4A1C', 'deux-minutes': '#B8860B', dissert: '#5A3A12', ordres: '#0E6E6A' }[t] || '#1F3A5F');
     if (window.HGG_EXO) HGG_EXO.off();
     if (t === 'defi') startDefi();
     if (t === 'deux-minutes') sprintLaunch();
+    if (t === 'dissert') dsLaunch();
+    if (t === 'ordres') ogLaunch();
   }
   window.addEventListener('hashchange', route);
   fillSujets();
