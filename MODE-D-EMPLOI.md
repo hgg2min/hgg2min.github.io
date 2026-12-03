@@ -476,3 +476,10 @@ Dans **Placer → Frise**, une série de 10 dates est toujours tirée dans **un 
 ## Ampoules 💡 (textes d'aide)
 Les explications, légendes et raccourcis clavier ne sont plus affichés en entier : une petite ampoule 💡 les ouvre dans une bulle.
 Dans un gabarit, il suffit d'ajouter `data-bulb=""` (ou `data-bulb="Libellé"`) à un élément ; `data-bulb-at="prev"` place l'ampoule dans le titre juste au-dessus.
+
+## Quiz : pièges « jumeaux »
+Les mauvaises réponses sont d'abord choisies parmi des éléments qui apparaissent dans un contexte proche (mêmes mots-clés : Bandung / Belgrade, Yalta / Potsdam). Pour les dates, on mélange les dates d'événements voisins et des dates décalées. Niveau 1 : un piège jumeau, niveaux 2 et 3 : jusqu'à trois.
+Les liens vers le cours s'ouvrent dans le même onglet ; au retour, le quiz (ou la séance) reprend tout seul.
+
+## Tableau de bord : classement et grades
+Sous le plan (colonne de gauche qui suit le défilement) : ton grade, la barre vers le suivant, l'échelle des 10 grades et le classement aux points des comptes (collection Firestore `classement`, champ `xp`, publié automatiquement à chaque connexion).

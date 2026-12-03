@@ -131,10 +131,15 @@ html.hgg-exo{--exo-w:960px}
 
   // ---------- banque de valeurs (pour les pièges) ----------
   const VALS = { d: [], p: [], l: [], c: [], t: [] }, TITLES = [], FLR = [], LIS = [];
+  // mots porteurs de sens (pour trouver les pièges qui se confondent : Bandung / Belgrade, Yalta / Potsdam…)
+  const STOP = new Set('avec dans pour par sur sous entre contre vers chez sans selon apres avant pendant depuis leur leurs cette ces son ses une des les aux qui que quoi dont elle elles ils est sont ont fait plus moins tres tout tous toute toutes autre autres meme comme mais donc ainsi alors aussi deux trois premier premiere grand grande grands grandes nouveau nouvelle etre avoir entre lors celui celle'.split(' '));
+  const toks = (s) => new Set(norm(s).split(' ').filter((w) => w.length > 3 && !STOP.has(w) && !/^\d+$/.test(w)).map((w) => w.slice(0, 7)));
+  const shape = (v) => norm(v).replace(/\d+/g, '9').replace(/[a-z]+/g, 'w');
+  const inter = (a, b) => { let n = 0; for (const w of a) if (b.has(w)) n++; return n; };
   DATA.quiz.forEach((C, ci) => C.parts.forEach((P, pi) => P.e.forEach((E) => {
-    TITLES.push({ v: E.t, ci, pi });
-    E.l.forEach((li) => { LIS.push({ v: plain(li), ci, pi, a: E.a }); for (const m of li.matchAll(MARK)) if (VALS[m[1]] && m[2].length > 1) VALS[m[1]].push({ v: m[2], ci, pi }); });
-    E.fl.forEach(([q, r]) => FLR.push({ v: r, ci, pi }));
+    TITLES.push({ v: E.t, ci, pi, tk: toks(E.t + ' ' + E.l.map(plain).join(' ')) });
+    E.l.forEach((li) => { const tk = toks(plain(li)); LIS.push({ v: plain(li), ci, pi, a: E.a, tk }); for (const m of li.matchAll(MARK)) if (VALS[m[1]] && m[2].length > 1) VALS[m[1]].push({ v: m[2], ci, pi, tk: toks(plain(li).replace(m[2], '') + ' ' + E.t) }); });
+    E.fl.forEach(([q, r]) => FLR.push({ v: r, ci, pi, tk: toks(q + ' ' + E.t) }));
   })));
   for (const k in VALS) { const seen = new Set(); VALS[k] = VALS[k].filter((x) => { const n = norm(x.v); if (seen.has(n)) return false; seen.add(n); return true; }); }
 
@@ -166,6 +171,16 @@ html.hgg-exo{--exo-w:960px}
     const na = norm(ans), out = [], seen = new Set([na]);
     const tiers = L === 1 ? [(x) => x.ci !== ctx.ci, () => true] : L === 2 ? [(x) => x.ci === ctx.ci && x.pi !== ctx.pi, (x) => x.ci === ctx.ci, () => true] : [(x) => x.ci === ctx.ci && x.pi === ctx.pi, (x) => x.ci === ctx.ci, () => true];
     const len = ans.length;
+    // d'abord les pièges « jumeaux » : des valeurs qui apparaissent dans un contexte proche de la question
+    // (même type d'événement, mêmes mots-clés), pour vraiment pouvoir confondre. Niveau 1 : un seul jumeau, niveaux 2-3 : jusqu'à trois.
+    if (ctx.tk && ctx.tk.size) {
+      const at = toks(ans), maxTwins = [0, 1, 2, 3][L];
+      const tw = pool.filter((x) => x.tk && !seen.has(norm(x.v)) && !(avoid && avoid.includes(norm(x.v))))
+        .map((x) => ({ x, s: inter(x.tk, ctx.tk) + 1.5 * inter(toks(x.v), at) + (x.ci === ctx.ci ? 0.5 : 0) + r() * 0.8 }))
+        .filter((o) => o.s >= 2.3).sort((a, b) => b.s - a.s);
+      for (const o of tw) { if (out.length >= maxTwins) break; out.push(o.x.v); seen.add(norm(o.x.v)); }
+      if (ctx.only) return out;
+    }
     for (const ok of tiers) {
       const cand = shuf(pool.filter((x) => ok(x) && !seen.has(norm(x.v)) && !(avoid && avoid.includes(norm(x.v)))), r)
         .sort((a, b) => Math.abs(Math.log((a.v.length + 4) / (len + 4))) - Math.abs(Math.log((b.v.length + 4) / (len + 4))));
@@ -179,6 +194,9 @@ html.hgg-exo{--exo-w:960px}
     const out = [];
     if (/\d/.test(ans) && (kind === 'd' || kind === 'c' || kind === 'f')) {
       const seen = new Set([norm(ans)]);
+      // dates : on mélange les dates d'événements voisins qu'on peut confondre (1955 Bandung / 1961 Belgrade) avec des dates décalées
+      const twinPool = kind === 'd' ? VALS.d.filter((x) => shape(x.v) === shape(ans)) : kind === 'f' ? FLR.filter((x) => /\d/.test(x.v) && Math.abs(Math.log((x.v.length + 4) / (ans.length + 4))) < 0.7) : null;
+      if (twinPool && ctx.tk) for (const v of fromPool(twinPool, ans, { ...ctx, only: true }, 3, r, avoid, kind).slice(0, L === 1 ? 1 : 2)) { if (!seen.has(norm(v))) { seen.add(norm(v)); out.push(v); } }
       for (let t = 0; t < 40 && out.length < 3; t++) { const v = tweak(ans, L, r); if (v && !seen.has(norm(v))) { seen.add(norm(v)); out.push(v); } }
     }
     if (out.length < 3) {
@@ -246,7 +264,8 @@ html.hgg-exo{--exo-w:960px}
   }
   function finish(pick, L, r) {
     return pick.map((x) => {
-      const ci = x.ci, C = DATA.quiz[ci], ctx = { ci, pi: x.pi }, E = C.parts[x.pi].e[x.ei], base = { a: E.a, at: E.t, f: C.f };
+      const ci = x.ci, C = DATA.quiz[ci], E = C.parts[x.pi].e[x.ei], base = { a: E.a, at: E.t, f: C.f };
+      const ctx = { ci, pi: x.pi, tk: x.ty === 'b' || x.ty === 'v' ? toks(plain(E.l[x.j]).replace([...E.l[x.j].matchAll(MARK)][x.k][2], '') + ' ' + E.t) : x.ty === 'f' ? toks(E.fl[x.j][0] + ' ' + E.t) : x.ty === 'r' ? toks(E.t) : toks(plain(E.l[x.j])) };
       if (x.ty === 'b') {
         const li = E.l[x.j], m = [...li.matchAll(MARK)][x.k], ans = m[2];
         let k = -1;
@@ -342,7 +361,7 @@ html.hgg-exo{--exo-w:960px}
     const li = q.li ? esc(q.li).replace(/⟦(\w)\|([^⟧]*)⟧/g, (_, c, v) => (norm(v) === norm(q.ans) ? `<mark>${v}</mark>` : `<b>${v}</b>`)) : '';
     play.querySelector('.qtop').outerHTML = top().replace(/<div class="pbar"[\s\S]*$/, '');
     play.querySelector('.pbar i').style.width = (G.i + 1) / G.Q.length * 100 + '%';
-    play.querySelector('#fbx').innerHTML = `<div class="fb" style="--fc:${good ? '#1E7A4C' : '#C62828'}"><b class="t">${q.opts.length === 2 ? (good ? '✓ Bien vu : c\'était ' : '✗ Non : c\'était ') + (q.fake ? 'faux, ' + esc(q.fake) : 'vrai') + (good && G.combo >= 3 ? ` · combo ${G.combo} 🔥` : '') : good ? '✓ Bonne réponse' + (G.combo >= 3 ? ` · combo ${G.combo} 🔥` : '') : '✗ C\'était : ' + esc(q.ans)}</b>${li ? `Dans le cours : ${li}<br>` : ''}<a class="lk" href="cours/${q.f}#${q.a}" target="_blank" rel="noopener">Relire « ${esc(q.at)} » →</a></div><div class="next"><button class="btn primary big" type="button" id="nx">${G.i + 1 < G.Q.length ? 'Suivant →' : 'Voir mon score'}</button></div>`;
+    play.querySelector('#fbx').innerHTML = `<div class="fb" style="--fc:${good ? '#1E7A4C' : '#C62828'}"><b class="t">${q.opts.length === 2 ? (good ? '✓ Bien vu : c\'était ' : '✗ Non : c\'était ') + (q.fake ? 'faux, ' + esc(q.fake) : 'vrai') + (good && G.combo >= 3 ? ` · combo ${G.combo} 🔥` : '') : good ? '✓ Bonne réponse' + (G.combo >= 3 ? ` · combo ${G.combo} 🔥` : '') : '✗ C\'était : ' + esc(q.ans)}</b>${li ? `Dans le cours : ${li}<br>` : ''}<a class="lk" href="cours/${q.f}#${q.a}">Relire « ${esc(q.at)} » →</a></div><div class="next"><button class="btn primary big" type="button" id="nx">${G.i + 1 < G.Q.length ? 'Suivant →' : 'Voir mon score'}</button></div>`;
     G.i++; keep(); G.i--;
     play.querySelector('#nx').focus({ preventScroll: true });
   }
@@ -363,7 +382,7 @@ html.hgg-exo{--exo-w:960px}
     play.innerHTML = `<div class="qcard end" style="--lc:${LV[G.L].c}"><div class="medal">${medal}</div><div class="score">${G.ok} / ${n}</div><p class="sub">soit <b>${String(note).replace('.', ',')}/20</b> · +${G.pts} points${rec && s.n ? ' · nouveau record !' : ''}</p><span class="lv" style="--lc:${LV[G.L].c}"><i>${LV[G.L].s}</i> ${esc(nameOf(G.ci, G.pi, G.qi, G.L))}</span>` +
       `<p class="sub" style="margin-top:14px">${pc >= 0.8 ? (G.L < 3 ? 'Très solide : passe au niveau supérieur, les pièges seront plus proches.' : 'Niveau expert maîtrisé, bravo !') : pc >= 0.5 ? 'Pas mal : relis les articles de tes erreurs, puis recommence ce niveau.' : 'Relis la partie dans la fiche, puis retente ce niveau : les questions restent les mêmes.'}</p>` +
       `<div class="acts">${nxt && pc >= 0.6 ? `<button class="btn primary big" type="button" data-go="${G.ci},${nxt.join(',')}">${nxt[2] > G.L ? `Passer au ${LV[nxt[2]].n} →` : `Quiz ${nxt[1] + 1} →`}</button>` : ''}<button class="btn big" type="button" data-go="${G.ci},${G.pi},${G.qi},${G.L}">↻ Recommencer</button><button class="btn big" type="button" id="back">Tous les quiz</button></div>` +
-      (G.bad.length ? `<div class="errs"><h3>Tes ${G.bad.length} erreur${G.bad.length > 1 ? 's' : ''} (ajoutées à « Mes erreurs »)</h3><ol>${G.bad.map((i) => { const q = G.Q[i]; return `<li>${esc(plainQ(q)).slice(0, 260)}<br><b>→ ${esc(rOf(q))}</b> <small><a href="cours/${q.f}#${q.a}" target="_blank" rel="noopener">${esc(q.at)}</a></small></li>`; }).join('')}</ol></div>` : '') + '</div>';
+      (G.bad.length ? `<div class="errs"><h3>Tes ${G.bad.length} erreur${G.bad.length > 1 ? 's' : ''} (ajoutées à « Mes erreurs »)</h3><ol>${G.bad.map((i) => { const q = G.Q[i]; return `<li>${esc(plainQ(q)).slice(0, 260)}<br><b>→ ${esc(rOf(q))}</b> <small><a href="cours/${q.f}#${q.a}">${esc(q.at)}</a></small></li>`; }).join('')}</ol></div>` : '') + '</div>';
     G.done = true;
   }
   play.addEventListener('click', (e) => {
@@ -378,7 +397,14 @@ html.hgg-exo{--exo-w:960px}
     else if (G.answered && e.key === 'Enter' && document.activeElement && document.activeElement.id !== 'nx') { e.preventDefault(); next(); }
   });
   window.HGG_QUIZ_META = META; window.HGG_QUIZ_BUILD = build;
+  // lien vers le cours pendant le quiz : même onglet ; au retour, le quiz reprend tout seul à la question suivante
+  play.addEventListener('click', (e) => { if (e.target.closest('a[href*="cours/"]') && G && !G.done) try { sessionStorage.setItem('hgg-quiz-back', '1'); } catch (err) {} }, true);
   drawCat();
+  try {
+    const R0 = load('hgg-quiz-cours', null);
+    if (sessionStorage.getItem('hgg-quiz-back')) { sessionStorage.removeItem('hgg-quiz-back'); if (R0 && (R0.ci === -1 || DATA.quiz[R0.ci])) start(R0.ci, R0.pi, R0.qi, R0.L, R0); }
+  } catch (err) {}
+  addEventListener('pageshow', (e) => { if (e.persisted) try { sessionStorage.removeItem('hgg-quiz-back'); } catch (err) {} });
 }
 </script>
 

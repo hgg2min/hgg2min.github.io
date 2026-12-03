@@ -161,7 +161,7 @@ main{padding-block:18px 48px}
     <div class="hh"><h2>Flashcards</h2><span id="hh-s"></span></div>
     <div class="tiles" id="htiles"></div>
   </section>
-  <div class="cockpit" id="cockpit"><section class="plan" id="plan"></section><div class="ck-r"><div id="fc"></div>
+  <div class="cockpit" id="cockpit"><div class="ck-l"><section class="plan" id="plan"></section><section class="rank" id="rank"></section></div><div class="ck-r"><div id="fc"></div>
   <h2 class="sect">Progression dans le programme</h2>
   <div id="main"></div></div></div>
 </main>
@@ -207,7 +207,29 @@ main{padding-block:18px 48px}
 .ck-r{min-width:0}.ck-r>.sect:first-of-type{margin-top:22px}
 @media(max-width:1000px){.cockpit{grid-template-columns:minmax(0,1fr)}}
 .cockpit .plan{margin:0}
-@media(min-width:1001px){.cockpit{align-items:stretch}.cockpit .plan{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}}
+@media(min-width:1001px){.cockpit{align-items:stretch}.cockpit .ck-l{position:sticky;top:var(--stk,64px);align-self:start}}
+.ck-l{min-width:0;display:flex;flex-direction:column;gap:16px}
+/* classement aux points et grades */
+.rank{border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}
+.rank .rh{display:flex;align-items:center;gap:12px;padding:14px 18px;color:#fff;background:linear-gradient(110deg,#3A2A0B,#8A6410 55%,#D9A928)}
+.rank .rh h2{margin:0;font:400 20px "Stardos Stencil",Georgia,serif;text-transform:uppercase;letter-spacing:.04em;color:#fff}
+.rank .rh .me{margin-left:auto;text-align:right;font:800 22px Inter,system-ui,sans-serif;line-height:1}.rank .rh .me small{display:block;font:600 11px Inter,system-ui,sans-serif;opacity:.85}
+.rank .rb{padding:14px 18px 16px}
+.rank .gr{display:flex;align-items:center;gap:12px}
+.rank .gr b{display:block;font-size:15.5px}.rank .gr small{color:var(--sub);font-size:12.5px}
+.rank .gbar{height:7px;border-radius:9px;background:var(--line);margin:10px 0 4px;overflow:hidden}.rank .gbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#B8860B,#F2C94C)}
+.rank .lad{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 2px}
+.rank .med{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 32% 28%,color-mix(in srgb,var(--g) 55%,#fff),var(--g) 62%,color-mix(in srgb,var(--g) 70%,#000))}
+.rank .med svg{width:54%;height:54%;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.rank .med.lock{filter:grayscale(1);opacity:.35}.rank .med.big{width:46px;height:46px}.rank .med.here{box-shadow:0 0 0 2px var(--card),0 0 0 4px #E0B21F}
+.rank ol{list-style:none;margin:12px 0 0;padding:0;border-top:1px dashed var(--line)}
+.rank li{display:flex;align-items:center;gap:10px;padding:7px 4px;border-bottom:1px solid var(--line);font-size:14px}
+.rank li .n{width:26px;text-align:center;font:800 14px Inter,system-ui,sans-serif;color:var(--sub)}
+.rank li:nth-child(1) .n{color:#C99A06}.rank li:nth-child(2) .n{color:#8C99A6}.rank li:nth-child(3) .n{color:#B0703A}
+.rank li .p{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
+.rank li.you{background:color-mix(in srgb,#E0B21F 14%,transparent);border-radius:8px}
+.rank li.gap{justify-content:center;color:var(--sub);border:0;padding:2px}
+.rank .msg{color:var(--sub);font-size:13.5px;margin:10px 0 0}
 .plan .ph{padding:22px 24px}
 .plan .ph h2{font-size:clamp(24px,2.4vw,32px)}
 .plan .ph .j{font-size:clamp(38px,4vw,54px)}
@@ -462,7 +484,55 @@ main{padding-block:18px 48px}
     planEl.querySelector('#pl-e').addEventListener('click', () => { planEdit = true; drawPlan(); });
     planEl.querySelectorAll('a[data-k]').forEach((a) => a.addEventListener('click', () => { const all = load('hgg-plan-done', {}); all[today()] = Object.assign(all[today()] || {}, { [a.dataset.k]: 1 }); for (const k of Object.keys(all)) if (k < today()) delete all[k]; try { localStorage.setItem('hgg-plan-done', JSON.stringify(all)); } catch (e) {} }));
   }
-  setTimeout(() => { autoPlan(); drawPlan(); }, 0);   // après la définition des fonctions de statistiques
+  setTimeout(() => { autoPlan(); drawPlan(); }, 0);
+
+  // ---------- classement aux points et grades (mêmes grades que les séances) ----------
+  const GRADES = [
+    { xp: 0, t: 'Apprenti géopolitologue', c: '#7A8A99', d: 'M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z' },
+    { xp: 400, t: 'Lecteur de cartes', c: '#2E6B3A', d: 'M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20zM9 4v13.5M15 6.5V20' },
+    { xp: 1000, t: 'Analyste', c: '#0E6E6A', d: 'M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.5 15.5 21 21' },
+    { xp: 2000, t: 'Attaché d\'ambassade', c: '#1F5FA8', d: 'M4 8h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM9 8V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V8M3 13.5h18' },
+    { xp: 3500, t: 'Conseiller diplomatique', c: '#5B3FA0', d: 'M20 4C12 4 7 9 6 17l-2 3M6 17c5 0 9-2.5 11-7M9 13h5' },
+    { xp: 5500, t: 'Consul', c: '#8B4A1C', d: 'M12 3a6 6 0 1 1 0 12 6 6 0 0 1 0-12zM9 14.2 7.5 21l4.5-2.2 4.5 2.2-1.5-6.8M10 9l1.5 1.5L14.5 7.5' },
+    { xp: 8000, t: 'Ambassadeur', c: '#B3372C', d: 'M6 21V3.5M6 4h12l-2.5 4.5L18 13H6' },
+    { xp: 11500, t: 'Négociateur de traités', c: '#9A6B00', d: 'M4 20h7M15 4l5 5-9.5 9.5H5.5v-5zM13 6l5 5' },
+    { xp: 16000, t: 'Ministre des Affaires étrangères', c: '#1C3A5F', d: 'M3 9.5 12 4l9 5.5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18' },
+    { xp: 22000, t: 'Secrétaire général de l\'ONU', c: '#0B6FA4', d: 'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM3 12h18M12 3c-3.2 3.6-3.2 14.4 0 18M12 3c3.2 3.6 3.2 14.4 0 18' },
+  ];
+  const gIx = (xp) => { let k = 0; GRADES.forEach((g, i) => { if (xp >= g.xp) k = i; }); return k; };
+  const med = (k, cls = '') => `<span class="med ${cls}" style="--g:${GRADES[k].c}" title="${esc(GRADES[k].t)} · ${GRADES[k].xp.toLocaleString('fr-FR')} pts"><svg viewBox="0 0 24 24"><path d="${GRADES[k].d}"/></svg></span>`;
+  const fmt = (n) => Math.round(n).toLocaleString('fr-FR');
+  const rankEl = document.getElementById('rank');
+  let board = null, boardErr = '';
+  function drawRank() {
+    const xp = (load('hgg-xp', { xp: 0 }).xp) || 0, k = gIx(xp), nx = GRADES[k + 1];
+    const me = window.HGG_CLOUD && HGG_CLOUD.user && HGG_CLOUD.user();
+    const pos = board && me ? board.findIndex((x) => x.id === me.uid) : -1;
+    let list = '';
+    if (board && board.length) {
+      const row = (x, i) => `<li class="${me && x.id === me.uid ? 'you' : ''}"><span class="n">${i + 1}</span>${med(gIx(x.xp))}<span>${esc(x.nom || 'Anonyme')}${me && x.id === me.uid ? ' (toi)' : ''}</span><span class="p">${fmt(x.xp)} pts</span></li>`;
+      list = '<ol>' + board.slice(0, 10).map(row).join('') + (pos >= 10 ? `<li class="gap">…</li>${row(board[pos], pos)}` : '') + '</ol>';
+    }
+    rankEl.innerHTML = `<div class="rh"><h2>Classement</h2><div class="me">${pos >= 0 ? `${pos + 1}<sup style="font-size:.5em">${pos ? 'e' : 'er'}</sup>` : '–'}<small>${board ? `sur ${board.length} joueur${board.length > 1 ? 's' : ''}` : 'aux points'}</small></div></div>` +
+      `<div class="rb"><div class="gr">${med(k, 'big here')}<div><b>${esc(GRADES[k].t)}</b><small>${fmt(xp)} pts${nx ? ` · encore ${fmt(nx.xp - xp)} pts pour devenir ${esc(nx.t)}` : ' · grade maximal'}</small></div></div>` +
+      `<div class="gbar"><i style="width:${nx ? Math.round((xp - GRADES[k].xp) / (nx.xp - GRADES[k].xp) * 100) : 100}%"></i></div>` +
+      `<div class="lad" aria-label="Les grades">${GRADES.map((_, i) => med(i, i > k ? 'lock' : i === k ? 'here' : '')).join('')}</div>` +
+      (list || `<p class="msg">${boardErr || (me ? 'Chargement du classement…' : 'Connecte-toi (menu ☰) pour apparaître au classement.')}</p>`) +
+      `<span data-bulb="">Les points se gagnent dans les séances de cours et les quiz (plus le niveau est élevé, plus ça rapporte). Le classement compare ton total à celui des autres comptes ; les grades vont d'Apprenti géopolitologue à Secrétaire général de l'ONU.</span></div>`;
+  }
+  async function loadBoard() {
+    if (!window.HGG_CLOUD || !HGG_CLOUD.user || !HGG_CLOUD.user()) { drawRank(); return; }
+    try { await HGG_CLOUD.pushXp(); board = await HGG_CLOUD.topXp(); boardErr = ''; } catch (e) { boardErr = 'Classement indisponible pour l\'instant.'; }
+    drawRank();
+  }
+  drawRank();
+  // colonne de gauche plus haute que l'écran : elle défile avec la page puis reste collée par le bas (on voit toujours tout)
+  const ckL = document.querySelector('.ck-l');
+  const stick = () => { ckL.style.setProperty('--stk', Math.min(64, innerHeight - ckL.offsetHeight - 16) + 'px'); };
+  if (window.ResizeObserver) new ResizeObserver(stick).observe(ckL); addEventListener('resize', stick); stick();
+  addEventListener('hgg-cloud', () => setTimeout(loadBoard, 300));
+  setTimeout(loadBoard, 1200);
+  addEventListener('hgg-sync', drawRank);   // après la définition des fonctions de statistiques
   addEventListener('hgg-sync', () => { SRS = load('hgg-srs', {}); if (!planEdit) drawPlan(); });
   if (location.hash === '#plan') setTimeout(() => planEl.scrollIntoView({ block: 'start' }), 50);
 

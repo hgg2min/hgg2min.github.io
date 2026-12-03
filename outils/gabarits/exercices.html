@@ -1010,6 +1010,8 @@ html.hgg-exo{--exo-w:960px}
     });
     if (sv) {
       document.getElementById('se-res').addEventListener('click', () => { sv.t0 = Date.now() - sv.el; sv.resumed = 1; sv.rapEnd = 0; sv.pauseEnd = 0; begin(sv); });
+      // retour depuis « Relire la carte » : la séance reprend toute seule
+      try { if (sessionStorage.getItem('hgg-se-back')) { sessionStorage.removeItem('hgg-se-back'); document.getElementById('se-res').click(); } } catch (e) {}
       document.getElementById('se-drop').addEventListener('click', () => { if (confirm('Abandonner la séance en cours ? Les points déjà gagnés restent acquis.')) { seForget(); seLaunch(); } });
     }
   }
@@ -1206,8 +1208,9 @@ html.hgg-exo{--exo-w:960px}
     return `<p class="se-l">${it.found.length}/${tot} éléments du cours retrouvés${it.p ? ` <span class="se-gain">+${it.p} pts</span>` : ''}</p>` +
       (it.found.length ? `<p class="se-kw">${it.found.map((m) => `<span class="mark ${K[m.kind] || ''}">✓ ${esc(m.w)}</span>`).join(' ')}</p>` : '') +
       (it.missing.length ? `<p class="se-kw miss"><b class="red">Oubliés :</b> ${it.missing.map((m) => esc(m.w)).join(' · ')}</p>` : '') +
-      `<p style="margin-top:12px"><a class="btn" href="cours/${encodeURIComponent(it.f)}#${encodeURIComponent(it.a)}" target="_blank" rel="noopener">📖 Relire la carte</a> <button class="btn primary" type="button" data-se="next">Suivant →</button></p>`;
+      `<p style="margin-top:12px"><a class="btn" href="cours/${encodeURIComponent(it.f)}#${encodeURIComponent(it.a)}">📖 Relire la carte</a> <button class="btn primary" type="button" data-se="next">Suivant →</button></p>`;
   }
+  seEl.addEventListener('click', (e) => { if (SE && e.target.closest('a[href*="cours/"]')) { seSave(); try { sessionStorage.setItem('hgg-se-back', '1'); } catch (err) {} } }, true);
   seEl.addEventListener('click', (e) => {
     if (!SE) return;
     const s = step(), it = s.items[SE.j], b = e.target.closest('[data-se]'), a = b && b.dataset.se;

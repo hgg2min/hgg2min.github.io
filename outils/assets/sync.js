@@ -102,6 +102,20 @@ window.HGG_CLOUD = {
     await setDoc(ref_, { nom: pseudo(), [kind]: k, at: Date.now() }, { merge: true });
     return true;
   },
+  // classement aux points : chacun publie son total (points des séances et des quiz) dans sa ligne du classement
+  async pushXp() {
+    if (!user) return false;
+    let xp = 0; try { xp = Math.round((JSON.parse(localStorage.getItem('hgg-xp')) || {}).xp || 0); } catch (e) {}
+    const k = 'hgg-xp-sent', last = localStorage.getItem(k);
+    if (last === user.uid + ':' + xp) return true;
+    await setDoc(doc(db, 'classement', user.uid), { nom: pseudo(), xp, at: Date.now() }, { merge: true });
+    try { localStorage.setItem(k, user.uid + ':' + xp); } catch (e) {}
+    return true;
+  },
+  async topXp() {
+    const snap = await getDocs(query(collection(db, 'classement'), orderBy('xp', 'desc'), limit(100)));
+    return snap.docs.map((d) => ({ id: d.id, nom: d.data().nom, xp: d.data().xp || 0 })).filter((x) => x.xp > 0);
+  },
   async rename() { if (user) await setDoc(doc(db, 'classement', user.uid), { nom: pseudo(), at: Date.now() }, { merge: true }); },
   async top(kind) {
     const snap = await getDocs(query(collection(db, 'classement'), orderBy(kind + '.avg', 'desc'), limit(100)));
@@ -243,6 +257,7 @@ onAuthStateChanged(auth, async (u) => {
   render();
   // pas connecté : écran de connexion (le site est réservé aux comptes)
   if (!u) { if (window.HGG_GATE) window.HGG_GATE.close(kicked ? 'banni' : undefined); return; }
+  setTimeout(() => { window.HGG_CLOUD.pushXp().catch(() => {}); }, 5000);
   // compte exclu par l'administrateur ? (si les règles ne sont pas encore publiées, la lecture échoue : on laisse entrer)
   const banRef = doc(db, 'bannis', u.uid);
   try { if ((await getDoc(banRef)).exists()) { kicked = true; await signOut(auth); return; } } catch (e) {}
