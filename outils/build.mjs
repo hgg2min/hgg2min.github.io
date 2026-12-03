@@ -259,7 +259,9 @@ for (const mod of programme.modules) {
   navHtml += `<a href="#m${mod.num}">Module ${mod.num}</a>`;
   let themesHtml = '';
   let nbMod = 0;
+  const soon = [];   // thèmes sans aucune fiche : une seule ligne compacte « À venir » au lieu de grands cadres vides
   for (const th of mod.themes) {
+    if (!fiches.some((f) => f.mod === mod.num && f.th === th.num)) { soon.push(th); continue; }
     const fs_ = fiches.filter((f) => f.mod === mod.num && f.th === th.num).sort((a, b) => a.ch - b.ch);
     nbMod += fs_.length;
     const max = Math.max(th.nbChapitres || 0, ...fs_.map((f) => f.ch), 0);
@@ -271,7 +273,6 @@ for (const mod of programme.modules) {
         <article class="card">
           <div class="card-top"><span class="num">${c}${th.nbChapitres ? ` / ${th.nbChapitres}` : ''}</span><span class="badge ok">Prête</span></div>
           <h4><a href="cours/${f.file}">${esc(f.titre)}</a></h4>
-          <p class="desc">${esc(f.tagline || f.intro.slice(0, 160))}</p>
           <p class="stats">${f.nbCartes} cartes · ${lexCount(f)} termes au lexique</p>
           ${f.essCount ? `<a class="ess-link" href="essentiel.html#f-${f.slug}">◎ L'essentiel du chapitre (${f.essCount})</a>` : ''}
           <div class="actions">
@@ -297,9 +298,11 @@ for (const mod of programme.modules) {
         <div class="grid">${cards}</div>
       </div>`;
   }
+  if (soon.length) themesHtml += `
+      <div class="soon"><span class="lt">${nbMod ? 'À venir dans ce module' : 'À venir'}</span><ul>${soon.map((th) => `<li id="m${mod.num}-t${th.num}"><details><summary><span class="tnum">Thème ${th.num}</span> ${esc(th.titre)}</summary>${th.points?.length ? `<ul>${th.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}</details></li>`).join('')}</ul></div>`;
   modulesHtml += `
-    <section class="module m${mod.num}" id="m${mod.num}">
-      <div class="mhead"><span class="mnum">Module ${mod.num}</span><span class="mcount">${nbMod} fiche${nbMod > 1 ? 's' : ''}</span></div>
+    <section class="module m${mod.num}${nbMod ? '' : ' empty'}" id="m${mod.num}">
+      <div class="mhead"><span class="mnum">Module ${mod.num}</span><span class="mcount">${nbMod ? `${nbMod} fiche${nbMod > 1 ? 's' : ''}` : 'bientôt'}</span></div>
       <h2>${esc(mod.titre)}</h2>
       ${themesHtml}
     </section>`;

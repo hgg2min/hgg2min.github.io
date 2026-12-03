@@ -24,6 +24,36 @@
 .rev-btn .arrow{justify-self:start;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:#F2C94C;color:#1C1C1A;font-weight:700;font-size:14.5px}
 .rev-btn .tile{flex:1;width:auto;text-align:center}
 
+/* accueil : toute la largeur de l'écran ; 3 colonnes sur grand écran (accueil · outils · avancement) */
+body .hero>.wrap,body main.wrap,body footer.wrap{max-width:min(1640px,100%);padding-left:max(3vw,16px,env(safe-area-inset-left,0px));padding-right:max(3vw,16px,env(safe-area-inset-right,0px))}
+.hero .mid{min-width:0;grid-column:1;order:1}
+.hero .mid .rev-btn{margin-top:0}
+.hero .mid .resume{margin:0 0 16px}
+.hero h1{font-size:clamp(30px,3vw,42px)}.hero h1 .hgg-tipb{top:-6px}
+.hero .figures{margin-top:14px}
+@media(min-width:1280px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"intro mid side"}
+  .hero .intro{grid-area:intro}.hero .mid{grid-area:mid}.hero .side{grid-area:side}
+  .rev-btn .tiles{flex-wrap:wrap}.rev-btn .tile{flex:1 1 30%}
+  .side .themes{flex-wrap:nowrap;gap:8px}.side .cells{flex:0 1 auto;min-width:0}.side .cells a,.side .cells span{width:clamp(9px,1.25vw,22px)}
+}
+@media(min-width:861px) and (max-width:1279px){
+  .hero .wrap{grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:"intro side" "mid side"}
+  .hero .intro{grid-area:intro}.hero .mid{grid-area:mid}.hero .side{grid-area:side}
+}
+@media(max-width:860px){.hero .mid{order:2}.hero .side{order:3}}
+/* modules : fiches en grille large, thèmes à venir en une ligne compacte */
+main .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important}
+.module.empty{padding-block:clamp(20px,2.4vw,30px)}
+.module.empty h2{font-size:clamp(20px,2vw,24px)}
+.soon{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline}
+.soon .lt{font:700 11.5px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--sub)}
+.soon>ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.soon>ul>li{border:1px dashed var(--line);border-radius:12px;background:var(--card);font-size:14px}
+.soon summary{cursor:pointer;padding:8px 12px;list-style:none}.soon summary::-webkit-details-marker{display:none}
+.soon summary .tnum{font-size:12px;font-weight:700;color:var(--c,var(--sub));margin-right:4px}
+.soon details[open]{padding-bottom:6px}.soon details ul{margin:0;padding:0 14px 0 30px;font-size:13px;color:var(--sub)}
+
 /* calendrier de la prépa : une case par jour, une colonne par semaine */
 .cal{margin-top:16px}
 .cal h2{font-size:18px;margin-bottom:12px}
@@ -347,9 +377,8 @@
         <span class="tx"><b>Défi du jour</b><small id="defi-sub">10 questions, pas encore fait aujourd'hui</small></span>
         <span class="ar" aria-hidden="true">Jouer →</span>
       </a>
-      <div class="resume" id="resume" hidden></div>
       <h1>{{TITRE}}</h1>
-      <p class="lead">{{SOUSTITRE}}. Toutes les fiches à lire en ligne ou à télécharger, reliées par un lexique commun.</p>
+      <p class="lead" data-bulb="" data-bulb-at="prev">{{SOUSTITRE}}. Toutes les fiches à lire en ligne ou à télécharger, reliées par un lexique commun.</p>
       <div class="figures">
         <div><b>{{NBFICHES}}</b>fiche(s) prête(s)</div>
         <div><b>{{NBTERMES}}</b>termes au lexique</div>
@@ -361,6 +390,9 @@
         <input id="q" name="q" type="search" placeholder="Une notion, un acteur, un lieu…" autocomplete="off">
         <button class="btn primary" type="submit">Chercher</button>
       </form>
+    </div>
+    <div class="mid">
+      <div class="resume" id="resume" hidden></div>
       <a class="rev-btn" href="reviser.html">
         <div>
           <small>Espace révision</small>
