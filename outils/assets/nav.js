@@ -288,6 +288,11 @@
         localStorage.setItem(K, JSON.stringify(L.slice(0, 4)));
       } catch (e) {}
     };
+    // compteur d'utilisation des outils (raccourcis « Tes exercices » de l'accueil)
+    try {
+      var uk = here.indexOf('cours/') === 0 ? '' : here.split('#')[0] === 'exercices.html' ? 'exercices.html' + (location.hash || '#page-blanche') : here.split('#')[0];
+      if (uk) { var U = JSON.parse(localStorage.getItem('hgg-usage')) || {}; U[uk] = { n: ((U[uk] && U[uk].n) || 0) + 1, at: Date.now() }; localStorage.setItem('hgg-usage', JSON.stringify(U)); }
+    } catch (e) {}
     document.addEventListener('DOMContentLoaded', function () {
       save();
       if (here.indexOf('cours/') === 0) {   // fiche : on retient l'article en haut de l'écran
@@ -456,6 +461,7 @@
 
     // fil d'Ariane : où suis-je ? (Outils de révision › Flashcards)
     var logo = host.querySelector('.logo');
+    if (logo && !logo.querySelector('.hgg-mark')) logo.insertAdjacentHTML('afterbegin', '<img class="hgg-mark" src="' + BASE + 'assets/logo.svg" alt="" width="26" height="26">');
     if (logo) {
       var trail = [], rev = NAV.pages.filter(function (p) { return p.href === 'reviser.html'; })[0];
       var mine = NAV.pages.concat(NAV.revision || [], NAV.outils || []).filter(function (p) { return isHere(p.href); })[0];
@@ -492,7 +498,7 @@
     drawer.innerHTML = html;
     document.body.appendChild(veil);
     document.body.appendChild(drawer);
-    document.body.insertAdjacentHTML('beforeend', '<div class="hgg-credit" aria-hidden="true">credit : nathank le boss je l\'aime</div>');
+    document.body.insertAdjacentHTML('beforeend', '<div class="hgg-credit" aria-hidden="true">site conçu par Matéo · credit : nathank le boss je l\'aime</div>');
 
     burger.addEventListener('click', function (e) { e.stopPropagation(); open(); });
     veil.addEventListener('click', close);

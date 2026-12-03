@@ -29,7 +29,11 @@ body .hero>.wrap,body main.wrap,body footer.wrap{max-width:min(1640px,100%);padd
 .hero .mid{min-width:0;grid-column:1;order:1}
 .hero .mid .rev-btn{margin-top:0}
 .hero .mid .resume{margin:0 0 16px}
-.hero h1{font-size:clamp(30px,3vw,42px)}.hero h1 .hgg-tipb{top:-6px}
+/* les raccourcis font déjà le travail : le bandeau Outils de révision devient une simple entrée compacte */
+.hero .mid .rev-btn{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:18px 20px}.hero .mid .rev-btn p,.hero .mid .rev-btn .tiles{display:none}.hero .mid .rev-btn h2{font-size:clamp(24px,2.2vw,30px);margin:2px 0 0}.hero .mid .rev-btn .arrow{justify-self:end}
+.hero h1{font-size:clamp(30px,3vw,42px)}
+.hero h1 .mark{float:left;width:clamp(56px,5vw,76px);height:auto;margin:4px 16px 0 0;border-radius:18px;box-shadow:0 10px 26px rgba(0,0,0,.28),0 0 0 1px rgba(242,201,76,.25)}
+.hero p.lead{clear:both;margin-top:10px;font-size:15.5px}
 .hero .figures{margin-top:14px}
 @media(min-width:1280px){
   .hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"intro mid side"}
@@ -53,6 +57,38 @@ main .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important}
 .soon summary{cursor:pointer;padding:8px 12px;list-style:none}.soon summary::-webkit-details-marker{display:none}
 .soon summary .tnum{font-size:12px;font-weight:700;color:var(--c,var(--sub));margin-right:4px}
 .soon details[open]{padding-bottom:6px}.soon details ul{margin:0;padding:0 14px 0 30px;font-size:13px;color:var(--sub)}
+
+/* Mes cours : chaque fiche à lire ou télécharger, dès le haut de l'accueil */
+.cours,.short,.me-card{display:block;margin-top:18px;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+.mid .short,.mid .me-card{margin:0 0 16px}
+.cours .ch,.short .ch{display:flex;align-items:baseline;gap:10px;padding:12px 16px 8px}
+.cours h2,.short h2{margin:0;font:700 15px Inter,system-ui,sans-serif}
+.cours .ch a,.short .ch a{margin-left:auto;font-size:13px;font-weight:600;color:var(--sub);text-decoration:none}.cours .ch a:hover,.short .ch a:hover{color:var(--ink)}
+.cours ul{list-style:none;margin:0;padding:0 8px 8px}
+.cours li{display:flex;align-items:center;gap:6px;padding:3px 0;border-top:1px solid var(--line)}.cours li:first-child{border-top:0}
+.cours .cl{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:10px;text-decoration:none}
+.cours .cl:hover{background:var(--bg2)}
+.cours .cl .n{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--hgg-grad);--c:var(--c);color:#fff;font:700 13px Inter,system-ui,sans-serif}
+.cours .cl .t{font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cours .dl{flex:none;padding:5px 9px;border:1px solid var(--line);border-radius:8px;font:700 11.5px Inter,system-ui,sans-serif;color:var(--sub);text-decoration:none}
+.cours .dl::before{content:"⬇ "}.cours .dl:hover{color:var(--ink);border-color:var(--ink)}
+/* mon grade + rang */
+.me-card{display:flex;align-items:center;gap:14px;padding:14px 16px;text-decoration:none;background:linear-gradient(110deg,color-mix(in srgb,var(--g,#7A8A99) 22%,var(--card)),var(--card) 70%)}
+.me-card:hover{border-color:var(--g)}
+.me-card .med{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 32% 28%,color-mix(in srgb,var(--g) 55%,#fff),var(--g) 62%,color-mix(in srgb,var(--g) 70%,#000));box-shadow:0 0 0 3px var(--card),0 0 0 5px color-mix(in srgb,var(--g) 50%,transparent)}
+.me-card .med svg{width:54%;height:54%;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.me-card .tx{flex:1;min-width:0}.me-card small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sub)}
+.me-card b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:19px;line-height:1.2}
+.me-card .bar{height:5px;border-radius:9px;background:var(--line);margin-top:7px;overflow:hidden}.me-card .bar i{display:block;height:100%;background:var(--g)}
+.me-card .rk{flex:none;text-align:right;font:800 26px Inter,system-ui,sans-serif;line-height:1}.me-card .rk small{font-size:10.5px;letter-spacing:.04em}
+/* raccourcis vers les exercices les plus utilisés */
+.short .sc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:2px 12px 12px}
+.short .sc a{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px 10px;border-radius:12px;text-decoration:none;color:#fff;font:600 12px/1.2 Inter,system-ui,sans-serif;text-align:center;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 82%,#000),color-mix(in srgb,var(--c) 70%,#fff));transition:transform .15s}
+.short .sc a:hover{transform:translateY(-2px)}
+.short .sc svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.short .sc a.star{background:linear-gradient(150deg,#8A6410,#E0B21F)}
+.short .sc .bd{position:absolute;top:4px;right:5px;min-width:16px;padding:0 4px;border-radius:9px;background:#fff;color:#B3372C;font:800 10px/16px Inter,sans-serif}
+@media(max-width:860px){.intro .cours{display:none}.hero h1 .mark{width:52px;border-radius:14px;margin-right:12px}}
 
 /* calendrier de la prépa : une case par jour, une colonne par semaine */
 .cal{margin-top:16px}
@@ -82,10 +118,11 @@ main .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important}
 .defi-btn .pulse{flex:none;width:12px;height:12px;border-radius:50%;background:#FFE08A;box-shadow:0 0 0 0 rgba(255,224,138,.7);animation:dpulse 1.6s infinite}
 @keyframes dpulse{70%{box-shadow:0 0 0 12px rgba(255,224,138,0)}100%{box-shadow:0 0 0 0 rgba(255,224,138,0)}}
 @media (prefers-reduced-motion:reduce){.defi-btn .pulse{animation:none}}
-/* téléphone : on va droit au but (l'explication est sur l'écran de l'avion) */
+/* téléphone : présentation courte (logo, titre, texte), sans les chiffres */
 @media(max-width:700px){
   .hero{padding-top:18px}
-  .hero .intro>h1,.hero .intro>.lead,.hero .intro>.figures{display:none}
+  .hero .intro>.figures{display:none}
+  .hero h1{font-size:28px;margin-top:6px}.hero p.lead{font-size:15px;margin:10px 0 18px}
   .pocket{display:block;margin:0 0 8px;font:700 13px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.7px;color:var(--sub)}
   .hero .search input{font-size:17px;padding:14px 16px}
   .side{display:flex;flex-direction:column}
@@ -377,8 +414,8 @@ main .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important}
         <span class="tx"><b>Défi du jour</b><small id="defi-sub">10 questions, pas encore fait aujourd'hui</small></span>
         <span class="ar" aria-hidden="true">Jouer →</span>
       </a>
-      <h1>{{TITRE}}</h1>
-      <p class="lead" data-bulb="" data-bulb-at="prev">{{SOUSTITRE}}. Toutes les fiches à lire en ligne ou à télécharger, reliées par un lexique commun.</p>
+      <h1><img class="mark" src="assets/logo.svg" alt="" width="64" height="64">{{TITRE}}</h1>
+      <p class="lead">{{SOUSTITRE}}. Toutes les fiches à lire en ligne ou à télécharger, reliées par un lexique commun.</p>
       <div class="figures">
         <div><b>{{NBFICHES}}</b>fiche(s) prête(s)</div>
         <div><b>{{NBTERMES}}</b>termes au lexique</div>
@@ -390,9 +427,15 @@ main .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important}
         <input id="q" name="q" type="search" placeholder="Une notion, un acteur, un lieu…" autocomplete="off">
         <button class="btn primary" type="submit">Chercher</button>
       </form>
+      <section class="cours" aria-labelledby="cours-h">
+        <div class="ch"><h2 id="cours-h">📖 Mes cours</h2><a href="#m1">Tout le programme ↓</a></div>
+        <ul>{{COURS}}</ul>
+      </section>
     </div>
     <div class="mid">
       <div class="resume" id="resume" hidden></div>
+      <a class="me-card" id="me-card" href="progression.html#rank"></a>
+      <section class="short"><div class="ch"><h2>⚡ Tes exercices</h2><a href="reviser.html">Tous les exercices →</a></div><div class="sc" id="short"></div></section>
       <a class="rev-btn" href="reviser.html">
         <div>
           <small>Espace révision</small>
@@ -525,12 +568,54 @@ main .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important}
 }
 </script>
 
+<script>
+{
+  // ---------- mon grade, mon rang ----------
+  const card = document.getElementById('me-card'), fmt = (n) => Math.round(n).toLocaleString('fr-FR');
+  let rank = null;
+  function drawMe() {
+    if (!window.HGG_RANK) { card.hidden = true; return; }
+    const R = HGG_RANK.now(), G = HGG_RANK.GRADES, g = G[R.k], nx = G[R.k + 1];
+    const pc = nx ? Math.min(100, Math.round(Math.min((R.pts - g.xp) / (nx.xp - g.xp), nx.m > g.m ? (R.m.share - g.m) / (nx.m - g.m) : 1) * 100)) : 100;
+    card.style.setProperty('--g', g.c);
+    card.innerHTML = `<span class="med"><svg viewBox="0 0 24 24"><path d="${g.d}"/></svg></span><span class="tx"><small>Mon grade · ${fmt(R.pts)} pts</small><b>${g.t}</b><span class="bar"><i style="width:${Math.max(3, pc)}%"></i></span></span>` +
+      `<span class="rk">${rank ? `${rank.i}<sup style="font-size:.5em">${rank.i > 1 ? 'e' : 'er'}</sup><small>sur ${rank.n}</small>` : '🏆<small>classement</small>'}</span>`;
+  }
+  async function loadRank() {
+    try {
+      if (!window.HGG_CLOUD || !HGG_CLOUD.user || !HGG_CLOUD.user() || !HGG_CLOUD.topXp) return;
+      await HGG_CLOUD.pushXp(); const B = await HGG_CLOUD.topXp(), me = HGG_CLOUD.user().uid, i = B.findIndex((x) => x.id === me);
+      rank = i >= 0 ? { i: i + 1, n: B.length } : null; drawMe();
+    } catch (e) {}
+  }
+  drawMe(); addEventListener('hgg-sync', drawMe); addEventListener('hgg-cloud', () => setTimeout(loadRank, 400)); setTimeout(loadRank, 1500);
+
+  // ---------- raccourcis : tes exercices les plus utilisés (+ ★ L'essentiel et Mes erreurs) ----------
+  const TOOLS = [{"u": "exercices.html#seance", "c": "#2F4858", "t": "Séance de cours", "s": "<path d=\"M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6\"/>"}, {"u": "exercices.html#deux-minutes", "c": "#B8860B", "t": "Mode 2 minutes", "s": "<path d=\"M13 2 4 14h7l-1 8 9-12h-7z\"/>"}, {"u": "revision.html", "c": "#7A1F2B", "t": "Flashcards", "s": "<path d=\"M3.5 15.5h17M5.5 15.5C5.5 10.5 8.5 7 12 7s6.5 3.5 6.5 8.5M12 7V4.5M8.5 9.5 12 4.5l3.5 5M2 17.5c3 1.2 17 1.2 20 0\"/>"}, {"u": "quiz.html", "c": "#5B2A86", "t": "Quiz", "s": "<path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.2v.1\"/>"}, {"u": "exercices.html#defi", "c": "#8B4A1C", "t": "Défi du jour", "s": "<path d=\"M8 3l4 6 4-6M12 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM12 12.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z\"/>"}, {"u": "exercices.html#page-blanche", "c": "#1F3A5F", "t": "Page blanche", "s": "<path d=\"M20 4C12 4 7 9 5.5 16L4 20l4-1.5C15 17 20 12 20 4zM5.5 16 13 9\"/>"}, {"u": "exercices.html#plan-dissertation", "c": "#5A3A12", "t": "Dissertation", "s": "<path d=\"M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M2 10h20L12 3z\"/>"}, {"u": "kholles.html", "c": "#4A2E4F", "t": "Khôlles", "s": "<path d=\"M9 3h6v11H9zM5 11a7 7 0 0 0 14 0M12 18v3M8 21h8\"/>"}, {"u": "placer.html", "c": "#2E5A57", "t": "Placer", "s": "<path d=\"M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM15.5 8.5l-2 5-5 2 2-5z\"/>"}, {"u": "frises.html", "c": "#4B5320", "t": "Frises", "s": "<path d=\"M4 17h15a2 2 0 0 1 0 4H5a2 2 0 0 1-1-4zM6 17v-3.5h10V17M8.5 13.5V11h5v2.5M13.5 12h8M7 19h.01M10.5 19h.01M14 19h.01M17.5 19h.01\"/>"}, {"u": "exercices.html#ordres-de-grandeur", "c": "#0E6E6A", "t": "Ordres de grandeur", "s": "<path d=\"M3 17 17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2\"/>"}, {"u": "carte-mentale.html", "c": "#3E4A2F", "t": "Cartes mentales", "s": "<path d=\"M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14\"/>"}, {"u": "essentiel.html", "c": "#7A6420", "t": "L'essentiel", "s": "<path d=\"m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z\"/>"}, {"u": "revision.html#erreurs", "c": "#B3372C", "t": "Mes erreurs", "s": "<path d=\"M12 3 2 20h20zM12 10v4M12 17v.1\"/>"}];
+  const box = document.getElementById('short');
+  function drawShort() {
+    let U = {}; try { U = JSON.parse(localStorage.getItem('hgg-usage')) || {}; } catch (e) {}
+    const score = (t) => { const u = U[t.u]; return u ? u.n + Math.max(0, 7 - (Date.now() - u.at) / 864e5) : 0; };
+    const def = ['revision.html', 'quiz.html', 'exercices.html#seance', 'exercices.html#defi', 'placer.html', 'exercices.html#page-blanche'];
+    const pool = TOOLS.filter((t) => t.u !== 'revision.html#erreurs' && t.u !== 'essentiel.html');
+    const top = pool.map((t) => ({ t, s: score(t), d: def.indexOf(t.u) })).sort((a, b) => b.s - a.s || (a.d < 0 ? 99 : a.d) - (b.d < 0 ? 99 : b.d)).slice(0, 3).map((o) => o.t);
+    const errs = window.HGG_ERR ? HGG_ERR.due().length : 0;
+    const tile = (t, cls = '', bd = '') => `<a class="${cls}" href="${t.u}" style="--c:${t.c}">${bd}<svg viewBox="0 0 24 24">${t.s}</svg>${t.t.replace('Séance de cours', 'Séance').replace('Mode 2 minutes', '2 minutes').replace('Défi du jour', 'Défi').replace('Ordres de grandeur', 'Ordres de grand.')}</a>`;
+    const er = TOOLS.find((t) => t.u === 'revision.html#erreurs');
+    // 3 raccourcis seulement (+ « Mes erreurs » s'il y en a à revoir) : le reste est dans l'espace révision
+    if (errs && er) top[2] = er;
+    box.innerHTML = top.map((t) => tile(t, '', t === er ? `<span class="bd">${errs}</span>` : '')).join('');
+  }
+  drawShort(); addEventListener('pageshow', drawShort); addEventListener('hgg-sync', drawShort);
+}
+</script>
+
 <main class="wrap">
 {{MODULES}}
 </main>
 
 <footer class="wrap">
-  Programme officiel de géopolitique (HGG, ECG). Fiches rédigées pour les révisions personnelles. <a href="lexique.html">Lexique général</a>
+  <img src="assets/logo.svg" alt="" width="22" height="22" style="vertical-align:-6px;border-radius:6px;margin-right:6px">Site conçu par <b>Matéo</b> · Programme officiel de géopolitique (HGG, ECG). Fiches rédigées pour les révisions personnelles. <a href="lexique.html">Lexique général</a>
 </footer>
 
 </body>

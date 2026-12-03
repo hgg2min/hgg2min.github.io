@@ -186,7 +186,7 @@ for (const d of ['cours', 'telechargements', 'assets']) fs.mkdirSync(path.join(O
 const ASSETS = path.join(ROOT, 'outils', 'assets');
 const asset = (name) => fs.readFileSync(path.join(ASSETS, name), 'utf8');
 fs.copyFileSync(path.join(ASSETS, 'site.css'), path.join(OUT, 'assets', 'site.css'));
-for (const n of ['icone-192.png', 'icone-512.png', 'icone-180.png', 'icone.svg']) fs.copyFileSync(path.join(ASSETS, n), path.join(OUT, 'assets', n));
+for (const n of ['icone-192.png', 'icone-512.png', 'icone-180.png', 'icone.svg', 'logo.svg']) fs.copyFileSync(path.join(ASSETS, n), path.join(OUT, 'assets', n));
 
 const site = programme.site;
 // Numéro de version de la feuille de style : force les navigateurs à recharger la nouvelle version
@@ -325,8 +325,12 @@ for (const mod of programme.modules) {
   progress += `<div class="maprow m${mod.num}"><a class="lab" href="#m${mod.num}">Module ${mod.num}<small>${nb} fiche${nb > 1 ? 's' : ''}</small></a><div class="themes">${groups}</div></div>`;
 }
 const nbTermes = lexique.filter((e) => e.c !== 'chiffre').length;
+// « Mes cours » en haut de l'accueil : chaque fiche, à lire ou à télécharger, sans descendre dans la page
+const coursHtml = [...fiches].sort((a, b) => a.mod - b.mod || a.th - b.th || a.ch - b.ch).map((f) => `
+      <li style="--c:var(--m${f.mod})"><a class="cl" href="cours/${f.file}"><span class="n">${f.ch}</span><span class="t">${esc(f.court || f.titre)}</span></a>` +
+  `${HAS_PDF ? `<a class="dl" href="telechargements/${pdfName(f.file)}" download title="Télécharger le PDF (à imprimer)" aria-label="PDF : ${esc(f.court || f.titre)}">PDF</a>` : ''}<a class="dl" href="telechargements/${f.file}" download title="Télécharger la fiche interactive (HTML)" aria-label="HTML : ${esc(f.court || f.titre)}">HTML</a></li>`).join('');
 fs.writeFileSync(path.join(OUT, 'index.html'), tpl('accueil.html', {
-  TITRE: esc(site.titre), SOUSTITRE: esc(site.sousTitre), NAV: navHtml, MODULES: modulesHtml, PROGRESS: progress,
+  TITRE: esc(site.titre), SOUSTITRE: esc(site.sousTitre), NAV: navHtml, MODULES: modulesHtml, PROGRESS: progress, COURS: coursHtml,
   NBFICHES: fiches.length, NBTERMES: nbTermes, NBCHIFFRES: lexique.length - nbTermes,
   DEBUT: esc(site.debutPrepa || ''), CONCOURS: esc(site.concours || ''),
 }));
@@ -763,7 +767,7 @@ fs.writeFileSync(path.join(OUT, 'manifest.webmanifest'), JSON.stringify({
   icons: [{ src: 'assets/icone-192.png', sizes: '192x192', type: 'image/png' }, { src: 'assets/icone-512.png', sizes: '512x512', type: 'image/png' }, { src: 'assets/icone-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }, { src: 'assets/icone.svg', sizes: 'any', type: 'image/svg+xml' }],
 }, null, 2));
 {
-  const files = ['./', ...fs.readdirSync(OUT).filter((n) => n.endsWith('.html')), ...fs.readdirSync(path.join(OUT, 'cours')).map((n) => 'cours/' + n), `assets/site.css?v=${CSS_V}`, 'assets/icone-192.png', 'assets/icone.svg', 'manifest.webmanifest'];
+  const files = ['./', ...fs.readdirSync(OUT).filter((n) => n.endsWith('.html')), ...fs.readdirSync(path.join(OUT, 'cours')).map((n) => 'cours/' + n), `assets/site.css?v=${CSS_V}`, 'assets/logo.svg', 'assets/icone-192.png', 'assets/icone.svg', 'manifest.webmanifest'];
   const h = createHash('sha1');
   for (const f of files) { const fp = path.join(OUT, f.split('?')[0]); if (fs.existsSync(fp) && fs.statSync(fp).isFile()) h.update(fs.readFileSync(fp)); }
   fs.writeFileSync(path.join(OUT, 'sw.js'), asset('sw.js').replace('__V__', h.digest('hex').slice(0, 10)).replace('__FILES__', JSON.stringify(files)));

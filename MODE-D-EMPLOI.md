@@ -498,3 +498,11 @@ On peut importer plusieurs fichiers .ics (Pronote, colloscope, Apple…) ; chacu
 - Plus de défilement horizontal (html en overflow-x:clip).
 - Les défilements commandés par le site (retour à une position, haut de page) sont immédiats : la page ne « rebondit » plus.
 - La flèche retour se range devant le titre de la page ; sur les fiches, elle reste sous la barre sans sautiller.
+
+## Accueil : cours, grade, raccourcis, logo
+- **📖 Mes cours** (ordinateur seulement) : chaque fiche avec Lire / PDF / HTML. Sur téléphone, la grille des modules plus bas suffit.
+- **Carte de grade** : médaille, points, rang au classement → ouvre la progression.
+- **⚡ Tes exercices** : seulement les 3 exercices les plus utilisés (compteur `hgg-usage`) ; « Mes erreurs » remplace le 3e s'il y a des erreurs à revoir. Tout le reste est dans l'espace révision (exprès, pour ne pas surcharger).
+- **Texte de présentation** visible partout, téléphone compris (les chiffres restent masqués sur téléphone).
+- **Logo** : `outils/assets/logo.svg` (coins arrondis) et `icone.svg` (plein cadre, pour les icônes d'app) : globe doré en 3 traits épais + missile blanc, lisible même en 16 px. Après modification, régénérer `icone-180/192/512.png`.
+- **Crédit** : « Site conçu par Matéo » dans le pied de l'accueil et la petite ligne de crédit de toutes les pages (nav.js).
