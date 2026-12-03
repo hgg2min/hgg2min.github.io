@@ -80,6 +80,7 @@ html.hgg-exo{--exo-w:960px}
 .prog{height:6px;border-radius:3px;background:var(--empty);margin-top:12px}
 .prog i{display:block;height:100%;border-radius:3px;background:#B3372C;transition:width .3s}
 .end{text-align:center;padding:30px 10px}
+.qcard.end{min-height:0}
 .end b{font-family:"Source Serif 4",Georgia,serif;font-size:60px}
 /* mode 2 minutes */
 .sp-top{display:flex;align-items:center;gap:14px;margin-top:6px}
@@ -97,6 +98,25 @@ html.hgg-exo{--exo-w:960px}
 .ds-parts button i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px dashed var(--line);font:400 16px "Stardos Stencil",Georgia,serif;font-style:normal}
 .ds-parts button.on i{border-style:solid;border-color:transparent;color:#fff;--c:#5A3A12;background:var(--hgg-grad)}
 .ds-parts button.ok{border-color:#1E7A4C}.ds-parts button.ko{border-color:#C62828}
+.ds-launch{max-width:720px}
+.ds-chs,.ds-kinds{display:flex;flex-wrap:wrap;gap:6px}
+.ds-chs button,.ds-kinds button{font:600 13.5px Inter,system-ui,sans-serif;padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:left}
+.ds-chs button b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--bg2);font-size:12px;margin-right:4px}
+.ds-chs button[aria-pressed=true],.ds-kinds button[aria-pressed=true]{background:#5A3A12;border-color:#5A3A12;color:#fff}
+.ds-chs button[aria-pressed=true] b{background:rgba(255,255,255,.25)}
+.ds-hint{display:block;color:var(--sub);font-size:12.5px;margin-top:6px}
+.ds-list{display:grid;gap:6px;max-height:360px;overflow:auto;padding:2px}
+.ds-it{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:15px/1.35 "Source Serif 4",Georgia,serif}
+.ds-it:hover{border-color:#5A3A12}
+.ds-it b{font-weight:600}
+.ds-src{font:700 10.5px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;background:#5A3A12}
+.ds-src.colle{background:#1C5FA8}.ds-src.fiche{background:#7A8A99}
+.ds-cn{display:inline-flex;gap:3px;vertical-align:middle}.ds-cn i{font:700 11px Inter,system-ui,sans-serif;font-style:normal;display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:var(--bg2);color:var(--sub)}
+.ds-chl{font:600 11.5px Inter,system-ui,sans-serif;color:var(--sub);margin-left:4px}
+.ds-corr{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--bg2);font-size:14.5px;line-height:1.5}
+.ds-corr .lt{font:700 11px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--sub)}
+.ds-corr ol{margin:8px 0 10px;padding-left:22px}.ds-corr li{margin:8px 0}
+.ds-corr li div{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:4px}.ds-corr li a{color:var(--ink)}.ds-corr li small{color:var(--sub);font-size:11.5px;margin-left:2px}
 .ds-ex{display:grid;gap:10px;margin-top:12px}
 .ds-ex .it{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
 .ds-ex .it>b{display:block;font-size:15px;margin-bottom:8px}
@@ -687,22 +707,51 @@ html.hgg-exo{--exo-w:960px}
   let DS = null;
   const shuf = (a) => shuffle(a, Math.random);
   const ROM = ['I', 'II', 'III', 'IV', 'V'];
+  // tous les sujets : vrais sujets (annales, colles de la prépa) sur plusieurs chapitres + plans des fiches
+  const chN = (file) => (fiche[file] || {}).n;
+  const DSALL = [
+    ...DATA.disserts.map((x) => ({ ...x, kind: /^Colle/.test(x.src) ? 'colle' : 'concours' })),
+    ...DATA.plans.map((p) => ({ t: p.t, src: 'Plan de la fiche', kind: 'fiche', ch: [chN(p.f)], pb: '', parts: p.parts.map((q) => ({ t: q.t, ids: q.ids.map(([id, t]) => [p.f, id, t]) })) })),
+  ];
+  const DS_KIND = { tout: 'Tous', concours: 'Annales de concours', colle: 'Colles de ta prépa', fiche: 'Plans des fiches' };
   function dsLaunch() {
-    const opts = DATA.plans.map((p, i) => `<option value="${i}">${esc(p.t)}</option>`).join('');
-    dsEl.innerHTML = `<div class="hgg-launch" style="--c:#5A3A12">${window.HGG_ICONE ? HGG_ICONE('plume', 'lw') : ''}<h2 class="lt">Plan de dissertation</h2><p style="text-align:center;color:var(--sub);margin:0">Un sujet, ses grandes parties dans le désordre : remets le plan dans l'ordre, puis range chaque exemple dans la bonne partie.</p>` +
-      `<div class="lf"><label for="dsch">Sujet</label><select id="dsch"><option value="r">Au hasard</option>${opts}</select></div><button class="go" type="button" id="dsgo">Commencer</button></div>`;
-    document.getElementById('dsgo').addEventListener('click', () => {
-      const v = document.getElementById('dsch').value, P = DATA.plans[v === 'r' ? Math.floor(Math.random() * DATA.plans.length) : +v];
-      const ex = shuf(P.parts.flatMap((p, k) => p.ids.map(([id, t]) => ({ id, t, k })))).slice(0, 6);
-      DS = { P, order: shuf(P.parts.map((p, k) => k)), pick: [], ex, ans: {}, step: 1 };
-      HGG_GO('Au plan !');
-      if (window.HGG_EXO) HGG_EXO.on(() => { DS = null; dsLaunch(); });
-      dsDraw();
-    });
+    const pref = load('hgg-ds-pref', { ch: [], k: 'tout' });
+    let sel = new Set(pref.ch || []), kind = DS_KIND[pref.k] ? pref.k : 'tout';
+    dsEl.innerHTML = `<div class="hgg-launch ds-launch" style="--c:#5A3A12">${window.HGG_ICONE ? HGG_ICONE('plume', 'lw') : ''}<h2 class="lt">Plan de dissertation</h2><p style="text-align:center;color:var(--sub);margin:0">De vrais sujets tombés aux concours et en colle, qui croisent plusieurs chapitres. Remets le plan dans l'ordre, puis range chaque exemple du cours dans la bonne partie.</p>` +
+      `<div class="lf"><span class="lt">Chapitres qui peuvent intervenir</span><div class="ds-chs" id="dschs"></div><small class="ds-hint">Seuls les sujets qui ne mobilisent que ces chapitres sont proposés.</small></div>` +
+      `<div class="lf"><span class="lt">Origine</span><div class="ds-kinds" id="dsk">${Object.entries(DS_KIND).map(([k, t]) => `<button type="button" data-k="${k}">${t}</button>`).join('')}</div></div>` +
+      `<div class="lf"><span class="lt" id="dsn"></span><div class="ds-list" id="dslist"></div></div>` +
+      `<button class="go" type="button" id="dsgo">Sujet au hasard</button></div>`;
+    const chs = document.getElementById('dschs'), list = document.getElementById('dslist');
+    const pool = () => DSALL.filter((x) => (kind === 'tout' || x.kind === kind) && (!sel.size || x.ch.every((n) => sel.has(n))));
+    const draw = () => {
+      chs.innerHTML = `<button type="button" data-n="all" aria-pressed="${!sel.size}">Tous les chapitres</button>` + DATA.fiches.map((f) => `<button type="button" data-n="${f.n}" aria-pressed="${sel.has(f.n)}" title="${esc(f.t)}"><b>${f.n}</b> ${esc(f.t)}</button>`).join('');
+      document.querySelectorAll('#dsk [data-k]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === kind)));
+      const P = pool();
+      document.getElementById('dsn').textContent = `${P.length} sujet${P.length > 1 ? 's' : ''}`;
+      list.innerHTML = P.length ? P.map((x) => `<button type="button" class="ds-it" data-i="${DSALL.indexOf(x)}"><span class="ds-src ${x.kind}">${esc(x.src)}</span><b>${esc(x.t)}</b><span class="ds-cn">${x.ch.map((n) => `<i>${n}</i>`).join('')}</span></button>`).join('') : '<p class="ds-hint">Aucun sujet ne tient dans ces seuls chapitres : coche-en un de plus.</p>';
+      document.getElementById('dsgo').disabled = !P.length;
+      save('hgg-ds-pref', { ch: [...sel], k: kind });
+    };
+    chs.addEventListener('click', (e) => { const b = e.target.closest('[data-n]'); if (!b) return; if (b.dataset.n === 'all') sel.clear(); else { const n = +b.dataset.n; sel.has(n) ? sel.delete(n) : sel.add(n); if (sel.size === DATA.fiches.length) sel.clear(); } draw(); });
+    document.getElementById('dsk').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) { kind = b.dataset.k; draw(); } });
+    list.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) dsStart(DSALL[+b.dataset.i]); });
+    document.getElementById('dsgo').addEventListener('click', () => { const P = pool(); if (P.length) dsStart(P[Math.floor(Math.random() * P.length)]); });
+    draw();
+  }
+  function dsStart(P) {
+    // 6 exemples, en piochant dans chaque partie pour que toutes soient représentées
+    const byPart = P.parts.map((p, k) => shuf(p.ids.map(([f, id, t]) => ({ f, id, t, k }))));
+    const ex = []; for (let r = 0; ex.length < 6 && r < 6; r++) byPart.forEach((L) => { if (L[r] && ex.length < 6) ex.push(L[r]); });
+    DS = { P, order: shuf(P.parts.map((p, k) => k)), pick: [], ex: shuf(ex), ans: {}, step: 1 };
+    HGG_GO('Au plan !');
+    if (window.HGG_EXO) HGG_EXO.on(() => { DS = null; dsLaunch(); });
+    dsDraw(); scrollTo(0, 0);
   }
   function dsDraw() {
     const { P, order, pick, ex, ans, step } = DS;
-    let h = `<div class="qcard"><span class="ty" style="background:#5A3A12">Plan de dissertation</span><p class="q">${esc(P.t)}</p>` +
+    const chLab = (f) => { const F = fiche[f]; return F ? `ch. ${F.n}` : ''; };
+    let h = `<div class="qcard"><span class="ty" style="background:#5A3A12">${esc(P.src)}</span> <span class="ds-cn">${P.ch.map((n) => `<i title="${esc((DATA.fiches.find((f) => f.n === n) || {}).t || '')}">${n}</i>`).join('')}</span><p class="q">${esc(P.t)}</p>` +
       `<p class="ds-step">Étape 1 · touche les parties dans l'ordre du plan</p><div class="ds-parts">${order.map((k) => {
         const n = pick.indexOf(k), cls = step > 1 ? (pick.indexOf(k) === k ? 'on ok' : 'on ko') : n >= 0 ? 'on' : '';
         return `<button type="button" data-p="${k}" class="${cls}"${step > 1 ? ' disabled' : ''}><i>${n >= 0 ? ROM[n] : ''}</i><span>${esc(P.parts[k].t)}${step > 1 && pick.indexOf(k) !== k ? ` <small class="red">→ partie ${ROM[k]}</small>` : ''}</span></button>`;
@@ -710,13 +759,17 @@ html.hgg-exo{--exo-w:960px}
     if (step >= 2) {
       h += `<p class="ds-step">Étape 2 · dans quelle partie ranges-tu chaque exemple ?</p><div class="ds-ex">${ex.map((e, i) => {
         const a = ans[i], done = step > 2, cls = done ? (a === e.k ? 'ok' : 'ko') : '';
-        return `<div class="it ${cls}"><b>${esc(e.t)}</b><div class="ch">${P.parts.map((p, k) => `<button type="button" data-e="${i}" data-k="${k}" aria-pressed="${a === k}"${done ? ' disabled' : ''} title="${esc(p.t)}">${ROM[k]}. ${esc(p.t.length > 26 ? p.t.slice(0, 25) + '…' : p.t)}</button>`).join('')}</div>${done && a !== e.k ? `<small class="red">C'était la partie ${ROM[e.k]} : ${esc(P.parts[e.k].t)}</small>` : ''}</div>`;
+        return `<div class="it ${cls}"><b>${esc(e.t)} <small class="ds-chl">${chLab(e.f)}</small></b><div class="ch">${P.parts.map((p, k) => `<button type="button" data-e="${i}" data-k="${k}" aria-pressed="${a === k}"${done ? ' disabled' : ''} title="${esc(p.t)}">${ROM[k]}. ${esc(p.t.length > 26 ? p.t.slice(0, 25) + '…' : p.t)}</button>`).join('')}</div>${done && a !== e.k ? `<small class="red">C'était la partie ${ROM[e.k]} : ${esc(P.parts[e.k].t)}</small>` : ''}</div>`;
       }).join('')}</div>`;
       if (step === 2) h += `<p style="margin-top:12px"><button class="btn primary" type="button" id="dscheck"${Object.keys(ans).length < ex.length ? ' disabled' : ''}>Vérifier</button></p>`;
     }
     if (step > 2) {
       const okP = pick.filter((k, i) => k === i).length, okE = ex.filter((e, i) => ans[i] === e.k).length, tot = P.parts.length + ex.length, sc = Math.round((okP + okE) / tot * 20 * 2) / 2;
-      h += `<div class="qcard end" style="margin-top:14px"><b>${String(sc).replace('.', ',')}<small style="font-size:24px">/20</small></b><p>Plan : ${okP}/${P.parts.length} · exemples : ${okE}/${ex.length}</p><button class="btn primary" type="button" id="dsagain">Un autre sujet</button> <a class="btn" href="cours/${encodeURIComponent(P.f)}">Relire la fiche</a></div>`;
+      const files = [...new Set(P.parts.flatMap((p) => p.ids.map((x) => x[0])))];
+      h += `<div class="qcard end" style="margin-top:14px"><b>${String(sc).replace('.', ',')}<small style="font-size:24px">/20</small></b><p>Plan : ${okP}/${P.parts.length} · exemples : ${okE}/${ex.length}</p></div>` +
+        `<div class="ds-corr">${P.pb ? `<p><span class="lt">Problématique proposée</span><br>${esc(P.pb)}</p>` : ''}<span class="lt">Plan proposé et exemples du cours</span><ol>${P.parts.map((p) => `<li><b>${esc(p.t)}</b><div>${p.ids.map(([f, id, t]) => `<a href="cours/${encodeURIComponent(f)}#${encodeURIComponent(id)}">${esc(t)}</a><small>${chLab(f)}</small>`).join('')}</div></li>`).join('')}</ol>` +
+        `${P.kind === 'fiche' ? '' : '<p class="ds-hint">Plan proposé pour s\'entraîner : ce n\'est pas un corrigé officiel. D\'autres plans peuvent être aussi bons.</p>'}` +
+        `<p><button class="btn primary" type="button" id="dsagain">Un autre sujet</button> ${files.map((f) => `<a class="btn" href="cours/${encodeURIComponent(f)}">Relire ${esc(chLab(f).replace('ch.', 'le chapitre'))}</a>`).join(' ')}</p></div>`;
     }
     dsEl.innerHTML = h + '</div>';
   }
@@ -733,7 +786,7 @@ html.hgg-exo{--exo-w:960px}
     if (b && DS.step === 2) { DS.ans[+b.dataset.e] = +b.dataset.k; dsDraw(); return; }
     if (e.target.closest('#dscheck')) {
       DS.step = 3;
-      DS.ex.forEach((x, i) => { if (window.HGG_ERR && DS.ans[i] !== x.k) HGG_ERR.add({ id: 'ds:' + DS.P.f + '#' + x.id, q: `Plan « ${DS.P.t} » : dans quelle partie ranger « ${x.t} » ?`, r: `Partie ${ROM[x.k]} : ${DS.P.parts[x.k].t}`, src: 'Plan de dissertation', u: `cours/${DS.P.f}#${x.id}` }); });
+      DS.ex.forEach((x, i) => { if (window.HGG_ERR && DS.ans[i] !== x.k) HGG_ERR.add({ id: 'ds:' + x.f + '#' + x.id + '#' + DS.P.t.slice(0, 40), q: `Plan « ${DS.P.t} » : dans quelle partie ranger « ${x.t} » ?`, r: `Partie ${ROM[x.k]} : ${DS.P.parts[x.k].t}`, src: 'Plan de dissertation', u: `cours/${x.f}#${x.id}` }); });
       if (window.HGG_EXO) HGG_EXO.off();
       dsDraw(); return;
     }

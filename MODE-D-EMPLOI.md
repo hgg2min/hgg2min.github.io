@@ -89,10 +89,39 @@ Page **Exercices** (icône crayon dans la barre du haut) :
 - **Mode question** (bouton en haut de la page blanche) : au lieu de « écris tout ce que tu sais », une question précise sur un élément du cours (« Plan Marshall : quel en était le but, et que prévoyait-il ? »), corrigée de la même façon mais en attendant une réponse plus courte.
 Les sujets se mettent à jour tout seuls quand tu ajoutes ou modifies une fiche.
 
+## Quiz
+Page **Quiz** (Outils de révision → Chaque jour) :
+- Les quiz sont rangés par chapitre (pastilles en haut), puis par grande partie du plan (I, II, III…).
+- Le nombre de quiz dépend de la richesse de la partie : 1 à 4 quiz par partie, soit 5 à 9 quiz par chapitre (41 en tout).
+- Chaque quiz compte 50 questions et existe en 3 niveaux, chacun avec sa couleur :
+
+| Niveau | Couleur | Pièges |
+|---|---|---|
+| ★ Niveau 1 · découverte | vert | tirés d'autres chapitres, dates décalées de 9 à 30 ans |
+| ★★ Niveau 2 · maîtrise | orange | tirés du même chapitre, dates à 3-10 ans près |
+| ★★★ Niveau 3 · expert | rouge | tirés de la même partie, dates à 1-3 ans près ; l'article n'est plus indiqué |
+
+- Les questions viennent des puces des fiches. Il y a plusieurs types :
+  - texte à trous : quelle date, qui, où, quel chiffre, quelle notion ;
+  - vrai ou faux ;
+  - « de quel article vient cette idée ? » ;
+  - « quelle idée vient de cet article ? » ;
+  - flashcards par cœur.
+- Les questions d'un quiz sont toujours les mêmes : on peut le refaire pour battre son record.
+- Après chaque réponse, la puce du cours s'affiche avec la bonne réponse surlignée, et un lien mène à l'article.
+- Clavier : touches 1 à 4 pour répondre, Entrée pour passer à la suite.
+- Un quiz interrompu se reprend depuis le bandeau noir en haut de la page.
+- À la fin, tu vois ta note sur 20, ton record et la liste de tes erreurs. Les erreurs rejoignent « Mes erreurs ».
+- Les points (combo ×1,5 dès 3 bonnes réponses d'affilée, ×2 dès 8) s'ajoutent à ceux des séances et font monter en grade.
+- Le quiz est validé (✓) à partir de 40/50.
+- Les quiz se mettent à jour tout seuls quand une fiche change.
+
 ## Khôlles & annales
 Page **Khôlles & annales** (Outils de révision) :
 - **Khôlle** : choisis un chapitre, tire un sujet au sort, puis préparation chronométrée (10, 20, 30 min ou 1 h pour un plan de dissertation) où tu écris ton plan, puis exposé chronométré avec une liste de méthode à cocher. À la fin, le site affiche les **éléments attendus** (les articles du cours les plus liés au sujet) : ✓ s'ils sont dans ton plan, ✗ sinon, avec le lien pour les réviser. Il propose une note que tu ajustes, et tu enregistres.
-- Les sujets d'entraînement sont dans **`kholles.json`** (un par ligne : chapitre, intitulé, mots-clés). Ce sont des sujets rédigés d'après le cours, pas des sujets officiels : tu peux en ajouter ou en modifier.
+- Les sujets sont dans **`kholles.json`** (un par ligne : chapitre, intitulé, mots-clés).
+  - Les 21 sujets de colle de ta prépa (document « sujets de khôlles » du Drive) portent `"src": "Colle de la prépa · série N"`, et `"cs"` donne les autres chapitres qu'ils mobilisent.
+  - Le menu « Sujets » choisit entre les colles de ta prépa (par défaut), les sujets d'entraînement rédigés d'après le cours, ou tous les sujets.
 - **Mes annales** : recopie les vrais sujets (BCE, Ecricome, khôlles, DS) avec l'année, le chapitre et tes notes. Chacun se travaille ensuite en khôlle ou en plan de dissertation d'une heure. Le site n'invente pas de sujets officiels.
 - **Historique** : toutes tes khôlles avec la note, le plan et la moyenne par chapitre. Tout suit ton compte si tu es connecté.
 
@@ -189,25 +218,21 @@ Navigation : sur PC, les frises et le jeu Placer utilisent toute la largeur de l
 
 ## Organisation des outils de révision
 
-La page « Outils de révision » regroupe tous les exercices dans une seule grille, rangés par ordre d'importance :
-1. Flashcards
-2. Défi du jour
-3. Page blanche
-4. Khôlles & annales
-5. Frises
-6. Placer
-7. Cartes mentales
-8. L'essentiel
+La page « Outils de révision » range les exercices en 4 sections de grandes cartes. Toute la carte est cliquable : il n'y a plus de bouton « Commencer » ni de rangée de petits raccourcis.
 
-Chaque carte a le même bouton « Commencer ». Le menu ☰ suit le même ordre.
+| Section | Cartes |
+|---|---|
+| Chaque jour | Séance de cours (grande carte), Mode 2 minutes, Flashcards, Quiz, Défi du jour |
+| Rédiger et passer l'oral | Page blanche, Dissertation, Khôlles |
+| Se repérer | Placer, Frises, Ordres de grandeur |
+| Relire et organiser | Cartes mentales, L'essentiel, Mes erreurs |
 
-La page blanche et le défi du jour sont deux exercices séparés : chacun a son titre et son explication 💡, et il n'y a plus d'onglets pour passer de l'un à l'autre.
+Des pastilles blanches s'affichent sur certaines cartes :
+- « ▶ Séance en cours » quand une séance a été interrompue ;
+- le nombre d'erreurs à revoir aujourd'hui ;
+- le nombre de quiz réussis.
 
-En haut de la page, le bandeau « Tableau de bord » (avec l'avion) mène à la page qui regroupe :
-- les statistiques des flashcards. Un avion traverse le bandeau en laissant sa traînée, puis les compteurs défilent. L'animation est coupée si « réduire les animations » est activé sur l'appareil.
-- la progression dans le programme : articles lus, travaillés et maîtrisés.
-
-L'onglet « Statistiques » des flashcards mène au tableau de bord.
+En haut, le bandeau « Tableau de bord » (avec l'avion) mène aux statistiques des flashcards, au plan de révision et à la progression par chapitre. Si un plan est en cours, le bandeau affiche le compte à rebours (J-…).
 
 ## Roulettes de sélection
 
@@ -385,3 +410,31 @@ Le bilan de fin de séance montre :
 - toutes tes réponses écrites.
 
 Les points sont synchronisés avec ton compte.
+
+## Dissertation (annales)
+L'exercice **Dissertation** (exercices.html#plan-dissertation) propose de vrais sujets, rangés dans **`dissertations.json`** :
+- des annales de concours (ESSEC, Ecricome, oraux HEC) ;
+- les colles de la prépa ;
+- les plans des fiches.
+
+Au lancement :
+1. Coche les chapitres que le sujet peut mobiliser, ou « Tous les chapitres ». Seuls les sujets qui ne sortent pas de ta sélection sont proposés.
+2. Filtre par origine si tu veux : annales, colles ou plans des fiches.
+3. Choisis un sujet dans la liste, ou prends-en un au hasard.
+
+La plupart des sujets croisent plusieurs chapitres. La correction montre :
+- la problématique ;
+- un plan proposé, avec les articles du cours à mobiliser dans chaque partie ;
+- des liens pour relire chaque chapitre.
+
+Ce plan n'est pas un corrigé officiel. Pour ajouter un sujet, suis le modèle de `dissertations.json` : `"ex": ["3:munich"]` désigne l'article `munich` du chapitre 3.
+
+## Placer : la frise par thèmes
+Dans **Placer → Frise**, une série de 10 dates est toujours tirée dans **un seul thème**, pour que les événements s'éclairent entre eux. Par exemple : la guerre d'Algérie, la construction européenne, Berlin, la Shoah, le conflit israélo-arabe.
+- Le menu « Thème de la série » propose « 🎲 Thème au hasard » ou un thème précis. La liste suit le chapitre choisi.
+- La frise se resserre sur les années du thème.
+- La banque compte 412 dates en 24 thèmes. Elle se trouve dans `placer.json`, rubrique `"themes"`.
+  - Chaque thème s'écrit `{"id", "c": "M1-T1-C5", "t": "titre", "ev": [[année, mois, jour, "événement"], …]}`.
+  - Mets 0 pour un mois ou un jour inconnu.
+- L'article du cours lié à chaque date est trouvé automatiquement.
+

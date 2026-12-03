@@ -206,6 +206,7 @@ const NAV_DATA = {
     { href: 'progression.html', t: 'Tableau de bord', i: 'chart' },
     { href: 'revision.html', t: 'Flashcards', i: 'target' },
     { href: 'exercices.html#defi', t: 'Défi du jour', i: 'cal' },
+    { href: 'quiz.html', t: 'Quiz (niveaux 1, 2, 3)', i: 'check' },
     { href: 'exercices.html#page-blanche', t: 'Page blanche', i: 'pen' },
     { href: 'exercices.html#seance', t: 'Séance d\'apprentissage', i: 'target' },
     { href: 'exercices.html#deux-minutes', t: 'Mode 2 minutes', i: 'cal' },
@@ -422,11 +423,46 @@ fs.writeFileSync(path.join(OUT, 'revision.html'), tpl('revision.html', {
       frise: P.frise.filter(keep).map((x) => ({ f: ficheOf(x.c), t: x.t, y: x.y, m: x.m || 0, d: x.d || 0, art: article(x, ficheOf(x.c)) })),
       points: P.points.filter(keep).map((x) => ({ f: ficheOf(x.c), t: x.t, lat: x.lat, lon: x.lon, r: x.r || 300, art: article(x, ficheOf(x.c)) })),
       orgs: P.organisations.filter(keep).map((x) => ({ f: ficheOf(x.c), t: x.t, pays: x.pays, option: x.option || [], art: article(x, ficheOf(x.c)) })),
+      // banque de dates par thème : une série de la frise tire ses 10 dates dans un seul thème
+      themes: (P.themes || []).filter(keep).map((th) => ({ id: th.id, f: ficheOf(th.c), t: th.t, ev: th.ev.map(([y, m, d, t]) => {
+        const known = P.frise.find((x) => x.t === t && keep(x));
+        const own = ficheOf(th.c);
+        let art = known ? article(known, ficheOf(known.c)) : article({ t, y }, own);
+        if (!art) for (const g of ordered) if (g.file !== own && (art = article({ t, y }, g.file))) break;
+        return { t, y, m, d, art };
+      }) })),
       blocs: P.blocs,
       // petits pays : un rond cliquable seulement s'ils servent dans un exercice (Luxembourg, Singapour…)
       map: { w: MAP.w, h: MAP.h, latT: MAP.latT, countries: MAP.countries.map((c) => (c.dot && !usedIds.has(c.id) ? { id: c.id, n: c.n, d: c.d } : c)) },
     }).replace(/</g, '\\u003c'),
   }));
+}
+
+// Quiz : pour chaque chapitre et chaque grande partie du plan, les puces du cours avec leurs éléments repérés
+// (dates, acteurs, lieux, chiffres, notions) ; la page fabrique les questions (texte à trous, article à retrouver, flashcards)
+{
+  const Q = [];
+  for (const f of ordered) {
+    const bodies = {};
+    for (const b of f.html.split('<div class="entry" id="').slice(1)) {
+      const id = b.slice(0, b.indexOf('"'));
+      bodies[id] = b.slice(0, b.search(/<div class="divider">|<\/section>/) >>> 0 || undefined);
+    }
+    const flash = {};
+    for (const g of f.ess) if (FLASH.includes(g.k)) for (const it of g.items) (flash[it.id] = flash[it.id] || []).push([it.q, it.r]);
+    const parts = f.plan.map((p) => {
+      const ids = [...new Set(p.subs.flatMap((x) => x.ids))].filter((id) => f.entries[id] && bodies[id]);
+      const e = ids.map((id) => {
+        const l = [...bodies[id].matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => decode(m[1]
+          .replace(/<span class="(date|person|place|chiffre|term)">([\s\S]*?)<\/span>/g, (_, c, v) => `⟦${c[0]}|${text(v)}⟧`)
+          .replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim()).filter((x) => x.length > 12 && x.length < 420);
+        return { a: id, t: f.entries[id].titre, l, fl: flash[id] || [] };
+      }).filter((x) => x.l.length || x.fl.length);
+      return { t: p.t.replace(/^[IVX]+\.\s*/, ''), r: (p.t.match(/^([IVX]+)\./) || [])[1] || '', e };
+    }).filter((p) => p.e.length >= 3);
+    if (parts.length) Q.push({ f: f.file, n: f.ch, t: f.court, parts });
+  }
+  fs.writeFileSync(path.join(OUT, 'quiz.html'), tpl('quiz.html', { TITRE: esc(site.titre), DATA: JSON.stringify({ quiz: Q }).replace(/</g, '\\u003c') }));
 }
 
 // Outils de révision : page de choix
@@ -539,7 +575,7 @@ fs.writeFileSync(path.join(OUT, 'reviser.html'), tpl('reviser.html', { TITRE: es
     TITRE: esc(site.titre),
     DATA: JSON.stringify({
       fiches: ordered.map((f) => ({ file: f.file, t: f.court, n: f.ch })),
-      sujets: K.sujets.map((s) => ({ f: fileOf(s.c), t: s.t, w: s.w || '' })).filter((s) => s.f),
+      sujets: K.sujets.map((s) => ({ f: fileOf(s.c), cs: [s.c, ...(s.cs || [])].map(fileOf).filter(Boolean), t: s.t, w: s.w || '', src: s.src || '' })).filter((s) => s.f),
       entries: ordered.flatMap((f) => Object.entries(f.entries).map(([a, e]) => ({ f: f.file, a, t: e.titre, p: e.point }))),
     }).replace(/</g, '\\u003c'),
   }));
@@ -591,6 +627,20 @@ fs.writeFileSync(path.join(OUT, 'exercices.html'), tpl('exercices.html', {
     sujets,
     // plans des fiches (parties → cartes) : exercice « plan de dissertation »
     plans: ordered.filter((f) => f.plan.length >= 2).map((f) => ({ f: f.file, t: f.titre, parts: f.plan.map((p) => ({ t: p.t.replace(/^[IVX]+\.\s*/, ''), ids: p.subs.flatMap((x) => x.ids).filter((id) => f.entries[id]).map((id) => [id, f.entries[id].titre]) })).filter((p) => p.ids.length) })).filter((p) => p.parts.length >= 2),
+    // vrais sujets (annales de concours, colles de la prépa) : plans transversaux sur plusieurs chapitres (dissertations.json)
+    disserts: (() => {
+      let D = { sujets: [] };
+      try { D = JSON.parse(fs.readFileSync(path.join(ROOT, 'dissertations.json'), 'utf8')); } catch { console.warn('⚠ dissertations.json absent ou illisible'); }
+      const byN = (n) => ordered.find((f) => f.ch === n);
+      return D.sujets.map((x) => ({
+        t: x.t, src: x.src, ch: x.ch, pb: x.pb || '',
+        parts: x.parts.map((p) => ({ t: p.t, ids: p.ex.map((r) => {
+          const [n, id] = r.split(':'), f = byN(+n);
+          if (!f || !f.entries[id]) { console.warn(`⚠ dissertations.json : article ${r} introuvable (${x.t})`); return null; }
+          return [f.file, id, f.entries[id].titre];
+        }).filter(Boolean) })),
+      }));
+    })(),
     // chiffres clés : exercice « ordre de grandeur »
     chiffres: ordered.flatMap((f) => [...f.html.matchAll(/<div id="(chf-[^"]+)">([\s\S]*?)<\/div>\s*\n/g)].map((m) => {
       const t = text(m[2]), i = t.indexOf(' — '), link = m[2].match(/href="#([^"]+)"/);

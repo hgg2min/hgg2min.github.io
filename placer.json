@@ -1,127 +1,3612 @@
 {
-  "_aide": "Exercices « Placer » : frise chronologique et carte. Chaque élément est rattaché à un chapitre (début du nom de la fiche, ex. M1-T1-C5). Frise : t = événement, y = année, m = mois (1-12) et d = jour, facultatifs (bonus de 0,5 point chacun). Carte, points : t = événement, lat/lon = lieu (degrés), r = tolérance en km pour avoir tous les points. Carte, organisations : t = organisation, pays = codes ISO numériques des membres à sélectionner, option = pays acceptés sans être exigés, a = article de la fiche à afficher après la réponse (\"M1-T1-C5#chocs-petroliers\", ou \"-\" pour aucun ; sans a, choisi automatiquement). « blocs » (en bas) = États de l'époque formés de plusieurs pays actuels (URSS, Tchécoslovaquie…) : on peut les citer par leur nom dans « pays ».",
-  "frise": [
-    { "c": "M1-T1-C1", "t": "Kjellén forge le mot « géopolitique » (au sens moderne)", "y": 1899, "a": "M1-T1-C1#kjellen" },
-    { "c": "M1-T1-C1", "t": "Mackinder présente la théorie du Heartland", "y": 1904, "m": 1, "d": 25, "a": "M1-T1-C1#heartland" },
-    { "c": "M1-T1-C1", "t": "Lacoste publie « La géographie, ça sert d'abord à faire la guerre »", "y": 1976, "a": "M1-T1-C1#renouveau-de-la-geopolitique" },
-    { "c": "M1-T1-C2", "t": "Début de l'ère Meiji au Japon", "y": 1868, "a": "M1-T1-C2#ere-meiji" },
-    { "c": "M1-T1-C2", "t": "Formation de la Triplice", "y": 1882, "m": 5, "d": 20, "a": "M1-T1-C2#systeme-d-alliances" },
-    { "c": "M1-T1-C2", "t": "Léopold II reçoit l'État indépendant du Congo", "y": 1885, "a": "M1-T1-C2#etat-independant-du-congo" },
-    { "c": "M1-T1-C2", "t": "Crise de Fachoda", "y": 1898, "a": "M1-T1-C2#crise-de-fachoda" },
-    { "c": "M1-T1-C2", "t": "Entente cordiale franco-britannique", "y": 1904, "m": 4, "d": 8, "a": "M1-T1-C2#entente-cordiale" },
-    { "c": "M1-T1-C2", "t": "Formation de la Triple-Entente", "y": 1907, "m": 8, "d": 31, "a": "M1-T1-C2#systeme-d-alliances" },
-    { "c": "M1-T1-C2", "t": "Début des guerres balkaniques", "y": 1912, "m": 10, "d": 8, "a": "M1-T1-C2#guerres-balkaniques" },
-    { "c": "M1-T1-C2", "t": "Attentat de Sarajevo", "y": 1914, "m": 6, "d": 28, "a": "M1-T1-C2#crise-de-juillet-1914" },
-    { "c": "M1-T1-C3", "t": "Révolutions russes", "y": 1917 },
-    { "c": "M1-T1-C3", "t": "Quatorze Points de Wilson", "y": 1918, "m": 1, "d": 8, "a": "M1-T1-C3#quatorze-points" },
-    { "c": "M1-T1-C3", "t": "Signature du traité de Versailles", "y": 1919, "m": 6, "d": 28 },
-    { "c": "M1-T1-C3", "t": "Accords de Locarno", "y": 1925 },
-    { "c": "M1-T1-C3", "t": "Pacte Briand-Kellogg", "y": 1928, "m": 8, "d": 27, "a": "M1-T1-C3#esprit-de-locarno" },
-    { "c": "M1-T1-C3", "t": "Krach de Wall Street", "y": 1929, "m": 10, "d": 24 },
-    { "c": "M1-T1-C3", "t": "Le Japon envahit la Mandchourie", "y": 1931, "m": 9, "d": 18, "a": "M1-T1-C3#invasion-de-la-mandchourie" },
-    { "c": "M1-T1-C3", "t": "Hitler devient chancelier", "y": 1933, "m": 1, "d": 30, "a": "M1-T1-C3#nazisme" },
-    { "c": "M1-T1-C3", "t": "L'Italie envahit l'Éthiopie", "y": 1935, "m": 10, "d": 3 },
-    { "c": "M1-T1-C3", "t": "Début de la guerre d'Espagne", "y": 1936, "m": 7, "d": 17 },
-    { "c": "M1-T1-C3", "t": "Anschluss et accords de Munich", "y": 1938 },
-    { "c": "M1-T1-C3", "t": "Pacte germano-soviétique", "y": 1939, "m": 8, "d": 23 },
-    { "c": "M1-T1-C4", "t": "Attaque de Pearl Harbor", "y": 1941, "m": 12, "d": 7, "a": "M1-T1-C4#pearl-harbor" },
-    { "c": "M1-T1-C4", "t": "Conférence de Bretton Woods", "y": 1944, "m": 7, "a": "M1-T1-C4#bretton-woods" },
-    { "c": "M1-T1-C4", "t": "Conférence de Yalta", "y": 1945, "m": 2, "a": "M1-T1-C4#conference-de-yalta" },
-    { "c": "M1-T1-C4", "t": "Bombardement atomique d'Hiroshima", "y": 1945, "m": 8, "d": 6, "a": "M1-T1-C4#hiroshima-et-nagasaki" },
-    { "c": "M1-T1-C4", "t": "Charte de San Francisco : naissance de l'ONU", "y": 1945, "m": 6, "d": 26, "a": "M1-T1-C4#onu" },
-    { "c": "M1-T1-C5", "t": "Doctrine Truman et plan Marshall", "y": 1947 },
-    { "c": "M1-T1-C5", "t": "Début du blocus de Berlin", "y": 1948, "m": 6, "d": 24 },
-    { "c": "M1-T1-C5", "t": "Création de l'OTAN", "y": 1949, "m": 4, "d": 4 },
-    { "c": "M1-T1-C5", "t": "Mao proclame la République populaire de Chine", "y": 1949, "m": 10, "d": 1, "a": "M1-T1-C5#maoisme" },
-    { "c": "M1-T1-C5", "t": "Début de la guerre de Corée", "y": 1950, "m": 6, "d": 25 },
-    { "c": "M1-T1-C5", "t": "Mort de Staline", "y": 1953, "m": 3, "d": 5, "a": "M1-T1-C5#destalinisation" },
-    { "c": "M1-T1-C5", "t": "Création du pacte de Varsovie", "y": 1955, "m": 5, "d": 14, "a": "M1-T1-C5#pactomanie" },
-    { "c": "M1-T1-C5", "t": "Insurrection de Budapest", "y": 1956, "m": 10, "d": 23, "a": "M1-T1-C5#destalinisation" },
-    { "c": "M1-T1-C5", "t": "Crise de Suez", "y": 1956 },
-    { "c": "M1-T1-C5", "t": "Traité de Rome (CEE)", "y": 1957, "m": 3, "d": 25, "a": "-" },
-    { "c": "M1-T1-C5", "t": "Construction du mur de Berlin", "y": 1961, "m": 8, "d": 13 },
-    { "c": "M1-T1-C5", "t": "Crise des missiles de Cuba", "y": 1962, "m": 10 },
-    { "c": "M1-T1-C5", "t": "Guerre des Six-Jours", "y": 1967, "m": 6, "d": 5, "a": "M1-T1-C5#guerre-six-jours" },
-    { "c": "M1-T1-C5", "t": "Printemps de Prague", "y": 1968 },
-    { "c": "M1-T1-C5", "t": "Guerre du Kippour", "y": 1973, "m": 10, "d": 6, "a": "M1-T1-C5#guerre-kippour" },
-    { "c": "M1-T1-C5", "t": "Acte final d'Helsinki", "y": 1975, "m": 8, "d": 1, "a": "M1-T1-C5#detente" },
-    { "c": "M1-T1-C5", "t": "Début de la guerre civile libanaise", "y": 1975, "m": 4, "a": "M1-T1-C5#liban" },
-    { "c": "M1-T1-C5", "t": "Accords de Camp David", "y": 1978, "m": 9, "d": 17, "a": "M1-T1-C5#camp-david" },
-    { "c": "M1-T1-C5", "t": "Invasion soviétique de l'Afghanistan", "y": 1979, "m": 12 },
-    { "c": "M1-T1-C5", "t": "Révolution iranienne : retour de Khomeiny", "y": 1979, "m": 2, "d": 1, "a": "M1-T1-C5#revolution-iranienne" },
-    { "c": "M1-T1-C5", "t": "Début de la guerre Iran-Irak", "y": 1980, "m": 9, "d": 22, "a": "M1-T1-C5#guerre-iran-irak" },
-    { "c": "M1-T1-C5", "t": "Chute du mur de Berlin", "y": 1989, "m": 11, "d": 9, "a": "M1-T1-C5#perestroika" },
-    { "c": "M1-T1-C5", "t": "Invasion du Koweït par l'Irak", "y": 1990, "m": 8, "d": 2, "a": "M1-T1-C5#guerre-golfe" },
-    { "c": "M1-T1-C5", "t": "Disparition de l'URSS", "y": 1991, "m": 12, "a": "M1-T1-C5#perestroika" },
-    { "c": "M1-T1-C5", "t": "Accords d'Oslo entre Israël et l'OLP", "y": 1993, "m": 9, "d": 13, "a": "M1-T1-C5#accords-oslo" },
-    { "c": "M1-T1-C6", "t": "Indépendance de l'Inde et du Pakistan", "y": 1947, "m": 8, "a": "M1-T1-C6#partition-de-l-inde" },
-    { "c": "M1-T1-C6", "t": "Plan de partage de la Palestine (résolution 181)", "y": 1947, "m": 11, "d": 29, "a": "M1-T1-C6#plan-de-partage-de-la-palestine" },
-    { "c": "M1-T1-C6", "t": "Proclamation de l'État d'Israël", "y": 1948, "m": 5, "d": 14, "a": "M1-T1-C6#creation-d-israel" },
-    { "c": "M1-T1-C6", "t": "Défaite française à Diên Biên Phu", "y": 1954, "m": 5, "d": 7, "a": "M1-T1-C6#dien-bien-phu" },
-    { "c": "M1-T1-C6", "t": "Début de la guerre d'Algérie", "y": 1954, "m": 11, "d": 1, "a": "M1-T1-C6#guerre-d-algerie" },
-    { "c": "M1-T1-C6", "t": "Conférence de Bandung", "y": 1955, "m": 4, "a": "M1-T1-C6#conference-de-bandung" },
-    { "c": "M1-T1-C6", "t": "« Année de l'Afrique » : 17 indépendances", "y": 1960, "a": "M1-T1-C6#afrique-subsaharienne" },
-    { "c": "M1-T1-C6", "t": "Création de l'OPEP", "y": 1960, "m": 9, "d": 14, "a": "M1-T1-C5#opep" },
-    { "c": "M1-T1-C6", "t": "Conférence de Belgrade : naissance du mouvement des non-alignés", "y": 1961, "m": 9, "a": "M1-T1-C6#non-alignement" },
-    { "c": "M1-T1-C6", "t": "Indépendance de l'Algérie", "y": 1962, "m": 7, "d": 5, "a": "M1-T1-C6#accords-d-evian" },
-    { "c": "M1-T1-C6", "t": "Création de l'OUA", "y": 1963, "m": 5, "d": 25, "a": "M1-T1-C6#panafricanisme" },
-    { "c": "M1-T1-C6", "t": "Création du Groupe des 77", "y": 1964, "m": 6, "d": 15, "a": "M1-T1-C6#organisations-du-tiers-monde" },
-    { "c": "M1-T1-C6", "t": "Début de la guerre du Biafra", "y": 1967, "m": 7, "d": 6, "a": "M1-T1-C6#guerre-du-biafra" }
-  ],
-  "points": [
-    { "c": "M1-T1-C2", "t": "Attentat de Sarajevo (1914)", "lat": 43.86, "lon": 18.41, "r": 250, "a": "M1-T1-C2#crise-de-juillet-1914" },
-    { "c": "M1-T1-C2", "t": "Crise de Fachoda (1898)", "lat": 9.88, "lon": 32.12, "r": 400, "a": "M1-T1-C2#crise-de-fachoda" },
-    { "c": "M1-T1-C2", "t": "Guerre russo-japonaise : Port-Arthur (1904-1905)", "lat": 38.81, "lon": 121.26, "r": 400, "a": "M1-T1-C2#guerre-russo-japonaise" },
-    { "c": "M1-T1-C3", "t": "Invasion japonaise de la Mandchourie (1931)", "lat": 45, "lon": 126, "r": 600, "a": "M1-T1-C3#invasion-de-la-mandchourie" },
-    { "c": "M1-T1-C3", "t": "Invasion italienne de l'Éthiopie (1935)", "lat": 9, "lon": 39.5, "r": 600 },
-    { "c": "M1-T1-C3", "t": "Guerre d'Espagne (1936-1939)", "lat": 40.4, "lon": -3.7, "r": 450 },
-    { "c": "M1-T1-C3", "t": "Accords de Munich (1938)", "lat": 48.14, "lon": 11.58, "r": 250 },
-    { "c": "M1-T1-C4", "t": "Attaque de Pearl Harbor (1941)", "lat": 21.35, "lon": -157.95, "r": 400, "a": "M1-T1-C4#pearl-harbor" },
-    { "c": "M1-T1-C4", "t": "Conférence de Yalta (1945)", "lat": 44.5, "lon": 34.17, "r": 300, "a": "M1-T1-C4#conference-de-yalta" },
-    { "c": "M1-T1-C4", "t": "Conférence de Potsdam (1945)", "lat": 52.4, "lon": 13.06, "r": 250, "a": "M1-T1-C4#conference-de-potsdam" },
-    { "c": "M1-T1-C4", "t": "Bombardement d'Hiroshima (1945)", "lat": 34.39, "lon": 132.45, "r": 300, "a": "M1-T1-C4#hiroshima-et-nagasaki" },
-    { "c": "M1-T1-C5", "t": "Blocus de Berlin (1948-1949)", "lat": 52.52, "lon": 13.4, "r": 250 },
-    { "c": "M1-T1-C5", "t": "Guerre de Corée (1950-1953)", "lat": 38.3, "lon": 127.5, "r": 400 },
-    { "c": "M1-T1-C5", "t": "Insurrection de Budapest (1956)", "lat": 47.5, "lon": 19.05, "r": 250, "a": "M1-T1-C5#destalinisation" },
-    { "c": "M1-T1-C5", "t": "Crise de Suez (1956)", "lat": 30.6, "lon": 32.3, "r": 350 },
-    { "c": "M1-T1-C5", "t": "Crise des missiles de Cuba (1962)", "lat": 21.8, "lon": -79.5, "r": 450 },
-    { "c": "M1-T1-C5", "t": "Printemps de Prague (1968)", "lat": 50.08, "lon": 14.43, "r": 250 },
-    { "c": "M1-T1-C5", "t": "Guerre du Vietnam (1955-1975)", "lat": 16, "lon": 107, "r": 500 },
-    { "c": "M1-T1-C5", "t": "Guerre du Kippour (1973)", "lat": 31.3, "lon": 34, "r": 350, "a": "M1-T1-C5#guerre-kippour" },
-    { "c": "M1-T1-C5", "t": "Invasion soviétique de l'Afghanistan (1979)", "lat": 34.5, "lon": 67.5, "r": 500 },
-    { "c": "M1-T1-C5", "t": "Guerre Iran-Irak (1980-1988)", "lat": 31.5, "lon": 47, "r": 450, "a": "M1-T1-C5#guerre-iran-irak" },
-    { "c": "M1-T1-C6", "t": "Bataille de Diên Biên Phu (1954)", "lat": 21.39, "lon": 103.02, "r": 350, "a": "M1-T1-C6#dien-bien-phu" },
-    { "c": "M1-T1-C6", "t": "Guerre d'Algérie (1954-1962)", "lat": 34, "lon": 3, "r": 600, "a": "M1-T1-C6#guerre-d-algerie" },
-    { "c": "M1-T1-C6", "t": "Conférence de Bandung (1955)", "lat": -6.91, "lon": 107.61, "r": 350, "a": "M1-T1-C6#conference-de-bandung" },
-    { "c": "M1-T1-C6", "t": "Conférence de Belgrade (1961)", "lat": 44.79, "lon": 20.45, "r": 250, "a": "M1-T1-C6#non-alignement" },
-    { "c": "M1-T1-C6", "t": "Guerre du Biafra (1967-1970)", "lat": 5.8, "lon": 7.5, "r": 400, "a": "M1-T1-C6#guerre-du-biafra" },
-    { "c": "M1-T1-C6", "t": "Création de l'État d'Israël (1948)", "lat": 32.08, "lon": 34.78, "r": 250, "a": "M1-T1-C6#creation-d-israel" },
-    { "c": "M1-T1-C5", "t": "Guerre des Six-Jours (1967)", "lat": 31, "lon": 34.5, "r": 350, "a": "M1-T1-C5#guerre-six-jours" },
-    { "c": "M1-T1-C5", "t": "Guerre civile libanaise (1975-1990)", "lat": 33.89, "lon": 35.5, "r": 200, "a": "M1-T1-C5#liban" },
-    { "c": "M1-T1-C5", "t": "Accords de Camp David (1978)", "lat": 39.65, "lon": -77.46, "r": 400, "a": "M1-T1-C5#camp-david" },
-    { "c": "M1-T1-C5", "t": "Révolution iranienne (1979)", "lat": 35.69, "lon": 51.39, "r": 400, "a": "M1-T1-C5#revolution-iranienne" },
-    { "c": "M1-T1-C5", "t": "Guerre du Golfe (1990-1991)", "lat": 29.37, "lon": 47.98, "r": 350, "a": "M1-T1-C5#guerre-golfe" }
-  ],
-  "organisations": [
-    { "c": "M1-T1-C2", "t": "Triple-Entente (1907)", "pays": ["250", "826", "Empire russe"], "option": ["616"], "a": "M1-T1-C2#systeme-d-alliances" },
-    { "c": "M1-T1-C2", "t": "Triplice (1882)", "pays": ["276", "380", "Autriche-Hongrie"], "option": ["203", "703", "705", "191", "070", "616", "804", "642"], "a": "M1-T1-C2#systeme-d-alliances" },
-    { "c": "M1-T1-C3", "t": "Axe : pacte tripartite (1940), États signataires", "pays": ["276", "380", "392"], "a": "M1-T1-C3#axe-rome-berlin-tokyo" },
-    { "c": "M1-T1-C4", "t": "Membres permanents du Conseil de sécurité de l'ONU (1945)", "pays": ["840", "826", "250", "URSS", "156"], "option": ["158"], "a": "M1-T1-C4#conseil-de-securite" },
-    { "c": "M1-T1-C5", "t": "OTAN : membres fondateurs (1949)", "pays": ["840", "124", "826", "250", "056", "528", "442", "578", "208", "352", "620", "380"] },
-    { "c": "M1-T1-C5", "t": "Pacte de Varsovie (1955)", "pays": ["URSS", "616", "Tchécoslovaquie", "348", "642", "100", "008"], "option": ["276"], "a": "M1-T1-C5#pactomanie" },
-    { "c": "M1-T1-C5", "t": "CAEM : membres fondateurs (1949)", "pays": ["URSS", "616", "Tchécoslovaquie", "348", "642", "100"], "option": ["008", "276"], "a": "M1-T1-C5#pactomanie" },
-    { "c": "M1-T1-C5", "t": "CEE : les six du traité de Rome (1957)", "pays": ["250", "276", "380", "056", "528", "442"], "a": "-" },
-    { "c": "M1-T1-C5", "t": "OTASE (1954)", "pays": ["840", "826", "250", "036", "554", "Pakistan (avec le Pakistan oriental, actuel Bangladesh)", "608", "764"], "a": "M1-T1-C5#pactomanie" },
-    { "c": "M1-T1-C5", "t": "Pacte de Bagdad (1955)", "pays": ["792", "368", "826", "Pakistan (avec le Pakistan oriental, actuel Bangladesh)", "364"], "a": "M1-T1-C5#pactomanie" },
-    { "c": "M1-T1-C6", "t": "Ligue arabe : membres fondateurs (1945)", "pays": ["818", "368", "400", "422", "682", "760", "887"], "a": "-" },
-    { "c": "M1-T1-C6", "t": "OPEP : membres fondateurs (1960)", "pays": ["364", "368", "414", "682", "862"], "a": "M1-T1-C5#opep" },
-    { "c": "M1-T1-C6", "t": "ASEAN : membres fondateurs (1967)", "pays": ["360", "458", "608", "702", "764"], "a": "M1-T1-C5#asean" }
-  ],
-  "blocs": {
-    "URSS": ["643", "804", "112", "233", "428", "440", "498", "268", "051", "031", "398", "860", "795", "417", "762"],
-    "Empire russe": ["643", "246", "804", "112", "233", "428", "440", "498", "268", "051", "031", "398", "860", "795", "417", "762"],
-    "Tchécoslovaquie": ["203", "703"],
-    "Autriche-Hongrie": ["040", "348"],
-    "Pakistan (avec le Pakistan oriental, actuel Bangladesh)": ["586", "050"]
+ "_aide": "Exercices « Placer » : frise chronologique et carte. Chaque élément est rattaché à un chapitre (début du nom de la fiche, ex. M1-T1-C5). Frise : t = événement, y = année, m = mois (1-12) et d = jour, facultatifs (bonus de 0,5 point chacun). Carte, points : t = événement, lat/lon = lieu (degrés), r = tolérance en km pour avoir tous les points. Carte, organisations : t = organisation, pays = codes ISO numériques des membres à sélectionner, option = pays acceptés sans être exigés, a = article de la fiche à afficher après la réponse (\"M1-T1-C5#chocs-petroliers\", ou \"-\" pour aucun ; sans a, choisi automatiquement). « blocs » (en bas) = États de l'époque formés de plusieurs pays actuels (URSS, Tchécoslovaquie…) : on peut les citer par leur nom dans « pays ». « themes » : banque de dates de la frise, rangées par thème (une série de 10 tire toutes ses dates dans un même thème) ; chaque date = [année, mois (0 = inconnu), jour (0 = inconnu), titre].",
+ "frise": [
+  {
+   "c": "M1-T1-C1",
+   "t": "Kjellén forge le mot « géopolitique » (au sens moderne)",
+   "y": 1899,
+   "a": "M1-T1-C1#kjellen"
+  },
+  {
+   "c": "M1-T1-C1",
+   "t": "Mackinder présente la théorie du Heartland",
+   "y": 1904,
+   "m": 1,
+   "d": 25,
+   "a": "M1-T1-C1#heartland"
+  },
+  {
+   "c": "M1-T1-C1",
+   "t": "Lacoste publie « La géographie, ça sert d'abord à faire la guerre »",
+   "y": 1976,
+   "a": "M1-T1-C1#renouveau-de-la-geopolitique"
+  },
+  {
+   "c": "M1-T1-C2",
+   "t": "Début de l'ère Meiji au Japon",
+   "y": 1868,
+   "a": "M1-T1-C2#ere-meiji"
+  },
+  {
+   "c": "M1-T1-C2",
+   "t": "Formation de la Triplice",
+   "y": 1882,
+   "m": 5,
+   "d": 20,
+   "a": "M1-T1-C2#systeme-d-alliances"
+  },
+  {
+   "c": "M1-T1-C2",
+   "t": "Léopold II reçoit l'État indépendant du Congo",
+   "y": 1885,
+   "a": "M1-T1-C2#etat-independant-du-congo"
+  },
+  {
+   "c": "M1-T1-C2",
+   "t": "Crise de Fachoda",
+   "y": 1898,
+   "a": "M1-T1-C2#crise-de-fachoda"
+  },
+  {
+   "c": "M1-T1-C2",
+   "t": "Entente cordiale franco-britannique",
+   "y": 1904,
+   "m": 4,
+   "d": 8,
+   "a": "M1-T1-C2#entente-cordiale"
+  },
+  {
+   "c": "M1-T1-C2",
+   "t": "Formation de la Triple-Entente",
+   "y": 1907,
+   "m": 8,
+   "d": 31,
+   "a": "M1-T1-C2#systeme-d-alliances"
+  },
+  {
+   "c": "M1-T1-C2",
+   "t": "Début des guerres balkaniques",
+   "y": 1912,
+   "m": 10,
+   "d": 8,
+   "a": "M1-T1-C2#guerres-balkaniques"
+  },
+  {
+   "c": "M1-T1-C2",
+   "t": "Attentat de Sarajevo",
+   "y": 1914,
+   "m": 6,
+   "d": 28,
+   "a": "M1-T1-C2#crise-de-juillet-1914"
+  },
+  {
+   "c": "M1-T1-C3",
+   "t": "Révolutions russes",
+   "y": 1917
+  },
+  {
+   "c": "M1-T1-C3",
+   "t": "Quatorze Points de Wilson",
+   "y": 1918,
+   "m": 1,
+   "d": 8,
+   "a": "M1-T1-C3#quatorze-points"
+  },
+  {
+   "c": "M1-T1-C3",
+   "t": "Signature du traité de Versailles",
+   "y": 1919,
+   "m": 6,
+   "d": 28
+  },
+  {
+   "c": "M1-T1-C3",
+   "t": "Accords de Locarno",
+   "y": 1925
+  },
+  {
+   "c": "M1-T1-C3",
+   "t": "Pacte Briand-Kellogg",
+   "y": 1928,
+   "m": 8,
+   "d": 27,
+   "a": "M1-T1-C3#esprit-de-locarno"
+  },
+  {
+   "c": "M1-T1-C3",
+   "t": "Krach de Wall Street",
+   "y": 1929,
+   "m": 10,
+   "d": 24
+  },
+  {
+   "c": "M1-T1-C3",
+   "t": "Le Japon envahit la Mandchourie",
+   "y": 1931,
+   "m": 9,
+   "d": 18,
+   "a": "M1-T1-C3#invasion-de-la-mandchourie"
+  },
+  {
+   "c": "M1-T1-C3",
+   "t": "Hitler devient chancelier",
+   "y": 1933,
+   "m": 1,
+   "d": 30,
+   "a": "M1-T1-C3#nazisme"
+  },
+  {
+   "c": "M1-T1-C3",
+   "t": "L'Italie envahit l'Éthiopie",
+   "y": 1935,
+   "m": 10,
+   "d": 3
+  },
+  {
+   "c": "M1-T1-C3",
+   "t": "Début de la guerre d'Espagne",
+   "y": 1936,
+   "m": 7,
+   "d": 17
+  },
+  {
+   "c": "M1-T1-C3",
+   "t": "Anschluss et accords de Munich",
+   "y": 1938
+  },
+  {
+   "c": "M1-T1-C3",
+   "t": "Pacte germano-soviétique",
+   "y": 1939,
+   "m": 8,
+   "d": 23
+  },
+  {
+   "c": "M1-T1-C4",
+   "t": "Attaque de Pearl Harbor",
+   "y": 1941,
+   "m": 12,
+   "d": 7,
+   "a": "M1-T1-C4#pearl-harbor"
+  },
+  {
+   "c": "M1-T1-C4",
+   "t": "Conférence de Bretton Woods",
+   "y": 1944,
+   "m": 7,
+   "a": "M1-T1-C4#bretton-woods"
+  },
+  {
+   "c": "M1-T1-C4",
+   "t": "Conférence de Yalta",
+   "y": 1945,
+   "m": 2,
+   "a": "M1-T1-C4#conference-de-yalta"
+  },
+  {
+   "c": "M1-T1-C4",
+   "t": "Bombardement atomique d'Hiroshima",
+   "y": 1945,
+   "m": 8,
+   "d": 6,
+   "a": "M1-T1-C4#hiroshima-et-nagasaki"
+  },
+  {
+   "c": "M1-T1-C4",
+   "t": "Charte de San Francisco : naissance de l'ONU",
+   "y": 1945,
+   "m": 6,
+   "d": 26,
+   "a": "M1-T1-C4#onu"
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Doctrine Truman et plan Marshall",
+   "y": 1947
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Début du blocus de Berlin",
+   "y": 1948,
+   "m": 6,
+   "d": 24
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Création de l'OTAN",
+   "y": 1949,
+   "m": 4,
+   "d": 4
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Mao proclame la République populaire de Chine",
+   "y": 1949,
+   "m": 10,
+   "d": 1,
+   "a": "M1-T1-C5#maoisme"
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Début de la guerre de Corée",
+   "y": 1950,
+   "m": 6,
+   "d": 25
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Mort de Staline",
+   "y": 1953,
+   "m": 3,
+   "d": 5,
+   "a": "M1-T1-C5#destalinisation"
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Création du pacte de Varsovie",
+   "y": 1955,
+   "m": 5,
+   "d": 14,
+   "a": "M1-T1-C5#pactomanie"
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Insurrection de Budapest",
+   "y": 1956,
+   "m": 10,
+   "d": 23,
+   "a": "M1-T1-C5#destalinisation"
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Crise de Suez",
+   "y": 1956
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Traité de Rome (CEE)",
+   "y": 1957,
+   "m": 3,
+   "d": 25,
+   "a": "-"
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Construction du mur de Berlin",
+   "y": 1961,
+   "m": 8,
+   "d": 13
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Crise des missiles de Cuba",
+   "y": 1962,
+   "m": 10
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Guerre des Six-Jours",
+   "y": 1967,
+   "m": 6,
+   "d": 5,
+   "a": "M1-T1-C5#guerre-six-jours"
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Printemps de Prague",
+   "y": 1968
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Guerre du Kippour",
+   "y": 1973,
+   "m": 10,
+   "d": 6,
+   "a": "M1-T1-C5#guerre-kippour"
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Acte final d'Helsinki",
+   "y": 1975,
+   "m": 8,
+   "d": 1,
+   "a": "M1-T1-C5#detente"
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Début de la guerre civile libanaise",
+   "y": 1975,
+   "m": 4,
+   "a": "M1-T1-C5#liban"
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Accords de Camp David",
+   "y": 1978,
+   "m": 9,
+   "d": 17,
+   "a": "M1-T1-C5#camp-david"
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Invasion soviétique de l'Afghanistan",
+   "y": 1979,
+   "m": 12
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Révolution iranienne : retour de Khomeiny",
+   "y": 1979,
+   "m": 2,
+   "d": 1,
+   "a": "M1-T1-C5#revolution-iranienne"
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Début de la guerre Iran-Irak",
+   "y": 1980,
+   "m": 9,
+   "d": 22,
+   "a": "M1-T1-C5#guerre-iran-irak"
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Chute du mur de Berlin",
+   "y": 1989,
+   "m": 11,
+   "d": 9,
+   "a": "M1-T1-C5#perestroika"
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Invasion du Koweït par l'Irak",
+   "y": 1990,
+   "m": 8,
+   "d": 2,
+   "a": "M1-T1-C5#guerre-golfe"
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Disparition de l'URSS",
+   "y": 1991,
+   "m": 12,
+   "a": "M1-T1-C5#perestroika"
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Accords d'Oslo entre Israël et l'OLP",
+   "y": 1993,
+   "m": 9,
+   "d": 13,
+   "a": "M1-T1-C5#accords-oslo"
+  },
+  {
+   "c": "M1-T1-C6",
+   "t": "Indépendance de l'Inde et du Pakistan",
+   "y": 1947,
+   "m": 8,
+   "a": "M1-T1-C6#partition-de-l-inde"
+  },
+  {
+   "c": "M1-T1-C6",
+   "t": "Plan de partage de la Palestine (résolution 181)",
+   "y": 1947,
+   "m": 11,
+   "d": 29,
+   "a": "M1-T1-C6#plan-de-partage-de-la-palestine"
+  },
+  {
+   "c": "M1-T1-C6",
+   "t": "Proclamation de l'État d'Israël",
+   "y": 1948,
+   "m": 5,
+   "d": 14,
+   "a": "M1-T1-C6#creation-d-israel"
+  },
+  {
+   "c": "M1-T1-C6",
+   "t": "Défaite française à Diên Biên Phu",
+   "y": 1954,
+   "m": 5,
+   "d": 7,
+   "a": "M1-T1-C6#dien-bien-phu"
+  },
+  {
+   "c": "M1-T1-C6",
+   "t": "Début de la guerre d'Algérie",
+   "y": 1954,
+   "m": 11,
+   "d": 1,
+   "a": "M1-T1-C6#guerre-d-algerie"
+  },
+  {
+   "c": "M1-T1-C6",
+   "t": "Conférence de Bandung",
+   "y": 1955,
+   "m": 4,
+   "a": "M1-T1-C6#conference-de-bandung"
+  },
+  {
+   "c": "M1-T1-C6",
+   "t": "« Année de l'Afrique » : 17 indépendances",
+   "y": 1960,
+   "a": "M1-T1-C6#afrique-subsaharienne"
+  },
+  {
+   "c": "M1-T1-C6",
+   "t": "Création de l'OPEP",
+   "y": 1960,
+   "m": 9,
+   "d": 14,
+   "a": "M1-T1-C5#opep"
+  },
+  {
+   "c": "M1-T1-C6",
+   "t": "Conférence de Belgrade : naissance du mouvement des non-alignés",
+   "y": 1961,
+   "m": 9,
+   "a": "M1-T1-C6#non-alignement"
+  },
+  {
+   "c": "M1-T1-C6",
+   "t": "Indépendance de l'Algérie",
+   "y": 1962,
+   "m": 7,
+   "d": 5,
+   "a": "M1-T1-C6#accords-d-evian"
+  },
+  {
+   "c": "M1-T1-C6",
+   "t": "Création de l'OUA",
+   "y": 1963,
+   "m": 5,
+   "d": 25,
+   "a": "M1-T1-C6#panafricanisme"
+  },
+  {
+   "c": "M1-T1-C6",
+   "t": "Création du Groupe des 77",
+   "y": 1964,
+   "m": 6,
+   "d": 15,
+   "a": "M1-T1-C6#organisations-du-tiers-monde"
+  },
+  {
+   "c": "M1-T1-C6",
+   "t": "Début de la guerre du Biafra",
+   "y": 1967,
+   "m": 7,
+   "d": 6,
+   "a": "M1-T1-C6#guerre-du-biafra"
   }
+ ],
+ "points": [
+  {
+   "c": "M1-T1-C2",
+   "t": "Attentat de Sarajevo (1914)",
+   "lat": 43.86,
+   "lon": 18.41,
+   "r": 250,
+   "a": "M1-T1-C2#crise-de-juillet-1914"
+  },
+  {
+   "c": "M1-T1-C2",
+   "t": "Crise de Fachoda (1898)",
+   "lat": 9.88,
+   "lon": 32.12,
+   "r": 400,
+   "a": "M1-T1-C2#crise-de-fachoda"
+  },
+  {
+   "c": "M1-T1-C2",
+   "t": "Guerre russo-japonaise : Port-Arthur (1904-1905)",
+   "lat": 38.81,
+   "lon": 121.26,
+   "r": 400,
+   "a": "M1-T1-C2#guerre-russo-japonaise"
+  },
+  {
+   "c": "M1-T1-C3",
+   "t": "Invasion japonaise de la Mandchourie (1931)",
+   "lat": 45,
+   "lon": 126,
+   "r": 600,
+   "a": "M1-T1-C3#invasion-de-la-mandchourie"
+  },
+  {
+   "c": "M1-T1-C3",
+   "t": "Invasion italienne de l'Éthiopie (1935)",
+   "lat": 9,
+   "lon": 39.5,
+   "r": 600
+  },
+  {
+   "c": "M1-T1-C3",
+   "t": "Guerre d'Espagne (1936-1939)",
+   "lat": 40.4,
+   "lon": -3.7,
+   "r": 450
+  },
+  {
+   "c": "M1-T1-C3",
+   "t": "Accords de Munich (1938)",
+   "lat": 48.14,
+   "lon": 11.58,
+   "r": 250
+  },
+  {
+   "c": "M1-T1-C4",
+   "t": "Attaque de Pearl Harbor (1941)",
+   "lat": 21.35,
+   "lon": -157.95,
+   "r": 400,
+   "a": "M1-T1-C4#pearl-harbor"
+  },
+  {
+   "c": "M1-T1-C4",
+   "t": "Conférence de Yalta (1945)",
+   "lat": 44.5,
+   "lon": 34.17,
+   "r": 300,
+   "a": "M1-T1-C4#conference-de-yalta"
+  },
+  {
+   "c": "M1-T1-C4",
+   "t": "Conférence de Potsdam (1945)",
+   "lat": 52.4,
+   "lon": 13.06,
+   "r": 250,
+   "a": "M1-T1-C4#conference-de-potsdam"
+  },
+  {
+   "c": "M1-T1-C4",
+   "t": "Bombardement d'Hiroshima (1945)",
+   "lat": 34.39,
+   "lon": 132.45,
+   "r": 300,
+   "a": "M1-T1-C4#hiroshima-et-nagasaki"
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Blocus de Berlin (1948-1949)",
+   "lat": 52.52,
+   "lon": 13.4,
+   "r": 250
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Guerre de Corée (1950-1953)",
+   "lat": 38.3,
+   "lon": 127.5,
+   "r": 400
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Insurrection de Budapest (1956)",
+   "lat": 47.5,
+   "lon": 19.05,
+   "r": 250,
+   "a": "M1-T1-C5#destalinisation"
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Crise de Suez (1956)",
+   "lat": 30.6,
+   "lon": 32.3,
+   "r": 350
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Crise des missiles de Cuba (1962)",
+   "lat": 21.8,
+   "lon": -79.5,
+   "r": 450
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Printemps de Prague (1968)",
+   "lat": 50.08,
+   "lon": 14.43,
+   "r": 250
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Guerre du Vietnam (1955-1975)",
+   "lat": 16,
+   "lon": 107,
+   "r": 500
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Guerre du Kippour (1973)",
+   "lat": 31.3,
+   "lon": 34,
+   "r": 350,
+   "a": "M1-T1-C5#guerre-kippour"
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Invasion soviétique de l'Afghanistan (1979)",
+   "lat": 34.5,
+   "lon": 67.5,
+   "r": 500
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Guerre Iran-Irak (1980-1988)",
+   "lat": 31.5,
+   "lon": 47,
+   "r": 450,
+   "a": "M1-T1-C5#guerre-iran-irak"
+  },
+  {
+   "c": "M1-T1-C6",
+   "t": "Bataille de Diên Biên Phu (1954)",
+   "lat": 21.39,
+   "lon": 103.02,
+   "r": 350,
+   "a": "M1-T1-C6#dien-bien-phu"
+  },
+  {
+   "c": "M1-T1-C6",
+   "t": "Guerre d'Algérie (1954-1962)",
+   "lat": 34,
+   "lon": 3,
+   "r": 600,
+   "a": "M1-T1-C6#guerre-d-algerie"
+  },
+  {
+   "c": "M1-T1-C6",
+   "t": "Conférence de Bandung (1955)",
+   "lat": -6.91,
+   "lon": 107.61,
+   "r": 350,
+   "a": "M1-T1-C6#conference-de-bandung"
+  },
+  {
+   "c": "M1-T1-C6",
+   "t": "Conférence de Belgrade (1961)",
+   "lat": 44.79,
+   "lon": 20.45,
+   "r": 250,
+   "a": "M1-T1-C6#non-alignement"
+  },
+  {
+   "c": "M1-T1-C6",
+   "t": "Guerre du Biafra (1967-1970)",
+   "lat": 5.8,
+   "lon": 7.5,
+   "r": 400,
+   "a": "M1-T1-C6#guerre-du-biafra"
+  },
+  {
+   "c": "M1-T1-C6",
+   "t": "Création de l'État d'Israël (1948)",
+   "lat": 32.08,
+   "lon": 34.78,
+   "r": 250,
+   "a": "M1-T1-C6#creation-d-israel"
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Guerre des Six-Jours (1967)",
+   "lat": 31,
+   "lon": 34.5,
+   "r": 350,
+   "a": "M1-T1-C5#guerre-six-jours"
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Guerre civile libanaise (1975-1990)",
+   "lat": 33.89,
+   "lon": 35.5,
+   "r": 200,
+   "a": "M1-T1-C5#liban"
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Accords de Camp David (1978)",
+   "lat": 39.65,
+   "lon": -77.46,
+   "r": 400,
+   "a": "M1-T1-C5#camp-david"
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Révolution iranienne (1979)",
+   "lat": 35.69,
+   "lon": 51.39,
+   "r": 400,
+   "a": "M1-T1-C5#revolution-iranienne"
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Guerre du Golfe (1990-1991)",
+   "lat": 29.37,
+   "lon": 47.98,
+   "r": 350,
+   "a": "M1-T1-C5#guerre-golfe"
+  }
+ ],
+ "organisations": [
+  {
+   "c": "M1-T1-C2",
+   "t": "Triple-Entente (1907)",
+   "pays": [
+    "250",
+    "826",
+    "Empire russe"
+   ],
+   "option": [
+    "616"
+   ],
+   "a": "M1-T1-C2#systeme-d-alliances"
+  },
+  {
+   "c": "M1-T1-C2",
+   "t": "Triplice (1882)",
+   "pays": [
+    "276",
+    "380",
+    "Autriche-Hongrie"
+   ],
+   "option": [
+    "203",
+    "703",
+    "705",
+    "191",
+    "070",
+    "616",
+    "804",
+    "642"
+   ],
+   "a": "M1-T1-C2#systeme-d-alliances"
+  },
+  {
+   "c": "M1-T1-C3",
+   "t": "Axe : pacte tripartite (1940), États signataires",
+   "pays": [
+    "276",
+    "380",
+    "392"
+   ],
+   "a": "M1-T1-C3#axe-rome-berlin-tokyo"
+  },
+  {
+   "c": "M1-T1-C4",
+   "t": "Membres permanents du Conseil de sécurité de l'ONU (1945)",
+   "pays": [
+    "840",
+    "826",
+    "250",
+    "URSS",
+    "156"
+   ],
+   "option": [
+    "158"
+   ],
+   "a": "M1-T1-C4#conseil-de-securite"
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "OTAN : membres fondateurs (1949)",
+   "pays": [
+    "840",
+    "124",
+    "826",
+    "250",
+    "056",
+    "528",
+    "442",
+    "578",
+    "208",
+    "352",
+    "620",
+    "380"
+   ]
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Pacte de Varsovie (1955)",
+   "pays": [
+    "URSS",
+    "616",
+    "Tchécoslovaquie",
+    "348",
+    "642",
+    "100",
+    "008"
+   ],
+   "option": [
+    "276"
+   ],
+   "a": "M1-T1-C5#pactomanie"
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "CAEM : membres fondateurs (1949)",
+   "pays": [
+    "URSS",
+    "616",
+    "Tchécoslovaquie",
+    "348",
+    "642",
+    "100"
+   ],
+   "option": [
+    "008",
+    "276"
+   ],
+   "a": "M1-T1-C5#pactomanie"
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "CEE : les six du traité de Rome (1957)",
+   "pays": [
+    "250",
+    "276",
+    "380",
+    "056",
+    "528",
+    "442"
+   ],
+   "a": "-"
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "OTASE (1954)",
+   "pays": [
+    "840",
+    "826",
+    "250",
+    "036",
+    "554",
+    "Pakistan (avec le Pakistan oriental, actuel Bangladesh)",
+    "608",
+    "764"
+   ],
+   "a": "M1-T1-C5#pactomanie"
+  },
+  {
+   "c": "M1-T1-C5",
+   "t": "Pacte de Bagdad (1955)",
+   "pays": [
+    "792",
+    "368",
+    "826",
+    "Pakistan (avec le Pakistan oriental, actuel Bangladesh)",
+    "364"
+   ],
+   "a": "M1-T1-C5#pactomanie"
+  },
+  {
+   "c": "M1-T1-C6",
+   "t": "Ligue arabe : membres fondateurs (1945)",
+   "pays": [
+    "818",
+    "368",
+    "400",
+    "422",
+    "682",
+    "760",
+    "887"
+   ],
+   "a": "-"
+  },
+  {
+   "c": "M1-T1-C6",
+   "t": "OPEP : membres fondateurs (1960)",
+   "pays": [
+    "364",
+    "368",
+    "414",
+    "682",
+    "862"
+   ],
+   "a": "M1-T1-C5#opep"
+  },
+  {
+   "c": "M1-T1-C6",
+   "t": "ASEAN : membres fondateurs (1967)",
+   "pays": [
+    "360",
+    "458",
+    "608",
+    "702",
+    "764"
+   ],
+   "a": "M1-T1-C5#asean"
+  }
+ ],
+ "blocs": {
+  "URSS": [
+   "643",
+   "804",
+   "112",
+   "233",
+   "428",
+   "440",
+   "498",
+   "268",
+   "051",
+   "031",
+   "398",
+   "860",
+   "795",
+   "417",
+   "762"
+  ],
+  "Empire russe": [
+   "643",
+   "246",
+   "804",
+   "112",
+   "233",
+   "428",
+   "440",
+   "498",
+   "268",
+   "051",
+   "031",
+   "398",
+   "860",
+   "795",
+   "417",
+   "762"
+  ],
+  "Tchécoslovaquie": [
+   "203",
+   "703"
+  ],
+  "Autriche-Hongrie": [
+   "040",
+   "348"
+  ],
+  "Pakistan (avec le Pakistan oriental, actuel Bangladesh)": [
+   "586",
+   "050"
+  ]
+ },
+ "themes": [
+  {
+   "id": "geopol",
+   "c": "M1-T1-C1",
+   "t": "Les penseurs de la géopolitique",
+   "ev": [
+    [
+     1679,
+     0,
+     0,
+     "Leibniz emploie le premier le mot « géopolitique »"
+    ],
+    [
+     1890,
+     0,
+     0,
+     "Mahan publie L'Influence de la puissance maritime sur l'histoire"
+    ],
+    [
+     1897,
+     0,
+     0,
+     "Ratzel publie la Géographie politique"
+    ],
+    [
+     1899,
+     0,
+     0,
+     "Kjellén forge le mot « géopolitique » (au sens moderne)"
+    ],
+    [
+     1901,
+     0,
+     0,
+     "Ratzel définit l'« espace vital » (Lebensraum)"
+    ],
+    [
+     1903,
+     0,
+     0,
+     "Vidal de la Blache publie le Tableau de la géographie de la France"
+    ],
+    [
+     1904,
+     1,
+     25,
+     "Mackinder présente la théorie du Heartland"
+    ],
+    [
+     1916,
+     0,
+     0,
+     "Kjellén publie L'État comme forme de vie"
+    ],
+    [
+     1919,
+     0,
+     0,
+     "Mackinder publie Democratic Ideals and Reality"
+    ],
+    [
+     1924,
+     0,
+     0,
+     "Haushofer fonde la revue Zeitschrift für Geopolitik"
+    ],
+    [
+     1936,
+     0,
+     0,
+     "Jacques Ancel publie Géopolitique"
+    ],
+    [
+     1938,
+     0,
+     0,
+     "Jacques Ancel publie Géographie des frontières"
+    ],
+    [
+     1944,
+     0,
+     0,
+     "Spykman publie The Geography of the Peace (théorie du Rimland)"
+    ],
+    [
+     1946,
+     2,
+     22,
+     "Kennan envoie le « long télégramme »"
+    ],
+    [
+     1962,
+     0,
+     0,
+     "Raymond Aron publie Paix et guerre entre les nations"
+    ],
+    [
+     1976,
+     0,
+     0,
+     "Lacoste publie « La géographie, ça sert d'abord à faire la guerre »"
+    ],
+    [
+     1977,
+     0,
+     0,
+     "Keohane et Nye publient Power and Interdependence"
+    ],
+    [
+     1989,
+     0,
+     0,
+     "Fukuyama publie « La fin de l'histoire ? »"
+    ],
+    [
+     1993,
+     0,
+     0,
+     "Huntington publie « Le choc des civilisations ? »"
+    ],
+    [
+     1994,
+     2,
+     0,
+     "Kaplan publie « The Coming Anarchy »"
+    ],
+    [
+     1997,
+     0,
+     0,
+     "Brzezinski publie Le Grand Échiquier"
+    ]
+   ]
+  },
+  {
+   "id": "imperialismes",
+   "c": "M1-T1-C2",
+   "t": "Impérialismes et nouvelles puissances (1868-1914)",
+   "ev": [
+    [
+     1868,
+     0,
+     0,
+     "Début de l'ère Meiji au Japon"
+    ],
+    [
+     1869,
+     11,
+     17,
+     "Inauguration du canal de Suez"
+    ],
+    [
+     1884,
+     11,
+     15,
+     "Ouverture de la conférence de Berlin sur l'Afrique"
+    ],
+    [
+     1885,
+     0,
+     0,
+     "Léopold II reçoit l'État indépendant du Congo"
+    ],
+    [
+     1898,
+     4,
+     0,
+     "Début de la guerre hispano-américaine"
+    ],
+    [
+     1898,
+     9,
+     0,
+     "Crise de Fachoda"
+    ],
+    [
+     1899,
+     10,
+     11,
+     "Début de la guerre des Boers"
+    ],
+    [
+     1900,
+     0,
+     0,
+     "Révolte des Boxers en Chine"
+    ],
+    [
+     1904,
+     2,
+     8,
+     "Début de la guerre russo-japonaise"
+    ],
+    [
+     1905,
+     1,
+     22,
+     "Dimanche rouge : début de la révolution russe de 1905"
+    ],
+    [
+     1908,
+     7,
+     0,
+     "Révolution des Jeunes-Turcs"
+    ],
+    [
+     1910,
+     11,
+     20,
+     "Début de la révolution mexicaine"
+    ],
+    [
+     1911,
+     10,
+     10,
+     "Révolution chinoise : fin de l'empire"
+    ],
+    [
+     1914,
+     8,
+     15,
+     "Ouverture du canal de Panama"
+    ],
+    [
+     1885,
+     12,
+     28,
+     "Fondation du parti du Congrès en Inde"
+    ],
+    [
+     1890,
+     0,
+     0,
+     "Les États-Unis deviennent la première puissance industrielle"
+    ]
+   ]
+  },
+  {
+   "id": "alliances",
+   "c": "M1-T1-C2",
+   "t": "L'Europe des alliances et des crises (1871-1914)",
+   "ev": [
+    [
+     1871,
+     1,
+     18,
+     "Proclamation de l'Empire allemand"
+    ],
+    [
+     1882,
+     5,
+     20,
+     "Formation de la Triplice"
+    ],
+    [
+     1889,
+     0,
+     0,
+     "Naval Defence Act : le Two-Power Standard britannique"
+    ],
+    [
+     1892,
+     8,
+     17,
+     "Convention militaire franco-russe"
+    ],
+    [
+     1897,
+     0,
+     0,
+     "Guillaume II lance la Weltpolitik"
+    ],
+    [
+     1904,
+     4,
+     8,
+     "Entente cordiale franco-britannique"
+    ],
+    [
+     1905,
+     3,
+     31,
+     "Première crise marocaine (Tanger)"
+    ],
+    [
+     1906,
+     2,
+     10,
+     "Lancement du cuirassé Dreadnought"
+    ],
+    [
+     1907,
+     8,
+     31,
+     "Formation de la Triple-Entente"
+    ],
+    [
+     1908,
+     10,
+     6,
+     "L'Autriche-Hongrie annexe la Bosnie-Herzégovine"
+    ],
+    [
+     1911,
+     7,
+     1,
+     "Crise d'Agadir"
+    ],
+    [
+     1912,
+     10,
+     8,
+     "Début des guerres balkaniques"
+    ],
+    [
+     1913,
+     8,
+     7,
+     "Loi des trois ans en France"
+    ],
+    [
+     1914,
+     6,
+     28,
+     "Attentat de Sarajevo"
+    ],
+    [
+     1914,
+     7,
+     23,
+     "Ultimatum austro-hongrois à la Serbie"
+    ],
+    [
+     1914,
+     8,
+     1,
+     "L'Allemagne déclare la guerre à la Russie"
+    ]
+   ]
+  },
+  {
+   "id": "grandeguerre",
+   "c": "M1-T1-C3",
+   "t": "La Grande Guerre et les traités de paix",
+   "ev": [
+    [
+     1914,
+     9,
+     0,
+     "Bataille de la Marne"
+    ],
+    [
+     1916,
+     2,
+     21,
+     "Début de la bataille de Verdun"
+    ],
+    [
+     1916,
+     5,
+     16,
+     "Accords Sykes-Picot"
+    ],
+    [
+     1916,
+     7,
+     1,
+     "Début de l'offensive de la Somme"
+    ],
+    [
+     1917,
+     4,
+     6,
+     "Entrée en guerre des États-Unis"
+    ],
+    [
+     1917,
+     11,
+     2,
+     "Déclaration Balfour"
+    ],
+    [
+     1918,
+     1,
+     8,
+     "Quatorze Points de Wilson"
+    ],
+    [
+     1918,
+     3,
+     3,
+     "Traité de Brest-Litovsk"
+    ],
+    [
+     1918,
+     11,
+     11,
+     "Armistice de Rethondes"
+    ],
+    [
+     1919,
+     4,
+     13,
+     "Massacre d'Amritsar"
+    ],
+    [
+     1919,
+     6,
+     28,
+     "Signature du traité de Versailles"
+    ],
+    [
+     1919,
+     9,
+     10,
+     "Traité de Saint-Germain-en-Laye"
+    ],
+    [
+     1919,
+     11,
+     19,
+     "Le Sénat américain rejette le traité de Versailles"
+    ],
+    [
+     1920,
+     1,
+     16,
+     "Première réunion du conseil de la SDN"
+    ],
+    [
+     1920,
+     8,
+     10,
+     "Traité de Sèvres"
+    ],
+    [
+     1923,
+     7,
+     24,
+     "Traité de Lausanne"
+    ]
+   ]
+  },
+  {
+   "id": "urss",
+   "c": "M1-T1-C3",
+   "t": "La révolution russe et l'URSS de Lénine et Staline",
+   "ev": [
+    [
+     1917,
+     3,
+     0,
+     "Révolution de février : abdication du tsar"
+    ],
+    [
+     1917,
+     11,
+     7,
+     "Révolution d'octobre : les bolcheviks au pouvoir"
+    ],
+    [
+     1918,
+     3,
+     3,
+     "Traité de Brest-Litovsk"
+    ],
+    [
+     1918,
+     0,
+     0,
+     "Début de la guerre civile russe"
+    ],
+    [
+     1919,
+     3,
+     0,
+     "Fondation du Komintern"
+    ],
+    [
+     1921,
+     3,
+     0,
+     "Lénine lance la NEP"
+    ],
+    [
+     1922,
+     4,
+     16,
+     "Traité de Rapallo"
+    ],
+    [
+     1922,
+     12,
+     30,
+     "Création de l'URSS"
+    ],
+    [
+     1924,
+     1,
+     21,
+     "Mort de Lénine"
+    ],
+    [
+     1928,
+     10,
+     0,
+     "Premier plan quinquennal"
+    ],
+    [
+     1929,
+     0,
+     0,
+     "Staline lance la collectivisation forcée"
+    ],
+    [
+     1932,
+     0,
+     0,
+     "Grande famine en Ukraine (Holodomor)"
+    ],
+    [
+     1934,
+     12,
+     1,
+     "Assassinat de Kirov"
+    ],
+    [
+     1937,
+     0,
+     0,
+     "Grande Terreur"
+    ],
+    [
+     1939,
+     8,
+     23,
+     "Pacte germano-soviétique"
+    ],
+    [
+     1953,
+     3,
+     5,
+     "Mort de Staline"
+    ]
+   ]
+  },
+  {
+   "id": "e2g",
+   "c": "M1-T1-C3",
+   "t": "De la paix à la guerre (1919-1939)",
+   "ev": [
+    [
+     1919,
+     6,
+     28,
+     "Signature du traité de Versailles"
+    ],
+    [
+     1923,
+     1,
+     11,
+     "Occupation de la Ruhr"
+    ],
+    [
+     1924,
+     8,
+     0,
+     "Adoption du plan Dawes"
+    ],
+    [
+     1925,
+     10,
+     0,
+     "Accords de Locarno"
+    ],
+    [
+     1926,
+     9,
+     8,
+     "L'Allemagne entre à la SDN"
+    ],
+    [
+     1928,
+     8,
+     27,
+     "Pacte Briand-Kellogg"
+    ],
+    [
+     1931,
+     9,
+     18,
+     "Le Japon envahit la Mandchourie"
+    ],
+    [
+     1933,
+     1,
+     30,
+     "Hitler devient chancelier"
+    ],
+    [
+     1933,
+     10,
+     14,
+     "L'Allemagne quitte la SDN"
+    ],
+    [
+     1935,
+     4,
+     0,
+     "Front de Stresa"
+    ],
+    [
+     1935,
+     10,
+     3,
+     "L'Italie envahit l'Éthiopie"
+    ],
+    [
+     1936,
+     3,
+     7,
+     "Remilitarisation de la Rhénanie"
+    ],
+    [
+     1936,
+     7,
+     17,
+     "Début de la guerre d'Espagne"
+    ],
+    [
+     1936,
+     11,
+     1,
+     "Axe Rome-Berlin"
+    ],
+    [
+     1936,
+     11,
+     25,
+     "Pacte anti-Komintern"
+    ],
+    [
+     1937,
+     7,
+     7,
+     "Début de la guerre sino-japonaise"
+    ],
+    [
+     1938,
+     3,
+     12,
+     "Anschluss"
+    ],
+    [
+     1938,
+     9,
+     30,
+     "Accords de Munich"
+    ],
+    [
+     1939,
+     8,
+     23,
+     "Pacte germano-soviétique"
+    ],
+    [
+     1939,
+     9,
+     1,
+     "Invasion de la Pologne"
+    ]
+   ]
+  },
+  {
+   "id": "fascismes",
+   "c": "M1-T1-C3",
+   "t": "Fascisme italien et nazisme",
+   "ev": [
+    [
+     1919,
+     3,
+     23,
+     "Fondation des Faisceaux italiens de combat"
+    ],
+    [
+     1922,
+     10,
+     28,
+     "Marche sur Rome"
+    ],
+    [
+     1923,
+     11,
+     8,
+     "Putsch de la Brasserie à Munich"
+    ],
+    [
+     1924,
+     6,
+     10,
+     "Assassinat de Matteotti"
+    ],
+    [
+     1925,
+     1,
+     3,
+     "Mussolini instaure la dictature"
+    ],
+    [
+     1929,
+     2,
+     11,
+     "Accords du Latran"
+    ],
+    [
+     1933,
+     1,
+     30,
+     "Hitler devient chancelier"
+    ],
+    [
+     1933,
+     2,
+     27,
+     "Incendie du Reichstag"
+    ],
+    [
+     1933,
+     3,
+     23,
+     "Loi des pleins pouvoirs"
+    ],
+    [
+     1934,
+     6,
+     30,
+     "Nuit des longs couteaux"
+    ],
+    [
+     1934,
+     8,
+     2,
+     "Hitler devient Führer"
+    ],
+    [
+     1935,
+     9,
+     15,
+     "Lois de Nuremberg"
+    ],
+    [
+     1935,
+     10,
+     3,
+     "L'Italie envahit l'Éthiopie"
+    ],
+    [
+     1936,
+     11,
+     1,
+     "Axe Rome-Berlin"
+    ],
+    [
+     1938,
+     11,
+     9,
+     "Nuit de cristal"
+    ],
+    [
+     1938,
+     0,
+     0,
+     "Lois raciales en Italie"
+    ]
+   ]
+  },
+  {
+   "id": "crise29",
+   "c": "M1-T1-C3",
+   "t": "Crises économiques de l'entre-deux-guerres",
+   "ev": [
+    [
+     1923,
+     11,
+     0,
+     "Sommet de l'hyperinflation allemande"
+    ],
+    [
+     1924,
+     8,
+     0,
+     "Adoption du plan Dawes"
+    ],
+    [
+     1925,
+     4,
+     28,
+     "La livre sterling revient à l'étalon-or"
+    ],
+    [
+     1929,
+     6,
+     7,
+     "Plan Young"
+    ],
+    [
+     1929,
+     10,
+     24,
+     "Krach de Wall Street"
+    ],
+    [
+     1930,
+     6,
+     17,
+     "Tarif Hawley-Smoot (protectionnisme)"
+    ],
+    [
+     1931,
+     5,
+     11,
+     "Faillite du Kredit-Anstalt (Vienne)"
+    ],
+    [
+     1931,
+     6,
+     20,
+     "Moratoire Hoover sur les dettes de guerre"
+    ],
+    [
+     1931,
+     9,
+     21,
+     "Le Royaume-Uni abandonne l'étalon-or"
+    ],
+    [
+     1932,
+     7,
+     0,
+     "Conférence d'Ottawa : préférence impériale"
+    ],
+    [
+     1932,
+     11,
+     8,
+     "Roosevelt élu président"
+    ],
+    [
+     1933,
+     3,
+     4,
+     "Roosevelt lance le New Deal"
+    ],
+    [
+     1933,
+     6,
+     12,
+     "Échec de la conférence de Londres"
+    ],
+    [
+     1934,
+     1,
+     30,
+     "Gold Reserve Act : dévaluation du dollar"
+    ],
+    [
+     1934,
+     2,
+     6,
+     "Émeute du 6 février 1934 à Paris"
+    ],
+    [
+     1936,
+     2,
+     0,
+     "Keynes publie la Théorie générale"
+    ],
+    [
+     1936,
+     6,
+     7,
+     "Accords de Matignon (Front populaire)"
+    ]
+   ]
+  },
+  {
+   "id": "shoah",
+   "c": "M1-T1-C4",
+   "t": "La Shoah",
+   "ev": [
+    [
+     1933,
+     3,
+     22,
+     "Ouverture du camp de Dachau"
+    ],
+    [
+     1933,
+     4,
+     1,
+     "Boycott des commerces juifs"
+    ],
+    [
+     1935,
+     9,
+     15,
+     "Lois de Nuremberg"
+    ],
+    [
+     1938,
+     11,
+     9,
+     "Nuit de cristal"
+    ],
+    [
+     1940,
+     10,
+     3,
+     "Premier statut des Juifs (Vichy)"
+    ],
+    [
+     1940,
+     11,
+     15,
+     "Fermeture du ghetto de Varsovie"
+    ],
+    [
+     1941,
+     6,
+     0,
+     "Massacres par les Einsatzgruppen"
+    ],
+    [
+     1941,
+     12,
+     8,
+     "Premiers gazages à Chelmno"
+    ],
+    [
+     1942,
+     1,
+     20,
+     "Conférence de Wannsee"
+    ],
+    [
+     1942,
+     6,
+     7,
+     "Port de l'étoile jaune en zone occupée"
+    ],
+    [
+     1942,
+     7,
+     16,
+     "Rafle du Vél' d'Hiv"
+    ],
+    [
+     1943,
+     4,
+     19,
+     "Insurrection du ghetto de Varsovie"
+    ],
+    [
+     1945,
+     1,
+     27,
+     "Libération d'Auschwitz"
+    ],
+    [
+     1945,
+     11,
+     20,
+     "Ouverture du procès de Nuremberg"
+    ],
+    [
+     1948,
+     12,
+     9,
+     "Convention de l'ONU sur le génocide"
+    ],
+    [
+     1961,
+     4,
+     11,
+     "Ouverture du procès Eichmann"
+    ]
+   ]
+  },
+  {
+   "id": "2gm",
+   "c": "M1-T1-C4",
+   "t": "La Seconde Guerre mondiale en Europe",
+   "ev": [
+    [
+     1939,
+     9,
+     1,
+     "Invasion de la Pologne"
+    ],
+    [
+     1940,
+     5,
+     10,
+     "Offensive allemande à l'Ouest"
+    ],
+    [
+     1940,
+     6,
+     18,
+     "Appel du 18 juin"
+    ],
+    [
+     1940,
+     6,
+     22,
+     "Armistice : défaite de la France"
+    ],
+    [
+     1940,
+     7,
+     10,
+     "Début de la bataille d'Angleterre"
+    ],
+    [
+     1941,
+     3,
+     11,
+     "Loi prêt-bail"
+    ],
+    [
+     1941,
+     6,
+     22,
+     "Opération Barbarossa"
+    ],
+    [
+     1941,
+     8,
+     14,
+     "Charte de l'Atlantique"
+    ],
+    [
+     1942,
+     10,
+     23,
+     "Bataille d'El-Alamein"
+    ],
+    [
+     1942,
+     11,
+     8,
+     "Débarquement allié en Afrique du Nord"
+    ],
+    [
+     1943,
+     2,
+     2,
+     "Capitulation allemande à Stalingrad"
+    ],
+    [
+     1943,
+     7,
+     10,
+     "Débarquement en Sicile"
+    ],
+    [
+     1944,
+     6,
+     6,
+     "Débarquement en Normandie"
+    ],
+    [
+     1944,
+     8,
+     25,
+     "Libération de Paris"
+    ],
+    [
+     1944,
+     12,
+     16,
+     "Bataille des Ardennes"
+    ],
+    [
+     1945,
+     5,
+     8,
+     "Capitulation de l'Allemagne"
+    ]
+   ]
+  },
+  {
+   "id": "pacifique",
+   "c": "M1-T1-C4",
+   "t": "La guerre en Asie et dans le Pacifique",
+   "ev": [
+    [
+     1931,
+     9,
+     18,
+     "Le Japon envahit la Mandchourie"
+    ],
+    [
+     1937,
+     7,
+     7,
+     "Incident du pont Marco-Polo"
+    ],
+    [
+     1937,
+     12,
+     13,
+     "Massacre de Nankin"
+    ],
+    [
+     1940,
+     9,
+     22,
+     "Le Japon occupe le nord de l'Indochine"
+    ],
+    [
+     1940,
+     9,
+     27,
+     "Pacte tripartite"
+    ],
+    [
+     1941,
+     12,
+     7,
+     "Attaque de Pearl Harbor"
+    ],
+    [
+     1942,
+     2,
+     15,
+     "Chute de Singapour"
+    ],
+    [
+     1942,
+     4,
+     9,
+     "Capitulation de Bataan"
+    ],
+    [
+     1942,
+     5,
+     8,
+     "Bataille de la mer de Corail"
+    ],
+    [
+     1942,
+     6,
+     4,
+     "Bataille de Midway"
+    ],
+    [
+     1942,
+     8,
+     7,
+     "Débarquement à Guadalcanal"
+    ],
+    [
+     1944,
+     10,
+     23,
+     "Bataille du golfe de Leyte"
+    ],
+    [
+     1945,
+     2,
+     19,
+     "Bataille d'Iwo Jima"
+    ],
+    [
+     1945,
+     4,
+     1,
+     "Bataille d'Okinawa"
+    ],
+    [
+     1945,
+     8,
+     6,
+     "Bombardement atomique d'Hiroshima"
+    ],
+    [
+     1945,
+     8,
+     8,
+     "L'URSS déclare la guerre au Japon"
+    ],
+    [
+     1945,
+     8,
+     9,
+     "Bombardement atomique de Nagasaki"
+    ],
+    [
+     1945,
+     9,
+     2,
+     "Capitulation du Japon"
+    ]
+   ]
+  },
+  {
+   "id": "paix45",
+   "c": "M1-T1-C4",
+   "t": "Construire la paix et le nouvel ordre mondial",
+   "ev": [
+    [
+     1941,
+     8,
+     14,
+     "Charte de l'Atlantique"
+    ],
+    [
+     1943,
+     11,
+     9,
+     "Création de l'UNRRA"
+    ],
+    [
+     1943,
+     11,
+     28,
+     "Conférence de Téhéran"
+    ],
+    [
+     1944,
+     7,
+     0,
+     "Conférence de Bretton Woods"
+    ],
+    [
+     1944,
+     8,
+     21,
+     "Conférence de Dumbarton Oaks"
+    ],
+    [
+     1944,
+     9,
+     0,
+     "Plan Morgenthau"
+    ],
+    [
+     1945,
+     2,
+     0,
+     "Conférence de Yalta"
+    ],
+    [
+     1945,
+     5,
+     8,
+     "Massacres de Sétif et Guelma"
+    ],
+    [
+     1945,
+     6,
+     26,
+     "Charte de San Francisco : naissance de l'ONU"
+    ],
+    [
+     1945,
+     7,
+     0,
+     "Conférence de Potsdam"
+    ],
+    [
+     1945,
+     11,
+     20,
+     "Ouverture du procès de Nuremberg"
+    ],
+    [
+     1946,
+     3,
+     5,
+     "Discours de Fulton sur le « rideau de fer »"
+    ],
+    [
+     1946,
+     5,
+     3,
+     "Ouverture du procès de Tokyo"
+    ],
+    [
+     1947,
+     2,
+     10,
+     "Traités de Paris"
+    ],
+    [
+     1947,
+     10,
+     30,
+     "Signature du GATT"
+    ],
+    [
+     1948,
+     12,
+     10,
+     "Déclaration universelle des droits de l'homme"
+    ]
+   ]
+  },
+  {
+   "id": "gf1",
+   "c": "M1-T1-C5",
+   "t": "La guerre froide s'installe (1946-1962)",
+   "ev": [
+    [
+     1946,
+     3,
+     5,
+     "Discours de Fulton sur le « rideau de fer »"
+    ],
+    [
+     1947,
+     3,
+     12,
+     "Doctrine Truman"
+    ],
+    [
+     1947,
+     6,
+     5,
+     "Annonce du plan Marshall"
+    ],
+    [
+     1947,
+     9,
+     0,
+     "Doctrine Jdanov et création du Kominform"
+    ],
+    [
+     1948,
+     2,
+     25,
+     "Coup de Prague"
+    ],
+    [
+     1948,
+     6,
+     24,
+     "Début du blocus de Berlin"
+    ],
+    [
+     1949,
+     4,
+     4,
+     "Création de l'OTAN"
+    ],
+    [
+     1949,
+     8,
+     29,
+     "Première bombe atomique soviétique"
+    ],
+    [
+     1949,
+     10,
+     1,
+     "Mao proclame la République populaire de Chine"
+    ],
+    [
+     1950,
+     6,
+     25,
+     "Début de la guerre de Corée"
+    ],
+    [
+     1953,
+     3,
+     5,
+     "Mort de Staline"
+    ],
+    [
+     1953,
+     7,
+     27,
+     "Armistice de Panmunjom"
+    ],
+    [
+     1955,
+     5,
+     14,
+     "Création du pacte de Varsovie"
+    ],
+    [
+     1956,
+     2,
+     25,
+     "Rapport Khrouchtchev"
+    ],
+    [
+     1956,
+     10,
+     23,
+     "Insurrection de Budapest"
+    ],
+    [
+     1956,
+     10,
+     29,
+     "Début de la crise de Suez"
+    ],
+    [
+     1957,
+     10,
+     4,
+     "Lancement de Spoutnik"
+    ],
+    [
+     1961,
+     8,
+     13,
+     "Construction du mur de Berlin"
+    ],
+    [
+     1962,
+     10,
+     0,
+     "Crise des missiles de Cuba"
+    ]
+   ]
+  },
+  {
+   "id": "gf2",
+   "c": "M1-T1-C5",
+   "t": "De la détente à la fin de l'URSS (1963-1991)",
+   "ev": [
+    [
+     1963,
+     8,
+     30,
+     "Mise en service du « téléphone rouge »"
+    ],
+    [
+     1968,
+     7,
+     1,
+     "Traité de non-prolifération nucléaire"
+    ],
+    [
+     1968,
+     8,
+     21,
+     "Fin du printemps de Prague"
+    ],
+    [
+     1970,
+     8,
+     12,
+     "Traité de Moscou (Ostpolitik)"
+    ],
+    [
+     1972,
+     2,
+     0,
+     "Nixon à Pékin"
+    ],
+    [
+     1972,
+     5,
+     26,
+     "Accords SALT I"
+    ],
+    [
+     1975,
+     8,
+     1,
+     "Acte final d'Helsinki"
+    ],
+    [
+     1979,
+     12,
+     12,
+     "Double décision de l'OTAN (euromissiles)"
+    ],
+    [
+     1979,
+     12,
+     0,
+     "Invasion soviétique de l'Afghanistan"
+    ],
+    [
+     1980,
+     8,
+     31,
+     "Accords de Gdańsk : naissance de Solidarność"
+    ],
+    [
+     1981,
+     12,
+     13,
+     "État de guerre en Pologne"
+    ],
+    [
+     1983,
+     3,
+     23,
+     "Reagan annonce l'IDS"
+    ],
+    [
+     1985,
+     3,
+     11,
+     "Gorbatchev au pouvoir"
+    ],
+    [
+     1986,
+     4,
+     26,
+     "Catastrophe de Tchernobyl"
+    ],
+    [
+     1987,
+     12,
+     8,
+     "Traité FNI"
+    ],
+    [
+     1989,
+     11,
+     9,
+     "Chute du mur de Berlin"
+    ],
+    [
+     1990,
+     10,
+     3,
+     "Réunification de l'Allemagne"
+    ],
+    [
+     1991,
+     8,
+     19,
+     "Putsch de Moscou"
+    ],
+    [
+     1991,
+     12,
+     26,
+     "Disparition de l'URSS"
+    ]
+   ]
+  },
+  {
+   "id": "berlin",
+   "c": "M1-T1-C5",
+   "t": "Berlin, ville symbole de la guerre froide",
+   "ev": [
+    [
+     1945,
+     7,
+     0,
+     "Conférence de Potsdam"
+    ],
+    [
+     1948,
+     6,
+     24,
+     "Début du blocus de Berlin"
+    ],
+    [
+     1949,
+     5,
+     12,
+     "Fin du blocus de Berlin"
+    ],
+    [
+     1949,
+     5,
+     23,
+     "Naissance de la RFA"
+    ],
+    [
+     1949,
+     10,
+     7,
+     "Naissance de la RDA"
+    ],
+    [
+     1953,
+     6,
+     17,
+     "Insurrection ouvrière à Berlin-Est"
+    ],
+    [
+     1961,
+     8,
+     13,
+     "Construction du mur de Berlin"
+    ],
+    [
+     1961,
+     10,
+     27,
+     "Face-à-face des chars à Checkpoint Charlie"
+    ],
+    [
+     1963,
+     6,
+     26,
+     "Kennedy : « Ich bin ein Berliner »"
+    ],
+    [
+     1971,
+     9,
+     3,
+     "Accord quadripartite sur Berlin"
+    ],
+    [
+     1972,
+     12,
+     21,
+     "Traité fondamental RFA-RDA"
+    ],
+    [
+     1987,
+     6,
+     12,
+     "Reagan : « Tear down this wall »"
+    ],
+    [
+     1989,
+     11,
+     9,
+     "Chute du mur de Berlin"
+    ],
+    [
+     1990,
+     10,
+     3,
+     "Réunification de l'Allemagne"
+    ]
+   ]
+  },
+  {
+   "id": "chine",
+   "c": "M1-T1-C5",
+   "t": "La Chine : de l'empire à l'ouverture",
+   "ev": [
+    [
+     1911,
+     10,
+     10,
+     "Révolution chinoise : fin de l'empire"
+    ],
+    [
+     1921,
+     7,
+     0,
+     "Fondation du Parti communiste chinois"
+    ],
+    [
+     1934,
+     10,
+     0,
+     "Début de la Longue Marche"
+    ],
+    [
+     1937,
+     7,
+     7,
+     "Début de la guerre sino-japonaise"
+    ],
+    [
+     1949,
+     10,
+     1,
+     "Mao proclame la République populaire de Chine"
+    ],
+    [
+     1950,
+     10,
+     19,
+     "Les « volontaires » chinois entrent en Corée"
+    ],
+    [
+     1957,
+     0,
+     0,
+     "Campagne des Cent Fleurs"
+    ],
+    [
+     1958,
+     0,
+     0,
+     "Grand Bond en avant"
+    ],
+    [
+     1960,
+     7,
+     0,
+     "Rupture sino-soviétique : retrait des conseillers soviétiques"
+    ],
+    [
+     1964,
+     10,
+     16,
+     "Première bombe atomique chinoise"
+    ],
+    [
+     1966,
+     5,
+     16,
+     "Début de la Révolution culturelle"
+    ],
+    [
+     1969,
+     3,
+     0,
+     "Affrontements sur l'Oussouri"
+    ],
+    [
+     1971,
+     10,
+     25,
+     "La Chine populaire entre à l'ONU"
+    ],
+    [
+     1972,
+     2,
+     0,
+     "Nixon à Pékin"
+    ],
+    [
+     1976,
+     9,
+     9,
+     "Mort de Mao"
+    ],
+    [
+     1978,
+     12,
+     0,
+     "Deng Xiaoping lance les réformes"
+    ],
+    [
+     1989,
+     6,
+     4,
+     "Répression de Tian'anmen"
+    ]
+   ]
+  },
+  {
+   "id": "europe",
+   "c": "M1-T1-C5",
+   "t": "La construction européenne",
+   "ev": [
+    [
+     1948,
+     4,
+     16,
+     "Création de l'OECE"
+    ],
+    [
+     1949,
+     5,
+     5,
+     "Création du Conseil de l'Europe"
+    ],
+    [
+     1950,
+     5,
+     9,
+     "Déclaration Schuman"
+    ],
+    [
+     1950,
+     10,
+     24,
+     "Plan Pleven (projet de CED)"
+    ],
+    [
+     1951,
+     4,
+     18,
+     "Traité de Paris : la CECA"
+    ],
+    [
+     1954,
+     8,
+     30,
+     "Échec de la CED"
+    ],
+    [
+     1955,
+     6,
+     0,
+     "Conférence de Messine"
+    ],
+    [
+     1957,
+     3,
+     25,
+     "Traités de Rome : la CEE"
+    ],
+    [
+     1963,
+     1,
+     14,
+     "De Gaulle refuse l'entrée du Royaume-Uni"
+    ],
+    [
+     1963,
+     1,
+     22,
+     "Traité de l'Élysée"
+    ],
+    [
+     1965,
+     7,
+     0,
+     "Crise de la chaise vide"
+    ],
+    [
+     1966,
+     1,
+     0,
+     "Compromis de Luxembourg"
+    ],
+    [
+     1973,
+     1,
+     1,
+     "Premier élargissement (Royaume-Uni, Irlande, Danemark)"
+    ],
+    [
+     1979,
+     3,
+     13,
+     "Création du Système monétaire européen"
+    ],
+    [
+     1979,
+     6,
+     0,
+     "Première élection du Parlement européen au suffrage universel"
+    ],
+    [
+     1981,
+     1,
+     1,
+     "Entrée de la Grèce"
+    ],
+    [
+     1985,
+     6,
+     14,
+     "Accords de Schengen"
+    ],
+    [
+     1986,
+     1,
+     1,
+     "Entrée de l'Espagne et du Portugal"
+    ],
+    [
+     1986,
+     2,
+     0,
+     "Acte unique européen"
+    ],
+    [
+     1992,
+     2,
+     7,
+     "Traité de Maastricht"
+    ]
+   ]
+  },
+  {
+   "id": "israel",
+   "c": "M1-T1-C5",
+   "t": "Le conflit israélo-arabe",
+   "ev": [
+    [
+     1917,
+     11,
+     2,
+     "Déclaration Balfour"
+    ],
+    [
+     1947,
+     11,
+     29,
+     "Plan de partage de la Palestine (résolution 181)"
+    ],
+    [
+     1948,
+     5,
+     14,
+     "Proclamation de l'État d'Israël"
+    ],
+    [
+     1949,
+     0,
+     0,
+     "Armistices de la première guerre israélo-arabe"
+    ],
+    [
+     1956,
+     10,
+     29,
+     "Début de la crise de Suez"
+    ],
+    [
+     1964,
+     5,
+     28,
+     "Création de l'OLP"
+    ],
+    [
+     1967,
+     6,
+     5,
+     "Guerre des Six-Jours"
+    ],
+    [
+     1967,
+     11,
+     22,
+     "Résolution 242 de l'ONU"
+    ],
+    [
+     1970,
+     9,
+     0,
+     "Septembre noir en Jordanie"
+    ],
+    [
+     1972,
+     9,
+     5,
+     "Prise d'otages des Jeux de Munich"
+    ],
+    [
+     1973,
+     10,
+     6,
+     "Guerre du Kippour"
+    ],
+    [
+     1974,
+     11,
+     13,
+     "Arafat à la tribune de l'ONU"
+    ],
+    [
+     1977,
+     11,
+     19,
+     "Sadate à Jérusalem"
+    ],
+    [
+     1978,
+     9,
+     17,
+     "Accords de Camp David"
+    ],
+    [
+     1979,
+     3,
+     26,
+     "Traité de paix israélo-égyptien"
+    ],
+    [
+     1982,
+     6,
+     0,
+     "Intervention israélienne au Liban"
+    ],
+    [
+     1982,
+     9,
+     16,
+     "Massacres de Sabra et Chatila"
+    ],
+    [
+     1987,
+     12,
+     0,
+     "Début de la première intifada"
+    ],
+    [
+     1993,
+     9,
+     13,
+     "Accords d'Oslo entre Israël et l'OLP"
+    ]
+   ]
+  },
+  {
+   "id": "petrole",
+   "c": "M1-T1-C5",
+   "t": "Pétrole et crises au Moyen-Orient",
+   "ev": [
+    [
+     1951,
+     0,
+     0,
+     "Mossadegh nationalise le pétrole iranien"
+    ],
+    [
+     1953,
+     8,
+     0,
+     "Renversement de Mossadegh"
+    ],
+    [
+     1956,
+     7,
+     26,
+     "Nasser nationalise le canal de Suez"
+    ],
+    [
+     1960,
+     9,
+     14,
+     "Création de l'OPEP"
+    ],
+    [
+     1973,
+     10,
+     0,
+     "Premier choc pétrolier"
+    ],
+    [
+     1975,
+     4,
+     13,
+     "Début de la guerre civile libanaise"
+    ],
+    [
+     1979,
+     2,
+     1,
+     "Révolution iranienne : retour de Khomeiny"
+    ],
+    [
+     1979,
+     0,
+     0,
+     "Second choc pétrolier"
+    ],
+    [
+     1979,
+     11,
+     4,
+     "Prise d'otages à l'ambassade américaine de Téhéran"
+    ],
+    [
+     1980,
+     9,
+     22,
+     "Début de la guerre Iran-Irak"
+    ],
+    [
+     1986,
+     0,
+     0,
+     "Contre-choc pétrolier"
+    ],
+    [
+     1988,
+     8,
+     20,
+     "Cessez-le-feu entre l'Iran et l'Irak"
+    ],
+    [
+     1990,
+     8,
+     2,
+     "Invasion du Koweït par l'Irak"
+    ],
+    [
+     1991,
+     1,
+     17,
+     "Opération « Tempête du désert »"
+    ]
+   ]
+  },
+  {
+   "id": "deco-asie",
+   "c": "M1-T1-C6",
+   "t": "La décolonisation en Asie",
+   "ev": [
+    [
+     1942,
+     8,
+     8,
+     "Gandhi lance le mouvement « Quit India »"
+    ],
+    [
+     1945,
+     8,
+     17,
+     "Soekarno proclame l'indépendance de l'Indonésie"
+    ],
+    [
+     1945,
+     9,
+     2,
+     "Hô Chi Minh proclame l'indépendance du Vietnam"
+    ],
+    [
+     1946,
+     7,
+     4,
+     "Indépendance des Philippines"
+    ],
+    [
+     1947,
+     8,
+     15,
+     "Indépendance et partition de l'Inde et du Pakistan"
+    ],
+    [
+     1947,
+     10,
+     0,
+     "Première guerre indo-pakistanaise au Cachemire"
+    ],
+    [
+     1948,
+     1,
+     4,
+     "Indépendance de la Birmanie"
+    ],
+    [
+     1948,
+     1,
+     30,
+     "Assassinat de Gandhi"
+    ],
+    [
+     1948,
+     2,
+     4,
+     "Indépendance de Ceylan"
+    ],
+    [
+     1949,
+     12,
+     27,
+     "Les Pays-Bas reconnaissent l'indépendance de l'Indonésie"
+    ],
+    [
+     1953,
+     11,
+     9,
+     "Indépendance du Cambodge"
+    ],
+    [
+     1954,
+     5,
+     7,
+     "Défaite française à Diên Biên Phu"
+    ],
+    [
+     1954,
+     7,
+     21,
+     "Accords de Genève"
+    ],
+    [
+     1955,
+     4,
+     0,
+     "Conférence de Bandung"
+    ],
+    [
+     1957,
+     8,
+     31,
+     "Indépendance de la Malaisie"
+    ],
+    [
+     1971,
+     0,
+     0,
+     "Indépendance du Bangladesh"
+    ],
+    [
+     1997,
+     7,
+     1,
+     "Rétrocession de Hong Kong à la Chine"
+    ]
+   ]
+  },
+  {
+   "id": "vietnam",
+   "c": "M1-T1-C6",
+   "t": "Les guerres d'Indochine et du Vietnam",
+   "ev": [
+    [
+     1945,
+     9,
+     2,
+     "Hô Chi Minh proclame l'indépendance du Vietnam"
+    ],
+    [
+     1946,
+     3,
+     6,
+     "Accords Hô-Sainteny"
+    ],
+    [
+     1946,
+     11,
+     23,
+     "Bombardement de Haiphong"
+    ],
+    [
+     1954,
+     5,
+     7,
+     "Défaite française à Diên Biên Phu"
+    ],
+    [
+     1954,
+     7,
+     21,
+     "Accords de Genève"
+    ],
+    [
+     1960,
+     12,
+     20,
+     "Création du FNL (Viet Cong)"
+    ],
+    [
+     1964,
+     8,
+     0,
+     "Incident du golfe du Tonkin"
+    ],
+    [
+     1965,
+     3,
+     2,
+     "Début des bombardements américains sur le Nord-Vietnam"
+    ],
+    [
+     1965,
+     3,
+     8,
+     "Débarquement des marines à Da Nang"
+    ],
+    [
+     1968,
+     1,
+     30,
+     "Offensive du Têt"
+    ],
+    [
+     1968,
+     3,
+     16,
+     "Massacre de My Lai"
+    ],
+    [
+     1969,
+     7,
+     25,
+     "Doctrine Nixon : la « vietnamisation »"
+    ],
+    [
+     1970,
+     4,
+     30,
+     "Intervention américaine au Cambodge"
+    ],
+    [
+     1973,
+     1,
+     27,
+     "Accords de Paris"
+    ],
+    [
+     1975,
+     4,
+     17,
+     "Les Khmers rouges prennent Phnom Penh"
+    ],
+    [
+     1975,
+     4,
+     30,
+     "Chute de Saïgon"
+    ]
+   ]
+  },
+  {
+   "id": "deco-afrique",
+   "c": "M1-T1-C6",
+   "t": "La décolonisation en Afrique",
+   "ev": [
+    [
+     1944,
+     1,
+     30,
+     "Conférence de Brazzaville"
+    ],
+    [
+     1947,
+     3,
+     29,
+     "Insurrection de Madagascar"
+    ],
+    [
+     1951,
+     12,
+     24,
+     "Indépendance de la Libye"
+    ],
+    [
+     1952,
+     10,
+     20,
+     "Révolte des Mau-Mau : état d'urgence au Kenya"
+    ],
+    [
+     1956,
+     3,
+     0,
+     "Indépendance du Maroc et de la Tunisie"
+    ],
+    [
+     1956,
+     6,
+     23,
+     "Loi-cadre Defferre"
+    ],
+    [
+     1957,
+     3,
+     6,
+     "Indépendance du Ghana"
+    ],
+    [
+     1958,
+     9,
+     28,
+     "Référendum sur la Communauté française"
+    ],
+    [
+     1958,
+     10,
+     2,
+     "Indépendance de la Guinée"
+    ],
+    [
+     1960,
+     0,
+     0,
+     "« Année de l'Afrique » : 17 indépendances"
+    ],
+    [
+     1960,
+     6,
+     30,
+     "Indépendance du Congo belge"
+    ],
+    [
+     1961,
+     1,
+     17,
+     "Assassinat de Lumumba"
+    ],
+    [
+     1962,
+     7,
+     5,
+     "Indépendance de l'Algérie"
+    ],
+    [
+     1963,
+     5,
+     25,
+     "Création de l'OUA"
+    ],
+    [
+     1967,
+     7,
+     6,
+     "Début de la guerre du Biafra"
+    ],
+    [
+     1974,
+     4,
+     25,
+     "Révolution des Œillets au Portugal"
+    ],
+    [
+     1975,
+     0,
+     0,
+     "Indépendance de l'Angola et du Mozambique"
+    ],
+    [
+     1980,
+     4,
+     18,
+     "Indépendance du Zimbabwe"
+    ],
+    [
+     1990,
+     2,
+     11,
+     "Libération de Nelson Mandela"
+    ],
+    [
+     1990,
+     3,
+     21,
+     "Indépendance de la Namibie"
+    ]
+   ]
+  },
+  {
+   "id": "algerie",
+   "c": "M1-T1-C6",
+   "t": "La guerre d'Algérie",
+   "ev": [
+    [
+     1945,
+     5,
+     8,
+     "Massacres de Sétif et Guelma"
+    ],
+    [
+     1954,
+     11,
+     1,
+     "« Toussaint rouge » : début de la guerre d'Algérie"
+    ],
+    [
+     1955,
+     8,
+     20,
+     "Massacres du Constantinois"
+    ],
+    [
+     1956,
+     3,
+     12,
+     "Vote des pouvoirs spéciaux"
+    ],
+    [
+     1956,
+     10,
+     22,
+     "Détournement de l'avion de Ben Bella"
+    ],
+    [
+     1957,
+     1,
+     0,
+     "Début de la bataille d'Alger"
+    ],
+    [
+     1958,
+     2,
+     8,
+     "Bombardement de Sakiet Sidi Youssef"
+    ],
+    [
+     1958,
+     5,
+     13,
+     "Crise du 13 mai à Alger"
+    ],
+    [
+     1958,
+     9,
+     19,
+     "Création du GPRA"
+    ],
+    [
+     1959,
+     9,
+     16,
+     "De Gaulle propose l'autodétermination"
+    ],
+    [
+     1960,
+     1,
+     24,
+     "Semaine des barricades à Alger"
+    ],
+    [
+     1961,
+     1,
+     8,
+     "Référendum sur l'autodétermination"
+    ],
+    [
+     1961,
+     2,
+     0,
+     "Création de l'OAS"
+    ],
+    [
+     1961,
+     4,
+     21,
+     "Putsch des généraux"
+    ],
+    [
+     1961,
+     10,
+     17,
+     "Massacre du 17 octobre à Paris"
+    ],
+    [
+     1962,
+     3,
+     18,
+     "Accords d'Évian"
+    ],
+    [
+     1962,
+     7,
+     5,
+     "Indépendance de l'Algérie"
+    ]
+   ]
+  },
+  {
+   "id": "tiers",
+   "c": "M1-T1-C6",
+   "t": "Le Tiers-monde et le non-alignement",
+   "ev": [
+    [
+     1952,
+     8,
+     14,
+     "Alfred Sauvy invente l'expression « Tiers-monde »"
+    ],
+    [
+     1955,
+     4,
+     0,
+     "Conférence de Bandung"
+    ],
+    [
+     1956,
+     7,
+     26,
+     "Nasser nationalise le canal de Suez"
+    ],
+    [
+     1960,
+     9,
+     14,
+     "Création de l'OPEP"
+    ],
+    [
+     1960,
+     12,
+     14,
+     "Résolution 1514 de l'ONU sur la décolonisation"
+    ],
+    [
+     1961,
+     9,
+     0,
+     "Conférence de Belgrade : naissance du mouvement des non-alignés"
+    ],
+    [
+     1963,
+     5,
+     25,
+     "Création de l'OUA"
+    ],
+    [
+     1964,
+     6,
+     15,
+     "Création du Groupe des 77"
+    ],
+    [
+     1966,
+     1,
+     0,
+     "Conférence tricontinentale de La Havane"
+    ],
+    [
+     1973,
+     9,
+     0,
+     "Sommet des non-alignés à Alger"
+    ],
+    [
+     1973,
+     10,
+     0,
+     "Premier choc pétrolier"
+    ],
+    [
+     1974,
+     5,
+     1,
+     "Appel à un nouvel ordre économique international"
+    ],
+    [
+     1975,
+     2,
+     28,
+     "Première convention de Lomé"
+    ],
+    [
+     1979,
+     9,
+     0,
+     "Sommet des non-alignés à La Havane"
+    ],
+    [
+     1980,
+     0,
+     0,
+     "Rapport Brandt sur les relations Nord-Sud"
+    ],
+    [
+     1990,
+     6,
+     20,
+     "Discours de La Baule"
+    ]
+   ]
+  }
+ ]
 }

@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Quiz — {{TITRE}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Stardos+Stencil:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+main{padding-block:22px 56px}
+html.hgg-exo{--exo-w:960px}
+:root{--l1:#1E7A4C;--l2:#C27C0E;--l3:#B3372C}
+/* catalogue */
+.chs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin-bottom:8px;scrollbar-width:none}
+.chs button{flex:none;font:600 14px Inter,system-ui,sans-serif;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chs button[aria-pressed=true]{background:#5B2A86;border-color:#5B2A86;color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 18px;font-size:13.5px;color:var(--sub)}
+.lv{display:inline-flex;align-items:center;gap:5px;font:700 12px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.5px;color:#fff;background:var(--lc);padding:4px 9px;border-radius:999px;white-space:nowrap}
+.lv i{font-style:normal;letter-spacing:0}
+.part{position:relative;border-radius:18px;background:var(--card);border:1px solid var(--line);margin-bottom:16px;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.05)}
+.part-h{display:flex;align-items:center;gap:14px;padding:16px 20px;color:#fff;background:linear-gradient(110deg,#3B1A5A,#5B2A86 60%,#8A55B8)}
+.part-h .rom{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;border:1.5px solid rgba(255,255,255,.5);font:700 20px "Stardos Stencil",Georgia,serif}
+.part-h h2{margin:0;color:#fff;font:700 clamp(17px,2vw,21px)/1.25 "Source Serif 4",Georgia,serif}
+.part-h small{display:block;font-size:12.5px;opacity:.8;margin-top:2px}
+.series{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:16px}
+@media(max-width:760px){.series{grid-template-columns:minmax(0,1fr)}}
+.serie{border-radius:14px;padding:12px;background:color-mix(in srgb,var(--lc) 8%,var(--card));border:1.5px solid color-mix(in srgb,var(--lc) 35%,transparent)}
+.serie .sh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.serie .sh>span:last-child{font-size:12.5px;color:var(--sub)}
+.qz{display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;padding:11px 12px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,system-ui,sans-serif;cursor:pointer;text-align:left;transition:transform .12s,border-color .12s}
+.qz:hover{transform:translateY(-1px);border-color:var(--lc)}
+.qz .ic{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--lc);color:#fff;font:700 15px "Stardos Stencil",Georgia,serif}
+.qz .nm{flex:1;min-width:0}
+.qz .nm small{display:block;font:500 12.5px Inter,system-ui,sans-serif;color:var(--sub)}
+.qz .sc{flex:none;font:700 13px Inter,system-ui,sans-serif;color:var(--lc)}
+.qz.done .ic::after{content:'✓';position:absolute}
+.qz.done .ic{position:relative;color:transparent}
+.qz.done .ic::after{color:#fff}
+.resume{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px;padding:14px 18px;border-radius:14px;background:#1C1C1A;color:#fff}
+.resume b{flex:1;min-width:200px;font-weight:600}
+.resume button{font:700 14px Inter,system-ui,sans-serif;padding:9px 14px;border-radius:999px;border:0;cursor:pointer}
+/* jeu */
+.qtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 10px}
+.qtop .nm{font-weight:600;font-size:14px;color:var(--sub);flex:1;min-width:160px}
+.qtop .pts{font:700 15px Inter,system-ui,sans-serif}
+.qtop .combo{font:700 13px Inter,system-ui,sans-serif;color:#C27C0E}
+.pbar{height:7px;border-radius:4px;background:var(--empty,#e8e6df);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--lc);transition:width .25s}
+.qcard{margin:16px auto 0;max-width:880px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:clamp(22px,4.5vw,44px);box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.qcard .ty{display:inline-block;font:700 12px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.5px;color:#fff;background:var(--lc);padding:3px 9px;border-radius:999px}
+.qcard .ctx{display:block;margin-top:10px;font-size:13.5px;color:var(--sub)}
+.qcard .q{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(21px,2.8vw,29px);line-height:1.35;margin:12px 0 18px}
+.qcard .q .k{font-weight:700}
+.qcard .q .hole{display:inline-block;min-width:4.5em;border-bottom:3px solid var(--lc);color:var(--lc);text-align:center;font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:620px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;font:500 16px/1.4 Inter,system-ui,sans-serif;padding:13px 14px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.opt kbd{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--empty,#eee);font:700 12px Inter,system-ui,sans-serif;color:var(--sub)}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt.ok{border-color:#1E7A4C;background:color-mix(in srgb,#1E7A4C 13%,var(--card))}
+.opt.ko{border-color:#C62828;background:color-mix(in srgb,#C62828 11%,var(--card))}
+.opt:disabled{cursor:default}
+.fb{margin-top:16px;padding:14px 16px;border-radius:12px;font-size:15px;line-height:1.5;background:color-mix(in srgb,var(--fc) 9%,var(--card));border-left:4px solid var(--fc)}
+.fb b.t{display:block;color:var(--fc);margin-bottom:4px}
+.fb mark{background:color-mix(in srgb,#F2C94C 55%,transparent);color:inherit;padding:0 2px;border-radius:3px}
+.fb .lk{display:inline-block;margin-top:6px;font-weight:600;font-size:14px}
+.next{display:flex;justify-content:flex-end;margin-top:14px}
+.btn.big{font-size:16px;padding:12px 20px}
+.end{text-align:center}
+.end .medal{font-size:64px;line-height:1}
+.end .score{font:700 clamp(46px,8vw,72px)/1 "Source Serif 4",Georgia,serif;margin:8px 0 2px}
+.end .sub{color:var(--sub);margin:0 0 16px}
+.end .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.errs{text-align:left;margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+.errs h3{font-size:17px;margin:0 0 8px}
+.errs li{margin:0 0 10px;font-size:14.5px;line-height:1.45}
+.errs li small{color:var(--sub)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html">L'HGG <span>en un peu plus de 2 min</span></a>
+  </div>
+</header>
+
+<div class="lhead"><div class="wrap">
+  <h1>Quiz</h1>
+  <p>Des quiz de 50 questions pour chaque grande partie du cours, tirés des puces des fiches. Chaque quiz existe en trois niveaux : les pièges sont de plus en plus proches de la bonne réponse.</p>
+</div></div>
+
+<main class="wrap">
+  <section id="cat">
+    <div id="res"></div>
+    <div class="chs" id="chs" role="group" aria-label="Chapitre"></div>
+    <div class="legend"><span class="lv" style="--lc:var(--l1)"><i>★</i> Niveau 1</span> découverte : pièges d'autres chapitres, dates éloignées
+      <span class="lv" style="--lc:var(--l2)"><i>★★</i> Niveau 2</span> maîtrise : pièges du même chapitre
+      <span class="lv" style="--lc:var(--l3)"><i>★★★</i> Niveau 3</span> expert : pièges de la même partie, dates à 1 ou 2 ans près</div>
+    <div id="parts"></div>
+  </section>
+  <section id="play" hidden></section>
+</main>
+
+<script id="data" type="application/json">{{DATA}}</script>
+<script>
+{
+  const DATA = JSON.parse(document.getElementById('data').textContent);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  const hash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+  const rng = (seed) => { let a = hash(seed); return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+  const shuf = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const ROM = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+  const LV = [null, { c: 'var(--l1)', s: '★', n: 'Niveau 1', x: 1 }, { c: 'var(--l2)', s: '★★', n: 'Niveau 2', x: 1.5 }, { c: 'var(--l3)', s: '★★★', n: 'Niveau 3', x: 2 }];
+  const NQ = 50, KIND = { d: 'Quelle date ?', p: 'Qui ?', l: 'Où ?', c: 'Quel chiffre ?', t: 'Quelle notion ?' };
+  const MARK = /⟦(\w)\|([^⟧]*)⟧/g;
+  const plain = (li) => li.replace(MARK, '$2');
+  const rich = (li) => esc(li).replace(/⟦(\w)\|([^⟧]*)⟧/g, '<span class="k">$2</span>');
+
+  // ---------- banque de valeurs (pour les pièges) ----------
+  const VALS = { d: [], p: [], l: [], c: [], t: [] }, TITLES = [], FLR = [], LIS = [];
+  DATA.quiz.forEach((C, ci) => C.parts.forEach((P, pi) => P.e.forEach((E) => {
+    TITLES.push({ v: E.t, ci, pi });
+    E.l.forEach((li) => { LIS.push({ v: plain(li), ci, pi, a: E.a }); for (const m of li.matchAll(MARK)) if (VALS[m[1]] && m[2].length > 1) VALS[m[1]].push({ v: m[2], ci, pi }); });
+    E.fl.forEach(([q, r]) => FLR.push({ v: r, ci, pi }));
+  })));
+  for (const k in VALS) { const seen = new Set(); VALS[k] = VALS[k].filter((x) => { const n = norm(x.v); if (seen.has(n)) return false; seen.add(n); return true; }); }
+
+  // dates et chiffres : on décale les nombres, d'autant moins que le niveau est élevé
+  const SHIFT = [null, [9, 12, 15, 20, 25, 30], [3, 4, 5, 6, 8, 10], [1, 1, 2, 2, 3]];
+  const FAC = [null, [0.25, 0.4, 2.5, 4], [0.5, 0.6, 1.6, 2], [0.75, 0.8, 0.9, 1.15, 1.25, 1.4]];
+  function tweak(v, L, r) {
+    let changed = false;
+    const sh = SHIFT[L][Math.floor(r() * SHIFT[L].length)] * (r() < 0.5 ? -1 : 1), fc = FAC[L][Math.floor(r() * FAC[L].length)];
+    const out = v.replace(/\d+(?:[   ]\d{3})*(?:,\d+)?/g, (m, i, s) => {
+      const after = s.slice(i + m.length);
+      const n = parseFloat(m.replace(/[   ]/g, '').replace(',', '.'));
+      if (/^\d{4}$/.test(m) && n >= 1000 && n <= 2100) { changed = true; return String(n + sh); }
+      if (/^\s*(janv|févr|mars|avr|mai|juin|juil|août|sept|oct|nov|déc)/i.test(after) && n <= 31) return L === 3 && r() < 0.5 ? (changed = true, String(Math.max(1, Math.min(28, n + (r() < 0.5 ? -3 : 4))))) : m;
+      if (/e$|^e\b/.test(after.slice(0, 1))) return m;
+      const dec = (m.split(',')[1] || '').length;
+      let x = n * fc; if (/^\s*%/.test(after)) x = Math.min(x, 99);
+      x = dec ? x.toFixed(dec).replace('.', ',') : String(Math.max(1, Math.round(x)));
+      if (x === m) return m;
+      changed = true; return x.length > 3 && !dec ? x.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : x;
+    });
+    return changed ? out : null;
+  }
+  // pièges : niveau 1 = autres chapitres, 2 = même chapitre, 3 = même partie
+  // « acteurs » : une personne (Prénom Nom) ne doit pas avoir pour pièges des pays ou des organisations, et inversement
+  const human = (v) => /^(?:[A-ZÉÈ][\wéèëïöüçà'’.-]+\s+)(?:(?:de|von|van|del|da|ben|al|el|la|le)\s+)?[A-ZÉÈ][\wéèëïöüçà'’-]+/.test(v) && !/(Union|Nations|Organisation|Ligue|Parti|Front|Conseil|Communauté|République|Royaume|Empire|Banque|Fonds|Pacte|Traité|Mouvement|États|Etats|Armée|Accords?|Conférence|Groupe|Comité|Société|Compagnie|Nord|Sud|Est|Ouest)\b/.test(v);
+  function fromPool(pool, ans, ctx, L, r, avoid, kind) {
+    if (kind === 'p') { const h = human(ans); pool = pool.filter((x) => human(x.v) === h); }
+    const na = norm(ans), out = [], seen = new Set([na]);
+    const tiers = L === 1 ? [(x) => x.ci !== ctx.ci, () => true] : L === 2 ? [(x) => x.ci === ctx.ci && x.pi !== ctx.pi, (x) => x.ci === ctx.ci, () => true] : [(x) => x.ci === ctx.ci && x.pi === ctx.pi, (x) => x.ci === ctx.ci, () => true];
+    const len = ans.length;
+    for (const ok of tiers) {
+      const cand = shuf(pool.filter((x) => ok(x) && !seen.has(norm(x.v)) && !(avoid && avoid.includes(norm(x.v)))), r)
+        .sort((a, b) => Math.abs(Math.log((a.v.length + 4) / (len + 4))) - Math.abs(Math.log((b.v.length + 4) / (len + 4))));
+      for (const x of cand.slice(0, 12)) { if (out.length >= 3) break; if (r() < 0.75 || cand.length < 6) { out.push(x.v); seen.add(norm(x.v)); } }
+      for (const x of cand) { if (out.length >= 3) break; if (!seen.has(norm(x.v))) { out.push(x.v); seen.add(norm(x.v)); } }
+      if (out.length >= 3) break;
+    }
+    return out;
+  }
+  function distract(kind, ans, ctx, L, r, avoid) {
+    const out = [];
+    if (/\d/.test(ans) && (kind === 'd' || kind === 'c' || kind === 'f')) {
+      const seen = new Set([norm(ans)]);
+      for (let t = 0; t < 40 && out.length < 3; t++) { const v = tweak(ans, L, r); if (v && !seen.has(norm(v))) { seen.add(norm(v)); out.push(v); } }
+    }
+    if (out.length < 3) {
+      const pool = kind === 'f' ? FLR : kind === 'ti' ? TITLES : VALS[kind] || VALS.t;
+      out.push(...fromPool(pool, ans, ctx, L, r, [...(avoid || []), ...out.map(norm)], kind));
+      if (out.length < 3 && kind === 'p') out.push(...fromPool(VALS.p, ans, ctx, L, r, [...(avoid || []), ...out.map(norm)]).slice(0, 3 - out.length));
+    }
+    return out.slice(0, 3);
+  }
+
+  // ---------- fabrication des quiz ----------
+  // candidats d'une partie : chaque élément repéré d'une puce (texte à trous), chaque article (le retrouver à partir d'une puce), chaque flashcard
+  function cands(C, P, pi) {
+    const out = [];
+    P.e.forEach((E, ei) => {
+      E.l.forEach((li, j) => {
+        const ms = [...li.matchAll(MARK)];
+        ms.forEach((m, k) => {
+          const v = m[2], others = plain(li).replace(v, '');
+          if (v.length < 2 || norm(others).includes(norm(v)) || !KIND[m[1]]) return;
+          out.push({ pi, ty: 'b', ei, j, k, kind: m[1] });
+          if (m[1] !== 't') out.push({ pi, ty: 'v', ei, j, k, kind: m[1] });
+        });
+        if (plain(li).length > 25) { out.push({ pi, ty: 'i', ei, j }); out.push({ pi, ty: 'r', ei, j }); }
+      });
+      E.fl.forEach((x, j) => out.push({ pi, ty: 'f', ei, j }));
+    });
+    return out;
+  }
+  // nombre de quiz d'une partie : ~1 quiz par tranche de 60 questions possibles (au moins 1, au plus 4)
+  const META = DATA.quiz.map((C) => ({ parts: C.parts.map((P, pi) => { const n = cands(C, P, pi).length; return { n, k: Math.max(1, Math.min(4, Math.floor(n / 85))) }; }) }));
+  function build(ci, pi, qi, L) {
+    const C = DATA.quiz[ci], P = C.parts[pi], K = META[ci].parts[pi].k;
+    // les articles de la partie sont répartis entre ses K quiz (tranches qui se suivent)
+    const all = cands(C, P, pi), per = all.length / K;
+    let acc = 0; const owner = P.e.map((E, ei) => { const n = all.filter((x) => x.ei === ei).length; const q = Math.min(K - 1, Math.floor((acc + n / 2) / per)); acc += n; return q; });
+    let pool = all.filter((x) => owner[x.ei] === qi);
+    const r = rng(`${C.f}|${pi}|${qi}|${L}`);
+    // niveau 1 : plus de « retrouve l'article » ; niveau 3 : surtout des trous dans les puces
+    const w = (x) => (x.ty === 'i' || x.ty === 'r' ? [0, 0.55, 0.4, 0.3][L] : x.ty === 'v' ? [0, 0.8, 0.6, 0.45][L] : x.ty === 'f' ? 1.2 : x.kind === 'd' || x.kind === 'c' ? [0, 1.2, 1.4, 1.7][L] : 1.3);
+    pool = pool.map((x) => ({ x, s: -Math.log(1 - r()) / w(x) })).sort((a, b) => a.s - b.s).map((o) => o.x);
+    const perLi = {}, pick = [];
+    const over = [];
+    for (const x of pool) { if (pick.length >= NQ + 12) break; const key = x.ei + ':' + (x.ty === 'f' ? 'f' + x.j : x.j); if ((perLi[key] = (perLi[key] || 0) + 1) > 2) { over.push(x); continue; } pick.push(x); }
+    for (const x of over) { if (pick.length >= NQ + 12) break; pick.push(x); }
+    // pas assez dans la tranche ? on complète avec le reste de la partie
+    if (pick.length < NQ + 12) for (const x of shuf(all.filter((x) => owner[x.ei] !== qi), r)) { if (pick.length >= NQ + 12) break; pick.push(x); }
+    // partie trop courte : on complète avec les parties voisines du même chapitre
+    const near = C.parts.map((_, j) => j).filter((j) => j !== pi).sort((a, b) => Math.abs(a - pi) - Math.abs(b - pi));
+    for (const j of near) { if (pick.length >= NQ + 12) break; for (const x of shuf(cands(C, C.parts[j], j).filter((x) => x.ty !== 'v'), r).slice(0, NQ + 12 - pick.length)) pick.push(x); }
+    return pick.map((x) => {
+      const ctx = { ci, pi: x.pi }, E = C.parts[x.pi].e[x.ei], base = { a: E.a, at: E.t, f: C.f };
+      if (x.ty === 'b') {
+        const li = E.l[x.j], m = [...li.matchAll(MARK)][x.k], ans = m[2];
+        let k = -1;
+        const q = esc(li).replace(/⟦(\w)\|([^⟧]*)⟧/g, (_, c, v) => (++k === x.k ? '<span class="hole">?</span>' : `<span class="k">${v}</span>`));
+        const avoid = [...li.matchAll(MARK)].map((mm) => norm(mm[2]));
+        return { ...base, ty: KIND[x.kind], q, ctx: L < 3 ? `Article : ${E.t}` : '', ans, opts: shuf([ans, ...distract(x.kind, ans, ctx, L, r, avoid)], r), li, hit: x.k, key: `${E.a}#${x.j}#${x.k}` };
+      }
+      if (x.ty === 'v') {
+        const li = E.l[x.j], m = [...li.matchAll(MARK)][x.k], avoid = [...li.matchAll(MARK)].map((mm) => norm(mm[2]));
+        const fake = r() < 0.5 ? distract(x.kind, m[2], ctx, L, r, avoid)[0] : null;
+        let k = -1;
+        const q = esc(li).replace(/⟦(\w)\|([^⟧]*)⟧/g, (_, c, v) => (++k === x.k ? `<span class="k" style="text-decoration:underline">${fake ? esc(fake) : v}</span>` : `<span class="k">${v}</span>`));
+        return { ...base, ty: 'Vrai ou faux ?', q, ctx: L < 3 ? `Article : ${E.t}` : '', ans: fake ? 'Faux' : 'Vrai', opts: ['Vrai', 'Faux'], li, fake: fake ? `et non ${fake}` : '', key: `${E.a}#${x.j}#${x.k}v` };
+      }
+      if (x.ty === 'r') {
+        const li = E.l[x.j], v = plain(li);
+        const pool = LIS.filter((y) => y.a !== E.a);
+        return { ...base, ty: 'Quelle idée ?', q: `Quelle idée vient de l'article « ${esc(E.t)} » ?`, ctx: '', ans: v, opts: shuf([v, ...fromPool(pool, v, ctx, L, r, E.l.map((z) => norm(plain(z))))], r), li, key: `${E.a}#${x.j}r` };
+      }
+      if (x.ty === 'i') {
+        const li = E.l[x.j];
+        return { ...base, ty: 'Quel article ?', q: `De quel article du cours vient cette idée ?<br><span style="font-size:.82em;font-style:italic">« ${rich(li)} »</span>`, ctx: '', ans: E.t, opts: shuf([E.t, ...distract('ti', E.t, ctx, L, r)], r), li, key: `${E.a}#i` };
+      }
+      const [fq, fr] = E.fl[x.j];
+      return { ...base, ty: 'Par cœur', q: esc(fq), ctx: L < 3 ? `Article : ${E.t}` : '', ans: fr, opts: shuf([fr, ...distract('f', fr, ctx, L, r)], r), key: `${E.a}#f${x.j}` };
+    }).filter((q) => q.opts.length >= 3 || (q.opts.length === 2 && q.ans !== q.opts[0] + q.opts[1])).slice(0, NQ);
+  }
+
+  // ---------- catalogue ----------
+  const ST = () => load('hgg-quiz', {});
+  const idOf = (ci, pi, qi, L) => `${DATA.quiz[ci].f}|${pi}|${qi}|${L}`;
+  const nameOf = (ci, pi, qi, L) => { const C = DATA.quiz[ci], P = C.parts[pi], K = META[ci].parts[pi].k; return `Ch. ${C.n} · ${P.r || ROM[pi]}. ${P.t}${K > 1 ? ` · Quiz ${qi + 1}` : ''} · ${LV[L].n}`; };
+  let CH = load('hgg-quiz-ch', 0); if (!DATA.quiz[CH]) CH = 0;
+  const chs = document.getElementById('chs'), partsBox = document.getElementById('parts'), cat = document.getElementById('cat'), play = document.getElementById('play');
+  function drawCat() {
+    chs.innerHTML = DATA.quiz.map((C, ci) => `<button type="button" data-ch="${ci}" aria-pressed="${ci === CH}">${C.n}. ${esc(C.t)}</button>`).join('');
+    const S = ST(), C = DATA.quiz[CH];
+    partsBox.innerHTML = C.parts.map((P, pi) => {
+      const K = META[CH].parts[pi].k;
+      return `<div class="part"><div class="part-h"><span class="rom">${P.r || ROM[pi]}</span><div><h2>${esc(P.t)}</h2><small>${P.e.length} articles · ${K} quiz × 3 niveaux · ${NQ} questions chacun</small></div></div><div class="series">` +
+        [1, 2, 3].map((L) => `<div class="serie" style="--lc:${LV[L].c}"><div class="sh"><span class="lv" style="--lc:${LV[L].c}"><i>${LV[L].s}</i> ${LV[L].n}</span><span>${['', 'découverte', 'maîtrise', 'expert'][L]}</span></div>` +
+          Array.from({ length: K }, (_, qi) => { const s = S[idOf(CH, pi, qi, L)]; return `<button class="qz${s && s.best >= 40 ? ' done' : ''}" type="button" data-q="${pi},${qi},${L}"><span class="ic">${qi + 1}</span><span class="nm">Quiz ${qi + 1}<small>${s ? `${s.n} essai${s.n > 1 ? 's' : ''}` : 'jamais fait'}</small></span><span class="sc">${s ? `${s.best}/${s.of || NQ}` : ''}</span></button>`; }).join('') + '</div>').join('') + '</div></div>';
+    }).join('');
+    const R = load('hgg-quiz-cours', null), res = document.getElementById('res');
+    res.innerHTML = R && DATA.quiz[R.ci] ? `<div class="resume"><b>Quiz en cours : ${esc(nameOf(R.ci, R.pi, R.qi, R.L))} (question ${R.i + 1}/${R.of})</b><button type="button" id="rgo" style="background:#F2C94C;color:#1C1C1A">Reprendre</button><button type="button" id="rno" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)">Abandonner</button></div>` : '';
+  }
+  chs.addEventListener('click', (e) => { const b = e.target.closest('[data-ch]'); if (!b) return; CH = +b.dataset.ch; save('hgg-quiz-ch', CH); drawCat(); });
+  partsBox.addEventListener('click', (e) => { const b = e.target.closest('[data-q]'); if (!b) return; const [pi, qi, L] = b.dataset.q.split(',').map(Number); start(CH, pi, qi, L); });
+  document.getElementById('res').addEventListener('click', (e) => {
+    const R = load('hgg-quiz-cours', null);
+    if (e.target.id === 'rgo' && R) start(R.ci, R.pi, R.qi, R.L, R);
+    if (e.target.id === 'rno') { try { localStorage.removeItem('hgg-quiz-cours'); } catch (err) {} drawCat(); }
+  });
+
+  // ---------- partie ----------
+  let G = null;
+  function start(ci, pi, qi, L, R) {
+    const Q = build(ci, pi, qi, L);
+    G = { ci, pi, qi, L, Q, i: R ? R.i : 0, ok: R ? R.ok : 0, pts: R ? R.pts : 0, combo: 0, bad: R ? R.bad : [], done: false };
+    cat.hidden = true; play.hidden = false; window.scrollTo(0, 0);
+    if (window.HGG_EXO) HGG_EXO.on(quit);
+    ask();
+  }
+  function quit() { if (window.HGG_EXO) HGG_EXO.off(); G = null; play.hidden = true; cat.hidden = false; drawCat(); window.scrollTo(0, 0); }
+  const keep = () => save('hgg-quiz-cours', { ci: G.ci, pi: G.pi, qi: G.qi, L: G.L, i: G.i, ok: G.ok, pts: G.pts, bad: G.bad, of: G.Q.length });
+  function top() {
+    const n = G.Q.length;
+    return `<div class="qtop" style="--lc:${LV[G.L].c}"><span class="lv" style="--lc:${LV[G.L].c}"><i>${LV[G.L].s}</i> ${LV[G.L].n}</span><span class="nm">${esc(nameOf(G.ci, G.pi, G.qi, G.L).replace(/ · Niveau \d$/, ''))}</span>${G.combo >= 3 ? `<span class="combo">🔥 combo ×${G.combo >= 8 ? 2 : 1.5}</span>` : ''}<span class="pts">${G.ok}/${G.i + (G.answered ? 1 : 0)} · ${G.pts} pts</span></div><div class="pbar" style="--lc:${LV[G.L].c}"><i style="width:${(G.i + (G.answered ? 1 : 0)) / n * 100}%"></i></div>`;
+  }
+  function ask() {
+    if (G.i >= G.Q.length) return end();
+    G.answered = false;
+    const q = G.Q[G.i];
+    play.innerHTML = top() + `<div class="qcard" style="--lc:${LV[G.L].c}"><span class="ty">${esc(q.ty)}</span><span style="float:right;font:600 13px Inter,sans-serif;color:var(--sub)">${G.i + 1} / ${G.Q.length}</span>${q.ctx ? `<span class="ctx">${esc(q.ctx)}</span>` : ''}<div class="q">${q.q}</div>` +
+      `<div class="opts">${q.opts.map((o, i) => `<button class="opt" type="button" data-i="${i}"><kbd>${i + 1}</kbd><span>${esc(o)}</span></button>`).join('')}</div><div id="fbx"></div></div>`;
+  }
+  function answer(i) {
+    const q = G.Q[G.i]; if (G.answered) return;
+    G.answered = true;
+    const good = q.opts[i] === q.ans;
+    play.querySelectorAll('.opt').forEach((b, j) => { b.disabled = true; if (q.opts[j] === q.ans) b.classList.add('ok'); else if (j === i) b.classList.add('ko'); });
+    if (good) { G.ok++; G.combo++; const m = G.combo >= 8 ? 2 : G.combo >= 3 ? 1.5 : 1; G.pts += Math.round(10 * LV[G.L].x * m); if (navigator.vibrate) try { navigator.vibrate(8); } catch (e) {} }
+    else {
+      G.combo = 0; G.bad.push(G.i);
+      if (window.HGG_ERR) HGG_ERR.add({ id: 'qz:' + q.f + '#' + q.key, q: plainQ(q), r: rOf(q), src: 'Quiz', u: `cours/${q.f}#${q.a}` });
+      if (navigator.vibrate) try { navigator.vibrate([8, 40, 8]); } catch (e) {}
+    }
+    if (good && window.HGG_ERR) HGG_ERR.ok('qz:' + q.f + '#' + q.key);
+    const li = q.li ? esc(q.li).replace(/⟦(\w)\|([^⟧]*)⟧/g, (_, c, v) => (norm(v) === norm(q.ans) ? `<mark>${v}</mark>` : `<b>${v}</b>`)) : '';
+    play.querySelector('.qtop').outerHTML = top().replace(/<div class="pbar"[\s\S]*$/, '');
+    play.querySelector('.pbar i').style.width = (G.i + 1) / G.Q.length * 100 + '%';
+    play.querySelector('#fbx').innerHTML = `<div class="fb" style="--fc:${good ? '#1E7A4C' : '#C62828'}"><b class="t">${q.opts.length === 2 ? (good ? '✓ Bien vu : c\'était ' : '✗ Non : c\'était ') + (q.fake ? 'faux, ' + esc(q.fake) : 'vrai') + (good && G.combo >= 3 ? ` · combo ${G.combo} 🔥` : '') : good ? '✓ Bonne réponse' + (G.combo >= 3 ? ` · combo ${G.combo} 🔥` : '') : '✗ C\'était : ' + esc(q.ans)}</b>${li ? `Dans le cours : ${li}<br>` : ''}<a class="lk" href="cours/${q.f}#${q.a}" target="_blank" rel="noopener">Relire « ${esc(q.at)} » →</a></div><div class="next"><button class="btn primary big" type="button" id="nx">${G.i + 1 < G.Q.length ? 'Suivant →' : 'Voir mon score'}</button></div>`;
+    G.i++; keep(); G.i--;
+    play.querySelector('#nx').focus({ preventScroll: true });
+  }
+  const plainQ = (q) => (q.q.replace(/<span class="hole">\?<\/span>/, '___').replace(/<br>/g, ' ').replace(/<[^>]+>/g, '').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&'));
+  const rOf = (q) => (q.opts.length === 2 ? `${q.ans} : « ${plain(q.li)} »` : q.ans);
+  function next() { G.i++; ask(); window.scrollTo(0, 0); }
+  function end() {
+    try { localStorage.removeItem('hgg-quiz-cours'); } catch (e) {}
+    const n = G.Q.length, id = idOf(G.ci, G.pi, G.qi, G.L), S = ST(), s = S[id] || { best: 0, n: 0 };
+    const rec = G.ok > s.best;
+    S[id] = { best: Math.max(s.best, G.ok), n: s.n + 1, of: n, last: G.ok, d: Date.now() }; save('hgg-quiz', S);
+    // les points du quiz s'ajoutent à ceux des séances (grades)
+    const X = load('hgg-xp', { xp: 0 }); X.xp = (X.xp || 0) + G.pts; save('hgg-xp', X);
+    const note = Math.round(G.ok / n * 200) / 10, pc = G.ok / n;
+    const medal = pc >= 0.9 ? '🏆' : pc >= 0.8 ? '🥇' : pc >= 0.65 ? '🥈' : pc >= 0.5 ? '🥉' : '📚';
+    const K = META[G.ci].parts[G.pi].k, nxt = G.L < 3 ? [G.pi, G.qi, G.L + 1] : G.qi + 1 < K ? [G.pi, G.qi + 1, 1] : null;
+    if (window.HGG_EXO) HGG_EXO.off();
+    play.innerHTML = `<div class="qcard end" style="--lc:${LV[G.L].c}"><div class="medal">${medal}</div><div class="score">${G.ok} / ${n}</div><p class="sub">soit <b>${String(note).replace('.', ',')}/20</b> · +${G.pts} points${rec && s.n ? ' · nouveau record !' : ''}</p><span class="lv" style="--lc:${LV[G.L].c}"><i>${LV[G.L].s}</i> ${esc(nameOf(G.ci, G.pi, G.qi, G.L))}</span>` +
+      `<p class="sub" style="margin-top:14px">${pc >= 0.8 ? (G.L < 3 ? 'Très solide : passe au niveau supérieur, les pièges seront plus proches.' : 'Niveau expert maîtrisé, bravo !') : pc >= 0.5 ? 'Pas mal : relis les articles de tes erreurs, puis recommence ce niveau.' : 'Relis la partie dans la fiche, puis retente ce niveau : les questions restent les mêmes.'}</p>` +
+      `<div class="acts">${nxt && pc >= 0.6 ? `<button class="btn primary big" type="button" data-go="${nxt.join(',')}">${nxt[2] > G.L ? `Passer au ${LV[nxt[2]].n} →` : `Quiz ${nxt[1] + 1} →`}</button>` : ''}<button class="btn big" type="button" data-go="${G.pi},${G.qi},${G.L}">↻ Recommencer</button><button class="btn big" type="button" id="back">Tous les quiz</button></div>` +
+      (G.bad.length ? `<div class="errs"><h3>Tes ${G.bad.length} erreur${G.bad.length > 1 ? 's' : ''} (ajoutées à « Mes erreurs »)</h3><ol>${G.bad.map((i) => { const q = G.Q[i]; return `<li>${esc(plainQ(q)).slice(0, 260)}<br><b>→ ${esc(rOf(q))}</b> <small><a href="cours/${q.f}#${q.a}" target="_blank" rel="noopener">${esc(q.at)}</a></small></li>`; }).join('')}</ol></div>` : '') + '</div>';
+    G.done = true;
+  }
+  play.addEventListener('click', (e) => {
+    const o = e.target.closest('.opt'); if (o && !o.disabled) return answer(+o.dataset.i);
+    if (e.target.closest('#nx')) return next();
+    const g = e.target.closest('[data-go]'); if (g) { const [pi, qi, L] = g.dataset.go.split(',').map(Number); return start(G.ci, pi, qi, L); }
+    if (e.target.closest('#back')) return quit();
+  });
+  addEventListener('keydown', (e) => {
+    if (!G || G.done || play.hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!G.answered && /^[1-4]$/.test(e.key)) { e.preventDefault(); answer(+e.key - 1); }
+    else if (G.answered && e.key === 'Enter' && document.activeElement && document.activeElement.id !== 'nx') { e.preventDefault(); next(); }
+  });
+  window.HGG_QUIZ_META = META; window.HGG_QUIZ_BUILD = build;
+  drawCat();
+}
+</script>
+
+</body>
+</html>

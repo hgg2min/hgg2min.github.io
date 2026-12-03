@@ -1,0 +1,385 @@
+{
+  "_aide": "Sujets de dissertation pour l'exercice « Plan de dissertation ». src = origine (annale de concours ou colle de la prépa), ch = chapitres mobilisés (numéros), pb = problématique proposée, parts = plan proposé (3 parties) et ex = articles du cours à ranger dans chaque partie (« 5:otan » = chapitre 5, article #otan). Les intitulés des annales sont recopiés des listes publiées (ESSEC, Ecricome, oraux HEC) ; les plans sont des propositions d'entraînement, pas des corrigés officiels.",
+  "sujets": [
+    {
+      "t": "Les arcs de crise dans le monde depuis le début de la guerre froide",
+      "src": "ESSEC 2025 · écrit", "ch": [1, 5, 6],
+      "pb": "Comment les zones d'affrontement se déplacent-elles des marges de l'Europe vers le « Sud », au rythme de la bipolarité puis de la décolonisation ?",
+      "parts": [
+        { "t": "Des crises nées sur la ligne de partage des deux blocs (1947-1962)", "ex": ["5:blocus-berlin", "5:guerre-coree", "5:mur-berlin", "5:cuba", "1:rimland", "1:containment"] },
+        { "t": "Le déplacement des crises vers le Sud décolonisé", "ex": ["6:guerre-d-indochine", "5:guerre-vietnam", "6:crise-du-congo", "6:guerre-du-biafra", "6:cachemire", "5:suez"] },
+        { "t": "Le Moyen-Orient, arc de crise permanent de la guerre froide à ses lendemains", "ex": ["5:guerre-six-jours", "5:guerre-kippour", "5:revolution-iranienne", "5:guerre-iran-irak", "5:guerre-afghanistan", "5:guerre-golfe"] }
+      ]
+    },
+    {
+      "t": "Le contrôle des routes stratégiques depuis 1913, vecteur de domination mondiale pour les États",
+      "src": "ESSEC 2022 · écrit", "ch": [1, 2, 3, 4, 5],
+      "pb": "Maîtriser les routes (mers, détroits, canaux, flux) suffit-il à dominer le monde, de l'apogée britannique à la guerre froide ?",
+      "parts": [
+        { "t": "1913 : la domination européenne repose sur la maîtrise des mers et des flux", "ex": ["1:sea-power", "2:two-power-standard", "2:revolution-des-transports-et-des-communications", "2:europe-coeur-du-commerce-mondial", "2:crise-de-fachoda"] },
+        { "t": "Des routes disputées par les guerres et les nouvelles puissances (1914-1945)", "ex": ["2:weltpolitik", "2:imperialisme-americain", "3:accords-sykes-picot", "3:invasion-de-la-mandchourie", "3:guerre-d-ethiopie"] },
+        { "t": "Guerre froide et décolonisation : les routes, enjeu de la rivalité des blocs", "ex": ["1:rimland", "5:suez", "5:blocus-berlin", "5:arme-petroliere", "5:pactomanie", "6:conference-de-bandung"] }
+      ]
+    },
+    {
+      "t": "La maîtrise des espaces communs (maritime, aérien, extra-atmosphérique et numérique), enjeu de puissance pour les États depuis 1945",
+      "src": "ESSEC 2021 · écrit", "ch": [1, 4, 5],
+      "pb": "Pourquoi les espaces qui n'appartiennent à personne deviennent-ils, après 1945, des terrains majeurs de la compétition de puissance ?",
+      "parts": [
+        { "t": "1945 : des espaces communs dominés par la puissance américaine", "ex": ["1:sea-power", "4:hyperpuissance-economique-americaine", "4:hiroshima-et-nagasaki", "4:onu"] },
+        { "t": "La guerre froide étend la rivalité à l'air et à l'espace", "ex": ["5:blocus-berlin", "5:spoutnik", "5:equilibre-terreur", "5:ids", "1:thalassocratie-tellurocratie"] },
+        { "t": "Régulation ou nouvelle conquête ? Des communs sous tension", "ex": ["4:conseil-de-securite", "5:detente", "5:guerre-fraiche", "1:geopolitique-reticulaire", "1:societes-civiles"] }
+      ]
+    },
+    {
+      "t": "La construction européenne confrontée à la question de la nation (1951-2018)",
+      "src": "ESSEC 2018 · écrit", "ch": [4, 5],
+      "pb": "L'Europe s'est-elle construite contre les nations, avec elles ou à côté d'elles ?",
+      "parts": [
+        { "t": "Dépasser les nations qui ont mené aux guerres", "ex": ["4:espoirs-de-1945", "4:democraties-a-reconstruire", "5:marshall", "5:otan"] },
+        { "t": "Les nations gardent la main : l'Europe des États", "ex": ["5:doctrine-gaulliste", "5:ostpolitik", "5:detente"] },
+        { "t": "1989-1991 : élargissement, réunification et retour des nations", "ex": ["5:acceleration-histoire", "5:reunification", "5:solidarnosc", "5:apres-1991"] }
+      ]
+    },
+    {
+      "t": "Le développement de l'Afrique à l'épreuve de la guerre de 1960 à aujourd'hui",
+      "src": "ESSEC 2017 · écrit", "ch": [5, 6],
+      "pb": "Les guerres expliquent-elles à elles seules les difficultés de développement de l'Afrique indépendante ?",
+      "parts": [
+        { "t": "Des indépendances fragilisées par l'héritage colonial", "ex": ["6:nouveaux-etats-fragiles", "6:economies-extraverties", "6:sequelles-coloniales", "6:afrique-subsaharienne"] },
+        { "t": "Guerres civiles et guerre froide : le développement sacrifié", "ex": ["6:crise-du-congo", "6:guerre-du-biafra", "5:oua", "6:malediction-des-ressources"] },
+        { "t": "Aide, coopération et dépendances : sortir du cercle ?", "ex": ["6:aide-au-developpement", "6:conventions-de-lome", "6:francafrique", "6:nouvel-ordre-economique-international", "6:rapport-brandt"] }
+      ]
+    },
+    {
+      "t": "Construire une Europe de la défense depuis les années 1950",
+      "src": "Ecricome 2025 · écrit", "ch": [4, 5],
+      "pb": "Pourquoi l'Europe a-t-elle confié sa sécurité à l'OTAN plutôt que de bâtir sa propre défense ?",
+      "parts": [
+        { "t": "Une Europe protégée par les États-Unis dès le début de la guerre froide", "ex": ["4:rideau-de-fer", "5:truman", "5:otan", "5:blocus-berlin"] },
+        { "t": "Des tentatives européennes freinées par les nations", "ex": ["5:doctrine-gaulliste", "5:pactomanie", "5:suez"] },
+        { "t": "Des crises qui posent la question de l'autonomie stratégique", "ex": ["5:guerre-fraiche", "5:ids", "5:reunification", "1:elargissement-de-l-otan", "1:invasion-de-l-ukraine"] }
+      ]
+    },
+    {
+      "t": "L'Afrique au XXIe siècle : de nouvelles dépendances post-coloniales ?",
+      "src": "Ecricome 2024 · écrit", "ch": [6],
+      "pb": "Les indépendances ont-elles mis fin à la dépendance, ou en ont-elles seulement changé la forme ?",
+      "parts": [
+        { "t": "Des indépendances qui n'effacent pas l'héritage colonial", "ex": ["6:sequelles-coloniales", "6:economies-extraverties", "6:degradation-des-termes-de-l-echange", "2:pacte-colonial"] },
+        { "t": "Néocolonialisme et pré carré : la dépendance continue", "ex": ["6:neocolonialisme", "6:francafrique", "6:conventions-de-lome", "6:aide-au-developpement"] },
+        { "t": "Le Tiers-monde cherche à s'émanciper : unité africaine et nouvel ordre", "ex": ["6:panafricanisme", "5:oua", "6:nouvel-ordre-economique-international", "6:non-alignement"] }
+      ]
+    },
+    {
+      "t": "Les enjeux du commerce mondial de 1945 à nos jours",
+      "src": "Ecricome · écrit", "ch": [4, 5, 6],
+      "pb": "Comment le commerce mondial devient-il, après 1945, un instrument de puissance et un enjeu de développement ?",
+      "parts": [
+        { "t": "1944-1947 : un ordre commercial et monétaire voulu par les États-Unis", "ex": ["4:bretton-woods", "4:fmi-et-banque-mondiale", "4:hyperpuissance-economique-americaine", "5:marshall"] },
+        { "t": "Un commerce coupé en deux par la guerre froide", "ex": ["5:jdanov", "5:democraties-populaires", "5:american-way-of-life", "5:dragons-asiatiques"] },
+        { "t": "Le Sud réclame un commerce plus juste", "ex": ["6:degradation-des-termes-de-l-echange", "6:nouvel-ordre-economique-international", "5:opep", "5:chocs-petroliers", "6:conventions-de-lome"] }
+      ]
+    },
+    {
+      "t": "Un monde sans frontières : une utopie dépassée ?",
+      "src": "Ecricome 2015 · écrit", "ch": [1, 3, 4],
+      "pb": "Les frontières sont-elles des lignes appelées à s'effacer, ou des « isobares politiques » toujours vivantes ?",
+      "parts": [
+        { "t": "La frontière, objet central de la géopolitique", "ex": ["1:frontiere", "1:frontiere-isobare-politique", "1:desir-de-territoire", "1:westphalie"] },
+        { "t": "Le XXe siècle redessine sans cesse les frontières", "ex": ["3:nouvelle-carte-de-l-europe", "3:revisionnisme", "4:glissement-de-la-pologne-vers-l-ouest", "4:rideau-de-fer"] },
+        { "t": "Interdépendance et organisations : vers un monde ouvert ?", "ex": ["1:interdependance-complexe", "1:liberalisme", "4:onu", "1:fin-de-l-histoire"] }
+      ]
+    },
+    {
+      "t": "Existe-t-il un ordre mondial en 1913 ?",
+      "src": "Oral HEC 2024", "ch": [2],
+      "pb": "L'Europe impose-t-elle en 1913 un ordre stable au monde, ou un équilibre déjà fragile ?",
+      "parts": [
+        { "t": "Un ordre européen : domination économique, coloniale et culturelle", "ex": ["2:economie-monde", "2:gold-standard", "2:second-age-colonial", "2:mission-civilisatrice"] },
+        { "t": "Un ordre contesté par de nouvelles puissances et les peuples dominés", "ex": ["2:premiere-puissance-industrielle", "2:ere-meiji", "2:nationalismes-du-monde-domine", "2:revolution-chinoise"] },
+        { "t": "Un ordre miné par les rivalités européennes", "ex": ["2:systeme-d-alliances", "2:weltpolitik", "2:poudriere-des-balkans", "2:crise-de-juillet-1914"] }
+      ]
+    },
+    {
+      "t": "La Guerre froide : une compétition technologique ?",
+      "src": "Oral HEC 2024", "ch": [5],
+      "pb": "La technologie est-elle le cœur de la rivalité des deux Grands, ou seulement l'un de ses terrains ?",
+      "parts": [
+        { "t": "La course aux armements nucléaires", "ex": ["5:equilibre-terreur", "5:cuba", "5:ids"] },
+        { "t": "La conquête de l'espace, vitrine des deux modèles", "ex": ["5:spoutnik", "5:propagande", "5:american-way-of-life"] },
+        { "t": "Une compétition gagnée par l'économie et la société de consommation", "ex": ["5:societe-consommation", "5:sovietisme", "5:perestroika", "5:guerre-fraiche"] }
+      ]
+    },
+    {
+      "t": "1991-2022 : un entre-deux-guerres ?",
+      "src": "Oral HEC 2024", "ch": [1, 3, 5],
+      "pb": "Peut-on comparer l'après-guerre froide à l'entre-deux-guerres, une paix fragile qui prépare un nouveau conflit ?",
+      "parts": [
+        { "t": "1919 / 1991 : deux sorties de guerre pleines d'espoirs", "ex": ["3:quatorze-points", "3:sdn", "1:fin-de-l-histoire", "5:apres-1991"] },
+        { "t": "Deux paix minées par le révisionnisme d'une puissance humiliée", "ex": ["3:revisionnisme", "3:traite-de-versailles", "1:elargissement-de-l-otan", "1:annexion-de-la-crimee"] },
+        { "t": "Des limites à la comparaison", "ex": ["1:choc-des-civilisations", "1:coming-anarchy", "1:invasion-de-l-ukraine", "1:quatre-grilles-de-lecture-de-la-guerre"] }
+      ]
+    },
+    {
+      "t": "Le sport dans la guerre froide",
+      "src": "Oral HEC 2023", "ch": [5],
+      "pb": "Le sport est-il un simple reflet de la guerre froide ou une arme de soft power à part entière ?",
+      "parts": [
+        { "t": "Le sport, vitrine des deux modèles", "ex": ["5:propagande", "5:american-way-of-life", "5:sovietisme"] },
+        { "t": "Des compétitions au rythme des tensions et des détentes", "ex": ["5:degel", "5:detente", "5:guerre-afghanistan", "5:guerre-fraiche"] },
+        { "t": "D'autres acteurs s'invitent : décolonisés et non-alignés", "ex": ["6:apartheid", "6:non-alignement", "5:maoisme"] }
+      ]
+    },
+    {
+      "t": "La crise de 1929 et le monde",
+      "src": "Oral HEC 2023", "ch": [3],
+      "pb": "Comment une crise financière américaine devient-elle une crise mondiale, économique puis politique ?",
+      "parts": [
+        { "t": "Du krach à la crise mondiale", "ex": ["3:krach-de-wall-street", "3:grande-depression", "3:basculement-vers-les-etats-unis", "3:gold-exchange-standard"] },
+        { "t": "Des réponses nationales qui fragmentent l'économie mondiale", "ex": ["3:repli-et-blocs-monetaires", "3:new-deal", "3:keynesianisme", "3:politiques-de-lutte-contre-la-crise"] },
+        { "t": "Une crise qui bouleverse l'ordre politique", "ex": ["3:montee-electorale-du-nazisme", "3:6-fevrier-1934", "3:front-populaire", "3:invasion-de-la-mandchourie"] }
+      ]
+    },
+    {
+      "t": "Les empires coloniaux n'en finissent pas de mourir",
+      "src": "Oral HEC 2023", "ch": [2, 3, 4, 6],
+      "pb": "Pourquoi la fin des empires coloniaux s'étire-t-elle sur près d'un siècle ?",
+      "parts": [
+        { "t": "Des empires à leur apogée mais déjà contestés (1913-1939)", "ex": ["2:second-age-colonial", "3:empires-a-leur-apogee", "3:massacre-d-amritsar", "3:revolte-du-rif"] },
+        { "t": "La Seconde Guerre mondiale ébranle les empires", "ex": ["4:ebranlement-des-empires", "6:choc-de-l-occupation-japonaise", "6:conference-de-brazzaville", "4:massacres-de-setif-et-guelma"] },
+        { "t": "Des décolonisations longues, violentes et inachevées", "ex": ["6:guerre-d-indochine", "6:guerre-d-algerie", "6:dernieres-decolonisations", "6:francafrique"] }
+      ]
+    },
+    {
+      "t": "L'Europe à la fin de la Première Guerre mondiale : la fin d'une civilisation ?",
+      "src": "Oral HEC 2019", "ch": [2, 3],
+      "pb": "1918 marque-t-il la fin de la domination et des certitudes européennes ?",
+      "parts": [
+        { "t": "Une Europe saignée et ruinée", "ex": ["3:cout-de-la-guerre", "3:desordres-monetaires", "3:basculement-vers-les-etats-unis"] },
+        { "t": "Une Europe recomposée dans la douleur", "ex": ["3:traite-de-versailles", "3:nouvelle-carte-de-l-europe", "3:revolution-russe", "3:revolte-spartakiste"] },
+        { "t": "Une civilisation qui doute, mais des empires toujours debout", "ex": ["2:crise-des-valeurs", "3:empires-a-leur-apogee", "3:mandats-de-la-sdn", "3:sdn"] }
+      ]
+    },
+    {
+      "t": "Le traité de Versailles (1919), ce mal-aimé",
+      "src": "Oral HEC 2019", "ch": [3],
+      "pb": "Le traité de Versailles était-il condamné à l'échec dès sa signature ?",
+      "parts": [
+        { "t": "Une paix de compromis entre vainqueurs", "ex": ["3:conference-de-la-paix", "3:quatorze-points", "3:traite-de-versailles"] },
+        { "t": "Un traité contesté de toutes parts", "ex": ["3:revisionnisme", "3:retrait-americain", "3:question-des-reparations", "3:occupation-de-la-ruhr"] },
+        { "t": "Un traité détricoté jusqu'à la guerre", "ex": ["3:esprit-de-locarno", "3:coups-de-force-hitleriens", "3:anschluss", "3:accords-de-munich"] }
+      ]
+    },
+    {
+      "t": "L'espace, nouveau terrain d'affrontement des grandes puissances (depuis les années 1950) ?",
+      "src": "Oral HEC 2019", "ch": [5],
+      "pb": "L'espace prolonge-t-il la rivalité des deux Grands ou ouvre-t-il un terrain de coopération ?",
+      "parts": [
+        { "t": "Spoutnik : l'espace devient un enjeu stratégique", "ex": ["5:spoutnik", "5:equilibre-terreur", "5:propagande"] },
+        { "t": "Course et détente dans l'espace", "ex": ["5:detente", "5:guerre-fraiche", "5:ids"] },
+        { "t": "Après 1991 : de nouveaux acteurs", "ex": ["5:apres-1991", "1:geopolitique-reticulaire", "5:maoisme"] }
+      ]
+    },
+    {
+      "t": "1914-1918 : la fin de l'Europe ?",
+      "src": "Oral HEC 2018", "ch": [2, 3],
+      "pb": "La Grande Guerre met-elle fin à la domination européenne sur le monde ?",
+      "parts": [
+        { "t": "1914 : une Europe au sommet de sa puissance", "ex": ["2:economie-monde", "2:second-age-colonial", "2:systeme-d-alliances", "2:crise-de-juillet-1914"] },
+        { "t": "1918 : une Europe épuisée face aux États-Unis", "ex": ["3:cout-de-la-guerre", "3:basculement-vers-les-etats-unis", "3:quatorze-points", "3:revolution-russe"] },
+        { "t": "Une domination entamée mais pas encore abolie", "ex": ["3:empires-a-leur-apogee", "3:mandats-de-la-sdn", "3:retrait-americain", "3:eveil-des-nationalismes"] }
+      ]
+    },
+    {
+      "t": "Les capitalistes de la Belle Époque",
+      "src": "Oral HEC 2018", "ch": [2],
+      "pb": "Les capitalistes européens de 1913 sont-ils les maîtres du monde ?",
+      "parts": [
+        { "t": "Des capitalistes au cœur de la première mondialisation", "ex": ["2:seconde-revolution-industrielle", "2:exportation-de-capitaux", "2:gold-standard", "2:europe-coeur-du-commerce-mondial"] },
+        { "t": "Capital et empire", "ex": ["2:pacte-colonial", "2:statut-semi-colonial-de-la-chine", "2:etat-independant-du-congo"] },
+        { "t": "Une domination contestée", "ex": ["2:mouvement-ouvrier", "2:premiere-puissance-industrielle", "2:myopie-financiere-europeenne", "2:crises-cycliques"] }
+      ]
+    },
+    {
+      "t": "L'inflation en Europe depuis 1913",
+      "src": "Oral HEC 2023", "ch": [2, 3, 4],
+      "pb": "Pourquoi l'inflation, quasi absente en 1913, devient-elle une menace politique au XXe siècle ?",
+      "parts": [
+        { "t": "1913 : la stabilité de l'étalon-or", "ex": ["2:gold-standard", "2:libre-echange-britannique"] },
+        { "t": "Les guerres et l'après-guerre déchaînent l'inflation", "ex": ["3:desordres-monetaires", "3:hyperinflation-allemande", "3:question-des-reparations", "3:gold-exchange-standard"] },
+        { "t": "Après 1945 : un nouvel ordre monétaire", "ex": ["4:bretton-woods", "4:fmi-et-banque-mondiale", "5:chocs-petroliers"] }
+      ]
+    },
+    {
+      "t": "De quoi la géopolitique est-elle le nom ?",
+      "src": "Colle de la prépa · série 1", "ch": [1],
+      "pb": "La géopolitique est-elle une science, une méthode ou une arme ?",
+      "parts": [
+        { "t": "Un savoir né avec les rivalités de puissance", "ex": ["1:kjellen", "1:anthropogeographie", "1:geopolitik", "1:sea-power"] },
+        { "t": "Un mot discrédité puis réhabilité", "ex": ["1:critiques-de-la-geopolitik", "1:renouveau-de-la-geopolitique", "1:possibilisme"] },
+        { "t": "Une démarche d'analyse des rivalités de pouvoir sur des territoires", "ex": ["1:demarche-geopolitique", "1:raisonnement-multiscalaire", "1:representations-geopolitiques", "1:desir-de-territoire"] }
+      ]
+    },
+    {
+      "t": "La géopolitique : histoire de la construction d'un savoir",
+      "src": "Colle de la prépa · série 1", "ch": [1],
+      "pb": "Comment la géopolitique est-elle passée de l'outil de conquête au savoir critique ?",
+      "parts": [
+        { "t": "Ancêtres et fondateurs", "ex": ["1:historiens-grecs", "1:premier-usage-du-mot", "1:anthropogeographie", "1:kjellen"] },
+        { "t": "L'âge des grandes théories de puissance", "ex": ["1:sea-power", "1:heartland", "1:geopolitik", "1:rimland"] },
+        { "t": "Le renouveau critique après 1945", "ex": ["1:renouveau-de-la-geopolitique", "1:critical-geopolitics", "1:representations-geopolitiques", "1:constructivisme"] }
+      ]
+    },
+    {
+      "t": "La géopolitique, les géopolitiques",
+      "src": "Colle de la prépa · série 1", "ch": [1],
+      "pb": "Existe-t-il une géopolitique ou des écoles concurrentes de lecture du monde ?",
+      "parts": [
+        { "t": "Des géopolitiques nationales au service des États", "ex": ["1:geopolitik", "1:sea-power", "1:heartland", "1:ecole-vidalienne"] },
+        { "t": "Des théories des relations internationales qui s'opposent", "ex": ["1:realisme", "1:liberalisme", "1:interdependance-complexe", "1:constructivisme"] },
+        { "t": "Des lectures du monde après 1989", "ex": ["1:fin-de-l-histoire", "1:choc-des-civilisations", "1:grand-echiquier", "1:coming-anarchy"] }
+      ]
+    },
+    {
+      "t": "La géopolitique est-elle une science ?",
+      "src": "Colle de la prépa · série 1", "ch": [1],
+      "pb": "La géopolitique peut-elle prétendre à l'objectivité alors qu'elle est née au service des États ?",
+      "parts": [
+        { "t": "Une ambition scientifique dès l'origine", "ex": ["1:anthropogeographie", "1:kjellen", "1:determinisme-geographique"] },
+        { "t": "Une pseudo-science au service de la puissance", "ex": ["1:espace-vital", "1:geopolitik", "1:critiques-de-la-geopolitik"] },
+        { "t": "Une démarche rigoureuse plutôt qu'une science", "ex": ["1:renouveau-de-la-geopolitique", "1:demarche-geopolitique", "1:raisonnement-multiscalaire", "1:representations-geopolitiques"] }
+      ]
+    },
+    {
+      "t": "La géopolitique : un instrument de puissance ?",
+      "src": "Colle de la prépa · série 1", "ch": [1],
+      "pb": "La géopolitique sert-elle d'abord à comprendre le monde ou à le dominer ?",
+      "parts": [
+        { "t": "« Ça sert d'abord à faire la guerre » : un savoir de conquête", "ex": ["1:espace-vital", "1:geopolitik", "1:sea-power", "1:renouveau-de-la-geopolitique"] },
+        { "t": "Un instrument des grandes stratégies de guerre froide", "ex": ["1:rimland", "1:containment", "1:grand-echiquier"] },
+        { "t": "Un outil critique pour les citoyens", "ex": ["1:critical-geopolitics", "1:representations-geopolitiques", "1:societes-civiles"] }
+      ]
+    },
+    {
+      "t": "Territoires et puissances dans les relations internationales",
+      "src": "Colle de la prépa · série 1", "ch": [1, 2],
+      "pb": "Le territoire fait-il encore la puissance ?",
+      "parts": [
+        { "t": "Le territoire, fondement classique de la puissance", "ex": ["1:westphalie", "1:espace-vital", "1:heartland", "1:desir-de-territoire"] },
+        { "t": "Contrôler les mers et les flux plutôt que les terres", "ex": ["1:sea-power", "1:thalassocratie-tellurocratie", "2:two-power-standard", "2:economie-monde"] },
+        { "t": "Une puissance de plus en plus déterritorialisée ?", "ex": ["1:interdependance-complexe", "1:geopolitique-reticulaire", "1:societes-civiles", "1:annexion-de-la-crimee"] }
+      ]
+    },
+    {
+      "t": "La division internationale du travail en 1913",
+      "src": "Colle de la prépa · séries 1 et 2", "ch": [2],
+      "pb": "La DIT de 1913 organise-t-elle le monde au profit exclusif de l'Europe ?",
+      "parts": [
+        { "t": "Une DIT centrée sur l'Europe industrielle", "ex": ["2:dit", "2:economie-monde", "2:europe-coeur-du-commerce-mondial", "2:seconde-revolution-industrielle"] },
+        { "t": "Colonies et périphéries spécialisées", "ex": ["2:pacte-colonial", "2:statut-semi-colonial-de-la-chine", "2:exportation-de-capitaux"] },
+        { "t": "Une DIT déjà contestée par de nouveaux pôles", "ex": ["2:premiere-puissance-industrielle", "2:ere-meiji", "2:marges-de-l-industrialisation", "2:antagonisme-industriel-europeen"] }
+      ]
+    },
+    {
+      "t": "La Grande-Bretagne en 1913 : un modèle de puissance économique européenne ?",
+      "src": "Colle de la prépa · séries 1 et 2", "ch": [2],
+      "pb": "La Grande-Bretagne de 1913 est-elle encore à son apogée, ou déjà une puissance déclinante ?",
+      "parts": [
+        { "t": "La première puissance financière et commerciale", "ex": ["2:libre-echange-britannique", "2:gold-standard", "2:exportation-de-capitaux", "2:europe-coeur-du-commerce-mondial"] },
+        { "t": "Une puissance mondiale par l'empire et la mer", "ex": ["2:two-power-standard", "2:second-age-colonial", "2:guerre-des-boers", "2:entente-cordiale"] },
+        { "t": "Un modèle concurrencé", "ex": ["2:premiere-puissance-industrielle", "2:antagonisme-industriel-europeen", "2:weltpolitik", "2:myopie-financiere-europeenne"] }
+      ]
+    },
+    {
+      "t": "Le monde en 1913 est-il encore un monde européen ?",
+      "src": "Colle de la prépa · série 2", "ch": [2],
+      "pb": "En 1913, l'Europe domine-t-elle le monde ou commence-t-elle à le partager ?",
+      "parts": [
+        { "t": "Une domination européenne écrasante", "ex": ["2:poids-demographique-de-l-europe", "2:emigration-de-masse", "2:second-age-colonial", "2:economie-monde"] },
+        { "t": "De nouvelles puissances hors d'Europe", "ex": ["2:premiere-puissance-industrielle", "2:doctrine-monroe", "2:ere-meiji", "2:guerre-russo-japonaise"] },
+        { "t": "Des peuples dominés qui s'éveillent", "ex": ["2:nationalismes-du-monde-domine", "2:parti-du-congres", "2:revolution-chinoise", "2:jeunes-turcs"] }
+      ]
+    },
+    {
+      "t": "Qu'est-ce qu'une puissance en 1913 ?",
+      "src": "Colle de la prépa · série 2", "ch": [1, 2],
+      "pb": "En 1913, la puissance se mesure-t-elle encore surtout à l'armée et à l'empire ?",
+      "parts": [
+        { "t": "Les attributs classiques : territoire, armée, empire", "ex": ["2:second-age-colonial", "2:two-power-standard", "2:systeme-d-alliances", "1:realisme"] },
+        { "t": "La puissance économique et financière", "ex": ["2:seconde-revolution-industrielle", "2:gold-standard", "2:exportation-de-capitaux", "2:equation-croissance-puissance"] },
+        { "t": "Le rayonnement et l'influence", "ex": ["2:rayonnement-culturel-europeen", "2:suprematie-scientifique", "2:expositions-universelles", "2:mission-civilisatrice"] }
+      ]
+    },
+    {
+      "t": "Être une grande puissance, 1913-1939",
+      "src": "Colle de la prépa · série 3", "ch": [2, 3],
+      "pb": "Entre 1913 et 1939, les critères de la grande puissance changent-ils ?",
+      "parts": [
+        { "t": "1913 : les puissances européennes au sommet", "ex": ["2:economie-monde", "2:second-age-colonial", "2:two-power-standard", "2:premiere-puissance-industrielle"] },
+        { "t": "1919-1929 : une hiérarchie bousculée par la guerre", "ex": ["3:basculement-vers-les-etats-unis", "3:retrait-americain", "3:empires-a-leur-apogee", "3:revolution-russe"] },
+        { "t": "Les années 1930 : la puissance par la force", "ex": ["3:grand-tournant-stalinien", "3:axe-rome-berlin-tokyo", "3:invasion-de-la-mandchourie", "3:new-deal"] }
+      ]
+    },
+    {
+      "t": "Les régimes totalitaires dans l'entre-deux-guerres et l'ordre européen",
+      "src": "Colle de la prépa · série 3", "ch": [3],
+      "pb": "Les totalitarismes ont-ils détruit l'ordre européen de 1919 ?",
+      "parts": [
+        { "t": "Des régimes nés des failles de l'ordre de 1919", "ex": ["3:revolution-russe", "3:fascisme", "3:montee-electorale-du-nazisme", "3:revisionnisme"] },
+        { "t": "Des régimes qui veulent un ordre nouveau", "ex": ["3:totalitarisme", "3:nazisme", "3:komintern", "3:axe-rome-berlin-tokyo"] },
+        { "t": "L'ordre européen démantelé (1935-1939)", "ex": ["3:guerre-d-ethiopie", "3:anschluss", "3:accords-de-munich", "3:pacte-germano-sovietique"] }
+      ]
+    },
+    {
+      "t": "Les années 1930 : la crise des démocraties ?",
+      "src": "Colle de la prépa · série 3", "ch": [3],
+      "pb": "Les démocraties des années 1930 sont-elles condamnées par la crise ?",
+      "parts": [
+        { "t": "La crise économique fragilise les démocraties", "ex": ["3:grande-depression", "3:krach-de-wall-street", "3:repli-et-blocs-monetaires"] },
+        { "t": "Des démocraties qui résistent et se réforment", "ex": ["3:new-deal", "3:front-populaire", "3:6-fevrier-1934", "3:keynesianisme"] },
+        { "t": "Des démocraties impuissantes face aux dictatures", "ex": ["3:apaisement", "3:accords-de-munich", "3:neutrality-acts", "3:guerre-d-espagne"] }
+      ]
+    },
+    {
+      "t": "1939 : échec de l'ordre mondial issu de 1919 ?",
+      "src": "Colle de la prépa · série 3", "ch": [3],
+      "pb": "La guerre de 1939 prouve-t-elle que la paix de 1919 était vouée à l'échec ?",
+      "parts": [
+        { "t": "Un ordre fragile dès sa naissance", "ex": ["3:traite-de-versailles", "3:retrait-americain", "3:revisionnisme", "3:traites-de-sevres-et-de-lausanne"] },
+        { "t": "L'espoir de la sécurité collective dans les années 1920", "ex": ["3:sdn", "3:esprit-de-locarno", "3:plan-dawes"] },
+        { "t": "Les années 1930 : l'ordre s'effondre", "ex": ["3:invasion-de-la-mandchourie", "3:coups-de-force-hitleriens", "3:accords-de-munich", "3:pacte-germano-sovietique"] }
+      ]
+    },
+    {
+      "t": "Comment les régimes totalitaires mènent-ils à la guerre ?",
+      "src": "Colle de la prépa · série 4", "ch": [3],
+      "pb": "La guerre est-elle inscrite dans l'idéologie même des totalitarismes ?",
+      "parts": [
+        { "t": "Des idéologies de conquête", "ex": ["3:fascisme", "3:nazisme", "3:totalitarisme", "1:espace-vital"] },
+        { "t": "L'escalade des coups de force", "ex": ["3:guerre-d-ethiopie", "3:coups-de-force-hitleriens", "3:anschluss", "3:guerre-d-espagne"] },
+        { "t": "Des démocraties qui laissent faire", "ex": ["3:apaisement", "3:accords-de-munich", "3:neutrality-acts", "3:pacte-germano-sovietique"] }
+      ]
+    },
+    {
+      "t": "La guerre froide, des guerres chaudes",
+      "src": "Colle de la prépa · série 4", "ch": [5, 6],
+      "pb": "La guerre froide a-t-elle été vraiment « froide » ?",
+      "parts": [
+        { "t": "Pas de guerre directe entre les deux Grands", "ex": ["5:equilibre-terreur", "5:cuba", "5:detente"] },
+        { "t": "Des guerres chaudes par procuration", "ex": ["5:guerre-coree", "5:guerre-vietnam", "5:guerre-afghanistan", "6:guerre-d-indochine"] },
+        { "t": "Des conflits régionaux mêlés à la décolonisation", "ex": ["6:crise-du-congo", "5:guerre-six-jours", "5:guerre-kippour", "5:guerre-iran-irak"] }
+      ]
+    },
+    {
+      "t": "Idéologie et puissance : 1917-1991",
+      "src": "Colle de la prépa · série 5", "ch": [3, 4, 5],
+      "pb": "De 1917 à 1991, l'idéologie est-elle le moteur ou le masque de la puissance ?",
+      "parts": [
+        { "t": "1917-1939 : l'âge des idéologies conquérantes", "ex": ["3:revolution-russe", "3:komintern", "3:fascisme", "3:nazisme"] },
+        { "t": "1945-1962 : deux modèles idéologiques se partagent le monde", "ex": ["4:rideau-de-fer", "5:truman", "5:jdanov", "5:american-way-of-life"] },
+        { "t": "1962-1991 : le réalisme l'emporte sur l'idéologie ?", "ex": ["5:realpolitik", "5:rupture-sino-sovietique", "5:detente", "5:perestroika"] }
+      ]
+    }
+  ]
+}

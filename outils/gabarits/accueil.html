@@ -365,7 +365,7 @@
         <div>
           <small>Espace révision</small>
           <h2>Outils de révision</h2>
-          <p>Page blanche corrigée automatiquement, flashcards façon Anki, cartes mentales interactives, défi du jour.</p>
+          <p>Séances de cours, quiz en 3 niveaux, flashcards façon Anki, mode 2 minutes, dissertations d'annales, khôlles, frises et cartes.</p>
         </div>
         <div class="tiles" aria-hidden="true">
           <span class="tile" style="--c:#7FB3F5"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg>Texte</span>
@@ -390,7 +390,7 @@
 {
   // « Reprendre où j'en étais » + carnet d'erreurs : ce qu'il y a à faire en ouvrant le site
   const box = document.getElementById('resume');
-  const COL = { 'revision.html': '#7A1F2B', 'exercices.html': '#1F3A5F', 'kholles.html': '#4A2E4F', 'frises.html': '#4B5320', 'placer.html': '#2E5A57', 'carte-mentale.html': '#3E4A2F', 'essentiel.html': '#7A6420', 'progression.html': '#1C5FA8', 'lexique.html': '#1C5FA8', 'reviser.html': '#1C5FA8' };
+  const COL = { 'revision.html': '#7A1F2B', 'exercices.html': '#1F3A5F', 'kholles.html': '#4A2E4F', 'frises.html': '#4B5320', 'placer.html': '#2E5A57', 'carte-mentale.html': '#3E4A2F', 'essentiel.html': '#7A6420', 'quiz.html': '#5B2A86', 'progression.html': '#1C5FA8', 'lexique.html': '#1C5FA8', 'reviser.html': '#1C5FA8' };
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const ago = (t) => { const m = Math.round((Date.now() - t) / 60000); return m < 2 ? "à l'instant" : m < 60 ? `il y a ${m} min` : m < 1440 ? `il y a ${Math.round(m / 60)} h` : `il y a ${Math.round(m / 1440)} j`; };
   function resume() {

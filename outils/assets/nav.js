@@ -209,7 +209,7 @@
   var calm = function () { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; };
   // couleur de l'outil courant (bandeau sous le titre, mêmes couleurs que les cartes « Outils de révision »)
   (function () {
-    var C = { 'revision.html': '#7A1F2B', 'exercices.html': '#1F3A5F', 'kholles.html': '#4A2E4F', 'frises.html': '#4B5320', 'placer.html': '#2E5A57', 'carte-mentale.html': '#3E4A2F', 'essentiel.html': '#7A6420', 'progression.html': '#1C5FA8', 'reviser.html': '#1C5FA8', 'lexique.html': '#1C5FA8', 'erreurs.html': '#B3372C', 'plan.html': '#0E2A4D', 'exos.html': '#5A3A12' };
+    var C = { 'revision.html': '#7A1F2B', 'exercices.html': '#1F3A5F', 'kholles.html': '#4A2E4F', 'frises.html': '#4B5320', 'placer.html': '#2E5A57', 'carte-mentale.html': '#3E4A2F', 'essentiel.html': '#7A6420', 'quiz.html': '#5B2A86', 'progression.html': '#1C5FA8', 'reviser.html': '#1C5FA8', 'lexique.html': '#1C5FA8', 'erreurs.html': '#B3372C', 'plan.html': '#0E2A4D', 'exos.html': '#5A3A12' };
     var h = (window.HGG_HERE || '').split('#')[0], c = C[h];
     if (h === 'exercices.html' && location.hash === '#defi') c = '#8B4A1C';
     if (c) document.documentElement.style.setProperty('--tool', c);

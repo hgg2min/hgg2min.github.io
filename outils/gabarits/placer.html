@@ -159,6 +159,7 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
     <h2 id="ltitle">Placer</h2>
     <p id="lsub"></p>
     <div class="lf"><label class="lt" for="ch">Chapitre</label><select id="ch"></select></div>
+    <div class="lf" id="thmf"><label class="lt" for="thm">Thème de la série</label><select id="thm"></select></div>
     <div class="lf" id="kindf"><label class="lt" for="kind">Type de questions</label><select id="kind"><option value="all">Points et organisations</option><option value="points">Conflits et lieux (un point)</option><option value="orgs">Organisations (sélectionner des pays)</option></select></div>
     <div class="lf"><span class="lt">Joueurs</span><div class="players" id="players"></div></div>
     <button class="go" type="button" id="lgo">Commencer</button>
@@ -181,10 +182,19 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
   const fmt = (n, d = 1) => String(Math.round(n * 10 ** d) / 10 ** d).replace('.', ',');
   const N = 10;
   const ch = document.getElementById('ch'), kind = document.getElementById('kind'), prog = document.getElementById('prog');
-  const used = new Set([...DATA.frise, ...DATA.points, ...DATA.orgs].map((x) => x.f));
+  const used = new Set([...DATA.frise, ...DATA.points, ...DATA.orgs, ...DATA.themes].map((x) => x.f));
   ch.innerHTML = '<option value="">Tous les chapitres</option>' + DATA.fiches.filter((f) => used.has(f.file)).map((f) => `<option value="${f.file}">${f.n}. ${esc(f.t)}</option>`).join('');
   const inCh = (x) => !ch.value || x.f === ch.value;
-  const where = (x) => fiche[x.f] ? `${fiche[x.f].n}. ${fiche[x.f].t}` : '';
+  const where = (x) => x.th ? `${fiche[x.f] ? fiche[x.f].n + '. ' : ''}Thème : ${x.th}` : fiche[x.f] ? `${fiche[x.f].n}. ${fiche[x.f].t}` : '';
+  // frise : 10 dates tirées dans un même thème, pour les relier entre elles
+  const thm = document.getElementById('thm');
+  const THEMES = DATA.themes.map((th) => ({ ...th, ev: th.ev.map((e) => ({ ...e, f: th.f, th: th.t, type: 'frise' })) }));
+  const ALLF = THEMES.flatMap((th) => th.ev);
+  const thOpts = () => {
+    const keepV = thm.value, list = THEMES.filter(inCh);
+    thm.innerHTML = '<option value="">🎲 Thème au hasard</option>' + list.map((th) => `<option value="${th.id}">${fiche[th.f] ? fiche[th.f].n + '. ' : ''}${esc(th.t)} (${th.ev.length} dates)</option>`).join('');
+    thm.value = list.some((th) => th.id === keepV) ? keepV : '';
+  };
 
   // ======================= répétition espacée (comme Anki) =======================
   // Chaque élément joué seul est programmé :
@@ -231,7 +241,7 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
   // La série en cours est sauvegardée après chaque réponse : en quittant la page (classement, article…)
   // puis en revenant, on reprend à la question suivante.
   const SAVE = (k) => 'hgg-placer-cours-' + k;
-  const sig = (k) => JSON.stringify([k, ch.value, k === 'carte' ? kind.value : '', nPlayers, names.slice(0, nPlayers)]);
+  const sig = (k) => JSON.stringify([k, ch.value, k === 'carte' ? kind.value : thm.value, nPlayers, names.slice(0, nPlayers)]);
   function Game(pane, opts) {
     const G = { Q: opts.questions, i: 0, P: players(), turn: 0, ans: [], score: [], max: 0, err: [0, 0], log: [], sig: sig(opts.kind) };
     G.P.forEach(() => G.score.push(0));
@@ -361,13 +371,21 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
   }
   const fresh = (k, start) => () => { try { localStorage.removeItem(SAVE(k)); } catch (e) {} start(true); };
   function friseStart(force) {
-    const pool = DATA.frise.filter(inCh);
-    const ys = pool.map((x) => x.y);
-    base = [Math.floor((Math.min(...ys) - 6) / 10) * 10, Math.ceil((Math.max(...ys) + 6) / 10) * 10];
-    const typed = pool.map((x) => ({ ...x, type: 'frise' }));
-    const rs = !force && resumeOf('frise', typed);
+    const rs = !force && resumeOf('frise', ALLF);
+    let Q;
+    if (rs) Q = rs.Q;
+    else {
+      // thème choisi, ou au hasard (en priorité un thème qui contient des dates à revoir)
+      const list = THEMES.filter(inCh);
+      let th = list.find((x) => x.id === thm.value);
+      if (!th) { const due = list.filter((x) => dueCount(x.ev)); th = shuffle(due.length && Math.random() < 0.7 ? due : list)[0]; }
+      Q = pickSeries(th.ev);
+    }
+    const ys = Q.map((x) => x.y);
+    // frise resserrée sur les années du thème
+    base = [Math.floor((Math.min(...ys) - 4) / 5) * 5, Math.ceil((Math.max(...ys) + 4) / 5) * 5];
     done = rs ? rs.done || [] : [];
-    FG = Game(fp, { kind: 'frise', questions: rs ? rs.Q : pickSeries(typed), resume: rs, ask: friseAsk, reveal: friseReveal, restart: fresh('frise', friseStart) });
+    FG = Game(fp, { kind: 'frise', questions: Q, resume: rs, ask: friseAsk, reveal: friseReveal, restart: fresh('frise', friseStart) });
     FG.ask();
   }
   function axis() {
@@ -700,7 +718,7 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
 
   function showDue() {
     if (tab === 'classement') { dueBox.remove(); return; }
-    const pool = tab === 'frise' ? DATA.frise.filter(inCh).map((x) => ({ ...x, type: 'frise' }))
+    const pool = tab === 'frise' ? (THEMES.find((x) => x.id === thm.value && inCh(x)) || { ev: THEMES.filter(inCh).flatMap((x) => x.ev) }).ev
       : DATA.points.filter(inCh).map((x) => ({ ...x, type: 'point' })).concat(DATA.orgs.filter(inCh).map((x) => ({ ...x, type: 'org' })));
     const n = dueCount(pool), pre = tab === 'frise' ? ['f'] : ['p', 'o'], all = Object.keys(srs()).filter((k) => pre.includes(k[0])).length;
     dueBox.innerHTML = n ? `🔁 <b>${n}</b> élément${n > 1 ? 's' : ''} raté${n > 1 ? 's' : ''} à revoir aujourd'hui : ${n > 1 ? 'ils passent' : 'il passe'} en premier dans la série.` : all ? `🔁 Rien à revoir aujourd'hui (${all} élément${all > 1 ? 's' : ''} en répétition espacée).` : '';
@@ -719,10 +737,12 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
     document.querySelectorAll('.tabs a').forEach((a) => a.setAttribute('aria-current', a.dataset.t === tab));
     fp.hidden = tab !== 'frise'; cp.hidden = tab !== 'carte'; bp.hidden = tab !== 'classement';
     document.getElementById('kindf').hidden = tab !== 'carte';
+    document.getElementById('thmf').hidden = tab !== 'frise';
+    thOpts();
     document.getElementById('launch').hidden = tab === 'classement';
     if (tab === 'classement') { board(); showDue(); return; }
     document.getElementById('ltitle').textContent = tab === 'frise' ? 'Placer sur la frise' : 'Placer sur la carte';
-    document.getElementById('lsub').textContent = tab === 'frise' ? 'Dater chaque événement sur une frise chronologique : 10 questions, une note sur 20.' : 'Situer un conflit ou une conférence d\'un point, colorier les pays d\'une organisation : 10 questions, une note sur 20.';
+    document.getElementById('lsub').textContent = tab === 'frise' ? `Dater 10 événements d'un même thème sur une frise chronologique, pour les relier entre eux : une note sur 20. ${ALLF.length} dates en ${THEMES.length} thèmes.` : 'Situer un conflit ou une conférence d\'un point, colorier les pays d\'une organisation : 10 questions, une note sur 20.';
     const g = tab === 'frise' ? FG : CG, sv = load(SAVE(tab), null);
     const n = live(g, tab) ? g.i + 1 : sv && sv.sig === sig(tab) && sv.i < sv.keys.length ? sv.i + 1 : 0;
     document.getElementById('lgo').textContent = n > 1 ? `Reprendre la série (${n}/10)` : 'Commencer';
@@ -739,6 +759,7 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
   document.getElementById('pback').addEventListener('click', route);
   ch.addEventListener('change', route);
   kind.addEventListener('change', route);
+  thm.addEventListener('change', route);
   addEventListener('hashchange', route);
   addEventListener('hgg-cloud', () => { if (tab === 'classement') board(); });
   drawPlayers();
