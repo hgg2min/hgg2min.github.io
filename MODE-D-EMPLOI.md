@@ -294,3 +294,28 @@ Après chaque réponse, la fiche de l'événement s'affiche en grand, en haut de
 - Plus de motif rayé : les cartes de « Outils de révision », les boutons « Commencer » des panneaux, le choix actif des carrousels, les boutons principaux et les phases des frises utilisent le même dégradé que le bouton « Tableau de bord » (foncé → couleur → clair).
 - Réglage unique dans `outils/assets/site.css` : variables `--hgg-grad` (calculée à partir de la couleur `--c` de l'élément) et `--hgg-grad-ink` (boutons noirs).
 - Frises : chaque phase a son dégradé (`gradStops` dans `outils/gabarits/frises.html`) ; les phases « secondaires » (anciennement à points) sont en version pâle avec un fin contour.
+
+## Ambiances, taille du texte, couleur d'outil
+- Roue crantée (ou menu ☰ → Réglages) : 6 ambiances de couleur (classique, papier, océan, forêt, crépuscule, sable), chacune en clair et en sombre, et 4 tailles de texte.
+- Chaque outil a sa couleur, rappelée par une fine bande sous le titre de la page.
+
+## Mes erreurs, Reprendre, Mon plan
+- **Mes erreurs** (Flashcards → « ⚠ Mes erreurs ») : un paquet commun qui reçoit automatiquement ce que tu rates partout (flashcards « à revoir », défi, mode 2 minutes, page blanche sous 14, Placer, Plan de dissertation, Ordre de grandeur, « Me tester » dans les fiches). Une erreur revient le lendemain ; réussie, elle disparaît.
+- **Reprendre où j'en étais** (accueil) : erreurs à revoir, J-n du plan, et les 3 dernières pages ouvertes (à l'article près dans les fiches).
+- **Mon plan** (Tableau de bord) : une échéance + des chapitres → une liste de tâches chaque jour, qui se cochent toutes seules.
+
+## Nouveaux exercices
+- **Mode 2 minutes** : sprint de rappel chronométré, combo et record.
+- **Plan de dissertation** : remettre dans l'ordre les parties d'un sujet, puis ranger des exemples dans la bonne partie.
+- **Ordre de grandeur** : estimer un chiffre clé du cours sur une règle (10 points si pile dessus).
+- **Page blanche** : la correction surligne ce que tu as trouvé avec le code couleur du site (dates, personnes, lieux, chiffres, notions).
+
+## Dans les fiches (téléphone)
+- **🧠 Me tester** (en bas) : dates, noms, lieux, chiffres et notions sont masqués ; touche pour révéler, puis « Je savais / À revoir ».
+- Glisser à gauche / à droite pour passer à l'article suivant / précédent. Petite vibration aux validations (Android).
+
+## Appli, hors ligne, rappels
+- Le site s'installe comme une appli (menu ☰ → Réglages → « 📲 Installer l'appli », ou « Sur l'écran d'accueil » sur iPhone).
+- Hors ligne : tout le cours et les outils sont gardés sur l'appareil après la première visite ; un petit message s'affiche quand la connexion tombe.
+- Rappel quotidien (Tableau de bord → Mon plan → « 🔔 Rappel chaque jour à… ») : notification à l'heure choisie si tu n'as pas encore révisé. Site fermé : seulement avec l'appli installée sur Android/Chrome ; sinon, quand le site est ouvert.
+- Transitions douces entre les pages, impression propre (sans barres ni boutons) sur toutes les pages.

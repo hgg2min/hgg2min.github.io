@@ -124,3 +124,14 @@ html[data-theme=dark] #hgg-pop .d{color:#CFC9BD}
 html[data-theme=dark] #hgg-pop .acts a{background:#2A2825;border-color:#3A3833;color:#E8E4DA}
 html[data-theme=dark] #hgg-pop .x{color:#A8A297}
 html[data-theme=dark] #hgg-pop .x:hover{background:#2A2825}
+
+/* transitions douces entre les pages */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:hggVtOut .16s ease-in both}
+::view-transition-new(root){animation:hggVtIn .22s ease-out both}
+@keyframes hggVtOut{to{opacity:0}}
+@keyframes hggVtIn{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+.hgg-net{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:10003;transform:translate(-50%,12px);max-width:90vw;padding:9px 16px;border-radius:999px;background:rgba(28,28,26,.9);color:#fff;font:600 13px Inter,system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.hgg-net.on{opacity:1;transform:translate(-50%,0)}
+@media print{.hgg-net,.hgg-drawer,.hgg-veil,.hgg-credit{display:none!important}html.hgg-quiz .entry span,html.hgg-quiz .pts span.term{color:inherit!important;background:none!important}}

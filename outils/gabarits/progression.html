@@ -175,6 +175,12 @@ main{padding-block:18px 48px}
 .plan .ph .j small{display:block;font:600 11.5px Inter,system-ui,sans-serif;opacity:.8;text-align:right}
 .plan .ph .ed{border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:6px 12px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
 .plan .pb{padding:14px 20px 18px}
+.plan .rap{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:14.5px}
+.plan .rap .sw{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600}
+.plan .rap input[type=checkbox]{width:18px;height:18px;accent-color:#0E2A4D}
+.plan .rap input[type=time]{font:600 14px Inter,system-ui,sans-serif;padding:5px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.plan .rap small{flex-basis:100%;color:var(--sub);font-size:12.5px}
+.plan .rap small:empty{display:none}
 .plan .todo{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .plan .todo li a{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;text-decoration:none}
 .plan .todo li a:hover{border-color:var(--ink)}
@@ -217,6 +223,23 @@ main{padding-block:18px 48px}
   const PKEY = 'hgg-plan';
   const savePlan = (v) => { try { localStorage.setItem(PKEY, JSON.stringify(v)); } catch (e) {} };
   let planEdit = false;
+  // rappel quotidien (notification) : réglé ici, envoyé par le navigateur quand il le permet
+  function rappelHtml() {
+    if (!window.HGG_RAPPEL || !HGG_RAPPEL.supported()) return '';
+    const r = HGG_RAPPEL.get(), on = r.on && Notification.permission === 'granted';
+    return `<div class="rap"><label class="sw"><input type="checkbox" id="rp-on"${on ? ' checked' : ''}><span>🔔 Rappel chaque jour à</span></label><input type="time" id="rp-h" value="${esc(r.h || '18:00')}" aria-label="Heure du rappel"><small id="rp-msg">${Notification.permission === 'denied' ? 'Les notifications sont bloquées pour ce site : autorise-les dans les réglages du navigateur.' : on ? (HGG_RAPPEL.background() ? 'Rappel actif, même site fermé (si l\'appli est installée).' : 'Rappel actif quand le site est ouvert dans un onglet ; pour l\'avoir site fermé, installe l\'appli (menu ☰ → Réglages).') : ''}</small></div>`;
+  }
+  function bindRappel() {
+    const on = planEl.querySelector('#rp-on'), h = planEl.querySelector('#rp-h'), msg = planEl.querySelector('#rp-msg');
+    if (!on) return;
+    const go = () => HGG_RAPPEL.set(on.checked, h.value).then((st) => {
+      if (!on.checked) { msg.textContent = 'Rappel désactivé.'; return; }
+      if (st === 'denied' || st === 'default') { on.checked = false; HGG_RAPPEL.set(false); msg.textContent = st === 'denied' ? 'Notifications refusées : autorise-les dans les réglages du navigateur pour avoir le rappel.' : 'Rappel non activé.'; return; }
+      if (st === 'unsupported') { on.checked = false; msg.textContent = 'Ce navigateur ne gère pas les notifications.'; return; }
+      msg.textContent = st === 'background' ? `Rappel actif à ${h.value}, même site fermé.` : `Rappel actif à ${h.value} quand le site est ouvert ; installe l'appli (menu ☰ → Réglages) pour l'avoir site fermé.`;
+    });
+    on.addEventListener('change', go); h.addEventListener('change', () => { if (on.checked) go(); });
+  }
   function drawPlan() {
     const P = load(PKEY, null);
     const chOpts = (sel) => DATA.fiches.map((f) => `<label><input type="checkbox" name="ch" value="${esc(f.file)}"${!sel || sel.includes(f.file) ? ' checked' : ''}>${f.n}. ${esc(f.t)}</label>`).join('');
@@ -227,7 +250,8 @@ main{padding-block:18px 48px}
         `<div><label for="pl-d">Date</label><input type="date" id="pl-d" value="${esc(d0)}" min="${today()}" required></div></div>` +
         `<label>Chapitres à réviser</label><div class="chs">${chOpts(P && P.ch)}</div>` +
         `<div class="row2"><button class="btn primary" type="submit">${P ? 'Mettre à jour le plan' : 'Créer mon plan'}</button>${P ? '<button class="btn" type="button" id="pl-x">Supprimer le plan</button>' : ''}</div></form>` +
-        `<p class="note">Le site découpe ce qu'il te reste à apprendre en doses quotidiennes jusqu'à la date, et les coche tout seul quand tu les fais.</p></div>`;
+        `<p class="note">Le site découpe ce qu'il te reste à apprendre en doses quotidiennes jusqu'à la date, et les coche tout seul quand tu les fais.</p>${rappelHtml()}</div>`;
+      bindRappel();
       planEl.querySelector('#pf').addEventListener('submit', (e) => {
         e.preventDefault();
         const ch = [...planEl.querySelectorAll('input[name=ch]:checked')].map((x) => x.value);
@@ -266,7 +290,8 @@ main{padding-block:18px 48px}
     planEl.innerHTML = `<div class="ph"><div><h2>${esc(P.label)}</h2><span style="opacity:.85;font-size:13.5px">${new Date(P.date + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</span></div>` +
       `<div class="j">J-${left}<small>${left > 1 ? 'jours restants' : 'c\'est demain !'}</small></div><button class="ed" type="button" id="pl-e">Modifier</button></div>` +
       `<div class="pb"><ul class="todo">${tasks.map((t) => `<li class="${t.d ? 'done' : ''}"><a href="${t.u}"${t.k ? ` data-k="${t.k}"` : ''}><i>${t.d ? '✓' : ''}</i><span><b>${esc(t.b)}</b><small>${esc(t.s)}</small></span><em>${t.e}</em></a></li>`).join('')}</ul>` +
-      `<div class="bar"><i style="width:${Math.round(nd / tasks.length * 100)}%"></i></div><p class="note">Aujourd'hui : ${nd}/${tasks.length} fait${nd > 1 ? 's' : ''}. Les flashcards et le défi se cochent tout seuls ; le reste se coche quand tu ouvres l'exercice.</p></div>`;
+      `<div class="bar"><i style="width:${Math.round(nd / tasks.length * 100)}%"></i></div><p class="note">Aujourd'hui : ${nd}/${tasks.length} fait${nd > 1 ? 's' : ''}. Les flashcards et le défi se cochent tout seuls ; le reste se coche quand tu ouvres l'exercice.</p>${rappelHtml()}</div>`;
+    bindRappel();
     planEl.querySelector('#pl-e').addEventListener('click', () => { planEdit = true; drawPlan(); });
     planEl.querySelectorAll('a[data-k]').forEach((a) => a.addEventListener('click', () => { const all = load('hgg-plan-done', {}); all[today()] = Object.assign(all[today()] || {}, { [a.dataset.k]: 1 }); for (const k of Object.keys(all)) if (k < today()) delete all[k]; try { localStorage.setItem('hgg-plan-done', JSON.stringify(all)); } catch (e) {} }));
   }

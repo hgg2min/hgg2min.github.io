@@ -436,5 +436,66 @@
     window.addEventListener('hgg-sync', markTheme);
     drawer.addEventListener('click', function (e) { if (e.target.closest('a[href^="#"]')) close(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    // « Installer l'appli » : proposé dans le menu quand le navigateur le permet
+    var inst = document.createElement('button'); inst.type = 'button'; inst.className = 'focus hgg-inst'; inst.hidden = !window.__hggInstall; inst.textContent = "📲 Installer l'appli sur cet appareil";
+    sets.appendChild(inst);
+    window.addEventListener('hgg-installable', function () { inst.hidden = false; });
+    inst.addEventListener('click', function (e) { e.stopPropagation(); var p = window.__hggInstall; if (!p) return; p.prompt(); p.userChoice.then(function () { window.__hggInstall = null; inst.hidden = true; }); });
   });
+
+  // ---------- appli hors ligne (service worker) + rappel quotidien ----------
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__hggInstall = e; window.dispatchEvent(new Event('hgg-installable')); });
+  var SW_OK = 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1');
+  if (SW_OK) window.addEventListener('load', function () { navigator.serviceWorker.register(BASE + 'sw.js').catch(function () {}); });
+  function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  // le service worker ne lit pas le localStorage : on lui recopie le réglage du rappel (et « vu aujourd'hui »)
+  function rappelMeta() {
+    if (!SW_OK || !window.caches) return Promise.resolve();
+    var r = {}; try { r = JSON.parse(localStorage.getItem('hgg-rappel') || '{}'); } catch (e) {}
+    r.seen = today();
+    return caches.open('hgg-meta').then(function (c) { return c.match('/__hgg-rappel').then(function (m) { return m ? m.json() : {}; }).then(function (old) { r.told = old.told; return c.put('/__hgg-rappel', new Response(JSON.stringify(r))); }); }).catch(function () {});
+  }
+  rappelMeta();
+  window.HGG_RAPPEL = {
+    get: function () { try { return JSON.parse(localStorage.getItem('hgg-rappel') || '{}'); } catch (e) { return {}; } },
+    supported: function () { return 'Notification' in window; },
+    background: function () { return SW_OK && 'periodicSync' in (window.ServiceWorkerRegistration ? ServiceWorkerRegistration.prototype : {}); },
+    set: function (on, h) {
+      var cur = window.HGG_RAPPEL.get(); cur.on = !!on; if (h) cur.h = h;
+      try { localStorage.setItem('hgg-rappel', JSON.stringify(cur)); } catch (e) {}
+      rappelMeta();
+      if (!on) return Promise.resolve('off');
+      if (!('Notification' in window)) return Promise.resolve('unsupported');
+      return Notification.requestPermission().then(function (perm) {
+        if (perm !== 'granted') return perm;
+        if (!SW_OK) return 'granted';
+        return navigator.serviceWorker.ready.then(function (reg) {
+          if (!reg.periodicSync) return 'granted';
+          return navigator.permissions.query({ name: 'periodic-background-sync' }).then(function (st) {
+            if (st.state !== 'granted') return 'granted';
+            return reg.periodicSync.register('hgg-rappel', { minInterval: 3 * 3600 * 1000 }).then(function () { return 'background'; });
+          }).catch(function () { return 'granted'; });
+        });
+      });
+    },
+  };
+  // site ouvert à l'heure du rappel : petite notification si rien n'a encore été révisé aujourd'hui
+  (function () {
+    var r = window.HGG_RAPPEL.get(); if (!r.on || !r.h || !('Notification' in window) || Notification.permission !== 'granted') return;
+    var p = r.h.split(':'), at = new Date(); at.setHours(+p[0], +p[1] || 0, 0, 0);
+    var ms = at - new Date(); if (ms < 0 || ms > 12 * 3600 * 1000) return;
+    setTimeout(function () {
+      var log = {}; try { log = JSON.parse(localStorage.getItem('hgg-srs-log') || '{}'); } catch (e) {}
+      var d = new Date(); if (d.getHours() < 4) d.setDate(d.getDate() - 1); var k = d.toISOString().slice(0, 10); if (log[k] && log[k].n) return;
+      try { new Notification("L'HGG en un peu plus de 2 min", { body: "C'est l'heure de réviser : tes flashcards du jour t'attendent.", icon: BASE + 'assets/icone-192.png', tag: 'hgg-rappel' }); } catch (e) {}
+    }, ms);
+  })();
+  // hors ligne : on prévient une fois, discrètement
+  function netToast(on) {
+    var t = document.querySelector('.hgg-net'); if (!t) { t = document.createElement('div'); t.className = 'hgg-net'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.textContent = on ? '✓ De nouveau en ligne' : 'Hors ligne : les pages déjà ouvertes restent disponibles';
+    t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(function () { t.classList.remove('on'); }, on ? 2200 : 4500);
+  }
+  window.addEventListener('offline', function () { netToast(false); });
+  window.addEventListener('online', function () { netToast(true); });
 })();

@@ -186,6 +186,7 @@ for (const d of ['cours', 'telechargements', 'assets']) fs.mkdirSync(path.join(O
 const ASSETS = path.join(ROOT, 'outils', 'assets');
 const asset = (name) => fs.readFileSync(path.join(ASSETS, name), 'utf8');
 fs.copyFileSync(path.join(ASSETS, 'site.css'), path.join(OUT, 'assets', 'site.css'));
+for (const n of ['icone-192.png', 'icone-512.png', 'icone-180.png', 'icone.svg']) fs.copyFileSync(path.join(ASSETS, n), path.join(OUT, 'assets', n));
 
 const site = programme.site;
 // Numéro de version de la feuille de style : force les navigateurs à recharger la nouvelle version
@@ -217,11 +218,14 @@ const NAV_DATA = {
   ],
   outils: [{ href: 'verification.html', t: 'Vérification des fiches', i: 'check' }],
 };
-const NAV = (base, here) => `<script>window.HGG_NAV = ${JSON.stringify(NAV_DATA).replace(/</g, '\\u003c')}; window.HGG_BASE = '${base}'; window.HGG_HERE = '${here}';</script>\n<script>\n${asset('nav.js')}</script>\n<script type="module">\n${asset('sync.js')}</script>\n`;
+// les polices viennent de fonts.gstatic.com : connexion ouverte d'avance (gagne ~100-300 ms au premier affichage)
+const PRECO = (m) => '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' + m;
+const NAV = (base, here) => `<link rel="manifest" href="${base}manifest.webmanifest">\n<link rel="icon" href="${base}assets/icone.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="${base}assets/icone-180.png">\n<meta name="theme-color" content="#1C1C1A">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<script>window.HGG_NAV = ${JSON.stringify(NAV_DATA).replace(/</g, '\\u003c')}; window.HGG_BASE = '${base}'; window.HGG_HERE = '${here}';</script>\n<script>\n${asset('nav.js')}</script>\n<script type="module">\n${asset('sync.js')}</script>\n`;
 const tpl = (name, vars, here = name === 'accueil.html' ? 'index.html' : name) => fs.readFileSync(path.join(TPL, name), 'utf8')
   .replace(/\{\{(\w+)\}\}/g, (_, k) => vars[k] ?? '')
   .replace('</head>', THEME + NAV('', here) + '</head>')
-  .replace('href="assets/site.css"', `href="assets/site.css?v=${CSS_V}"`);
+  .replace('href="assets/site.css"', `href="assets/site.css?v=${CSS_V}"`)
+  .replace(/<link[^>]*fonts\.googleapis\.com\/css2/, PRECO);
 
 // Fiches : version « téléchargement » (fiche d'origine + affichage téléphone + mise en page d'impression)
 // et version « lecture en ligne » (la même + barres de navigation, fiches des noms, essentiels)
@@ -242,7 +246,7 @@ ${READ}`;
 for (const f of fiches) {
   const h = withPrint(f.html);
   fs.writeFileSync(path.join(OUT, 'telechargements', f.file), h);
-  fs.writeFileSync(path.join(OUT, 'cours', f.file), h.replace('</head>', THEME + NAV('../', `cours/${f.file}`) + '</head>').replace('</body>', dock(f) + '</body>'));
+  fs.writeFileSync(path.join(OUT, 'cours', f.file), h.replace(/<link[^>]*fonts\.googleapis\.com\/css2/, PRECO).replace('</head>', THEME + NAV('../', `cours/${f.file}`) + '</head>').replace('</body>', dock(f) + '</body>'));
 }
 
 // Accueil
@@ -699,6 +703,19 @@ if (HAS_PDF) {
   }
   await browser.close();
   console.log(`✓ ${fiches.length} PDF généré(s)` + (HAS_PDFTOTEXT ? ', avec numéros de page dans le lexique et l\'index' : ''));
+}
+
+// Appli installable + hors ligne : manifeste et service worker (liste des pages à garder sous la main)
+fs.writeFileSync(path.join(OUT, 'manifest.webmanifest'), JSON.stringify({
+  name: site.titre || "L'HGG en un peu plus de 2 min", short_name: "L'HGG", lang: 'fr', start_url: './index.html', scope: './', display: 'standalone',
+  background_color: '#F7F5F0', theme_color: '#1C1C1A', description: 'Fiches, flashcards et exercices pour réviser l\'HGG en prépa.',
+  icons: [{ src: 'assets/icone-192.png', sizes: '192x192', type: 'image/png' }, { src: 'assets/icone-512.png', sizes: '512x512', type: 'image/png' }, { src: 'assets/icone-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }, { src: 'assets/icone.svg', sizes: 'any', type: 'image/svg+xml' }],
+}, null, 2));
+{
+  const files = ['./', ...fs.readdirSync(OUT).filter((n) => n.endsWith('.html')), ...fs.readdirSync(path.join(OUT, 'cours')).map((n) => 'cours/' + n), `assets/site.css?v=${CSS_V}`, 'assets/icone-192.png', 'assets/icone.svg', 'manifest.webmanifest'];
+  const h = createHash('sha1');
+  for (const f of files) { const fp = path.join(OUT, f.split('?')[0]); if (fs.existsSync(fp) && fs.statSync(fp).isFile()) h.update(fs.readFileSync(fp)); }
+  fs.writeFileSync(path.join(OUT, 'sw.js'), asset('sw.js').replace('__V__', h.digest('hex').slice(0, 10)).replace('__FILES__', JSON.stringify(files)));
 }
 
 console.log(`✓ ${fiches.length} fiche(s), ${lexique.length} entrées de lexique → _site/`);

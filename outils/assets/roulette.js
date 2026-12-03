@@ -72,14 +72,15 @@
     if (lab) track.setAttribute('aria-label', lab.trim());
     sel.classList.add('rl-native'); sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true');
     sel.insertAdjacentElement('afterend', car);
-    var chips = [], sig = '', applying = false, settleT = 0, raf = 0;
+    var chips = [], sig = '', applying = false, settleT = 0, raf = 0, uid = 'rl' + Math.random().toString(36).slice(2, 8);
+    track.setAttribute('aria-orientation', 'horizontal');
     function build() {
       var s2 = Array.prototype.map.call(sel.options, function (o) { return o.value + '|' + o.text + '|' + o.disabled; }).join('\n');
       if (s2 === sig) return false;
       sig = s2;
       track.innerHTML = Array.prototype.map.call(sel.options, function (o) {
         var g = o.parentNode.tagName === 'OPTGROUP' ? '<small>' + esc(o.parentNode.label) + '</small>' : '';
-        return '<span class="rl-c' + (o.disabled ? ' dis' : '') + '" role="option" data-i="' + o.index + '" title="' + esc(o.text) + '">' + g + esc(o.text) + '</span>';
+        return '<span class="rl-c' + (o.disabled ? ' dis' : '') + '" role="option" id="' + uid + '-' + o.index + '" aria-selected="false"' + (o.disabled ? ' aria-disabled="true"' : '') + ' data-i="' + o.index + '" title="' + esc(o.text) + '">' + g + esc(o.text) + '</span>';
       }).join('');
       chips = Array.prototype.slice.call(track.children);
       return true;
@@ -89,7 +90,7 @@
       chips.forEach(function (c, k) { var q = c.getBoundingClientRect(), d = Math.abs(q.left + q.width / 2 - mid); if (d < bd) { bd = d; best = k; } });
       return best;
     }
-    function paint() { raf = 0; var k = centerOf(); chips.forEach(function (c, j) { c.classList.toggle('on', j === k); }); }
+    function paint() { raf = 0; var k = centerOf(); chips.forEach(function (c, j) { c.classList.toggle('on', j === k); c.setAttribute('aria-selected', j === k ? 'true' : 'false'); }); if (chips[k]) track.setAttribute('aria-activedescendant', chips[k].id); }
     function goTo(k, smooth) {
       var c = chips[k]; if (!c || !track.clientWidth) return;
       track.scrollTo({ left: c.offsetLeft - (track.clientWidth - c.offsetWidth) / 2, behavior: smooth ? 'smooth' : 'auto' });
@@ -121,6 +122,7 @@
     }, { passive: false });
     track.addEventListener('click', function (e) { var c = e.target.closest('.rl-c'); if (c && !c.classList.contains('dis')) goTo(chips.indexOf(c), true); });
     track.addEventListener('keydown', function (e) {
+      if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); goTo(e.key === 'Home' ? 0 : chips.length - 1, true); return; }
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       e.preventDefault(); goTo(Math.max(0, Math.min(chips.length - 1, centerOf() + (e.key === 'ArrowRight' ? 1 : -1))), true);
     });
