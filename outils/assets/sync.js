@@ -103,18 +103,19 @@ window.HGG_CLOUD = {
     return true;
   },
   // classement aux points : chacun publie son total (points des séances et des quiz) dans sa ligne du classement
-  async pushXp() {
+  async pushXp(force) {
     if (!user) return false;
-    let xp = 0; try { xp = Math.round((JSON.parse(localStorage.getItem('hgg-xp')) || {}).xp || 0); } catch (e) {}
+    let xp = 0; try { xp = window.HGG_RANK ? window.HGG_RANK.score() : Math.round((JSON.parse(localStorage.getItem('hgg-xp')) || {}).xp || 0); } catch (e) {}
     const k = 'hgg-xp-sent', last = localStorage.getItem(k);
-    if (last === user.uid + ':' + xp) return true;
-    await setDoc(doc(db, 'classement', user.uid), { nom: pseudo(), xp, at: Date.now() }, { merge: true });
+    if (last === user.uid + ':' + xp && !force) return true;
+    const g = window.HGG_RANK ? window.HGG_RANK.now().k : 0;
+    await setDoc(doc(db, 'classement', user.uid), { nom: pseudo(), xp, g, at: Date.now() }, { merge: true });
     try { localStorage.setItem(k, user.uid + ':' + xp); } catch (e) {}
     return true;
   },
   async topXp() {
     const snap = await getDocs(query(collection(db, 'classement'), orderBy('xp', 'desc'), limit(100)));
-    return snap.docs.map((d) => ({ id: d.id, nom: d.data().nom, xp: d.data().xp || 0 })).filter((x) => x.xp > 0);
+    return snap.docs.map((d) => ({ id: d.id, nom: d.data().nom, xp: d.data().xp || 0, g: d.data().g || 0 }));
   },
   async rename() { if (user) await setDoc(doc(db, 'classement', user.uid), { nom: pseudo(), at: Date.now() }, { merge: true }); },
   async top(kind) {

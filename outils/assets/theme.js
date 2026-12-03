@@ -34,9 +34,8 @@
     ':root[data-amb]:not([data-amb=classique]):not([data-theme=dark]) body{background-color:var(--bg)}' +
     ':root[data-amb]:not([data-amb=classique])[data-theme=dark] body{background-color:var(--bg)}' +
     // taille du texte : on agrandit la zone de lecture
-    ':root[data-ts=l] main,:root[data-ts=l] .page,:root[data-ts=l] .wrap:not(.top .wrap){zoom:1.1}' +
-    ':root[data-ts=xl] main,:root[data-ts=xl] .page,:root[data-ts=xl] .wrap:not(.top .wrap){zoom:1.22}' +
-    ':root[data-ts=s] main,:root[data-ts=s] .page,:root[data-ts=s] .wrap:not(.top .wrap){zoom:.92}' +
+    // un seul zoom par branche : jamais sur un bloc déjà à l'intérieur d'un bloc zoomé (sinon les tailles se multiplient)
+    [['s', .92], ['l', 1.1], ['xl', 1.22]].map(function (z) { return ':root[data-ts=' + z[0] + '] :is(main,.page,.wrap):not(.top .wrap):not(.topbar *):not(:is(main,.page,.wrap) *){zoom:' + z[1] + '}'; }).join('') +
     '.hgg-amb{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}' +
     '.hgg-amb button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;border:1.5px solid transparent;border-radius:10px;background:none;color:inherit;font:600 11.5px Inter,system-ui,sans-serif;cursor:pointer}' +
     '.hgg-amb button i{display:block;width:100%;height:26px;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}' +

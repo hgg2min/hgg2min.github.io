@@ -878,19 +878,9 @@ html.hgg-exo{--exo-w:960px}
   // points : ce qu'on gagne quand c'est juste (les séries de bonnes réponses multiplient les points)
   const PTS = { flash: 5, err: 5, rat: 5, vf: 5, qcm: 10, chronoItem: 5, planPart: 8, rapEl: 4, ctrl: 20, bloc: 25, seance: 50, parfait: 30 };
   // grades : petit médaillon dessiné à la main pour chacun
-  const GRADES = [
-    { xp: 0, t: 'Apprenti géopolitologue', c: '#7A8A99', d: 'M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z' },
-    { xp: 400, t: 'Lecteur de cartes', c: '#2E6B3A', d: 'M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20zM9 4v13.5M15 6.5V20' },
-    { xp: 1000, t: 'Analyste', c: '#0E6E6A', d: 'M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.5 15.5 21 21' },
-    { xp: 2000, t: 'Attaché d\'ambassade', c: '#1F5FA8', d: 'M4 8h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM9 8V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V8M3 13.5h18' },
-    { xp: 3500, t: 'Conseiller diplomatique', c: '#5B3FA0', d: 'M20 4C12 4 7 9 6 17l-2 3M6 17c5 0 9-2.5 11-7M9 13h5' },
-    { xp: 5500, t: 'Consul', c: '#8B4A1C', d: 'M12 3a6 6 0 1 1 0 12 6 6 0 0 1 0-12zM9 14.2 7.5 21l4.5-2.2 4.5 2.2-1.5-6.8M10 9l1.5 1.5L14.5 7.5' },
-    { xp: 8000, t: 'Ambassadeur', c: '#B3372C', d: 'M6 21V3.5M6 4h12l-2.5 4.5L18 13H6' },
-    { xp: 11500, t: 'Négociateur de traités', c: '#9A6B00', d: 'M4 20h7M15 4l5 5-9.5 9.5H5.5v-5zM13 6l5 5' },
-    { xp: 16000, t: 'Ministre des Affaires étrangères', c: '#1C3A5F', d: 'M3 9.5 12 4l9 5.5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18' },
-    { xp: 22000, t: 'Secrétaire général de l\'ONU', c: '#0B6FA4', d: 'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM3 12h18M12 3c-3.2 3.6-3.2 14.4 0 18M12 3c3.2 3.6 3.2 14.4 0 18' },
-  ];
-  const gradeIx = (xp) => { let k = 0; GRADES.forEach((g, i) => { if (xp >= g.xp) k = i; }); return k; };
+  // grades communs au site (nav.js) : points de tout le travail + maîtrise du programme des deux ans
+  const GRADES = HGG_RANK.GRADES;
+  const gradeIx = (xp) => { const n = HGG_RANK.now(); if (xp == null) return n.k; let cur = 0; try { cur = (JSON.parse(localStorage.getItem('hgg-xp')) || {}).xp || 0; } catch (e) {} return HGG_RANK.ix(n.pts - cur + xp, n.m.share); };
   const medal = (k, sz = 46, locked = false) => { const g = GRADES[k]; return `<span class="se-med${locked ? ' lock' : ''}" style="--g:${g.c};width:${sz}px;height:${sz}px" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${g.d}"/></svg></span>`; };
   const fmtP = (n) => Math.round(n).toLocaleString('fr-FR');
   const plural = (n, w) => `${n} ${w}${n > 1 ? 's' : ''}`;
@@ -953,12 +943,12 @@ html.hgg-exo{--exo-w:960px}
   function seSaved() { try { const x = JSON.parse(localStorage.getItem(SAVE_K) || 'null'); return x && Date.now() - x.at < 36e5 * 20 ? x : null; } catch (e) { return null; } }
   const seForget = () => { try { localStorage.removeItem(SAVE_K); } catch (e) {} };
 
-  function rankBox(xp) {
-    const k = gradeIx(xp), g = GRADES[k], nx = GRADES[k + 1];
+  function rankBox() {
+    const R = HGG_RANK.now(), xp = R.pts, k = R.k, g = GRADES[k], nx = GRADES[k + 1], sh = R.m.share;
     const pc = nx ? Math.min(100, (xp - g.xp) / (nx.xp - g.xp) * 100) : 100;
     return `<div class="se-rank" style="--g:${g.c}">${medal(k, 58)}<div class="se-rk"><span class="se-gl">Grade ${k + 1}/${GRADES.length}</span><b>${g.t}</b>` +
-      `<div class="se-bar"><i style="width:${pc}%"></i></div><small>${fmtP(xp)} pts${nx ? ` · encore ${fmtP(nx.xp - xp)} pts pour devenir <b>${nx.t}</b>` : ' · grade maximal, chapeau !'}</small></div></div>` +
-      `<details class="se-ladder"><summary>Voir tous les grades</summary><ol>${GRADES.map((G, i) => `<li class="${i <= k ? 'got' : ''}${i === k ? ' here' : ''}">${medal(i, 34, i > k)}<span><b>${G.t}</b><small>${i ? fmtP(G.xp) + ' pts' : 'Départ'}</small></span></li>`).join('')}</ol>` +
+      `<div class="se-bar"><i style="width:${pc}%"></i></div><small>${fmtP(xp)} pts${nx ? ` · pour devenir <b>${nx.t}</b> : ${[xp < nx.xp ? `encore ${fmtP(nx.xp - xp)} pts` : '', sh < nx.m ? `${Math.round(nx.m * 100)} % du programme des 2 ans maîtrisé` : ''].filter(Boolean).join(' et ')}` : ' · grade maximal, chapeau !'}</small></div></div>` +
+      `<details class="se-ladder"><summary>Voir tous les grades</summary><ol>${GRADES.map((G, i) => `<li class="${i <= k ? 'got' : ''}${i === k ? ' here' : ''}">${medal(i, 34, i > k)}<span><b>${G.t}</b><small>${i ? fmtP(G.xp) + ' pts' + (G.m ? ` · ${Math.round(G.m * 100)} % du programme maîtrisé` : '') : 'Départ'}</small></span></li>`).join('')}</ol>` +
       `<p class="se-how" data-bulb="Comment gagner des points">Comment gagner des points : flashcard sue ou vrai/faux juste +5 · QCM +10 · chiffre bien estimé jusqu'à +10 · événement bien classé +5 · partie de plan bien placée +8 · élément retrouvé au rappel libre +4 · question écrite juste +20 (presque +10). Bloc terminé +25, séance terminée +50, contrôle parfait +30. 🔥 Une série de bonnes réponses multiplie les points (×1,5 dès 3 d'affilée, ×2 dès 8).</p></details>`;
   }
 

@@ -82,6 +82,7 @@
     '@media(max-width:760px) and (display-mode:browser){.hgg-back{display:none!important}}' +
     '@media(min-width:1100px){.hgg-back{position:fixed;left:max(14px,env(safe-area-inset-left,0px));top:64px;margin:0;width:38px;height:38px}}' +
     '.hgg-back.in-slot{position:static!important;margin:0!important;width:34px!important;height:34px!important}' +
+    '.hgg-back.in-head{width:30px!important;height:30px!important;margin-right:2px!important}.hgg-back.in-head svg{width:17px;height:17px}' +
     '@media print{.hgg-back{display:none!important}}' +
     // bouton « Revenir à … » dans une fiche ouverte depuis une autre page
     '.hgg-return{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:9998;display:inline-flex;align-items:center;gap:8px;max-width:calc(100vw - 24px);' +
@@ -345,6 +346,13 @@
     })();
   };
 
+  // défilements commandés par le site (retour à une position, haut de page au lancement d'un exercice) : immédiats,
+  // sinon le défilement doux de la page les anime et la page « rebondit »
+  (function () {
+    var orig = window.scrollTo.bind(window);
+    window.scrollTo = function (a, b) { if (typeof a === 'number') return orig({ left: a, top: b || 0, behavior: 'instant' }); return orig(a); };
+  })();
+
   document.addEventListener('DOMContentLoaded', function () {
     bulbs();
     document.querySelectorAll('.hgg-launch > h2 + p:not([data-bulb])').forEach(function (p) { p.setAttribute('data-bulb', ''); p.setAttribute('data-bulb-at', 'prev'); });
@@ -434,9 +442,12 @@
       });
       var barEl = host.closest('.topbar, .top') || host;
       var slot = document.querySelector('.hgg-back-slot');   // une page peut lui réserver une place (carte mentale : rien en dessous)
+      var headRow = document.querySelector('.lhead > .wrap');   // page avec un titre : la flèche se range devant le titre (elle ne flotte plus par-dessus le contenu)
       if (slot) { back.classList.add('in-slot'); slot.appendChild(back); }
+      else if (headRow && headRow.querySelector(':scope > h1')) { back.classList.add('in-slot', 'in-head'); headRow.insertBefore(back, headRow.firstChild); }
       else barEl.insertAdjacentElement('afterend', back);   // petit écran : dans la page, juste sous la barre ; grand écran : flottante
-      var placeBack = function () { back.style.top = getComputedStyle(back).position === 'fixed' ? Math.max(0, barEl.getBoundingClientRect().bottom) + 12 + 'px' : ''; };
+      // flottante : collée sous la barre ; bornée pour ne pas sautiller quand la page rebondit (iPhone) ou quand la barre défile
+      var placeBack = function () { back.style.top = getComputedStyle(back).position === 'fixed' ? Math.min(Math.max(0, barEl.getBoundingClientRect().bottom), barEl.offsetHeight) + 12 + 'px' : ''; };
       placeBack();
       window.addEventListener('resize', placeBack);
       window.addEventListener('load', placeBack);

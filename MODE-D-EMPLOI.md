@@ -483,3 +483,18 @@ Les liens vers le cours s'ouvrent dans le même onglet ; au retour, le quiz (ou 
 
 ## Tableau de bord : classement et grades
 Sous le plan (colonne de gauche qui suit le défilement) : ton grade, la barre vers le suivant, l'échelle des 10 grades et le classement aux points des comptes (collection Firestore `classement`, champ `xp`, publié automatiquement à chaque connexion).
+
+## Points, grades et classement (assets/rang.js)
+- Points = séances et quiz (hgg-xp) + 2 par flashcard révisée + 10 par carte mûre + jusqu'à 10 par série Placer + page blanche (note × 4 + 5 par essai, 5 max) + 40 par khôlle enregistrée.
+- Grades : chaque grade demande des points ET une part du programme des deux ans maîtrisée (33 chapitres ; un chapitre pas encore en ligne compte 60 articles non maîtrisés). Paliers : 0/0, 300/0, 1 000/2 %, 2 500/5 %, 5 000/10 %, 9 000/20 %, 15 000/35 %, 24 000/55 %, 36 000/75 %, 50 000/95 %. Le dernier grade n'est donc atteignable qu'en apprenant tous les chapitres des deux années.
+- La maîtrise par chapitre est enregistrée par le tableau de bord (hgg-maitrise).
+- Classement : chaque compte publie ses points (champ xp) et son grade (g) dans `classement`.
+
+## Agenda : plusieurs .ics
+On peut importer plusieurs fichiers .ics (Pronote, colloscope, Apple…) ; chacun est gardé à part (✕ pour le retirer) et les échéances sont fusionnées.
+
+## Taille du texte, défilement, flèche retour
+- Le zoom de la taille du texte ne s'applique qu'une fois par branche (il se multipliait sur les blocs imbriqués).
+- Plus de défilement horizontal (html en overflow-x:clip).
+- Les défilements commandés par le site (retour à une position, haut de page) sont immédiats : la page ne « rebondit » plus.
+- La flèche retour se range devant le titre de la page ; sur les fiches, elle reste sous la barre sans sautiller.

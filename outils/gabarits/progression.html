@@ -37,6 +37,7 @@ main{padding-block:18px 48px}
 .pie .totl{font:500 10px Inter,system-ui,sans-serif;fill:var(--sub)}
 .ptab{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
 .ptab td{padding:3px 4px;border-bottom:1px solid var(--line);white-space:nowrap}
+@media(max-width:560px){.ptab td{white-space:normal}.pie{flex-wrap:wrap}}
 .ptab tr:last-child td{border-bottom:0;font-weight:700}
 .ptab td.r{text-align:right}.ptab td.p{text-align:right;color:var(--sub);width:4.2em}
 .ptab i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:-1px}
@@ -217,7 +218,7 @@ main{padding-block:18px 48px}
 .rank .rb{padding:14px 18px 16px}
 .rank .gr{display:flex;align-items:center;gap:12px}
 .rank .gr b{display:block;font-size:15.5px}.rank .gr small{color:var(--sub);font-size:12.5px}
-.rank .gbar{height:7px;border-radius:9px;background:var(--line);margin:10px 0 4px;overflow:hidden}.rank .gbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#B8860B,#F2C94C)}
+.rank .gbar{height:7px;border-radius:9px;background:var(--line);margin:10px 0 4px;overflow:hidden}.rank .gbar.m{margin-top:0}.rank .gbar.m i{background:linear-gradient(90deg,#1C5FA8,#5A8FD0)}.rank .gbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#B8860B,#F2C94C)}
 .rank .lad{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 2px}
 .rank .med{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 32% 28%,color-mix(in srgb,var(--g) 55%,#fff),var(--g) 62%,color-mix(in srgb,var(--g) 70%,#000))}
 .rank .med svg{width:54%;height:54%;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -283,6 +284,9 @@ main{padding-block:18px 48px}
 .agenda{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:14px}
 .agenda .ag-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .agenda .ag-h b{font-size:14.5px;margin-right:auto}
+.agenda .ag-src{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.agenda .ag-src span{display:inline-flex;align-items:center;gap:6px;padding:3px 4px 3px 10px;border:1px solid var(--line);border-radius:99px;font-size:12.5px;color:var(--sub)}
+.agenda .ag-src button{border:0;background:none;color:var(--sub);cursor:pointer;font-size:12px;padding:2px 6px;border-radius:99px}.agenda .ag-src button:hover{background:var(--line);color:var(--ink)}
 .agenda button,.agenda label.btn{font:600 13px Inter,system-ui,sans-serif;padding:7px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .agenda button.g{background:#1C5FA8;border-color:#1C5FA8;color:#fff}
 .agenda ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
@@ -349,12 +353,19 @@ main{padding-block:18px 48px}
     if (!GG.test(t) || (OTHER.test(title || '') && !GG.test(title || ''))) return null;
     return /(colles?|kh[oô]ll?es?|interro)/i.test(t) ? 'colle' : 'ds';
   }
-  const echs = () => load(EKEY, { list: [], src: '', at: 0 });
-  function keepEchs(list, src) {
-    const t = today(), seen = new Set();
-    list = list.filter((e) => e.d >= t && !seen.has(e.d + e.t) && seen.add(e.d + e.t)).sort((a, b) => a.d.localeCompare(b.d)).slice(0, 30);
-    try { localStorage.setItem(EKEY, JSON.stringify({ list, src, at: Date.now() })); } catch (e) {}
+  // plusieurs agendas possibles (Pronote, colloscope, Google…) : chaque source est gardée à part, puis tout est fusionné
+  const echs = () => { const E = load(EKEY, { list: [], src: '', at: 0 }); if (!E.srcs) E.srcs = E.list.length ? { [E.src || 'agenda']: { list: E.list, at: E.at } } : {}; return E; };
+  function saveEchs(srcs) {
+    const t = today(), seen = new Set(), names = Object.keys(srcs);
+    const list = names.flatMap((n) => srcs[n].list).filter((e) => e.d >= t && !seen.has(e.d + e.t) && seen.add(e.d + e.t)).sort((a, b) => a.d.localeCompare(b.d)).slice(0, 40);
+    try { localStorage.setItem(EKEY, JSON.stringify({ srcs, list, src: names.join(' + '), at: Math.max(0, ...names.map((n) => srcs[n].at)) })); } catch (e) {}
     autoPlan();
+  }
+  function keepEchs(list, src) {
+    const t = today(), E = echs();
+    list = list.filter((e) => e.d >= t).sort((a, b) => a.d.localeCompare(b.d)).slice(0, 40);
+    E.srcs[src] = { list, at: Date.now() };
+    saveEchs(E.srcs);
     return list;
   }
   // la prochaine échéance repérée devient le plan, sauf si tu as réglé toi-même un plan qui n'est pas encore passé
@@ -411,18 +422,23 @@ main{padding-block:18px 48px}
   function agendaHtml() {
     const E = echs(), list = E.list.filter((e) => e.d >= today());
     const fmtD = (d) => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
-    return `<div class="agenda"><div class="ag-h"><b>📅 Mon agenda <span data-bulb="">Le site repère dans ton agenda les DS et colles de géopolitique (titre avec « DS » ou « colle » et « géopo », « HGG » ou « GG ») et la prochaine devient automatiquement ton échéance.</span></b><button class="g" type="button" id="ag-g">${E.src === 'Google Agenda' ? 'Actualiser' : 'Connecter'} Google Agenda</button><label class="btn" for="ag-f">Importer un .ics (Apple)</label><input type="file" id="ag-f" accept=".ics,text/calendar" hidden></div>` +
+    return `<div class="agenda"><div class="ag-h"><b>📅 Mon agenda <span data-bulb="">Le site repère dans ton agenda les DS et colles de géopolitique (titre avec « DS » ou « colle » et « géopo », « HGG » ou « GG ») et la prochaine devient automatiquement ton échéance.</span></b><button class="g" type="button" id="ag-g">${E.srcs['Google Agenda'] ? 'Actualiser' : 'Connecter'} Google Agenda</button><label class="btn" for="ag-f">${Object.keys(E.srcs).some((n) => n !== 'Google Agenda') ? 'Ajouter un autre .ics' : 'Importer des .ics (Pronote, Apple…)'}</label><input type="file" id="ag-f" accept=".ics,text/calendar" multiple hidden></div>` +
+      (Object.keys(E.srcs).length ? `<div class="ag-src">${Object.keys(E.srcs).map((n) => `<span>${esc(n.replace(/^fichier /, '📄 '))} · ${E.srcs[n].list.filter((e) => e.d >= today()).length}<button type="button" data-rm="${esc(n)}" aria-label="Retirer ${esc(n)}">✕</button></span>`).join('')}</div>` : '') +
       (list.length ? `<ul>${list.slice(0, 5).map((e, i) => `<li><span class="k${e.k === 'colle' ? ' c' : ''}">${e.k === 'colle' ? 'Colle' : 'DS'}</span><span>${esc(e.t || e.lab)}<small>${fmtD(e.d)} · J-${Math.max(0, Math.round((new Date(e.d + 'T12:00:00') - new Date(today() + 'T12:00:00')) / DAY))}</small></span>${i ? `<button type="button" data-use="${e.d}">Viser celle-ci</button>` : ''}</li>`).join('')}</ul>` : '') +
-      `<p class="msg" id="ag-m">${E.at ? `Lu : ${E.src}, ${new Date(E.at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}.` : ''}</p></div>`;
+      `<p class="msg" id="ag-m">${E.at ? `Dernière lecture le ${new Date(E.at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}.` : ''}</p></div>`;
   }
   function bindAgenda() {
     const g = planEl.querySelector('#ag-g'), f = planEl.querySelector('#ag-f'), m = planEl.querySelector('#ag-m');
     if (!g) return;
     g.addEventListener('click', () => fromGoogle(m));
     f.addEventListener('change', () => {
-      const file = f.files[0]; if (!file) return;
-      file.text().then((t) => { const list = keepEchs(parseIcs(t), 'fichier ' + file.name.slice(0, 30)); drawPlan(); const mm = planEl.querySelector('#ag-m'); if (mm) mm.textContent = list.length ? `${list.length} DS ou colle${list.length > 1 ? 's' : ''} de géopolitique trouvé${list.length > 1 ? 's' : ''} dans le fichier.` : 'Aucun DS ni colle de géopolitique à venir dans ce fichier.'; });
+      const files = [...f.files]; if (!files.length) return;
+      Promise.all(files.map((file) => file.text().then((t) => [file.name, keepEchs(parseIcs(t), 'fichier ' + file.name.replace(/\.ics$/i, '').slice(0, 30)).length]))).then((res) => {
+        drawPlan(); const mm = planEl.querySelector('#ag-m');
+        if (mm) mm.textContent = res.map(([n, k]) => `${n} : ${k ? `${k} DS ou colle${k > 1 ? 's' : ''} de géopolitique` : 'aucun DS ni colle de géopolitique à venir'}`).join(' · ');
+      });
     });
+    planEl.querySelectorAll('[data-rm]').forEach((b) => b.addEventListener('click', () => { const E = echs(); delete E.srcs[b.dataset.rm]; saveEchs(E.srcs); drawPlan(); }));
     planEl.querySelectorAll('[data-use]').forEach((b) => b.addEventListener('click', () => {
       const e = echs().list.find((x) => x.d === b.dataset.use), P = load(PKEY, null); if (!e) return;
       savePlan({ label: e.lab, date: e.d, ch: P && P.ch ? P.ch : DATA.fiches.map((x) => x.file), from: today(), auto: false });
@@ -487,48 +503,46 @@ main{padding-block:18px 48px}
   setTimeout(() => { autoPlan(); drawPlan(); }, 0);
 
   // ---------- classement aux points et grades (mêmes grades que les séances) ----------
-  const GRADES = [
-    { xp: 0, t: 'Apprenti géopolitologue', c: '#7A8A99', d: 'M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z' },
-    { xp: 400, t: 'Lecteur de cartes', c: '#2E6B3A', d: 'M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20zM9 4v13.5M15 6.5V20' },
-    { xp: 1000, t: 'Analyste', c: '#0E6E6A', d: 'M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.5 15.5 21 21' },
-    { xp: 2000, t: 'Attaché d\'ambassade', c: '#1F5FA8', d: 'M4 8h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM9 8V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V8M3 13.5h18' },
-    { xp: 3500, t: 'Conseiller diplomatique', c: '#5B3FA0', d: 'M20 4C12 4 7 9 6 17l-2 3M6 17c5 0 9-2.5 11-7M9 13h5' },
-    { xp: 5500, t: 'Consul', c: '#8B4A1C', d: 'M12 3a6 6 0 1 1 0 12 6 6 0 0 1 0-12zM9 14.2 7.5 21l4.5-2.2 4.5 2.2-1.5-6.8M10 9l1.5 1.5L14.5 7.5' },
-    { xp: 8000, t: 'Ambassadeur', c: '#B3372C', d: 'M6 21V3.5M6 4h12l-2.5 4.5L18 13H6' },
-    { xp: 11500, t: 'Négociateur de traités', c: '#9A6B00', d: 'M4 20h7M15 4l5 5-9.5 9.5H5.5v-5zM13 6l5 5' },
-    { xp: 16000, t: 'Ministre des Affaires étrangères', c: '#1C3A5F', d: 'M3 9.5 12 4l9 5.5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18' },
-    { xp: 22000, t: 'Secrétaire général de l\'ONU', c: '#0B6FA4', d: 'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM3 12h18M12 3c-3.2 3.6-3.2 14.4 0 18M12 3c3.2 3.6 3.2 14.4 0 18' },
-  ];
-  const gIx = (xp) => { let k = 0; GRADES.forEach((g, i) => { if (xp >= g.xp) k = i; }); return k; };
-  const med = (k, cls = '') => `<span class="med ${cls}" style="--g:${GRADES[k].c}" title="${esc(GRADES[k].t)} · ${GRADES[k].xp.toLocaleString('fr-FR')} pts"><svg viewBox="0 0 24 24"><path d="${GRADES[k].d}"/></svg></span>`;
+  const GRADES = HGG_RANK.GRADES;
+  const med = (k, cls = '') => `<span class="med ${cls}" style="--g:${GRADES[k].c}" title="${esc(GRADES[k].t)} · ${GRADES[k].xp.toLocaleString('fr-FR')} pts${GRADES[k].m ? ` et ${Math.round(GRADES[k].m * 100)} % du programme des deux ans maîtrisé` : ''}"><svg viewBox="0 0 24 24"><path d="${GRADES[k].d}"/></svg></span>`;
   const fmt = (n) => Math.round(n).toLocaleString('fr-FR');
   const rankEl = document.getElementById('rank');
   let board = null, boardErr = '';
   function drawRank() {
-    const xp = (load('hgg-xp', { xp: 0 }).xp) || 0, k = gIx(xp), nx = GRADES[k + 1];
+    storeMastery();
+    const R = HGG_RANK.now(), xp = R.pts, k = R.k, nx = GRADES[k + 1], sh = R.m.share;
     const me = window.HGG_CLOUD && HGG_CLOUD.user && HGG_CLOUD.user();
     const pos = board && me ? board.findIndex((x) => x.id === me.uid) : -1;
     let list = '';
     if (board && board.length) {
-      const row = (x, i) => `<li class="${me && x.id === me.uid ? 'you' : ''}"><span class="n">${i + 1}</span>${med(gIx(x.xp))}<span>${esc(x.nom || 'Anonyme')}${me && x.id === me.uid ? ' (toi)' : ''}</span><span class="p">${fmt(x.xp)} pts</span></li>`;
+      const row = (x, i) => `<li class="${me && x.id === me.uid ? 'you' : ''}"><span class="n">${i + 1}</span>${med(me && x.id === me.uid ? k : Math.min(x.g || 0, GRADES.length - 1))}<span>${esc(x.nom || 'Anonyme')}${me && x.id === me.uid ? ' (toi)' : ''}</span><span class="p">${fmt(x.xp)} pts</span></li>`;
       list = '<ol>' + board.slice(0, 10).map(row).join('') + (pos >= 10 ? `<li class="gap">…</li>${row(board[pos], pos)}` : '') + '</ol>';
     }
+    // ce qui manque pour le grade suivant : des points, de la maîtrise, ou les deux
+    const need = nx ? [xp < nx.xp ? `${fmt(nx.xp - xp)} pts` : '', sh < nx.m ? `${Math.round(nx.m * 100)} % du programme des 2 ans maîtrisé (tu en es à ${(sh * 100).toFixed(1).replace('.', ',')} %)` : ''].filter(Boolean).join(' et ') : '';
+    const pPts = nx ? Math.min(1, (xp - GRADES[k].xp) / (nx.xp - GRADES[k].xp)) : 1, pM = nx && nx.m > GRADES[k].m ? Math.min(1, Math.max(0, (sh - GRADES[k].m) / (nx.m - GRADES[k].m))) : 1;
     rankEl.innerHTML = `<div class="rh"><h2>Classement</h2><div class="me">${pos >= 0 ? `${pos + 1}<sup style="font-size:.5em">${pos ? 'e' : 'er'}</sup>` : '–'}<small>${board ? `sur ${board.length} joueur${board.length > 1 ? 's' : ''}` : 'aux points'}</small></div></div>` +
-      `<div class="rb"><div class="gr">${med(k, 'big here')}<div><b>${esc(GRADES[k].t)}</b><small>${fmt(xp)} pts${nx ? ` · encore ${fmt(nx.xp - xp)} pts pour devenir ${esc(nx.t)}` : ' · grade maximal'}</small></div></div>` +
-      `<div class="gbar"><i style="width:${nx ? Math.round((xp - GRADES[k].xp) / (nx.xp - GRADES[k].xp) * 100) : 100}%"></i></div>` +
+      `<div class="rb"><div class="gr">${med(k, 'big here')}<div><b>${esc(GRADES[k].t)}</b><small>${fmt(xp)} pts · ${(sh * 100).toFixed(1).replace('.', ',')} % du programme des 2 ans maîtrisé${nx ? `<br>Pour devenir ${esc(nx.t)} : encore ${need}` : ' · grade maximal'}</small></div></div>` +
+      `<div class="gbar" title="Points"><i style="width:${Math.round(pPts * 100)}%"></i></div><div class="gbar m" title="Maîtrise du programme"><i style="width:${Math.round(pM * 100)}%"></i></div>` +
       `<div class="lad" aria-label="Les grades">${GRADES.map((_, i) => med(i, i > k ? 'lock' : i === k ? 'here' : '')).join('')}</div>` +
-      (list || `<p class="msg">${boardErr || (me ? 'Chargement du classement…' : 'Connecte-toi (menu ☰) pour apparaître au classement.')}</p>`) +
-      `<span data-bulb="">Les points se gagnent dans les séances de cours et les quiz (plus le niveau est élevé, plus ça rapporte). Le classement compare ton total à celui des autres comptes ; les grades vont d'Apprenti géopolitologue à Secrétaire général de l'ONU.</span></div>`;
+      (list || `<p class="msg">${boardErr || (!me ? 'Connecte-toi (menu ☰) pour apparaître au classement.' : board ? 'Personne au classement pour l\'instant.' : 'Chargement du classement…')}</p>`) +
+      `<span data-bulb="">Points : séances et quiz, flashcards révisées (+2) et mûres (+10), séries Placer, pages blanches, khôlles. Grades : il faut des points ET une part du programme des deux ans maîtrisée (33 chapitres) ; le dernier grade, Secrétaire général de l'ONU, demande d'avoir appris tous les chapitres des deux années. Barre dorée : points ; barre bleue : maîtrise.</span></div>`;
+  }
+  // maîtrise par chapitre (articles maîtrisés / articles), gardée pour le calcul des grades sur tout le site
+  function storeMastery() {
+    try { const ch = {}; compute().forEach((c) => { ch[c.f.file] = [c.items.filter((x) => x.lv === 3).length, c.items.length]; }); localStorage.setItem('hgg-maitrise', JSON.stringify({ ch, at: Date.now() })); } catch (e) {}
   }
   async function loadBoard() {
     if (!window.HGG_CLOUD || !HGG_CLOUD.user || !HGG_CLOUD.user()) { drawRank(); return; }
-    try { await HGG_CLOUD.pushXp(); board = await HGG_CLOUD.topXp(); boardErr = ''; } catch (e) { boardErr = 'Classement indisponible pour l\'instant.'; }
+    boardErr = '';
+    try { await HGG_CLOUD.pushXp(true); } catch (e) { boardErr = 'Ton score n\'a pas pu être envoyé (' + (e.code || e.message) + ').'; }
+    try { board = await HGG_CLOUD.topXp(); if (!boardErr) boardErr = ''; } catch (e) { boardErr = 'Classement indisponible (' + (e.code || e.message) + ').'; }
     drawRank();
   }
   drawRank();
   // colonne de gauche plus haute que l'écran : elle défile avec la page puis reste collée par le bas (on voit toujours tout)
   const ckL = document.querySelector('.ck-l');
-  const stick = () => { ckL.style.setProperty('--stk', Math.min(64, innerHeight - ckL.offsetHeight - 16) + 'px'); };
+  const stick = () => { const z = (ckL.getBoundingClientRect().height / ckL.offsetHeight) || 1; ckL.style.setProperty('--stk', Math.min(64 / z, innerHeight / z - ckL.offsetHeight - 16) + 'px'); };
   if (window.ResizeObserver) new ResizeObserver(stick).observe(ckL); addEventListener('resize', stick); stick();
   addEventListener('hgg-cloud', () => setTimeout(loadBoard, 300));
   setTimeout(loadBoard, 1200);
