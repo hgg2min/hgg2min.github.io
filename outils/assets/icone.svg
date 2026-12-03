@@ -1,32 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- 3 couleurs : fond sombre, or, blanc. Globe (Europe-Afrique) + trajectoire de missile -->
+  <!-- 3 couleurs : fond sombre, or, blanc. Chronomètre « 2 min » + fusée qui en jaillit -->
   <rect width="64" height="64" fill="#1B1B19"/>
-  <clipPath id="g"><circle cx="31" cy="35" r="18"/></clipPath>
-  <g clip-path="url(#g)">
-    <!-- méridiens et parallèles discrets : on lit tout de suite « globe » -->
-    <g fill="none" stroke="#F2C94C" stroke-width=".9" opacity=".35">
-      <ellipse cx="31" cy="35" rx="7" ry="18"/><ellipse cx="31" cy="35" rx="13.5" ry="18"/>
-      <path d="M13 35h36M14.5 26h33M14.5 44h33"/>
-    </g>
-    <g fill="#F2C94C">
-      <!-- Europe : péninsule ibérique, France, Italie, Balkans -->
-      <path d="M23.4 27.2V24.6l2.6-1.1.9-2.4-1.5-1.1 2.7-.9 3-.5 2-1.6 2.2 1.4 6.2-.6 1.4 4.2-2.1 2.1-2.4 1.2-.6 3.1-1.4-2.2-1.8-.6.6 3.2-1.2-.2-2-3.2-2 .2-1.3 1.2-.4 2.2-3.6.7z"/>
-      <!-- Grande-Bretagne -->
-      <path d="M26.4 16.8l1.8-.4.6 2.6-1.4 1.4-1.4-.8z"/>
-      <!-- Afrique -->
-      <path d="M22.5 31l3.2-2.6 5 .6 2.2 1.6 3.4-.6 3 1.2 1.4 3.4 3.4 1.4-2.2 4.4-3.2 2.2-.4 4.2-3.2 4.6-2.4.4-1.6-4.6-.8-4.4-2-2.2-.4-2.6-3.4-.6-2.4-2.6z"/>
-      <!-- Madagascar -->
-      <path d="M41.4 44.6l1.4-.8.4 2.8-1.4 2.4-.8-1.6z"/>
-      <!-- Amérique du Sud (bord gauche) -->
-      <path d="M11.5 38l3.6-1 3 2-.2 3.6-2.8 3.2-1.2 5.6-2.4 1.4-1.4-6z"/>
-      <!-- Arabie / Proche-Orient (bord droit) -->
-      <path d="M42.4 27.4l3.4-.6 3.6 2.4.2 3.6-3 2.6-2.4-2.4-1.4-3.4z"/>
-    </g>
+  <!-- couronne et poussoir -->
+  <rect x="25.5" y="7" width="9" height="4.2" rx="1.6" fill="#F2C94C"/>
+  <rect x="28.4" y="10.6" width="3.2" height="4" fill="#F2C94C"/>
+  <rect x="9.6" y="15.4" width="5.6" height="3.4" rx="1.2" transform="rotate(-45 12.4 17.1)" fill="#F2C94C"/>
+  <!-- cadran -->
+  <circle cx="30" cy="36" r="19" fill="none" stroke="#F2C94C" stroke-width="3.6"/>
+  <!-- les 2 premières minutes (secteur de 12 h à 2 h) -->
+  <path d="M30 36V22A14 14 0 0 1 42.12 29Z" fill="#F2C94C"/>
+  <!-- graduations -->
+  <path d="M30 20.5v3M30 48.5v3M14.5 36h3M42.5 36h3" stroke="#F2C94C" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="30" cy="36" r="2.6" fill="#fff"/>
+  <!-- fusée qui jaillit du cadran à « 2 h » -->
+  <g transform="translate(48.5 18.5) rotate(45) scale(.82)" stroke="#1B1B19" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">
+    <path d="M-2.4 9 0 16 2.4 9z" fill="#F2C94C"/>
+    <path d="M-3.6 2-7.6 8.5V10.5h4zM3.6 2l4 6.5v2h-4z" fill="#fff"/>
+    <path d="M0-15C3.4-11 3.6-7 3.6-4V10.5h-7.2V-4C-3.6-7-3.4-11 0-15z" fill="#fff"/>
+    <circle cx="0" cy="-3.5" r="1.8" fill="#1B1B19" stroke="none"/>
   </g>
-  <circle cx="31" cy="35" r="20" fill="none" stroke="#F2C94C" stroke-width="3.4"/>
-  <!-- trajectoire de missile : part d'Europe et file en haut à droite -->
-  <path d="M31 25C36 16 43 12 51 10.5" fill="none" stroke="#1B1B19" stroke-width="7" stroke-linecap="round"/>
-  <path d="M31 25C36 16 43 12 51 10.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-  <path d="M46.5 6.6 56 9.8 49.2 16.8z" fill="#fff" stroke="#1B1B19" stroke-width="2" stroke-linejoin="round" paint-order="stroke"/>
-  <circle cx="31" cy="25" r="2.4" fill="#fff" stroke="#1B1B19" stroke-width="2" paint-order="stroke"/>
 </svg>
