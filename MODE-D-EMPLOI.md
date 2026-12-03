@@ -92,7 +92,11 @@ Les sujets se mettent à jour tout seuls quand tu ajoutes ou modifies une fiche.
 ## Quiz
 Page **Quiz** (Outils de révision → Chaque jour) :
 - Les quiz sont rangés par chapitre (pastilles en haut), puis par grande partie du plan (I, II, III…).
-- Le nombre de quiz dépend de la richesse de la partie : 1 à 4 quiz par partie, soit 5 à 9 quiz par chapitre (41 en tout).
+- Il y a trois sortes de quiz :
+  - un **grand quiz** sur tout le programme, en haut de la page, qui pioche à tour de rôle dans chaque partie de chaque chapitre ;
+  - un **quiz du chapitre**, qui mélange toutes les parties du chapitre ;
+  - un **quiz par grande partie**. Seules les deux parties très fournies (300 questions possibles ou plus) en ont deux.
+- Cela fait 30 quiz en tout, chacun en 3 niveaux.
 - Chaque quiz compte 50 questions et existe en 3 niveaux, chacun avec sa couleur :
 
 | Niveau | Couleur | Pièges |
