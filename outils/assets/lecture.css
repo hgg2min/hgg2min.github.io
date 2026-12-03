@@ -78,6 +78,20 @@ a.autolink{cursor:pointer}
 }
 
 @media (prefers-reduced-motion:reduce){.topbar a.hgg-bump{animation:none}}
+/* « Me tester » */
+#hgg-dock a.quiz{background:rgba(255,255,255,.14)}
+html.hgg-quiz .entry span.date:not(.qz-rv),html.hgg-quiz .entry span.person:not(.qz-rv),html.hgg-quiz .entry span.place:not(.qz-rv),html.hgg-quiz .entry span.chiffre:not(.qz-rv),html.hgg-quiz .entry .pts span.term:not(.qz-rv){color:transparent!important;background:color-mix(in srgb,currentColor 0%,#D9D3C4)!important;border-radius:4px;cursor:pointer;text-decoration:none;user-select:none;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)}
+html.hgg-quiz[data-theme=dark] .entry span.date:not(.qz-rv),html.hgg-quiz[data-theme=dark] .entry span.person:not(.qz-rv),html.hgg-quiz[data-theme=dark] .entry span.place:not(.qz-rv),html.hgg-quiz[data-theme=dark] .entry span.chiffre:not(.qz-rv),html.hgg-quiz[data-theme=dark] .entry .pts span.term:not(.qz-rv){background:#3A3832!important}
+html.hgg-quiz .qz-rv{animation:qzr .35s ease-out}
+@keyframes qzr{from{filter:blur(4px);opacity:.3}}
+.hgg-qz{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 2px;padding-top:8px;border-top:1px dashed #D9D3C4;font:600 13px Inter,system-ui,sans-serif;color:#6B6456}
+.hgg-qz button{font:700 13px Inter,system-ui,sans-serif;padding:6px 12px;border-radius:999px;border:1.5px solid currentColor;background:none;cursor:pointer}
+.hgg-qz [data-q=ok]{color:#1E7A4C}.hgg-qz [data-q=ko]{color:#B3372C}
+.hgg-qz .ok{color:#1E7A4C}.hgg-qz .ko{color:#B3372C}
+/* glisser entre articles : petite bulle d'info */
+.hgg-swt{position:fixed;left:50%;bottom:84px;z-index:10002;transform:translate(-50%,10px);max-width:86vw;padding:8px 14px;border-radius:999px;background:rgba(28,28,26,.88);color:#fff;font:600 13px Inter,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.hgg-swt.on{opacity:1;transform:translate(-50%,0)}
+@media print{.hgg-qz,.hgg-swt{display:none!important}}
 @media print{#hgg-dock,#hgg-pop,#hgg-prog,.hgg-cur,.hgg-target{display:none!important}}
 
 /* ---- mode nuit (menu Paramètres) ---- */

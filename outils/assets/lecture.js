@@ -317,4 +317,86 @@
     window.addEventListener('scroll', kick, { passive: true });
     return { refresh: function () { prev = ''; sync(); } };
   })();
+
+  // ---------- « Me tester » : les mots-clés colorés sont masqués, on touche pour révéler, puis on note l'article ----------
+  (function () {
+    if (!dock || !document.querySelector('.entry')) return;
+    var file = (location.pathname.split('/').pop() || '');
+    var MASK = '.entry span.date,.entry span.person,.entry span.place,.entry span.chiffre,.entry .pts span.term';
+    var btn = document.createElement('a');
+    btn.href = '#'; btn.className = 'quiz'; btn.textContent = '🧠 Me tester'; btn.title = 'Masquer les mots-clés pour se tester';
+    dock.insertBefore(btn, dock.firstChild);
+    var on = false;
+    function setOn(v) {
+      on = v;
+      document.documentElement.classList.toggle('hgg-quiz', on);
+      btn.textContent = on ? '✓ Fin du test' : '🧠 Me tester';
+      document.querySelectorAll('.hgg-qz').forEach(function (b) { b.remove(); });
+      document.querySelectorAll('.qz-rv').forEach(function (x) { x.classList.remove('qz-rv'); });
+      if (!on) return;
+      document.querySelectorAll('.entry').forEach(function (e) {
+        if (!e.querySelector(MASK.replace(/\.entry /g, ''))) return;
+        var bar = document.createElement('div');
+        bar.className = 'hgg-qz';
+        bar.innerHTML = '<span>Tu savais tout ?</span><button type="button" data-q="ok">✓ Je savais</button><button type="button" data-q="ko">✗ À revoir</button>';
+        e.appendChild(bar);
+      });
+      try { if (navigator.vibrate) navigator.vibrate(10); } catch (e) {}
+    }
+    btn.addEventListener('click', function (e) { e.preventDefault(); setOn(!on); });
+    document.addEventListener('click', function (e) {
+      if (!on) return;
+      var m = e.target.closest(MASK);
+      if (m && !m.classList.contains('qz-rv')) { e.preventDefault(); e.stopPropagation(); m.classList.add('qz-rv'); return; }
+      var q = e.target.closest('.hgg-qz [data-q]');
+      if (!q) return;
+      var entry = q.closest('.entry'), id = entry.id, title = entry.querySelector('.term') ? entry.querySelector('.term').textContent.trim() : id;
+      entry.querySelectorAll(MASK.replace(/\.entry /g, '')).forEach(function (x) { x.classList.add('qz-rv'); });
+      var pts = [].map.call(entry.querySelectorAll('.pts > li'), function (li) { return li.textContent.replace(/\s+/g, ' ').trim(); }).slice(0, 3).join(' · ');
+      if (window.HGG_ERR) {
+        if (q.dataset.q === 'ko') window.HGG_ERR.add({ id: 'a:' + file + '#' + id, q: 'Que sais-tu sur « ' + title + ' » ?', r: pts, src: 'Me tester (fiche)', u: 'cours/' + file + '#' + id });
+        else window.HGG_ERR.ok('a:' + file + '#' + id);
+      }
+      q.parentNode.innerHTML = q.dataset.q === 'ok' ? '<span class="ok">✓ Bien joué</span>' : '<span class="ko">Ajouté à « Mes erreurs », à revoir demain</span>';
+      try { if (navigator.vibrate) navigator.vibrate(q.dataset.q === 'ok' ? 12 : [8, 40, 8]); } catch (err) {}
+    }, true);
+    // un mot masqué ne doit pas ouvrir sa fiche (acteur, lieu…) : on intercepte avant tout le monde
+    window.addEventListener('click', function (e) {
+      if (!on) return;
+      var m = e.target.closest && e.target.closest(MASK);
+      if (m && !m.classList.contains('qz-rv')) { e.preventDefault(); e.stopImmediatePropagation(); m.classList.add('qz-rv'); }
+    }, true);
+  })();
+
+  // ---------- téléphone : glisser à gauche / à droite pour passer à l'article suivant / précédent ----------
+  (function () {
+    var entries = [].slice.call(document.querySelectorAll('.entry[id]'));
+    if (!entries.length) return;
+    var t0 = null;
+    var toast = document.createElement('div'); toast.className = 'hgg-swt'; document.body.appendChild(toast);
+    var tt = 0;
+    function say(txt) { toast.textContent = txt; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('on'); }, 900); }
+        window.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1 || (window.visualViewport && visualViewport.scale > 1.05)) { t0 = null; return; }
+      var tg = e.target;
+      if (tg.closest('.topbar, #hgg-dock, #hgg-pop, table, .scroll, pre, input, textarea, .hgg-drawer, svg')) { t0 = null; return; }
+      t0 = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() };
+    }, { passive: true });
+    window.addEventListener('touchend', function (e) {
+      if (!t0) return;
+      var p = e.changedTouches[0], dx = p.clientX - t0.x, dy = p.clientY - t0.y, dt = Date.now() - t0.t;
+      t0 = null;
+      if (Math.abs(dx) < 90 || Math.abs(dy) > Math.abs(dx) * 0.5 || dt > 700) return;
+      // suivant : le premier article qui commence sous la barre du haut ; précédent : le dernier déjà passé au-dessus
+      var bh = document.querySelector('.topbar') ? document.querySelector('.topbar').offsetHeight : 50, tgt = null;
+      if (dx < 0) tgt = entries.find(function (en) { return en.getBoundingClientRect().top > bh + 24; });
+      else for (var k = entries.length - 1; k >= 0; k--) if (entries[k].getBoundingClientRect().top < bh - 8) { tgt = entries[k]; break; }
+      if (!tgt) { say(dx < 0 ? 'Dernier article' : 'Premier article'); return; }
+      var tgt = tgt, top = tgt.getBoundingClientRect().top + scrollY - 70;
+      scrollTo({ top: top, behavior: 'smooth' });
+      var term = tgt.querySelector('.term');
+      say((dx < 0 ? 'Suivant › ' : '‹ Précédent ') + (term ? term.textContent.trim() : ''));
+      try { if (navigator.vibrate) navigator.vibrate(8); } catch (err) {}
+    }, { passive: true });
+  })();
 })();

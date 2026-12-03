@@ -393,6 +393,7 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
     if (!h) { s.f.classList.add('sw-back'); s.f.style.transform = ''; return; }
     const far = { r: [innerWidth, 0], l: [-innerWidth, 0], u: [0, -innerHeight], d: [0, innerHeight] }[h];
     s.f.classList.add('sw-out'); s.f.style.transform = `translate3d(${far[0]}px,${far[1]}px,0) rotate(${far[0] / 40}deg)`;
+    try { if (navigator.vibrate) navigator.vibrate(DIRS[h] >= 3 ? 12 : [8, 40, 8]); } catch (err) {}
     setTimeout(() => answer(DIRS[h]), 230);
   };
   pane.addEventListener('pointerup', swEnd); pane.addEventListener('pointercancel', swEnd);

@@ -844,6 +844,7 @@ html.hgg-zoom.hgg-zt .tray{position:fixed;left:0;right:0;bottom:0;z-index:1001;m
     if (!sw) return;
     const top = grd.children[grIdx]; if (top) top.classList.remove('drag');
     const dx = swX; sw = null; swX = 0;
+    if (Math.abs(dx) > 70) try { if (navigator.vibrate) navigator.vibrate(8); } catch (err) {}
     if (dx < -70 && grIdx < TH.length - 1) grIdx++;
     else if (dx > 70 && grIdx > 0) grIdx--;
     stackPaint();
