@@ -520,6 +520,7 @@ On peut importer plusieurs fichiers .ics (Pronote, colloscope, Apple…) ; chacu
 - Logo : version globe affinée (graticule discret, Europe, Grande-Bretagne, Madagascar, Arabie). Variante « chrono + fusée » prête dans `outils/assets/logo-chrono.svg` (pour l'utiliser : la copier sur `logo.svg`, refaire `icone.svg` sans `rx` et les PNG).
 
 ### Choix final (accueil)
-- **Logo retenu : chrono avec un grand « 2 » (pour « 2 min ») + fusée** (`logo.svg` = `logo-chrono.svg`). L'ancien globe n'est plus utilisé.
+- **Logo retenu (sobre) : « 2′ »** — le 2 en Source Serif (police des titres du site) + le signe prime des minutes, or sur fond sombre. Variantes prêtes : `logo-cercle.svg` (2′ dans un cercle fin) et `logo-inverse.svg` (sombre sur or).
 - **Calendrier** : vue « une case par semaine » partout (`const WEEKS = () => true` dans accueil.html ; mettre false pour revenir à la vue jour par jour sur grand écran).
 - **Largeur** : l'accueil occupe toute la largeur de l'écran (jusqu'à 1880 px), pensé pour un écran de Mac.
+- **Ordinateur** : bandeau fin Espace révision + Défi du jour, puis **3 colonnes** : calendrier (semaines) | avancement du programme | Reprendre + 3 exercices + grade. Sous 1100 px : 2 colonnes, la 3e passe dessous.

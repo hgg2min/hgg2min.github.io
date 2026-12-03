@@ -1,19 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- 3 couleurs : fond sombre, or, blanc. Chronomètre avec un grand « 2 » (2 min) + fusée qui en jaillit -->
+  <!-- « 2′ » : 2 minutes, en Source Serif (police des titres du site) -->
   <rect width="64" height="64" fill="#1B1B19"/>
-  <!-- couronne et poussoir -->
-  <rect x="25.5" y="7" width="9" height="4.2" rx="1.6" fill="#F2C94C"/>
-  <rect x="28.4" y="10.6" width="3.2" height="4" fill="#F2C94C"/>
-  <rect x="9.6" y="15.4" width="5.6" height="3.4" rx="1.2" transform="rotate(-45 12.4 17.1)" fill="#F2C94C"/>
-  <!-- cadran -->
-  <circle cx="30" cy="36" r="19" fill="none" stroke="#F2C94C" stroke-width="3.6"/>
-  <!-- un grand « 2 » au centre du cadran -->
-  <path d="M23.2 30.6C23.2 24.4 36.8 24.2 36.8 30.8 36.8 36.4 23.4 39.6 23.4 46.4H37.4" fill="none" stroke="#F2C94C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- fusée qui jaillit du cadran à « 2 h » -->
-  <g transform="translate(48.5 18.5) rotate(45) scale(.82)" stroke="#1B1B19" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">
-    <path d="M-2.4 9 0 16 2.4 9z" fill="#F2C94C"/>
-    <path d="M-3.6 2-7.6 8.5V10.5h4zM3.6 2l4 6.5v2h-4z" fill="#fff"/>
-    <path d="M0-15C3.4-11 3.6-7 3.6-4V10.5h-7.2V-4C-3.6-7-3.4-11 0-15z" fill="#fff"/>
-    <circle cx="0" cy="-3.5" r="1.8" fill="#1B1B19" stroke="none"/>
-  </g>
+  <path transform="translate(12.90 50.00) scale(0.05564)" d="M54 0V-95Q89 -127 124.0 -158.5Q159 -190 192 -222Q244 -274 276.5 -315.0Q309 -356 324.0 -393.5Q339 -431 339 -471Q339 -530 310.0 -560.5Q281 -591 227 -591Q201 -591 179.0 -587.5Q157 -584 135 -576L216 -618L200 -517Q195 -487 183.5 -468.0Q172 -449 155.5 -440.5Q139 -432 118 -432Q92 -432 74.0 -446.0Q56 -460 49 -480Q54 -534 85.5 -571.0Q117 -608 167.5 -627.5Q218 -647 281 -647Q356 -647 406.0 -625.0Q456 -603 481.5 -563.5Q507 -524 507 -473Q507 -424 483.0 -380.5Q459 -337 409.0 -294.5Q359 -252 282 -203Q257 -188 234.0 -174.5Q211 -161 188.5 -148.5Q166 -136 144 -123L158 -156V-128H519V0Z" fill="#F2C94C"/>
+  <path d="M45.18 14.00h4.40l-4.00 12.96h-1.6z" fill="#F2C94C"/>
 </svg>

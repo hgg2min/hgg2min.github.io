@@ -37,22 +37,19 @@ body .hero>.wrap,body main.wrap,body footer.wrap{max-width:min(1880px,100%);padd
 .mast .search .btn{border-radius:999px;padding-inline:20px}
 .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;grid-auto-flow:row dense}
 .bento>*{margin:0!important;min-width:0}
-.bento .rev-btn{grid-column:span 8;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;padding:24px 28px}
-.bento .rev-btn p{font-size:14.5px;margin-top:4px}.bento .rev-btn .tiles{display:none}
-.bento .rev-btn h2{font-size:clamp(28px,2.8vw,38px);margin:2px 0 0}.bento .rev-btn .arrow{justify-self:end}
+.bento .rev-btn{grid-column:span 8;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 22px}
+.bento .rev-btn p{display:none}.bento .rev-btn .tiles{display:none}
+.bento .rev-btn h2{font-size:clamp(22px,2vw,28px);margin:2px 0 0}.bento .rev-btn .arrow{justify-self:end}
 .bento .rev-btn:has(+.defi-btn[hidden]){grid-column:span 12}
-.bento .defi-btn{grid-column:span 4;flex-wrap:wrap;align-content:center;gap:8px 12px;padding:18px 20px;box-shadow:none}
-.bento .defi-btn .tx{flex:1 1 60%}.bento .defi-btn b{font-size:20px}.bento .defi-btn small{font-size:12.5px}
-.b2{margin-top:16px}
-.b2 .resume{grid-column:span 5}
-.b2 .short{grid-column:span 7}
-.b2 .me-card{grid-column:span 12}
-.b2 .resume[hidden]~.short{grid-column:span 12}
-.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+.bento .defi-btn{grid-column:span 4;flex-wrap:nowrap;align-items:center;gap:12px;padding:12px 18px;box-shadow:none}
+.bento .defi-btn .tx{flex:1 1 auto}.bento .defi-btn b{font-size:19px}.bento .defi-btn small{font-size:12.5px}
+.duo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px;align-items:start}
 .duo>*{margin:0!important}
+.b2{display:flex;flex-direction:column;gap:16px}
+.b2 .short .sc a{padding:10px 4px 8px}
 @media(max-width:1100px){
   .bento .rev-btn{grid-column:span 7}.bento .defi-btn{grid-column:span 5}
-  .b2 .resume,.b2 .short{grid-column:span 6}
+  .duo{grid-template-columns:repeat(2,minmax(0,1fr))}.duo .b2{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.duo .b2 .me-card{grid-column:1/-1}
 }
 /* modules : fiches en grille large, thèmes à venir en une ligne compacte */
 main .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important}
@@ -139,7 +136,7 @@ main .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important}
   .bento .resume{order:5}.bento .short{order:6}.bento .me-card{order:7}
   .duo .cal{order:8}.duo .map:not(.cal){order:9}
   .bento .defi-btn{box-shadow:0 10px 26px rgba(179,55,44,.3)}
-  .b2{margin:0}
+  .b2,.duo .b2{display:contents;margin:0}
   .bento .short .sc{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 .cal .stats{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 12px;font-size:13px;color:var(--sub)}
@@ -462,11 +459,11 @@ main .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important}
       {{PROGRESS}}
       <div class="maplegend"><span><i class="full"></i>fiche prête (cliquer pour l'ouvrir)</span><span><i></i>à venir</span></div>
     </div>
-    </div>
     <div class="bento b2">
       <div class="resume" id="resume" hidden></div>
       <section class="short"><div class="ch"><h2>⚡ Tes exercices les plus utilisés</h2></div><div class="sc" id="short"></div></section>
       <a class="me-card" id="me-card" href="progression.html#rank"></a>
+    </div>
     </div>
   </div>
 <div class="scroll-hint" id="scroll-hint"><a href="#m1" aria-label="Descendre vers le programme"><span>Le programme</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a></div>
