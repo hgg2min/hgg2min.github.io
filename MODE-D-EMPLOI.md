@@ -507,3 +507,8 @@ On peut importer plusieurs fichiers .ics (Pronote, colloscope, Apple…) ; chacu
 - **Texte de présentation** visible partout, téléphone compris (les chiffres restent masqués sur téléphone).
 - **Logo** : `outils/assets/logo.svg` (coins arrondis) et `icone.svg` (plein cadre, pour les icônes d'app) : 3 couleurs maximum (fond #1B1B19, or #F2C94C, blanc), sans dégradé : globe en 3 traits épais + missile, lisible même en 16 px. Après modification, régénérer `icone-180/192/512.png`.
 - **Crédit** : « Site conçu par Matéo » dans le pied de l'accueil et la petite ligne de crédit de toutes les pages (nav.js).
+
+## Accueil « bento » (remplace les 3 colonnes)
+- **Ordinateur** : en-tête centré (logo, titre, texte, grande recherche arrondie, chiffres) → « Aujourd'hui » en tuiles de tailles différentes (Défi du jour | Espace révision ; Reprendre | 3 exercices ; bandeau du grade) → Avancement du programme | Calendrier côte à côte → flèche « Le programme ↓ ».
+- **Téléphone** : pas de présentation. Ordre : Défi du jour → Dictionnaire de poche → Espace révision → Reprendre → 3 exercices → grade → calendrier → avancement.
+- **Logo** (remplace la version au missile) : globe centré sur l'Europe et l'Afrique, continents en or + trajectoire de missile blanche ; 3 couleurs (#1B1B19, #F2C94C, blanc).
