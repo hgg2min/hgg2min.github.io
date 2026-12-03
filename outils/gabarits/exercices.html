@@ -115,31 +115,78 @@ html.hgg-exo{--exo-w:960px}
 .og .res b{font-size:18px}
 /* séance d'apprentissage */
 #p-seance .qcard{max-width:880px;margin-inline:auto}
+.se-launch{max-width:680px}
+.se-e{display:inline-block;width:1.4em;text-align:center;font-style:normal}
+.se-rank{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--g) 9%,var(--card));border:1.5px solid color-mix(in srgb,var(--g) 30%,var(--line));text-align:left}
+.se-rk{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.se-rk>b{font:700 clamp(18px,2.6vw,22px)/1.2 "Source Serif 4",Georgia,serif;color:var(--ink)}
+.se-rk small{font-size:12.5px;color:var(--sub);line-height:1.4}.se-rk small b{color:var(--ink);font-weight:600}
+.se-gl{font:700 10.5px Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--g)}
+.se-bar{height:8px;border-radius:5px;background:color-mix(in srgb,var(--g) 14%,var(--line));overflow:hidden;margin:3px 0 1px}
+.se-bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--g),color-mix(in srgb,var(--g) 55%,#fff));transition:width .6s}
+.se-med{flex:none;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 32% 28%,color-mix(in srgb,var(--g) 55%,#fff),var(--g) 62%,color-mix(in srgb,var(--g) 70%,#000));box-shadow:0 0 0 3px var(--card),0 0 0 5px color-mix(in srgb,var(--g) 45%,transparent),0 6px 14px -6px color-mix(in srgb,var(--g) 70%,transparent)}
+.se-med svg{width:54%;height:54%;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.se-med.lock{filter:grayscale(1);opacity:.4}
+.se-ladder{font-size:14px;text-align:left}
+.se-ladder summary{cursor:pointer;font-weight:600;color:var(--sub);font-size:13.5px}
+.se-ladder ol{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.se-ladder li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--bg2)}
+.se-ladder li span{display:flex;flex-direction:column;line-height:1.25}.se-ladder li b{font-size:13.5px}.se-ladder li small{color:var(--sub);font-size:12px}
+.se-ladder li:not(.got){color:var(--sub)}
+.se-ladder li.here{outline:2px solid var(--ink)}
+.se-how{font-size:12.5px;color:var(--sub);line-height:1.55;margin:10px 0 0}
+.se-resume{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:14px;background:var(--bg2);border:1.5px dashed var(--line);font-size:14px;font-weight:600}
+.se-resume div{display:flex;gap:8px}
+.se-durs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.se-durs button{font:600 15px Inter,system-ui,sans-serif;padding:11px 4px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.se-durs button:hover{border-color:var(--ink)}
+.se-durs button:active{transform:scale(.96)}
+.se-durs button[aria-checked=true]{background:#2F4858;border-color:#2F4858;color:#fff}
 .se-plan{position:relative}
 .se-plan>.lt{font:700 11.5px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--sub)}
-.se-plan ol{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;counter-reset:se}
-.se-plan li{display:flex;align-items:baseline;gap:10px;padding:8px 12px;border-radius:10px;background:var(--bg2);border-left:4px solid var(--c);counter-increment:se;font-size:14px}
-.se-plan li::before{content:counter(se);font:800 13px Inter,system-ui,sans-serif;color:var(--c);min-width:12px}
+.se-org{margin:6px 0 8px;font-size:14px;line-height:1.5;color:var(--sub)}.se-org b{color:var(--ink)}
+.se-plan ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+@media(max-width:520px){.se-plan ul{grid-template-columns:1fr}}
+.se-plan li{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:var(--bg2);border-left:4px solid var(--c);font-size:14px}
 .se-plan li small{margin-left:auto;color:var(--sub);font-size:12.5px;text-align:right}
-.se-top{display:flex;align-items:center;gap:12px;max-width:720px;margin:0 auto}
+.se-hist{text-align:center;margin:0;font-size:13px;color:var(--sub)}
+.se-top{display:flex;align-items:center;gap:12px;max-width:880px;margin:0 auto}
+.se-bl{font:700 12.5px Inter,system-ui,sans-serif;color:var(--sub);white-space:nowrap}
 .se-steps{flex:1;display:flex;gap:4px}
 .se-steps i{flex:1;height:7px;border-radius:4px;background:var(--line)}
 .se-steps i.done{background:var(--c)}
 .se-steps i.on{background:color-mix(in srgb,var(--c) 45%,var(--line));box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 35%,transparent)}
-.se-time{font:700 13.5px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--sub);white-space:nowrap}
-.se-where{max-width:720px;margin:8px auto 0;font-size:13.5px;color:var(--sub)}
+.se-pts{position:relative;font:800 15px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#9A6B00;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.se-fire{font-style:normal;font-size:12.5px;color:#C2410C;background:color-mix(in srgb,#C2410C 12%,var(--card));padding:2px 7px;border-radius:999px;animation:se-pulse 1.2s ease-in-out infinite}
+@keyframes se-pulse{50%{transform:scale(1.08)}}
+.se-pop{position:absolute;right:0;top:-4px;font:800 15px Inter,system-ui,sans-serif;color:#1E7A4C;pointer-events:none;animation:se-up 1.1s ease-out forwards}
+@keyframes se-up{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-28px)}}
+.se-all{max-width:880px;height:3px;margin:8px auto 0;border-radius:2px;background:var(--line);overflow:hidden}
+.se-all i{display:block;height:100%;background:#2F4858}
+.se-time{margin-left:auto;font:700 13px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--sub);white-space:nowrap}
+.se-where{display:flex;align-items:baseline;gap:4px;max-width:880px;margin:8px auto 0;font-size:13.5px;color:var(--sub)}
 .se-intro{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
-.se-intro .se-n{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;color:#fff;font:800 19px Inter,system-ui,sans-serif;background:var(--hgg-grad)}
+.se-big{font-size:48px;line-height:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.12))}
 .se-intro h2{margin:6px 0 0;font:400 clamp(24px,4vw,32px)/1.1 "Stardos Stencil",Georgia,serif;text-transform:uppercase;letter-spacing:.05em}
 .se-x{margin:4px 0 0;max-width:480px;color:var(--sub);font-size:15px;line-height:1.5}
 .se-l{margin:6px 0 10px;font:700 14px Inter,system-ui,sans-serif;color:var(--ink)}
+.se-pausec{font:800 44px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:6px 0 0;color:#2F4858}
+.se-card{display:flex;flex-direction:column;align-items:flex-start}
+.se-card>*{max-width:100%}.se-card .opts,.se-card .ds-parts,.se-card .se-two,.se-card .se-in,.se-card .se-ta,.se-card .og-val,.se-card input[type=range],.se-card .sc,.se-card #se-ogres,.se-card .se-vf,.se-card .se-r{width:100%}
 .se-flip{width:100%;margin-top:auto}
 .se-flip small,.qcard .btn small{opacity:.6;font-weight:500;margin-left:6px}
+.se-prop{width:100%;box-sizing:border-box;margin:0 0 16px;padding:14px 16px;border-radius:12px;background:var(--bg2);border-left:4px solid #6B4E9B;font-size:18px;line-height:1.45;font-weight:600}
+.se-vf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
+.se-vf .btn{justify-content:center;min-height:54px;font-size:17px}
+.se-vf [data-v="1"]{border-color:#1E7A4C;color:#1E7A4C}.se-vf [data-v="0"]{border-color:#C62828;color:#C62828}
 .se-r{border-top:2px dashed var(--line);padding-top:14px;font-size:17px;line-height:1.5;margin:4px 0 14px}
+.se-gain{display:inline-block;font:800 13px Inter,system-ui,sans-serif;color:#9A6B00;background:color-mix(in srgb,#E3B341 22%,var(--card));padding:2px 8px;border-radius:999px}
 .se-two{display:flex;flex-wrap:wrap;gap:8px}
 .se-two .btn{flex:1;min-width:140px;justify-content:center}
 .btn.ok{border-color:#1E7A4C;color:#1E7A4C}.btn.ko{border-color:#C62828;color:#C62828}
 .se-r.okc b{color:#1E7A4C}.se-r.midc b{color:#C2410C}.se-r.koc b{color:#C62828}
+.grn{color:#1E7A4C;font-weight:700}
+.se-chr button i{font:800 15px Inter,system-ui,sans-serif}
 .se-ans{margin:0 0 6px;color:var(--sub)}
 .se-in,.se-ta{width:100%;box-sizing:border-box;font:16px/1.5 Inter,system-ui,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
 .se-in:focus,.se-ta:focus{outline:none;border-color:var(--ink)}
@@ -148,14 +195,29 @@ html.hgg-exo{--exo-w:960px}
 .se-rapc.low{color:#C62828}
 .se-kw{line-height:2;font-size:14px}
 .se-kw .mark{padding:2px 7px;border-radius:6px;background:var(--bg2);margin-right:2px;white-space:nowrap}
-.se-sum{list-style:none;padding:0;margin:18px auto 8px;max-width:440px;display:grid;gap:6px;text-align:left}
-.se-sum li{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:10px;background:var(--bg2);border-left:4px solid var(--c);font-size:14.5px}
-.se-sum li b{font:600 15px/1.3 Inter,system-ui,sans-serif}.se-sum li span{white-space:nowrap;color:var(--sub)}
-.se-det{max-width:560px;margin:10px auto;text-align:left;font-size:14px}
+.se-end{display:flex;flex-direction:column;gap:12px}
+.se-end b{font:inherit;font-weight:700;font-size:inherit}
+.se-end .se-rank,.se-end .se-ladder{max-width:520px;width:100%;margin:0 auto;box-sizing:border-box}
+.se-won{margin:0;font:800 clamp(44px,8vw,64px)/1 "Source Serif 4",Georgia,serif;color:#9A6B00}
+.se-won small{font:700 18px Inter,system-ui,sans-serif;color:var(--sub)}
+.se-up{margin:0 auto;padding:10px 16px;border-radius:12px;background:color-mix(in srgb,var(--g) 14%,var(--card));color:var(--ink);font-size:15.5px;animation:se-pulse 1.6s ease-in-out 3}
+.se-h{margin:8px 0 0;font:700 11.5px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--sub)}
+.se-sum{list-style:none;padding:0;margin:0 auto;width:100%;max-width:520px;display:grid;gap:6px;text-align:left}
+.se-sum li{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:var(--bg2);border-left:4px solid var(--c);font-size:14.5px}
+.se-sum li b{font:600 15px/1.3 Inter,system-ui,sans-serif}.se-sum li>span:last-child{margin-left:auto;white-space:nowrap;color:var(--sub)}
+.se-stars{color:#D4A017;letter-spacing:1px;margin-right:4px}.se-stars i{font-style:normal;color:var(--line)}
+.se-det{max-width:560px;width:100%;margin:0 auto;text-align:left;font-size:14px}
 .se-det summary{cursor:pointer;font-weight:700;text-align:center}
 .se-det li{margin:10px 0;line-height:1.45}
+.se-det li b{font-weight:700}
 .se-det li.okc{border-left:3px solid #1E7A4C;padding-left:8px}.se-det li.midc{border-left:3px solid #C2410C;padding-left:8px}.se-det li.koc{border-left:3px solid #C62828;padding-left:8px}
-.se-end .disc{color:var(--sub);font-size:13.5px}
+.se-end .disc{color:var(--sub);font-size:13.5px;margin:0}
+.se-promo{position:fixed;left:50%;top:84px;z-index:9999;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:12px 22px 12px 12px;border-radius:999px;background:var(--card);border:2px solid var(--g);box-shadow:0 18px 40px -12px rgba(0,0,0,.35);animation:se-in .5s cubic-bezier(.2,1.4,.4,1)}
+.se-promo span{display:flex;flex-direction:column}.se-promo small{font:800 11px Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--g)}.se-promo b{font:700 18px "Source Serif 4",Georgia,serif}
+.se-promo.out{opacity:0;transform:translate(-50%,-20px);transition:.5s}
+@keyframes se-in{from{opacity:0;transform:translate(-50%,-30px) scale(.8)}}
+@media(max-width:520px){.se-rank{padding:12px}.se-durs button{font-size:14px;padding:10px 2px}.se-bl{display:none}}
+@media (prefers-reduced-motion:reduce){.se-fire,.se-up,.se-pop,.se-promo{animation:none}}
 </style>
 </head>
 <body>
@@ -734,121 +796,258 @@ html.hgg-exo{--exo-w:960px}
     OG = null;
   }
 
-  // ================= séance d'apprentissage : une durée → un enchaînement d'exercices, et 5 questions écrites pour finir =================
-  // Ordre pensé pour apprendre : on réactive d'abord ce qui a été raté, on encode (flashcards), on récupère (QCM, chiffres),
-  // on structure (plan), on produit (rappel libre), puis 5 questions écrites qui reprennent en priorité les ratés de la séance.
+  // ================= séance d'apprentissage : 15 min → 3 h, en blocs d'exercices variés terminés chacun par un contrôle de 5 questions écrites =================
+  // Dans un bloc : on réactive (erreurs / rattrapage), on encode (flashcards), on récupère (vrai-faux, QCM, chiffres, chronologie),
+  // on structure (plan), on produit (rappel libre), puis 5 questions écrites. Points et grades : de l'apprenti géopolitologue au secrétaire général de l'ONU.
   const seEl = document.getElementById('p-seance');
   let SE = null;
-  const DUREES = {
-    10: { err: 4, flash: 8, qcm: 6, og: 2, plan: 0, rap: 0 },
-    20: { err: 6, flash: 12, qcm: 8, og: 3, plan: 1, rap: 0 },
-    30: { err: 8, flash: 15, qcm: 10, og: 3, plan: 1, rap: 1 },
-    45: { err: 10, flash: 20, qcm: 12, og: 4, plan: 2, rap: 2 },
-    60: { err: 12, flash: 25, qcm: 15, og: 5, plan: 2, rap: 2 },
+  const SE_DUR = [15, 30, 45, 60, 90, 120, 150, 180];
+  const durTxt = (d) => d < 60 ? `${d} min` : `${Math.floor(d / 60)} h${d % 60 ? ' ' + (d % 60) : ''}`;
+  const BLOC = {
+    15: { flash: 8, vf: 6, qcm: 6, og: 2, chrono: 1, plan: 0, rap: 0 },
+    30: { flash: 12, vf: 8, qcm: 10, og: 3, chrono: 1, plan: 1, rap: 1 },
   };
-  const RAP_S = { 30: 180, 45: 240, 60: 300 };
+  const RAP_S = 180, PAUSE_S = 300;
   const STEP = {
-    err: { t: 'Mes erreurs', c: '#B3372C', x: 'Ce que tu as raté ces derniers jours. Cherche la réponse dans ta tête avant de retourner la carte.' },
-    flash: { t: 'Flashcards', c: '#7A1F2B', x: 'Lis la question, cherche la réponse, puis retourne la carte et sois honnête avec toi-même.' },
-    qcm: { t: 'QCM', c: '#8B4A1C', x: 'Une seule bonne réponse parmi quatre. Attention : les propositions se ressemblent.' },
-    og: { t: 'Ordre de grandeur', c: '#0E6E6A', x: 'Fais glisser la règle jusqu\'à ton estimation du chiffre clé.' },
-    plan: { t: 'Plan de dissertation', c: '#5A3A12', x: 'Touche les grandes parties dans l\'ordre du plan du cours.' },
-    rap: { t: 'Rappel libre', c: '#1F3A5F', x: 'Écris tout ce que tu sais sur le sujet avant la fin du chrono : dates, acteurs, lieux, chiffres, notions.' },
-    fin: { t: 'Les 5 questions', c: '#1C1C1A', x: 'Pour finir, cinq questions à réponse écrite. Elles reprennent en priorité ce que tu as raté pendant la séance.' },
+    err: { t: 'Mes erreurs', e: '📌', c: '#B3372C', x: 'Ce que tu as raté ces derniers jours. Cherche la réponse dans ta tête avant de retourner la carte.' },
+    rat: { t: 'Rattrapage', e: '🔁', c: '#B3372C', x: 'Ce que tu as raté depuis le début de la séance revient tout de suite : c\'est là qu\'on retient le mieux.' },
+    flash: { t: 'Flashcards', e: '🃏', c: '#7A1F2B', x: 'Lis la question, cherche la réponse, puis retourne la carte et sois honnête avec toi-même.' },
+    vf: { t: 'Vrai ou faux', e: '⚖️', c: '#6B4E9B', x: 'Une affirmation : vraie ou fausse ? Va vite, mais méfie-toi des détails.' },
+    qcm: { t: 'QCM', e: '🔘', c: '#8B4A1C', x: 'Une seule bonne réponse parmi quatre. Attention : les propositions se ressemblent.' },
+    og: { t: 'Ordre de grandeur', e: '📏', c: '#0E6E6A', x: 'Fais glisser la règle jusqu\'à ton estimation du chiffre clé.' },
+    chrono: { t: 'Chronologie', e: '🗓️', c: '#2E6B3A', x: 'Touche les événements du plus ancien au plus récent.' },
+    plan: { t: 'Plan de dissertation', e: '🏛️', c: '#5A3A12', x: 'Touche les grandes parties dans l\'ordre du plan du cours.' },
+    rap: { t: 'Rappel libre', e: '✍️', c: '#1F3A5F', x: 'Écris tout ce que tu sais sur le sujet avant la fin du chrono : dates, acteurs, lieux, chiffres, notions.' },
+    ctrl: { t: 'Contrôle', e: '🎯', c: '#1C1C1A', x: 'Cinq questions à réponse écrite. Elles reprennent en priorité ce que tu viens de rater.' },
+    fin: { t: 'Contrôle final', e: '🏁', c: '#1C1C1A', x: 'Le dernier contrôle de la séance, à réponse écrite. Il reprend en priorité tout ce que tu as raté depuis le début.' },
+    pause: { t: 'Pause', e: '☕', c: '#7B8794', x: 'Lève-toi, bois de l\'eau, regarde au loin. Le cerveau consolide pendant les pauses.' },
   };
+  // points : ce qu'on gagne quand c'est juste (les séries de bonnes réponses multiplient les points)
+  const PTS = { flash: 5, err: 5, rat: 5, vf: 5, qcm: 10, chronoItem: 5, planPart: 8, rapEl: 4, ctrl: 20, bloc: 25, seance: 50, parfait: 30 };
+  // grades : petit médaillon dessiné à la main pour chacun
+  const GRADES = [
+    { xp: 0, t: 'Apprenti géopolitologue', c: '#7A8A99', d: 'M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z' },
+    { xp: 400, t: 'Lecteur de cartes', c: '#2E6B3A', d: 'M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20zM9 4v13.5M15 6.5V20' },
+    { xp: 1000, t: 'Analyste', c: '#0E6E6A', d: 'M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.5 15.5 21 21' },
+    { xp: 2000, t: 'Attaché d\'ambassade', c: '#1F5FA8', d: 'M4 8h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM9 8V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V8M3 13.5h18' },
+    { xp: 3500, t: 'Conseiller diplomatique', c: '#5B3FA0', d: 'M20 4C12 4 7 9 6 17l-2 3M6 17c5 0 9-2.5 11-7M9 13h5' },
+    { xp: 5500, t: 'Consul', c: '#8B4A1C', d: 'M12 3a6 6 0 1 1 0 12 6 6 0 0 1 0-12zM9 14.2 7.5 21l4.5-2.2 4.5 2.2-1.5-6.8M10 9l1.5 1.5L14.5 7.5' },
+    { xp: 8000, t: 'Ambassadeur', c: '#B3372C', d: 'M6 21V3.5M6 4h12l-2.5 4.5L18 13H6' },
+    { xp: 11500, t: 'Négociateur de traités', c: '#9A6B00', d: 'M4 20h7M15 4l5 5-9.5 9.5H5.5v-5zM13 6l5 5' },
+    { xp: 16000, t: 'Ministre des Affaires étrangères', c: '#1C3A5F', d: 'M3 9.5 12 4l9 5.5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18' },
+    { xp: 22000, t: 'Secrétaire général de l\'ONU', c: '#0B6FA4', d: 'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM3 12h18M12 3c-3.2 3.6-3.2 14.4 0 18M12 3c3.2 3.6 3.2 14.4 0 18' },
+  ];
+  const gradeIx = (xp) => { let k = 0; GRADES.forEach((g, i) => { if (xp >= g.xp) k = i; }); return k; };
+  const medal = (k, sz = 46, locked = false) => { const g = GRADES[k]; return `<span class="se-med${locked ? ' lock' : ''}" style="--g:${g.c};width:${sz}px;height:${sz}px" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${g.d}"/></svg></span>`; };
+  const fmtP = (n) => Math.round(n).toLocaleString('fr-FR');
   const plural = (n, w) => `${n} ${w}${n > 1 ? 's' : ''}`;
-  const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const mmss = (s) => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
   const kwOf = (s) => [...new Set(Object.values(s.k || {}).flat())].filter((w) => w && w.length > 2);
   const cardItem = (c) => ({ id: 'c:' + c.id, q: c.q, r: c.r, u: `cours/${c.f}#${c.a}`, ty: c.type, f: c.f });
+  const yearOf = (c) => { const y = [...new Set((c.r.match(/\b(1[0-9]\d\d|20\d\d)\b/g) || []))]; return y.length === 1 ? +y[0] : null; };
+  const evTxt = (q) => q.replace(/\s*[:,]\s*(et\s+)?(dates?|quand|ann[ée]e)\b.*$/i, '').replace(/^(date|ann[ée]e) (de la |de l'|du |des |de |d')/i, '').replace(/\s*\?$/, '').replace(/^./, (x) => x.toUpperCase());
 
+  // une pioche qui ne ressort une carte qu'après avoir fait le tour du paquet (ou jamais, pour les plans et sujets)
+  function pioche(arr, again) {
+    let q = [], used = 0;
+    return (n) => {
+      const out = [];
+      while (out.length < n && arr.length) {
+        if (!q.length) { if (used && !again) break; q = shuf(arr.slice()); used++; }
+        const x = q.pop(); if (!out.includes(x)) out.push(x);
+        if (out.length >= arr.length) break;
+      }
+      return out;
+    };
+  }
+  function blocsOf(d) { if (d === 15) return [15]; const n = Math.round(d / 30), out = []; for (let k = 0; k < n; k++) out.push(30); if (d % 30) out.push(15); return out; }
   function compose(dur, ch) {
-    const N = DUREES[dur], inCh = (f) => !ch || f === ch, steps = [];
-    const cards = shuf(DATA.cards.filter((c) => inCh(c.f)));
-    const errs = window.HGG_ERR ? HGG_ERR.due().filter((e) => !ch || String(e.u || '').includes(ch)).slice(0, N.err) : [];
-    if (errs.length) steps.push({ k: 'err', items: errs.map((e) => ({ id: e.id, q: e.q, r: e.r, u: e.u })), label: plural(errs.length, 'carte') + ' à revoir' });
-    const nf = Math.min(N.flash, Math.max(1, cards.length - 3));
-    const flash = cards.slice(0, nf).map(cardItem);
-    if (flash.length) steps.push({ k: 'flash', items: flash, label: plural(flash.length, 'carte') });
-    let q = cards.slice(nf, nf + N.qcm); if (q.length < N.qcm) q = q.concat(cards.slice(0, N.qcm - q.length));   // revoir une carte autrement, c'est utile
-    if (q.length) steps.push({ k: 'qcm', items: q.map((c) => ({ c, opts: shuf([c.r, ...distractors(c, Math.random)]) })), label: plural(q.length, 'question') });
-    const og = shuf(DATA.chiffres.filter((c) => inCh(c.f))).slice(0, N.og);
-    if (og.length) steps.push({ k: 'og', items: og, label: plural(og.length, 'chiffre') + ' à estimer' });
-    const pl = shuf(DATA.plans.filter((p) => inCh(p.f))).slice(0, N.plan);
-    if (pl.length) steps.push({ k: 'plan', items: pl.map((x) => ({ ...x })), label: plural(pl.length, 'plan') + ' à remettre dans l\'ordre' });
-    const rp = shuf(DATA.sujets.filter((s) => inCh(s.f) && kwOf(s).length >= 4)).slice(0, N.rap);
-    if (rp.length) steps.push({ k: 'rap', items: rp.map((x) => ({ ...x })), label: plural(rp.length, 'sujet') + ' · ' + Math.round(RAP_S[dur] / 60) + ' min chacun' });
-    steps.push({ k: 'fin', items: [], label: '5 questions à réponse écrite' });
-    return steps;
+    const inCh = (f) => !ch || f === ch, steps = [], B = blocsOf(dur), nb = B.length;
+    const cards = pioche(DATA.cards.filter((c) => inCh(c.f)), true);
+    const chif = pioche(DATA.chiffres.filter((c) => inCh(c.f)), nb > 2);
+    const plans = pioche(DATA.plans.filter((p) => inCh(p.f)), false);
+    const sujets = pioche(DATA.sujets.filter((s) => inCh(s.f) && kwOf(s).length >= 4), false);
+    let dates = DATA.cards.filter((c) => c.type === 'dates' && yearOf(c));
+    if (dates.filter((c) => inCh(c.f)).length >= 4) dates = dates.filter((c) => inCh(c.f));
+    const dts = pioche(dates, true);
+    B.forEach((len, b) => {
+      const N = BLOC[len], last = b === nb - 1, add = (k, items, label, x) => { if (items.length) steps.push(Object.assign({ k, b, items, label }, x || {})); };
+      if (b === 0) {
+        const errs = window.HGG_ERR ? HGG_ERR.due().filter((e) => !ch || String(e.u || '').includes(ch)).slice(0, len === 15 ? 4 : 6) : [];
+        add('err', errs.map((e) => ({ id: e.id, q: e.q, r: e.r, u: e.u })), plural(errs.length, 'carte') + ' à revoir');
+      } else steps.push({ k: 'rat', b, items: [], label: 'les ratés de la séance' });
+      add('flash', cards(N.flash).map(cardItem), plural(N.flash, 'carte'));
+      const mid = [];
+      mid.push(['vf', cards(N.vf).map((c) => { const t = Math.random() < 0.5, ds = t ? [] : distractors(c, Math.random); return { c, prop: t || !ds.length ? c.r : ds[0], t: t || !ds.length }; }), plural(N.vf, 'affirmation')]);
+      mid.push(['qcm', cards(N.qcm).map((c) => ({ c, opts: shuf([c.r, ...distractors(c, Math.random)]) })), plural(N.qcm, 'question')]);
+      const og = chif(N.og); mid.push(['og', og.map((x) => ({ ...x })), plural(og.length, 'chiffre') + ' à estimer']);
+      const ch4 = []; for (let k = 0; k < N.chrono; k++) { const ev = []; for (let t = 0; t < 12 && ev.length < 4; t++) { const c = dts(1)[0]; if (c && !ev.some((e) => yearOf(e) === yearOf(c))) ev.push(c); } if (ev.length === 4) ch4.push({ ev, order: shuf([0, 1, 2, 3]) }); }
+      mid.push(['chrono', ch4, plural(ch4.length * 4, 'événement') + ' à classer']);
+      if (b % 2) mid.splice(0, 2, mid[1], mid[0]);   // d'un bloc à l'autre, l'ordre change un peu
+      mid.forEach(([k, it, l]) => add(k, it, l));
+      const pl = plans(N.plan); add('plan', pl.map((x) => ({ ...x })), plural(pl.length, 'plan') + ' à remettre dans l\'ordre');
+      const rp = sujets(N.rap); add('rap', rp.map((x) => ({ ...x })), plural(rp.length, 'sujet') + ' · 3 min');
+      const nq = last && dur >= 90 ? 10 : 5;
+      steps.push({ k: last ? 'fin' : 'ctrl', b, n: nq, items: [], label: `${nq} questions à réponse écrite` });
+      if (!last && dur >= 60) steps.push({ k: 'pause', b, items: [], label: '5 minutes' });
+    });
+    return { steps, nb };
+  }
+
+  // ---- sauvegarde : une longue séance survit à un rechargement ou à une coupure ----
+  const SAVE_K = 'hgg-seance-cours';
+  function seSave() { if (!SE) return; try { localStorage.setItem(SAVE_K, JSON.stringify({ ...SE, tick: 0, rapT: 0, og: 0, el: Date.now() - SE.t0, at: Date.now(), asked: [...SE.asked], cAsked: [...SE.cAsked] })); } catch (e) {} }
+  function seSaved() { try { const x = JSON.parse(localStorage.getItem(SAVE_K) || 'null'); return x && Date.now() - x.at < 36e5 * 20 ? x : null; } catch (e) { return null; } }
+  const seForget = () => { try { localStorage.removeItem(SAVE_K); } catch (e) {} };
+
+  function rankBox(xp) {
+    const k = gradeIx(xp), g = GRADES[k], nx = GRADES[k + 1];
+    const pc = nx ? Math.min(100, (xp - g.xp) / (nx.xp - g.xp) * 100) : 100;
+    return `<div class="se-rank" style="--g:${g.c}">${medal(k, 58)}<div class="se-rk"><span class="se-gl">Grade ${k + 1}/${GRADES.length}</span><b>${g.t}</b>` +
+      `<div class="se-bar"><i style="width:${pc}%"></i></div><small>${fmtP(xp)} pts${nx ? ` · encore ${fmtP(nx.xp - xp)} pts pour devenir <b>${nx.t}</b>` : ' · grade maximal, chapeau !'}</small></div></div>` +
+      `<details class="se-ladder"><summary>Voir tous les grades</summary><ol>${GRADES.map((G, i) => `<li class="${i <= k ? 'got' : ''}${i === k ? ' here' : ''}">${medal(i, 34, i > k)}<span><b>${G.t}</b><small>${i ? fmtP(G.xp) + ' pts' : 'Départ'}</small></span></li>`).join('')}</ol>` +
+      `<p class="se-how">Comment gagner des points : flashcard sue ou vrai/faux juste +5 · QCM +10 · chiffre bien estimé jusqu'à +10 · événement bien classé +5 · partie de plan bien placée +8 · élément retrouvé au rappel libre +4 · question écrite juste +20 (presque +10). Bloc terminé +25, séance terminée +50, contrôle parfait +30. 🔥 Une série de bonnes réponses multiplie les points (×1,5 dès 3 d'affilée, ×2 dès 8).</p></details>`;
   }
 
   function seLaunch() {
     seStop();
-    const H = load('hgg-seances', []), last = H[H.length - 1], pref = load('hgg-seance-pref', { d: 20, ch: '' });
-    seEl.innerHTML = `<div class="hgg-launch" style="--c:#2F4858">${window.HGG_ICONE ? HGG_ICONE('chrono', 'lw') : ''}<h2 class="lt">Séance d'apprentissage</h2>` +
-      `<p>Choisis ta durée : le site compose ta séance avec plusieurs exercices, et tu termines par 5 questions à réponse écrite.</p>` +
-      `<div class="lg"><div class="lf"><label class="lt" for="se-d">Durée</label><select id="se-d">${Object.keys(DUREES).map((d) => `<option value="${d}"${+d === +pref.d ? ' selected' : ''}>${d} minutes</option>`).join('')}</select></div>` +
-      `<div class="lf"><label class="lt" for="se-ch">Chapitre</label><select id="se-ch"><option value="">Tous les chapitres</option>${DATA.fiches.map((f) => `<option value="${esc(f.file)}"${f.file === pref.ch ? ' selected' : ''}>${f.n}. ${esc(f.t)}</option>`).join('')}</select></div></div>` +
-      `<div class="se-plan"><span class="lt">Au programme</span><ol id="se-prog"></ol></div>` +
-      (last ? `<p class="sp-best" style="text-align:center;margin:0">Dernière séance : ${new Date(last.at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })} · ${last.d} min · ${String(last.fin).replace('.', ',')}/5 aux questions finales</p>` : '') +
-      `<button class="go" type="button" id="se-go">Commencer la séance</button></div>`;
-    const d = document.getElementById('se-d'), ch = document.getElementById('se-ch'), prog = document.getElementById('se-prog');
-    const prev = () => { prog.innerHTML = compose(+d.value, ch.value).map((s) => `<li style="--c:${STEP[s.k].c}"><b>${STEP[s.k].t}</b><small>${esc(s.label)}</small></li>`).join(''); };
-    d.addEventListener('change', prev); ch.addEventListener('change', prev); prev();
-    document.getElementById('se-go').addEventListener('click', () => {
-      save('hgg-seance-pref', { d: +d.value, ch: ch.value });
-      SE = { d: +d.value, ch: ch.value, steps: compose(+d.value, ch.value), i: 0, j: 0, ph: 'intro', t0: Date.now(), miss: [], asked: new Set(), res: {} };
-      HGG_GO('Au travail !'); seEl.querySelector('.hgg-launch').classList.add('hgg-leaving');
-      if (window.HGG_EXO) HGG_EXO.on(() => { seLaunch(); });
+    const H = load('hgg-seances', []), last = H[H.length - 1], pref = load('hgg-seance-pref', { d: 30, ch: '' }), X = load('hgg-xp', { xp: 0 }), sv = seSaved();
+    if (!SE_DUR.includes(+pref.d)) pref.d = 30;
+    seEl.innerHTML = `<div class="hgg-launch se-launch" style="--c:#2F4858">${window.HGG_ICONE ? HGG_ICONE('chrono', 'lw') : ''}` +
+      rankBox(X.xp || 0) +
+      (sv ? `<div class="se-resume"><span>⏸️ Séance de ${durTxt(sv.d)} en cours · bloc ${(sv.steps[sv.i] || {}).b + 1}/${sv.nb} · ${fmtP(sv.pts)} pts</span><div><button class="btn primary" type="button" id="se-res">Reprendre</button><button class="btn" type="button" id="se-drop">Abandonner</button></div></div>` : '') +
+      `<h2 class="lt">Nouvelle séance</h2><p>Choisis ta durée. Le site enchaîne des exercices variés par blocs d'une demi-heure, et chaque bloc se termine par un contrôle de 5 questions à réponse écrite.</p>` +
+      `<div class="lf"><span class="lt" id="se-dl">Durée</span><div class="se-durs" role="radiogroup" aria-labelledby="se-dl">${SE_DUR.map((d) => `<button type="button" role="radio" data-d="${d}" aria-checked="${d === +pref.d}">${durTxt(d)}</button>`).join('')}</div></div>` +
+      `<div class="lf"><label class="lt" for="se-ch">Chapitre</label><select id="se-ch"><option value="">Tous les chapitres</option>${DATA.fiches.map((f) => `<option value="${esc(f.file)}"${f.file === pref.ch ? ' selected' : ''}>${f.n}. ${esc(f.t)}</option>`).join('')}</select></div>` +
+      `<div class="se-plan"><span class="lt">Au programme</span><p class="se-org" id="se-org"></p><ul id="se-prog"></ul></div>` +
+      `<button class="go" type="button" id="se-go">Commencer la séance</button>` +
+      (H.length ? `<p class="se-hist">${plural(H.length, 'séance')} terminée${H.length > 1 ? 's' : ''}${X.best ? ` · record : ${fmtP(X.best)} pts en une séance` : ''}${last ? ` · dernière le ${new Date(last.at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })} (${durTxt(last.d)}${last.pts != null ? ', ' + fmtP(last.pts) + ' pts' : ''})` : ''}</p>` : '') + '</div>';
+    let dur = +pref.d;
+    const ch = document.getElementById('se-ch'), prog = document.getElementById('se-prog'), org = document.getElementById('se-org');
+    const prev = () => {
+      const { steps, nb } = compose(dur, ch.value), tot = {};
+      steps.forEach((s) => { if (s.k === 'rat' || s.k === 'pause') return; const k = s.k === 'fin' ? 'ctrl' : s.k; tot[k] = (tot[k] || 0) + (s.n || (s.k === 'chrono' ? s.items.length * 4 : s.items.length)); });
+      const nCtrl = steps.filter((s) => s.k === 'ctrl' || s.k === 'fin').length, fin = steps[steps.length - 1];
+      org.innerHTML = nb === 1 ? `Un bloc de ${dur} min, terminé par <b>5 questions à réponse écrite</b>.` : `<b>${nb} blocs</b>, chacun terminé par un contrôle de 5 questions${fin.n > 5 ? `, et un contrôle final de ${fin.n}` : ''} : <b>${nCtrl} contrôles</b> au total.${dur >= 60 ? ' Pause de 5 min entre les blocs.' : ''} Dès le bloc 2, un rattrapage reprend tes ratés.`;
+      const U = { err: ['carte à revoir', 'cartes à revoir'], flash: ['carte', 'cartes'], vf: ['affirmation', 'affirmations'], qcm: ['question', 'questions'], og: ['chiffre', 'chiffres'], chrono: ['événement à classer', 'événements à classer'], plan: ['plan', 'plans'], rap: ['sujet · 3 min', 'sujets · 3 min'], ctrl: ['question écrite', 'questions écrites'] };
+      prog.innerHTML = Object.keys(STEP).filter((k) => tot[k]).map((k) => `<li style="--c:${STEP[k].c}"><span class="se-e" aria-hidden="true">${STEP[k].e}</span><b>${k === 'ctrl' ? 'Contrôles' : STEP[k].t}</b><small>${tot[k]} ${U[k][tot[k] > 1 ? 1 : 0]}</small></li>`).join('');
+    };
+    seEl.querySelector('.se-durs').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-d]'); if (!b) return; dur = +b.dataset.d;
+      seEl.querySelectorAll('.se-durs [data-d]').forEach((x) => x.setAttribute('aria-checked', String(x === b))); prev();
+    });
+    seEl.querySelector('.se-durs').addEventListener('keydown', (e) => {
+      if (!/Arrow(Left|Right|Up|Down)/.test(e.key)) return; e.preventDefault();
+      const i = SE_DUR.indexOf(dur) + (/Right|Down/.test(e.key) ? 1 : -1); if (i < 0 || i >= SE_DUR.length) return;
+      const b = seEl.querySelector(`.se-durs [data-d="${SE_DUR[i]}"]`); b.click(); b.focus();
+    });
+    ch.addEventListener('change', prev); prev();
+    const begin = (state) => {
+      SE = state; SE.asked = new Set(SE.asked); SE.cAsked = new Set(SE.cAsked);
+      HGG_GO(state.resumed ? 'On reprend !' : 'Au travail !'); seEl.querySelector('.hgg-launch').classList.add('hgg-leaving');
+      if (window.HGG_EXO) HGG_EXO.on(() => { seSave(); seLaunch(); });
       SE.tick = setInterval(seClock, 1000);
       setTimeout(() => { seDraw(); scrollTo(0, 0); }, 260);
+    };
+    document.getElementById('se-go').addEventListener('click', () => {
+      save('hgg-seance-pref', { d: dur, ch: ch.value });
+      const { steps, nb } = compose(dur, ch.value);
+      begin({ d: dur, ch: ch.value, steps, nb, i: 0, j: 0, ph: 'intro', t0: Date.now(), miss: [], ratDone: [], asked: [], cAsked: [], res: {}, pts: 0, combo: 0, bestCombo: 0, x0: X.xp || 0, ctrls: [] });
+      seSave();
     });
+    if (sv) {
+      document.getElementById('se-res').addEventListener('click', () => { sv.t0 = Date.now() - sv.el; sv.resumed = 1; sv.rapEnd = 0; sv.pauseEnd = 0; begin(sv); });
+      document.getElementById('se-drop').addEventListener('click', () => { if (confirm('Abandonner la séance en cours ? Les points déjà gagnés restent acquis.')) { seForget(); seLaunch(); } });
+    }
   }
-  function seStop() { if (SE) { clearInterval(SE.tick); clearInterval(SE.rapT); } SE = null; }
+  function seStop() { if (SE) { clearInterval(SE.tick); seSave(); } SE = null; }
   function seClock() {
-    const el = seEl.querySelector('.se-time'); if (!el || !SE) return;
-    el.textContent = `${mmss((Date.now() - SE.t0) / 1000)} / ${SE.d}:00`;
+    if (!SE) return;
+    const el = seEl.querySelector('.se-time'); if (el) el.textContent = `${mmss((Date.now() - SE.t0) / 1000)} / ${mmss(SE.d * 60)}`;
     const r = seEl.querySelector('.se-rapc'); if (r && SE.rapEnd) { const left = Math.max(0, (SE.rapEnd - Date.now()) / 1000); r.textContent = mmss(left); r.classList.toggle('low', left < 30); if (!left) rapCheck(); }
+    const p = seEl.querySelector('.se-pausec'); if (p && SE.pauseEnd) { const left = (SE.pauseEnd - Date.now()) / 1000; p.textContent = left > 0 ? mmss(left) : 'C\'est l\'heure !'; if (left <= 0 && !SE.pauseRang) { SE.pauseRang = 1; try { if (navigator.vibrate) navigator.vibrate([20, 60, 20]); } catch (e) {} } }
   }
   const step = () => SE.steps[SE.i];
   function top() {
-    const s = step();
-    return `<div class="se-top"><div class="se-steps">${SE.steps.map((x, k) => `<i class="${k < SE.i ? 'done' : k === SE.i ? 'on' : ''}" style="--c:${STEP[x.k].c}" title="${STEP[x.k].t}"></i>`).join('')}</div>` +
-      `<span class="se-time">${mmss((Date.now() - SE.t0) / 1000)} / ${SE.d}:00</span></div>` +
-      `<p class="se-where">Étape ${SE.i + 1}/${SE.steps.length} · <b style="color:${STEP[s.k].c}">${STEP[s.k].t}</b>${SE.ph === 'item' && s.items.length > 1 ? ` · ${SE.j + 1}/${s.items.length}` : ''}</p>`;
+    const s = step(), blocSteps = SE.steps.map((x, k) => [x, k]).filter(([x]) => x.b === s.b && x.k !== 'pause');
+    const mult = SE.combo >= 8 ? 2 : SE.combo >= 3 ? 1.5 : 1;
+    return `<div class="se-top"><span class="se-bl">${SE.nb > 1 ? `Bloc ${s.b + 1}/${SE.nb}` : 'Séance'}</span><div class="se-steps">${blocSteps.map(([x, k]) => `<i class="${k < SE.i ? 'done' : k === SE.i ? 'on' : ''}" style="--c:${STEP[x.k].c}" title="${STEP[x.k].t}"></i>`).join('')}</div>` +
+      `<span class="se-pts" aria-live="polite">${mult > 1 ? `<em class="se-fire" title="Série de ${SE.combo} bonnes réponses">🔥×${String(mult).replace('.', ',')}</em>` : ''}★ <b class="se-pn">${fmtP(SE.pts)}</b></span></div>` +
+      (SE.nb > 1 ? `<div class="se-all"><i style="width:${(SE.i / SE.steps.length * 100).toFixed(1)}%"></i></div>` : '') +
+      `<p class="se-where"><span class="se-e" aria-hidden="true">${STEP[s.k].e}</span> <b style="color:${STEP[s.k].c}">${s.k === 'ctrl' ? `Contrôle ${s.b + 1}` : STEP[s.k].t}</b>${SE.ph === 'item' && s.items.length > 1 ? ` · ${SE.j + 1}/${s.items.length}` : ''}<span class="se-time">${mmss((Date.now() - SE.t0) / 1000)} / ${mmss(SE.d * 60)}</span></p>`;
+  }
+  // points gagnés : la série en cours multiplie, et le chiffre s'envole au-dessus du compteur
+  function award(base, ok) {
+    if (!SE) return 0;
+    if (ok === false) { SE.combo = 0; return 0; }
+    if (ok === true) { SE.combo++; SE.bestCombo = Math.max(SE.bestCombo, SE.combo); }
+    const mult = ok === true ? (SE.combo >= 8 ? 2 : SE.combo >= 3 ? 1.5 : 1) : 1, p = Math.round(base * mult);
+    if (!p) return 0;
+    SE.pts += p;
+    const X = load('hgg-xp', { xp: 0 }), g0 = gradeIx(X.xp || 0); X.xp = (X.xp || 0) + p; save('hgg-xp', X);
+    const g1 = gradeIx(X.xp);
+    const el = seEl.querySelector('.se-pts');
+    if (el) { const pn = el.querySelector('.se-pn'); if (pn) pn.textContent = fmtP(SE.pts); const f = document.createElement('span'); f.className = 'se-pop'; f.textContent = '+' + p; el.appendChild(f); setTimeout(() => f.remove(), 1100); }
+    if (g1 > g0) promo(g1);
+    return p;
+  }
+  function promo(k) {
+    const g = GRADES[k], d = document.createElement('div');
+    d.className = 'se-promo'; d.setAttribute('role', 'status'); d.style.setProperty('--g', g.c);
+    d.innerHTML = `${medal(k, 64)}<span><small>Promotion !</small><b>${g.t}</b></span>`;
+    document.body.appendChild(d); setTimeout(() => d.classList.add('out'), 3200); setTimeout(() => d.remove(), 3800);
+    try { if (navigator.vibrate) navigator.vibrate([15, 50, 15, 50, 30]); } catch (e) {}
   }
   const miss = (x) => { if (!SE.miss.some((m) => m.id === x.id)) SE.miss.push(x); };
   const tally = (k, ok) => { const r = SE.res[k] || (SE.res[k] = { ok: 0, n: 0 }); r.n++; r.ok += ok; };
   function next() {
     const s = step();
     SE.j++;
-    if (SE.j >= s.items.length) { SE.i++; SE.j = 0; SE.ph = 'intro'; }
+    if (SE.ph === 'intro' || SE.j >= s.items.length) {
+      if (s.k === 'ctrl' || s.k === 'fin') award(PTS.bloc);   // chaque bloc finit par son contrôle
+      SE.i++; SE.j = 0; SE.ph = 'intro';
+    }
     if (SE.i >= SE.steps.length) return seEnd();
-    seDraw();
+    seSave(); seDraw(); scrollTo(0, 0);
   }
   function seDraw() {
     const s = step();
-    if (s.k === 'fin' && !s.items.length) s.items = finalQs();
+    if (s.k === 'rat' && !s.filled) { s.filled = 1; s.items = SE.miss.filter((m) => !SE.ratDone.includes(m.id)).slice(0, 8).map((m) => ({ ...m, shown: false })); s.items.forEach((m) => SE.ratDone.push(m.id)); s.label = plural(s.items.length, 'carte') + ' ratée' + (s.items.length > 1 ? 's' : ''); }
+    if (s.k === 'rat' && !s.items.length) { SE.i++; SE.j = 0; SE.ph = 'intro'; return seDraw(); }
+    if ((s.k === 'ctrl' || s.k === 'fin') && !s.filled) { s.filled = 1; s.items = ctrlQs(s.n || 5, s.k === 'fin'); }
     if (SE.ph === 'intro') {
-      seEl.innerHTML = top() + `<div class="qcard se-intro" style="--c:${STEP[s.k].c}"><span class="se-n">${SE.i + 1}</span><h2>${STEP[s.k].t}</h2><p class="se-x">${STEP[s.k].x}</p><p class="se-l">${esc(s.k === 'fin' ? '5 questions à réponse écrite' : s.label)}</p><button class="btn primary" type="button" data-se="go">${SE.i ? 'Continuer' : 'C\'est parti'} →</button></div>`;
+      const isP = s.k === 'pause';
+      if (isP && !SE.pauseEnd) { SE.pauseEnd = Date.now() + PAUSE_S * 1000; SE.pauseRang = 0; }
+      seEl.innerHTML = top() + `<div class="qcard se-intro" style="--c:${STEP[s.k].c}"><span class="se-big" aria-hidden="true">${STEP[s.k].e}</span><h2>${s.k === 'ctrl' ? `Contrôle ${s.b + 1}` : STEP[s.k].t}</h2><p class="se-x">${STEP[s.k].x}</p>` +
+        (isP ? `<p class="se-pausec">${mmss(PAUSE_S)}</p><p class="se-l">Bloc ${s.b + 1} terminé : il en reste ${SE.nb - s.b - 1}.</p><button class="btn primary" type="button" data-se="pause">Reprendre la séance →</button>`
+          : `<p class="se-l">${esc(s.k === 'ctrl' || s.k === 'fin' ? `${s.items.length} questions à réponse écrite · +${PTS.ctrl} pts par bonne réponse` : s.label)}</p><button class="btn primary" type="button" data-se="go">${SE.i ? 'Continuer' : 'C\'est parti'} →</button>`) + '</div>';
+      if (isP) seClock();
       return;
     }
     const it = s.items[SE.j];
-    if (s.k === 'err' || s.k === 'flash') {
+    if (s.k === 'err' || s.k === 'flash' || s.k === 'rat') {
       const ty = it.ty && DATA.groups[it.ty];
-      seEl.innerHTML = top() + `<div class="qcard"><span class="ty" style="background:${ty ? ty.c : STEP[s.k].c}">${ty ? ty.t : 'À revoir'}</span><p class="q">${esc(it.q)}</p>` +
-        (it.shown ? `<p class="se-r">${esc(it.r)}</p><div class="se-two"><button class="btn ko" type="button" data-se="no">✗ À revoir</button><button class="btn ok" type="button" data-se="yes">✓ Je savais</button></div>`
+      seEl.innerHTML = top() + `<div class="qcard se-card"><span class="ty" style="background:${ty ? ty.c : STEP[s.k].c}">${ty ? ty.t : 'À revoir'}</span><p class="q">${esc(it.q)}</p>` +
+        (it.shown ? `<p class="se-r">${esc(it.r)}</p><div class="se-two"><button class="btn ko" type="button" data-se="no">✗ À revoir</button><button class="btn ok" type="button" data-se="yes">✓ Je savais <small>+${PTS.flash}</small></button></div>`
           : `<button class="btn primary se-flip" type="button" data-se="flip">Retourner la carte <small>espace</small></button>`) + '</div>';
+      return;
+    }
+    if (s.k === 'vf') {
+      const c = it.c, g = DATA.groups[c.type];
+      seEl.innerHTML = top() + `<div class="qcard se-card"><span class="ty" style="background:${g.c}">${g.t}</span><p class="q">${esc(c.q)}</p><p class="se-prop">${esc(it.prop)}</p>` +
+        (it.done ? `<p class="se-r ${it.ok ? 'okc' : 'koc'}"><b>${it.ok ? '✓ Bien vu' : '✗ Raté'}</b>${it.t ? ' · c\'est vrai' : ` · c'est faux, la bonne réponse : ${esc(c.r)}`}</p><p><button class="btn primary" type="button" data-se="next">Suivant →</button></p>`
+          : `<div class="se-vf"><button class="btn" type="button" data-v="1">✓ Vrai</button><button class="btn" type="button" data-v="0">✗ Faux</button></div>`) + '</div>';
       return;
     }
     if (s.k === 'qcm') {
       const c = it.c, g = DATA.groups[c.type];
-      seEl.innerHTML = top() + `<div class="qcard"><span class="ty" style="background:${g.c}">${g.t}</span><p class="q">${esc(c.q)}</p><div class="opts">${it.opts.map((o, k) => `<button class="opt" type="button" data-o="${k}">${esc(o)}</button>`).join('')}</div></div>`;
+      seEl.innerHTML = top() + `<div class="qcard se-card"><span class="ty" style="background:${g.c}">${g.t}</span><p class="q">${esc(c.q)}</p><div class="opts">${it.opts.map((o, k) => `<button class="opt${it.done && o === c.r ? ' ok' : ''}" type="button" data-o="${k}"${it.done ? ' disabled' : ''}>${esc(o)}</button>`).join('')}</div>${it.done ? '<p style="margin-top:12px"><button class="btn primary" type="button" data-se="next">Suivant →</button></p>' : ''}</div>`;
       return;
     }
     if (s.k === 'og') {
       const pct = it.unit === '%', lo = pct ? 0 : Math.log10(it.v) - (0.8 + Math.random()), hi = pct ? 100 : Math.log10(it.v) + (0.8 + Math.random());
       SE.og = { pct, lo, hi, done: false };
-      seEl.innerHTML = top() + `<div class="qcard og"><span class="ty" style="background:#0E6E6A">Ordre de grandeur</span><p class="q">${esc(it.txt.replace(/^./, (x) => x.toUpperCase()))}</p>` +
+      seEl.innerHTML = top() + `<div class="qcard og se-card"><span class="ty" style="background:#0E6E6A">Ordre de grandeur</span><p class="q">${esc(it.txt.replace(/^./, (x) => x.toUpperCase()))}</p>` +
         `<div class="og-val"><span id="se-ogv"></span><small>${esc(it.unit)}</small></div><input type="range" id="se-ogr" min="0" max="1000" value="500" aria-label="Ton estimation">` +
         `<div class="sc"><span>${pct ? '0' : fmtN(10 ** lo)}</span><span>${pct ? '100' : fmtN(10 ** hi)}</span></div><div id="se-ogres"></div><p style="margin-top:12px"><button class="btn primary" type="button" data-se="og">Valider</button></p></div>`;
       const r = document.getElementById('se-ogr'), out = document.getElementById('se-ogv');
@@ -857,38 +1056,51 @@ html.hgg-exo{--exo-w:960px}
       r.addEventListener('input', paint); paint();
       return;
     }
+    if (s.k === 'chrono') {
+      it.pick = it.pick || [];
+      const done = it.pick.length === 4, rank = it.ev.map((c) => yearOf(c)).map((y, k, a) => a.filter((z) => z < y).length);
+      seEl.innerHTML = top() + `<div class="qcard se-card"><span class="ty" style="background:#2E6B3A">Chronologie</span><p class="q">Du plus ancien au plus récent</p><div class="ds-parts se-chr">${it.order.map((k) => {
+        const n = it.pick.indexOf(k), cls = done ? (n === rank[k] ? 'on ok' : 'on ko') : n >= 0 ? 'on' : '';
+        return `<button type="button" data-c="${k}" class="${cls}"${done ? ' disabled' : ''}><i>${n >= 0 ? n + 1 : ''}</i><span>${esc(evTxt(it.ev[k].q))}${done ? ` <small class="${n === rank[k] ? 'grn' : 'red'}">${yearOf(it.ev[k])}</small>` : ''}</span></button>`;
+      }).join('')}</div>${done ? '<p style="margin-top:14px"><button class="btn primary" type="button" data-se="next">Suivant →</button></p>' : ''}</div>`;
+      return;
+    }
     if (s.k === 'plan') {
       if (!it.order) { it.order = shuf(it.parts.map((p, k) => k)); it.pick = []; }
       const done = it.pick.length === it.parts.length;
-      seEl.innerHTML = top() + `<div class="qcard"><span class="ty" style="background:#5A3A12">Plan de dissertation</span><p class="q">${esc(it.t)}</p><div class="ds-parts">${it.order.map((k) => {
+      seEl.innerHTML = top() + `<div class="qcard se-card"><span class="ty" style="background:#5A3A12">Plan de dissertation</span><p class="q">${esc(it.t)}</p><div class="ds-parts">${it.order.map((k) => {
         const n = it.pick.indexOf(k), cls = done ? (n === k ? 'on ok' : 'on ko') : n >= 0 ? 'on' : '';
         return `<button type="button" data-p="${k}" class="${cls}"${done ? ' disabled' : ''}><i>${n >= 0 ? ROM[n] : ''}</i><span>${esc(it.parts[k].t)}${done && n !== k ? ` <small class="red">→ partie ${ROM[k]}</small>` : ''}</span></button>`;
       }).join('')}</div>${done ? '<p style="margin-top:14px"><button class="btn primary" type="button" data-se="next">Suivant →</button></p>' : ''}</div>`;
       return;
     }
     if (s.k === 'rap') {
-      if (!SE.rapEnd && !it.checked) SE.rapEnd = Date.now() + RAP_S[SE.d] * 1000;
-      seEl.innerHTML = top() + `<div class="qcard"><span class="ty" style="background:#1F3A5F">Rappel libre</span> <span class="se-rapc">${mmss(RAP_S[SE.d])}</span><p class="q">${esc(it.t)}</p>` +
+      if (!SE.rapEnd && !it.checked) SE.rapEnd = Date.now() + RAP_S * 1000;
+      seEl.innerHTML = top() + `<div class="qcard se-card"><span class="ty" style="background:#1F3A5F">Rappel libre</span> <span class="se-rapc">${mmss(RAP_S)}</span><p class="q">${esc(it.t)}</p>` +
         (it.checked ? rapResult(it) : `<textarea class="se-ta" id="se-ta" rows="8" placeholder="Tout ce que tu sais : dates, acteurs, lieux, chiffres, notions…">${esc(it.ans || '')}</textarea><p style="margin-top:10px"><button class="btn primary" type="button" data-se="rap">J'ai fini</button></p>`) + '</div>';
       const ta = document.getElementById('se-ta'); if (ta) { ta.addEventListener('input', () => { it.ans = ta.value; }); ta.focus(); }
       seClock();
       return;
     }
-    if (s.k === 'fin') {
-      seEl.innerHTML = top() + `<div class="qcard"><span class="ty" style="background:#1C1C1A">Question ${SE.j + 1}/5</span><p class="q">${esc(it.q)}</p>` +
+    if (s.k === 'ctrl' || s.k === 'fin') {
+      const n = s.items.length;
+      seEl.innerHTML = top() + `<div class="qcard se-card"><span class="ty" style="background:#1C1C1A">Question ${SE.j + 1}/${n}</span><p class="q">${esc(it.q)}</p>` +
         (it.v == null ? `<input class="se-in" id="se-in" type="text" autocomplete="off" placeholder="Ta réponse"><p style="margin-top:10px"><button class="btn primary" type="button" data-se="fin">Valider <small>Entrée</small></button></p>`
-          : `<p class="se-ans">Ta réponse : <b>${esc(it.a || '—')}</b></p><p class="se-r ${it.v === 1 ? 'okc' : it.v ? 'midc' : 'koc'}"><b>${it.v === 1 ? '✓ Juste' : it.v ? '≈ Presque' : '✗ Pas tout à fait'}</b> · la réponse : ${esc(it.r)}</p>` +
-            `<div class="se-two">${it.v < 1 ? '<button class="btn" type="button" data-se="override">En fait, j\'avais bon</button>' : ''}<button class="btn primary" type="button" data-se="next">${SE.j < 4 ? 'Question suivante →' : 'Voir mon bilan'}</button></div>`) + '</div>';
+          : `<p class="se-ans">Ta réponse : <b>${esc(it.a || '—')}</b></p><p class="se-r ${it.v === 1 ? 'okc' : it.v ? 'midc' : 'koc'}"><b>${it.v === 1 ? '✓ Juste' : it.v ? '≈ Presque' : '✗ Pas tout à fait'}</b>${it.p ? ` <span class="se-gain">+${it.p} pts</span>` : ''} · la réponse : ${esc(it.r)}</p>` +
+            `<div class="se-two">${it.v < 1 ? '<button class="btn" type="button" data-se="override">En fait, j\'avais bon</button>' : ''}<button class="btn primary" type="button" data-se="next">${SE.j < n - 1 ? 'Question suivante →' : 'Voir le résultat'}</button></div>`) + '</div>';
       const inp = document.getElementById('se-in'); if (inp) { inp.focus(); inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); finCheck(); } }); }
     }
   }
-  // les 5 questions finales : d'abord les ratés de la séance (réponses courtes de préférence), puis des cartes du chapitre
-  function finalQs() {
+  // questions écrites : d'abord les ratés pas encore contrôlés (réponses courtes de préférence), puis des cartes jamais contrôlées
+  function ctrlQs(n, fin) {
     const out = [], seen = new Set();
-    const add = (x) => { if (out.length < 5 && !seen.has(x.id)) { seen.add(x.id); out.push({ ...x }); } };
-    shuf(SE.miss).sort((a, b) => (a.r.length > 80) - (b.r.length > 80)).forEach(add);
-    const pool = shuf(DATA.cards.filter((c) => (!SE.ch || c.f === SE.ch) && c.r.length <= 80)).sort((a, b) => (SE.asked.has('c:' + a.id) - SE.asked.has('c:' + b.id)));
+    const add = (x) => { if (out.length < n && !seen.has(x.id)) { seen.add(x.id); out.push({ id: x.id, q: x.q, r: x.r, u: x.u }); } };
+    const short = (a, b) => (a.r.length > 80) - (b.r.length > 80);
+    shuf(SE.miss.filter((m) => !SE.cAsked.has(m.id))).sort(short).forEach(add);
+    if (fin) shuf(SE.miss).sort(short).forEach(add);
+    const pool = shuf(DATA.cards.filter((c) => (!SE.ch || c.f === SE.ch) && c.r.length <= 80)).sort((a, b) => (SE.cAsked.has('c:' + a.id) - SE.cAsked.has('c:' + b.id)) || (SE.asked.has('c:' + b.id) - SE.asked.has('c:' + a.id)));
     pool.map(cardItem).forEach(add);
+    out.forEach((x) => SE.cAsked.add(x.id));
     return out;
   }
   const SE_STOP = new Set('les des une dans pour avec sans sur par aux qui que est son ses leur leurs plus entre ont ete cette ces etait sont tout tous faire fait comme mais donc dont'.split(' '));
@@ -906,10 +1118,17 @@ html.hgg-exo{--exo-w:960px}
   function finCheck() {
     const s = step(), it = s.items[SE.j], inp = document.getElementById('se-in'); if (!inp) return;
     it.a = inp.value.trim(); it.v = judge(it.a, it.r);
-    if (it.v < 1 && window.HGG_ERR) HGG_ERR.add({ id: it.id, q: it.q, r: it.r, src: 'Séance', u: it.u || '' });
+    it.p = it.v === 1 ? award(PTS.ctrl, true) : it.v ? (award(0, false), award(PTS.ctrl / 2)) : award(0, false);
+    if (it.v < 1) { miss(it); if (window.HGG_ERR) HGG_ERR.add({ id: it.id, q: it.q, r: it.r, src: 'Séance', u: it.u || '' }); }
     else if (window.HGG_ERR) HGG_ERR.ok(it.id);
     try { if (navigator.vibrate) navigator.vibrate(it.v === 1 ? 12 : [8, 40, 8]); } catch (e) {}
-    seDraw();
+    if (SE.j === s.items.length - 1) ctrlDone(s);
+    seSave(); seDraw();
+  }
+  function ctrlDone(s) {
+    const sc = s.items.reduce((a, x) => a + (x.v || 0), 0);
+    if (sc === s.items.length) award(PTS.parfait);
+    SE.ctrls[s.b] = { sc, n: s.items.length, fin: s.k === 'fin' };
   }
   function rapCheck() {
     const s = step(), it = s.items[SE.j]; if (it.checked) return;
@@ -924,13 +1143,14 @@ html.hgg-exo{--exo-w:960px}
     }
     const tot = it.found.length + it.missing.length;
     tally('rap', tot ? it.found.length / tot : 0);
+    it.p = award(Math.min(40, it.found.length * PTS.rapEl));
     if (it.missing.length && window.HGG_ERR) HGG_ERR.add({ id: 'pb:' + it.f + '#' + it.a, q: `Rappel libre : « ${it.t} » — qu'avais-tu oublié ?`, r: it.missing.map((m) => m.w).join(' · '), src: 'Séance', u: `cours/${it.f}#${it.a}` });
-    seDraw();
+    seSave(); seDraw();
   }
   function rapResult(it) {
     const K = { date: 'k-date', person: 'k-person', place: 'k-place', chiffre: 'k-chiffre', term: 'k-term' };
     const tot = it.found.length + it.missing.length;
-    return `<p class="se-l">${it.found.length}/${tot} éléments du cours retrouvés</p>` +
+    return `<p class="se-l">${it.found.length}/${tot} éléments du cours retrouvés${it.p ? ` <span class="se-gain">+${it.p} pts</span>` : ''}</p>` +
       (it.found.length ? `<p class="se-kw">${it.found.map((m) => `<span class="mark ${K[m.kind] || ''}">✓ ${esc(m.w)}</span>`).join(' ')}</p>` : '') +
       (it.missing.length ? `<p class="se-kw miss"><b class="red">Oubliés :</b> ${it.missing.map((m) => esc(m.w)).join(' · ')}</p>` : '') +
       `<p style="margin-top:12px"><a class="btn" href="cours/${encodeURIComponent(it.f)}#${encodeURIComponent(it.a)}" target="_blank" rel="noopener">📖 Relire la carte</a> <button class="btn primary" type="button" data-se="next">Suivant →</button></p>`;
@@ -939,9 +1159,11 @@ html.hgg-exo{--exo-w:960px}
     if (!SE) return;
     const s = step(), it = s.items[SE.j], b = e.target.closest('[data-se]'), a = b && b.dataset.se;
     if (a === 'go') { SE.ph = 'item'; return seDraw(); }
+    if (a === 'pause') { SE.pauseEnd = 0; return next(); }
     if (a === 'flip') { it.shown = true; return seDraw(); }
     if (a === 'yes' || a === 'no') {
-      const ok = a === 'yes'; tally(s.k, ok ? 1 : 0); SE.asked.add(it.id);
+      const ok = a === 'yes'; tally(s.k === 'err' || s.k === 'rat' ? s.k : 'flash', ok ? 1 : 0); SE.asked.add(it.id);
+      award(ok ? PTS.flash : 0, ok);
       if (!ok) miss(it);
       if (window.HGG_ERR) { if (ok) HGG_ERR.ok(it.id); else if (s.k === 'err') HGG_ERR.again(it.id); else HGG_ERR.add({ id: it.id, q: it.q, r: it.r, src: 'Séance', u: it.u }); }
       return next();
@@ -952,24 +1174,50 @@ html.hgg-exo{--exo-w:960px}
       const g = SE.og.val(), err = SE.og.pct ? Math.abs(g - it.v) : Math.abs(Math.log10(g / it.v)), T = SE.og.pct ? [3, 8, 15] : [0.06, 0.15, 0.3];
       const p = err <= T[0] ? 10 : err <= T[1] ? 7 : err <= T[2] ? 4 : 0;
       tally('og', p >= 7 ? 1 : p ? 0.5 : 0);
+      const won = award(p, p >= 7 ? true : p ? undefined : false);
       if (!p) miss({ id: 'og:' + it.f + '#' + it.nom, q: `${it.txt.replace(/^./, (x) => x.toUpperCase())} : combien ?`, r: it.nom, u: it.a ? `cours/${it.f}#${it.a}` : '' });
-      document.getElementById('se-ogres').innerHTML = `<div class="res"><b>${p === 10 ? '🎯 Pile !' : p === 7 ? 'Très proche' : p ? 'Bon ordre de grandeur' : 'Trop loin'}</b><br>La bonne réponse : <b>${esc(it.nom)}</b> (toi : ${fmtN(g)} ${esc(it.unit)})</div>`;
+      document.getElementById('se-ogres').innerHTML = `<div class="res"><b>${p === 10 ? '🎯 Pile !' : p === 7 ? 'Très proche' : p ? 'Bon ordre de grandeur' : 'Trop loin'}</b>${won ? ` <span class="se-gain">+${won} pts</span>` : ''}<br>La bonne réponse : <b>${esc(it.nom)}</b> (toi : ${fmtN(g)} ${esc(it.unit)})</div>`;
       document.getElementById('se-ogr').disabled = true; b.textContent = 'Suivant →';
       return;
     }
     if (a === 'rap') return rapCheck();
     if (a === 'fin') return finCheck();
-    if (a === 'override') { it.v = 1; if (window.HGG_ERR) HGG_ERR.ok(it.id); return seDraw(); }
+    if (a === 'override') {
+      const p0 = it.p || 0; it.v = 1; it.p = p0 + award(PTS.ctrl - p0, true);
+      SE.miss = SE.miss.filter((m) => m.id !== it.id); if (window.HGG_ERR) HGG_ERR.ok(it.id);
+      if (SE.j === s.items.length - 1) ctrlDone(s);
+      return seDraw();
+    }
     if (a === 'next') return next();
+    const v = e.target.closest('[data-v]');
+    if (v && s.k === 'vf' && !it.done) {
+      it.done = true; it.ok = (v.dataset.v === '1') === it.t; SE.asked.add('c:' + it.c.id);
+      tally('vf', it.ok ? 1 : 0); award(it.ok ? PTS.vf : 0, it.ok);
+      if (!it.ok) { miss(cardItem(it.c)); if (window.HGG_ERR) HGG_ERR.add({ id: 'c:' + it.c.id, q: it.c.q, r: it.c.r, src: 'Séance', u: `cours/${it.c.f}#${it.c.a}` }); }
+      try { if (navigator.vibrate) navigator.vibrate(it.ok ? 10 : [8, 40, 8]); } catch (err) {}
+      if (it.ok) { seDraw(); setTimeout(() => { if (SE && step() === s && s.items[SE.j] === it) next(); }, 750); } else seDraw();
+      return;
+    }
     const o = e.target.closest('[data-o]');
     if (o && s.k === 'qcm' && !it.done) {
       it.done = true; const c = it.c, ok = it.opts[+o.dataset.o] === c.r;
       seEl.querySelectorAll('.opt').forEach((x) => { x.disabled = true; if (it.opts[+x.dataset.o] === c.r) x.classList.add('ok'); });
       if (!ok) { o.classList.add('ko'); miss(cardItem(c)); if (window.HGG_ERR) HGG_ERR.add({ id: 'c:' + c.id, q: c.q, r: c.r, src: 'Séance', u: `cours/${c.f}#${c.a}` }); }
-      tally('qcm', ok ? 1 : 0); SE.asked.add('c:' + c.id);
+      tally('qcm', ok ? 1 : 0); SE.asked.add('c:' + c.id); award(ok ? PTS.qcm : 0, ok);
       try { if (navigator.vibrate) navigator.vibrate(ok ? 10 : [8, 40, 8]); } catch (err) {}
       setTimeout(next, ok ? 700 : 1500);
       return;
+    }
+    const cc = e.target.closest('[data-c]');
+    if (cc && s.k === 'chrono' && it.pick.length < 4) {
+      const k = +cc.dataset.c, n = it.pick.indexOf(k);
+      if (n >= 0) it.pick.splice(n); else it.pick.push(k);
+      if (it.pick.length === 4) {
+        const years = it.ev.map((c) => yearOf(c)), rank = years.map((y) => years.filter((z) => z < y).length);
+        let good = 0; it.pick.forEach((kk, ii) => { if (rank[kk] === ii) good++; else miss(cardItem(it.ev[kk])); });
+        tally('chrono', good / 4); award(good * PTS.chronoItem, good === 4 ? true : good ? undefined : false);
+      }
+      return seDraw();
     }
     const p = e.target.closest('[data-p]');
     if (p && s.k === 'plan' && it.pick.length < it.parts.length) {
@@ -978,7 +1226,7 @@ html.hgg-exo{--exo-w:960px}
       if (it.pick.length === it.parts.length) {
         let good = 0;
         it.pick.forEach((kk, ii) => { if (kk === ii) good++; });
-        tally('plan', good / it.parts.length);
+        tally('plan', good / it.parts.length); award(good * PTS.planPart, good === it.parts.length ? true : good ? undefined : false);
         it.parts.forEach((pt, kk) => { if (it.pick[kk] !== kk) miss({ id: 'ds:' + it.f + '#' + kk, q: `Plan « ${it.t} » : quelle est la partie ${ROM[kk]} ?`, r: pt.t, u: `cours/${it.f}` }); });
       }
       seDraw();
@@ -987,23 +1235,32 @@ html.hgg-exo{--exo-w:960px}
   document.addEventListener('keydown', (e) => {
     if (!SE || seEl.hidden || e.target.closest('input,textarea,select')) return;
     const s = step();
-    if (e.key === ' ' && SE.ph === 'item' && (s.k === 'flash' || s.k === 'err') && !s.items[SE.j].shown) { e.preventDefault(); s.items[SE.j].shown = true; seDraw(); }
+    if (e.key === ' ' && SE.ph === 'item' && (s.k === 'flash' || s.k === 'err' || s.k === 'rat') && !s.items[SE.j].shown) { e.preventDefault(); s.items[SE.j].shown = true; seDraw(); }
+    if (SE.ph === 'item' && s.k === 'vf' && !s.items[SE.j].done && /^[vf]$/i.test(e.key)) { const b = seEl.querySelector(`[data-v="${/v/i.test(e.key) ? 1 : 0}"]`); if (b) b.click(); }
   });
+  function stars(sc, n) { const r = sc / n, k = r >= 1 ? 3 : r >= 0.7 ? 2 : r >= 0.4 ? 1 : 0; return `<span class="se-stars" aria-label="${k} étoile${k > 1 ? 's' : ''} sur 3">${'★'.repeat(k)}<i>${'★'.repeat(3 - k)}</i></span>`; }
   function seEnd() {
-    const fin = SE.steps[SE.steps.length - 1].items, score = fin.reduce((a, x) => a + (x.v || 0), 0), min = Math.max(1, Math.round((Date.now() - SE.t0) / 60000));
-    const rows = SE.steps.filter((s) => s.k !== 'fin').map((s) => {
-      const r = SE.res[s.k] || { ok: 0, n: 0 };
-      const v = s.k === 'rap' ? `${Math.round(r.ok / Math.max(1, r.n) * 100)} % des éléments` : s.k === 'plan' ? `${Math.round(r.ok / Math.max(1, r.n) * 100)} % bien placé` : `${String(Math.round(r.ok * 2) / 2).replace('.', ',')}/${r.n}`;
-      return `<li style="--c:${STEP[s.k].c}"><b>${STEP[s.k].t}</b><span>${v}</span></li>`;
-    }).join('');
-    const H = load('hgg-seances', []); H.push({ at: Date.now(), d: SE.d, ch: SE.ch, min, fin: score }); save('hgg-seances', H.slice(-60));
+    award(PTS.seance);
+    const min = Math.max(1, Math.round((Date.now() - SE.t0) / 60000));
+    const X = load('hgg-xp', { xp: 0 }); X.n = (X.n || 0) + 1; X.best = Math.max(X.best || 0, SE.pts); save('hgg-xp', X);
+    const g0 = gradeIx(SE.x0), g1 = gradeIx(X.xp);
+    const ctrls = SE.ctrls.filter(Boolean), qs = SE.steps.filter((s) => s.k === 'ctrl' || s.k === 'fin').flatMap((s) => s.items);
+    const right = qs.reduce((a, x) => a + (x.v || 0), 0);
+    const kinds = ['err', 'rat', 'flash', 'vf', 'qcm', 'og', 'chrono', 'plan', 'rap'].filter((k) => SE.res[k]);
+    const rows = kinds.map((k) => { const r = SE.res[k]; const v = k === 'rap' || k === 'plan' || k === 'chrono' ? `${Math.round(r.ok / Math.max(1, r.n) * 100)} %` : `${String(Math.round(r.ok * 2) / 2).replace('.', ',')}/${r.n}`; return `<li style="--c:${STEP[k].c}"><span class="se-e" aria-hidden="true">${STEP[k].e}</span><b>${STEP[k].t}</b><span>${v}</span></li>`; }).join('');
+    const H = load('hgg-seances', []); H.push({ at: Date.now(), d: SE.d, ch: SE.ch, min, pts: SE.pts, fin: right, nq: qs.length }); save('hgg-seances', H.slice(-60));
     const all = load('hgg-plan-done', {}), td = `${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, '0')}-${String(new Date().getDate()).padStart(2, '0')}`;
     all[td] = Object.assign(all[td] || {}, { seance: 1 }); save('hgg-plan-done', all);
     if (window.HGG_EXO) HGG_EXO.off();
-    const nMiss = SE.miss.length + fin.filter((x) => x.v < 1).length;
-    seEl.innerHTML = `<div class="qcard end se-end"><p class="se-l">Séance terminée · ${min} min</p><b>${String(score).replace('.', ',')}<small style="font-size:26px">/5</small></b><p>aux questions finales · ${score >= 4.5 ? 'excellent, c\'est su !' : score >= 3 ? 'bien, encore un passage et ce sera solide' : 'ces notions ont besoin d\'une autre séance'}</p>` +
-      `<ul class="se-sum">${rows}</ul>` +
-      `${fin.length ? `<details class="se-det"><summary>Revoir les 5 questions</summary><ol>${fin.map((x) => `<li class="${x.v === 1 ? 'okc' : x.v ? 'midc' : 'koc'}"><b>${esc(x.q)}</b><br>Ta réponse : ${esc(x.a || '—')}<br>Attendu : ${esc(x.r)}</li>`).join('')}</ol></details>` : ''}` +
+    seForget();
+    const nMiss = SE.miss.length;
+    seEl.innerHTML = `<div class="qcard end se-end"><p class="se-l">Séance terminée · ${durTxt(min)}${SE.bestCombo >= 3 ? ` · meilleure série : ${SE.bestCombo} 🔥` : ''}</p>` +
+      `<p class="se-won">+${fmtP(SE.pts)}<small> points</small></p>` +
+      (g1 > g0 ? `<p class="se-up" style="--g:${GRADES[g1].c}">🎉 Promotion : tu deviens <b>${GRADES[g1].t}</b> !</p>` : '') +
+      rankBox(X.xp) +
+      `<h3 class="se-h">Contrôles</h3><ul class="se-sum">${ctrls.map((c, k) => `<li style="--c:#1C1C1A"><span class="se-e" aria-hidden="true">${c.fin ? '🏁' : '🎯'}</span><b>${c.fin ? 'Contrôle final' : 'Contrôle ' + (k + 1)}</b><span>${stars(c.sc, c.n)} ${String(c.sc).replace('.', ',')}/${c.n}</span></li>`).join('')}</ul>` +
+      (rows ? `<h3 class="se-h">Exercices</h3><ul class="se-sum">${rows}</ul>` : '') +
+      `${qs.length ? `<details class="se-det"><summary>Revoir les ${qs.length} questions écrites</summary><ol>${qs.map((x) => `<li class="${x.v === 1 ? 'okc' : x.v ? 'midc' : 'koc'}"><b>${esc(x.q)}</b><br>Ta réponse : ${esc(x.a || '—')}<br>Attendu : ${esc(x.r)}</li>`).join('')}</ol></details>` : ''}` +
       `${nMiss ? `<p class="disc">${plural(nMiss, 'élément')} raté${nMiss > 1 ? 's' : ''} ajouté${nMiss > 1 ? 's' : ''} à « Mes erreurs » : ils reviendront demain.</p>` : ''}` +
       `<div class="se-two" style="justify-content:center"><button class="btn primary" type="button" id="se-again">Nouvelle séance</button>${nMiss ? '<a class="btn" href="revision.html#erreurs">Mes erreurs</a>' : ''}</div></div>`;
     clearInterval(SE.tick); SE = null;
@@ -1018,7 +1275,7 @@ html.hgg-exo{--exo-w:960px}
     const xh = document.getElementById('xh'), T = { defi: 'Défi du jour', 'deux-minutes': 'Mode 2 minutes', dissert: 'Plan de dissertation', ordres: 'Ordre de grandeur', seance: 'Séance d\'apprentissage' }[t] || 'Page blanche';
     if (xh && xh.firstChild && xh.firstChild.nodeType === 3) xh.firstChild.nodeValue = T;
     const xp = document.getElementById('xp') || document.querySelector('.hgg-tip');
-    if (xp) xp.textContent = t === 'seance' ? 'Choisis une durée : le site enchaîne plusieurs exercices et termine par 5 questions à réponse écrite.' : t === 'dissert' ? 'Remets le plan d\'un sujet dans l\'ordre, puis range les exemples dans la bonne partie.' : t === 'ordres' ? 'Estime les chiffres clés du cours sur une règle : pile dessus = 10 points.' : t === 'deux-minutes' ? 'Deux minutes chrono : un maximum de bonnes réponses, bonus pour les séries.' : t === 'defi' ? '10 questions tirées de tes flashcards, une nouvelle série chaque jour.' : 'Un sujet, un chrono : écris tout ce que tu sais, puis correction automatique avec une note sur 20 et les éléments manquants.';
+    if (xp) xp.textContent = t === 'seance' ? 'De 15 min à 3 h : le site enchaîne des blocs d\'exercices variés, chacun terminé par 5 questions écrites. Gagne des points et monte en grade, d\'apprenti géopolitologue à secrétaire général de l\'ONU.' : t === 'dissert' ? 'Remets le plan d\'un sujet dans l\'ordre, puis range les exemples dans la bonne partie.' : t === 'ordres' ? 'Estime les chiffres clés du cours sur une règle : pile dessus = 10 points.' : t === 'deux-minutes' ? 'Deux minutes chrono : un maximum de bonnes réponses, bonus pour les séries.' : t === 'defi' ? '10 questions tirées de tes flashcards, une nouvelle série chaque jour.' : 'Un sujet, un chrono : écris tout ce que tu sais, puis correction automatique avec une note sur 20 et les éléments manquants.';
     document.title = T + document.title.replace(/^[^—]*/, ' ');
     document.querySelectorAll('.hgg-drawer a[href*="exercices.html"]').forEach((a) => { const h = a.getAttribute('href').split('#')[1]; const on = h === t; a.classList.toggle('here', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     document.getElementById('p-page-blanche').hidden = t !== 'page-blanche';

@@ -336,15 +336,52 @@ Après chaque réponse, la fiche de l'événement s'affiche en grand, en haut de
 
 Outils de révision → **Séance d'apprentissage** (ou `exercices.html#seance`).
 
-1. Choisis une durée : 10, 20, 30, 45 ou 60 minutes. Tu peux aussi choisir un chapitre, ou réviser tous les chapitres.
-2. Le site compose la séance et affiche le programme avant de commencer. Une séance enchaîne, selon la durée :
-   - tes erreurs à revoir ;
-   - des flashcards ;
-   - des QCM ;
-   - des ordres de grandeur ;
-   - un plan de dissertation à remettre dans l'ordre ;
-   - un rappel libre chronométré (à partir de 30 minutes).
-3. La séance se termine toujours par **5 questions à réponse écrite**. Elles reprennent en priorité ce que tu as raté pendant la séance. La correction est souple : elle tolère les fautes de frappe et donne la note entière dès que tu as écrit l'essentiel de la réponse attendue (les années comptent double). La moitié de l'essentiel rapporte un demi-point.
-4. À la fin, un bilan affiche ta note sur 5 et ton score à chaque étape. Tout ce que tu as raté part dans « Mes erreurs ». La séance compte aussi dans ton plan de révision du jour.
+1. Choisis une durée entre **15 min et 3 h** (15 min, 30 min, 45 min, 1 h, 1 h 30, 2 h, 2 h 30 ou 3 h). Tu peux aussi choisir un chapitre, ou réviser tous les chapitres. Le programme s'affiche avant de commencer.
+2. La séance est découpée en **blocs d'une demi-heure** (un bloc de 15 min pour les durées en « et demie »). Chaque bloc enchaîne des exercices variés : flashcards, vrai ou faux, QCM, ordres de grandeur, chronologie à remettre dans l'ordre, plan de dissertation, rappel libre de 3 min.
+   - Le premier bloc commence par tes erreurs à revoir.
+   - À partir du bloc 2, un **rattrapage** reprend tout de suite ce que tu as raté depuis le début de la séance.
+   - À partir d'une heure, une **pause de 5 min** sépare les blocs. Tu peux la passer.
+3. **Chaque bloc se termine par un contrôle de 5 questions à réponse écrite.** Dans une longue séance, tu fais donc ce contrôle plusieurs fois. Le dernier est le **contrôle final** : 5 questions, ou 10 à partir de 1 h 30. Les contrôles reprennent en priorité ce que tu viens de rater. La correction tolère les fautes de frappe ; si elle se trompe, le bouton « En fait, j'avais bon » rectifie.
+4. Si tu quittes ou si la page se recharge, ta séance est gardée pendant 20 h : le bouton **Reprendre** te ramène où tu en étais.
 
-Les flashcards (révision et exercices) ont été agrandies : la carte est plus large et plus haute, et la question est écrite plus gros.
+### Points et grades
+
+Chaque bonne réponse rapporte des points :
+
+| Réussite | Points |
+|---|---|
+| Flashcard sue, vrai ou faux juste | +5 |
+| QCM juste | +10 |
+| Chiffre bien estimé | jusqu'à +10 |
+| Événement bien classé | +5 |
+| Partie de plan bien placée | +8 |
+| Élément retrouvé au rappel libre | +4 |
+| Question écrite juste (presque juste) | +20 (+10) |
+| Bloc terminé | +25 |
+| Séance terminée | +50 |
+| Contrôle parfait | +30 |
+
+🔥 Une série de bonnes réponses multiplie les points : ×1,5 dès 3 d'affilée, ×2 dès 8.
+
+Les points s'additionnent d'une séance à l'autre et font monter en grade. Chaque grade a son médaillon :
+
+| Grade | À partir de |
+|---|---|
+| Apprenti géopolitologue | 0 pt |
+| Lecteur de cartes | 400 pts |
+| Analyste | 1 000 pts |
+| Attaché d'ambassade | 2 000 pts |
+| Conseiller diplomatique | 3 500 pts |
+| Consul | 5 500 pts |
+| Ambassadeur | 8 000 pts |
+| Négociateur de traités | 11 500 pts |
+| Ministre des Affaires étrangères | 16 000 pts |
+| Secrétaire général de l'ONU | 22 000 pts |
+
+Le bilan de fin de séance montre :
+- les points gagnés et ton grade ;
+- les étoiles de chaque contrôle ;
+- ton score par exercice ;
+- toutes tes réponses écrites.
+
+Les points sont synchronisés avec ton compte.
