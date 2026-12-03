@@ -187,3 +187,11 @@ html.hgg-exo .hgg-back-set{display:none}
 .hgg-launch .go{background:var(--c,var(--ink));color:#fff}
 /* écrans tactiles : pas de raccourcis clavier (inutiles au doigt) */
 @media (hover:none) and (pointer:coarse){.kb,.keys,button kbd{display:none!important}}
+
+/* dégradé lisse commun (style du bouton « tableau de bord ») : foncé → couleur → clair, à partir de --c */
+*{--hgg-grad:linear-gradient(100deg,color-mix(in srgb,var(--c,#1C1C1A) 68%,#000) 0%,var(--c,#1C1C1A) 60%,color-mix(in srgb,var(--c,#1C1C1A) 70%,#fff) 100%)}
+:root{--hgg-grad-ink:linear-gradient(100deg,#0d0d0c 0%,#2a2a27 60%,#55534d 100%)}
+[data-theme=dark]{--hgg-grad-ink:linear-gradient(100deg,#bdb6a6 0%,#ECE6D6 60%,#fffaf0 100%)}
+.cells a,.mnum,.badge.ok{background:var(--hgg-grad)}
+.hgg-launch .go{background:var(--hgg-grad);box-shadow:0 8px 22px color-mix(in srgb,var(--c,#1C1C1A) 28%,transparent)}
+.btn.primary{background:var(--hgg-grad-ink);border-color:transparent}

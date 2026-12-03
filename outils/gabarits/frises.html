@@ -122,7 +122,7 @@ html.hgg-dragging,html.hgg-dragging *{cursor:grabbing!important}
 .gr-ch button span{font:700 13px/1.2 Inter,system-ui,sans-serif}
 .gr-ch button small{font:500 11.5px Inter,system-ui,sans-serif;color:var(--sub)}
 .gr-ch button:hover{border-color:var(--ink)}
-.gr-ch button[aria-current=true]{border-color:var(--ink);background:var(--ink);color:var(--bg);transform:translateX(6px);box-shadow:4px 4px 0 color-mix(in srgb,var(--ink) 25%,transparent)}
+.gr-ch button[aria-current=true]{border-color:transparent;background:var(--hgg-grad-ink);color:var(--bg);transform:translateX(6px);box-shadow:4px 4px 0 color-mix(in srgb,var(--ink) 25%,transparent)}
 .gr-ch button[aria-current=true] small{color:inherit;opacity:.7}
 .gr-main{position:relative;grid-row:1;min-width:0}
 .gr-drum{--gs:.8;height:min(76vh,700px);overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;padding-block:calc((min(76vh,700px) - 330px) / 2);outline:none;border-radius:14px;}
@@ -513,6 +513,11 @@ html.hgg-zoom.hgg-zt .tray{position:fixed;left:0;right:0;bottom:0;z-index:1001;m
   };
 
   // couleurs plus vives : même teinte, saturation relevée
+  // mélange une couleur hex avec du noir (t<0) ou du blanc (t>0)
+  const shade = (hex, t) => { const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(t < 0 ? v * (1 + t) : v + (255 - v) * t)); return '#' + c.map((v) => v.toString(16).padStart(2, '0')).join(''); };
+  // dégradé lisse façon bouton « tableau de bord » : foncé → couleur → clair ; les phases « secondaires » en version pâle
+  const gradStops = (K) => { const c = vivid(K.c); return K.s === 'hatch' ? [[0, shade(c, 0.78)], [100, shade(c, 0.5)]] : [[0, shade(c, -0.32)], [60, c], [100, shade(c, 0.32)]]; };
+  const gradCss = (K) => `linear-gradient(100deg,${gradStops(K).map(([o, c]) => `${c} ${o}%`).join(',')})`;
   const vivid = (hex) => {
     const m = /^#?([0-9a-f]{6})$/i.exec(hex || ''); if (!m) return hex;
     let [r, g, b] = [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16) / 255);
@@ -576,11 +581,11 @@ html.hgg-zoom.hgg-zt .tray{position:fixed;left:0;right:0;bottom:0;z-index:1001;m
     let svg = `<svg class="ftsvg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs>` +
       `<marker id="ah${cid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>` +
       `<clipPath id="${cid}"><path d="${band}"/></clipPath>` +
-      // « hachures » sans traits obliques : une trame de points
-      Object.entries(t.kinds).map(([k, K]) => `<pattern id="h-${k}${cid}" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" class="bgc"/><circle cx="4" cy="4" r="2.1" fill="${vivid(K.c)}"/></pattern>`).join('') + '</defs>';
+      // chaque phase : un dégradé lisse (plus de trame)
+      Object.entries(t.kinds).map(([k, K]) => `<linearGradient id="h-${k}${cid}" x1="0" y1="0" x2="1" y2=".35">${gradStops(K).map(([o, c]) => `<stop offset="${o}%" stop-color="${c}"/>`).join('')}</linearGradient>`).join('') + '</defs>';
     if (t.split) svg += `<rect class="zn" x="0" y="0" width="${W}" height="${bt}"/><rect class="zs" x="0" y="${bb}" width="${W}" height="${H - bb}"/>`;
     svg += `<path class="band" d="${band}"/><g clip-path="url(#${cid})">`;
-    for (const q of phs) { const a = X(Math.max(from, q.va)), b = X(Math.min(to, q.vb)), K = t.kinds[q.p.k]; svg += `<rect x="${a}" y="${bt + ly(q.p.l)}" width="${Math.max(2, b - a)}" height="${lh(q.p.l)}" fill="${K.s === 'hatch' ? `url(#h-${q.p.k}${cid})` : vivid(K.c)}"/>`; }
+    for (const q of phs) { const a = X(Math.max(from, q.va)), b = X(Math.min(to, q.vb)), K = t.kinds[q.p.k]; svg += `<rect x="${a}" y="${bt + ly(q.p.l)}" width="${Math.max(2, b - a)}" height="${lh(q.p.l)}" fill="url(#h-${q.p.k}${cid})"${K.s === 'hatch' ? ` stroke="${vivid(K.c)}" stroke-opacity=".5"` : ''}/>`; }
     svg += '</g>';
     if (span <= 4) for (let mo = Math.ceil(from * 12); mo / 12 <= to; mo++) if (mo % 12) svg += `<line class="sep mo" x1="${X(mo / 12)}" x2="${X(mo / 12)}" y1="${bb - 8}" y2="${bb}"/>`;
     for (let y = Math.ceil(from / step) * step; y <= to; y += step) {
@@ -648,7 +653,7 @@ html.hgg-zoom.hgg-zt .tray{position:fixed;left:0;right:0;bottom:0;z-index:1001;m
     const ico = window.HGG_ICONE ? HGG_ICONE(t.ic || 'globe') : '';
     ft.innerHTML = `<div class="ft-wm">${ico}</div><div class="ft-title"><span class="ft-badge">${ico}</span><h2>${esc(t.t)}</h2><small>${t.from} – ${t.to}</small></div>${main.html}${wins.length ? `<div class="zm" hidden><div class="zm-bg" data-zx></div><div class="zm-box" role="dialog" aria-modal="true" aria-label="Zoom sur la frise"><div class="zm-top"><span>🔍</span><h3></h3><small></small><button type="button" data-zs="-1" aria-label="Zone précédente">‹</button><button type="button" data-zs="1" aria-label="Zone suivante">›</button><button type="button" data-zx aria-label="Fermer">×</button></div><div class="zm-body">${loupes}</div></div></div>` : ''}`;
     if (zoomJ >= 0) zoomOpen(zoomJ, true);
-    document.getElementById('th-lg').innerHTML = Object.values(t.kinds).map((K) => `<span><i style="${K.s === 'hatch' ? `background:radial-gradient(circle,${vivid(K.c)} 1.6px,transparent 2px) 0 0/6px 6px;border:1.5px solid ${vivid(K.c)}` : `background:${vivid(K.c)}`}"></i>${esc(K.t)}</span>`).join('') +
+    document.getElementById('th-lg').innerHTML = Object.values(t.kinds).map((K) => `<span><i style="background:${gradCss(K)}${K.s === 'hatch' ? `;border:1.5px solid ${vivid(K.c)}` : ''}"></i>${esc(K.t)}</span>`).join('') +
       `<span class="kc"><b class="k-date">Date</b>${Object.entries(KIND).map(([k, l]) => `<b class="k-${k}">${l}</b>`).join('')}</span>`;
     // bac des cartes et boutons de l'entraînement
     tray.hidden = !train;
