@@ -438,3 +438,10 @@ Dans **Placer → Frise**, une série de 10 dates est toujours tirée dans **un 
   - Mets 0 pour un mois ou un jour inconnu.
 - L'article du cours lié à chaque date est trouvé automatiquement.
 
+
+## Flashcards : accueil et retour depuis la fiche
+- L'accueil des flashcards reprend le style des grandes cartes en dégradé :
+  - en haut, une grande carte « Toutes les fiches » avec le nombre de cartes à faire aujourd'hui ;
+  - en dessous, une carte par chapitre avec ses compteurs et sa barre de cartes maîtrisées.
+- Si tu ouvres « voir la carte » pour lire l'article puis reviens, tu retombes sur **la même flashcard**, retournée si elle l'était. Cela marche aussi après un rechargement, pendant 6 heures dans le même onglet.
+- Sur l'accueil du site, « Reprendre où j'en étais » n'affiche plus que la dernière page ouverte, avec les erreurs et le plan s'il y en a.

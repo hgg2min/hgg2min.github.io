@@ -140,6 +140,32 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
 .chart details table{border-collapse:collapse;margin-top:6px}
 .chart details td,.chart details th{padding:2px 10px 2px 0;text-align:left}
 @media(max-width:600px){.ans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* accueil des flashcards : grandes cartes en dégradé (comme les outils de révision) */
+.deck{position:relative;display:flex;flex-direction:column;gap:8px;border:0;border-radius:18px;padding:18px 20px;background:var(--hgg-grad);color:#fff;cursor:pointer;text-align:left;font:inherit;overflow:hidden;box-shadow:0 10px 26px color-mix(in srgb,var(--c) 28%,transparent);transition:transform .16s,box-shadow .16s}
+.deck:hover{border:0;transform:translateY(-3px);box-shadow:0 16px 34px color-mix(in srgb,var(--c) 40%,transparent)}
+.deck h2,.deck h3{color:#fff;margin:0;font-family:"Stardos Stencil","Source Serif 4",Georgia,serif;text-transform:uppercase;letter-spacing:.03em}
+.deck h3{font-size:19px;line-height:1.2;padding-right:44px}
+.deck .kk{font:700 11.5px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.7px;opacity:.8}
+.deck .big{position:absolute;right:-26px;bottom:-30px;width:180px;height:180px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;opacity:.15}
+.deck.hero{width:100%;min-height:210px;padding:26px 28px;margin-bottom:14px}
+.deck.hero h2{font-size:clamp(26px,3.4vw,40px)}
+.deck.hero .big{width:260px;height:260px;right:-30px;bottom:-60px}
+.deck .go{margin-top:auto;align-self:flex-start;padding:9px 16px;border-radius:999px;background:#fff;color:var(--c);font:700 15px Inter,system-ui,sans-serif}
+.deck .pl{display:flex;flex-wrap:wrap;gap:6px}
+.deck .pl span{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.16);font:600 12.5px Inter,system-ui,sans-serif;white-space:nowrap}
+.deck .pl i{width:8px;height:8px;border-radius:50%}
+.deck .pl i.n{background:#9CC8FF}.deck .pl i.l{background:#FFB4A8}.deck .pl i.r{background:#9BE3B8}
+.deck .mb{height:6px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:4px;max-width:420px}
+.deck .mb i{display:block;height:100%;background:#fff;border-radius:3px}
+.deck .mt{font-size:12px;opacity:.8}
+.deck .num{font:700 38px/1 "Stardos Stencil",Georgia,serif;opacity:.9}
+.deck .bd{position:absolute;top:14px;right:14px;min-width:30px;padding:4px 9px;border-radius:999px;background:#fff;color:var(--c);font:800 13px Inter,system-ui,sans-serif;text-align:center}
+.deck.errd{width:100%;min-height:0;margin-bottom:8px}
+.deck.errd p{margin:0;font-size:14px;opacity:.9}
+.decks{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.sec{margin:22px 0 12px;font:400 22px "Stardos Stencil","Source Serif 4",Georgia,serif;text-transform:uppercase;letter-spacing:.04em}
+@media(max-width:560px){.decks{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.deck.ch{padding:14px}.deck.ch .pl{display:none}.deck.ch h3{font-size:15px;padding-right:0}.deck .num{font-size:30px}.deck.hero{padding:22px}}
 </style>
 </head>
 <body>
@@ -242,23 +268,35 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
   // ---------- flashcards ----------
   const pane = document.getElementById('p-flashcards');
   let deck = null, card = null, shown = false;
+  // carte en cours gardée pour l'onglet : après « voir la carte » dans la fiche, le retour retombe sur la même flashcard
+  const CUR = 'hgg-flash-cur';
+  const keepCur = () => { try { if (card) sessionStorage.setItem(CUR, JSON.stringify({ deck, err: !!card.err, id: card.id, shown, at: Date.now() })); else sessionStorage.removeItem(CUR); } catch (e) {} };
+  const readCur = () => { try { const c = JSON.parse(sessionStorage.getItem(CUR)); return c && Date.now() - c.at < 6 * 3600e3 ? c : null; } catch (e) { return null; } };
   function decks() {
+    try { sessionStorage.removeItem(CUR); } catch (e) {}
     if (window.HGG_EXO) HGG_EXO.off();
     window.HGG_SUB = null; dispatchEvent(new Event('hgg-sub'));
-    const rows = [{ f: null, t: 'Toutes les fiches', c: '#1C1C1A' }].concat(DATA.fiches.map((f) => ({ f: f.file, t: `${f.n}. ${f.t}`, c: COLORS[(f.m - 1) % 4] })));
+    // même style que les grandes cartes des outils de révision : dégradé, gros chiffre, compteurs en pastilles
+    const PAL = ['#7A1F2B', '#1F3A5F', '#8B4A1C', '#2E5A57', '#4A2E4F', '#4B5320', '#5B2A86', '#0E6E6A'];
+    const ICO = 'M3.5 15.5h17M5.5 15.5C5.5 10.5 8.5 7 12 7s6.5 3.5 6.5 8.5M12 7V4.5M8.5 9.5 12 4.5l3.5 5M2 17.5c3 1.2 17 1.2 20 0';
+    const all = allCards();
+    const mastered = (list) => list.filter((c) => { const x = st(c.id); return x.s === 'review' && x.ivl >= 21; }).length;
+    const pills = (q) => `<div class="pl"><span title="nouvelles"><i class="n"></i>${q.fresh.length} nouvelles</span><span title="en cours"><i class="l"></i>${q.learn.length} en cours</span><span title="à revoir"><i class="r"></i>${q.review.length} à revoir</span></div>`;
+    const bar = (list) => { const m = mastered(list), n = list.length || 1; return `<div class="mb"><i style="width:${m / n * 100}%"></i></div><small class="mt">${m} / ${list.length} cartes maîtrisées</small>`; };
+    const q0 = queue(null), todo = q0.fresh.length + q0.learn.length + q0.review.length;
     const errs = window.HGG_ERR ? HGG_ERR.due() : [], errAll = window.HGG_ERR ? Object.keys(HGG_ERR.all()).length : 0;
-    const errDeck = errAll ? `<button class="deck err" type="button" data-err style="--c:#B3372C"><h3>⚠ Mes erreurs</h3><div class="cnt"><span class="l">${errs.length}<small>à revoir aujourd'hui</small></span><span>${errAll}<small>au total</small></span></div><p class="esub">Tes erreurs du défi, des flashcards et de Placer, à revoir en priorité le lendemain.</p></button>` : '';
-    pane.innerHTML = '<div class="decks">' + errDeck + rows.map((d) => {
-      const q = queue(d.f);
-      const total = allCards().filter((c) => !d.f || c.f === d.f).length;
-      return `<button class="deck" type="button" data-f="${d.f || ''}" style="--c:${d.c}"><h3>${esc(d.t)}</h3><div class="cnt">` +
-        `<span class="n">${q.fresh.length}<small>nouvelles</small></span><span class="l">${q.learn.length}<small>en cours</small></span><span class="r">${q.review.length}<small>à revoir</small></span>` +
-        `<span>${total}<small>cartes</small></span></div></button>`;
+    let h = `<button class="deck hero" type="button" data-f="" style="--c:#7A1F2B"><svg class="big" viewBox="0 0 24 24"><path d="${ICO}"/></svg>` +
+      `<small class="kk">Toutes les fiches · ${all.length} cartes</small><h2>${todo ? `${todo} carte${todo > 1 ? 's' : ''} à faire aujourd'hui` : 'Rien à faire aujourd\'hui'}</h2>${pills(q0)}${bar(all)}<span class="go">${todo ? 'Commencer' : 'Réviser quand même'} →</span></button>`;
+    if (errAll) h += `<button class="deck errd" type="button" data-err style="--c:#B3372C"><svg class="big" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17v.1"/></svg><small class="kk">Mes erreurs</small><h3>${errs.length ? `${errs.length} à revoir aujourd'hui` : 'À jour'}</h3><p>${errAll} au total, venues du défi, des quiz, des flashcards et de Placer.</p></button>`;
+    h += '<h2 class="sec">Par chapitre</h2><div class="decks">' + DATA.fiches.map((f, i) => {
+      const list = all.filter((c) => c.f === f.file), q = queue(f.file), n = q.fresh.length + q.learn.length + q.review.length;
+      return `<button class="deck ch" type="button" data-f="${f.file}" style="--c:${PAL[i % PAL.length]}"><span class="num">${f.n}</span><h3>${esc(f.t)}</h3>${pills(q)}${bar(list)}${n ? `<span class="bd">${n}</span>` : ''}</button>`;
     }).join('') + '</div><p class="note">20 nouvelles cartes par jour au maximum, comme dans Anki. Ajoute tes propres cartes avec la cible ◎ à côté du titre de chaque carte, dans les fiches.</p>';
+    pane.innerHTML = h;
   }
-  function study() {
+  function study(force) {
     const q = queue(deck);
-    card = pick(q);
+    card = (force && allCards().find((c) => c.id === force)) || pick(q);
     shown = false;
     const name = deck ? `${fiche[deck].n}. ${fiche[deck].t}` : 'Toutes les fiches';
     window.HGG_SUB = { t: deck ? fiche[deck].t : 'Toutes les fiches', back: () => { card = null; decks(); } }; dispatchEvent(new Event('hgg-sub'));
@@ -266,6 +304,7 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
     const head = `<div class="sbar"><button class="btn" type="button" data-back>← Paquets</button><div class="cnt"><span class="n">${q.fresh.length}</span><span class="l">${q.learn.length}</span><span class="r">${q.review.length}</span></div></div>`;
     if (!card) {
       pane.innerHTML = '<div class="study">' + head + `<div class="flash done"><h2>Bravo, c'est fini pour aujourd'hui</h2><p>${esc(name)} : plus aucune carte à revoir pour le moment. Reviens demain, les cartes réapparaîtront au bon moment.</p></div></div>`;
+      keepCur();
       return;
     }
     const f = fiche[card.f];
@@ -274,11 +313,12 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
       `<div class="stage"><div class="swl" aria-hidden="true"><span class="u">Correct<small></small></span><span class="r">Facile<small></small></span><span class="d">Difficile<small></small></span><span class="l">À revoir<small></small></span></div><div class="flash"><span class="ty" style="background:${TYPES[card.type].c}">${TYPES[card.type].t}</span><p class="q">${esc(card.q)}</p><div id="back"></div>` +
       `<p class="src">${f.n}. ${esc(f.t)} · <a href="cours/${encodeURIComponent(card.f)}#${encodeURIComponent(card.a)}">voir la carte</a></p></div></div>` +
       '<div id="act"><button class="show" type="button" data-show>Afficher la réponse <kbd>espace</kbd></button></div><p class="keys">Clavier : espace pour retourner la carte ; ← Q à revoir · ↓ S difficile · ↑ Z correct · → D facile</p><p class="swhint">Touche la carte pour la retourner, puis swipe : → facile · ↑ correct · ↓ difficile · ← à revoir</p></div>';
+    keepCur();
   }
   // ---------- « Mes erreurs » : on revoit ce qu'on a raté, « Je savais » le retire du carnet ----------
-  function studyErr() {
-    const list = HGG_ERR.due();
-    card = list.length ? Object.assign({ err: true }, list[Math.floor(Math.random() * list.length)]) : null;
+  function studyErr(force) {
+    const list = HGG_ERR.due(), A = HGG_ERR.all();
+    card = force && A[force] ? Object.assign({ err: true, id: force }, A[force]) : list.length ? Object.assign({ err: true }, list[Math.floor(Math.random() * list.length)]) : null;
     shown = false;
     window.HGG_SUB = { t: 'Mes erreurs', back: () => { card = null; decks(); } }; dispatchEvent(new Event('hgg-sub'));
     if (window.HGG_EXO) HGG_EXO.on(() => { card = null; decks(); });
@@ -286,6 +326,7 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
     if (!card) {
       const all = Object.keys(HGG_ERR.all()).length;
       pane.innerHTML = '<div class="study">' + head + `<div class="flash done"><h2>Carnet d'erreurs à jour</h2><p>${all ? `${all} erreur(s) reviendront demain : c'est le bon moment pour les revoir.` : 'Plus aucune erreur à revoir. Bravo !'}</p></div></div>`;
+      keepCur();
       return;
     }
     shownAt = Date.now();
@@ -293,6 +334,7 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
       `<div class="stage"><div class="swl" aria-hidden="true"><span class="r">Je savais<small>retirée du carnet</small></span><span class="l">Encore<small>demain</small></span></div><div class="flash"><span class="ty" style="background:#B3372C">${esc(card.src || 'Erreur')}${card.n > 1 ? ` · ratée ${card.n} fois` : ''}</span><p class="q">${esc(card.q)}</p><div id="back"></div>` +
       (card.u ? `<p class="src"><a href="${esc(card.u)}">revoir l'article du cours</a></p>` : '') + '</div></div>' +
       '<div id="act"><button class="show" type="button" data-show>Afficher la réponse <kbd>espace</kbd></button></div><p class="keys">Clavier : espace pour retourner ; ← Q encore · → D je savais</p></div>';
+    keepCur();
   }
   function errAnswer(ok) {
     if (!card || !card.err || !shown) return;
@@ -302,6 +344,7 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
   }
   function reveal() {
     if (!card || shown) return;
+    setTimeout(keepCur, 0);
     if (card.err) {
       shown = true;
       document.getElementById('back').innerHTML = `<p class="r">${esc(card.r)}</p>`;
@@ -537,7 +580,14 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
     document.querySelectorAll('.tabs a').forEach((a) => a.setAttribute('aria-current', a.dataset.t === t));
     pane.hidden = t !== 'cards'; sp.hidden = t !== 'stats';
     card = null;
-    if (t === 'stats') { window.HGG_SUB = { t: 'Statistiques', back: () => { location.hash = ''; } }; dispatchEvent(new Event('hgg-sub')); stats(); } else if (location.hash === '#erreurs' && window.HGG_ERR) studyErr(); else decks();
+    if (t === 'stats') { window.HGG_SUB = { t: 'Statistiques', back: () => { location.hash = ''; } }; dispatchEvent(new Event('hgg-sub')); stats(); return; }
+    const cur = readCur();
+    if (cur && (!cur.err || window.HGG_ERR)) {   // retour depuis la fiche : on reprend la même carte, retournée si elle l'était
+      if (cur.err) studyErr(cur.id); else { deck = cur.deck; study(cur.id); }
+      if (cur.shown && card && card.id === cur.id) reveal();
+      return;
+    }
+    if (location.hash === '#erreurs' && window.HGG_ERR) studyErr(); else decks();
   }
   window.addEventListener('hashchange', route);
   // progression reçue d'un autre appareil : on recharge, sauf au milieu d'une carte
