@@ -77,6 +77,16 @@ textarea:focus{outline:none;border-color:var(--ink)}
 .prog i{display:block;height:100%;border-radius:3px;background:#B3372C;transition:width .3s}
 .end{text-align:center;padding:30px 10px}
 .end b{font-family:"Source Serif 4",Georgia,serif;font-size:60px}
+/* mode 2 minutes */
+.sp-top{display:flex;align-items:center;gap:14px;margin-top:6px}
+.sp-clock{position:relative;flex:none;width:58px;height:58px}
+.sp-clock svg{width:100%;height:100%;transform:rotate(-90deg)}
+.sp-clock circle{fill:none;stroke-width:6}
+.sp-clock .bg{stroke:var(--empty)}.sp-clock .fg{stroke:#B8860B;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.sp-clock b{position:absolute;inset:0;display:grid;place-items:center;font:800 15px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.sp-score{font:800 26px Inter,system-ui,sans-serif}.sp-score small{display:block;font:600 12px Inter,system-ui,sans-serif;color:var(--sub)}
+.sp-combo{margin-left:auto;font:800 14px Inter,system-ui,sans-serif;color:#B8860B}
+.sp-best{color:var(--sub);font-size:14px}
 </style>
 </head>
 <body>
@@ -119,6 +129,7 @@ textarea:focus{outline:none;border-color:var(--ink)}
   </section>
 
   <section class="pane box" id="p-defi"></section>
+  <section class="pane box" id="p-sprint" hidden></section>
 </main>
 
 
@@ -476,20 +487,77 @@ textarea:focus{outline:none;border-color:var(--ink)}
     setTimeout(() => { idx++; show(); }, 1100);
   });
 
+  // ================= mode 2 minutes : un maximum de bonnes réponses en 120 secondes =================
+  const sp = document.getElementById('p-sprint');
+  let S = null;
+  function sprintLaunch() {
+    const best = load('hgg-sprint', {}).best || 0;
+    sp.innerHTML = `<div class="hgg-launch" style="--c:#B8860B">${window.HGG_ICONE ? HGG_ICONE('chrono', 'lw') : ''}<h2 class="lt">Mode 2 minutes</h2><p class="lf" style="text-align:center;color:var(--sub);margin:0">Dates, chiffres, citations, définitions : réponds au plus vite. Les réponses enchaînées rapportent un bonus ; tes erreurs partent dans « Mes erreurs ».</p>` +
+      `${best ? `<p class="sp-best" style="text-align:center">Record : <b>${best} points</b></p>` : ''}<button class="go" type="button" id="spgo">Lancer le chrono</button></div>`;
+    document.getElementById('spgo').addEventListener('click', () => {
+      HGG_GO('2 minutes !'); sp.querySelector('.hgg-launch').classList.add('hgg-leaving');
+      setTimeout(sprintStart, 260);
+    });
+  }
+  function sprintStart() {
+    const r = Math.random;
+    S = { left: 120, pts: 0, ok: 0, n: 0, combo: 0, pool: shuffle(DATA.cards, r), i: 0, t0: Date.now() };
+    if (window.HGG_EXO) HGG_EXO.on(() => { clearInterval(S.tick); S = null; sprintLaunch(); });
+    S.tick = setInterval(() => { if (!S) return; S.left = Math.max(0, 120 - Math.round((Date.now() - S.t0) / 1000)); paintClock(); if (S.left <= 0) sprintEnd(); }, 250);
+    sprintAsk();
+  }
+  function paintClock() {
+    const c = sp.querySelector('.sp-clock'); if (!c) return;
+    c.querySelector('.fg').style.strokeDashoffset = String(157 * (1 - S.left / 120));
+    c.querySelector('b').textContent = `${Math.floor(S.left / 60)}:${String(S.left % 60).padStart(2, '0')}`;
+  }
+  function sprintAsk() {
+    const c = S.pool[S.i++ % S.pool.length], g = DATA.groups[c.type], opts = shuffle([c.r, ...distractors(c, Math.random)], Math.random);
+    S.cur = { c, opts };
+    sp.innerHTML = `<div class="sp-top"><div class="sp-clock"><svg viewBox="0 0 58 58"><circle class="bg" cx="29" cy="29" r="25"/><circle class="fg" cx="29" cy="29" r="25" stroke-dasharray="157" stroke-dashoffset="0"/></svg><b></b></div>` +
+      `<div class="sp-score">${S.pts}<small>points · ${S.ok}/${S.n}</small></div>${S.combo >= 2 ? `<div class="sp-combo">🔥 ×${S.combo}</div>` : ''}</div>` +
+      `<div class="qcard"><span class="ty" style="background:${g.c}">${g.t}</span><p class="q">${esc(c.q)}</p><div class="opts">${opts.map((o, i) => `<button class="opt" type="button" data-s="${i}">${esc(o)}</button>`).join('')}</div></div>`;
+    paintClock();
+  }
+  sp.addEventListener('click', (e) => {
+    const b = e.target.closest('.opt[data-s]'); if (!b || !S || b.disabled) return;
+    const { c, opts } = S.cur, good = opts[+b.dataset.s] === c.r;
+    sp.querySelectorAll('.opt').forEach((o) => { o.disabled = true; if (opts[+o.dataset.s] === c.r) o.classList.add('ok'); });
+    S.n++;
+    if (good) { S.ok++; S.combo++; S.pts += 10 + Math.min(5, S.combo - 1) * 2; if (navigator.vibrate) try { navigator.vibrate(10); } catch (err) {} }
+    else { S.combo = 0; b.classList.add('ko'); if (window.HGG_ERR) HGG_ERR.add({ id: 'c:' + c.id, q: c.q, r: c.r, src: 'Mode 2 minutes', u: `cours/${c.f}#${c.a}` }); if (navigator.vibrate) try { navigator.vibrate([8, 40, 8]); } catch (err) {} }
+    setTimeout(() => { if (S && S.left > 0) sprintAsk(); }, good ? 350 : 1000);
+  });
+  function sprintEnd() {
+    clearInterval(S.tick);
+    if (window.HGG_EXO) HGG_EXO.off();
+    const st = load('hgg-sprint', {}), rec = S.pts > (st.best || 0);
+    if (rec) st.best = S.pts; st.n = (st.n || 0) + 1; save('hgg-sprint', st);
+    try { const all = JSON.parse(localStorage.getItem('hgg-plan-done')) || {}; const d = new Date(); if (d.getHours() < 4) d.setDate(d.getDate() - 1); const k = d.toISOString().slice(0, 10); all[k] = Object.assign(all[k] || {}, { '2min': 1 }); localStorage.setItem('hgg-plan-done', JSON.stringify(all)); } catch (err) {}
+    sp.innerHTML = `<div class="qcard end"><b>${S.pts}</b><p>points · ${S.ok} bonne${S.ok > 1 ? 's' : ''} réponse${S.ok > 1 ? 's' : ''} sur ${S.n}${rec ? ' · 🏆 nouveau record !' : ` · record : ${st.best}`}</p>` +
+      `<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn primary" type="button" id="spagain">Rejouer</button>${S.n > S.ok ? '<a class="btn" href="revision.html#erreurs">Revoir mes erreurs</a>' : ''}</div></div>`;
+    document.getElementById('spagain').addEventListener('click', sprintLaunch);
+    S = null;
+  }
+
   // ================= onglets =================
   function route() {
-    const t = location.hash === '#defi' ? 'defi' : 'page-blanche';
+    if (S) { clearInterval(S.tick); S = null; }
+    const t = location.hash === '#defi' ? 'defi' : location.hash === '#deux-minutes' ? 'deux-minutes' : 'page-blanche';
     // chaque exercice a sa propre page : titre, explication (💡) et onglet du navigateur
-    const xh = document.getElementById('xh'), T = t === 'defi' ? 'Défi du jour' : 'Page blanche';
+    const xh = document.getElementById('xh'), T = t === 'defi' ? 'Défi du jour' : t === 'deux-minutes' ? 'Mode 2 minutes' : 'Page blanche';
     if (xh && xh.firstChild && xh.firstChild.nodeType === 3) xh.firstChild.nodeValue = T;
     const xp = document.getElementById('xp') || document.querySelector('.hgg-tip');
-    if (xp) xp.textContent = t === 'defi' ? '10 questions tirées de tes flashcards, une nouvelle série chaque jour.' : 'Un sujet, un chrono : écris tout ce que tu sais, puis correction automatique avec une note sur 20 et les éléments manquants.';
+    if (xp) xp.textContent = t === 'deux-minutes' ? 'Deux minutes chrono : un maximum de bonnes réponses, bonus pour les séries.' : t === 'defi' ? '10 questions tirées de tes flashcards, une nouvelle série chaque jour.' : 'Un sujet, un chrono : écris tout ce que tu sais, puis correction automatique avec une note sur 20 et les éléments manquants.';
     document.title = T + document.title.replace(/^[^—]*/, ' ');
     document.querySelectorAll('.hgg-drawer a[href*="exercices.html"]').forEach((a) => { const h = a.getAttribute('href').split('#')[1]; const on = h === t; a.classList.toggle('here', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     document.getElementById('p-page-blanche').hidden = t !== 'page-blanche';
     document.getElementById('p-defi').hidden = t !== 'defi';
+    sp.hidden = t !== 'deux-minutes';
+    if (window.HGG_TOOL) HGG_TOOL(t === 'defi' ? '#8B4A1C' : t === 'deux-minutes' ? '#B8860B' : '#1F3A5F');
     if (window.HGG_EXO) HGG_EXO.off();
     if (t === 'defi') startDefi();
+    if (t === 'deux-minutes') sprintLaunch();
   }
   window.addEventListener('hashchange', route);
   fillSujets();

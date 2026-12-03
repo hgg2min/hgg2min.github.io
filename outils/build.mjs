@@ -206,6 +206,7 @@ const NAV_DATA = {
     { href: 'revision.html', t: 'Flashcards', i: 'target' },
     { href: 'exercices.html#defi', t: 'Défi du jour', i: 'cal' },
     { href: 'exercices.html#page-blanche', t: 'Page blanche', i: 'pen' },
+    { href: 'exercices.html#deux-minutes', t: 'Mode 2 minutes', i: 'cal' },
     { href: 'kholles.html', t: 'Khôlles & annales', i: 'mic' },
     { href: 'frises.html', t: 'Frises chronologiques', i: 'timeline' },
     { href: 'placer.html', t: 'Placer (frise et carte)', i: 'globe' },

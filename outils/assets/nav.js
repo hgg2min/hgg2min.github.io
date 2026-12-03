@@ -197,6 +197,7 @@
     var h = (window.HGG_HERE || '').split('#')[0], c = C[h];
     if (h === 'exercices.html' && location.hash === '#defi') c = '#8B4A1C';
     if (c) document.documentElement.style.setProperty('--tool', c);
+    window.HGG_TOOL = function (col) { document.documentElement.style.setProperty('--tool', col); };
   })();
   // ---------- « Mes erreurs » : un carnet commun à tous les exercices ----------
   // chaque erreur : { q: question, r: bonne réponse, src: exercice, u: lien vers l'article, t: date, due: à revoir à partir de, n: nb d'erreurs }

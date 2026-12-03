@@ -154,6 +154,7 @@ main{padding-block:18px 48px}
 </div></div>
 
 <main class="wrap">
+  <section class="plan" id="plan"></section>
   <section class="hero" id="hero">
     <svg class="sky" id="sky" aria-hidden="true"></svg>
     <div class="plane" id="plane" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" fill="currentColor"/></svg></div>
@@ -165,6 +166,35 @@ main{padding-block:18px 48px}
   <div id="main"></div>
 </main>
 
+<style>
+/* plan de révision par date */
+.plan{margin:18px 0 22px;border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}
+.plan .ph{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 20px;color:#fff;--c:#0E2A4D;background:var(--hgg-grad)}
+.plan .ph h2{margin:0;font:400 22px "Stardos Stencil",Georgia,serif;text-transform:uppercase;letter-spacing:.04em;color:#fff}
+.plan .ph .j{margin-left:auto;font:800 28px Inter,system-ui,sans-serif;line-height:1}
+.plan .ph .j small{display:block;font:600 11.5px Inter,system-ui,sans-serif;opacity:.8;text-align:right}
+.plan .ph .ed{border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:6px 12px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+.plan .pb{padding:14px 20px 18px}
+.plan .todo{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.plan .todo li a{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;text-decoration:none}
+.plan .todo li a:hover{border-color:var(--ink)}
+.plan .todo i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);font-style:normal;font-weight:800;font-size:14px}
+.plan .todo .done i{background:#1E7A4C;border-color:#1E7A4C;color:#fff}
+.plan .todo .done b{text-decoration:line-through;opacity:.6}
+.plan .todo span{flex:1;min-width:0}.plan .todo b{display:block;font-size:15px}.plan .todo small{color:var(--sub);font-size:12.5px}
+.plan .todo em{font-style:normal;font-weight:700;font-size:13px;color:var(--sub);white-space:nowrap}
+.plan .bar{height:8px;border-radius:99px;background:var(--empty);overflow:hidden;margin:14px 0 4px}
+.plan .bar i{display:block;height:100%;border-radius:99px;--c:#1E7A4C;background:var(--hgg-grad)}
+.plan .note{margin:4px 0 0;font-size:12.5px;color:var(--sub)}
+.plan form{display:grid;gap:12px}
+.plan form label{font:700 12px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
+.plan form input[type=date],.plan form input[type=text]{font:600 15px Inter,system-ui,sans-serif;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.plan .chs{display:flex;flex-wrap:wrap;gap:6px}
+.plan .chs label{display:flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;font:600 13.5px Inter,system-ui,sans-serif;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.plan .chs input{accent-color:#0E2A4D}
+.plan .row2{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.plan .row2>div{display:grid;gap:6px;flex:1 1 200px}
+</style>
 <script id="data" type="application/json">{{DATA}}</script>
 <script>
 {
@@ -182,6 +212,68 @@ main{padding-block:18px 48px}
   const today = () => { const d = new Date(); if (d.getHours() < 4) d.setDate(d.getDate() - 1); return d.toISOString().slice(0, 10); };
   const startOfToday = () => { const d = new Date(); if (d.getHours() < 4) d.setDate(d.getDate() - 1); d.setHours(4, 0, 0, 0); return d.getTime(); };
   const st = (id) => SRS[id] || { s: 'new' };
+  // ---------- plan de révision par date : une échéance, des chapitres → une dose chaque jour ----------
+  const planEl = document.getElementById('plan');
+  const PKEY = 'hgg-plan';
+  const savePlan = (v) => { try { localStorage.setItem(PKEY, JSON.stringify(v)); } catch (e) {} };
+  let planEdit = false;
+  function drawPlan() {
+    const P = load(PKEY, null);
+    const chOpts = (sel) => DATA.fiches.map((f) => `<label><input type="checkbox" name="ch" value="${esc(f.file)}"${!sel || sel.includes(f.file) ? ' checked' : ''}>${f.n}. ${esc(f.t)}</label>`).join('');
+    if (!P || planEdit) {
+      const d0 = P ? P.date : new Date(Date.now() + 14 * DAY).toISOString().slice(0, 10);
+      planEl.innerHTML = `<div class="ph"><h2>Mon plan de révision</h2></div><div class="pb"><form id="pf">` +
+        `<div class="row2"><div><label for="pl-l">Échéance</label><input type="text" id="pl-l" maxlength="40" value="${esc(P ? P.label : 'Khôlle')}" placeholder="Khôlle, DS, concours…"></div>` +
+        `<div><label for="pl-d">Date</label><input type="date" id="pl-d" value="${esc(d0)}" min="${today()}" required></div></div>` +
+        `<label>Chapitres à réviser</label><div class="chs">${chOpts(P && P.ch)}</div>` +
+        `<div class="row2"><button class="btn primary" type="submit">${P ? 'Mettre à jour le plan' : 'Créer mon plan'}</button>${P ? '<button class="btn" type="button" id="pl-x">Supprimer le plan</button>' : ''}</div></form>` +
+        `<p class="note">Le site découpe ce qu'il te reste à apprendre en doses quotidiennes jusqu'à la date, et les coche tout seul quand tu les fais.</p></div>`;
+      planEl.querySelector('#pf').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const ch = [...planEl.querySelectorAll('input[name=ch]:checked')].map((x) => x.value);
+        if (!ch.length) { alert('Choisis au moins un chapitre.'); return; }
+        savePlan({ label: planEl.querySelector('#pl-l').value.trim() || 'Échéance', date: planEl.querySelector('#pl-d').value, ch, from: P && P.from || today() });
+        planEdit = false; drawPlan();
+      });
+      const x = planEl.querySelector('#pl-x'); if (x) x.addEventListener('click', () => { localStorage.removeItem(PKEY); planEdit = false; drawPlan(); });
+      return;
+    }
+    const end = new Date(P.date + 'T23:59:00').getTime(), left = Math.max(1, Math.ceil((end - startOfToday()) / DAY));
+    const cards = allCards().filter((c) => P.ch.includes(c.f));
+    const notYet = cards.filter((c) => stateOf(c.id) < 2).length;   // pas encore sues (nouvelles ou en apprentissage)
+    const dueNow = cards.filter((c) => { const s = st(c.id); return s.s !== 'new' && s.due <= startOfToday() + DAY; }).length;
+    const goal = Math.max(5, Math.ceil(notYet / left) + dueNow);
+    const L = load('hgg-srs-log', {})[today()] || { n: 0, f: {} };
+    const doneCards = P.ch.reduce((n, f) => n + ((L.f || {})[f] || 0), 0);
+    const dd = new Date(), defiDone = load('hgg-defi', {})[`${dd.getFullYear()}-${String(dd.getMonth() + 1).padStart(2, '0')}-${String(dd.getDate()).padStart(2, '0')}`] != null;
+    const errs = window.HGG_ERR ? HGG_ERR.due().length : 0;
+    const dayN = Math.floor((startOfToday() - new Date(P.from + 'T04:00:00').getTime()) / DAY);
+    const chF = P.ch[((dayN % P.ch.length) + P.ch.length) % P.ch.length], chT = fiche[chF] ? `${fiche[chF].n}. ${fiche[chF].t}` : '';
+    const rot = [
+      { b: `Une frise du chapitre ${fiche[chF] ? fiche[chF].n : ''}`, s: chT, u: 'frises.html', k: 'frise' },
+      { b: 'Une page blanche', s: `sur un sujet du chapitre ${chT}`, u: 'exercices.html#page-blanche', k: 'pb' },
+      { b: 'Une série Placer', s: 'dater les événements sur la frise', u: 'placer.html', k: 'placer' },
+    ][((dayN % 3) + 3) % 3];
+    const doneLog = load('hgg-plan-done', {})[today()] || {};
+    const tasks = [
+      { b: `Flashcards : ${goal} cartes`, s: `${P.ch.length > 2 ? P.ch.length + ' chapitres' : P.ch.map((f) => fiche[f] ? fiche[f].t : '').join(', ')} · ${notYet} cartes encore à apprendre`, u: 'revision.html', d: doneCards >= goal, e: `${Math.min(doneCards, goal)}/${goal}` },
+      errs ? { b: 'Mes erreurs', s: `${errs} à revoir`, u: 'revision.html#erreurs', d: false, e: `${errs}` } : null,
+      { b: 'Défi du jour', s: '10 questions', u: 'exercices.html#defi', d: defiDone, e: defiDone ? '✓' : '' },
+      { b: rot.b, s: rot.s, u: rot.u, d: !!doneLog[rot.k], e: '', k: rot.k },
+      { b: 'Mode 2 minutes', s: 'un sprint de rappel, n\'importe quand', u: 'exercices.html#deux-minutes', d: !!doneLog['2min'], e: '', k: '2min' },
+    ].filter(Boolean);
+    const nd = tasks.filter((t) => t.d).length;
+    planEl.innerHTML = `<div class="ph"><div><h2>${esc(P.label)}</h2><span style="opacity:.85;font-size:13.5px">${new Date(P.date + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</span></div>` +
+      `<div class="j">J-${left}<small>${left > 1 ? 'jours restants' : 'c\'est demain !'}</small></div><button class="ed" type="button" id="pl-e">Modifier</button></div>` +
+      `<div class="pb"><ul class="todo">${tasks.map((t) => `<li class="${t.d ? 'done' : ''}"><a href="${t.u}"${t.k ? ` data-k="${t.k}"` : ''}><i>${t.d ? '✓' : ''}</i><span><b>${esc(t.b)}</b><small>${esc(t.s)}</small></span><em>${t.e}</em></a></li>`).join('')}</ul>` +
+      `<div class="bar"><i style="width:${Math.round(nd / tasks.length * 100)}%"></i></div><p class="note">Aujourd'hui : ${nd}/${tasks.length} fait${nd > 1 ? 's' : ''}. Les flashcards et le défi se cochent tout seuls ; le reste se coche quand tu ouvres l'exercice.</p></div>`;
+    planEl.querySelector('#pl-e').addEventListener('click', () => { planEdit = true; drawPlan(); });
+    planEl.querySelectorAll('a[data-k]').forEach((a) => a.addEventListener('click', () => { const all = load('hgg-plan-done', {}); all[today()] = Object.assign(all[today()] || {}, { [a.dataset.k]: 1 }); for (const k of Object.keys(all)) if (k < today()) delete all[k]; try { localStorage.setItem('hgg-plan-done', JSON.stringify(all)); } catch (e) {} }));
+  }
+  setTimeout(drawPlan, 0);   // après la définition des fonctions de statistiques
+  addEventListener('hgg-sync', () => { SRS = load('hgg-srs', {}); if (!planEdit) drawPlan(); });
+  if (location.hash === '#plan') setTimeout(() => planEl.scrollIntoView({ block: 'start' }), 50);
+
   // ---------- statistiques ----------
   const sp = document.getElementById('fc');
   const dayKey = (t) => { const d = new Date(t); if (d.getHours() < 4) d.setDate(d.getDate() - 1); return d.toISOString().slice(0, 10); };

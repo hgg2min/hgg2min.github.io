@@ -399,6 +399,7 @@
     const errs = window.HGG_ERR ? HGG_ERR.due().length : 0;
     let h = '';
     if (errs) h += `<a href="revision.html#erreurs" style="--c:#B3372C"><i style="--c:#B3372C">⚠</i><span><b>Mes erreurs</b><small>${errs} erreur${errs > 1 ? 's' : ''} à revoir aujourd'hui</small></span><em>Revoir →</em></a>`;
+    try { const P = JSON.parse(localStorage.getItem('hgg-plan')); if (P) { const j = Math.max(1, Math.ceil((new Date(P.date + 'T23:59:00') - Date.now()) / 86400000)); h += `<a href="progression.html#plan"><i style="--c:#0E2A4D">🗓</i><span><b>Mon plan : ${esc(P.label)}</b><small>J-${j} · la dose du jour t'attend</small></span><em>Voir →</em></a>`; } } catch (e) {}
     h += L.slice(0, 3).map((x, i) => {
       const page = x.u.split('#')[0], c = page.startsWith('cours/') ? '#1E7A4C' : COL[page] || '#1C1C1A';
       return `<a class="${i ? '' : 'main'}" href="${esc(x.u)}"><i style="--c:${c}">${i ? '↺' : '▶'}</i><span><b>${esc(x.t)}</b><small>${esc(x.s ? x.s + ' · ' : '')}${ago(x.at)}</small></span><em>${i ? '' : 'Reprendre →'}</em></a>`;
