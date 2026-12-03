@@ -207,6 +207,7 @@ const NAV_DATA = {
     { href: 'revision.html', t: 'Flashcards', i: 'target' },
     { href: 'exercices.html#defi', t: 'Défi du jour', i: 'cal' },
     { href: 'exercices.html#page-blanche', t: 'Page blanche', i: 'pen' },
+    { href: 'exercices.html#seance', t: 'Séance d\'apprentissage', i: 'target' },
     { href: 'exercices.html#deux-minutes', t: 'Mode 2 minutes', i: 'cal' },
     { href: 'exercices.html#plan-dissertation', t: 'Plan de dissertation', i: 'pen' },
     { href: 'exercices.html#ordres-de-grandeur', t: 'Ordre de grandeur', i: 'chart' },

@@ -331,3 +331,20 @@ Après chaque réponse, la fiche de l'événement s'affiche en grand, en haut de
 - Touche une branche pour la déplier ; glisse pour te déplacer, pince ou molette pour zoomer ; touche un article pour voir son résumé et l'ouvrir.
 - **Me tester** : les articles sont masqués (« ? ») ; touche-les pour vérifier, puis « Je savais » / « À revoir » (→ Mes erreurs).
 - La création libre de cartes mentales et l'onglet « Mes frises » ont été retirés.
+
+## Séance d'apprentissage
+
+Outils de révision → **Séance d'apprentissage** (ou `exercices.html#seance`).
+
+1. Choisis une durée : 10, 20, 30, 45 ou 60 minutes. Tu peux aussi choisir un chapitre, ou réviser tous les chapitres.
+2. Le site compose la séance et affiche le programme avant de commencer. Une séance enchaîne, selon la durée :
+   - tes erreurs à revoir ;
+   - des flashcards ;
+   - des QCM ;
+   - des ordres de grandeur ;
+   - un plan de dissertation à remettre dans l'ordre ;
+   - un rappel libre chronométré (à partir de 30 minutes).
+3. La séance se termine toujours par **5 questions à réponse écrite**. Elles reprennent en priorité ce que tu as raté pendant la séance. La correction est souple : elle tolère les fautes de frappe et donne la note entière dès que tu as écrit l'essentiel de la réponse attendue (les années comptent double). La moitié de l'essentiel rapporte un demi-point.
+4. À la fin, un bilan affiche ta note sur 5 et ton score à chaque étape. Tout ce que tu as raté part dans « Mes erreurs ». La séance compte aussi dans ton plan de révision du jour.
+
+Les flashcards (révision et exercices) ont été agrandies : la carte est plus large et plus haute, et la question est écrite plus gros.
