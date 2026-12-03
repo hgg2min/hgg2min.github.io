@@ -60,7 +60,9 @@ main .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important}
 
 /* Mes cours : chaque fiche à lire ou télécharger, dès le haut de l'accueil */
 .cours,.short,.me-card{display:block;margin-top:18px;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
-.mid .short,.mid .me-card{margin:0 0 16px}
+.mid .short,.mid .me-card{margin:0 0 16px}.mid .rev-btn{margin:0 0 16px}
+.scroll-hint{display:flex;justify-content:center;margin:6px 0 0}.scroll-hint a{display:inline-flex;flex-direction:column;align-items:center;gap:2px;color:var(--sub);text-decoration:none;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.4px;text-transform:uppercase;transition:opacity .3s}.scroll-hint a:hover{color:var(--ink)}.scroll-hint svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;animation:sh-bob 1.8s ease-in-out infinite}.scroll-hint.gone a{opacity:0;pointer-events:none}
+@keyframes sh-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}@media (prefers-reduced-motion:reduce){.scroll-hint svg{animation:none}}
 .cours .ch,.short .ch{display:flex;align-items:baseline;gap:10px;padding:12px 16px 8px}
 .cours h2,.short h2{margin:0;font:700 15px Inter,system-ui,sans-serif}
 .cours .ch a,.short .ch a{margin-left:auto;font-size:13px;font-weight:600;color:var(--sub);text-decoration:none}.cours .ch a:hover,.short .ch a:hover{color:var(--ink)}
@@ -427,15 +429,10 @@ main .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important}
         <input id="q" name="q" type="search" placeholder="Une notion, un acteur, un lieu…" autocomplete="off">
         <button class="btn primary" type="submit">Chercher</button>
       </form>
-      <section class="cours" aria-labelledby="cours-h">
-        <div class="ch"><h2 id="cours-h">📖 Mes cours</h2><a href="#m1">Tout le programme ↓</a></div>
-        <ul>{{COURS}}</ul>
-      </section>
     </div>
     <div class="mid">
       <div class="resume" id="resume" hidden></div>
       <a class="me-card" id="me-card" href="progression.html#rank"></a>
-      <section class="short"><div class="ch"><h2>⚡ Tes exercices</h2><a href="reviser.html">Tous les exercices →</a></div><div class="sc" id="short"></div></section>
       <a class="rev-btn" href="reviser.html">
         <div>
           <small>Espace révision</small>
@@ -449,6 +446,7 @@ main .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important}
         </div>
         <span class="arrow">Choisir un exercice →</span>
       </a>
+      <section class="short"><div class="ch"><h2>⚡ Tes exercices les plus utilisés</h2></div><div class="sc" id="short"></div></section>
     </div>
     <div class="side">
     <div class="map">
@@ -459,6 +457,8 @@ main .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important}
     <div class="map cal" id="cal" data-debut="{{DEBUT}}" data-concours="{{CONCOURS}}"></div>
     </div>
   </div>
+<div class="scroll-hint" id="scroll-hint"><a href="#m1" aria-label="Descendre vers le programme"><span>Le programme</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a></div>
+<script>addEventListener('scroll', function () { var h = document.getElementById('scroll-hint'); if (h) h.classList.toggle('gone', scrollY > 120); }, { passive: true });</script>
 </section>
 
 <script>
