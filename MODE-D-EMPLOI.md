@@ -512,3 +512,9 @@ On peut importer plusieurs fichiers .ics (Pronote, colloscope, Apple…) ; chacu
 - **Ordinateur** : en-tête centré (logo, titre, texte, grande recherche arrondie, chiffres) → « Aujourd'hui » en tuiles de tailles différentes (Défi du jour | Espace révision ; Reprendre | 3 exercices ; bandeau du grade) → Avancement du programme | Calendrier côte à côte → flèche « Le programme ↓ ».
 - **Téléphone** : pas de présentation. Ordre : Défi du jour → Dictionnaire de poche → Espace révision → Reprendre → 3 exercices → grade → calendrier → avancement.
 - **Logo** (remplace la version au missile) : globe centré sur l'Europe et l'Afrique, continents en or + trajectoire de missile blanche ; 3 couleurs (#1B1B19, #F2C94C, blanc).
+
+### Mise à jour de l'accueil (ordinateur)
+- En-tête : **gros logo à gauche**, gros titre, courte explication et recherche en dessous (les chiffres clés sont retirés).
+- Puis **Espace révision (grand) + Défi du jour (plus petit)** ; puis **calendrier (jours avant le concours) + avancement des chapitres** ; puis Reprendre, 3 exercices et grade.
+- Le téléphone ne change pas.
+- Logo : version globe affinée (graticule discret, Europe, Grande-Bretagne, Madagascar, Arabie). Variante « chrono + fusée » prête dans `outils/assets/logo-chrono.svg` (pour l'utiliser : la copier sur `logo.svg`, refaire `icone.svg` sans `rx` et les PNG).

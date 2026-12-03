@@ -28,33 +28,31 @@
    puis « Aujourd'hui » en tuiles de tailles différentes, puis programme et calendrier côte à côte */
 body .hero>.wrap,body main.wrap,body footer.wrap{max-width:min(1240px,100%);padding-left:max(3vw,16px,env(safe-area-inset-left,0px));padding-right:max(3vw,16px,env(safe-area-inset-right,0px))}
 .hero .wrap{display:block}
-.mast{text-align:center;max-width:760px;margin:0 auto clamp(26px,3.5vw,44px)}
-.mast .mark{display:block;margin:0 auto 14px;width:72px;height:72px;border-radius:18px;box-shadow:0 14px 32px rgba(0,0,0,.3),0 0 0 1px rgba(242,201,76,.22)}
-.mast h1{font-size:clamp(34px,4.4vw,56px);line-height:1.05;letter-spacing:-.01em}
-.mast p.lead{margin:14px auto 22px;max-width:36em;font-size:17px}
-.mast .search{max-width:620px;margin:0 auto}
-.mast .search input{font-size:17px;padding:15px 20px;border-radius:999px}
-.mast .search .btn{border-radius:999px;padding-inline:22px}
-.mast .figures{justify-content:center;gap:clamp(22px,4vw,48px);margin:22px 0 0}
-.mast .figures b{font-size:28px}
-.today{font:700 12px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);margin:0 0 12px}
+.mast{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(22px,3vw,40px);align-items:center;margin:0 0 clamp(26px,3.5vw,40px)}
+.mast .mark{width:clamp(110px,12vw,160px);height:auto;border-radius:clamp(26px,2.8vw,36px);box-shadow:0 18px 40px rgba(0,0,0,.32),0 0 0 1px rgba(242,201,76,.22)}
+.mast h1{font-size:clamp(40px,5vw,68px);line-height:1.02;letter-spacing:-.015em;margin:0}
+.mast p.lead{margin:12px 0 18px;max-width:40em;font-size:15.5px}
+.mast .search{max-width:560px;margin:0}
+.mast .search input{font-size:16px;padding:12px 18px;border-radius:999px}
+.mast .search .btn{border-radius:999px;padding-inline:20px}
 .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;grid-auto-flow:row dense}
 .bento>*{margin:0!important;min-width:0}
-.bento .defi-btn{grid-column:span 5;flex-wrap:wrap;align-content:center;padding:22px 24px}
-.bento .defi-btn b{font-size:26px}
-.bento .rev-btn{grid-column:span 7;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;padding:22px 26px}
+.bento .rev-btn{grid-column:span 8;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;padding:24px 28px}
 .bento .rev-btn p{font-size:14.5px;margin-top:4px}.bento .rev-btn .tiles{display:none}
-.bento .rev-btn h2{font-size:clamp(26px,2.6vw,34px);margin:2px 0 0}.bento .rev-btn .arrow{justify-self:end}
-.bento .defi-btn[hidden]+.rev-btn{grid-column:span 12}
-.bento .resume{grid-column:span 5}
-.bento .short{grid-column:span 7}
-.bento .me-card{grid-column:span 12}
-.bento .resume[hidden]~.short{grid-column:span 12}
+.bento .rev-btn h2{font-size:clamp(28px,2.8vw,38px);margin:2px 0 0}.bento .rev-btn .arrow{justify-self:end}
+.bento .rev-btn:has(+.defi-btn[hidden]){grid-column:span 12}
+.bento .defi-btn{grid-column:span 4;flex-wrap:wrap;align-content:center;gap:8px 12px;padding:18px 20px;box-shadow:none}
+.bento .defi-btn .tx{flex:1 1 60%}.bento .defi-btn b{font-size:20px}.bento .defi-btn small{font-size:12.5px}
+.b2{margin-top:16px}
+.b2 .resume{grid-column:span 5}
+.b2 .short{grid-column:span 7}
+.b2 .me-card{grid-column:span 12}
+.b2 .resume[hidden]~.short{grid-column:span 12}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
 .duo>*{margin:0!important}
 @media(max-width:1100px){
-  .bento .defi-btn,.bento .rev-btn,.bento .resume,.bento .short{grid-column:span 6}
-  .bento .me-card,.bento .resume[hidden]~.short{grid-column:span 12}
+  .bento .rev-btn{grid-column:span 7}.bento .defi-btn{grid-column:span 5}
+  .b2 .resume,.b2 .short{grid-column:span 6}
 }
 /* modules : fiches en grille large, thèmes à venir en une ligne compacte */
 main .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important}
@@ -132,13 +130,16 @@ main .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important}
   .hero{padding-top:18px}
   .hero .wrap{display:flex;flex-direction:column;align-items:stretch;gap:14px}
   .mast,.bento,.duo{display:contents}
-  .mast .mark,.mast h1,.mast p.lead,.mast .figures,.today{display:none}
+  .mtx{display:contents}
+  .mast .mark,.mast h1,.mast p.lead{display:none}
   .bento .defi-btn{order:1;padding:14px 16px 14px 18px}.bento .defi-btn b{font-size:21px}
   .pocket{order:2;display:block;margin:6px 0 -6px;text-align:left;font:700 13px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.7px;color:var(--sub)}
   .mast .search{order:3;max-width:none;margin:0}
   .bento .rev-btn{order:4;padding:18px 20px}.bento .rev-btn p{display:none}
   .bento .resume{order:5}.bento .short{order:6}.bento .me-card{order:7}
   .duo .cal{order:8}.duo .map:not(.cal){order:9}
+  .bento .defi-btn{box-shadow:0 10px 26px rgba(179,55,44,.3)}
+  .b2{margin:0}
   .bento .short .sc{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 .cal .stats{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 12px;font-size:13px;color:var(--sub)}
@@ -422,28 +423,19 @@ main .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important}
 <section class="hero">
   <div class="wrap">
     <div class="mast">
-      <img class="mark" src="assets/logo.svg" alt="" width="72" height="72">
-      <h1>{{TITRE}}</h1>
-      <p class="lead">{{SOUSTITRE}}. Toutes les fiches à lire en ligne ou à télécharger, reliées par un lexique commun.</p>
-      <p class="pocket">Dictionnaire de poche</p>
-      <form class="search" action="lexique.html" method="get" role="search">
+      <img class="mark" src="assets/logo.svg" alt="" width="150" height="150">
+      <div class="mtx">
+        <h1>{{TITRE}}</h1>
+        <p class="lead">{{SOUSTITRE}}. Toutes les fiches à lire en ligne ou à télécharger, reliées par un lexique commun.</p>
+        <p class="pocket">Dictionnaire de poche</p>
+        <form class="search" action="lexique.html" method="get" role="search">
         <label for="q" hidden>Chercher dans le lexique</label>
         <input id="q" name="q" type="search" placeholder="Une notion, un acteur, un lieu…" autocomplete="off">
         <button class="btn primary" type="submit">Chercher</button>
       </form>
-      <div class="figures">
-        <div><b>{{NBFICHES}}</b>fiche(s) prête(s)</div>
-        <div><b>{{NBTERMES}}</b>termes au lexique</div>
-        <div><b>{{NBCHIFFRES}}</b>chiffres clés</div>
       </div>
     </div>
-    <h2 class="today">Aujourd'hui</h2>
     <div class="bento">
-      <a class="defi-btn" id="defi-btn" href="exercices.html#defi" hidden>
-        <span class="pulse" aria-hidden="true"></span>
-        <span class="tx"><b>Défi du jour</b><small id="defi-sub">10 questions, pas encore fait aujourd'hui</small></span>
-        <span class="ar" aria-hidden="true">Jouer →</span>
-      </a>
       <a class="rev-btn" href="reviser.html">
         <div>
           <small>Espace révision</small>
@@ -457,17 +449,24 @@ main .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important}
         </div>
         <span class="arrow">Choisir un exercice →</span>
       </a>
-      <div class="resume" id="resume" hidden></div>
-      <section class="short"><div class="ch"><h2>⚡ Tes exercices les plus utilisés</h2></div><div class="sc" id="short"></div></section>
-      <a class="me-card" id="me-card" href="progression.html#rank"></a>
+      <a class="defi-btn" id="defi-btn" href="exercices.html#defi" hidden>
+        <span class="pulse" aria-hidden="true"></span>
+        <span class="tx"><b>Défi du jour</b><small id="defi-sub">10 questions, pas encore fait aujourd'hui</small></span>
+        <span class="ar" aria-hidden="true">Jouer →</span>
+      </a>
     </div>
     <div class="duo">
+    <div class="map cal" id="cal" data-debut="{{DEBUT}}" data-concours="{{CONCOURS}}"></div>
     <div class="map">
       <h2>Avancement du programme</h2>
       {{PROGRESS}}
       <div class="maplegend"><span><i class="full"></i>fiche prête (cliquer pour l'ouvrir)</span><span><i></i>à venir</span></div>
     </div>
-    <div class="map cal" id="cal" data-debut="{{DEBUT}}" data-concours="{{CONCOURS}}"></div>
+    </div>
+    <div class="bento b2">
+      <div class="resume" id="resume" hidden></div>
+      <section class="short"><div class="ch"><h2>⚡ Tes exercices les plus utilisés</h2></div><div class="sc" id="short"></div></section>
+      <a class="me-card" id="me-card" href="progression.html#rank"></a>
     </div>
   </div>
 <div class="scroll-hint" id="scroll-hint"><a href="#m1" aria-label="Descendre vers le programme"><span>Le programme</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a></div>
