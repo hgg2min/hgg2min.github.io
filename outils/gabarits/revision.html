@@ -19,6 +19,7 @@ main{padding-block:24px 40px}
 .deck h3{font-size:18px;margin:0 0 8px}
 .cnt{display:flex;gap:14px;font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums}
 .cnt .n{color:#1C5FA8}.cnt .l{color:#B3372C}.cnt .r{color:#1E7A4C}
+[data-theme=dark] .cnt .n{color:#6CA6E8}[data-theme=dark] .cnt .l{color:#F0857A}[data-theme=dark] .cnt .r{color:#5CC58F}
 .cnt small{display:block;font-size:11.5px;font-weight:500;color:var(--sub)}
 .note{font-size:13.5px;color:var(--sub);margin:14px 0 0}
 /* session */
@@ -64,7 +65,7 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
 .swl span.hot{opacity:.9}
 .swl .u.hot,.swl .d.hot{transform:translateX(-50%) scale(1.12)}.swl .l.hot,.swl .r.hot{transform:translateY(-50%) scale(1.12)}
 .swhint{display:none;font-size:12.5px;color:var(--sub);text-align:center;margin-top:10px}
-@media (hover:none) and (pointer:coarse){.study .ans{display:none}}   /* au téléphone on swipe : plus besoin des boutons */
+@media (hover:none) and (pointer:coarse){.study .ans{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;margin:0}}   /* au téléphone on swipe ; les boutons restent lisibles par VoiceOver/TalkBack */   /* au téléphone on swipe : plus besoin des boutons */
 /* onglets */
 .tabs{display:flex;gap:4px}
 .tabs a{font-weight:600;font-size:15px;text-decoration:none;padding:10px 14px;border-bottom:3px solid transparent;color:var(--sub)}

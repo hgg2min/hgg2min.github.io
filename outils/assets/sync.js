@@ -28,18 +28,22 @@ const mods = () => { try { return JSON.parse(ls.get(MOD)) || {}; } catch (e) { r
 let user = null, timer = 0, applying = false;
 Storage.prototype.setItem = function (k, v) {
   ls.raw.call(this, k, v);
+  // (la date de modification est posée par nav.js, chargé avant ce module, même hors ligne)
   if (this === localStorage && KEYS.includes(k) && !applying) {
-    const m = mods(); m[k] = Date.now();
-    ls.raw.call(localStorage, MOD, JSON.stringify(m));
     if (user) { clearTimeout(timer); timer = setTimeout(upload, 1500); }
   }
 };
 
 function setLocal(k, v) {
-  applying = true;
+  applying = true; window.__hggApplying = true;
   try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {}
-  applying = false;
+  applying = false; window.__hggApplying = false;
 }
+// retour du réseau : on renvoie tout de suite ce qui a été fait hors ligne
+window.addEventListener('online', () => setTimeout(async () => {
+  if (!user || !ref) return;
+  try { const snap = await getDoc(ref); apply(snap.exists() ? snap.data() : null); await upload(); } catch (e) {}
+}, 800));
 
 // Fusion : progression carte par carte (la révision la plus récente gagne), le reste en bloc (la version la plus récente gagne)
 function mergeSrs(a, b) {

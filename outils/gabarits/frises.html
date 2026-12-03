@@ -272,7 +272,7 @@ html.hgg-zoom.hgg-zt .tray{position:fixed;left:0;right:0;bottom:0;z-index:1001;m
     <div class="gr" id="gr">
       <nav class="gr-ch" id="grch" aria-label="Chapitres"></nav>
       <div class="gr-main">
-        <div class="gr-drum" id="grd" tabindex="0" role="listbox" aria-label="Choisis une frise"></div>
+        <div class="gr-drum" id="grd" tabindex="0" role="region" aria-label="Choisis une frise (flèches haut et bas, Entrée pour ouvrir)"></div>
         <div class="gr-mark" aria-hidden="true"></div>
       </div>
       <p class="gr-hint"><span class="hm">Swipe à gauche ou à droite pour changer de frise, touche la carte pour l'ouvrir.</span><span class="hd">Fais défiler les frises et lâche : la frise s'ouvre.</span><span class="kb"> <kbd>Espace</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Z</kbd> <kbd>S</kbd> : changer de chapitre · <kbd>Entrée</kbd> : ouvrir.</span></p>
@@ -684,6 +684,17 @@ html.hgg-zoom.hgg-zt .tray{position:fixed;left:0;right:0;bottom:0;z-index:1001;m
       const okN = Object.entries(ex.slots).filter(([s, c]) => cardOf(c).txt === expect(s)).length, pct = Math.round(okN / ex.cards.length * 100);
       const all = load('hgg-frises-ex', {}), k = t.id + ':' + thMode;
       if (!(all[k] >= pct)) { all[k] = pct; save('hgg-frises-ex', all); }
+      // cases fausses → « Mes erreurs » ; cases justes → retirées de « Mes erreurs »
+      if (window.HGG_ERR) for (const [sl, cid] of Object.entries(ex.slots)) {
+        const good = cardOf(cid).txt === expect(sl), i = +sl.slice(1), id = 'fr:' + t.id + ':' + thMode + ':' + sl;
+        if (good) { HGG_ERR.ok(id); continue; }
+        let q, r, u = '';
+        if (sl[0] === 'e') {
+          const ev = t.events[i], h = linkOf(ev); u = h || '';
+          if (thMode === 'dt') { q = `Frise « ${t.t} » : quand ? ${ev.t}`; r = dlabel(ev); } else { q = `Frise « ${t.t} » : que se passe-t-il en ${dlabel(ev)} ?`; r = ev.t; }
+        } else { const ph = t.phases[i]; q = `Frise « ${t.t} » : quelle phase de ${ph.a} à ${ph.b} ?`; r = ph.t; }
+        HGG_ERR.add({ id, q, r, src: 'Frises', u: u || 'frises.html' });
+      }
     } else if (a.dataset.a === 'reset') newEx();
     else {   // correction : chaque carte dans sa case
       ex.slots = {};
@@ -784,18 +795,33 @@ html.hgg-zoom.hgg-zt .tray{position:fixed;left:0;right:0;bottom:0;z-index:1001;m
   function grBuild() {
     if (grBuilt) return; grBuilt = true;
     const keep = thMode; thMode = 'learn';
+    // les miniatures sont dessinées à la demande (près de l'écran), puis les autres quand le téléphone est libre
     grd.innerHTML = TH.map((t, i) => {
-      const all = t.events.map((e, k) => ({ e, i: k, v: dec(e.y, e.m || 0, e.d || 0) })).sort((a, b) => a.v - b.v);
       const ico = window.HGG_ICONE ? HGG_ICONE(t.ic || 'globe') : '';
-      return `<div class="gi" role="option" data-i="${i}"><div class="gt"><div class="gts ft">${frise(t, t.from, t.to, all, 1200, null, true).html}</div></div>` +
+      return `<div class="gi" data-i="${i}"><div class="gt"><div class="gts ft"></div></div>` +
         `<div class="gn"><span class="gb">${ico}</span><small>Chapitre ${t.ch} · ${t.from} – ${t.to}</small><h3>${esc(t.t)}</h3><em>${t.events.length} événements · ${t.phases.length} phases</em></div><i class="garm"></i></div>`;
     }).join('');
     thMode = keep;
     grScale();
+    let k = 0;
+    const idle = window.requestIdleCallback || ((f) => setTimeout(() => f({ timeRemaining: () => 8 }), 60));
+    const bg = (dl) => { while (k < TH.length && dl.timeRemaining() > 4) grFill(k++); if (k < TH.length) idle(bg); };
+    idle(bg);
   }
+  function grFill(i) {
+    const el = grd.children[i], box = el && el.querySelector('.gts');
+    if (!box || box.dataset.ok) return;
+    box.dataset.ok = '1';
+    const t = TH[i], keep = thMode; thMode = 'learn';
+    const all = t.events.map((e, k) => ({ e, i: k, v: dec(e.y, e.m || 0, e.d || 0) })).sort((a, b) => a.v - b.v);
+    box.innerHTML = frise(t, t.from, t.to, all, 1200, null, true).html;
+    thMode = keep;
+  }
+  const grNear = (c) => { for (let i = Math.max(0, c - 2); i <= Math.min(TH.length - 1, c + 3); i++) grFill(i); };
   function grScale() { const w = grd.clientWidth, it = grd.querySelector('.gi'); if (w) grd.style.setProperty('--gs', Math.min(1, Math.max((w - 24) / 1200, (it ? it.offsetHeight : 330) / 620))); }
   function grPaint() {
     grd.classList.toggle('stack', isStack());
+    if (!isStack()) grd.querySelectorAll('.gi[aria-hidden]').forEach((el) => { el.removeAttribute('aria-hidden'); el.removeAttribute('aria-label'); });
     if (isStack()) return stackPaint();
     const c = grd.scrollTop + grd.clientHeight / 2, h = IH();
     let best = 0, bd = 1e9;
@@ -806,11 +832,12 @@ html.hgg-zoom.hgg-zt .tray{position:fixed;left:0;right:0;bottom:0;z-index:1001;m
       el.style.opacity = String(Math.max(0.3, 1 - ad * 0.5));
       el.classList.toggle('on', ad < 0.5);
     });
-    grIdx = best;
+    grIdx = best; grNear(best);
     const ch = TH[best].ch;
     grch.querySelectorAll('[data-ch]').forEach((b) => b.setAttribute('aria-current', +b.dataset.ch === +ch));
   }
   function stackPaint() {
+    grNear(grIdx);
     grd.querySelectorAll('.gi').forEach((el, i) => {
       const d = i - grIdx;
       let tf, op;
@@ -820,6 +847,8 @@ html.hgg-zoom.hgg-zt .tray{position:fixed;left:0;right:0;bottom:0;z-index:1001;m
       el.style.transform = tf; el.style.opacity = String(op); el.style.zIndex = String(100 - Math.abs(d));
       el.style.pointerEvents = d === 0 ? '' : 'none';
       el.classList.toggle('on', d === 0);
+      // lecteurs d'écran : seule la frise du dessus est annoncée, avec sa position dans la pile
+      if (d === 0) { el.removeAttribute('aria-hidden'); el.setAttribute('aria-label', `${TH[i].t} : frise ${i + 1} sur ${TH.length}, glisse pour changer`); } else el.setAttribute('aria-hidden', 'true');
       let tags = el.querySelector('.sw-tags');
       if (d === 0) {
         if (!tags) { tags = document.createElement('div'); tags.className = 'sw-tags'; tags.innerHTML = '<span class="sw-tag l">Suivante ›</span><span class="sw-tag r">‹ Précédente</span>'; el.appendChild(tags); }

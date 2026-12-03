@@ -14,7 +14,8 @@ self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('hgg-') && k !== CACHE && k !== 'hgg-meta').map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
-const FONTS = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
+// polices + bibliothèque de synchronisation (pour qu'elle se charge aussi hors ligne)
+const FONTS = /^https:\/\/(fonts\.(googleapis|gstatic)\.com|www\.gstatic\.com\/firebasejs)\//;
 self.addEventListener('fetch', (e) => {
   const r = e.request;
   if (r.method !== 'GET') return;

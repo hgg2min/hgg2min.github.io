@@ -1,3 +1,17 @@
+// Chaque écriture d'une donnée du site est datée ici (script classique, il marche même hors ligne,
+// quand le module de synchronisation ne peut pas se charger) : au retour du réseau, la version la plus récente gagne.
+(function () {
+  var raw = Storage.prototype.setItem;
+  if (raw.__hgg) return;
+  var wrap = function (k, v) {
+    raw.call(this, k, v);
+    if (this === localStorage && /^hgg-/.test(k) && k !== 'hgg-mod' && !window.__hggApplying) {
+      try { var m = JSON.parse(localStorage.getItem('hgg-mod') || '{}') || {}; m[k] = Date.now(); raw.call(localStorage, 'hgg-mod', JSON.stringify(m)); } catch (e) {}
+    }
+  };
+  wrap.__hgg = true;
+  Storage.prototype.setItem = wrap;
+})();
 // Menu latéral (☰ en haut à gauche) : réglages, pages du site en détail,
 // et, dans une fiche, le plan de la fiche. Raccourcis fixes à côté du bouton : accueil, lexique, outils de révision.
 // Le plan du site (window.HGG_NAV) est écrit dans chaque page par outils/build.mjs.
@@ -453,6 +467,15 @@
     if (!SW_OK || !window.caches) return Promise.resolve();
     var r = {}; try { r = JSON.parse(localStorage.getItem('hgg-rappel') || '{}'); } catch (e) {}
     r.seen = today();
+    // message du rappel : « 23 cartes à revoir aujourd'hui » (compté maintenant, pour le jour du rappel)
+    try {
+      var S = JSON.parse(localStorage.getItem('hgg-srs') || '{}') || {}, lim = new Date(); lim.setDate(lim.getDate() + 1); lim.setHours(4, 0, 0, 0);
+      var n = 0; for (var id in S) { var v = S[id]; if (v && v.s && v.s !== 'new' && v.due <= lim.getTime()) n++; }
+      var E = JSON.parse(localStorage.getItem('hgg-erreurs') || '{}') || {}, ne = Object.keys(E).length;
+      r.msg = n || ne ? (n ? n + ' carte' + (n > 1 ? 's' : '') + ' à revoir aujourd\'hui' : '') + (n && ne ? ' et ' : '') + (ne ? ne + ' erreur' + (ne > 1 ? 's' : '') + ' à retravailler' : '') + '.' : "C'est l'heure de réviser : quelques nouvelles cartes t'attendent.";
+      r.msg = r.msg.charAt(0).toUpperCase() + r.msg.slice(1);
+    } catch (e) {}
+    window.__hggRapMsg = r.msg;
     return caches.open('hgg-meta').then(function (c) { return c.match('/__hgg-rappel').then(function (m) { return m ? m.json() : {}; }).then(function (old) { r.told = old.told; return c.put('/__hgg-rappel', new Response(JSON.stringify(r))); }); }).catch(function () {});
   }
   rappelMeta();
@@ -487,7 +510,7 @@
     setTimeout(function () {
       var log = {}; try { log = JSON.parse(localStorage.getItem('hgg-srs-log') || '{}'); } catch (e) {}
       var d = new Date(); if (d.getHours() < 4) d.setDate(d.getDate() - 1); var k = d.toISOString().slice(0, 10); if (log[k] && log[k].n) return;
-      try { new Notification("L'HGG en un peu plus de 2 min", { body: "C'est l'heure de réviser : tes flashcards du jour t'attendent.", icon: BASE + 'assets/icone-192.png', tag: 'hgg-rappel' }); } catch (e) {}
+      try { new Notification("L'HGG en un peu plus de 2 min", { body: (window.__hggRapMsg || "C'est l'heure de réviser : tes flashcards du jour t'attendent."), icon: BASE + 'assets/icone-192.png', tag: 'hgg-rappel' }); } catch (e) {}
     }, ms);
   })();
   // hors ligne : on prévient une fois, discrètement
