@@ -446,7 +446,7 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
       `<div class="frise" id="fz"></div>` +
       `<div class="act"><div class="fine"><button type="button" data-d="-1" aria-label="Plus tôt">−</button><span class="yr" id="yr"></span><button type="button" data-d="1" aria-label="Plus tard">+</button></div>` +
       `<button class="btn primary" type="button" id="ok">Valider</button><span class="res" id="res"></span></div><div class="scores" id="scores"></div>` +
-      `<p class="keys">Clavier : ← → pour avancer d'une unité (année, mois ou jour), Maj pour aller dix fois plus vite, + / − pour zoomer, Entrée pour valider. Pavé tactile : deux doigts pour te déplacer, pince pour zoomer.</p>`;
+      `<p class="keys" data-bulb="Raccourcis">Clavier : ← → pour avancer d'une unité (année, mois ou jour), Maj pour aller dix fois plus vite, + / − pour zoomer, Entrée pour valider. Pavé tactile : deux doigts pour te déplacer, pince pour zoomer.</p>`;
     drawFrise();
     const fz = fp.querySelector('#fz');
     let drag = false;
@@ -698,8 +698,8 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
     const me = window.HGG_CLOUD && window.HGG_CLOUD.user();
     const st = load('hgg-placer', {});
     const mine = (k) => { const s = st[k]; return s && s.n ? `${fmt(s.sum / s.n, 0)} % de réussite sur ${s.n} série${s.n > 1 ? 's' : ''}${s.q ? ` · écart moyen ${k === 'frise' ? fmt(s.err / s.q) + ' an(s)' : Math.round(s.err / s.q).toLocaleString('fr-FR') + ' km'}` : ''}` : 'pas encore de série'; };
-    bp.innerHTML = `<div class="boards"><div class="board" id="b-frise"><h2>Frise chronologique</h2><p>Classés par moyenne de réussite (au moins 3 séries jouées seul).</p><div class="tb">Chargement…</div></div>` +
-      `<div class="board" id="b-carte"><h2>Carte</h2><p>Classés par moyenne de réussite (au moins 3 séries jouées seul).</p><div class="tb">Chargement…</div></div></div>` +
+    bp.innerHTML = `<div class="boards"><div class="board" id="b-frise"><h2>Frise chronologique</h2><p data-bulb="" data-bulb-at="prev">Classés par moyenne de réussite (au moins 3 séries jouées seul).</p><div class="tb">Chargement…</div></div>` +
+      `<div class="board" id="b-carte"><h2>Carte</h2><p data-bulb="" data-bulb-at="prev">Classés par moyenne de réussite (au moins 3 séries jouées seul).</p><div class="tb">Chargement…</div></div></div>` +
       `<div class="mine"><b>Tes statistiques</b> (sur cet appareil${me ? ' et ton compte' : ''})<br>Frise : ${mine('frise')}<br>Carte : ${mine('carte')}` +
       (me ? `<br>Ton pseudo au classement : <b>${esc(me.nom)}</b> · <button class="linkbtn" type="button" id="rename">changer</button>` : '<br>Connecte-toi (menu ☰ → Se connecter avec Google) pour apparaître au classement.') + '</div>';
     const rn = bp.querySelector('#rename');

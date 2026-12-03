@@ -130,6 +130,11 @@ footer a{color:var(--sub)}
 .hgg-tip p{margin:0 0 6px;display:block!important;color:var(--ink)!important;max-width:none!important}
 .hgg-tip p:last-child{margin:0}
 .hgg-tip[hidden]{display:none}
+[data-bulb]{display:none!important}
+.hgg-tipb{width:24px;height:24px;font-size:12.5px;vertical-align:middle;margin:0 4px}
+.hgg-tipb.lbl{width:auto;padding:0 10px 0 7px;border-radius:99px;gap:5px;display:inline-flex;align-items:center;font:600 12.5px/1 inherit;color:var(--sub)}
+h1 .hgg-tipb,h2 .hgg-tipb,h3 .hgg-tipb{position:relative;top:-2px;text-transform:none;letter-spacing:0}
+.hgg-tip .legend,.hgg-tip>div{display:block!important}
 @media print{.hgg-bulb,.hgg-tip{display:none!important}}
 .lhead>.wrap>.tools{flex-basis:100%;margin-top:8px}
 /* mode exercice : pendant un exercice, seul l'exercice reste, placé dans le haut de l'écran (là où le regard se pose) */

@@ -291,7 +291,7 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
     h += '<h2 class="sec">Par chapitre</h2><div class="decks">' + DATA.fiches.map((f, i) => {
       const list = all.filter((c) => c.f === f.file), q = queue(f.file), n = q.fresh.length + q.learn.length + q.review.length;
       return `<button class="deck ch" type="button" data-f="${f.file}" style="--c:${PAL[i % PAL.length]}"><span class="num">${f.n}</span><h3>${esc(f.t)}</h3>${pills(q)}${bar(list)}${n ? `<span class="bd">${n}</span>` : ''}</button>`;
-    }).join('') + '</div><p class="note">20 nouvelles cartes par jour au maximum, comme dans Anki. Ajoute tes propres cartes avec la cible ◎ à côté du titre de chaque carte, dans les fiches.</p>';
+    }).join('') + '</div><p class="note" data-bulb="Bon à savoir">20 nouvelles cartes par jour au maximum, comme dans Anki. Ajoute tes propres cartes avec la cible ◎ à côté du titre de chaque carte, dans les fiches.</p>';
     pane.innerHTML = h;
   }
   function study(force) {
@@ -312,7 +312,7 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
     pane.innerHTML = '<div class="study">' + head +
       `<div class="stage"><div class="swl" aria-hidden="true"><span class="u">Correct<small></small></span><span class="r">Facile<small></small></span><span class="d">Difficile<small></small></span><span class="l">À revoir<small></small></span></div><div class="flash"><span class="ty" style="background:${TYPES[card.type].c}">${TYPES[card.type].t}</span><p class="q">${esc(card.q)}</p><div id="back"></div>` +
       `<p class="src">${f.n}. ${esc(f.t)} · <a href="cours/${encodeURIComponent(card.f)}#${encodeURIComponent(card.a)}">voir la carte</a></p></div></div>` +
-      '<div id="act"><button class="show" type="button" data-show>Afficher la réponse <kbd>espace</kbd></button></div><p class="keys">Clavier : espace pour retourner la carte ; ← Q à revoir · ↓ S difficile · ↑ Z correct · → D facile</p><p class="swhint">Touche la carte pour la retourner, puis swipe : → facile · ↑ correct · ↓ difficile · ← à revoir</p></div>';
+      '<div id="act"><button class="show" type="button" data-show>Afficher la réponse <kbd>espace</kbd></button></div><p class="keys" data-bulb="Raccourcis">Clavier : espace pour retourner la carte ; ← Q à revoir · ↓ S difficile · ↑ Z correct · → D facile</p><p class="swhint">Touche la carte pour la retourner, puis swipe : → facile · ↑ correct · ↓ difficile · ← à revoir</p></div>';
     keepCur();
   }
   // ---------- « Mes erreurs » : on revoit ce qu'on a raté, « Je savais » le retire du carnet ----------
@@ -333,7 +333,7 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
     pane.innerHTML = '<div class="study">' + head +
       `<div class="stage"><div class="swl" aria-hidden="true"><span class="r">Je savais<small>retirée du carnet</small></span><span class="l">Encore<small>demain</small></span></div><div class="flash"><span class="ty" style="background:#B3372C">${esc(card.src || 'Erreur')}${card.n > 1 ? ` · ratée ${card.n} fois` : ''}</span><p class="q">${esc(card.q)}</p><div id="back"></div>` +
       (card.u ? `<p class="src"><a href="${esc(card.u)}">revoir l'article du cours</a></p>` : '') + '</div></div>' +
-      '<div id="act"><button class="show" type="button" data-show>Afficher la réponse <kbd>espace</kbd></button></div><p class="keys">Clavier : espace pour retourner ; ← Q encore · → D je savais</p></div>';
+      '<div id="act"><button class="show" type="button" data-show>Afficher la réponse <kbd>espace</kbd></button></div><p class="keys" data-bulb="Raccourcis">Clavier : espace pour retourner ; ← Q encore · → D je savais</p></div>';
     keepCur();
   }
   function errAnswer(ok) {

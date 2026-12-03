@@ -184,6 +184,45 @@
     });
   }
 
+  // Petites ampoules partout : tout élément marqué data-bulb (explication, légende, raccourcis clavier…)
+  // est masqué et remplacé par un bouton 💡 qui l'ouvre dans une bulle. data-bulb="Libellé" ajoute un mot à côté de l'ampoule ;
+  // data-bulb-at="prev" place l'ampoule à la fin de l'élément précédent (le titre). Marche aussi pour le contenu ajouté plus tard.
+  var tipPop = null, tipBtn = null;
+  function tipShow(b) {
+    if (!tipPop) {
+      tipPop = document.createElement('div'); tipPop.className = 'hgg-tip'; tipPop.hidden = true; tipPop.setAttribute('role', 'note');
+      document.body.appendChild(tipPop);
+      document.addEventListener('click', function (e) { if (!tipPop.hidden && !tipPop.contains(e.target) && !(e.target.closest && e.target.closest('.hgg-tipb'))) tipHide(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') tipHide(); });
+      window.addEventListener('resize', tipHide);
+    }
+    if (tipBtn === b && !tipPop.hidden) { tipHide(); return; }
+    tipHide(); tipBtn = b;
+    var src = b._tip; tipPop.innerHTML = src.tagName === 'P' ? '<p>' + src.innerHTML + '</p>' : '<div class="' + src.className + '">' + src.innerHTML + '</div>';
+    tipPop.hidden = false; b.setAttribute('aria-expanded', 'true');
+    var r = b.getBoundingClientRect();
+    tipPop.style.top = (r.bottom + window.scrollY + 8) + 'px';
+    tipPop.style.left = Math.max(16, Math.min(r.left + window.scrollX - 10, document.documentElement.clientWidth - tipPop.offsetWidth - 16)) + 'px';
+  }
+  function tipHide() { if (tipPop) tipPop.hidden = true; if (tipBtn) tipBtn.setAttribute('aria-expanded', 'false'); tipBtn = null; }
+  function tipify(root) {
+    if (!root || !root.querySelectorAll) return;
+    var els = Array.prototype.slice.call(root.querySelectorAll('[data-bulb]'));
+    if (root.matches && root.matches('[data-bulb]')) els.unshift(root);
+    els.forEach(function (el) {
+      if (el._tipped) return; el._tipped = true;
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'hgg-bulb hgg-tipb' + (el.dataset.bulb ? ' lbl' : '');
+      b.innerHTML = '💡' + (el.dataset.bulb ? '<span>' + el.dataset.bulb + '</span>' : '');
+      b.title = el.dataset.bulb || 'Explication'; b.setAttribute('aria-label', el.dataset.bulb || 'Explication'); b.setAttribute('aria-expanded', 'false');
+      b._tip = el;
+      b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); tipShow(b); });
+      var prev = el.dataset.bulbAt === 'prev' && el.previousElementSibling;
+      if (prev) (prev.querySelector('.lt') || prev).appendChild(b); else el.insertAdjacentElement('beforebegin', b);
+    });
+  }
+  window.HGG_TIPS = tipify;
+
   // Mode exercice : la page appelle HGG_EXO.on(sortie) quand l'exercice démarre, HGG_EXO.off() quand il se termine.
   // Barre du haut, fil d'Ariane, titre et réglages disparaissent ; un petit bouton « Quitter » reste en haut à gauche.
   var exoExit = null, exitBtn = null;
@@ -308,6 +347,9 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     bulbs();
+    document.querySelectorAll('.hgg-launch > h2 + p:not([data-bulb])').forEach(function (p) { p.setAttribute('data-bulb', ''); p.setAttribute('data-bulb-at', 'prev'); });
+    tipify(document.body);
+    new MutationObserver(function (ms) { ms.forEach(function (m) { Array.prototype.forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1) tipify(n); }); }); }).observe(document.body, { childList: true, subtree: true });
     if (window.HGG_ICONE) document.querySelectorAll('.hgg-launch[data-ic]').forEach(function (L) { L.insertAdjacentHTML('afterbegin', window.HGG_ICONE(L.dataset.ic, 'lw')); });
     var host = document.querySelector('.topbar') || document.querySelector('.top .wrap');
     var inRev = (NAV.revision || []).some(function (p) { return isHere(p.href); });

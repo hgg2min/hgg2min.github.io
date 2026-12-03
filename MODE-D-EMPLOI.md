@@ -472,3 +472,7 @@ Dans **Placer → Frise**, une série de 10 dates est toujours tirée dans **un 
   1. API et services → Bibliothèque → activer **Google Calendar API**.
   2. Écran de consentement OAuth → ajouter la portée `.../auth/calendar.readonly`.
   3. Tant que l'application n'est pas validée par Google, ajouter les comptes qui s'en servent comme « utilisateurs de test ». Google affiche alors un avertissement « application non validée » : clique sur « Continuer ».
+
+## Ampoules 💡 (textes d'aide)
+Les explications, légendes et raccourcis clavier ne sont plus affichés en entier : une petite ampoule 💡 les ouvre dans une bulle.
+Dans un gabarit, il suffit d'ajouter `data-bulb=""` (ou `data-bulb="Libellé"`) à un élément ; `data-bulb-at="prev"` place l'ampoule dans le titre juste au-dessus.

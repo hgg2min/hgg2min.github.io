@@ -259,7 +259,7 @@ html.hgg-exo{--exo-w:960px}
       <h2>Page blanche</h2>
       <p>Choisis ton sujet et ton temps, puis lance-toi : écris tout ce que tu sais.</p>
       <div class="lf"><span class="lt">Format</span><span class="seg" id="mode"><button type="button" data-m="pb">Sujet complet</button><button type="button" data-m="q">Question courte</button></span></div>
-      <p class="note" id="modehelp"></p>
+      <p class="note" id="modehelp" data-bulb="" data-bulb-at="prev"></p>
       <div class="lg">
         <div class="lf"><label class="lt" for="ch">Chapitre</label><select id="ch"></select></div>
         <div class="lf"><label class="lt" for="dur">Chrono</label><select id="dur"><option value="120">2 minutes</option><option value="180" selected>3 minutes</option><option value="300">5 minutes</option><option value="0">Sans chrono</option></select></div>
@@ -546,7 +546,7 @@ html.hgg-exo{--exo-w:960px}
       ${nConn < 2 ? '<p class="disc" style="margin-top:8px">Conseil : relie tes idées avec des connecteurs (car, donc, en effet, alors que, par conséquent…) pour montrer les causes et les conséquences.</p>' : ''}
       <div class="yours">${shown}</div>
       <details class="ref"><summary>Voir la carte du cours</summary><p>${esc(sujet.txt)}</p><p><a href="cours/${encodeURIComponent(sujet.f)}#${encodeURIComponent(sujet.a)}">Ouvrir la carte dans la fiche →</a></p></details>
-      <p class="disc">Correction automatique : elle repère les éléments attendus (avec synonymes et fautes de frappe), le vocabulaire du sujet et les connecteurs logiques, mais ne juge pas la justesse du raisonnement.</p>
+      <p class="disc" data-bulb="Comment c'est noté">Correction automatique : elle repère les éléments attendus (avec synonymes et fautes de frappe), le vocabulaire du sujet et les connecteurs logiques, mais ne juge pas la justesse du raisonnement.</p>
     </div>`;
     box.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -959,7 +959,7 @@ html.hgg-exo{--exo-w:960px}
     return `<div class="se-rank" style="--g:${g.c}">${medal(k, 58)}<div class="se-rk"><span class="se-gl">Grade ${k + 1}/${GRADES.length}</span><b>${g.t}</b>` +
       `<div class="se-bar"><i style="width:${pc}%"></i></div><small>${fmtP(xp)} pts${nx ? ` · encore ${fmtP(nx.xp - xp)} pts pour devenir <b>${nx.t}</b>` : ' · grade maximal, chapeau !'}</small></div></div>` +
       `<details class="se-ladder"><summary>Voir tous les grades</summary><ol>${GRADES.map((G, i) => `<li class="${i <= k ? 'got' : ''}${i === k ? ' here' : ''}">${medal(i, 34, i > k)}<span><b>${G.t}</b><small>${i ? fmtP(G.xp) + ' pts' : 'Départ'}</small></span></li>`).join('')}</ol>` +
-      `<p class="se-how">Comment gagner des points : flashcard sue ou vrai/faux juste +5 · QCM +10 · chiffre bien estimé jusqu'à +10 · événement bien classé +5 · partie de plan bien placée +8 · élément retrouvé au rappel libre +4 · question écrite juste +20 (presque +10). Bloc terminé +25, séance terminée +50, contrôle parfait +30. 🔥 Une série de bonnes réponses multiplie les points (×1,5 dès 3 d'affilée, ×2 dès 8).</p></details>`;
+      `<p class="se-how" data-bulb="Comment gagner des points">Comment gagner des points : flashcard sue ou vrai/faux juste +5 · QCM +10 · chiffre bien estimé jusqu'à +10 · événement bien classé +5 · partie de plan bien placée +8 · élément retrouvé au rappel libre +4 · question écrite juste +20 (presque +10). Bloc terminé +25, séance terminée +50, contrôle parfait +30. 🔥 Une série de bonnes réponses multiplie les points (×1,5 dès 3 d'affilée, ×2 dès 8).</p></details>`;
   }
 
   function seLaunch() {
@@ -969,7 +969,7 @@ html.hgg-exo{--exo-w:960px}
     seEl.innerHTML = `<div class="hgg-launch se-launch" style="--c:#2F4858">${window.HGG_ICONE ? HGG_ICONE('chrono', 'lw') : ''}` +
       rankBox(X.xp || 0) +
       (sv ? `<div class="se-resume"><span>⏸️ Séance de ${durTxt(sv.d)} en cours · bloc ${(sv.steps[sv.i] || {}).b + 1}/${sv.nb} · ${fmtP(sv.pts)} pts</span><div><button class="btn primary" type="button" id="se-res">Reprendre</button><button class="btn" type="button" id="se-drop">Abandonner</button></div></div>` : '') +
-      `<h2 class="lt">Nouvelle séance</h2><p>Choisis ta durée. Le site enchaîne des exercices variés par blocs d'une demi-heure, et chaque bloc se termine par un contrôle de 5 questions à réponse écrite.</p>` +
+      `<h2 class="lt">Nouvelle séance</h2><p data-bulb="" data-bulb-at="prev">Choisis ta durée. Le site enchaîne des exercices variés par blocs d'une demi-heure, et chaque bloc se termine par un contrôle de 5 questions à réponse écrite.</p>` +
       `<div class="lf"><span class="lt" id="se-dl">Durée</span><div class="se-durs" role="radiogroup" aria-labelledby="se-dl">${SE_DUR.map((d) => `<button type="button" role="radio" data-d="${d}" aria-checked="${d === +pref.d}">${durTxt(d)}</button>`).join('')}</div></div>` +
       `<div class="lf"><label class="lt" for="se-ch">Chapitre</label><select id="se-ch"><option value="">Tous les chapitres</option>${DATA.fiches.map((f) => `<option value="${esc(f.file)}"${f.file === pref.ch ? ' selected' : ''}>${f.n}. ${esc(f.t)}</option>`).join('')}</select></div>` +
       `<div class="se-plan"><span class="lt">Au programme</span><p class="se-org" id="se-org"></p><ul id="se-prog"></ul></div>` +

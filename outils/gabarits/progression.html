@@ -390,7 +390,7 @@ main{padding-block:18px 48px}
     const fmtD = (d) => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
     return `<div class="agenda"><div class="ag-h"><b>📅 Mon agenda</b><button class="g" type="button" id="ag-g">${E.src === 'Google Agenda' ? 'Actualiser' : 'Connecter'} Google Agenda</button><label class="btn" for="ag-f">Importer un .ics (Apple)</label><input type="file" id="ag-f" accept=".ics,text/calendar" hidden></div>` +
       (list.length ? `<ul>${list.slice(0, 5).map((e, i) => `<li><span class="k${e.k === 'colle' ? ' c' : ''}">${e.k === 'colle' ? 'Colle' : 'DS'}</span><span>${esc(e.t || e.lab)}<small>${fmtD(e.d)} · J-${Math.max(0, Math.round((new Date(e.d + 'T12:00:00') - new Date(today() + 'T12:00:00')) / DAY))}</small></span>${i ? `<button type="button" data-use="${e.d}">Viser celle-ci</button>` : ''}</li>`).join('')}</ul>` : '') +
-      `<p class="msg" id="ag-m">${E.at ? `Dernière lecture : ${E.src}, ${new Date(E.at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}. La prochaine échéance devient ton plan automatiquement.` : 'Le site repère dans ton agenda les DS et colles de géopolitique (titre avec « DS » ou « colle » et « géopo », « HGG » ou « GG ») et en fait ton échéance.'}</p></div>`;
+      `<p class="msg" id="ag-m">${E.at ? `Lu : ${E.src}, ${new Date(E.at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}.` : ''}</p><span data-bulb="">Le site repère dans ton agenda les DS et colles de géopolitique (titre avec « DS » ou « colle » et « géopo », « HGG » ou « GG ») et la prochaine devient automatiquement ton échéance.</span></div>`;
   }
   function bindAgenda() {
     const g = planEl.querySelector('#ag-g'), f = planEl.querySelector('#ag-f'), m = planEl.querySelector('#ag-m');
@@ -416,7 +416,7 @@ main{padding-block:18px 48px}
         `<div><label for="pl-d">Date</label><input type="date" id="pl-d" value="${esc(d0)}" min="${today()}" required></div></div>` +
         `<label>Chapitres à réviser</label><div class="chs">${chOpts(P && P.ch)}</div>` +
         `<div class="row2"><button class="btn primary" type="submit">${P ? 'Mettre à jour le plan' : 'Créer mon plan'}</button>${P ? '<button class="btn" type="button" id="pl-x">Supprimer le plan</button>' : ''}</div></form>` +
-        `<p class="note">Le site découpe ce qu'il te reste à apprendre en doses quotidiennes jusqu'à la date, et les coche tout seul quand tu les fais.</p>${agendaHtml()}${rappelHtml()}</div>`;
+        `<p class="note" data-bulb="Comment ça marche">Le site découpe ce qu'il te reste à apprendre en doses quotidiennes jusqu'à la date, et les coche tout seul quand tu les fais.</p>${agendaHtml()}${rappelHtml()}</div>`;
       bindRappel(); bindAgenda();
       planEl.querySelector('#pf').addEventListener('submit', (e) => {
         e.preventDefault();
@@ -456,7 +456,7 @@ main{padding-block:18px 48px}
     planEl.innerHTML = `<div class="ph"><div><h2>${esc(P.label)}</h2><span style="opacity:.85;font-size:13.5px">${new Date(P.date + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}${P.auto ? ' · 📅 repéré dans ton agenda' : ''}</span></div>` +
       `<div class="j">J-${left}<small>${left > 1 ? 'jours restants' : 'c\'est demain !'}</small></div><button class="ed" type="button" id="pl-e">Modifier</button></div>` +
       `<div class="pb"><ul class="todo">${tasks.map((t) => `<li class="${t.d ? 'done' : ''}"><a href="${t.u}"${t.k ? ` data-k="${t.k}"` : ''}><i>${t.d ? '✓' : ''}</i><span><b>${esc(t.b)}</b><small>${esc(t.s)}</small></span><em>${t.e}</em></a></li>`).join('')}</ul>` +
-      `<div class="bar"><i style="width:${Math.round(nd / tasks.length * 100)}%"></i></div><p class="note">Aujourd'hui : ${nd}/${tasks.length} fait${nd > 1 ? 's' : ''}. Les flashcards et le défi se cochent tout seuls ; le reste se coche quand tu ouvres l'exercice.</p>${agendaHtml()}${rappelHtml()}</div>`;
+      `<div class="bar"><i style="width:${Math.round(nd / tasks.length * 100)}%"></i></div><p class="note">Aujourd'hui : ${nd}/${tasks.length} fait${nd > 1 ? 's' : ''}.<span data-bulb="">Les flashcards et le défi se cochent tout seuls ; le reste se coche quand tu ouvres l'exercice.</span></p>${agendaHtml()}${rappelHtml()}</div>`;
     bindRappel(); bindAgenda();
     planEl.querySelector('#pl-e').addEventListener('click', () => { planEdit = true; drawPlan(); });
     planEl.querySelectorAll('a[data-k]').forEach((a) => a.addEventListener('click', () => { const all = load('hgg-plan-done', {}); all[today()] = Object.assign(all[today()] || {}, { [a.dataset.k]: 1 }); for (const k of Object.keys(all)) if (k < today()) delete all[k]; try { localStorage.setItem('hgg-plan-done', JSON.stringify(all)); } catch (e) {} }));
@@ -700,7 +700,7 @@ main{padding-block:18px 48px}
         <div class="tile"><b>${cnt[3]}</b><span>articles maîtrisés</span></div>
         <div class="tile"><b>${pct(cnt[3], n)} %</b><span>du programme maîtrisé</span></div>
       </div>` +
-      `<div class="box"><h2>Par chapitre</h2><p class="cap">Clique sur un chapitre pour voir l'état de chaque article et l'ouvrir.</p>` +
+      `<div class="box"><h2>Par chapitre</h2><p class="cap" data-bulb="" data-bulb-at="prev">Clique sur un chapitre pour voir l'état de chaque article et l'ouvrir.</p>` +
       chs.map((c) => {
         const k = [0, 0, 0, 0]; c.items.forEach((x) => k[x.lv]++);
         const N = c.items.length;
@@ -710,7 +710,7 @@ main{padding-block:18px 48px}
           `<div class="items">${[...c.items].sort((a, b) => b.lv - a.lv).map((x) => `<a href="cours/${encodeURIComponent(c.f.file)}#${encodeURIComponent(x.a)}" title="${LV[x.lv]}${x.why.length ? ' · ' + esc(x.why.join(', ')) : ''}"><i style="background:${COL[x.lv]};${x.lv ? '' : 'border:1px solid var(--line)'}"></i>${esc(x.t)}</a>`).join('')}</div></details>`;
       }).join('') +
       `<div class="legend">${[3, 2, 1, 0].map((l) => `<span><i class="${l ? '' : 'l0'}" style="${l ? 'background:' + COL[l] : ''}"></i>${LV[l]}</span>`).join('')}</div></div>` +
-      `<div class="box"><h2>À travailler en priorité</h2><p class="cap">Articles déjà travaillés mais pas encore maîtrisés.</p>` +
+      `<div class="box"><h2>À travailler en priorité</h2><p class="cap" data-bulb="" data-bulb-at="prev">Articles déjà travaillés mais pas encore maîtrisés.</p>` +
       (prio.length ? `<ol class="prio">${prio.map((x) => { const f = chs.find((c) => c.items.includes(x)).f; return `<li><a href="cours/${encodeURIComponent(f.file)}#${encodeURIComponent(x.a)}">${esc(x.t)}</a><span>${f.n}. ${esc(f.t)} · ${esc(x.why.join(', '))}</span></li>`; }).join('')}</ol>`
         : '<p>Rien pour l\'instant : lance un exercice pour que tes points faibles apparaissent ici.</p>') +
       `<div class="tools"><a class="btn" href="revision.html">◎ Flashcards</a><a class="btn" href="exercices.html#page-blanche">✎ Page blanche</a><a class="btn" href="placer.html">🌍 Placer</a></div></div>`;

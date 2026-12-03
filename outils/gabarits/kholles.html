@@ -263,7 +263,7 @@ details.plan pre{white-space:pre-wrap;font:13.5px/1.45 Inter,system-ui,sans-seri
       cur.note = cur.note ?? Math.min(20, sugg);
       K.innerHTML = head() + `<div class="stage"><div class="box">
           <h3>Éléments attendus</h3>
-          <p class="cap">Les articles du cours les plus liés au sujet. ✓ : présent dans ton plan · ✗ : absent (clique pour réviser).</p>
+          <p class="cap" data-bulb="">Les articles du cours les plus liés au sujet. ✓ : présent dans ton plan · ✗ : absent (clique pour réviser).</p>
           ${exp.length ? `<p class="score">${got} / ${exp.length}</p><ul class="exp">${res.map(({ e, ok }) => `<li class="${ok ? 'ok' : 'ko'}"><i>${ok ? '✓' : '✗'}</i><span><a href="cours/${encodeURIComponent(e.f)}#${encodeURIComponent(e.a)}">${esc(e.t)}</a><small>${esc(e.p)}</small></span></li>`).join('')}</ul>` : '<p class="empty">Pas d\'article du cours repéré pour ce sujet.</p>'}
         </div><div class="box">
           <h3>Ton bilan</h3>
