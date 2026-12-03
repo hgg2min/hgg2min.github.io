@@ -3,7 +3,7 @@
 // Une fois connecté, ces données suivent le compte : cibles « par cœur », progression des flashcards, thème.
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { getFirestore, doc, getDoc, setDoc, onSnapshot, collection, query, orderBy, limit, getDocs, where, getCountFromServer, serverTimestamp, Timestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { getFirestore, doc, getDoc, setDoc, onSnapshot, collection, query, orderBy, limit, getDocs, where, getCountFromServer, serverTimestamp, Timestamp, deleteDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const app = initializeApp({
   apiKey: 'AIzaSyDcPqIF0AqW6hpU2rilFO07gIjVgmuUmYc',
@@ -108,6 +108,18 @@ window.HGG_CLOUD = {
     return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
   },
 };
+// connexion Google (écran d'accès et menu ☰) : fenêtre, ou redirection si les fenêtres sont bloquées (iPhone, appli installée)
+window.HGG_CLOUD.login = async () => {
+  const provider = new GoogleAuthProvider();
+  try { await signInWithPopup(auth, provider); }
+  catch (err) {
+    if (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment') return signInWithRedirect(auth, provider);
+    if (err.code !== 'auth/popup-closed-by-user' && err.code !== 'auth/cancelled-popup-request') {
+      if (window.HGG_GATE && !user) window.HGG_GATE.close(err.code === 'auth/network-request-failed' ? 'Pas de connexion internet : réessaie dans un instant.' : 'Connexion impossible (' + err.code + ').');
+      else alert('Connexion impossible : ' + err.code);
+    }
+  }
+};
 window.dispatchEvent(new Event('hgg-cloud'));
 
 // ---------- présence : chaque navigateur ouvert sur le site signale « je suis là » toutes les minutes ----------
@@ -164,6 +176,38 @@ async function loadWho() {
   } catch (e) { who = { err: e.code || e.message }; }
   showLive();
 }
+// ---------- administrateur : tous les comptes, avec « Exclure » / « Réintégrer » ----------
+let accOpen = false, accs = null;
+async function loadAccounts() {
+  try {
+    const [cs, bs] = await Promise.all([getDocs(query(collection(db, 'comptes'), orderBy('vu', 'desc'), limit(500))), getDocs(collection(db, 'bannis'))]);
+    const banned = new Map(bs.docs.map((d) => [d.id, d.data()]));
+    const list = cs.docs.map((d) => ({ id: d.id, nom: d.data().nom || 'Sans nom', vu: d.data().vu ? d.data().vu.toMillis() : 0, ban: banned.has(d.id) }));
+    for (const [id, x] of banned) if (!list.some((p) => p.id === id)) list.push({ id, nom: x.nom || 'Sans nom', vu: 0, ban: true });
+    accs = { list };
+  } catch (e) { accs = { err: e.code || e.message }; }
+  showAccounts();
+}
+function showAccounts() {
+  const el = box && box.querySelector('.accl'); if (!el) return;
+  el.hidden = !accOpen; if (!accOpen) return;
+  const e = (x) => String(x).replace(/[<>&"]/g, '');
+  const when = (t) => !t ? '' : new Date(t).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) + ' ' + new Date(t).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+  if (!accs) { el.innerHTML = 'Chargement…'; return; }
+  if (accs.err) { el.innerHTML = 'Liste impossible (' + e(accs.err) + ') : publie les nouvelles règles Firestore (fichier firestore.rules).'; return; }
+  const n = accs.list.filter((p) => !p.ban).length, nb = accs.list.length - n;
+  el.innerHTML = `<p class="anon">${n} compte${n > 1 ? 's' : ''} actif${n > 1 ? 's' : ''}${nb ? ` · ${nb} exclu${nb > 1 ? 's' : ''}` : ''}</p><ul>` + accs.list.sort((a, b) => (a.ban - b.ban) || (b.vu - a.vu)).map((p) =>
+    `<li class="${p.ban ? 'ban' : ''}"><span>${e(p.nom)}</span><small>${p.ban ? 'exclu' : when(p.vu)}</small>${p.id === (user && user.uid) ? '<small>toi</small>' : `<button type="button" data-ban="${e(p.id)}" data-nom="${e(p.nom)}" data-on="${p.ban ? 1 : 0}">${p.ban ? 'Réintégrer' : 'Exclure'}</button>`}</li>`).join('') + '</ul>';
+}
+async function toggleBan(id, nom, isBanned) {
+  if (!admin || !user || id === user.uid) return;
+  if (!isBanned && !confirm(`Exclure « ${nom} » ? Cette personne sera déconnectée et ne pourra plus accéder au site.`)) return;
+  try {
+    if (isBanned) await deleteDoc(doc(db, 'bannis', id));
+    else await setDoc(doc(db, 'bannis', id), { nom: String(nom).slice(0, 60), at: serverTimestamp() });
+  } catch (e) { alert('Action impossible (' + (e.code || e.message) + ') : les nouvelles règles Firestore sont-elles publiées ?'); }
+  loadAccounts();
+}
 function showLive() {
   const el = box && box.querySelector('.live');
   if (!el) return;
@@ -180,13 +224,25 @@ function showLive() {
       `<p class="anon">+ ${who.anonOn} visiteur${who.anonOn > 1 ? 's' : ''} sans compte en ligne · ${who.anonDay} aujourd'hui</p>`;
 }
 
+let unBan = null, kicked = false;
 onAuthStateChanged(auth, async (u) => {
   user = u;
   admin = false; live = null; clearInterval(liveTimer);
   window.dispatchEvent(new Event('hgg-cloud'));
   if (unsub) { unsub(); unsub = null; }
+  if (unBan) { unBan(); unBan = null; }
   render();
-  if (!u) return;
+  // pas connecté : écran de connexion (le site est réservé aux comptes)
+  if (!u) { if (window.HGG_GATE) window.HGG_GATE.close(kicked ? 'banni' : undefined); return; }
+  // compte exclu par l'administrateur ? (si les règles ne sont pas encore publiées, la lecture échoue : on laisse entrer)
+  const banRef = doc(db, 'bannis', u.uid);
+  try { if ((await getDoc(banRef)).exists()) { kicked = true; await signOut(auth); return; } } catch (e) {}
+  kicked = false;
+  if (window.HGG_GATE) window.HGG_GATE.open();
+  // exclusion pendant qu'on est sur le site : on sort tout de suite
+  try { unBan = onSnapshot(banRef, (d) => { if (d.exists() && user === u) { kicked = true; signOut(auth); } }, () => {}); } catch (e) {}
+  // fiche du compte (nom + dernière visite) pour la liste de l'administrateur
+  setDoc(doc(db, 'comptes', u.uid), { nom: String(u.displayName || pseudo()).slice(0, 60), vu: serverTimestamp() }).catch(() => {});
   ref = doc(db, 'users', u.uid);
   beat(true);   // la présence porte maintenant le nom du compte
   diag = 'vérification…'; render();
@@ -214,11 +270,12 @@ function render() {
     ? `<p class="lab">Compte</p><div class="acc"><b>${(user.displayName || user.email || '').replace(/[<>&]/g, '')}</b><span class="st">Synchronisé</span>` +
       `<button type="button" class="out">Se déconnecter</button></div>` +
       (DIAG ? `<p class="diag">UID : <code>${user.uid}</code><br>Compteur : ${diag.replace(/[<>&]/g, '')}</p>` : '') +
-      (admin ? '<div class="live" title="Navigateurs ayant le site ouvert dans les 2 dernières minutes (visible seulement par toi)"></div><div class="who" hidden></div>' : '') +
+      (admin ? '<div class="live" title="Navigateurs ayant le site ouvert dans les 2 dernières minutes (visible seulement par toi)"></div><div class="who" hidden></div>' +
+        `<button type="button" class="accbtn" aria-expanded="${accOpen}">👥 Comptes et exclusions <em>${accOpen ? '▴' : '▾'}</em></button><div class="accl"${accOpen ? '' : ' hidden'}></div>` : '') +
       '<p class="why">Quand tu es connecté, ton nom apparaît dans la liste des personnes en ligne, visible seulement par l\'administrateur du site.</p>'
     : '<p class="lab">Compte</p><button type="button" class="in">Se connecter avec Google</button>' +
       '<p class="why">Pour retrouver tes cibles « par cœur » et ta progression des flashcards sur tous tes appareils. Données de révision stockées dans Firebase (Google), supprimables sur demande.</p>';
-  showLive();
+  showLive(); showAccounts();
 }
 function mount() {
   const db_ = document.querySelector('.hgg-drawer .db');
@@ -243,6 +300,17 @@ function mount() {
     '.hgg-account .who li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
     '.hgg-account .who small,.hgg-account .who .anon{color:#6B6456;font-size:12px}.hgg-account .who .anon{margin:6px 0 0}' +
     '.hgg-account .live i{width:8px;height:8px;border-radius:50%;background:#1E9A5C;box-shadow:0 0 0 3px rgba(30,154,92,.22);flex:none}' +
+    '.hgg-account .accbtn{all:unset;box-sizing:border-box;width:calc(100% - 8px);margin:0 4px 6px;display:flex;align-items:center;gap:7px;padding:8px 10px;cursor:pointer;border-radius:9px;background:rgba(179,55,44,.08);font-size:13.5px;font-weight:600}' +
+    '.hgg-account .accbtn em{margin-left:auto;font-style:normal;opacity:.6}' +
+    '.hgg-account .accl{margin:0 4px 8px;padding:4px 10px 8px;border-left:2px solid rgba(179,55,44,.35);font-size:13px}' +
+    '.hgg-account .accl ul{list-style:none;margin:0;padding:0;max-height:320px;overflow:auto}' +
+    '.hgg-account .accl li{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid rgba(0,0,0,.06)}' +
+    '.hgg-account .accl li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+    '.hgg-account .accl li.ban span{text-decoration:line-through;opacity:.6}' +
+    '.hgg-account .accl small{color:#6B6456;font-size:11.5px;white-space:nowrap}' +
+    '.hgg-account .accl button{flex:none;border:1.5px solid #B3372C;background:none;color:#B3372C;border-radius:999px;padding:3px 10px;font:600 12px Inter,system-ui,sans-serif;cursor:pointer}' +
+    '.hgg-account .accl li.ban button{border-color:#1E7A4C;color:#1E7A4C}' +
+    '[data-theme=dark] .hgg-account .accl small{color:#A8A297}[data-theme=dark] .hgg-account .accl li.ban button{border-color:#5CC58F;color:#5CC58F}[data-theme=dark] .hgg-account .accl button{border-color:#F0857A;color:#F0857A}' +
     '.hgg-account .live b{font-size:15px}.hgg-account .live span{color:#6B6456}' +
     '[data-theme=dark] .hgg-account .live span{color:#A8A297}' +
     '[data-theme=dark] .hgg-account .in{background:#EDEBE6;color:#141413;border-color:#EDEBE6}' +
@@ -252,14 +320,9 @@ function mount() {
   box.className = 'sec hgg-account';
   db_.insertBefore(box, db_.firstChild);
   box.addEventListener('click', async (e) => {
-    if (e.target.closest('.in')) {
-      const provider = new GoogleAuthProvider();
-      try { await signInWithPopup(auth, provider); }
-      catch (err) {
-        if (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment') signInWithRedirect(auth, provider);
-        else if (err.code !== 'auth/popup-closed-by-user' && err.code !== 'auth/cancelled-popup-request') alert('Connexion impossible : ' + err.code);
-      }
-    }
+    if (e.target.closest('.in')) window.HGG_CLOUD.login();
+    if (e.target.closest('.accbtn')) { accOpen = !accOpen; render(); if (accOpen) loadAccounts(); }
+    const bb = e.target.closest('[data-ban]'); if (bb) toggleBan(bb.dataset.ban, bb.dataset.nom, bb.dataset.on === '1');
     if (e.target.closest('.out')) signOut(auth);
     if (e.target.closest('.whobtn')) { whoOpen = !whoOpen; showLive(); if (whoOpen) loadWho(); }
   });

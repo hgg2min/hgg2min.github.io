@@ -319,3 +319,15 @@ Après chaque réponse, la fiche de l'événement s'affiche en grand, en haut de
 - Hors ligne : tout le cours et les outils sont gardés sur l'appareil après la première visite ; un petit message s'affiche quand la connexion tombe.
 - Rappel quotidien (Tableau de bord → Mon plan → « 🔔 Rappel chaque jour à… ») : notification à l'heure choisie si tu n'as pas encore révisé. Site fermé : seulement avec l'appli installée sur Android/Chrome ; sinon, quand le site est ouvert.
 - Transitions douces entre les pages, impression propre (sans barres ni boutons) sur toutes les pages.
+
+## Accès réservé aux comptes et exclusion
+- Le site s'ouvre sur un écran « Connecte-toi pour réviser » : il faut se connecter avec Google pour y accéder (une seule fois par appareil).
+- **Exclure quelqu'un** (compte administrateur) : menu ☰ → Compte → « 👥 Comptes et exclusions » → bouton **Exclure** à côté du nom. La personne est déconnectée tout de suite et voit « Accès retiré ». **Réintégrer** annule.
+- ⚠ **À faire une fois** pour que l'exclusion fonctionne : copier le contenu du fichier **`firestore.rules`** dans la console Firebase (Firestore Database → Règles → Publier). Tant que ce n'est pas fait, la liste des comptes affiche une erreur et personne n'est bloqué.
+- Limite : le site est hébergé gratuitement sur GitHub Pages, donc ses pages restent techniquement publiques pour quelqu'un qui sait lire le code (et le dépôt GitHub est public). L'écran de connexion et l'exclusion bloquent l'usage normal du site et l'accès aux données (progression, classement), pas une personne déterminée à lire le code source.
+
+## Cartes mentales interactives
+- Une carte par chapitre, construite d'après le plan du cours : chapitre au centre, parties, sous-parties, puis articles (★ = essentiel, point vert = déjà lu).
+- Touche une branche pour la déplier ; glisse pour te déplacer, pince ou molette pour zoomer ; touche un article pour voir son résumé et l'ouvrir.
+- **Me tester** : les articles sont masqués (« ? ») ; touche-les pour vérifier, puis « Je savais » / « À revoir » (→ Mes erreurs).
+- La création libre de cartes mentales et l'onglet « Mes frises » ont été retirés.

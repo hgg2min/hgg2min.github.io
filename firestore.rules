@@ -1,14 +1,19 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    // compte exclu par l'administrateur : plus aucun accès aux données
+    function allowed() { return signedIn() && !exists(/databases/$(database)/documents/bannis/$(request.auth.uid)); }
+
     // chaque utilisateur ne peut lire et modifier que son propre dossier
     match /users/{uid} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+      allow read, write: if allowed() && request.auth.uid == uid;
     }
-    // classement de l'exercice « Placer » : lisible par tous, chacun n'écrit que sa ligne
+    // classement de l'exercice « Placer » : lisible par les comptes, chacun n'écrit que sa ligne
     match /classement/{uid} {
-      allow read: if true;
-      allow write: if request.auth != null && request.auth.uid == uid
+      allow read: if allowed();
+      allow write: if allowed() && request.auth.uid == uid
         && request.resource.data.nom is string && request.resource.data.nom.size() <= 24;
     }
     // présence : un document par navigateur = l'heure du serveur, plus le nom du compte si on est connecté
@@ -18,8 +23,20 @@ service cloud.firestore {
         && request.resource.data.at == request.time
         && (!('uid' in request.resource.data) || (request.auth != null && request.resource.data.uid == request.auth.uid))
         && (!('nom' in request.resource.data) || (request.resource.data.nom is string && request.resource.data.nom.size() <= 40));
-      allow read: if request.auth != null
-        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+      allow read: if isAdmin();
+    }
+    // liste des comptes (nom + dernière visite) : chacun écrit la sienne, seul l'administrateur la lit
+    match /comptes/{uid} {
+      allow create, update: if allowed() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['nom', 'vu'])
+        && request.resource.data.nom is string && request.resource.data.nom.size() <= 60
+        && request.resource.data.vu == request.time;
+      allow read: if isAdmin();
+    }
+    // comptes exclus : seul l'administrateur ajoute ou retire (jamais lui-même) ; chacun peut savoir s'il est exclu
+    match /bannis/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create, update, delete: if isAdmin() && uid != request.auth.uid;
     }
     // administrateurs : créés à la main dans la console Firebase, jamais modifiables depuis le site
     match /admins/{uid} {

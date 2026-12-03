@@ -607,16 +607,13 @@ fs.writeFileSync(path.join(OUT, 'exercices.html'), tpl('exercices.html', {
 // Cartes mentales : recherche dans le lexique de toutes les fiches
 fs.writeFileSync(path.join(OUT, 'carte-mentale.html'), tpl('carte-mentale.html', {
   TITRE: esc(site.titre),
+  // cartes mentales interactives : une carte par chapitre, d'après le plan du cours (parties → sous-parties → articles)
   DATA: JSON.stringify({
-    items: lexique.map((e) => ({ t: e.t, c: e.c, d: e.d, v: e.v, s: e.s ? 1 : 0, o: e.o.map((o) => o.f + '#' + o.a) })),
-    // modèles : une carte par chapitre, construite d'après le plan du cours
-    plans: ordered.map((f) => ({
+    maps: ordered.filter((f) => f.plan.length).map((f) => ({
       file: f.file, t: f.court, n: f.ch,
-      parts: f.plan.map((p) => ({ t: p.t, c: p.c, subs: p.subs.map((s) => {
-        const ids = s.ids.filter((id) => f.entries[id]);
-        const key = ids.filter((id) => f.essIds.has(id));
-        return { t: s.t, ids, keys: (key.length ? key : ids).slice(0, 3).map((id) => ({ a: id, t: f.entries[id].titre, d: f.entries[id].point })) };
-      }) })),
+      parts: f.plan.map((p) => ({ t: p.t, subs: p.subs.map((s) => ({
+        t: s.t, arts: s.ids.filter((id) => f.entries[id]).map((id) => ({ a: id, t: f.entries[id].titre, d: f.entries[id].point, e: f.essIds.has(id) ? 1 : 0 })),
+      })).filter((s) => s.arts.length) })).filter((p) => p.subs.length),
     })),
   }).replace(/</g, '\\u003c'),
 }));

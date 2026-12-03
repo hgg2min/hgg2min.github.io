@@ -250,7 +250,7 @@ html.hgg-zoom.hgg-zt .tray{position:fixed;left:0;right:0;bottom:0;z-index:1001;m
 .hits li:hover{background:var(--bg2)}
 .hint{font-size:12.5px;color:var(--sub);margin:6px 0 0}
 @media(max-width:860px){.maker{grid-template-columns:minmax(0,1fr)}}
-@media print{.lhead,.row,.tabs,.panel,.zb,.hint,.tray,.th-act{display:none!important}.ft{overflow:visible;border:0}.tl{border:0;break-inside:avoid}#p-mine .maker{display:block}@page{size:A4 landscape;margin:10mm}}
+@media print{.lhead,.row,.tabs,.panel,.zb,.hint,.tray,.th-act{display:none!important}.ft{overflow:visible;border:0}.tl{border:0;break-inside:avoid}@page{size:A4 landscape;margin:10mm}}
 </style>
 </head>
 <body>
@@ -263,8 +263,8 @@ html.hgg-zoom.hgg-zt .tray{position:fixed;left:0;right:0;bottom:0;z-index:1001;m
 
 <div class="lhead"><div class="wrap">
   <h1>Frises chronologiques</h1>
-  <p><b>Frises thématiques</b> : les grandes phases d'un sujet, à apprendre puis à reconstituer en glissant les cartes dans les cases. Et <b>Mes frises</b> pour créer les tiennes.</p>
-  <nav class="tabs"><a href="#themes" data-t="themes">Frises thématiques</a><a href="#mes-frises" data-t="mine">Mes frises</a></nav>
+  <p><b>Frises thématiques</b> : les grandes phases d'un sujet, à apprendre puis à reconstituer en glissant les cartes dans les cases.</p>
+  
 </div></div>
 
 <main class="wrap">
@@ -283,27 +283,6 @@ html.hgg-zoom.hgg-zt .tray{position:fixed;left:0;right:0;bottom:0;z-index:1001;m
     <div class="legend th-lg" id="th-lg"></div>
     <div class="row th-act" id="th-act"></div>
     <div class="tray" id="tray" hidden></div>
-    </div>
-  </section>
-  <section class="pane" id="p-mine" hidden>
-    <div class="row"><label for="mysel" hidden>Frise</label><select id="mysel"></select><button class="btn" type="button" id="new">+ Nouvelle frise</button><button class="btn" type="button" id="ren">Renommer</button><button class="btn" type="button" id="del">Supprimer</button><span class="zb"><button type="button" data-z="out" aria-label="Dézoomer">−</button><button type="button" data-z="in" aria-label="Zoomer">+</button><button type="button" data-z="fit" aria-label="Tout voir">⟲</button><button type="button" data-z="print">🖨</button></span></div>
-    <div class="tl" id="tl-mine"></div>
-    <p class="hint">Astuce : clique sur un endroit vide de la frise pour pré-remplir la date.</p>
-    <div class="maker">
-      <div class="panel"><h3>Éléments de la frise</h3><ul class="list" id="list"></ul></div>
-      <div>
-        <div class="panel"><h3>Ajouter</h3>
-          <label for="f-t">Événement ou période</label><input type="text" id="f-t" placeholder="ex. Crise de Suez">
-          <label for="f-d">Date</label><input type="text" id="f-d" placeholder="1956, ou 29/10/1956">
-          <label for="f-e">Fin (seulement pour une période)</label><input type="text" id="f-e" placeholder="ex. 1962">
-          <label>Couleur</label><div class="colors" id="colors"></div>
-          <div class="row" style="margin:12px 0 0"><button class="btn primary" type="button" id="add">Ajouter</button></div>
-        </div>
-        <div class="panel" style="margin-top:12px"><h3>Importer depuis le cours</h3>
-          <input type="text" id="q" placeholder="Chercher : Berlin, décolonisation, 1956…" aria-label="Chercher dans le cours">
-          <ul class="hits" id="hits"></ul>
-        </div>
-      </div>
     </div>
   </section>
 </main>
@@ -429,60 +408,6 @@ html.hgg-zoom.hgg-zt .tray{position:fixed;left:0;right:0;bottom:0;z-index:1001;m
   const COLS = DATA.fiches.map((f, i) => PALETTE[i % PALETTE.length]);
   const colOf = (file) => COLS[DATA.fiches.findIndex((f) => f.file === file)] || '#1C5FA8';
   const courseItems = DATA.items.map((x) => ({ ...x, v: dec(x.y, x.m, x.d), v2: x.y2 ? dec(x.y2) + 0.5 : 0, href: x.a ? `cours/${encodeURIComponent(x.f)}#${encodeURIComponent(x.a)}` : '', c: colOf(x.f) }));
-
-  // ---------- mes frises (créateur) ----------
-  let mine = load('hgg-frises', null);
-  if (!mine || !mine.length) mine = [{ id: 'f' + Date.now(), titre: 'Ma première frise', items: [] }];
-  let cur = mine[0].id, color = PALETTE[1];
-  const mysel = document.getElementById('mysel');
-  const curF = () => mine.find((f) => f.id === cur) || mine[0];
-  const persist = () => save('hgg-frises', mine);
-  const TM = Timeline(document.getElementById('tl-mine'), { onClick: (v) => { const y = Math.round(v); document.getElementById('f-d').value = y; document.getElementById('f-t').focus(); } });
-  wireZoom('p-mine', TM);
-  document.getElementById('colors').innerHTML = PALETTE.map((c) => `<button type="button" data-c="${c}" style="background:${c}" aria-label="Couleur ${c}" aria-pressed="${c === color}"></button>`).join('');
-  document.getElementById('colors').addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (!b) return; color = b.dataset.c; document.querySelectorAll('#colors button').forEach((x) => x.setAttribute('aria-pressed', x === b)); });
-  // date : « 1956 », « 10/1956 », « 29/10/1956 » ou « 1956-10-29 »
-  function parseDate(s) {
-    s = s.trim(); let m;
-    if ((m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{3,4})$/))) return { y: +m[3], m: +m[2], d: +m[1] };
-    if ((m = s.match(/^(\d{1,2})\/(\d{3,4})$/))) return { y: +m[2], m: +m[1] };
-    if ((m = s.match(/^(\d{3,4})-(\d{1,2})-(\d{1,2})$/))) return { y: +m[1], m: +m[2], d: +m[3] };
-    if ((m = s.match(/^-?\d{1,4}$/))) return { y: +s };
-    return null;
-  }
-  function drawMine() {
-    mysel.innerHTML = mine.map((f) => `<option value="${f.id}"${f.id === cur ? ' selected' : ''}>${esc(f.titre)}</option>`).join('');
-    const F = curF();
-    TM.set(F.items.map((x) => ({ ...x, v: dec(x.y, x.m, x.d), v2: x.y2 ? dec(x.y2) + 0.5 : 0 })));
-    document.getElementById('list').innerHTML = F.items.length ? [...F.items].sort((a, b) => dec(a.y, a.m, a.d) - dec(b.y, b.m, b.d)).map((x) => `<li><i style="background:${x.c}"></i><span><b>${esc(dlabel(x))}</b> · ${esc(x.t)}</span><button type="button" data-del="${x.id}" aria-label="Supprimer">✕</button></li>`).join('') : '<li>Aucun élément : ajoute un événement ou importe-le depuis le cours.</li>';
-  }
-  document.getElementById('add').addEventListener('click', () => {
-    const t = document.getElementById('f-t').value.trim(), d = parseDate(document.getElementById('f-d').value), e = document.getElementById('f-e').value.trim();
-    if (!t || !d) { alert('Indique un nom et une date (ex. 1956 ou 29/10/1956).'); return; }
-    const end = e ? parseDate(e) : null;
-    curF().items.push({ id: 'i' + Date.now(), t, ...d, y2: end ? end.y : 0, c: color });
-    persist(); drawMine();
-    document.getElementById('f-t').value = document.getElementById('f-d').value = document.getElementById('f-e').value = '';
-  });
-  document.getElementById('list').addEventListener('click', (e) => { const b = e.target.closest('[data-del]'); if (!b) return; const F = curF(); F.items = F.items.filter((x) => x.id !== b.dataset.del); persist(); drawMine(); });
-  mysel.addEventListener('change', () => { cur = mysel.value; drawMine(); });
-  document.getElementById('new').addEventListener('click', () => { const t = prompt('Nom de la nouvelle frise :', 'Frise ' + (mine.length + 1)); if (!t) return; const f = { id: 'f' + Date.now(), titre: t.slice(0, 60), items: [] }; mine.push(f); cur = f.id; persist(); drawMine(); });
-  document.getElementById('ren').addEventListener('click', () => { const F = curF(); const t = prompt('Nouveau nom :', F.titre); if (!t) return; F.titre = t.slice(0, 60); persist(); drawMine(); });
-  document.getElementById('del').addEventListener('click', () => { if (mine.length < 2) { curF().items = []; } else if (confirm('Supprimer cette frise ?')) { mine = mine.filter((f) => f.id !== cur); cur = mine[0].id; } persist(); drawMine(); });
-  // import depuis le cours
-  const q = document.getElementById('q'), hits = document.getElementById('hits');
-  q.addEventListener('input', () => {
-    const w = norm(q.value.trim()); if (w.length < 2) { hits.innerHTML = ''; return; }
-    const res = courseItems.filter((x) => norm(x.t + ' ' + x.y).includes(w)).slice(0, 30);
-    hits.innerHTML = res.map((x) => `<li data-i="${courseItems.indexOf(x)}"><b>${esc(dlabel(x))}</b> · ${esc(x.t)} <small style="color:var(--sub)">(${fiche[x.f].n})</small></li>`).join('') || '<li>Rien trouvé.</li>';
-  });
-  hits.addEventListener('click', (e) => {
-    const li = e.target.closest('[data-i]'); if (!li) return; const x = courseItems[+li.dataset.i];
-    curF().items.push({ id: 'i' + Date.now(), t: x.t, y: x.y, m: x.m || 0, d: x.d || 0, y2: x.y2 || 0, c: color });
-    persist(); drawMine(); li.style.opacity = '.4';
-  });
-  addEventListener('hgg-sync', () => { const m = load('hgg-frises', null); if (m && m.length) { mine = m; if (!mine.some((f) => f.id === cur)) cur = mine[0].id; drawMine(); } });
-
 
   // ---------- frises thématiques : bandeau en flèche, phases colorées ou hachurées, événements dans des cases ----------
   // Apprendre : tout est affiché. S'entraîner : les cases sont vides, on y glisse les cartes (souris, doigt ou clic puis clic).
@@ -948,11 +873,8 @@ html.hgg-zoom.hgg-zt .tray{position:fixed;left:0;right:0;bottom:0;z-index:1001;m
 
   // ---------- onglets ----------
   function route() {
-    const t = location.hash === '#mes-frises' ? 'mine' : 'themes';
-    document.querySelectorAll('.tabs a').forEach((a) => a.setAttribute('aria-current', a.dataset.t === t));
-    document.getElementById('p-mine').hidden = t !== 'mine'; document.getElementById('p-themes').hidden = t !== 'themes';
-    if (t !== 'themes' && thMode !== 'learn') setThMode('learn');
-    window.HGG_SUB = null; dispatchEvent(new Event('hgg-sub')); if (t === 'mine') drawMine(); else if (P.classList.contains('picking')) grShow(); else drawTheme();
+    document.getElementById('p-themes').hidden = false;
+    window.HGG_SUB = null; dispatchEvent(new Event('hgg-sub')); if (P.classList.contains('picking')) grShow(); else drawTheme();
   }
   addEventListener('hashchange', route);
   route();

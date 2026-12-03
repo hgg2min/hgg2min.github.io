@@ -78,6 +78,8 @@
     '.hgg-back:hover,.hgg-back:focus-visible{opacity:1;transform:translateX(-2px)}' +
     '.hgg-back svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}' +
     '[data-theme=dark] .hgg-back{background:#EDEBE6;color:#141413}' +
+    // téléphone dans le navigateur : il a déjà son bouton retour (on la garde dans l'appli installée, qui n'en a pas)
+    '@media(max-width:760px) and (display-mode:browser){.hgg-back{display:none!important}}' +
     '@media(min-width:1100px){.hgg-back{position:fixed;left:max(14px,env(safe-area-inset-left,0px));top:64px;margin:0;width:38px;height:38px}}' +
     '.hgg-back.in-slot{position:static!important;margin:0!important;width:34px!important;height:34px!important}' +
     '@media print{.hgg-back{display:none!important}}' +
@@ -521,4 +523,47 @@
   }
   window.addEventListener('offline', function () { netToast(false); });
   window.addEventListener('online', function () { netToast(true); });
+})();
+
+// ---------- accès réservé aux comptes : écran de connexion tant qu'on n'est pas connecté ----------
+// (la connexion elle-même et la vérification « exclu ou pas » sont faites par sync.js)
+(function () {
+  var root = document.documentElement, box = null, known = false;
+  try { known = localStorage.getItem('hgg-auth') === '1'; } catch (e) {}
+  if (!known) root.classList.add('hgg-gate');
+  var css = document.createElement('style');
+  css.textContent =
+    'html.hgg-gate body>*:not(.hgg-gatebox){visibility:hidden!important}html.hgg-gate body{overflow:hidden}' +
+    '.hgg-gatebox{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:20px;background:var(--bg,#F7F5F0)}' +
+    '.hgg-gatebox .gc{width:min(420px,100%);padding:30px 26px 24px;border-radius:22px;background:var(--card,#fff);border:1px solid var(--line,#E4E0D8);box-shadow:0 30px 70px -30px rgba(0,0,0,.35);text-align:center}' +
+    '.hgg-gatebox img{width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 14px}' +
+    '.hgg-gatebox h1{margin:0 0 8px;font:700 24px/1.2 "Source Serif 4",Georgia,serif;color:var(--ink,#1C1C1A)}' +
+    '.hgg-gatebox p{margin:0 0 18px;font:400 15px/1.5 Inter,system-ui,sans-serif;color:var(--sub,#5B564C)}' +
+    '.hgg-gatebox .gb{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font:600 15.5px Inter,system-ui,sans-serif;padding:13px;border-radius:12px;border:0;cursor:pointer;color:#fff;background:linear-gradient(100deg,#0b0b0a,#1C1C1A 55%,#4a4a46)}' +
+    '.hgg-gatebox .gb:disabled{opacity:.6;cursor:default}' +
+    '.hgg-gatebox .gb svg{width:18px;height:18px;background:#fff;border-radius:50%;padding:2px}' +
+    '.hgg-gatebox small{display:block;margin-top:14px;font:400 12.5px/1.45 Inter,system-ui,sans-serif;color:var(--sub,#6B6456)}' +
+    '.hgg-gatebox .ge{color:#C62828;font-weight:600}' +
+    '[data-theme=dark] .hgg-gatebox .gb{background:linear-gradient(100deg,#fff,#EDEBE6 55%,#bdbab3);color:#141413}';
+  document.head.appendChild(css);
+  var G = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.8 6.1C12.3 13.6 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.4 0-11.7-4.1-13.6-9.8l-7.8 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
+  function draw(msg) {
+    if (!document.body) { document.addEventListener('DOMContentLoaded', function () { draw(msg); }); return; }
+    if (!box) { box = document.createElement('div'); box.className = 'hgg-gatebox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Connexion'); document.body.appendChild(box); }
+    var banned = msg === 'banni';
+    box.innerHTML = '<div class="gc"><img src="' + (window.HGG_BASE || '') + 'assets/icone-192.png" alt=""><h1>' + (banned ? 'Accès retiré' : 'Connecte-toi pour réviser') + '</h1>' +
+      '<p>' + (banned ? 'L\'administrateur du site a retiré l\'accès à ce compte.' : 'Le site est réservé aux élèves inscrits. Connecte-toi avec ton compte Google : ta progression te suivra aussi sur tous tes appareils.') + '</p>' +
+      '<button type="button" class="gb">' + G + (banned ? 'Utiliser un autre compte' : 'Se connecter avec Google') + '</button>' +
+      '<small class="gm">' + (msg && !banned ? '<span class="ge">' + msg + '</span>' : 'Ton nom est visible seulement par l\'administrateur du site.') + '</small></div>';
+    box.querySelector('.gb').addEventListener('click', function () {
+      if (!window.HGG_CLOUD || !window.HGG_CLOUD.login) { box.querySelector('.gm').innerHTML = '<span class="ge">Connexion impossible pour le moment : vérifie ta connexion internet puis recharge la page.</span>'; return; }
+      this.disabled = true; var b = this;
+      window.HGG_CLOUD.login().then(function () { b.disabled = false; }, function () { b.disabled = false; });
+    });
+  }
+  window.HGG_GATE = {
+    open: function () { try { localStorage.setItem('hgg-auth', '1'); } catch (e) {} root.classList.remove('hgg-gate'); if (box) { box.remove(); box = null; } },
+    close: function (msg) { try { localStorage.removeItem('hgg-auth'); } catch (e) {} root.classList.add('hgg-gate'); draw(msg); },
+  };
+  if (!known) draw();
 })();
