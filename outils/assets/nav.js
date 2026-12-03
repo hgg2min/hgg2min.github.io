@@ -198,6 +198,55 @@
     if (h === 'exercices.html' && location.hash === '#defi') c = '#8B4A1C';
     if (c) document.documentElement.style.setProperty('--tool', c);
   })();
+  // ---------- « Mes erreurs » : un carnet commun à tous les exercices ----------
+  // chaque erreur : { q: question, r: bonne réponse, src: exercice, u: lien vers l'article, t: date, due: à revoir à partir de, n: nb d'erreurs }
+  (function () {
+    var K = 'hgg-erreurs';
+    var rd = function () { try { return JSON.parse(localStorage.getItem(K)) || {}; } catch (e) { return {}; } };
+    var wr = function (o) { try { localStorage.setItem(K, JSON.stringify(o)); } catch (e) {} };
+    var tomorrow = function () { var d = new Date(); d.setDate(d.getDate() + 1); d.setHours(4, 0, 0, 0); return d.getTime(); };
+    window.HGG_ERR = {
+      all: rd,
+      add: function (e) { if (!e || !e.id) return; var o = rd(), old = o[e.id]; o[e.id] = { q: e.q, r: e.r, src: e.src, u: e.u || '', t: Date.now(), due: tomorrow(), n: (old ? old.n : 0) + 1 }; wr(o); },
+      ok: function (id) { var o = rd(); if (o[id]) { delete o[id]; wr(o); } },
+      again: function (id) { var o = rd(); if (o[id]) { o[id].due = tomorrow(); o[id].n++; wr(o); } },
+      due: function () { var o = rd(), now = Date.now(); return Object.keys(o).filter(function (k) { return o[k].due <= now; }).map(function (k) { var x = o[k]; x.id = k; return x; }); },
+    };
+  })();
+  // ---------- « Reprendre où j'en étais » : la dernière page ouverte (et, dans une fiche, le dernier article lu) ----------
+  (function () {
+    var K = 'hgg-last', here = window.HGG_HERE || '';
+    if (!here || here === 'index.html' || here === 'verification.html') return;
+    var save = function (hash) {
+      try {
+        var L = JSON.parse(localStorage.getItem(K)) || [];
+        var h1 = document.querySelector('.lhead h1, h0, .masthead h1, h1');
+        var title = (h1 ? h1.textContent : document.title).trim().replace(/\s+/g, ' ').slice(0, 90);
+        var sub = window.HGG_SUB && window.HGG_SUB.t ? window.HGG_SUB.t : '';
+        var u = here.split('#')[0] + (hash || (here.indexOf('#') > 0 ? '#' + here.split('#')[1] : location.hash) || '');
+        var sec = '';
+        if (hash) { var el = document.getElementById(hash.slice(1)), tt = el && el.querySelector('.term, h2, h3'); sec = tt ? tt.textContent.trim().slice(0, 70) : ''; }
+        L = L.filter(function (x) { return x.u.split('#')[0] !== u.split('#')[0]; });
+        L.unshift({ u: u, t: title, s: sec || sub, at: Date.now() });
+        localStorage.setItem(K, JSON.stringify(L.slice(0, 4)));
+      } catch (e) {}
+    };
+    document.addEventListener('DOMContentLoaded', function () {
+      save();
+      if (here.indexOf('cours/') === 0) {   // fiche : on retient l'article en haut de l'écran
+        var tm = 0;
+        addEventListener('scroll', function () {
+          clearTimeout(tm);
+          tm = setTimeout(function () {
+            var best = null;
+            document.querySelectorAll('.entry[id]').forEach(function (e) { var r = e.getBoundingClientRect(); if (r.top < innerHeight * 0.35) best = e; });
+            if (best) save('#' + best.id);
+          }, 400);
+        }, { passive: true });
+      }
+      window.addEventListener('hgg-sub', function () { save(); });
+    });
+  })();
   window.HGG_REVEAL = function (el) {
     if (!el || calm()) return;
     el.classList.remove('hgg-stamp'); void el.offsetWidth; el.classList.add('hgg-stamp');

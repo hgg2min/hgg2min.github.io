@@ -37,6 +37,8 @@ html.hgg-exo .flash .q{font-size:clamp(23px,2.6vw,30px)}
 .ans button small{display:block;font-weight:500;font-size:12px;color:var(--sub);margin-bottom:2px}
 kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacity:.55}
 .show kbd{display:inline;margin:0 0 0 8px}
+.ans.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.deck.err .esub{margin:6px 0 0;font-size:13px;color:var(--sub);text-align:left}
 .ans .again{border-color:#B3372C}.ans .hard{border-color:#C2410C}.ans .good{border-color:#1E7A4C}.ans .easy{border-color:#1C5FA8}
 .ans button:hover,.show:hover{background:var(--bg2)}
 .show{width:100%;margin-top:14px;background:var(--hgg-grad-ink);color:var(--bg);border-color:transparent}
@@ -242,7 +244,9 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
     if (window.HGG_EXO) HGG_EXO.off();
     window.HGG_SUB = null; dispatchEvent(new Event('hgg-sub'));
     const rows = [{ f: null, t: 'Toutes les fiches', c: '#1C1C1A' }].concat(DATA.fiches.map((f) => ({ f: f.file, t: `${f.n}. ${f.t}`, c: COLORS[(f.m - 1) % 4] })));
-    pane.innerHTML = '<div class="decks">' + rows.map((d) => {
+    const errs = window.HGG_ERR ? HGG_ERR.due() : [], errAll = window.HGG_ERR ? Object.keys(HGG_ERR.all()).length : 0;
+    const errDeck = errAll ? `<button class="deck err" type="button" data-err style="--c:#B3372C"><h3>⚠ Mes erreurs</h3><div class="cnt"><span class="l">${errs.length}<small>à revoir aujourd'hui</small></span><span>${errAll}<small>au total</small></span></div><p class="esub">Tes erreurs du défi, des flashcards et de Placer, à revoir en priorité le lendemain.</p></button>` : '';
+    pane.innerHTML = '<div class="decks">' + errDeck + rows.map((d) => {
       const q = queue(d.f);
       const total = allCards().filter((c) => !d.f || c.f === d.f).length;
       return `<button class="deck" type="button" data-f="${d.f || ''}" style="--c:${d.c}"><h3>${esc(d.t)}</h3><div class="cnt">` +
@@ -269,8 +273,40 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
       `<p class="src">${f.n}. ${esc(f.t)} · <a href="cours/${encodeURIComponent(card.f)}#${encodeURIComponent(card.a)}">voir la carte</a></p></div></div>` +
       '<div id="act"><button class="show" type="button" data-show>Afficher la réponse <kbd>espace</kbd></button></div><p class="keys">Clavier : espace pour retourner la carte ; ← Q à revoir · ↓ S difficile · ↑ Z correct · → D facile</p><p class="swhint">Touche la carte pour la retourner, puis swipe : → facile · ↑ correct · ↓ difficile · ← à revoir</p></div>';
   }
+  // ---------- « Mes erreurs » : on revoit ce qu'on a raté, « Je savais » le retire du carnet ----------
+  function studyErr() {
+    const list = HGG_ERR.due();
+    card = list.length ? Object.assign({ err: true }, list[Math.floor(Math.random() * list.length)]) : null;
+    shown = false;
+    window.HGG_SUB = { t: 'Mes erreurs', back: () => { card = null; decks(); } }; dispatchEvent(new Event('hgg-sub'));
+    if (window.HGG_EXO) HGG_EXO.on(() => { card = null; decks(); });
+    const head = `<div class="sbar"><button class="btn" type="button" data-back>← Paquets</button><div class="cnt"><span class="l">${list.length}</span></div></div>`;
+    if (!card) {
+      const all = Object.keys(HGG_ERR.all()).length;
+      pane.innerHTML = '<div class="study">' + head + `<div class="flash done"><h2>Carnet d'erreurs à jour</h2><p>${all ? `${all} erreur(s) reviendront demain : c'est le bon moment pour les revoir.` : 'Plus aucune erreur à revoir. Bravo !'}</p></div></div>`;
+      return;
+    }
+    shownAt = Date.now();
+    pane.innerHTML = '<div class="study">' + head +
+      `<div class="stage"><div class="swl" aria-hidden="true"><span class="r">Je savais<small>retirée du carnet</small></span><span class="l">Encore<small>demain</small></span></div><div class="flash"><span class="ty" style="background:#B3372C">${esc(card.src || 'Erreur')}${card.n > 1 ? ` · ratée ${card.n} fois` : ''}</span><p class="q">${esc(card.q)}</p><div id="back"></div>` +
+      (card.u ? `<p class="src"><a href="${esc(card.u)}">revoir l'article du cours</a></p>` : '') + '</div></div>' +
+      '<div id="act"><button class="show" type="button" data-show>Afficher la réponse <kbd>espace</kbd></button></div><p class="keys">Clavier : espace pour retourner ; ← Q encore · → D je savais</p></div>';
+  }
+  function errAnswer(ok) {
+    if (!card || !card.err || !shown) return;
+    if (ok) HGG_ERR.ok(card.id); else HGG_ERR.again(card.id);
+    if (navigator.vibrate) try { navigator.vibrate(ok ? 12 : [8, 40, 8]); } catch (e) {}
+    studyErr();
+  }
   function reveal() {
     if (!card || shown) return;
+    if (card.err) {
+      shown = true;
+      document.getElementById('back').innerHTML = `<p class="r">${esc(card.r)}</p>`;
+      pane.querySelector('.flash').classList.add('sw-on');
+      document.getElementById('act').innerHTML = '<div class="ans two"><button class="again" type="button" data-e="again"><small>revient demain</small>Encore<kbd>← Q</kbd></button><button class="good" type="button" data-e="ok"><small>retirée du carnet</small>Je savais<kbd>→ D</kbd></button></div>';
+      return;
+    }
     shown = true;
     const now = Date.now(), s = st(card.id);
     document.getElementById('back').innerHTML = `<p class="r">${esc(card.r)}</p>`;
@@ -295,6 +331,8 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
   }
   function answer(b) {
     if (!card || !shown) return;
+    if (card.err) { errAnswer(b >= 3); return; }
+    if (window.HGG_ERR) { if (b === 1) HGG_ERR.add({ id: 'c:' + card.id, q: card.q, r: card.r, src: 'Flashcards', u: `cours/${card.f}#${card.a}` }); else if (b >= 3) HGG_ERR.ok('c:' + card.id); }
     const s = st(card.id);
     logReview(card, s, b);
     if (s.s === 'new') SRS._new = { day: today(), count: newDone() + 1 };
@@ -307,6 +345,8 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
   }
   pane.addEventListener('click', (e) => {
     const d = e.target.closest('.deck');
+    if (e.target.closest('[data-err]')) { if (window.HGG_GO) HGG_GO(); studyErr(); if (window.HGG_REVEAL) HGG_REVEAL(pane.querySelector('.flash')); return; }
+    if (e.target.closest('[data-e]')) { errAnswer(e.target.closest('[data-e]').dataset.e === 'ok'); return; }
     if (d) { deck = d.dataset.f || null; if (window.HGG_GO) HGG_GO(); study(); if (window.HGG_REVEAL) HGG_REVEAL(pane.querySelector('.flash')); return; }
     if (e.target.closest('[data-back]')) { card = null; decks(); return; }
     if (e.target.closest('[data-show]')) { reveal(); return; }
@@ -494,7 +534,7 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
     document.querySelectorAll('.tabs a').forEach((a) => a.setAttribute('aria-current', a.dataset.t === t));
     pane.hidden = t !== 'cards'; sp.hidden = t !== 'stats';
     card = null;
-    if (t === 'stats') { window.HGG_SUB = { t: 'Statistiques', back: () => { location.hash = ''; } }; dispatchEvent(new Event('hgg-sub')); stats(); } else decks();
+    if (t === 'stats') { window.HGG_SUB = { t: 'Statistiques', back: () => { location.hash = ''; } }; dispatchEvent(new Event('hgg-sub')); stats(); } else if (location.hash === '#erreurs' && window.HGG_ERR) studyErr(); else decks();
   }
   window.addEventListener('hashchange', route);
   // progression reçue d'un autre appareil : on recharge, sauf au milieu d'une carte

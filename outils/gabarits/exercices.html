@@ -472,7 +472,7 @@ textarea:focus{outline:none;border-color:var(--ink)}
     if (!b || b.disabled) return;
     const { c, opts } = Q[idx];
     pane.querySelectorAll('.opt').forEach((o) => { o.disabled = true; if (opts[+o.dataset.i] === c.r) o.classList.add('ok'); });
-    if (opts[+b.dataset.i] === c.r) score++; else b.classList.add('ko');
+    if (opts[+b.dataset.i] === c.r) score++; else { b.classList.add('ko'); if (window.HGG_ERR) HGG_ERR.add({ id: 'c:' + c.id, q: c.q, r: c.r, src: 'Défi du jour', u: `cours/${c.f}#${c.a}` }); }
     setTimeout(() => { idx++; show(); }, 1100);
   });
 

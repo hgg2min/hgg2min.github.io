@@ -271,6 +271,11 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
       if (G.P.length === 1) {
         const q0 = G.Q[G.i], r0 = res.per[0];
         const grade = opts.kind === 'frise' ? (r0.err !== 0 ? 0 : !q0.m || r0.why.includes('mois') ? 2 : 1) : (r0.pts >= 10 ? 2 : r0.pts >= 8 ? 1 : 0);
+        if (window.HGG_ERR && opts.kind === 'frise') {
+          const id = 'p:' + q0.t;
+          if (r0.err !== 0) HGG_ERR.add({ id, q: `Quelle date ? ${q0.t}`, r: [q0.d, q0.m ? MOIS[q0.m - 1] : '', q0.y].filter(Boolean).join(' '), src: 'Placer', u: q0.art ? `cours/${q0.art.f}#${q0.art.a}` : '' });
+          else HGG_ERR.ok(id);
+        }
         const msg = schedule(q0, grade);
         if (msg) pane.querySelector('#res').insertAdjacentHTML('beforeend', `<br><small class="lvl">${msg}</small>`);
       }
