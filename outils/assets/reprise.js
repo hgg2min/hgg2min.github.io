@@ -266,6 +266,7 @@ details.rp-more > .rp-in{padding:0 16px 14px}
     if (e.k === 'year') { const o = !String(it.ans).includes(e.y) && yearOf(e.y, it.f, it.a); return `Mauvaise date : ${plural(n, 'an')} trop ${e.d < 0 ? 'tôt' : 'tard'}${o ? `. <span class="d">${e.y}</span>, c'est plutôt « ${esc(o.t)} » (chapitre ${esc(o.n)})` : ''}.`; }
     if (e.k === 'day') return `Bonne année, mais ${plural(n, 'jour')} trop ${e.d < 0 ? 'tôt' : 'tard'}.`;
     if (e.k === 'num') return `Ordre de grandeur trop ${e.up ? 'élevé' : 'bas'}.`;
+    if (e.k === 'pw') return `Tu as choisi « ${esc(it.pick)} »${e.t ? ` : ${esc(e.t)}` : ''}.`;
     if (e.k === 'cit') return `Citation déformée : quelques mots ont été changés.`;
     if (e.k === 'qc') return `Dans ta réponse à cette question de cours, il manquait : <b>${esc(it.ans)}</b>. Déplie le texte ci-dessous pour relire l'article.`;
     if (e.k === 'ecrit') return `À l'écrit, il fallait retrouver l'élément clé : <b>${esc(it.ans)}</b>. Déplie le texte ci-dessous pour l'accrocher à un repère du cours.`;

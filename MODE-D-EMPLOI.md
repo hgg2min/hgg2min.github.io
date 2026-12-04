@@ -111,8 +111,10 @@ Page **Quiz** (Outils de révision → Chaque jour) :
 - Les sortes de questions :
   - **« Qu'est-ce que… ? »** (Définition) : « Qu'est-ce qu'un régime de parti unique ? », « Qu'est-ce que le soft power ? »… Les mauvaises réponses sont les définitions de notions voisines (un régime militaire, une démocratie libérale…), donc il faut vraiment connaître la notion ;
   - **flashcards par cœur** et **citations** (qui a dit… ?) ;
-  - **vrai ou faux** sur une idée du cours, seulement pour les articles qui n'ont pas encore de question.
-- Il n'y a plus de textes à trous (« complète la phrase »), ni de questions « de quel article vient cette idée ? », ni deux questions sur la même chose.
+  - **de vraies questions rédigées** (« Quels pays entrent dans l'OTAN en 1999 ? », « Qui commande le Viet Minh à Diên Biên Phu ? »…) : 288 questions, au moins une par article du cours, chacune avec trois pièges écrits à la main et, sous chaque piège, pourquoi il est faux (« la Norvège est membre fondateur (1949) »). Elles sont rangées dans `quiz-questions.json` (on peut en ajouter : une ligne par question).
+- Il n'y a plus de « vrai ou faux » où l'on remplace juste un nom par un autre (Philippines à la place d'Israël) : ils n'apprenaient rien.
+- **Le sujet de la question est écrit en gros** au-dessus de la question (« Sur : Élargissement de l'OTAN »), avec un trait de la couleur du niveau. Quand le titre de l'article donnerait la réponse, c'est le chapitre qui s'affiche.
+- Il n'y a pas non plus de textes à trous (« complète la phrase »), ni de questions « de quel article vient cette idée ? », ni deux questions sur la même chose.
 - Les propositions sont alignées les unes sous les autres.
 - Les questions d'un quiz sont toujours les mêmes : on peut le refaire pour battre son record.
 - Inspiré des quiz de NotebookLM :

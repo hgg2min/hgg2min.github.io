@@ -1,0 +1,5487 @@
+{
+ "_aide": "Questions à choix multiples du quiz, rédigées article par article (elles remplacent les « vrai ou faux »). a = article (id après # dans la fiche), q = la question, r = la bonne réponse, p = trois pièges [proposition, pourquoi c'est faux].",
+ "M1-T1-C1-geopolitique.html": [
+  {
+   "a": "ecole-vidalienne",
+   "q": "Quel géographe fonde l'école française de géographie et les Annales de géographie ?",
+   "r": "Paul Vidal de la Blache",
+   "p": [
+    [
+     "Friedrich Ratzel",
+     "le père de l'anthropogéographie allemande"
+    ],
+    [
+     "Élisée Reclus",
+     "l'auteur de « l'histoire dans l'espace »"
+    ],
+    [
+     "Jacques Ancel",
+     "celui de la frontière « isobare politique »"
+    ]
+   ]
+  },
+  {
+   "a": "ecole-vidalienne",
+   "q": "Quel ouvrage patriotique Vidal de la Blache consacre-t-il à l'Alsace-Lorraine en 1917 ?",
+   "r": "La France de l'Est",
+   "p": [
+    [
+     "Tableau de la géographie de la France",
+     "son grand tableau régional de 1903"
+    ],
+    [
+     "Géographie des frontières",
+     "c'est Jacques Ancel (1938)"
+    ],
+    [
+     "La Fin des territoires",
+     "c'est Bertrand Badie (1995)"
+    ]
+   ]
+  },
+  {
+   "a": "possibilisme",
+   "q": "Que soutient le possibilisme de Vidal de la Blache ?",
+   "r": "Le milieu offre des possibilités et des limites, mais l'homme choisit ce qu'il en fait",
+   "p": [
+    [
+     "Le milieu naturel fixe presque mécaniquement le destin des peuples",
+     "c'est le déterminisme, que Vidal combat"
+    ],
+    [
+     "Chaque peuple a besoin d'un espace proportionnel à sa vitalité",
+     "c'est l'espace vital de Ratzel"
+    ],
+    [
+     "La maîtrise des mers fait la puissance d'un État",
+     "c'est le sea power de Mahan"
+    ]
+   ]
+  },
+  {
+   "a": "frontiere-isobare-politique",
+   "q": "Pour Jacques Ancel (1938), qu'est-ce qu'une frontière ?",
+   "r": "Une « isobare politique » : l'équilibre, provisoire, entre deux pressions",
+   "p": [
+    [
+     "Une frontière naturelle fixée par le relief",
+     "Ancel nie justement les « bonnes » frontières naturelles"
+    ],
+    [
+     "Une structure spatiale à fonction de discontinuité géopolitique",
+     "c'est la définition de Michel Foucher (1988)"
+    ],
+    [
+     "La peau d'un organisme vivant qui doit croître",
+     "c'est la vision de Ratzel"
+    ]
+   ]
+  },
+  {
+   "a": "societes-civiles",
+   "q": "Quel auteur de La Fin des territoires (1995) insiste sur le poids des sociétés civiles ?",
+   "r": "Bertrand Badie",
+   "p": [
+    [
+     "Jean Gottmann",
+     "la géopolitique réticulaire, la mégalopole"
+    ],
+    [
+     "Yves Lacoste",
+     "Hérodote et La géographie, ça sert d'abord à faire la guerre"
+    ],
+    [
+     "Michel Foucher",
+     "Fronts et frontières (1988)"
+    ]
+   ]
+  },
+  {
+   "a": "realisme-classique",
+   "q": "Dans Politics Among Nations (1948), que dit Hans Morgenthau ?",
+   "r": "La politique internationale est une lutte pour la puissance",
+   "p": [
+    [
+     "L'anarchie est ce que les États en font",
+     "c'est Alexander Wendt, constructiviste"
+    ],
+    [
+     "Le commerce et les institutions rendent la guerre de plus en plus coûteuse",
+     "c'est l'interdépendance complexe de Keohane et Nye"
+    ],
+    [
+     "Les conflits deviennent civilisationnels",
+     "c'est Huntington"
+    ]
+   ]
+  },
+  {
+   "a": "paix-et-guerre-entre-les-nations",
+   "q": "Selon Raymond Aron (1962), les relations entre États se déroulent…",
+   "r": "« à l'ombre de la guerre »",
+   "p": [
+    [
+     "« dans une toile d'araignée »",
+     "c'est John Burton (World Society)"
+    ],
+    [
+     "« comme des boules de billard »",
+     "l'image du réalisme que Burton critique"
+    ],
+    [
+     "« à la fin de l'histoire »",
+     "c'est Fukuyama"
+    ]
+   ]
+  },
+  {
+   "a": "paix-et-guerre-entre-les-nations",
+   "q": "Quel ouvrage de Raymond Aron (1962) défend un réalisme nuancé ?",
+   "r": "Paix et guerre entre les nations",
+   "p": [
+    [
+     "Politics Among Nations",
+     "Morgenthau, 1948"
+    ],
+    [
+     "The Anarchical Society",
+     "Hedley Bull, 1977"
+    ],
+    [
+     "Power and Interdependence",
+     "Keohane et Nye, 1977"
+    ]
+   ]
+  },
+  {
+   "a": "demarche-geopolitique",
+   "q": "Que fait d'abord une démarche géopolitique ?",
+   "r": "Identifier les acteurs, leurs rivalités, leurs représentations et leurs stratégies sur un territoire",
+   "p": [
+    [
+     "Mesurer la superficie et le relief d'un État",
+     "c'est le déterminisme géographique"
+    ],
+    [
+     "Classer les États selon leur civilisation",
+     "c'est l'approche de Huntington"
+    ],
+    [
+     "Étudier un seul conflit à l'échelle mondiale",
+     "il faut au contraire croiser les échelles"
+    ]
+   ]
+  },
+  {
+   "a": "critical-geopolitics",
+   "q": "Quels auteurs fondent la Critical Geopolitics ?",
+   "r": "Gearóid Ó Tuathail et John Agnew",
+   "p": [
+    [
+     "Robert Keohane et Joseph Nye",
+     "l'interdépendance complexe"
+    ],
+    [
+     "Pierre Renouvin et Jean-Baptiste Duroselle",
+     "l'histoire des relations internationales"
+    ],
+    [
+     "Hans Morgenthau et Raymond Aron",
+     "les réalistes"
+    ]
+   ]
+  },
+  {
+   "a": "critical-geopolitics",
+   "q": "Pour la Critical Geopolitics, que sont les films, les médias et les romans ?",
+   "r": "La géopolitique populaire",
+   "p": [
+    [
+     "La géopolitique formelle",
+     "celle des universitaires et des think tanks (IFRI, IRIS)"
+    ],
+    [
+     "La géopolitique pratique",
+     "celle des décideurs"
+    ],
+    [
+     "La géopolitique réticulaire",
+     "Jean Gottmann : réseaux et flux"
+    ]
+   ]
+  },
+  {
+   "a": "holodomor",
+   "q": "Qu'est-ce que l'Holodomor (1932-1933) ?",
+   "r": "Une famine provoquée en Ukraine par la collectivisation forcée de Staline",
+   "p": [
+    [
+     "La déportation des Tatars de Crimée",
+     "elle a lieu en 1944"
+    ],
+    [
+     "La Grande Terreur stalinienne",
+     "les purges de 1936-1938"
+    ],
+    [
+     "Une guerre entre la Pologne et l'Ukraine",
+     "rien à voir : c'est une famine"
+    ]
+   ]
+  },
+  {
+   "a": "holodomor",
+   "q": "Quel dirigeant soviétique est responsable de l'Holodomor ?",
+   "r": "Staline",
+   "p": [
+    [
+     "Lénine",
+     "mort en 1924"
+    ],
+    [
+     "Khrouchtchev",
+     "au pouvoir après 1953"
+    ],
+    [
+     "Trotski",
+     "exilé dès 1929"
+    ]
+   ]
+  },
+  {
+   "a": "memorandum-de-budapest",
+   "q": "Par le mémorandum de Budapest (1994), à quoi l'Ukraine renonce-t-elle ?",
+   "r": "À l'arsenal nucléaire hérité de l'URSS",
+   "p": [
+    [
+     "À la Crimée",
+     "elle est annexée de force en 2014"
+    ],
+    [
+     "À entrer dans l'OTAN",
+     "aucun engagement de ce type"
+    ],
+    [
+     "À la flotte de la mer Noire",
+     "partagée par un autre accord, en 1997"
+    ]
+   ]
+  },
+  {
+   "a": "memorandum-de-budapest",
+   "q": "Quels États garantissent la sécurité de l'Ukraine dans le mémorandum de Budapest ?",
+   "r": "Les États-Unis, le Royaume-Uni et la Russie",
+   "p": [
+    [
+     "La France, l'Allemagne et la Pologne",
+     "la France et l'Allemagne parrainent plutôt Minsk"
+    ],
+    [
+     "L'OTAN et l'Union européenne",
+     "ce sont des États qui signent, pas des organisations"
+    ],
+    [
+     "La Chine, la Russie et les États-Unis",
+     "la Chine ne signe pas le mémorandum"
+    ]
+   ]
+  },
+  {
+   "a": "elargissement-de-l-otan",
+   "q": "Quels pays entrent dans l'OTAN en 1999 ?",
+   "r": "La Pologne, la Hongrie et la Tchéquie",
+   "p": [
+    [
+     "Les pays baltes",
+     "ils entrent en 2004"
+    ],
+    [
+     "La Finlande et la Suède",
+     "après l'invasion de l'Ukraine (2023, 2024)"
+    ],
+    [
+     "L'Ukraine et la Géorgie",
+     "promesse de Bucarest (2008), jamais tenue"
+    ]
+   ]
+  },
+  {
+   "a": "elargissement-de-l-otan",
+   "q": "Après l'invasion de l'Ukraine, quels pays rejoignent l'OTAN en 2023 et 2024 ?",
+   "r": "La Finlande puis la Suède",
+   "p": [
+    [
+     "La Suède puis la Norvège",
+     "la Norvège est membre fondateur (1949)"
+    ],
+    [
+     "L'Autriche puis la Suisse",
+     "elles restent neutres"
+    ],
+    [
+     "La Moldavie puis la Géorgie",
+     "ni l'une ni l'autre n'est entrée"
+    ]
+   ]
+  },
+  {
+   "a": "maidan",
+   "q": "Quel refus du président Ianoukovytch déclenche la révolte de Maïdan (2013) ?",
+   "r": "Le refus de signer un accord avec l'Union européenne",
+   "p": [
+    [
+     "Le refus de rendre la Crimée",
+     "la Crimée est annexée après Maïdan"
+    ],
+    [
+     "Le refus d'entrer dans l'OTAN",
+     "ce n'est pas l'enjeu de Maïdan"
+    ],
+    [
+     "Le refus de livrer du gaz à la Russie",
+     "c'est Moscou qui manie l'arme du gaz"
+    ]
+   ]
+  },
+  {
+   "a": "annexion-de-la-crimee",
+   "q": "Quelle base navale russe la Crimée abrite-t-elle ?",
+   "r": "Sébastopol",
+   "p": [
+    [
+     "Odessa",
+     "port ukrainien, hors de Crimée"
+    ],
+    [
+     "Kaliningrad",
+     "enclave russe sur la Baltique"
+    ],
+    [
+     "Mourmansk",
+     "base de la flotte du Nord"
+    ]
+   ]
+  },
+  {
+   "a": "annexion-de-la-crimee",
+   "q": "Quels accords tentent, sans effet durable, d'arrêter la guerre du Donbass ?",
+   "r": "Les accords de Minsk (2014 et 2015)",
+   "p": [
+    [
+     "Le mémorandum de Budapest",
+     "1994 : garanties contre le nucléaire ukrainien"
+    ],
+    [
+     "Les accords d'Helsinki",
+     "1975 : la CSCE"
+    ],
+    [
+     "Les accords de Dayton",
+     "1995 : la guerre de Bosnie"
+    ]
+   ]
+  },
+  {
+   "a": "invasion-de-l-ukraine",
+   "q": "Comment Moscou désigne-t-elle l'invasion de l'Ukraine du 24 février 2022 ?",
+   "r": "Une « opération militaire spéciale »",
+   "p": [
+    [
+     "Une « guerre préventive »",
+     "l'expression américaine pour l'Irak (2003)"
+    ],
+    [
+     "Une « opération de maintien de la paix »",
+     "Moscou n'emploie pas ce terme ici"
+    ],
+    [
+     "Une « réunification »",
+     "c'est le discours sur la Crimée, pas le nom de l'opération"
+    ]
+   ]
+  },
+  {
+   "a": "invasion-de-l-ukraine",
+   "q": "Face aux sanctions occidentales, quelle arme Moscou emploie-t-elle ?",
+   "r": "L'arme du gaz (arrêt des livraisons, sabotage de Nord Stream)",
+   "p": [
+    [
+     "L'arme du pétrole, comme l'OPEP en 1973",
+     "c'est le choc pétrolier de 1973"
+    ],
+    [
+     "Un embargo sur le blé vers l'Europe",
+     "l'enjeu du blé touche surtout l'Afrique et le Moyen-Orient"
+    ],
+    [
+     "La fermeture du canal de Suez",
+     "la Russie ne contrôle pas Suez"
+    ]
+   ]
+  },
+  {
+   "a": "quatre-grilles-de-lecture-de-la-guerre",
+   "q": "Lire la guerre en Ukraine comme une « frontière identitaire disputée », c'est reprendre quel auteur ?",
+   "r": "François Thual",
+   "p": [
+    [
+     "Halford Mackinder",
+     "la grille du Heartland"
+    ],
+    [
+     "Edward Luttwak",
+     "la grille géoéconomique"
+    ],
+    [
+     "Samuel Huntington",
+     "le choc des civilisations"
+    ]
+   ]
+  },
+  {
+   "a": "quatre-grilles-de-lecture-de-la-guerre",
+   "q": "Quelle grille de lecture voit dans les sanctions et l'arme du gaz une guerre économique ?",
+   "r": "La géoéconomie (Edward Luttwak)",
+   "p": [
+    [
+     "Le Heartland (Mackinder)",
+     "l'Ukraine comme verrou entre Russie et Europe"
+    ],
+    [
+     "Le désir de territoire (Thual)",
+     "la frontière identitaire disputée"
+    ],
+    [
+     "Le choc des civilisations (Huntington)",
+     "un affrontement de civilisations"
+    ]
+   ]
+  },
+  {
+   "a": "containment",
+   "q": "Quel pacte applique le containment au Moyen-Orient ?",
+   "r": "Le pacte de Bagdad",
+   "p": [
+    [
+     "L'OTASE",
+     "c'est en Asie du Sud-Est"
+    ],
+    [
+     "Le pacte de Varsovie",
+     "c'est l'alliance soviétique"
+    ],
+    [
+     "L'ANZUS",
+     "Pacifique : Australie, Nouvelle-Zélande, États-Unis"
+    ]
+   ]
+  },
+  {
+   "a": "grand-echiquier",
+   "q": "Pour Brzezinski (Le Grand Échiquier, 1997), que doivent faire les États-Unis en Eurasie ?",
+   "r": "Empêcher l'émergence d'un rival",
+   "p": [
+    [
+     "S'en retirer pour se concentrer sur l'Amérique",
+     "l'inverse : l'Eurasie reste le cœur du jeu"
+    ],
+    [
+     "Y laisser l'Europe arbitrer seule",
+     "Brzezinski veut que les États-Unis y restent maîtres du jeu"
+    ],
+    [
+     "S'allier à la Russie contre l'Europe",
+     "rien de tel chez lui"
+    ]
+   ]
+  },
+  {
+   "a": "coming-anarchy",
+   "q": "Quel monde Robert Kaplan annonce-t-il dans The Coming Anarchy (1994) ?",
+   "r": "Un monde de chaos, d'États faillis et de conflits locaux",
+   "p": [
+    [
+     "Un monde pacifié par la démocratie libérale",
+     "c'est Fukuyama"
+    ],
+    [
+     "Un monde de blocs civilisationnels",
+     "c'est Huntington"
+    ],
+    [
+     "Un monde organisé en réseaux et en flux",
+     "c'est Gottmann"
+    ]
+   ]
+  },
+  {
+   "a": "realisme",
+   "q": "Quel ouvrage de Hedley Bull (1977) décrit une « société internationale » d'États ?",
+   "r": "The Anarchical Society",
+   "p": [
+    [
+     "World Society",
+     "John Burton, 1972"
+    ],
+    [
+     "Politics Among Nations",
+     "Morgenthau, 1948"
+    ],
+    [
+     "World of Our Making",
+     "Nicholas Onuf, 1989"
+    ]
+   ]
+  },
+  {
+   "a": "liberalisme",
+   "q": "Lequel de ces auteurs est rangé parmi les libéraux en relations internationales ?",
+   "r": "Robert Keohane",
+   "p": [
+    [
+     "Hans Morgenthau",
+     "réaliste"
+    ],
+    [
+     "Raymond Aron",
+     "réaliste nuancé"
+    ],
+    [
+     "Alexander Wendt",
+     "constructiviste"
+    ]
+   ]
+  },
+  {
+   "a": "westphalie",
+   "q": "Quel ordre les traités de Westphalie (1648) fondent-ils ?",
+   "r": "Un ordre d'États souverains et égaux en droit",
+   "p": [
+    [
+     "Un ordre impérial dominé par le pape",
+     "Westphalie y met justement fin"
+    ],
+    [
+     "Une organisation internationale de sécurité collective",
+     "c'est la SDN (1919)"
+    ],
+    [
+     "Un équilibre entre deux blocs idéologiques",
+     "c'est la Guerre froide"
+    ]
+   ]
+  },
+  {
+   "a": "histoire-et-geographie",
+   "q": "Quels historiens fondent l'histoire des relations internationales en France ?",
+   "r": "Pierre Renouvin et Jean-Baptiste Duroselle",
+   "p": [
+    [
+     "Paul Vidal de la Blache et Élisée Reclus",
+     "des géographes"
+    ],
+    [
+     "Raymond Aron et Bertrand Badie",
+     "politologues et sociologues"
+    ],
+    [
+     "Yves Lacoste et Michel Foucher",
+     "des géographes géopolitologues"
+    ]
+   ]
+  }
+ ],
+ "M1-T1-C2-monde-1913.html": [
+  {
+   "a": "partage-de-l-afrique",
+   "q": "Qui réunit la conférence de Berlin (1884-1885) sur le partage de l'Afrique ?",
+   "r": "Bismarck",
+   "p": [
+    [
+     "Guillaume II",
+     "il règne à partir de 1888"
+    ],
+    [
+     "Jules Ferry",
+     "il défend la colonisation, mais n'organise pas Berlin"
+    ],
+    [
+     "Léopold II",
+     "il y obtient le Congo, sans réunir la conférence"
+    ]
+   ]
+  },
+  {
+   "a": "partage-de-l-afrique",
+   "q": "En 1914, quels pays d'Afrique échappent encore à la colonisation ?",
+   "r": "Le Liberia et l'Éthiopie",
+   "p": [
+    [
+     "L'Égypte et le Maroc",
+     "protectorats britannique et français"
+    ],
+    [
+     "L'Afrique du Sud et le Congo",
+     "dominion britannique et colonie belge"
+    ],
+    [
+     "Le Soudan et la Libye",
+     "sous domination britannique et italienne"
+    ]
+   ]
+  },
+  {
+   "a": "etat-independant-du-congo",
+   "q": "À quel titre Léopold II obtient-il le Congo à la conférence de Berlin ?",
+   "r": "À titre personnel",
+   "p": [
+    [
+     "Comme colonie de la Belgique",
+     "la Belgique ne le reprend qu'en 1908"
+    ],
+    [
+     "Comme mandat de la SDN",
+     "les mandats datent de 1919"
+    ],
+    [
+     "Comme protectorat partagé avec la France",
+     "non : il est seul maître"
+    ]
+   ]
+  },
+  {
+   "a": "etat-independant-du-congo",
+   "q": "Quelle ressource est exploitée par la terreur dans l'État indépendant du Congo ?",
+   "r": "Le caoutchouc",
+   "p": [
+    [
+     "Le cuivre",
+     "le Katanga sera exploité plus tard"
+    ],
+    [
+     "Le diamant",
+     "c'est surtout l'Afrique du Sud"
+    ],
+    [
+     "Le cacao",
+     "plutôt la Gold Coast"
+    ]
+   ]
+  },
+  {
+   "a": "crise-de-fachoda",
+   "q": "Où a lieu la crise de Fachoda (1898) entre la France et le Royaume-Uni ?",
+   "r": "Au Soudan",
+   "p": [
+    [
+     "Au Maroc",
+     "ce sont les crises de 1905 et 1911, avec l'Allemagne"
+    ],
+    [
+     "En Égypte",
+     "l'enjeu voisin, mais Fachoda est sur le Haut-Nil, au Soudan"
+    ],
+    [
+     "En Afrique du Sud",
+     "c'est la guerre des Boers"
+    ]
+   ]
+  },
+  {
+   "a": "crise-de-fachoda",
+   "q": "Que permet, à terme, le recul français à Fachoda ?",
+   "r": "Le rapprochement qui mène à l'Entente cordiale",
+   "p": [
+    [
+     "Un axe français de Dakar à Djibouti",
+     "c'est justement ce rêve qui prend fin"
+    ],
+    [
+     "L'entrée de la France dans la Triplice",
+     "la Triplice reste Allemagne, Autriche-Hongrie, Italie"
+    ],
+    [
+     "Le partage du Congo avec la Belgique",
+     "rien à voir"
+    ]
+   ]
+  },
+  {
+   "a": "guerre-des-boers",
+   "q": "Contre qui les Britanniques mènent-ils la guerre des Boers (1899-1902) ?",
+   "r": "Les républiques boers d'Afrique du Sud",
+   "p": [
+    [
+     "Les Zoulous",
+     "guerre de 1879"
+    ],
+    [
+     "Les Mahdistes du Soudan",
+     "Kitchener les écrase en 1898"
+    ],
+    [
+     "Les Ashanti de la Gold Coast",
+     "guerres antérieures"
+    ]
+   ]
+  },
+  {
+   "a": "grande-depression",
+   "q": "Qu'est-ce que la Grande Dépression de 1873-1896 ?",
+   "r": "Une longue baisse des prix et des profits malgré la hausse de la production",
+   "p": [
+    [
+     "Le krach boursier de Wall Street",
+     "c'est 1929"
+    ],
+    [
+     "Une chute brutale de la production industrielle",
+     "la production continue d'augmenter"
+    ],
+    [
+     "Une crise due à l'afflux d'or",
+     "l'afflux d'or relance au contraire les prix après 1896"
+    ]
+   ]
+  },
+  {
+   "a": "seconde-revolution-industrielle",
+   "q": "Quels sont les moteurs de la seconde révolution industrielle ?",
+   "r": "L'électricité, la chimie et le pétrole",
+   "p": [
+    [
+     "Le charbon, la vapeur et le textile",
+     "c'est la première révolution industrielle"
+    ],
+    [
+     "L'informatique et le nucléaire",
+     "c'est le XXe siècle tardif"
+    ],
+    [
+     "Le canal et la diligence",
+     "avant l'industrialisation"
+    ]
+   ]
+  },
+  {
+   "a": "seconde-revolution-industrielle",
+   "q": "Après 1896, qu'est-ce qui relance les prix et les profits ?",
+   "r": "L'afflux d'or (Afrique du Sud, Alaska)",
+   "p": [
+    [
+     "Le traité Cobden-Chevalier",
+     "1860 : libre-échange franco-britannique"
+    ],
+    [
+     "Le travail à la chaîne de Ford",
+     "1913"
+    ],
+    [
+     "L'ouverture du canal de Panama",
+     "1914"
+    ]
+   ]
+  },
+  {
+   "a": "europe-coeur-du-commerce-mondial",
+   "q": "En 1913, quelle part des exportations mondiales l'Europe assure-t-elle ?",
+   "r": "La moitié",
+   "p": [
+    [
+     "Le quart",
+     "trop bas"
+    ],
+    [
+     "Les neuf dixièmes",
+     "c'est sa part des capitaux placés à l'étranger"
+    ],
+    [
+     "Un tiers",
+     "trop bas : la moitié"
+    ]
+   ]
+  },
+  {
+   "a": "europe-coeur-du-commerce-mondial",
+   "q": "Comment la Grande-Bretagne paie-t-elle son déficit commercial ?",
+   "r": "Grâce aux revenus « invisibles » et à l'excédent indien",
+   "p": [
+    [
+     "Grâce à ses exportations de blé",
+     "elle importe au contraire sa nourriture"
+    ],
+    [
+     "Grâce aux emprunts russes",
+     "c'est la France qui y place ses capitaux"
+    ],
+    [
+     "Grâce à des droits de douane élevés",
+     "elle est libre-échangiste"
+    ]
+   ]
+  },
+  {
+   "a": "traite-cobden-chevalier",
+   "q": "Quel est le premier grand traité de libre-échange, signé en 1860 ?",
+   "r": "Le traité Cobden-Chevalier, entre la Grande-Bretagne et la France",
+   "p": [
+    [
+     "Le traité de Francfort",
+     "1871 : fin de la guerre franco-prussienne"
+    ],
+    [
+     "Le traité de Portsmouth",
+     "1905 : fin de la guerre russo-japonaise"
+    ],
+    [
+     "L'acte de Berlin",
+     "1885 : le partage de l'Afrique"
+    ]
+   ]
+  },
+  {
+   "a": "traite-cobden-chevalier",
+   "q": "Quelle idée de Montesquieu inspire le libre-échange ?",
+   "r": "Le « doux commerce » pacifie les relations entre États",
+   "p": [
+    [
+     "La lutte pour la vie entre les peuples",
+     "c'est Herbert Spencer"
+    ],
+    [
+     "L'État est un organisme qui doit croître",
+     "c'est Ratzel"
+    ],
+    [
+     "La séparation des pouvoirs",
+     "vrai Montesquieu, mais pas sur le commerce"
+    ]
+   ]
+  },
+  {
+   "a": "protectionnisme-selectif",
+   "q": "Vers 1913, quel pays a les droits de douane les plus élevés ?",
+   "r": "Les États-Unis (38,5 %)",
+   "p": [
+    [
+     "La France",
+     "7,6 % seulement"
+    ],
+    [
+     "L'Allemagne",
+     "8,4 % seulement"
+    ],
+    [
+     "La Grande-Bretagne",
+     "libre-échangiste : droits nuls"
+    ]
+   ]
+  },
+  {
+   "a": "geographie-de-la-democratie-en-europe",
+   "q": "Vers 1913, quels États sont les bastions de l'absolutisme en Europe ?",
+   "r": "L'Empire ottoman et la Russie",
+   "p": [
+    [
+     "L'Allemagne et l'Autriche-Hongrie",
+     "monarchies, mais avec un parlement"
+    ],
+    [
+     "L'Italie et l'Espagne",
+     "démocraties inachevées"
+    ],
+    [
+     "La Grande-Bretagne et la Belgique",
+     "démocraties libérales"
+    ]
+   ]
+  },
+  {
+   "a": "geographie-de-la-democratie-en-europe",
+   "q": "Quel pays a la législation sociale la plus avancée d'Europe vers 1913 ?",
+   "r": "L'Allemagne (Bismarck)",
+   "p": [
+    [
+     "La Grande-Bretagne",
+     "pourtant plus démocratique"
+    ],
+    [
+     "La France",
+     "en retard sur ce point"
+    ],
+    [
+     "La Russie",
+     "bastion de l'absolutisme"
+    ]
+   ]
+  },
+  {
+   "a": "entente-cordiale",
+   "q": "Quel accord complète l'Entente cordiale pour former la Triple-Entente ?",
+   "r": "L'accord anglo-russe de 1907",
+   "p": [
+    [
+     "L'alliance franco-russe de 1892",
+     "elle existe déjà ; il manque le lien anglo-russe"
+    ],
+    [
+     "Le traité de Portsmouth (1905)",
+     "fin de la guerre russo-japonaise"
+    ],
+    [
+     "La conférence d'Algésiras (1906)",
+     "elle règle la 1re crise marocaine"
+    ]
+   ]
+  },
+  {
+   "a": "entente-cordiale",
+   "q": "Quel échange colonial scelle l'Entente cordiale de 1904 ?",
+   "r": "L'Égypte aux Britanniques, le Maroc aux Français",
+   "p": [
+    [
+     "Le Congo contre le Maroc",
+     "c'est l'accord franco-allemand après Agadir (1911)"
+    ],
+    [
+     "L'Inde contre l'Indochine",
+     "jamais en jeu"
+    ],
+    [
+     "Le Soudan contre Madagascar",
+     "rien de tel"
+    ]
+   ]
+  },
+  {
+   "a": "suprematie-scientifique",
+   "q": "Entre 1901 et 1913, combien de prix Nobel scientifiques échappent à l'Europe ?",
+   "r": "Aucun",
+   "p": [
+    [
+     "La moitié",
+     "l'Europe les rafle tous"
+    ],
+    [
+     "Un tiers, partis aux États-Unis",
+     "les États-Unis ne percent qu'après"
+    ],
+    [
+     "Tous ceux de médecine",
+     "non : aucun"
+    ]
+   ]
+  },
+  {
+   "a": "rayonnement-culturel-europeen",
+   "q": "Quelles agences de presse diffusent la vision européenne du monde ?",
+   "r": "Reuters et Havas",
+   "p": [
+    [
+     "Associated Press et United Press",
+     "agences américaines"
+    ],
+    [
+     "Tass et Novosti",
+     "agences soviétiques, plus tard"
+    ],
+    [
+     "Le Times et Le Figaro",
+     "ce sont des journaux, pas des agences"
+    ]
+   ]
+  },
+  {
+   "a": "rayonnement-culturel-europeen",
+   "q": "Quel mouvement artistique, lancé par Marinetti en 1909, célèbre la vitesse, la machine et la guerre ?",
+   "r": "Le futurisme italien",
+   "p": [
+    [
+     "Le cubisme",
+     "Picasso, Braque : la forme, pas la vitesse"
+    ],
+    [
+     "La Sécession viennoise",
+     "Klimt, à Vienne"
+    ],
+    [
+     "Le surréalisme",
+     "né après la guerre (1924)"
+    ]
+   ]
+  },
+  {
+   "a": "expositions-universelles",
+   "q": "Quel monument est construit pour l'Exposition universelle de Paris en 1889 ?",
+   "r": "La tour Eiffel",
+   "p": [
+    [
+     "Le Grand Palais",
+     "construit pour l'Exposition de 1900"
+    ],
+    [
+     "L'Arc de triomphe",
+     "inauguré en 1836"
+    ],
+    [
+     "Le Sacré-Cœur",
+     "achevé en 1914, sans lien avec l'Exposition"
+    ]
+   ]
+  },
+  {
+   "a": "guerre-hispano-americaine",
+   "q": "Que gagnent les États-Unis par la guerre hispano-américaine de 1898 ?",
+   "r": "Porto Rico, Guam et les Philippines ; Cuba sous tutelle",
+   "p": [
+    [
+     "Hawaï et l'Alaska",
+     "l'Alaska est acheté à la Russie en 1867"
+    ],
+    [
+     "Le canal de Panama",
+     "ouvert en 1914, après une autre affaire"
+    ],
+    [
+     "Le Mexique du Nord",
+     "c'est la guerre de 1846-1848"
+    ]
+   ]
+  },
+  {
+   "a": "imperialisme-americain",
+   "q": "Comment appelle-t-on la politique de force de Theodore Roosevelt dans la Caraïbe ?",
+   "r": "Le big stick",
+   "p": [
+    [
+     "La diplomatie du dollar",
+     "c'est l'influence par les capitaux, sous Taft"
+    ],
+    [
+     "La politique de bon voisinage",
+     "c'est Franklin Roosevelt, années 1930"
+    ],
+    [
+     "La porte ouverte",
+     "John Hay, pour la Chine"
+    ]
+   ]
+  },
+  {
+   "a": "imperialisme-americain",
+   "q": "Quel canal ouvre en 1914, au service de l'impérialisme américain ?",
+   "r": "Le canal de Panama",
+   "p": [
+    [
+     "Le canal de Suez",
+     "1869, contrôlé par les Britanniques"
+    ],
+    [
+     "Le canal de Kiel",
+     "allemand, entre Baltique et mer du Nord"
+    ],
+    [
+     "Le canal de Corinthe",
+     "Grèce, 1893"
+    ]
+   ]
+  },
+  {
+   "a": "guerre-russo-japonaise",
+   "q": "Quelle bataille navale de mai 1905 voit le Japon écraser la flotte russe ?",
+   "r": "Tsushima",
+   "p": [
+    [
+     "Port-Arthur",
+     "siège terrestre, achevé en janvier 1905"
+    ],
+    [
+     "Midway",
+     "1942, contre les États-Unis"
+    ],
+    [
+     "Pearl Harbor",
+     "1941"
+    ]
+   ]
+  },
+  {
+   "a": "guerre-russo-japonaise",
+   "q": "Qui arbitre le traité de Portsmouth qui met fin à la guerre russo-japonaise ?",
+   "r": "Les États-Unis",
+   "p": [
+    [
+     "Le Royaume-Uni",
+     "allié du Japon depuis 1902"
+    ],
+    [
+     "La France",
+     "alliée de la Russie"
+    ],
+    [
+     "L'Allemagne",
+     "elle n'arbitre pas"
+    ]
+   ]
+  },
+  {
+   "a": "imperialisme-japonais",
+   "q": "Quel territoire le Japon annexe-t-il en 1910 ?",
+   "r": "La Corée",
+   "p": [
+    [
+     "Formose (Taïwan)",
+     "gagnée en 1895, sur la Chine"
+    ],
+    [
+     "La Mandchourie",
+     "envahie en 1931"
+    ],
+    [
+     "Les Philippines",
+     "américaines depuis 1898"
+    ]
+   ]
+  },
+  {
+   "a": "marges-de-l-industrialisation",
+   "q": "Quel pays fournit 80 % du cuivre mondial vers 1913 ?",
+   "r": "Le Chili",
+   "p": [
+    [
+     "L'Argentine",
+     "surtout céréales et viande"
+    ],
+    [
+     "Le Brésil",
+     "café et caoutchouc"
+    ],
+    [
+     "Le Mexique",
+     "surtout pétrole et argent"
+    ]
+   ]
+  },
+  {
+   "a": "marges-de-l-industrialisation",
+   "q": "De quel pays Clemenceau dit-il : « C'est un pays d'avenir et le restera longtemps » ?",
+   "r": "Le Brésil",
+   "p": [
+    [
+     "L'Argentine",
+     "pays neuf alors prospère"
+    ],
+    [
+     "La Russie",
+     "pas visée par le mot"
+    ],
+    [
+     "Le Canada",
+     "pays neuf en plein essor"
+    ]
+   ]
+  },
+  {
+   "a": "mouvement-ouvrier",
+   "q": "Quel slogan est associé à la IIe Internationale (1889) ?",
+   "r": "« Prolétaires de tous les pays, unissez-vous »",
+   "p": [
+    [
+     "« Du pain, la paix, la terre »",
+     "Lénine, 1917"
+    ],
+    [
+     "« La terre à ceux qui la travaillent »",
+     "révolution mexicaine (Zapata)"
+    ],
+    [
+     "« L'État, c'est moi »",
+     "Louis XIV"
+    ]
+   ]
+  },
+  {
+   "a": "mouvement-ouvrier",
+   "q": "Qui fonde la SFIO en 1905, choisissant la voie parlementaire ?",
+   "r": "Jean Jaurès",
+   "p": [
+    [
+     "Lénine",
+     "il prône la révolution, en Russie"
+    ],
+    [
+     "Georges Clemenceau",
+     "radical, pas socialiste SFIO"
+    ],
+    [
+     "Raymond Poincaré",
+     "président de la République en 1913"
+    ]
+   ]
+  },
+  {
+   "a": "revolution-russe-de-1905",
+   "q": "Qu'est-ce que Nicolas II concède après la révolution de 1905 ?",
+   "r": "Une Douma (parlement), vite vidée de ses pouvoirs",
+   "p": [
+    [
+     "L'abdication",
+     "c'est en 1917"
+    ],
+    [
+     "La réforme agraire immédiate",
+     "non"
+    ],
+    [
+     "L'indépendance de la Pologne",
+     "1918"
+    ]
+   ]
+  },
+  {
+   "a": "nationalismes-du-monde-domine",
+   "q": "Quelle révolte chinoise de 1899-1901 est une résistance traditionnelle aux étrangers ?",
+   "r": "La révolte des Boxers",
+   "p": [
+    [
+     "La révolte des Taiping",
+     "1851-1864"
+    ],
+    [
+     "La révolution de 1911",
+     "elle renverse la dynastie Qing"
+    ],
+    [
+     "La Longue Marche",
+     "1934-1935, communistes"
+    ]
+   ]
+  },
+  {
+   "a": "nationalismes-du-monde-domine",
+   "q": "En Indochine, qui défend l'indépendance, face à Phan Chu Trinh qui veut des réformes ?",
+   "r": "Phan Boï Châu",
+   "p": [
+    [
+     "Hô Chi Minh",
+     "il agit plus tard (1930-1945)"
+    ],
+    [
+     "Bao Dai",
+     "le dernier empereur"
+    ],
+    [
+     "Ngo Dinh Diem",
+     "Sud-Vietnam, après 1954"
+    ]
+   ]
+  },
+  {
+   "a": "parti-du-congres",
+   "q": "Que réclame d'abord le parti du Congrès indien (1885) ?",
+   "r": "Le self-government (autonomie)",
+   "p": [
+    [
+     "L'indépendance immédiate",
+     "seulement plus tard, avec Gandhi"
+    ],
+    [
+     "La partition de l'Inde",
+     "c'est la Ligue musulmane, 1947"
+    ],
+    [
+     "Le rattachement au Pakistan",
+     "n'existe pas encore"
+    ]
+   ]
+  },
+  {
+   "a": "revolution-chinoise",
+   "q": "Quel parti Sun Yat-sen fonde-t-il après la révolution de 1911 ?",
+   "r": "Le Guomindang",
+   "p": [
+    [
+     "Le Parti communiste chinois",
+     "fondé en 1921"
+    ],
+    [
+     "Le parti du Congrès",
+     "indien"
+    ],
+    [
+     "Le Viet Minh",
+     "vietnamien, 1941"
+    ]
+   ]
+  },
+  {
+   "a": "jeunes-turcs",
+   "q": "À quel sultan les Jeunes-Turcs imposent-ils une Constitution en 1908 ?",
+   "r": "Abdulhamid II",
+   "p": [
+    [
+     "Mehmed II",
+     "le conquérant de Constantinople, 1453"
+    ],
+    [
+     "Soliman le Magnifique",
+     "XVIe siècle"
+    ],
+    [
+     "Mustafa Kemal",
+     "il fait partie des Jeunes-Turcs, il n'est pas sultan"
+    ]
+   ]
+  },
+  {
+   "a": "revolution-mexicaine",
+   "q": "Contre quel dictateur éclate la révolution mexicaine de 1910 ?",
+   "r": "Porfirio Díaz",
+   "p": [
+    [
+     "Pancho Villa",
+     "un chef révolutionnaire"
+    ],
+    [
+     "Fidel Castro",
+     "Cuba, 1959"
+    ],
+    [
+     "Augusto Pinochet",
+     "Chili, 1973"
+    ]
+   ]
+  },
+  {
+   "a": "antagonisme-industriel-europeen",
+   "q": "Vers 1913, quel pays européen est devenu la 2e puissance industrielle mondiale ?",
+   "r": "L'Allemagne",
+   "p": [
+    [
+     "La Grande-Bretagne",
+     "3e, elle n'est plus « l'atelier du monde »"
+    ],
+    [
+     "La France",
+     "loin derrière (6,4 %)"
+    ],
+    [
+     "La Russie",
+     "encore peu industrialisée"
+    ]
+   ]
+  },
+  {
+   "a": "myopie-financiere-europeenne",
+   "q": "Qu'appelle-t-on la « myopie financière » européenne avant 1914 ?",
+   "r": "Les Européens sous-estiment le dynamisme financier américain",
+   "p": [
+    [
+     "Ils refusent d'investir hors d'Europe",
+     "ils placent au contraire 200 Md F à l'étranger"
+    ],
+    [
+     "Ils abandonnent l'étalon-or",
+     "il tient jusqu'en 1914"
+    ],
+    [
+     "Ils prêtent trop à l'Allemagne",
+     "rien de tel"
+    ]
+   ]
+  },
+  {
+   "a": "crise-des-valeurs",
+   "q": "Quel philosophe annonce la « mort de Dieu » et la « volonté de puissance » ?",
+   "r": "Nietzsche",
+   "p": [
+    [
+     "Freud",
+     "le « malaise dans la civilisation »"
+    ],
+    [
+     "Marx",
+     "la lutte des classes"
+    ],
+    [
+     "Herbert Spencer",
+     "la « lutte pour la vie »"
+    ]
+   ]
+  },
+  {
+   "a": "crises-marocaines",
+   "q": "Quelle conférence de 1906 donne raison à la France après la crise de Tanger ?",
+   "r": "La conférence d'Algésiras",
+   "p": [
+    [
+     "La conférence de Berlin",
+     "1884-1885 : partage de l'Afrique"
+    ],
+    [
+     "La conférence de La Haye",
+     "1899 et 1907 : désarmement et arbitrage"
+    ],
+    [
+     "Le congrès de Vienne",
+     "1815"
+    ]
+   ]
+  },
+  {
+   "a": "crises-marocaines",
+   "q": "Comment se règle la crise d'Agadir (1911) ?",
+   "r": "Par un échange : le Maroc à la France contre une partie du Congo à l'Allemagne",
+   "p": [
+    [
+     "Par une guerre franco-allemande",
+     "elle n'éclate qu'en 1914"
+    ],
+    [
+     "Par le partage du Maroc entre France et Allemagne",
+     "non : le Maroc revient à la France"
+    ],
+    [
+     "Par l'arbitrage des États-Unis",
+     "rien de tel"
+    ]
+   ]
+  },
+  {
+   "a": "crise-bosniaque",
+   "q": "Quel territoire l'Autriche-Hongrie annexe-t-elle en 1908 ?",
+   "r": "La Bosnie-Herzégovine",
+   "p": [
+    [
+     "La Serbie",
+     "envahie en 1914"
+    ],
+    [
+     "La Croatie",
+     "déjà dans l'empire"
+    ],
+    [
+     "La Macédoine",
+     "disputée lors des guerres balkaniques"
+    ]
+   ]
+  },
+  {
+   "a": "crise-bosniaque",
+   "q": "Quels pays sont humiliés par l'annexion de la Bosnie-Herzégovine ?",
+   "r": "La Serbie et la Russie",
+   "p": [
+    [
+     "La France et la Grande-Bretagne",
+     "non directement concernées"
+    ],
+    [
+     "L'Italie et l'Allemagne",
+     "l'Allemagne soutient au contraire Vienne"
+    ],
+    [
+     "La Grèce et la Bulgarie",
+     "elles ne sont pas visées"
+    ]
+   ]
+  },
+  {
+   "a": "guerres-balkaniques",
+   "q": "Qui sort renforcé des guerres balkaniques (1912-1913), au grand dam de l'Autriche-Hongrie ?",
+   "r": "La Serbie",
+   "p": [
+    [
+     "La Bulgarie",
+     "vaincue dans la 2e guerre"
+    ],
+    [
+     "L'Empire ottoman",
+     "chassé d'Europe"
+    ],
+    [
+     "La Grèce",
+     "elle gagne, mais ce n'est pas elle qui inquiète Vienne"
+    ]
+   ]
+  },
+  {
+   "a": "crise-de-juillet-1914",
+   "q": "Qui est assassiné à Sarajevo le 28 juin 1914 ?",
+   "r": "L'archiduc François-Ferdinand",
+   "p": [
+    [
+     "L'empereur François-Joseph",
+     "il meurt en 1916, de vieillesse"
+    ],
+    [
+     "Le tsar Nicolas II",
+     "exécuté en 1918"
+    ],
+    [
+     "Jean Jaurès",
+     "assassiné à Paris le 31 juillet 1914"
+    ]
+   ]
+  },
+  {
+   "a": "crise-de-juillet-1914",
+   "q": "Quel jour l'Allemagne déclare-t-elle la guerre à la France ?",
+   "r": "Le 3 août 1914",
+   "p": [
+    [
+     "Le 28 juillet 1914",
+     "l'Autriche-Hongrie attaque la Serbie"
+    ],
+    [
+     "Le 1er août 1914",
+     "l'Allemagne déclare la guerre à la Russie"
+    ],
+    [
+     "Le 4 août 1914",
+     "le Royaume-Uni entre en guerre"
+    ]
+   ]
+  },
+  {
+   "a": "nationalismes-europeens",
+   "q": "Comment appelle-t-on le nationalisme des peuples sans État (Polonais, Tchèques) ?",
+   "r": "Un nationalisme d'existence",
+   "p": [
+    [
+     "Un nationalisme de puissance",
+     "celui des grandes puissances"
+    ],
+    [
+     "Le panslavisme",
+     "la Russie protectrice des Slaves"
+    ],
+    [
+     "L'irrédentisme",
+     "revendiquer des « terres » détenues par un autre État"
+    ]
+   ]
+  },
+  {
+   "a": "equation-croissance-puissance",
+   "q": "Quel historien souligne que l'accumulation capitaliste ne connaît pas de limite ?",
+   "r": "Eric Hobsbawm",
+   "p": [
+    [
+     "Fernand Braudel",
+     "l'économie-monde"
+    ],
+    [
+     "Jacques Marseille",
+     "l'empire colonial, « bonne affaire » ?"
+    ],
+    [
+     "Pierre Renouvin",
+     "histoire des relations internationales"
+    ]
+   ]
+  },
+  {
+   "a": "second-age-colonial",
+   "q": "Quels pays mènent des impérialismes « tardifs » pour entrer dans le club des grandes puissances ?",
+   "r": "L'Allemagne et l'Italie",
+   "p": [
+    [
+     "La France et la Grande-Bretagne",
+     "les plus anciens empires"
+    ],
+    [
+     "L'Espagne et le Portugal",
+     "des empires anciens, en recul"
+    ],
+    [
+     "La Russie et l'Autriche-Hongrie",
+     "expansion continentale, pas coloniale"
+    ]
+   ]
+  },
+  {
+   "a": "democratie-liberale",
+   "q": "Qui est exclu de la démocratie libérale vers 1913 ?",
+   "r": "Les colonies (sauf les dominions) et les pays dominés",
+   "p": [
+    [
+     "Les dominions britanniques",
+     "ils ont le self-government"
+    ],
+    [
+     "Les classes moyennes",
+     "elles en sont au contraire le socle"
+    ],
+    [
+     "Les pays d'Europe du Nord-Ouest",
+     "c'est son cœur"
+    ]
+   ]
+  }
+ ],
+ "M1-T1-C3-monde-1939.html": [
+  {
+   "a": "conference-de-la-paix",
+   "q": "Qui sont les « Quatre » qui décident de tout à la conférence de la paix (1919) ?",
+   "r": "Wilson, Clemenceau, Lloyd George et Orlando",
+   "p": [
+    [
+     "Wilson, Clemenceau, Lloyd George et Ebert",
+     "Ebert est allemand : les vaincus ne négocient pas"
+    ],
+    [
+     "Roosevelt, Churchill, Staline et Clemenceau",
+     "les « Trois » de Yalta, en 1945"
+    ],
+    [
+     "Wilson, Poincaré, Churchill et Orlando",
+     "Poincaré est président, Clemenceau négocie ; Churchill n'est pas des Quatre"
+    ]
+   ]
+  },
+  {
+   "a": "conference-de-la-paix",
+   "q": "Quel traité règle le sort de la Hongrie en 1920 ?",
+   "r": "Le traité de Trianon",
+   "p": [
+    [
+     "Le traité de Saint-Germain",
+     "l'Autriche"
+    ],
+    [
+     "Le traité de Neuilly",
+     "la Bulgarie"
+    ],
+    [
+     "Le traité de Sèvres",
+     "la Turquie"
+    ]
+   ]
+  },
+  {
+   "a": "nouvelle-carte-de-l-europe",
+   "q": "Quels États naissent en Europe centrale de la disparition des empires en 1918-1919 ?",
+   "r": "La Pologne, la Tchécoslovaquie et la Yougoslavie",
+   "p": [
+    [
+     "La Hongrie, l'Autriche et la Serbie",
+     "la Serbie existe déjà"
+    ],
+    [
+     "L'Ukraine, la Biélorussie et la Moldavie",
+     "elles deviennent soviétiques"
+    ],
+    [
+     "La Roumanie, la Bulgarie et la Grèce",
+     "déjà indépendantes avant 1914"
+    ]
+   ]
+  },
+  {
+   "a": "nouvelle-carte-de-l-europe",
+   "q": "Quelle minorité allemande reste hors d'Allemagne, en Tchécoslovaquie ?",
+   "r": "Les Allemands des Sudètes",
+   "p": [
+    [
+     "Les Allemands d'Alsace",
+     "l'Alsace revient à la France"
+    ],
+    [
+     "Les Allemands de la Volga",
+     "en Russie"
+    ],
+    [
+     "Les Allemands de Silésie",
+     "partagée avec la Pologne, mais ce n'est pas la Tchécoslovaquie"
+    ]
+   ]
+  },
+  {
+   "a": "accords-sykes-picot",
+   "q": "Que prévoient les accords secrets Sykes-Picot (1916) ?",
+   "r": "Le partage du Moyen-Orient ottoman entre la France et le Royaume-Uni",
+   "p": [
+    [
+     "Un grand royaume arabe indépendant",
+     "c'est la promesse faite aux Arabes, trahie par ces accords"
+    ],
+    [
+     "Un foyer national juif en Palestine",
+     "c'est la déclaration Balfour (1917)"
+    ],
+    [
+     "L'indépendance de la Turquie",
+     "c'est le traité de Lausanne (1923)"
+    ]
+   ]
+  },
+  {
+   "a": "declaration-balfour",
+   "q": "Que promet la déclaration Balfour (2 novembre 1917) ?",
+   "r": "Un « foyer national juif » en Palestine",
+   "p": [
+    [
+     "Un État arabe unifié",
+     "promesse britannique aux Arabes, pas Balfour"
+    ],
+    [
+     "L'indépendance de l'Irak",
+     "1932"
+    ],
+    [
+     "Le partage de la Palestine en deux États",
+     "c'est le plan de l'ONU de 1947"
+    ]
+   ]
+  },
+  {
+   "a": "mandats-de-la-sdn",
+   "q": "Quels mandats la France reçoit-elle au Moyen-Orient ?",
+   "r": "La Syrie et le Liban",
+   "p": [
+    [
+     "La Palestine et l'Irak",
+     "mandats britanniques"
+    ],
+    [
+     "La Transjordanie",
+     "mandat britannique"
+    ],
+    [
+     "L'Égypte",
+     "sous influence britannique, pas un mandat"
+    ]
+   ]
+  },
+  {
+   "a": "traites-de-sevres-et-de-lausanne",
+   "q": "Quel vaincu réussit à réviser son traité par les armes ?",
+   "r": "La Turquie de Mustafa Kemal (Sèvres → Lausanne)",
+   "p": [
+    [
+     "L'Allemagne",
+     "elle le révise plus tard, sous Hitler"
+    ],
+    [
+     "La Hongrie",
+     "Trianon reste en place"
+    ],
+    [
+     "La Bulgarie",
+     "Neuilly reste en place"
+    ]
+   ]
+  },
+  {
+   "a": "empires-a-leur-apogee",
+   "q": "Quel texte de 1931 fait des dominions britanniques des États souverains ?",
+   "r": "Le statut de Westminster",
+   "p": [
+    [
+     "La déclaration Balfour",
+     "1917, sur la Palestine"
+    ],
+    [
+     "Les accords d'Ottawa",
+     "1932, préférence impériale"
+    ],
+    [
+     "Le Government of India Act",
+     "1935, autonomie partielle de l'Inde"
+    ]
+   ]
+  },
+  {
+   "a": "empires-a-leur-apogee",
+   "q": "Où se tient l'Exposition coloniale de 1931 ?",
+   "r": "Paris",
+   "p": [
+    [
+     "Londres",
+     "l'exposition de l'Empire britannique a lieu en 1924-1925, à Wembley"
+    ],
+    [
+     "Marseille",
+     "expositions coloniales de 1906 et 1922"
+    ],
+    [
+     "Bruxelles",
+     "1935, universelle"
+    ]
+   ]
+  },
+  {
+   "a": "revolution-russe",
+   "q": "Quand les bolcheviks de Lénine prennent-ils le pouvoir ?",
+   "r": "En octobre 1917",
+   "p": [
+    [
+     "En février 1917",
+     "chute du tsar, sans les bolcheviks"
+    ],
+    [
+     "En 1905",
+     "révolution manquée"
+    ],
+    [
+     "En 1922",
+     "naissance de l'URSS"
+    ]
+   ]
+  },
+  {
+   "a": "revolution-russe",
+   "q": "Qu'est-ce que la NEP (1921-1928) ?",
+   "r": "Un retour partiel au marché",
+   "p": [
+    [
+     "La collectivisation forcée des terres",
+     "c'est le grand tournant de Staline (1929)"
+    ],
+    [
+     "Le premier plan quinquennal",
+     "1928"
+    ],
+    [
+     "La paix séparée avec l'Allemagne",
+     "Brest-Litovsk, 1918"
+    ]
+   ]
+  },
+  {
+   "a": "traite-de-brest-litovsk",
+   "q": "Avec qui la Russie bolchevique signe-t-elle la paix séparée de Brest-Litovsk (1918) ?",
+   "r": "L'Allemagne",
+   "p": [
+    [
+     "La France",
+     "alliée qui se sent trahie"
+    ],
+    [
+     "Le Japon",
+     "il intervient en Sibérie"
+    ],
+    [
+     "La Pologne",
+     "guerre en 1920, paix de Riga en 1921"
+    ]
+   ]
+  },
+  {
+   "a": "guerre-civile-russe",
+   "q": "Comment appelle-t-on la politique alliée qui isole la révolution russe ?",
+   "r": "Le cordon sanitaire",
+   "p": [
+    [
+     "Le containment",
+     "Guerre froide, Kennan"
+    ],
+    [
+     "L'apaisement",
+     "céder aux dictateurs, années 1930"
+    ],
+    [
+     "Le rideau de fer",
+     "Churchill, 1946"
+    ]
+   ]
+  },
+  {
+   "a": "guerre-civile-russe",
+   "q": "Qui dirige l'Armée rouge pendant la guerre civile russe ?",
+   "r": "Trotski",
+   "p": [
+    [
+     "Staline",
+     "il n'en est pas le chef"
+    ],
+    [
+     "Lénine",
+     "chef du gouvernement, pas de l'armée"
+    ],
+    [
+     "Kerenski",
+     "renversé en octobre 1917"
+    ]
+   ]
+  },
+  {
+   "a": "revolte-spartakiste",
+   "q": "Qui dirige la révolte spartakiste de Berlin (janvier 1919) ?",
+   "r": "Rosa Luxemburg et Karl Liebknecht",
+   "p": [
+    [
+     "Béla Kun",
+     "révolution hongroise, 1919"
+    ],
+    [
+     "Friedrich Ebert",
+     "il fait réprimer la révolte"
+    ],
+    [
+     "Gustav Stresemann",
+     "ministre de Weimar dans les années 1920"
+    ]
+   ]
+  },
+  {
+   "a": "traite-de-rapallo",
+   "q": "Quels « parias » de l'Europe se rapprochent par le traité de Rapallo (1922) ?",
+   "r": "L'Allemagne de Weimar et la Russie soviétique",
+   "p": [
+    [
+     "L'Italie et la Hongrie",
+     "révisionnistes, mais pas Rapallo"
+    ],
+    [
+     "La Turquie et la Grèce",
+     "en guerre jusqu'en 1922"
+    ],
+    [
+     "La Pologne et la Tchécoslovaquie",
+     "nés de Versailles, pas parias"
+    ]
+   ]
+  },
+  {
+   "a": "eveil-des-nationalismes",
+   "q": "Contre quoi le mouvement chinois du 4 mai 1919 proteste-t-il ?",
+   "r": "Les concessions faites au Japon à Versailles",
+   "p": [
+    [
+     "La chute de la dynastie Qing",
+     "1911"
+    ],
+    [
+     "L'invasion de la Mandchourie",
+     "1931"
+    ],
+    [
+     "La guerre de l'opium",
+     "XIXe siècle"
+    ]
+   ]
+  },
+  {
+   "a": "eveil-des-nationalismes",
+   "q": "Quel pays obtient en 1922 une indépendance, sous influence britannique ?",
+   "r": "L'Égypte",
+   "p": [
+    [
+     "L'Inde",
+     "1947"
+    ],
+    [
+     "L'Irak",
+     "1932"
+    ],
+    [
+     "La Palestine",
+     "jamais sous ce régime"
+    ]
+   ]
+  },
+  {
+   "a": "massacre-d-amritsar",
+   "q": "Que se passe-t-il à Amritsar le 13 avril 1919 ?",
+   "r": "L'armée britannique tire sur une foule désarmée",
+   "p": [
+    [
+     "Gandhi lance la marche du sel",
+     "c'est en 1930"
+    ],
+    [
+     "L'Inde proclame son indépendance",
+     "1947"
+    ],
+    [
+     "Les musulmans fondent le Pakistan",
+     "1947"
+    ]
+   ]
+  },
+  {
+   "a": "massacre-d-amritsar",
+   "q": "Quelle action de Gandhi, en 1930, illustre la désobéissance civile ?",
+   "r": "La marche du sel",
+   "p": [
+    [
+     "Le boycott des Jeux olympiques",
+     "rien de tel"
+    ],
+    [
+     "La grève de la faim de Calcutta",
+     "1947, pour arrêter les violences"
+    ],
+    [
+     "Le « Quit India »",
+     "1942"
+    ]
+   ]
+  },
+  {
+   "a": "revolte-du-rif",
+   "q": "Qui dirige la révolte du Rif (1921-1926) au Maroc ?",
+   "r": "Abdelkrim",
+   "p": [
+    [
+     "Mohammed V",
+     "sultan, indépendance en 1956"
+    ],
+    [
+     "Messali Hadj",
+     "nationaliste algérien"
+    ],
+    [
+     "Bourguiba",
+     "nationaliste tunisien"
+    ]
+   ]
+  },
+  {
+   "a": "revolte-du-rif",
+   "q": "Quelle victoire rifaine de 1921 humilie l'Espagne ?",
+   "r": "Anoual",
+   "p": [
+    [
+     "Dien Bien Phu",
+     "1954, contre la France"
+    ],
+    [
+     "Adoua",
+     "1896, l'Éthiopie bat l'Italie"
+    ],
+    [
+     "Sétif",
+     "1945, massacre en Algérie"
+    ]
+   ]
+  },
+  {
+   "a": "cout-de-la-guerre",
+   "q": "Envers qui les Européens sont-ils endettés après 1918 ?",
+   "r": "Les États-Unis",
+   "p": [
+    [
+     "L'Allemagne",
+     "elle doit au contraire des réparations"
+    ],
+    [
+     "Le Japon",
+     "il a peu prêté"
+    ],
+    [
+     "La Russie",
+     "les bolcheviks annulent ses dettes"
+    ]
+   ]
+  },
+  {
+   "a": "desordres-monetaires",
+   "q": "Que deviennent les prix entre 1914 et 1918 ?",
+   "r": "Ils sont multipliés par 2 à 3,5",
+   "p": [
+    [
+     "Ils baissent",
+     "c'est l'inverse : inflation"
+    ],
+    [
+     "Ils sont multipliés par mille",
+     "c'est l'hyperinflation allemande de 1923"
+    ],
+    [
+     "Ils restent stables grâce à l'or",
+     "l'étalon-or est abandonné de fait"
+    ]
+   ]
+  },
+  {
+   "a": "basculement-vers-les-etats-unis",
+   "q": "Après 1918, qui devient le créancier du monde ?",
+   "r": "Les États-Unis",
+   "p": [
+    [
+     "Le Royaume-Uni",
+     "endetté envers les États-Unis"
+    ],
+    [
+     "La France",
+     "endettée aussi"
+    ],
+    [
+     "L'Allemagne",
+     "vaincue et débitrice"
+    ]
+   ]
+  },
+  {
+   "a": "occupation-de-la-ruhr",
+   "q": "Pourquoi la France occupe-t-elle la Ruhr en 1923 ?",
+   "r": "Pour se payer elle-même : l'Allemagne ne paie plus les réparations",
+   "p": [
+    [
+     "Pour annexer la Rhénanie",
+     "rien de tel"
+    ],
+    [
+     "Pour arrêter le réarmement de Hitler",
+     "c'est en 1936, et la France ne réagit pas"
+    ],
+    [
+     "Pour soutenir les spartakistes",
+     "l'inverse"
+    ]
+   ]
+  },
+  {
+   "a": "plan-dawes",
+   "q": "Que fait le plan Dawes (1924) ?",
+   "r": "Il rééchelonne les réparations et organise des prêts américains à l'Allemagne",
+   "p": [
+    [
+     "Il annule les réparations",
+     "c'est la conférence de Lausanne, 1932"
+    ],
+    [
+     "Il aide l'Europe à se reconstruire après 1945",
+     "c'est le plan Marshall"
+    ],
+    [
+     "Il fixe le montant à 132 milliards de marks-or",
+     "c'est 1921"
+    ]
+   ]
+  },
+  {
+   "a": "plan-dawes",
+   "q": "Sur quoi repose tout le circuit du plan Dawes ?",
+   "r": "Les prêts américains",
+   "p": [
+    [
+     "L'or allemand",
+     "l'Allemagne n'en a plus"
+    ],
+    [
+     "Les exportations françaises",
+     "non"
+    ],
+    [
+     "Les colonies britanniques",
+     "non"
+    ]
+   ]
+  },
+  {
+   "a": "crise-de-reconversion",
+   "q": "Où afflue l'or pendant la crise de reconversion de 1920-1921 ?",
+   "r": "Aux États-Unis (44 % du stock mondial en 1924)",
+   "p": [
+    [
+     "À Londres",
+     "la livre décroche"
+    ],
+    [
+     "À Paris",
+     "le franc est fragile"
+    ],
+    [
+     "À Berlin",
+     "l'Allemagne s'effondre"
+    ]
+   ]
+  },
+  {
+   "a": "prosperite-des-annees-1920",
+   "q": "Comment appelle-t-on la prospérité des années 1924-1929 ?",
+   "r": "Les « années folles »",
+   "p": [
+    [
+     "La « Belle Époque »",
+     "avant 1914"
+    ],
+    [
+     "Les « Trente Glorieuses »",
+     "1945-1975"
+    ],
+    [
+     "La « Grande Dépression »",
+     "l'inverse"
+    ]
+   ]
+  },
+  {
+   "a": "repli-et-blocs-monetaires",
+   "q": "Quel tarif douanier américain de 1930 aggrave la crise ?",
+   "r": "Le tarif Hawley-Smoot",
+   "p": [
+    [
+     "Le plan Young",
+     "1929, sur les réparations"
+    ],
+    [
+     "La loi Glass-Steagall",
+     "1933, séparation des banques"
+    ],
+    [
+     "Le tarif McKinley",
+     "1890"
+    ]
+   ]
+  },
+  {
+   "a": "repli-et-blocs-monetaires",
+   "q": "Par quels accords de 1932 la Grande-Bretagne se replie-t-elle sur son empire ?",
+   "r": "Les accords d'Ottawa",
+   "p": [
+    [
+     "Les accords de Locarno",
+     "1925, frontières allemandes"
+    ],
+    [
+     "Les accords de Gênes",
+     "1922, Gold Exchange Standard"
+    ],
+    [
+     "Le statut de Westminster",
+     "1931, dominions souverains"
+    ]
+   ]
+  },
+  {
+   "a": "politiques-de-lutte-contre-la-crise",
+   "q": "Jusqu'à quand la France mène-t-elle une politique de déflation ?",
+   "r": "Jusqu'en 1936",
+   "p": [
+    [
+     "Jusqu'en 1931",
+     "c'est l'Angleterre"
+    ],
+    [
+     "Jusqu'en 1933",
+     "c'est l'Allemagne"
+    ],
+    [
+     "Jusqu'en 1929",
+     "la crise n'a pas commencé"
+    ]
+   ]
+  },
+  {
+   "a": "politiques-de-lutte-contre-la-crise",
+   "q": "Quel ministre organise l'économie de réarmement nazie ?",
+   "r": "Hjalmar Schacht",
+   "p": [
+    [
+     "Gustav Stresemann",
+     "Weimar, années 1920"
+    ],
+    [
+     "Heinrich Brüning",
+     "chancelier de la déflation, 1930-1932"
+    ],
+    [
+     "Walther Rathenau",
+     "assassiné en 1922"
+    ]
+   ]
+  },
+  {
+   "a": "montee-electorale-du-nazisme",
+   "q": "Quel score fait le parti nazi en juillet 1932 ?",
+   "r": "37,3 % (1er parti)",
+   "p": [
+    [
+     "18,3 %",
+     "en 1930"
+    ],
+    [
+     "43,9 %",
+     "en mars 1933, sous la contrainte"
+    ],
+    [
+     "2,6 %",
+     "en 1928"
+    ]
+   ]
+  },
+  {
+   "a": "montee-electorale-du-nazisme",
+   "q": "Comment Hitler arrive-t-il au pouvoir ?",
+   "r": "Il est nommé chancelier, sans majorité",
+   "p": [
+    [
+     "Il gagne la majorité absolue des voix",
+     "62,7 % des Allemands ne votent pas nazi en juillet 1932"
+    ],
+    [
+     "Il réussit un coup d'État",
+     "le putsch de Munich (1923) échoue"
+    ],
+    [
+     "Il est élu président",
+     "il perd contre Hindenburg en 1932"
+    ]
+   ]
+  },
+  {
+   "a": "6-fevrier-1934",
+   "q": "Que se passe-t-il à Paris le 6 février 1934 ?",
+   "r": "Les ligues d'extrême droite manifestent contre la Chambre : une quinzaine de morts",
+   "p": [
+    [
+     "Le Front populaire gagne les élections",
+     "mai 1936"
+    ],
+    [
+     "La signature des accords Matignon",
+     "juin 1936"
+    ],
+    [
+     "Un coup d'État fasciste réussi",
+     "la République tient"
+    ]
+   ]
+  },
+  {
+   "a": "invasion-de-la-mandchourie",
+   "q": "Quel État fantoche le Japon crée-t-il en Mandchourie ?",
+   "r": "Le Mandchoukouo",
+   "p": [
+    [
+     "Formose",
+     "colonie japonaise depuis 1895"
+    ],
+    [
+     "Le Guomindang",
+     "parti nationaliste chinois"
+    ],
+    [
+     "La Corée",
+     "annexée en 1910"
+    ]
+   ]
+  },
+  {
+   "a": "invasion-de-la-mandchourie",
+   "q": "Quelle conséquence a l'invasion de la Mandchourie pour la SDN ?",
+   "r": "Le Japon quitte la SDN (1933) : première faille de la sécurité collective",
+   "p": [
+    [
+     "Le Japon est exclu de la SDN",
+     "il part de lui-même"
+    ],
+    [
+     "La SDN envoie une armée",
+     "elle n'en a pas"
+    ],
+    [
+     "Les États-Unis entrent à la SDN",
+     "jamais"
+    ]
+   ]
+  },
+  {
+   "a": "axe-rome-berlin-tokyo",
+   "q": "Quel pacte de 1940 élargit l'Axe au Japon ?",
+   "r": "Le pacte tripartite",
+   "p": [
+    [
+     "Le pacte d'Acier",
+     "1939, Italie-Allemagne seulement"
+    ],
+    [
+     "Le pacte anti-Komintern",
+     "1936, Allemagne-Japon"
+    ],
+    [
+     "Le pacte germano-soviétique",
+     "1939, avec Staline"
+    ]
+   ]
+  },
+  {
+   "a": "coups-de-force-hitleriens",
+   "q": "Quand Hitler remilitarise-t-il la Rhénanie ?",
+   "r": "Le 7 mars 1936",
+   "p": [
+    [
+     "En mars 1938",
+     "c'est l'Anschluss"
+    ],
+    [
+     "En 1935",
+     "rétablissement du service militaire"
+    ],
+    [
+     "En septembre 1938",
+     "Munich, les Sudètes"
+    ]
+   ]
+  },
+  {
+   "a": "front-de-stresa",
+   "q": "Qu'est-ce qui brise le front de Stresa (1935) ?",
+   "r": "L'attaque de l'Éthiopie par Mussolini",
+   "p": [
+    [
+     "L'Anschluss",
+     "1938, le front est déjà mort"
+    ],
+    [
+     "La guerre d'Espagne",
+     "1936"
+    ],
+    [
+     "Le pacte germano-soviétique",
+     "1939"
+    ]
+   ]
+  },
+  {
+   "a": "anschluss",
+   "q": "Qu'est-ce que l'Anschluss (mars 1938) ?",
+   "r": "L'annexion de l'Autriche par l'Allemagne",
+   "p": [
+    [
+     "L'annexion des Sudètes",
+     "Munich, septembre 1938"
+    ],
+    [
+     "L'invasion de la Pologne",
+     "septembre 1939"
+    ],
+    [
+     "La remilitarisation de la Rhénanie",
+     "1936"
+    ]
+   ]
+  },
+  {
+   "a": "contestation-coloniale",
+   "q": "Quelle grande révolte a lieu en Palestine de 1936 à 1939 ?",
+   "r": "Une révolte arabe contre les Britanniques et l'immigration juive",
+   "p": [
+    [
+     "La révolte du Rif",
+     "Maroc, 1921-1926"
+    ],
+    [
+     "Le soulèvement de Yen Bai",
+     "Indochine, 1930"
+    ],
+    [
+     "La révolte des Boxers",
+     "Chine, 1899-1901"
+    ]
+   ]
+  },
+  {
+   "a": "guerre-d-ethiopie",
+   "q": "Qui est l'empereur d'Éthiopie attaqué par l'Italie en 1935 ?",
+   "r": "Hailé Sélassié",
+   "p": [
+    [
+     "Ménélik II",
+     "il bat l'Italie à Adoua (1896)"
+    ],
+    [
+     "Farouk",
+     "roi d'Égypte"
+    ],
+    [
+     "Victor-Emmanuel III",
+     "roi d'Italie"
+    ]
+   ]
+  },
+  {
+   "a": "guerre-d-espagne",
+   "q": "Quelle politique la France de Blum et le Royaume-Uni choisissent-ils pendant la guerre d'Espagne ?",
+   "r": "La non-intervention",
+   "p": [
+    [
+     "L'envoi des Brigades internationales",
+     "ce sont des volontaires, aidés par l'URSS"
+    ],
+    [
+     "Le soutien à Franco",
+     "ce sont Hitler et Mussolini"
+    ],
+    [
+     "Les sanctions de la SDN",
+     "c'est pour l'Éthiopie"
+    ]
+   ]
+  },
+  {
+   "a": "guerre-d-espagne",
+   "q": "Quelle ville basque est bombardée par l'aviation allemande en 1937 ?",
+   "r": "Guernica",
+   "p": [
+    [
+     "Madrid",
+     "assiégée, mais ce n'est pas Guernica"
+    ],
+    [
+     "Barcelone",
+     "bombardée aussi, par l'aviation italienne en 1938"
+    ],
+    [
+     "Coventry",
+     "Angleterre, 1940"
+    ]
+   ]
+  },
+  {
+   "a": "guerre-civile-chinoise",
+   "q": "Qui affronte Mao Zedong dans la guerre civile chinoise ?",
+   "r": "Tchang Kaï-chek (Guomindang)",
+   "p": [
+    [
+     "Sun Yat-sen",
+     "mort en 1925"
+    ],
+    [
+     "Puyi",
+     "empereur fantoche du Mandchoukouo"
+    ],
+    [
+     "Zhou Enlai",
+     "compagnon de Mao"
+    ]
+   ]
+  },
+  {
+   "a": "guerre-civile-chinoise",
+   "q": "Quelle retraite des communistes chinois a lieu en 1934-1935 ?",
+   "r": "La Longue Marche",
+   "p": [
+    [
+     "Le Grand Bond en avant",
+     "1958, après la victoire"
+    ],
+    [
+     "La Révolution culturelle",
+     "1966"
+    ],
+    [
+     "Les Cent Fleurs",
+     "1956"
+    ]
+   ]
+  },
+  {
+   "a": "guerre-sino-japonaise",
+   "q": "Quel massacre japonais a lieu en Chine en décembre 1937 ?",
+   "r": "Le sac de Nankin",
+   "p": [
+    [
+     "Le massacre d'Amritsar",
+     "Inde, 1919, armée britannique"
+    ],
+    [
+     "L'incident de Moukden",
+     "1931, prétexte en Mandchourie"
+    ],
+    [
+     "Le massacre de Sétif",
+     "Algérie, 1945"
+    ]
+   ]
+  },
+  {
+   "a": "accords-de-munich",
+   "q": "Quel territoire les accords de Munich laissent-ils annexer par Hitler ?",
+   "r": "Les Sudètes",
+   "p": [
+    [
+     "L'Autriche",
+     "l'Anschluss, mars 1938"
+    ],
+    [
+     "Le corridor de Dantzig",
+     "prétexte de l'invasion de la Pologne, 1939"
+    ],
+    [
+     "La Rhénanie",
+     "remilitarisée en 1936"
+    ]
+   ]
+  },
+  {
+   "a": "fascisme",
+   "q": "Quand Mussolini organise-t-il la marche sur Rome ?",
+   "r": "En octobre 1922",
+   "p": [
+    [
+     "En 1925",
+     "début de la dictature"
+    ],
+    [
+     "En 1935",
+     "attaque de l'Éthiopie"
+    ],
+    [
+     "En 1919",
+     "fondation des faisceaux"
+    ]
+   ]
+  },
+  {
+   "a": "nazisme",
+   "q": "Par quoi les lois de Nuremberg (1935) se caractérisent-elles ?",
+   "r": "Un racisme et un antisémitisme d'État",
+   "p": [
+    [
+     "Le jugement des criminels nazis",
+     "le procès de Nuremberg, 1945-1946"
+    ],
+    [
+     "Le rétablissement du service militaire",
+     "1935 aussi, mais sans lien"
+    ],
+    [
+     "La sortie de la SDN",
+     "1933"
+    ]
+   ]
+  },
+  {
+   "a": "regimes-autoritaires",
+   "q": "Quel dirigeant nationalise le pétrole mexicain en 1938 ?",
+   "r": "Lázaro Cárdenas",
+   "p": [
+    [
+     "Getúlio Vargas",
+     "Brésil, Estado Novo"
+    ],
+    [
+     "Porfirio Díaz",
+     "renversé en 1910"
+    ],
+    [
+     "Juan Perón",
+     "Argentine, après 1946"
+    ]
+   ]
+  },
+  {
+   "a": "front-populaire",
+   "q": "Que prévoient les accords Matignon (juin 1936) ?",
+   "r": "La semaine de 40 heures et deux semaines de congés payés",
+   "p": [
+    [
+     "La nationalisation de toutes les entreprises",
+     "non"
+    ],
+    [
+     "Le droit de vote des femmes",
+     "1944"
+    ],
+    [
+     "La sécurité sociale",
+     "1945"
+    ]
+   ]
+  },
+  {
+   "a": "krach-de-wall-street",
+   "q": "Quel jour est le « jeudi noir » de Wall Street ?",
+   "r": "Le 24 octobre 1929",
+   "p": [
+    [
+     "Le 29 octobre 1929",
+     "le « mardi noir », quelques jours après"
+    ],
+    [
+     "Le 15 novembre 1923",
+     "sommet de l'hyperinflation allemande"
+    ],
+    [
+     "Le 30 janvier 1933",
+     "Hitler chancelier"
+    ]
+   ]
+  },
+  {
+   "a": "gold-exchange-standard",
+   "q": "Quelle conférence de 1922 fonde le Gold Exchange Standard ?",
+   "r": "La conférence de Gênes",
+   "p": [
+    [
+     "La conférence de Bretton Woods",
+     "1944"
+    ],
+    [
+     "La conférence de Locarno",
+     "1925, frontières"
+    ],
+    [
+     "La conférence de Lausanne",
+     "1932, fin des réparations"
+    ]
+   ]
+  },
+  {
+   "a": "retrait-americain",
+   "q": "Qui refuse de ratifier le traité de Versailles en 1920 ?",
+   "r": "Le Sénat américain",
+   "p": [
+    [
+     "Le Parlement britannique",
+     "il ratifie"
+    ],
+    [
+     "La Chambre française",
+     "elle ratifie"
+    ],
+    [
+     "Le Reichstag",
+     "l'Allemagne signe, contrainte"
+    ]
+   ]
+  }
+ ],
+ "M1-T1-C4-monde-1945.html": [
+  {
+   "a": "hiroshima-et-nagasaki",
+   "q": "Quand les bombes atomiques frappent-elles Hiroshima et Nagasaki ?",
+   "r": "Les 6 et 9 août 1945",
+   "p": [
+    [
+     "Le 8 mai 1945",
+     "capitulation allemande"
+    ],
+    [
+     "Le 2 septembre 1945",
+     "capitulation japonaise signée"
+    ],
+    [
+     "Le 7 décembre 1941",
+     "Pearl Harbor"
+    ]
+   ]
+  },
+  {
+   "a": "hiroshima-et-nagasaki",
+   "q": "Qui écrit, dans Combat le 8 août 1945 : « La civilisation mécanique vient de parvenir à son dernier degré de sauvagerie » ?",
+   "r": "Albert Camus",
+   "p": [
+    [
+     "Jean-Paul Sartre",
+     "l'existentialisme, l'engagement"
+    ],
+    [
+     "Primo Levi",
+     "Si c'est un homme"
+    ],
+    [
+     "Raymond Aron",
+     "Le Figaro, pas Combat ici"
+    ]
+   ]
+  },
+  {
+   "a": "destructions-materielles",
+   "q": "Quel pays perd les 4/5e de son potentiel industriel pendant la guerre ?",
+   "r": "La Pologne",
+   "p": [
+    [
+     "La France",
+     "tombée à 40 % de son niveau de 1939"
+    ],
+    [
+     "Le Royaume-Uni",
+     "bombardé, mais pas à ce point"
+    ],
+    [
+     "L'Italie",
+     "touchée, mais moins"
+    ]
+   ]
+  },
+  {
+   "a": "destructions-materielles",
+   "q": "En 1945, à quel niveau tombe le potentiel industriel français par rapport à 1939 ?",
+   "r": "40 %",
+   "p": [
+    [
+     "80 %",
+     "trop optimiste"
+    ],
+    [
+     "10 %",
+     "trop bas"
+    ],
+    [
+     "20 %",
+     "c'est plutôt ce qui reste à la Pologne"
+    ]
+   ]
+  },
+  {
+   "a": "decouverte-des-camps",
+   "q": "Qui libère Auschwitz, le 27 janvier 1945 ?",
+   "r": "L'Armée rouge",
+   "p": [
+    [
+     "L'armée américaine",
+     "elle libère Dachau et Buchenwald"
+    ],
+    [
+     "L'armée britannique",
+     "elle libère Bergen-Belsen"
+    ],
+    [
+     "La Résistance polonaise",
+     "non"
+    ]
+   ]
+  },
+  {
+   "a": "decouverte-des-camps",
+   "q": "Quel film d'Alain Resnais (1956) montre les camps ?",
+   "r": "Nuit et brouillard",
+   "p": [
+    [
+     "Allemagne année zéro",
+     "Rossellini, 1948"
+    ],
+    [
+     "Shoah",
+     "Claude Lanzmann, 1985"
+    ],
+    [
+     "Si c'est un homme",
+     "livre de Primo Levi, 1947"
+    ]
+   ]
+  },
+  {
+   "a": "proces-de-tokyo",
+   "q": "Pourquoi l'empereur Hirohito n'est-il pas jugé au procès de Tokyo ?",
+   "r": "Les Américains le gardent comme symbole pour gouverner le Japon",
+   "p": [
+    [
+     "Il est mort en 1945",
+     "il règne jusqu'en 1989"
+    ],
+    [
+     "Il a fui en Chine",
+     "non"
+    ],
+    [
+     "Il a été jugé à Nuremberg",
+     "non"
+    ]
+   ]
+  },
+  {
+   "a": "proces-de-tokyo",
+   "q": "Quel général japonais est condamné à mort au procès de Tokyo ?",
+   "r": "Tojo",
+   "p": [
+    [
+     "MacArthur",
+     "le général américain qui occupe le Japon"
+    ],
+    [
+     "Hirohito",
+     "l'empereur, pas jugé"
+    ],
+    [
+     "Yamamoto",
+     "l'amiral de Pearl Harbor, tué en 1943"
+    ]
+   ]
+  },
+  {
+   "a": "pays-enrichis-par-la-guerre",
+   "q": "Quels pays s'industrialisent fortement grâce à la guerre ?",
+   "r": "Le Brésil, l'Argentine et le Canada",
+   "p": [
+    [
+     "La France et le Royaume-Uni",
+     "ils liquident au contraire leurs avoirs"
+    ],
+    [
+     "La Pologne et l'URSS",
+     "ravagées"
+    ],
+    [
+     "L'Italie et le Japon",
+     "vaincus"
+    ]
+   ]
+  },
+  {
+   "a": "conference-de-teheran",
+   "q": "Que décident les « Trois Grands » à Téhéran (décembre 1943) ?",
+   "r": "Ouvrir un second front à l'Ouest",
+   "p": [
+    [
+     "Créer l'ONU",
+     "c'est San Francisco, 1945"
+    ],
+    [
+     "Diviser l'Allemagne en 4 zones",
+     "Yalta et Potsdam"
+    ],
+    [
+     "Lancer la bombe atomique",
+     "décision américaine seule"
+    ]
+   ]
+  },
+  {
+   "a": "course-a-l-europe",
+   "q": "Après 1945, qu'est-ce qui décide du système politique de chaque pays d'Europe ?",
+   "r": "L'armée qui l'a libéré : là où elle s'arrête, son système s'impose",
+   "p": [
+    [
+     "Un partage du monde signé à Yalta",
+     "c'est un mythe"
+    ],
+    [
+     "Des élections libres partout",
+     "promises à l'Est, jamais tenues"
+    ],
+    [
+     "Le vote de l'ONU",
+     "non"
+    ]
+   ]
+  },
+  {
+   "a": "democraties-a-reconstruire",
+   "q": "Quelles dictatures survivent à 1945 en Europe de l'Ouest ?",
+   "r": "L'Espagne et le Portugal",
+   "p": [
+    [
+     "L'Italie et la Grèce",
+     "l'Italie devient une république en 1946"
+    ],
+    [
+     "L'Autriche et la Hongrie",
+     "non"
+    ],
+    [
+     "La Suisse et la Suède",
+     "des démocraties neutres"
+    ]
+   ]
+  },
+  {
+   "a": "democraties-a-reconstruire",
+   "q": "Qu'arrive-t-il à la monarchie italienne en 1946 ?",
+   "r": "Elle est abolie par référendum",
+   "p": [
+    [
+     "Elle est rétablie",
+     "non"
+    ],
+    [
+     "Elle devient parlementaire sous Mussolini",
+     "non"
+    ],
+    [
+     "Elle s'exile en Espagne",
+     "non"
+    ]
+   ]
+  },
+  {
+   "a": "traites-de-paris",
+   "q": "Avec quels pays les traités de Paris (février 1947) sont-ils signés ?",
+   "r": "L'Italie, la Roumanie, la Hongrie, la Bulgarie et la Finlande",
+   "p": [
+    [
+     "L'Allemagne et le Japon",
+     "l'Allemagne attend 1990, le Japon 1951"
+    ],
+    [
+     "L'Autriche",
+     "traité en 1955"
+    ],
+    [
+     "La Pologne et la Tchécoslovaquie",
+     "pays alliés, pas vaincus"
+    ]
+   ]
+  },
+  {
+   "a": "traites-de-paris",
+   "q": "Quand la question allemande est-elle enfin réglée ?",
+   "r": "En 1990",
+   "p": [
+    [
+     "En 1947",
+     "traités de Paris, sans l'Allemagne"
+    ],
+    [
+     "En 1955",
+     "traité avec l'Autriche"
+    ],
+    [
+     "En 1949",
+     "naissance des deux Allemagnes"
+    ]
+   ]
+  },
+  {
+   "a": "expulsion-des-allemands-de-l-est",
+   "q": "Combien d'Allemands sont expulsés d'Europe de l'Est après 1945 ?",
+   "r": "12 à 14 millions",
+   "p": [
+    [
+     "1 à 2 millions",
+     "trop peu"
+    ],
+    [
+     "40 millions",
+     "trop"
+    ],
+    [
+     "6 millions",
+     "c'est le nombre de victimes de la Shoah"
+    ]
+   ]
+  },
+  {
+   "a": "recompositions-en-asie",
+   "q": "Où la Corée est-elle coupée en deux en 1945 ?",
+   "r": "Au 38e parallèle",
+   "p": [
+    [
+     "Au 17e parallèle",
+     "le Vietnam, 1954"
+    ],
+    [
+     "Au 49e parallèle",
+     "frontière Canada-États-Unis"
+    ],
+    [
+     "À la rivière Yalou",
+     "frontière avec la Chine"
+    ]
+   ]
+  },
+  {
+   "a": "recompositions-en-asie",
+   "q": "Que récupère la Chine en 1945 ?",
+   "r": "Formose (Taïwan)",
+   "p": [
+    [
+     "La Corée",
+     "coupée entre Soviétiques et Américains"
+    ],
+    [
+     "Les Kouriles",
+     "annexées par l'URSS"
+    ],
+    [
+     "Hong Kong",
+     "rendue en 1997"
+    ]
+   ]
+  },
+  {
+   "a": "occupation-du-japon",
+   "q": "Qui dirige l'occupation américaine du Japon (1945-1952) ?",
+   "r": "Le général MacArthur",
+   "p": [
+    [
+     "Le général Eisenhower",
+     "l'Europe"
+    ],
+    [
+     "Le président Truman",
+     "il décide depuis Washington"
+    ],
+    [
+     "Le général Tojo",
+     "condamné à mort"
+    ]
+   ]
+  },
+  {
+   "a": "occupation-du-japon",
+   "q": "Que prévoit l'article 9 de la Constitution japonaise de 1947 ?",
+   "r": "Le Japon renonce à la guerre",
+   "p": [
+    [
+     "L'empereur garde tous ses pouvoirs",
+     "il devient un simple symbole"
+    ],
+    [
+     "Le Japon rejoint l'OTAN",
+     "non"
+    ],
+    [
+     "Le Japon rend la Corée",
+     "non"
+    ]
+   ]
+  },
+  {
+   "a": "ebranlement-des-empires",
+   "q": "Qui proclame l'indépendance du Vietnam le 2 septembre 1945 ?",
+   "r": "Hô Chi Minh",
+   "p": [
+    [
+     "Soekarno",
+     "l'Indonésie"
+    ],
+    [
+     "Bao Dai",
+     "il abdique, puis revient avec la France"
+    ],
+    [
+     "Ngo Dinh Diem",
+     "Sud-Vietnam, 1955"
+    ]
+   ]
+  },
+  {
+   "a": "ebranlement-des-empires",
+   "q": "Qu'est-ce qui brise le mythe de la supériorité blanche en Asie ?",
+   "r": "Les défaites européennes face au Japon",
+   "p": [
+    [
+     "La bombe atomique",
+     "non"
+    ],
+    [
+     "La création de l'ONU",
+     "non"
+    ],
+    [
+     "La révolution chinoise",
+     "1949, plus tard"
+    ]
+   ]
+  },
+  {
+   "a": "massacres-de-setif-et-guelma",
+   "q": "Que se passe-t-il en Algérie le 8 mai 1945 ?",
+   "r": "Des manifestations nationalistes sont réprimées dans le sang (Sétif, Guelma)",
+   "p": [
+    [
+     "L'Algérie devient indépendante",
+     "1962"
+    ],
+    [
+     "Le FLN déclenche l'insurrection",
+     "1er novembre 1954"
+    ],
+    [
+     "Les accords d'Évian sont signés",
+     "1962"
+    ]
+   ]
+  },
+  {
+   "a": "genese-des-nations-unies",
+   "q": "Quelle conférence de 1944 dessine le plan de l'ONU ?",
+   "r": "Dumbarton Oaks",
+   "p": [
+    [
+     "Bretton Woods",
+     "1944 aussi, mais pour la monnaie"
+    ],
+    [
+     "San Francisco",
+     "1945 : la Charte"
+    ],
+    [
+     "Téhéran",
+     "1943 : le second front"
+    ]
+   ]
+  },
+  {
+   "a": "genese-des-nations-unies",
+   "q": "Où le droit de veto des grandes puissances est-il décidé ?",
+   "r": "À Yalta",
+   "p": [
+    [
+     "À Potsdam",
+     "l'Allemagne"
+    ],
+    [
+     "À Téhéran",
+     "le second front"
+    ],
+    [
+     "À Genève",
+     "siège de la SDN"
+    ]
+   ]
+  },
+  {
+   "a": "espoirs-de-1945",
+   "q": "Qui remplace Churchill le 26 juillet 1945 ?",
+   "r": "Clement Attlee",
+   "p": [
+    [
+     "Neville Chamberlain",
+     "mort en 1940"
+    ],
+    [
+     "Anthony Eden",
+     "il succède à Churchill en 1955"
+    ],
+    [
+     "Harold Macmillan",
+     "1957"
+    ]
+   ]
+  },
+  {
+   "a": "onu",
+   "q": "Combien d'États fondent l'ONU à San Francisco en 1945 ?",
+   "r": "51",
+   "p": [
+    [
+     "27",
+     "les États de la conférence de 1919"
+    ],
+    [
+     "193",
+     "les membres d'aujourd'hui"
+    ],
+    [
+     "5",
+     "les membres permanents du Conseil de sécurité"
+    ]
+   ]
+  },
+  {
+   "a": "institutions-specialisees",
+   "q": "Laquelle de ces organisations est une institution spécialisée de l'ONU ?",
+   "r": "L'UNESCO",
+   "p": [
+    [
+     "L'OTAN",
+     "alliance militaire"
+    ],
+    [
+     "Le Komintern",
+     "l'Internationale communiste"
+    ],
+    [
+     "L'OCDE",
+     "organisation des pays riches"
+    ]
+   ]
+  },
+  {
+   "a": "declaration-universelle-des-droits-de-l-homme",
+   "q": "Qui rédige notamment la Déclaration universelle des droits de l'homme (1948) ?",
+   "r": "René Cassin et Eleanor Roosevelt",
+   "p": [
+    [
+     "Raphaël Lemkin et Hersch Lauterpacht",
+     "ils forgent « génocide » et « crime contre l'humanité »"
+    ],
+    [
+     "Jean Monnet et Robert Schuman",
+     "la construction européenne"
+    ],
+    [
+     "Keynes et White",
+     "Bretton Woods"
+    ]
+   ]
+  },
+  {
+   "a": "etat-providence",
+   "q": "Quel plan britannique de 1942 veut protéger chacun « du berceau à la tombe » ?",
+   "r": "Le plan Beveridge",
+   "p": [
+    [
+     "Le plan Marshall",
+     "aide à l'Europe, 1947"
+    ],
+    [
+     "Le plan Morgenthau",
+     "désindustrialiser l'Allemagne"
+    ],
+    [
+     "Le New Deal",
+     "Roosevelt, 1933"
+    ]
+   ]
+  },
+  {
+   "a": "conference-de-potsdam",
+   "q": "Que sont les « 4 D » décidés à Potsdam pour l'Allemagne ?",
+   "r": "Dénazification, démilitarisation, démocratisation, décartellisation",
+   "p": [
+    [
+     "Division, désarmement, dédommagement, dépeuplement",
+     "non"
+    ],
+    [
+     "Démembrement, désindustrialisation, dette, défense",
+     "c'est plutôt le plan Morgenthau, abandonné"
+    ],
+    [
+     "Dénazification, division, décolonisation, dollar",
+     "non"
+    ]
+   ]
+  },
+  {
+   "a": "conference-de-yalta",
+   "q": "Qu'est-ce qui est faux à propos de Yalta ?",
+   "r": "L'idée d'un « partage du monde » entre les Trois Grands",
+   "p": [
+    [
+     "La promesse d'élections libres en Europe libérée",
+     "vraie : « Déclaration sur l'Europe libérée »"
+    ],
+    [
+     "Une zone d'occupation pour la France",
+     "vraie"
+    ],
+    [
+     "L'entrée en guerre de l'URSS contre le Japon",
+     "vraie"
+    ]
+   ]
+  },
+  {
+   "a": "bilan-humain",
+   "q": "Pendant la Seconde Guerre mondiale, qui sont pour la première fois les principales victimes ?",
+   "r": "Les civils",
+   "p": [
+    [
+     "Les soldats",
+     "c'était le cas en 1914-1918"
+    ],
+    [
+     "Les prisonniers de guerre",
+     "non"
+    ],
+    [
+     "Les marins",
+     "non"
+    ]
+   ]
+  }
+ ],
+ "M1-T1-C5-guerre-froide.html": [
+  {
+   "a": "otan",
+   "q": "Quand et où l'OTAN est-elle fondée ?",
+   "r": "Le 4 avril 1949, à Washington",
+   "p": [
+    [
+     "Le 14 mai 1955, à Varsovie",
+     "c'est le pacte de Varsovie"
+    ],
+    [
+     "Le 5 juin 1947, à Harvard",
+     "discours de Marshall"
+    ],
+    [
+     "Le 26 juin 1945, à San Francisco",
+     "l'ONU"
+    ]
+   ]
+  },
+  {
+   "a": "otan",
+   "q": "Quelle résolution du Sénat américain (1948) rend l'OTAN possible ?",
+   "r": "La résolution Vandenberg",
+   "p": [
+    [
+     "La doctrine Truman",
+     "1947 : aide aux peuples libres, pas une alliance"
+    ],
+    [
+     "Les Neutrality Acts",
+     "l'inverse : l'isolationnisme des années 1930"
+    ],
+    [
+     "La doctrine Monroe",
+     "1823"
+    ]
+   ]
+  },
+  {
+   "a": "otan",
+   "q": "Quelle alliance de l'Est répond à l'OTAN en 1955 ?",
+   "r": "Le pacte de Varsovie",
+   "p": [
+    [
+     "Le Kominform",
+     "1947 : coordination des partis communistes"
+    ],
+    [
+     "Le CAEM (Comecon)",
+     "1949 : économie"
+    ],
+    [
+     "L'OTASE",
+     "alliance occidentale en Asie"
+    ]
+   ]
+  },
+  {
+   "a": "suez",
+   "q": "Pourquoi Nasser nationalise-t-il le canal de Suez en juillet 1956 ?",
+   "r": "Pour financer le barrage d'Assouan, après le retrait des crédits américains",
+   "p": [
+    [
+     "Pour punir Israël après la guerre des Six-Jours",
+     "1967, plus tard"
+    ],
+    [
+     "Pour rejoindre le pacte de Bagdad",
+     "Nasser le combat"
+    ],
+    [
+     "Pour le rendre au Royaume-Uni",
+     "l'inverse"
+    ]
+   ]
+  },
+  {
+   "a": "suez",
+   "q": "Qui impose le retrait franco-britannique de Suez en 1956 ?",
+   "r": "Les États-Unis et l'URSS",
+   "p": [
+    [
+     "L'OTAN",
+     "non"
+    ],
+    [
+     "La Ligue arabe",
+     "non"
+    ],
+    [
+     "Israël",
+     "il attaque avec eux"
+    ]
+   ]
+  },
+  {
+   "a": "spoutnik",
+   "q": "Qu'est-ce que Spoutnik (octobre 1957) ?",
+   "r": "Le premier satellite artificiel, lancé par l'URSS",
+   "p": [
+    [
+     "Le premier homme dans l'espace",
+     "Gagarine, 1961"
+    ],
+    [
+     "La première bombe H soviétique",
+     "1953"
+    ],
+    [
+     "Le premier pas sur la Lune",
+     "Apollo 11, 1969, américain"
+    ]
+   ]
+  },
+  {
+   "a": "ids",
+   "q": "Qu'est-ce que l'Initiative de défense stratégique (1983) ?",
+   "r": "Le projet de bouclier antimissile spatial de Reagan",
+   "p": [
+    [
+     "Le traité de limitation des armements",
+     "SALT I, 1972"
+    ],
+    [
+     "Le déploiement des fusées Pershing II",
+     "la réponse aux SS-20, pas l'IDS"
+    ],
+    [
+     "Le programme spatial soviétique",
+     "non"
+    ]
+   ]
+  },
+  {
+   "a": "ids",
+   "q": "Quel effet l'IDS a-t-elle sur l'URSS ?",
+   "r": "Elle l'épuise financièrement, à force de vouloir suivre",
+   "p": [
+    [
+     "Elle la pousse à envahir l'Afghanistan",
+     "décembre 1979, avant l'IDS"
+    ],
+    [
+     "Elle la protège des missiles américains",
+     "c'est un projet américain"
+    ],
+    [
+     "Elle n'a aucun effet",
+     "elle pèse sur son budget"
+    ]
+   ]
+  },
+  {
+   "a": "solidarnosc",
+   "q": "Qui soutient le syndicat polonais Solidarnosc ?",
+   "r": "Le pape Jean-Paul II",
+   "p": [
+    [
+     "Le général Jaruzelski",
+     "il l'écrase par l'état de guerre"
+    ],
+    [
+     "Brejnev",
+     "il menace la Pologne"
+    ],
+    [
+     "Tito",
+     "Yougoslavie"
+    ]
+   ]
+  },
+  {
+   "a": "solidarnosc",
+   "q": "Comment Solidarnosc est-il écrasé fin 1981 ?",
+   "r": "Par l'état de guerre du général Jaruzelski",
+   "p": [
+    [
+     "Par une invasion soviétique",
+     "Moscou n'intervient pas directement"
+    ],
+    [
+     "Par les chars du pacte de Varsovie",
+     "c'est Prague en 1968"
+    ],
+    [
+     "Par un référendum",
+     "non"
+    ]
+   ]
+  },
+  {
+   "a": "rideau-fer",
+   "q": "Comment appelle-t-on la chute pacifique du régime communiste en Tchécoslovaquie (novembre 1989) ?",
+   "r": "La révolution de velours",
+   "p": [
+    [
+     "Le printemps de Prague",
+     "1968, écrasé"
+    ],
+    [
+     "La révolution des œillets",
+     "Portugal, 1974"
+    ],
+    [
+     "La normalisation",
+     "le retour à l'ordre après 1968"
+    ]
+   ]
+  },
+  {
+   "a": "rideau-fer",
+   "q": "Dans quel pays la chute du communisme en 1989 est-elle violente ?",
+   "r": "La Roumanie",
+   "p": [
+    [
+     "La Hongrie",
+     "ouverture négociée"
+    ],
+    [
+     "La Tchécoslovaquie",
+     "révolution de velours"
+    ],
+    [
+     "La RDA",
+     "le Mur tombe sans violence"
+    ]
+   ]
+  },
+  {
+   "a": "american-way-of-life",
+   "q": "Qu'est-ce que l'American Way of Life ?",
+   "r": "Une image idéalisée du mode de vie américain : confort, consommation, maison, voiture",
+   "p": [
+    [
+     "Le programme de Roosevelt contre la crise",
+     "le New Deal"
+    ],
+    [
+     "La politique étrangère de Kennedy",
+     "la Nouvelle Frontière"
+    ],
+    [
+     "Le refus de s'engager à l'étranger",
+     "l'isolationnisme"
+    ]
+   ]
+  },
+  {
+   "a": "droits-civiques",
+   "q": "Quelle contestation interne majeure ébranle le modèle américain dans les années 1950-1960 ?",
+   "r": "La question raciale et le mouvement des droits civiques",
+   "p": [
+    [
+     "Le maccarthysme",
+     "répression anticommuniste, pas une contestation du modèle"
+    ],
+    [
+     "Le Watergate",
+     "1972-1974"
+    ],
+    [
+     "La Grande Dépression",
+     "1929"
+    ]
+   ]
+  },
+  {
+   "a": "watergate",
+   "q": "Quel président démissionne à cause du Watergate (1974) ?",
+   "r": "Richard Nixon",
+   "p": [
+    [
+     "John F. Kennedy",
+     "assassiné en 1963"
+    ],
+    [
+     "Lyndon Johnson",
+     "il renonce à se représenter en 1968"
+    ],
+    [
+     "Gerald Ford",
+     "il succède à Nixon"
+    ]
+   ]
+  },
+  {
+   "a": "guerre-vietnam",
+   "q": "Quand tombe Saïgon, fin de la guerre du Vietnam ?",
+   "r": "En 1975",
+   "p": [
+    [
+     "En 1973",
+     "accords de Paris, retrait américain"
+    ],
+    [
+     "En 1965",
+     "début de l'intervention massive"
+    ],
+    [
+     "En 1954",
+     "Dien Bien Phu, défaite française"
+    ]
+   ]
+  },
+  {
+   "a": "guerre-vietnam",
+   "q": "Quelle théorie justifie l'intervention américaine massive au Vietnam ?",
+   "r": "La théorie des dominos",
+   "p": [
+    [
+     "La théorie du Heartland",
+     "Mackinder"
+    ],
+    [
+     "Le choc des civilisations",
+     "Huntington, 1993"
+    ],
+    [
+     "La doctrine Brejnev",
+     "soviétique"
+    ]
+   ]
+  },
+  {
+   "a": "normalisation",
+   "q": "Qui incarne le « socialisme à visage humain » du printemps de Prague (1968) ?",
+   "r": "Alexander Dubček",
+   "p": [
+    [
+     "Imre Nagy",
+     "Hongrie, 1956"
+    ],
+    [
+     "Lech Wałęsa",
+     "Solidarnosc, Pologne"
+    ],
+    [
+     "Václav Havel",
+     "dissident, président en 1989"
+    ]
+   ]
+  },
+  {
+   "a": "normalisation",
+   "q": "Comment est écrasé le printemps de Prague ?",
+   "r": "Par les troupes du pacte de Varsovie",
+   "p": [
+    [
+     "Par l'armée tchécoslovaque seule",
+     "non"
+    ],
+    [
+     "Par l'OTAN",
+     "non"
+    ],
+    [
+     "Par un référendum",
+     "non"
+    ]
+   ]
+  },
+  {
+   "a": "rupture-sino-sovietique",
+   "q": "Que reproche Pékin à Moscou lors de la rupture sino-soviétique ?",
+   "r": "Sa coexistence pacifique, jugée trop conciliante avec l'Ouest",
+   "p": [
+    [
+     "Son intervention en Hongrie",
+     "Mao l'approuve"
+    ],
+    [
+     "Son refus de la planification",
+     "non"
+    ],
+    [
+     "Son alliance avec les États-Unis",
+     "elle n'existe pas"
+    ]
+   ]
+  },
+  {
+   "a": "propagande",
+   "q": "À quoi l'aide américaine à la France est-elle conditionnée après la guerre ?",
+   "r": "À la diffusion des films hollywoodiens",
+   "p": [
+    [
+     "À la sortie de la France de l'OTAN",
+     "l'inverse"
+    ],
+    [
+     "À l'indépendance de l'Algérie",
+     "non"
+    ],
+    [
+     "À l'interdiction du PCF",
+     "non"
+    ]
+   ]
+  },
+  {
+   "a": "doctrine-gaulliste",
+   "q": "Que fait de Gaulle en 1966 vis-à-vis de l'OTAN ?",
+   "r": "Il retire la France du commandement intégré",
+   "p": [
+    [
+     "Il quitte l'alliance atlantique",
+     "la France reste membre de l'Alliance"
+    ],
+    [
+     "Il rejoint le pacte de Varsovie",
+     "non"
+    ],
+    [
+     "Il fonde l'OTAN",
+     "1949"
+    ]
+   ]
+  },
+  {
+   "a": "doctrine-gaulliste",
+   "q": "Comment de Gaulle définit-il l'Europe qu'il souhaite ?",
+   "r": "« De l'Atlantique à l'Oural »",
+   "p": [
+    [
+     "« L'Europe des Six »",
+     "la CEE de 1957"
+    ],
+    [
+     "« La maison commune européenne »",
+     "Gorbatchev"
+    ],
+    [
+     "« Les États-Unis d'Europe »",
+     "Victor Hugo, Churchill"
+    ]
+   ]
+  },
+  {
+   "a": "totalitarisme",
+   "q": "Qui écrit Les Origines du totalitarisme (1951) ?",
+   "r": "Hannah Arendt",
+   "p": [
+    [
+     "Raymond Aron",
+     "Démocratie et totalitarisme (1965)"
+    ],
+    [
+     "George Orwell",
+     "1984 : un roman"
+    ],
+    [
+     "Alexandre Soljenitsyne",
+     "L'Archipel du Goulag"
+    ]
+   ]
+  },
+  {
+   "a": "apres-1991",
+   "q": "Quel mot de Hubert Védrine qualifie les États-Unis après 1991 ?",
+   "r": "Hyperpuissance",
+   "p": [
+    [
+     "Superpuissance",
+     "trop militaire, marqué Guerre froide"
+    ],
+    [
+     "Grande puissance",
+     "trop faible"
+    ],
+    [
+     "Thalassocratie",
+     "Mahan : la puissance par la mer"
+    ]
+   ]
+  },
+  {
+   "a": "onu",
+   "q": "Comment de Gaulle surnomme-t-il l'ONU en 1960 ?",
+   "r": "Le « Machin »",
+   "p": [
+    [
+     "Le « Grand Satan »",
+     "Khomeiny, pour les États-Unis"
+    ],
+    [
+     "Le « Tigre de papier »",
+     "Mao, pour les États-Unis"
+    ],
+    [
+     "La « Société des nations »",
+     "son ancêtre"
+    ]
+   ]
+  },
+  {
+   "a": "asean",
+   "q": "Sur quel principe l'ASEAN (1967) est-elle fondée ?",
+   "r": "Le neutralisme",
+   "p": [
+    [
+     "L'alliance avec l'URSS",
+     "non"
+    ],
+    [
+     "Le panarabisme",
+     "Moyen-Orient"
+    ],
+    [
+     "Le communisme",
+     "elle est plutôt anticommuniste"
+    ]
+   ]
+  },
+  {
+   "a": "dragons-asiatiques",
+   "q": "Quels sont les « dragons » asiatiques ?",
+   "r": "Corée du Sud, Taïwan, Singapour et Hong Kong",
+   "p": [
+    [
+     "Chine, Japon, Inde et Vietnam",
+     "non"
+    ],
+    [
+     "Thaïlande, Malaisie, Indonésie et Philippines",
+     "les « tigres », plus tard"
+    ],
+    [
+     "Japon, Corée du Nord, Mongolie et Taïwan",
+     "non"
+    ]
+   ]
+  },
+  {
+   "a": "oua",
+   "q": "Quelle organisation fondée en 1963 doit fédérer les États africains indépendants ?",
+   "r": "L'OUA",
+   "p": [
+    [
+     "L'OPEP",
+     "pétrole, 1960"
+    ],
+    [
+     "La CEE",
+     "Europe, 1957"
+    ],
+    [
+     "L'ASEAN",
+     "Asie du Sud-Est, 1967"
+    ]
+   ]
+  },
+  {
+   "a": "opep",
+   "q": "Quand l'OPEP est-elle fondée ?",
+   "r": "En 1960",
+   "p": [
+    [
+     "En 1973",
+     "premier choc pétrolier"
+    ],
+    [
+     "En 1968",
+     "l'OPAEP, pays arabes"
+    ],
+    [
+     "En 1945",
+     "non"
+    ]
+   ]
+  },
+  {
+   "a": "chocs-petroliers",
+   "q": "Quel événement déclenche le second choc pétrolier (1979) ?",
+   "r": "La révolution iranienne",
+   "p": [
+    [
+     "La guerre du Kippour",
+     "1973 : premier choc"
+    ],
+    [
+     "La guerre du Golfe",
+     "1990-1991"
+    ],
+    [
+     "La nationalisation de Suez",
+     "1956"
+    ]
+   ]
+  },
+  {
+   "a": "chocs-petroliers",
+   "q": "Quel effet le contre-choc pétrolier des années 1980 a-t-il sur l'URSS ?",
+   "r": "Il la prive de devises",
+   "p": [
+    [
+     "Il l'enrichit",
+     "l'inverse : le prix baisse"
+    ],
+    [
+     "Il la pousse à envahir l'Iran",
+     "non"
+    ],
+    [
+     "Il relance son industrie",
+     "non"
+    ]
+   ]
+  },
+  {
+   "a": "panarabisme",
+   "q": "Quelle défaite affaiblit le panarabisme de Nasser ?",
+   "r": "La guerre des Six-Jours (1967)",
+   "p": [
+    [
+     "La crise de Suez (1956)",
+     "victoire politique de Nasser"
+    ],
+    [
+     "La guerre du Kippour (1973)",
+     "demi-succès arabe"
+    ],
+    [
+     "La guerre du Golfe (1991)",
+     "Nasser est mort en 1970"
+    ]
+   ]
+  },
+  {
+   "a": "panarabisme",
+   "q": "Quel parti panarabe gouverne la Syrie et l'Irak ?",
+   "r": "Le parti Baas",
+   "p": [
+    [
+     "Les Frères musulmans",
+     "islamistes, réprimés par le Baas"
+    ],
+    [
+     "Le FLN",
+     "algérien"
+    ],
+    [
+     "L'OLP",
+     "palestinienne"
+    ]
+   ]
+  },
+  {
+   "a": "olp",
+   "q": "Comment appelle-t-on le soulèvement palestinien de Gaza et de Cisjordanie (1987) ?",
+   "r": "L'Intifada",
+   "p": [
+    [
+     "Septembre noir",
+     "1970, en Jordanie"
+    ],
+    [
+     "La Nakba",
+     "l'exode de 1948"
+    ],
+    [
+     "Le Hamas",
+     "un mouvement, pas un soulèvement"
+    ]
+   ]
+  },
+  {
+   "a": "olp",
+   "q": "Que demande la résolution 242 de l'ONU après la guerre des Six-Jours ?",
+   "r": "Le retrait israélien des territoires occupés : « la paix contre les territoires »",
+   "p": [
+    [
+     "La création immédiate d'un État palestinien",
+     "non"
+    ],
+    [
+     "Le partage de Jérusalem en deux",
+     "non"
+    ],
+    [
+     "La fin de l'embargo pétrolier",
+     "1973"
+    ]
+   ]
+  },
+  {
+   "a": "guerre-six-jours",
+   "q": "Quels territoires Israël occupe-t-il en 1967 ?",
+   "r": "Le Sinaï, Gaza, la Cisjordanie, Jérusalem-Est et le Golan",
+   "p": [
+    [
+     "Le Liban-Sud seul",
+     "1982 et après"
+    ],
+    [
+     "Le Koweït",
+     "envahi par l'Irak en 1990"
+    ],
+    [
+     "Chypre",
+     "envahie par la Turquie en 1974"
+    ]
+   ]
+  },
+  {
+   "a": "guerre-six-jours",
+   "q": "Quel geste égyptien déclenche la guerre préventive israélienne de 1967 ?",
+   "r": "La fermeture du détroit de Tiran",
+   "p": [
+    [
+     "La nationalisation du canal de Suez",
+     "1956"
+    ],
+    [
+     "L'attaque le jour du Kippour",
+     "1973"
+    ],
+    [
+     "La reconnaissance de l'OLP",
+     "non"
+    ]
+   ]
+  },
+  {
+   "a": "guerre-kippour",
+   "q": "Qui attaque Israël le jour du Kippour, le 6 octobre 1973 ?",
+   "r": "L'Égypte et la Syrie",
+   "p": [
+    [
+     "L'Irak et l'Iran",
+     "en guerre l'un contre l'autre en 1980"
+    ],
+    [
+     "La Jordanie et le Liban",
+     "non"
+    ],
+    [
+     "L'OLP seule",
+     "non"
+    ]
+   ]
+  },
+  {
+   "a": "guerre-kippour",
+   "q": "Quelle riposte arabe suit la guerre du Kippour ?",
+   "r": "L'embargo de l'OPAEP : premier choc pétrolier",
+   "p": [
+    [
+     "La nationalisation du canal de Suez",
+     "1956"
+    ],
+    [
+     "La révolution iranienne",
+     "1979"
+    ],
+    [
+     "L'invasion du Koweït",
+     "1990"
+    ]
+   ]
+  },
+  {
+   "a": "camp-david",
+   "q": "Qui signe les accords de Camp David (1978) ?",
+   "r": "Sadate et Begin, sous l'égide de Carter",
+   "p": [
+    [
+     "Arafat et Rabin, avec Clinton",
+     "Oslo, 1993"
+    ],
+    [
+     "Nasser et Ben Gourion",
+     "jamais de paix entre eux"
+    ],
+    [
+     "Hussein de Jordanie et Rabin",
+     "paix de 1994"
+    ]
+   ]
+  },
+  {
+   "a": "camp-david",
+   "q": "Que rend Israël à l'Égypte après Camp David ?",
+   "r": "Le Sinaï",
+   "p": [
+    [
+     "Gaza",
+     "Israël s'en retire en 2005, sans le rendre à l'Égypte"
+    ],
+    [
+     "Le Golan",
+     "syrien, toujours occupé"
+    ],
+    [
+     "Jérusalem-Est",
+     "toujours contrôlée par Israël"
+    ]
+   ]
+  },
+  {
+   "a": "liban",
+   "q": "Quels massacres de 1982 marquent la guerre civile libanaise ?",
+   "r": "Sabra et Chatila",
+   "p": [
+    [
+     "Halabja",
+     "Irak, 1988, contre les Kurdes"
+    ],
+    [
+     "Deir Yassin",
+     "Palestine, 1948"
+    ],
+    [
+     "Septembre noir",
+     "Jordanie, 1970"
+    ]
+   ]
+  },
+  {
+   "a": "liban",
+   "q": "Pourquoi appelait-on le Liban la « Suisse du Moyen-Orient » ?",
+   "r": "Un État multiconfessionnel où le pouvoir est réparti entre communautés",
+   "p": [
+    [
+     "Un pays neutre pendant la Guerre froide",
+     "non"
+    ],
+    [
+     "Un pays de montagnes sans pétrole",
+     "pas le sens de l'image"
+    ],
+    [
+     "Une fédération de cantons",
+     "non"
+    ]
+   ]
+  },
+  {
+   "a": "revolution-iranienne",
+   "q": "Qui fonde la république islamique d'Iran en 1979 ?",
+   "r": "L'ayatollah Khomeiny",
+   "p": [
+    [
+     "Le shah",
+     "renversé"
+    ],
+    [
+     "Saddam Hussein",
+     "Irak"
+    ],
+    [
+     "Mossadegh",
+     "Premier ministre renversé en 1953"
+    ]
+   ]
+  },
+  {
+   "a": "revolution-iranienne",
+   "q": "Comment l'Iran de Khomeiny appelle-t-il les États-Unis ?",
+   "r": "Le « Grand Satan »",
+   "p": [
+    [
+     "Le « Machin »",
+     "de Gaulle, pour l'ONU"
+    ],
+    [
+     "L'« Empire du mal »",
+     "Reagan, pour l'URSS"
+    ],
+    [
+     "Le « Tigre de papier »",
+     "Mao"
+    ]
+   ]
+  },
+  {
+   "a": "guerre-iran-irak",
+   "q": "Qui déclenche la guerre Iran-Irak en 1980 ?",
+   "r": "Saddam Hussein",
+   "p": [
+    [
+     "Khomeiny",
+     "il est attaqué"
+    ],
+    [
+     "Hafez el-Assad",
+     "Syrie"
+    ],
+    [
+     "Le shah",
+     "renversé en 1979"
+    ]
+   ]
+  },
+  {
+   "a": "guerre-iran-irak",
+   "q": "Où l'Irak gaze-t-il les Kurdes en 1988 ?",
+   "r": "Halabja",
+   "p": [
+    [
+     "Sabra et Chatila",
+     "Liban, 1982"
+    ],
+    [
+     "Bassora",
+     "grande ville du Sud irakien"
+    ],
+    [
+     "Mossoul",
+     "grande ville du Nord, pas le massacre"
+    ]
+   ]
+  },
+  {
+   "a": "guerre-golfe",
+   "q": "Quel pays l'Irak envahit-il le 2 août 1990 ?",
+   "r": "Le Koweït",
+   "p": [
+    [
+     "L'Iran",
+     "1980"
+    ],
+    [
+     "L'Arabie saoudite",
+     "menacée, pas envahie"
+    ],
+    [
+     "La Syrie",
+     "non"
+    ]
+   ]
+  },
+  {
+   "a": "guerre-golfe",
+   "q": "Quel président américain parle de « nouvel ordre mondial » en 1990-1991 ?",
+   "r": "George H. Bush",
+   "p": [
+    [
+     "Ronald Reagan",
+     "jusqu'en 1989"
+    ],
+    [
+     "Bill Clinton",
+     "à partir de 1993"
+    ],
+    [
+     "George W. Bush",
+     "son fils, 2001"
+    ]
+   ]
+  },
+  {
+   "a": "accords-oslo",
+   "q": "Que prévoient les accords d'Oslo (1993) ?",
+   "r": "La reconnaissance mutuelle d'Israël et de l'OLP, et une Autorité palestinienne",
+   "p": [
+    [
+     "La paix israélo-égyptienne",
+     "Camp David, 1978-1979"
+    ],
+    [
+     "Le partage de la Palestine en deux États",
+     "plan de l'ONU, 1947"
+    ],
+    [
+     "Le retour d'Israël aux frontières de 1949",
+     "non"
+    ]
+   ]
+  },
+  {
+   "a": "accords-oslo",
+   "q": "Quel dirigeant israélien d'Oslo est assassiné en 1995 ?",
+   "r": "Yitzhak Rabin",
+   "p": [
+    [
+     "Menahem Begin",
+     "Camp David, mort en 1992"
+    ],
+    [
+     "Shimon Peres",
+     "signataire aussi, non assassiné"
+    ],
+    [
+     "Ariel Sharon",
+     "Premier ministre en 2001"
+    ]
+   ]
+  },
+  {
+   "a": "maccarthysme",
+   "q": "Dans quel milieu le maccarthysme brise-t-il de nombreuses carrières ?",
+   "r": "Hollywood",
+   "p": [
+    [
+     "Wall Street",
+     "non"
+    ],
+    [
+     "L'armée",
+     "non"
+    ],
+    [
+     "Le Sénat",
+     "McCarthy y siège"
+    ]
+   ]
+  },
+  {
+   "a": "guerre-coree",
+   "q": "Sous quel commandement l'ONU intervient-elle en Corée ?",
+   "r": "Américain (MacArthur)",
+   "p": [
+    [
+     "Britannique",
+     "non"
+    ],
+    [
+     "Soviétique",
+     "l'URSS boycotte le Conseil de sécurité"
+    ],
+    [
+     "Chinois",
+     "la Chine aide le Nord"
+    ]
+   ]
+  },
+  {
+   "a": "guerre-afghanistan",
+   "q": "Qui arme les moudjahidines contre l'URSS en Afghanistan ?",
+   "r": "La CIA, le Pakistan et l'Arabie saoudite",
+   "p": [
+    [
+     "L'Iran et l'Irak",
+     "en guerre entre eux"
+    ],
+    [
+     "La France et le Royaume-Uni",
+     "non"
+    ],
+    [
+     "La Chine seule",
+     "non"
+    ]
+   ]
+  },
+  {
+   "a": "marshall",
+   "q": "Quel pays d'Europe de l'Est, tenté par le plan Marshall, doit le refuser sur ordre de Moscou ?",
+   "r": "La Tchécoslovaquie",
+   "p": [
+    [
+     "La Yougoslavie",
+     "Tito rompt avec Staline en 1948"
+    ],
+    [
+     "La Grèce",
+     "elle reçoit l'aide"
+    ],
+    [
+     "L'Autriche",
+     "elle reçoit l'aide"
+    ]
+   ]
+  },
+  {
+   "a": "jdanov",
+   "q": "Quel organe, créé en 1947, coordonne les partis communistes ?",
+   "r": "Le Kominform",
+   "p": [
+    [
+     "Le Komintern",
+     "1919-1943"
+    ],
+    [
+     "Le CAEM",
+     "économie, 1949"
+    ],
+    [
+     "Le pacte de Varsovie",
+     "militaire, 1955"
+    ]
+   ]
+  },
+  {
+   "a": "reunification",
+   "q": "Quel chancelier mène la réunification allemande ?",
+   "r": "Helmut Kohl",
+   "p": [
+    [
+     "Willy Brandt",
+     "l'Ostpolitik"
+    ],
+    [
+     "Konrad Adenauer",
+     "premier chancelier (1949-1963)"
+    ],
+    [
+     "Erich Honecker",
+     "dirigeant de la RDA"
+    ]
+   ]
+  },
+  {
+   "a": "detente",
+   "q": "Quel accord de 1975 reconnaît les frontières de 1945 et comprend un volet droits de l'homme ?",
+   "r": "L'acte final d'Helsinki",
+   "p": [
+    [
+     "Les accords SALT I",
+     "1972, armements"
+    ],
+    [
+     "Le traité de Moscou",
+     "1970, RFA-URSS"
+    ],
+    [
+     "Les accords de Paris",
+     "1973, Vietnam"
+    ]
+   ]
+  },
+  {
+   "a": "cuba",
+   "q": "Quel débarquement raté de 1961 vise à renverser Castro ?",
+   "r": "La baie des Cochons",
+   "p": [
+    [
+     "La crise des fusées",
+     "1962"
+    ],
+    [
+     "Le débarquement de Normandie",
+     "1944"
+    ],
+    [
+     "L'opération Mangouste",
+     "plans secrets, pas un débarquement"
+    ]
+   ]
+  },
+  {
+   "a": "blocus-berlin",
+   "q": "Comment les Occidentaux répondent-ils au blocus de Berlin ?",
+   "r": "Par un pont aérien",
+   "p": [
+    [
+     "Par une offensive militaire",
+     "pas un coup de feu"
+    ],
+    [
+     "Par un mur",
+     "l'Est construit le Mur, en 1961"
+    ],
+    [
+     "Par l'évacuation de Berlin-Ouest",
+     "c'est ce que voulait Staline"
+    ]
+   ]
+  },
+  {
+   "a": "pactomanie",
+   "q": "Quelle organisation régionale de la pactomanie couvre l'Asie du Sud-Est ?",
+   "r": "L'OTASE",
+   "p": [
+    [
+     "L'ANZUS",
+     "Pacifique : Australie, Nouvelle-Zélande, États-Unis"
+    ],
+    [
+     "Le pacte de Bagdad",
+     "Moyen-Orient"
+    ],
+    [
+     "Le pacte de Rio",
+     "Amériques"
+    ]
+   ]
+  }
+ ],
+ "M1-T1-C6-decolonisation.html": [
+  {
+   "a": "affaiblissement-des-metropoles",
+   "q": "Quelles défaites de 1940 affaiblissent les métropoles coloniales ?",
+   "r": "Celles de la France et des Pays-Bas",
+   "p": [
+    [
+     "Celles du Royaume-Uni et de la Belgique",
+     "le Royaume-Uni n'est pas vaincu en 1940"
+    ],
+    [
+     "Celles de l'Italie et du Japon",
+     "vaincus en 1943 et 1945"
+    ],
+    [
+     "Celles de l'Espagne et du Portugal",
+     "neutres"
+    ]
+   ]
+  },
+  {
+   "a": "choc-de-l-occupation-japonaise",
+   "q": "Pourquoi l'occupation japonaise (1941-1945) ébranle-t-elle les empires en Asie ?",
+   "r": "Une puissance non blanche chasse les Européens : le mythe de leur invincibilité s'effondre",
+   "p": [
+    [
+     "Le Japon accorde l'indépendance à toutes les colonies",
+     "il les occupe durement"
+    ],
+    [
+     "Les États-Unis rachètent les colonies européennes",
+     "non"
+    ],
+    [
+     "L'ONU condamne la colonisation",
+     "l'ONU n'existe qu'en 1945"
+    ]
+   ]
+  },
+  {
+   "a": "choc-de-l-occupation-japonaise",
+   "q": "Quelle colonie britannique tombe aux mains des Japonais en 1942, symbole de la chute européenne ?",
+   "r": "Singapour",
+   "p": [
+    [
+     "Hong Kong",
+     "tombe aussi, fin 1941, mais Singapour est le symbole"
+    ],
+    [
+     "Ceylan",
+     "jamais conquise"
+    ],
+    [
+     "L'Inde",
+     "jamais conquise"
+    ]
+   ]
+  },
+  {
+   "a": "quit-india",
+   "q": "Que réclame le mouvement « Quit India » de 1942 ?",
+   "r": "Le départ immédiat des Britanniques",
+   "p": [
+    [
+     "La partition de l'Inde",
+     "Mountbatten, 1947"
+    ],
+    [
+     "L'entrée de l'Inde dans le Commonwealth",
+     "1949"
+    ],
+    [
+     "La fin de la marche du sel",
+     "1930"
+    ]
+   ]
+  },
+  {
+   "a": "anticolonialisme-international",
+   "q": "Quels sont les deux Grands hostiles aux empires coloniaux après 1945 ?",
+   "r": "Les États-Unis et l'URSS",
+   "p": [
+    [
+     "La France et le Royaume-Uni",
+     "les principaux empires"
+    ],
+    [
+     "La Chine et l'Inde",
+     "pas des « Grands » en 1945"
+    ],
+    [
+     "Les États-Unis et le Royaume-Uni",
+     "Londres défend son empire"
+    ]
+   ]
+  },
+  {
+   "a": "anticolonialisme-international",
+   "q": "En France, après 1945, qui est franchement anticolonialiste ?",
+   "r": "Les communistes",
+   "p": [
+    [
+     "Les gaullistes",
+     "de Gaulle réforme l'empire sans l'abandonner"
+    ],
+    [
+     "Les socialistes",
+     "Mollet mène la guerre d'Algérie"
+    ],
+    [
+     "Les radicaux",
+     "Mendès France négocie, sans être anticolonialiste de principe"
+    ]
+   ]
+  },
+  {
+   "a": "conference-de-brazzaville",
+   "q": "Que promet, et que refuse, de Gaulle à Brazzaville en 1944 ?",
+   "r": "Des réformes, mais pas l'autonomie",
+   "p": [
+    [
+     "L'indépendance de toutes les colonies",
+     "il refuse « toute idée d'autonomie »"
+    ],
+    [
+     "L'autonomie, mais pas de réformes",
+     "l'inverse"
+    ],
+    [
+     "L'intégration des colonies au Commonwealth",
+     "non"
+    ]
+   ]
+  },
+  {
+   "a": "insurrection-de-madagascar",
+   "q": "Quel soulèvement nationaliste la France réprime-t-elle en 1947-1948 ?",
+   "r": "L'insurrection de Madagascar",
+   "p": [
+    [
+     "Sétif et Guelma",
+     "Algérie, mai 1945"
+    ],
+    [
+     "La Toussaint rouge",
+     "Algérie, 1954"
+    ],
+    [
+     "La révolte du Rif",
+     "Maroc, 1921-1926"
+    ]
+   ]
+  },
+  {
+   "a": "nationalismes-colonises",
+   "q": "Quelle devise est celle de l'Association des oulémas algériens ?",
+   "r": "« L'arabe est notre langue, l'islam notre religion, l'Algérie notre patrie »",
+   "p": [
+    [
+     "« L'Afrique doit s'unir »",
+     "Nkrumah"
+    ],
+    [
+     "« La pauvreté dans la liberté »",
+     "Sékou Touré"
+    ],
+    [
+     "« L'indépendance dans l'interdépendance »",
+     "Mendès France / Edgar Faure"
+    ]
+   ]
+  },
+  {
+   "a": "cachemire",
+   "q": "Pourquoi le Cachemire est-il disputé entre l'Inde et le Pakistan ?",
+   "r": "À majorité musulmane, il est rattaché à l'Inde par son prince en 1947",
+   "p": [
+    [
+     "À majorité hindoue, il est donné au Pakistan",
+     "l'inverse"
+    ],
+    [
+     "Il est resté britannique",
+     "non"
+    ],
+    [
+     "Il a fait sécession en 1971",
+     "c'est le Bangladesh"
+    ]
+   ]
+  },
+  {
+   "a": "bangladesh",
+   "q": "Quel territoire fait sécession du Pakistan en 1971, avec l'aide de l'Inde ?",
+   "r": "Le Bangladesh (Pakistan oriental)",
+   "p": [
+    [
+     "Le Cachemire",
+     "disputé, sans sécession"
+    ],
+    [
+     "Ceylan (Sri Lanka)",
+     "indépendant du Royaume-Uni en 1948"
+    ],
+    [
+     "La Birmanie",
+     "indépendante en 1948"
+    ]
+   ]
+  },
+  {
+   "a": "commonwealth",
+   "q": "Quelle ancienne colonie refuse d'entrer dans le Commonwealth en 1948 ?",
+   "r": "La Birmanie",
+   "p": [
+    [
+     "L'Inde",
+     "elle y entre, même devenue république"
+    ],
+    [
+     "Le Pakistan",
+     "il y entre"
+    ],
+    [
+     "La Malaisie",
+     "elle y entre en 1957"
+    ]
+   ]
+  },
+  {
+   "a": "indonesie",
+   "q": "Qui proclame l'indépendance de l'Indonésie le 17 août 1945 ?",
+   "r": "Soekarno",
+   "p": [
+    [
+     "Hô Chi Minh",
+     "le Vietnam, le 2 septembre"
+    ],
+    [
+     "Nehru",
+     "l'Inde"
+    ],
+    [
+     "Suharto",
+     "il renverse Soekarno en 1965-1967"
+    ]
+   ]
+  },
+  {
+   "a": "indonesie",
+   "q": "Sous quelle pression les Pays-Bas reconnaissent-ils l'indépendance de l'Indonésie (1949) ?",
+   "r": "Celle des États-Unis et de l'ONU",
+   "p": [
+    [
+     "Celle de l'URSS",
+     "non"
+    ],
+    [
+     "Celle du Japon",
+     "vaincu"
+    ],
+    [
+     "Celle du Royaume-Uni",
+     "non"
+    ]
+   ]
+  },
+  {
+   "a": "dien-bien-phu",
+   "q": "Qui commande le Viet Minh à Diên Biên Phu ?",
+   "r": "Le général Giap",
+   "p": [
+    [
+     "Hô Chi Minh",
+     "chef politique"
+    ],
+    [
+     "Ngo Dinh Diem",
+     "Sud-Vietnam"
+    ],
+    [
+     "Pol Pot",
+     "Cambodge"
+    ]
+   ]
+  },
+  {
+   "a": "dien-bien-phu",
+   "q": "Quand le camp de Diên Biên Phu capitule-t-il ?",
+   "r": "Le 7 mai 1954",
+   "p": [
+    [
+     "Le 8 mai 1945",
+     "victoire en Europe"
+    ],
+    [
+     "Le 21 juillet 1954",
+     "accords de Genève"
+    ],
+    [
+     "Le 1er novembre 1954",
+     "Toussaint rouge en Algérie"
+    ]
+   ]
+  },
+  {
+   "a": "accords-de-geneve",
+   "q": "Qui négocie pour la France les accords de Genève (1954) ?",
+   "r": "Pierre Mendès France",
+   "p": [
+    [
+     "Charles de Gaulle",
+     "au pouvoir en 1958"
+    ],
+    [
+     "Guy Mollet",
+     "guerre d'Algérie, 1956"
+    ],
+    [
+     "Robert Schuman",
+     "la construction européenne"
+    ]
+   ]
+  },
+  {
+   "a": "accords-de-geneve",
+   "q": "Où le Vietnam est-il coupé en deux par les accords de Genève ?",
+   "r": "Au 17e parallèle",
+   "p": [
+    [
+     "Au 38e parallèle",
+     "la Corée"
+    ],
+    [
+     "Au Mékong",
+     "non"
+    ],
+    [
+     "Au 20e parallèle",
+     "non"
+    ]
+   ]
+  },
+  {
+   "a": "discours-de-carthage",
+   "q": "Que promet Mendès France dans le discours de Carthage (31 juillet 1954) ?",
+   "r": "L'autonomie interne de la Tunisie",
+   "p": [
+    [
+     "L'indépendance de l'Algérie",
+     "1962"
+    ],
+    [
+     "Le maintien du protectorat sans changement",
+     "l'inverse"
+    ],
+    [
+     "L'indépendance immédiate du Maroc",
+     "1956, négociée plus tard"
+    ]
+   ]
+  },
+  {
+   "a": "guerre-d-algerie",
+   "q": "Qui lance l'insurrection de la « Toussaint rouge » (1er novembre 1954) ?",
+   "r": "Le FLN",
+   "p": [
+    [
+     "L'OAS",
+     "organisation des partisans de l'Algérie française, 1961"
+    ],
+    [
+     "Le MNA de Messali Hadj",
+     "rival du FLN"
+    ],
+    [
+     "Le Viet Minh",
+     "Indochine"
+    ]
+   ]
+  },
+  {
+   "a": "bataille-d-alger",
+   "q": "Quel général mène la bataille d'Alger en 1957 ?",
+   "r": "Le général Massu",
+   "p": [
+    [
+     "Le général Salan",
+     "chef de l'OAS, putsch de 1961"
+    ],
+    [
+     "Le général Giap",
+     "Viet Minh"
+    ],
+    [
+     "Le général Leclerc",
+     "mort en 1947"
+    ]
+   ]
+  },
+  {
+   "a": "bataille-d-alger",
+   "q": "Pourquoi la bataille d'Alger est-elle une défaite morale pour la France ?",
+   "r": "La torture est généralisée",
+   "p": [
+    [
+     "L'armée française est battue",
+     "victoire militaire"
+    ],
+    [
+     "Alger devient indépendante",
+     "1962"
+    ],
+    [
+     "Les pieds-noirs quittent la ville",
+     "1962"
+    ]
+   ]
+  },
+  {
+   "a": "retour-de-de-gaulle",
+   "q": "Quelle crise ramène de Gaulle au pouvoir ?",
+   "r": "La crise du 13 mai 1958 à Alger",
+   "p": [
+    [
+     "Le putsch des généraux",
+     "1961, contre de Gaulle"
+    ],
+    [
+     "Diên Biên Phu",
+     "1954"
+    ],
+    [
+     "Mai 1968",
+     "dix ans plus tard"
+    ]
+   ]
+  },
+  {
+   "a": "retour-de-de-gaulle",
+   "q": "Qu'annonce de Gaulle pour l'Algérie en 1959 ?",
+   "r": "L'autodétermination",
+   "p": [
+    [
+     "L'« Algérie française » pour toujours",
+     "sa position de départ, abandonnée"
+    ],
+    [
+     "L'intégration complète à la France",
+     "non"
+    ],
+    [
+     "La partition de l'Algérie",
+     "non"
+    ]
+   ]
+  },
+  {
+   "a": "accords-d-evian",
+   "q": "Quand l'Algérie devient-elle indépendante ?",
+   "r": "Le 5 juillet 1962",
+   "p": [
+    [
+     "Le 18 mars 1962",
+     "signature des accords d'Évian"
+    ],
+    [
+     "Le 1er novembre 1954",
+     "début de la guerre"
+    ],
+    [
+     "Mars 1956",
+     "Maroc et Tunisie"
+    ]
+   ]
+  },
+  {
+   "a": "le-non-de-la-guinee",
+   "q": "Quelle colonie française vote « non » à la Communauté en 1958 ?",
+   "r": "La Guinée de Sékou Touré",
+   "p": [
+    [
+     "Le Sénégal de Senghor",
+     "il entre dans la Communauté"
+    ],
+    [
+     "La Côte d'Ivoire d'Houphouët-Boigny",
+     "fidèle à la France"
+    ],
+    [
+     "Le Mali de Modibo Keita",
+     "indépendant en 1960"
+    ]
+   ]
+  },
+  {
+   "a": "le-non-de-la-guinee",
+   "q": "Qui déclare : « Nous préférons la pauvreté dans la liberté à la richesse dans l'esclavage » ?",
+   "r": "Sékou Touré",
+   "p": [
+    [
+     "Kwame Nkrumah",
+     "« l'Afrique doit s'unir »"
+    ],
+    [
+     "Patrice Lumumba",
+     "Congo"
+    ],
+    [
+     "Léopold Sédar Senghor",
+     "la négritude"
+    ]
+   ]
+  },
+  {
+   "a": "crise-du-congo",
+   "q": "Quelle province minière fait sécession au Congo en 1960 ?",
+   "r": "Le Katanga",
+   "p": [
+    [
+     "Le Biafra",
+     "Nigeria, 1967"
+    ],
+    [
+     "Le Kivu",
+     "pas de sécession en 1960"
+    ],
+    [
+     "Le Cabinda",
+     "enclave angolaise"
+    ]
+   ]
+  },
+  {
+   "a": "crise-du-congo",
+   "q": "Quel Premier ministre congolais est assassiné en 1961 ?",
+   "r": "Patrice Lumumba",
+   "p": [
+    [
+     "Mobutu",
+     "il prend le pouvoir en 1965"
+    ],
+    [
+     "Moïse Tshombe",
+     "chef de la sécession katangaise"
+    ],
+    [
+     "Kwame Nkrumah",
+     "Ghana"
+    ]
+   ]
+  },
+  {
+   "a": "guerre-du-biafra",
+   "q": "De quel pays le Biafra fait-il sécession en 1967 ?",
+   "r": "Le Nigeria",
+   "p": [
+    [
+     "Le Congo",
+     "c'est le Katanga"
+    ],
+    [
+     "Le Ghana",
+     "non"
+    ],
+    [
+     "L'Angola",
+     "non"
+    ]
+   ]
+  },
+  {
+   "a": "guerre-du-biafra",
+   "q": "Quelle organisation humanitaire naît de la guerre du Biafra ?",
+   "r": "Médecins sans frontières",
+   "p": [
+    [
+     "La Croix-Rouge",
+     "fondée en 1863"
+    ],
+    [
+     "L'UNICEF",
+     "ONU, 1946"
+    ],
+    [
+     "Amnesty International",
+     "1961, droits de l'homme"
+    ]
+   ]
+  },
+  {
+   "a": "dernieres-decolonisations",
+   "q": "Quel événement de 1974 permet l'indépendance de l'Angola et du Mozambique ?",
+   "r": "La révolution des Œillets au Portugal",
+   "p": [
+    [
+     "La mort de Franco",
+     "1975, en Espagne"
+    ],
+    [
+     "La fin de l'apartheid",
+     "1991"
+    ],
+    [
+     "L'année de l'Afrique",
+     "1960"
+    ]
+   ]
+  },
+  {
+   "a": "dernieres-decolonisations",
+   "q": "En Angola, qui soutient le MPLA pendant la guerre civile ?",
+   "r": "L'URSS et Cuba",
+   "p": [
+    [
+     "Les États-Unis et l'Afrique du Sud",
+     "ils soutiennent l'UNITA"
+    ],
+    [
+     "La France",
+     "non"
+    ],
+    [
+     "Le Portugal",
+     "il part en 1975"
+    ]
+   ]
+  },
+  {
+   "a": "plan-de-partage-de-la-palestine",
+   "q": "Que propose la résolution 181 de l'ONU (29 novembre 1947) ?",
+   "r": "Deux États, l'un juif, l'autre arabe, et Jérusalem sous statut international",
+   "p": [
+    [
+     "Un seul État binational",
+     "non"
+    ],
+    [
+     "Le retour des réfugiés palestiniens",
+     "c'est la résolution 194 (1948)"
+    ],
+    [
+     "La paix contre les territoires",
+     "résolution 242 (1967)"
+    ]
+   ]
+  },
+  {
+   "a": "plan-de-partage-de-la-palestine",
+   "q": "Qui refuse le plan de partage de 1947 ?",
+   "r": "Les Palestiniens et les États arabes",
+   "p": [
+    [
+     "Les sionistes",
+     "ils l'acceptent"
+    ],
+    [
+     "Les États-Unis",
+     "ils le soutiennent"
+    ],
+    [
+     "L'URSS",
+     "elle le soutient"
+    ]
+   ]
+  },
+  {
+   "a": "creation-d-israel",
+   "q": "Qui proclame l'État d'Israël le 14 mai 1948 ?",
+   "r": "David Ben Gourion",
+   "p": [
+    [
+     "Theodor Herzl",
+     "fondateur du sionisme, mort en 1904"
+    ],
+    [
+     "Golda Meir",
+     "Première ministre en 1969"
+    ],
+    [
+     "Menahem Begin",
+     "Premier ministre en 1977"
+    ]
+   ]
+  },
+  {
+   "a": "creation-d-israel",
+   "q": "Après la guerre de 1948-1949, qui contrôle la Cisjordanie ?",
+   "r": "La Jordanie",
+   "p": [
+    [
+     "L'Égypte",
+     "elle administre Gaza"
+    ],
+    [
+     "Israël",
+     "il l'occupe en 1967"
+    ],
+    [
+     "Un État palestinien",
+     "il n'en naît pas"
+    ]
+   ]
+  },
+  {
+   "a": "sequelles-coloniales",
+   "q": "Lequel de ces liens maintient l'influence des anciennes métropoles ?",
+   "r": "Les accords de coopération, les bases militaires et la monnaie",
+   "p": [
+    [
+     "Le droit de vote des anciens colons",
+     "non"
+    ],
+    [
+     "Le partage des sièges à l'ONU",
+     "non"
+    ],
+    [
+     "Le statut de mandat de la SDN",
+     "disparu"
+    ]
+   ]
+  },
+  {
+   "a": "rapport-brandt",
+   "q": "Que propose le rapport Brandt (1980) ?",
+   "r": "Lire le monde en Nord / Sud plutôt qu'en Est / Ouest",
+   "p": [
+    [
+     "Un nouvel ordre économique international",
+     "résolution de l'ONU de 1974"
+    ],
+    [
+     "L'ouverture vers l'Est",
+     "l'Ostpolitik du même Brandt, 1969"
+    ],
+    [
+     "Cinq étapes de la croissance",
+     "Rostow, 1960"
+    ]
+   ]
+  },
+  {
+   "a": "tricontinentale",
+   "q": "Qui lance, à la Tricontinentale de 1966, « Créer deux, trois, plusieurs Vietnam » ?",
+   "r": "Che Guevara",
+   "p": [
+    [
+     "Fidel Castro",
+     "il accueille la conférence"
+    ],
+    [
+     "Hô Chi Minh",
+     "non"
+    ],
+    [
+     "Mao Zedong",
+     "non"
+    ]
+   ]
+  },
+  {
+   "a": "conference-de-bandung",
+   "q": "Combien de pays d'Asie et d'Afrique se réunissent à Bandung en 1955 ?",
+   "r": "29",
+   "p": [
+    [
+     "51",
+     "les fondateurs de l'ONU"
+    ],
+    [
+     "77",
+     "le Groupe des 77 (1964)"
+    ],
+    [
+     "17",
+     "les indépendances africaines de 1960"
+    ]
+   ]
+  },
+  {
+   "a": "non-alignement",
+   "q": "Qui réunit la conférence des non-alignés de Belgrade (1961) ?",
+   "r": "Tito, Nehru et Nasser",
+   "p": [
+    [
+     "Mao, Zhou Enlai et Hô Chi Minh",
+     "communistes asiatiques"
+    ],
+    [
+     "Castro, Guevara et Allende",
+     "Amérique latine"
+    ],
+    [
+     "Soekarno, Nkrumah et Senghor",
+     "présents dans le mouvement, mais pas l'initiative de Belgrade"
+    ]
+   ]
+  },
+  {
+   "a": "panarabisme",
+   "q": "Quelle union éphémère Nasser forme-t-il de 1958 à 1961 ?",
+   "r": "La République arabe unie (Égypte-Syrie)",
+   "p": [
+    [
+     "La Ligue arabe",
+     "fondée en 1945"
+    ],
+    [
+     "L'OPAEP",
+     "pétrole, 1968"
+    ],
+    [
+     "Le pacte de Bagdad",
+     "pro-occidental, Nasser le combat"
+    ]
+   ]
+  },
+  {
+   "a": "organisations-du-tiers-monde",
+   "q": "Quelle organisation de l'ONU, créée en 1964, défend le développement du Sud ?",
+   "r": "La CNUCED",
+   "p": [
+    [
+     "Le FMI",
+     "1944, stabilité des changes"
+    ],
+    [
+     "Le GATT",
+     "1947, commerce"
+    ],
+    [
+     "L'OPEP",
+     "1960, pétrole"
+    ]
+   ]
+  },
+  {
+   "a": "degradation-des-termes-de-l-echange",
+   "q": "Quel économiste met en évidence la dégradation des termes de l'échange ?",
+   "r": "Raúl Prebisch",
+   "p": [
+    [
+     "Walt W. Rostow",
+     "les étapes de la croissance"
+    ],
+    [
+     "Alfred Sauvy",
+     "le Tiers-monde"
+    ],
+    [
+     "René Dumont",
+     "L'Afrique noire est mal partie"
+    ]
+   ]
+  },
+  {
+   "a": "francafrique",
+   "q": "Quel homme incarne les réseaux de la Françafrique ?",
+   "r": "Jacques Foccart",
+   "p": [
+    [
+     "Jacques Chirac",
+     "pas l'architecte des réseaux"
+    ],
+    [
+     "Pierre Mendès France",
+     "décolonisation négociée"
+    ],
+    [
+     "Félix Houphouët-Boigny",
+     "un partenaire africain, pas l'organisateur français"
+    ]
+   ]
+  },
+  {
+   "a": "apartheid",
+   "q": "Quand Nelson Mandela devient-il président de l'Afrique du Sud ?",
+   "r": "En 1994",
+   "p": [
+    [
+     "En 1990",
+     "sa libération"
+    ],
+    [
+     "En 1962",
+     "son arrestation"
+    ],
+    [
+     "En 1991",
+     "fin des lois de l'apartheid"
+    ]
+   ]
+  },
+  {
+   "a": "afrique-subsaharienne",
+   "q": "Quel est le premier État d'Afrique noire indépendant (1957) ?",
+   "r": "Le Ghana de Kwame Nkrumah",
+   "p": [
+    [
+     "La Guinée",
+     "1958"
+    ],
+    [
+     "Le Sénégal",
+     "1960"
+    ],
+    [
+     "Le Congo",
+     "1960"
+    ]
+   ]
+  },
+  {
+   "a": "aide-au-developpement",
+   "q": "De 1945 à 1970, d'où vient 90 % de l'aide au Tiers-monde ?",
+   "r": "De l'Ouest",
+   "p": [
+    [
+     "De l'Est",
+     "10 % seulement"
+    ],
+    [
+     "Des pays pétroliers",
+     "non"
+    ],
+    [
+     "De l'ONU seule",
+     "non"
+    ]
+   ]
+  }
+ ]
+}

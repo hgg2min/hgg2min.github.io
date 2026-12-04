@@ -56,7 +56,8 @@ html.hgg-exo{--exo-w:1220px}
 .pbar i{display:block;height:100%;background:var(--lc);transition:width .25s}
 .qcard{margin:16px auto 0;max-width:1160px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:clamp(22px,4.5vw,44px);box-shadow:0 8px 24px rgba(0,0,0,.06)}
 .qcard .ty{display:inline-block;font:700 13px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.5px;color:#fff;background:var(--lc);padding:3px 9px;border-radius:999px}
-.qcard .ctx{display:block;margin-top:10px;font-size:15px;color:var(--sub)}
+.qcard .ctx{display:block;clear:both;margin:16px 0 0;padding:4px 0 4px 14px;border-left:5px solid var(--lc);font:800 clamp(21px,2.6vw,30px)/1.2 Inter,system-ui,sans-serif;letter-spacing:-.01em;color:var(--ink)}
+.qcard .ctx small{display:block;margin-bottom:3px;font:700 12px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.7px;color:var(--sub)}
 .qcard .q{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(24px,3.1vw,36px);line-height:1.3;margin:14px 0 22px}
 .qcard .q .k{font-weight:700}
 .qcard .q .hole{display:inline-block;min-width:4.5em;border-bottom:3px solid var(--lc);color:var(--lc);text-align:center;font-weight:700}
@@ -107,7 +108,7 @@ html.hgg-exo{--exo-w:1220px}
 
 <div class="lhead"><div class="wrap">
   <h1>Quiz</h1>
-  <p>Des quiz courts, une question par notion : surtout des « Qu'est-ce que… ? », des dates, des chiffres et des citations à connaître. Un grand quiz sur tout le programme (30 questions), un quiz par chapitre (20), un quiz par grande partie (15), chacun en trois niveaux : les pièges sont de plus en plus proches. Comme dans NotebookLM : un indice si tu bloques, une explication sous chaque proposition, la remise en contexte après chaque réponse, puis une reprise de tes erreurs et « Refaire mes erreurs ».</p>
+  <p>Des quiz courts, une question par notion : de vraies questions sur chaque article du cours, des « Qu'est-ce que… ? », des dates, des chiffres et des citations à connaître. Un grand quiz sur tout le programme (30 questions), un quiz par chapitre (20), un quiz par grande partie (15), chacun en trois niveaux : les pièges sont de plus en plus proches. Comme dans NotebookLM : un indice si tu bloques, une explication sous chaque proposition, la remise en contexte après chaque réponse, puis une reprise de tes erreurs et « Refaire mes erreurs ».</p>
 </div></div>
 
 <main class="wrap">
@@ -249,23 +250,12 @@ html.hgg-exo{--exo-w:1220px}
   }
 
   // ---------- fabrication des quiz ----------
-  // candidats d'une partie : chaque définition « Qu'est-ce que… ? », chaque carte par cœur, un « vrai ou faux » par puce (plus de textes à trous)
+  // candidats d'une partie : chaque question rédigée (quiz-questions.json), chaque définition « Qu'est-ce que… ? », chaque carte par cœur.
+  // Plus de « vrai ou faux » fabriqués en changeant un nom dans une phrase du cours : ils n'apprennent rien.
   function cands(C, P, pi, ci) {
     const out = [];
     P.e.forEach((E, ei) => {
-      E.l.forEach((li, j) => {
-        const ms = [...li.matchAll(MARK)], pl = plain(li);
-        // une puce qui n'est qu'une liste de noms (« Varsovie, Rotterdam, Coventry (1940)… ») ne fait pas une bonne question
-        const prose = li.replace(MARK, '').replace(/[^A-Za-zÀ-ÿ]+/g, '').length >= 18;
-        let vf = false;   // un seul « vrai ou faux » par puce
-        ms.forEach((m, k) => {
-          const v = m[2], others = pl.replace(v, ''), kind = kindOf(m[1], v);
-          if (!prose || !kind || v.length < 2 || norm(others).includes(norm(v)) || !KIND[kind]) return;
-          // un nom seul entre parenthèses au bout d'une phrase courte (« arme du gaz (?) ») : question trop floue
-          if (kind !== 'd' && kind !== 'c' && pl.length < 70 && new RegExp(`\\(\\s*${reEsc(v)}\\s*\\)`).test(pl)) return;
-          if (!vf && kind !== 't') { out.push({ ci, pi, ty: 'v', ei, j, k, kind }); vf = true; }
-        });
-      });
+      (E.qq || []).forEach((x, j) => out.push({ ci, pi, ty: 'w', ei, j }));
       E.fl.forEach((x, j) => out.push({ ci, pi, ty: 'f', ei, j }));
       (E.df || []).forEach((x, j) => out.push({ ci, pi, ty: 'q', ei, j }));
     });
@@ -275,19 +265,18 @@ html.hgg-exo{--exo-w:1220px}
   const META = DATA.quiz.map((C, ci) => ({ parts: C.parts.map((P, pi) => ({ n: new Set(cands(C, P, pi, ci).map((x) => x.ei)).size, k: 1 })) }));
   // taille des quiz : courts, une question par notion
   const SIZE = (ci, pi) => (ci < 0 ? 30 : pi < 0 ? 20 : 15);
-  const W = (x, L) => (x.ty === 'q' ? [0, 2.4, 2.2, 2][L] : x.ty === 'f' ? 1.8 : 1);
-  // choix des questions : jamais deux questions qui se recoupent sur la même notion.
-  // 1er passage : définitions (deux au plus par article, si ce sont deux notions différentes) et cartes par cœur (une par article) ;
-  // 2e passage : un « vrai ou faux » seulement pour les articles encore sans question.
+  const W = (x, L) => (x.ty === 'q' ? [0, 2.4, 2.2, 2][L] : x.ty === 'f' ? 1.8 : 2.2);
+  // choix des questions : jamais deux questions qui se recoupent sur la même notion, deux au plus par article.
+  // 1er passage : une question par article (le plus d'articles possible) ; 2e passage : une seconde question si le quiz n'est pas plein.
+  // Une carte par cœur et une définition du même article se recoupent : jamais les deux.
   function select(pool, max, r, cap) {
     pool = pool.map((x) => ({ x, s: -Math.log(1 - r()) / x.w })).sort((a, b) => a.s - b.s).map((o) => o.x);
     const per = {}, part = {}, out = [];
     const key = (x) => `${x.ci}:${x.pi}:${x.ei}`, pk = (x) => `${x.ci}:${x.pi}`;
     for (const pass of [1, 2]) for (const x of pool) {
       if (out.length >= max) break;
-      if ((pass === 1) === (x.ty === 'v')) continue;
-      const k = key(x), n = per[k] || (per[k] = { q: 0, f: 0, v: 0 });
-      if (x.ty === 'q' ? n.q >= 2 || n.f : x.ty === 'f' ? n.f || n.q : n.q + n.f + n.v) continue;
+      const k = key(x), n = per[k] || (per[k] = { q: 0, f: 0, w: 0 }), tot = n.q + n.f + n.w;
+      if (tot >= pass || (x.ty === 'q' && n.f) || (x.ty === 'f' && (n.f || n.q))) continue;
       if (cap && (part[pk(x)] || 0) >= cap) continue;   // quiz mélangés : toutes les parties sont représentées
       n[x.ty]++; part[pk(x)] = (part[pk(x)] || 0) + 1; out.push(x);
     }
@@ -324,22 +313,20 @@ html.hgg-exo{--exo-w:1220px}
   function finish(pick, L, r, max) {
     return pick.map((x) => {
       const ci = x.ci, C = DATA.quiz[ci], E = C.parts[x.pi].e[x.ei], base = { a: E.a, at: E.t, f: C.f, ci };
-      const ctx = { ci, pi: x.pi, tk: x.ty === 'v' ? toks(plain(E.l[x.j]).replace([...E.l[x.j].matchAll(MARK)][x.k][2], '') + ' ' + E.t) : x.ty === 'f' ? toks(E.fl[x.j][0] + ' ' + E.t) : x.ty === 'q' ? toks(E.df[x.j][0] + ' ' + E.df[x.j][1]) : toks(plain(E.l[x.j])) };
-      if (x.ty === 'v') {
-        const mm = [...E.l[x.j].matchAll(MARK)][x.k], before = plain(E.l[x.j].slice(0, mm.index)), voy = (v) => /^[aeiouyàâéèêëîïôöûüœh]/i.test(v);
-        if (/(?:^|[\s(])[ldjnmsc]['’]$/i.test(before)) ctx.fit = voy;
-        else if (/(?:^|[\s(])(?:le|la|de|du|ce|que)\s$/i.test(before)) ctx.fit = (v) => !voy(v) || /^h/i.test(v);
-      }
-      if (x.ty === 'v') {
-        const li = E.l[x.j], m = [...li.matchAll(MARK)][x.k], avoid = [...li.matchAll(MARK)].map((mm) => norm(mm[2]));
-        const fake = r() < 0.5 ? distract(x.kind, m[2], ctx, L, r, avoid)[0] : null;
-        let k = -1;
-        const q = esc(li).replace(/⟦(\w)\|([^⟧]*)⟧/g, (_, c, v) => (++k === x.k ? `<span class="k" style="text-decoration:underline">${fake ? esc(fake) : v}</span>` : `<span class="k">${v}</span>`));
-        return { ...base, ty: 'Vrai ou faux ?', q, ctx: topic(C, E, m[2], fake), ans: fake ? 'Faux' : 'Vrai', opts: ['Vrai', 'Faux'], li, fake: fake ? `et non ${fake}` : '', fv: fake || '', rv: m[2], key: `${E.a}#${x.j}#${x.k}v` };
+      const ctx = { ci, pi: x.pi, tk: x.ty === 'w' ? toks(E.qq[x.j][0] + ' ' + E.t) : x.ty === 'f' ? toks(E.fl[x.j][0] + ' ' + E.t) : toks(E.df[x.j][0] + ' ' + E.df[x.j][1]) };
+      if (x.ty === 'w') {
+        const [wq, ans, wp] = E.qq[x.j], pw = {};
+        wp.forEach(([o, why]) => { pw[o] = why || ''; });
+        // la phrase du cours qui porte la réponse (montrée dans la correction)
+        const at = toks(wq + ' ' + ans);
+        let li = '', best = 1;
+        E.l.forEach((l) => { const sc = inter(toks(plain(l)), at) + (norm(plain(l)).includes(norm(ans)) ? 3 : 0); if (sc > best) { best = sc; li = l; } });
+        const wrong = shuf(wp.map((o) => o[0]), r).slice(0, L === 1 ? 2 : 3);
+        return { ...base, ty: 'Question', q: esc(wq), ctx: topic(C, E, ans, ...wrong) || C.t, ans, opts: shuf([ans, ...wrong], r), pw, li, key: `${E.a}#w${x.j}` };
       }
       if (x.ty === 'q') {
         const [dq, ans, fam, da, dt] = E.df[x.j];
-        return { ...base, a: da, at: dt, fam, ty: 'Définition', q: esc(dq), ctx: '', ans, opts: shuf([ans, ...defWrong(ans, fam, ctx, L, r)], r), key: `${da}#q${x.j}` };
+        return { ...base, a: da, at: dt, fam, ty: 'Définition', q: esc(dq), ctx: C.t, ans, opts: shuf([ans, ...defWrong(ans, fam, ctx, L, r)], r), key: `${da}#q${x.j}` };
       }
       const [fq, fr0, fk, fp] = E.fl[x.j];
       const clip = (s) => (fk === 'citations' ? clipC(s) : s);
@@ -350,7 +337,7 @@ html.hgg-exo{--exo-w:1220px}
       if (fk === 'citations' && !(fp && fp.length) && /^«/.test(fr)) wrong = wrong.filter((w) => /^«/.test(w));
       // chiffres et dates : toujours le contexte (chapitre + article) pour savoir « quand »
       const tp = topic(C, E, fr), cy = (C.t.match(/\b\d{4}\b/) || [])[0], cx = (fk === 'chiffres' || fk === 'dates') && tp && tp !== C.t && !(cy && fk === 'dates' && fr.includes(cy)) ? `${C.t} · ${tp}` : tp;
-      return { ...base, ty: fk === 'citations' ? 'Citation' : fk === 'definitions' ? 'Définition' : 'Par cœur', q: esc(fq), ctx: cx, ans: fr, opts: shuf([fr, ...wrong.filter((w) => norm(w) !== norm(fr))], r), fk, pg: (fp || []).map(clip), key: `${E.a}#f${x.j}` };
+      return { ...base, ty: fk === 'citations' ? 'Citation' : fk === 'definitions' ? 'Définition' : 'Par cœur', q: esc(fq), ctx: cx || C.t, ans: fr, opts: shuf([fr, ...wrong.filter((w) => norm(w) !== norm(fr))], r), fk, pg: (fp || []).map(clip), key: `${E.a}#f${x.j}` };
     }).filter((q) => q.opts.length >= 3 || (q.opts.length === 2 && q.ans !== q.opts[0] + q.opts[1])).slice(0, max);
   }
 
@@ -396,6 +383,7 @@ html.hgg-exo{--exo-w:1220px}
   const num1 = (s) => { const m = String(s).replace(/[\s  ]/g, '').match(/\d+(?:,\d+)?/); return m ? parseFloat(m[0].replace(',', '.')) : null; };
   function origin(q, o) {
     if (o == null || o === q.ans || q.opts.length === 2) return null;
+    if (q.pw && Object.prototype.hasOwnProperty.call(q.pw, o)) return { k: 'pw', t: q.pw[o] };
     const d = DEFS.find((x) => x.v === o);
     if (d) return { k: 'def', q: d.q, f: d.f, a: d.a, ci: d.ci, fam: d.fam };
     if (q.pg && q.pg.includes(o)) return { k: /^«/.test(o) ? 'cit' : 'aut' };
@@ -417,7 +405,8 @@ html.hgg-exo{--exo-w:1220px}
     if (!e) return '';
     const ch = (ci) => (ci === q.ci ? 'même chapitre' : `ch. ${DATA.quiz[ci].n}`);
     let t = '';
-    if (e.k === 'def') t = `C'est la définition ${R ? R.de(R.notion(e.q, '')) : "d'une autre notion"} · ${ch(e.ci)}`;
+    if (e.k === 'pw') t = e.t;
+    else if (e.k === 'def') t = `C'est la définition ${R ? R.de(R.notion(e.q, '')) : "d'une autre notion"} · ${ch(e.ci)}`;
     else if (e.k === 'flr') t = `C'est la réponse à : « ${e.q} » · ${ch(e.ci)}`;
     else if (e.k === 'cit') t = 'Citation déformée : quelques mots changent';
     else if (e.k === 'aut') t = "Un auteur de la même époque, mais ce n'est pas lui";
@@ -455,7 +444,7 @@ html.hgg-exo{--exo-w:1220px}
     if (G.i >= G.Q.length) return end();
     G.answered = false; G.hinted = false;
     const q = G.Q[G.i];
-    play.innerHTML = top() + `<div class="qcard" style="--lc:${LV[G.L].c}"><span class="ty">${esc(q.ty)}</span><span style="float:right;font:600 13px Inter,sans-serif;color:var(--sub)">${G.i + 1} / ${G.Q.length}</span>${q.ctx ? `<span class="ctx">${esc(q.ctx)}</span>` : ''}<div class="q">${q.q}</div>` +
+    play.innerHTML = top() + `<div class="qcard" style="--lc:${LV[G.L].c}"><span class="ty">${esc(q.ty)}</span><span style="float:right;font:600 13px Inter,sans-serif;color:var(--sub)">${G.i + 1} / ${G.Q.length}</span>${q.ctx ? `<span class="ctx"><small>Sur</small>${esc(q.ctx)}</span>` : ''}<div class="q">${q.q}</div>` +
       `<div class="opts">${q.opts.map((o, i) => `<button class="opt" type="button" data-i="${i}"><kbd>${i + 1}</kbd><span>${esc(o)}</span></button>`).join('')}</div>` +
       (RP() ? `<div class="hrow"><button class="hintb" type="button" id="hb"><kbd>I</kbd>💡 Indice</button><span class="hn">situe la question dans le cours · points ÷ 2</span></div><div id="hbx"></div>` : '') + `<div id="fbx"></div></div>`;
   }

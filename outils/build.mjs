@@ -456,6 +456,9 @@ fs.writeFileSync(path.join(OUT, 'revision.html'), tpl('revision.html', {
   const Q = [], NOTIONS = {};
   let qdefs = {};
   try { qdefs = JSON.parse(fs.readFileSync(path.join(ROOT, 'quiz-definitions.json'), 'utf8')); } catch { console.warn('⚠ quiz-definitions.json absent ou illisible'); }
+  // questions à choix multiples rédigées article par article (quiz-questions.json) : [question, réponse, [[piège, pourquoi]…]]
+  let qqs = {};
+  try { qqs = JSON.parse(fs.readFileSync(path.join(ROOT, 'quiz-questions.json'), 'utf8')); } catch { console.warn('⚠ quiz-questions.json absent ou illisible'); }
   for (const f of ordered) {
     const bodies = {};
     for (const b of f.html.split('<div class="entry" id="').slice(1)) {
@@ -481,12 +484,14 @@ fs.writeFileSync(path.join(OUT, 'revision.html'), tpl('revision.html', {
       arts[id].x = { k: e.type || 'notion', c: e.contexte || '', f: e.fonctionnement || '' };
     }
     NOTIONS[f.file] = { n: f.ch, t: f.court, parts: f.plan.map((p) => ({ r: (p.t.match(/^([IVX]+)\./) || [])[1] || '', t: p.t.replace(/^[IVX]+\.\s*/, ''), c: p.c || '' })), arts };
+    const qq = {};
+    for (const d of qqs[f.file] || []) { if (!f.entries[d.a]) { console.warn(`⚠ quiz-questions.json : article ${d.a} introuvable dans ${f.file}`); continue; } (qq[d.a] = qq[d.a] || []).push([d.q, d.r, d.p || []]); }
     const parts = f.plan.map((p) => {
       const ids = [...new Set(p.subs.flatMap((x) => x.ids))].filter((id) => f.entries[id] && bodies[id]);
       const e = ids.map((id) => {
         const l = bul(id);
-        return { a: id, t: f.entries[id].titre, l, fl: flash[id] || [] };
-      }).filter((x) => x.l.length || x.fl.length);
+        return { a: id, t: f.entries[id].titre, l, fl: flash[id] || [], ...(qq[id] ? { qq: qq[id] } : {}) };
+      }).filter((x) => x.l.length || x.fl.length || x.qq);
       return { t: p.t.replace(/^[IVX]+\.\s*/, ''), r: (p.t.match(/^([IVX]+)\./) || [])[1] || '', e };
     }).filter((p) => p.e.length >= 3);
     // questions « Qu'est-ce que… ? » (quiz-definitions.json) : rangées avec leur article ; article hors du plan → 1re partie
