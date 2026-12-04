@@ -538,3 +538,4 @@ On peut importer plusieurs fichiers .ics (Pronote, colloscope, Apple…) ; chacu
 - **Accueil** : suggestions pendant la frappe (termes du lexique → lien direct vers le passage du cours), « Tu voulais dire… » si seulement des termes approchés, dernière ligne « Chercher sur Google ». Flèches ↑↓ + Entrée pour choisir. Entrée sans aucun résultat → Google s'ouvre directement dans un nouvel onglet.
 - **Lexique** : aucune entrée exacte → « Tu voulais dire… » avec les termes proches ; vraiment rien → lien Google, et Entrée lance Google.
 - Les termes sont injectés à la compilation (`{{TERMES}}` dans accueil.html).
+- **Haut de page plein écran (ordinateur)** : le bloc du haut fait au moins la hauteur de l'écran ; le Module 1 n'apparaît qu'en descendant (flèche « Le programme » collée en bas).

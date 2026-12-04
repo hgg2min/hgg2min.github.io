@@ -73,6 +73,8 @@ main .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important}
 /* Mes cours : chaque fiche à lire ou télécharger, dès le haut de l'accueil */
 .cours,.short,.me-card{display:block;margin-top:18px;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
 .pocket{display:none}
+/* ordinateur : le haut de page occupe tout l'écran, le module 1 n'apparaît qu'en descendant */
+@media(min-width:861px){.hero{min-height:calc(100svh - var(--top-h,52px));display:flex;flex-direction:column;box-sizing:border-box}.hero>.wrap{width:100%}.hero .scroll-hint{margin-top:auto;padding-top:16px}}
 .scroll-hint{display:flex;justify-content:center;margin:6px 0 0}.scroll-hint a{display:inline-flex;flex-direction:column;align-items:center;gap:2px;color:var(--sub);text-decoration:none;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.4px;text-transform:uppercase;transition:opacity .3s}.scroll-hint a:hover{color:var(--ink)}.scroll-hint svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;animation:sh-bob 1.8s ease-in-out infinite}.scroll-hint.gone a{opacity:0;pointer-events:none}
 @keyframes sh-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}@media (prefers-reduced-motion:reduce){.scroll-hint svg{animation:none}}
 .cours .ch,.short .ch{display:flex;align-items:baseline;gap:10px;padding:12px 16px 8px}
