@@ -142,8 +142,8 @@ Les définitions sont dans le fichier **`quiz-definitions.json`** (à la racine 
 
 Les mauvaises réponses proposées sont les définitions des autres notions de la même famille. Plus une famille est fournie, plus les pièges sont proches. Pour modifier le fichier : ouvre-le sur GitHub, clique sur le crayon, change la ligne, puis « Commit changes ». Le site se met à jour en quelques minutes.
 
-## Reprise d'évaluation (après un quiz ou des flashcards)
-À la fin d'un quiz, sous la note : « Reprise : tes N erreurs remises en contexte ». Elle ne s'occupe pas des liens entre articles : elle **remet chaque erreur dans son contexte**, et l'article n'apparaît qu'en lien (« Relire l'article → »).
+## Reprise d'évaluation (après un quiz, le Mode 2 minutes ou des flashcards)
+À la fin d'un quiz et à la fin du chrono du **Mode 2 minutes** (sous le score), le site rédige : « Reprise : tes N erreurs remises en contexte ». Elle ne s'occupe pas des liens entre articles : elle **remet chaque erreur dans son contexte**, et l'article n'apparaît qu'en lien (« Relire l'article → »).
 - **Dans le temps** : si au moins trois erreurs sont datées, une petite frise les range dans l'ordre chronologique.
 - Les erreurs sont rangées par chapitre, dans l'ordre du cours. Chaque erreur a sa fiche, bordée de la couleur de sa partie :
   - **où on est** : partie › sous-partie (« II La paix inachevée › A. Les négociations ») et le titre de la notion ;
@@ -152,6 +152,7 @@ Les mauvaises réponses proposées sont les définitions des autres notions de l
   - **D'où vient ton erreur** : ta réponse est elle-même replacée dans son contexte. Si c'est la définition d'une autre notion, la reprise dit laquelle, où elle se trouve dans le cours et quand, avec une phrase pour la situer ; si les deux notions sont voisines, elles sont montrées côte à côte (✓ / ✗). Une mauvaise date : « 3 ans trop tard », et ce qui se passe plutôt cette année-là. Un mauvais jour : « la bonne année, mais 2 jours trop tôt ». Un chiffre : trop élevé ou trop bas. Une citation : déformée, ou autre auteur de la même époque. Un vrai ou faux : ce que dit vraiment le cours.
 - Le texte reprend le **code couleur des fiches** : dates en rouge, acteurs en vert, lieux en rose, chiffres en or, notions surlignées. Une légende et « À retenir en une ligne » terminent la reprise.
 - Les dates viennent du titre des articles (la parenthèse datée), sinon de la sous-partie ou du chapitre : pour améliorer la remise en contexte d'une notion, il suffit de dater son titre dans la fiche.
+- **Mode 2 minutes** : la reprise apparaît sous le score quand les 2 minutes sont écoulées, avec toutes les cartes ratées pendant le chrono (une fois chacune). Elle explique aussi d'où vient chaque mauvaise réponse : réponse d'une autre carte, piège de citation, date ou chiffre décalés.
 - En **flashcards** : pendant une séance, le bouton **« Faire le point · N »** (en haut) apparaît dès que tu as mis des cartes en « À revoir ». Il ouvre la reprise de ces cartes, puis « ← Reprendre la séance » te ramène où tu en étais. La reprise s'affiche aussi d'elle-même à la fin de la séance.
 
 ## Khôlles & annales

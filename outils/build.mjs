@@ -648,7 +648,7 @@ for (const f of ordered) {
   }
 }
 fs.writeFileSync(path.join(OUT, 'exercices.html'), tpl('exercices.html', {
-  TITRE: esc(site.titre),
+  TITRE: esc(site.titre), REPRISE: asset('reprise.js'),
   DATA: JSON.stringify({
     fiches: ordered.map((f) => ({ file: f.file, t: f.court, n: f.ch })),
     groups: Object.fromEntries(ESS_GROUPS.map((g) => [g.k, { t: g.label, c: g.c }])),

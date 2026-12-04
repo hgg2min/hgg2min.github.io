@@ -288,6 +288,7 @@ html.hgg-exo{--exo-w:960px}
 
 
 <script id="data" type="application/json">{{DATA}}</script>
+<script>{{REPRISE}}</script>
 <script>
 {
   const DATA = JSON.parse(document.getElementById('data').textContent);
@@ -665,7 +666,8 @@ html.hgg-exo{--exo-w:960px}
   }
   function sprintStart() {
     const r = Math.random;
-    S = { left: 120, pts: 0, ok: 0, n: 0, combo: 0, pool: shuffle(DATA.cards, r), i: 0, t0: Date.now() };
+    S = { left: 120, pts: 0, ok: 0, n: 0, combo: 0, pool: shuffle(DATA.cards, r), i: 0, t0: Date.now(), miss: [] };
+    if (window.HGG_REPRISE) HGG_REPRISE.data();   // le contexte du cours, pour la reprise de fin
     if (window.HGG_EXO) HGG_EXO.on(() => { clearInterval(S.tick); S = null; sprintLaunch(); });
     S.tick = setInterval(() => { if (!S) return; S.left = Math.max(0, 120 - Math.round((Date.now() - S.t0) / 1000)); paintClock(); if (S.left <= 0) sprintEnd(); }, 250);
     sprintAsk();
@@ -689,7 +691,7 @@ html.hgg-exo{--exo-w:960px}
     sp.querySelectorAll('.opt').forEach((o) => { o.disabled = true; if (opts[+o.dataset.s] === c.r) o.classList.add('ok'); });
     S.n++;
     if (good) { S.ok++; S.combo++; S.pts += 10 + Math.min(5, S.combo - 1) * 2; if (navigator.vibrate) try { navigator.vibrate(10); } catch (err) {} }
-    else { S.combo = 0; b.classList.add('ko'); if (window.HGG_ERR) HGG_ERR.add({ id: 'c:' + c.id, q: c.q, r: c.r, src: 'Mode 2 minutes', u: `cours/${c.f}#${c.a}` }); if (navigator.vibrate) try { navigator.vibrate([8, 40, 8]); } catch (err) {} }
+    else { S.combo = 0; b.classList.add('ko'); if (!S.miss.some((m) => m.c.id === c.id)) S.miss.push({ c, pick: opts[+b.dataset.s] }); if (window.HGG_ERR) HGG_ERR.add({ id: 'c:' + c.id, q: c.q, r: c.r, src: 'Mode 2 minutes', u: `cours/${c.f}#${c.a}` }); if (navigator.vibrate) try { navigator.vibrate([8, 40, 8]); } catch (err) {} }
     setTimeout(() => { if (S && S.left > 0) sprintAsk(); }, good ? 350 : 1000);
   });
   function sprintEnd() {
@@ -700,9 +702,27 @@ html.hgg-exo{--exo-w:960px}
     if (window.HGG_PLAN_DONE) HGG_PLAN_DONE('2min');   // sprint terminé → coché dans le programme du jour
     try { const all = JSON.parse(localStorage.getItem('hgg-plan-done')) || {}; const d = new Date(); if (d.getHours() < 4) d.setDate(d.getDate() - 1); const k = d.toISOString().slice(0, 10); all[k] = Object.assign(all[k] || {}, { '2min': 1 }); localStorage.setItem('hgg-plan-done', JSON.stringify(all)); } catch (err) {}
     sp.innerHTML = `<div class="qcard end"><b>${S.pts}</b><p>points · ${S.ok} bonne${S.ok > 1 ? 's' : ''} réponse${S.ok > 1 ? 's' : ''} sur ${S.n}${rec ? ' · 🏆 nouveau record !' : ` · record : ${st.best}`}</p>` +
-      `<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn primary" type="button" id="spagain">Rejouer</button>${S.n > S.ok ? '<a class="btn" href="revision.html#erreurs">Revoir mes erreurs</a>' : ''}</div></div>`;
+      `<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn primary" type="button" id="spagain">Rejouer</button>${S.n > S.ok ? '<a class="btn" href="revision.html#erreurs">Revoir mes erreurs</a>' : ''}</div></div>` +
+      (S.miss.length && window.HGG_REPRISE ? '<div id="rp-host" style="max-width:880px;margin-inline:auto"></div>' : '');
     document.getElementById('spagain').addEventListener('click', sprintLaunch);
+    // reprise : chaque erreur du chrono remise dans son contexte, comme après un quiz
+    if (S.miss.length && window.HGG_REPRISE) HGG_REPRISE.render(document.getElementById('rp-host'), S.miss.map(({ c, pick }) => ({
+      f: c.f, a: c.a, at: '', label: (DATA.groups[c.type] || {}).t || 'Carte', q: c.q, ans: c.r, pick, ex: spOrigin(c, pick),
+    })), { src: 'sprint', tail: 'Elles sont aussi rangées dans « Mes erreurs » : elles reviendront demain.' });
     S = null;
+  }
+  // d'où vient une mauvaise réponse : la réponse d'une autre carte, un piège écrit à la main, une date ou un chiffre décalés
+  function spOrigin(c, o) {
+    if (o == null || o === c.r) return {};
+    if (c.p && c.p.includes(o)) return { k: /^«/.test(o) ? 'cit' : 'aut' };
+    const d = DATA.cards.find((x) => x.r === o && x.id !== c.id);
+    if (d) return { k: d.type === 'definitions' ? 'def' : 'flr', q: d.q, f: d.f, a: d.a, fam: '' };
+    const yr4 = (s) => { const m = String(s).match(/\b(1[5-9]\d\d|20\d\d)\b/); return m ? +m[1] : null; };
+    const num1 = (s) => { const m = String(s).replace(/[\s\u00a0\u202f]/g, '').match(/\d+(?:,\d+)?/); return m ? parseFloat(m[0].replace(',', '.')) : null; };
+    const na = num1(c.r), no = num1(o), ya = yr4(c.r), yo = yr4(o);
+    if (ya && yo && (na === ya || /(?:janv|févr|mars|avr|mai|juin|juil|août|sept|oct|nov|déc)[a-zéû]*\.?\s+\d{4}/i.test(c.r))) return ya !== yo ? { k: 'year', d: yo - ya, y: yo } : {};
+    if (na != null && no != null && na !== no) return { k: 'num', up: no > na };
+    return {};
   }
 
   // ================= plan de dissertation : ordonner les parties, puis ranger les exemples =================

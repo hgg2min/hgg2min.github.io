@@ -282,7 +282,7 @@
     const chs = [...new Set(G.map((g) => g.f))].sort((a, b) => ((DATA[a] && DATA[a].n) || 99) - ((DATA[b] && DATA[b].n) || 99));
     const nE = items.length;
     let h = `<div class="rp"><h2 class="rp-h">Reprise : ${nE > 1 ? `tes ${nE} erreurs` : 'ton erreur'} remise${nE > 1 ? 's' : ''} en contexte</h2>` +
-      `<p class="rp-lead">Pour chaque ${opt.src === 'flash' ? 'carte à revoir' : 'erreur'} : où on en est dans le cours, le moment et les acteurs, ce que dit le cours, puis d'où vient ta confusion. ${opt.src === 'flash' ? 'Ces cartes reviendront demain : tu les reconnaîtras.' : 'Refais ensuite tes erreurs : les mêmes pièges reviendront.'}</p>`;
+      `<p class="rp-lead">Pour chaque ${opt.src === 'flash' ? 'carte à revoir' : 'erreur'} : où on en est dans le cours, le moment et les acteurs, ce que dit le cours, puis d'où vient ta confusion. ${opt.tail || (opt.src === 'flash' ? 'Ces cartes reviendront demain : tu les reconnaîtras.' : 'Refais ensuite tes erreurs : les mêmes pièges reviendront.')}</p>`;
     // tes erreurs dans le temps (si elles sont datées)
     const dated = G.filter((g) => g.x && !life(g.x.A)).map((g) => ({ g, y: year(whenOf(g.x.A)) })).filter((d) => d.y).sort((a, b) => a.y - b.y);
     if (dated.length >= 3) h += `<h4 style="margin:0 0 6px;font:800 12px/1.3 Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--sub)">Dans le temps</h4><div class="rp-frise">${dated.map((d) => `<span><span class="d">${d.y}</span> ${esc(clean(d.g.x.A.t))}</span>`).join('<i>→</i>')}</div>`;
