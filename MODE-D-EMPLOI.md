@@ -525,3 +525,10 @@ On peut importer plusieurs fichiers .ics (Pronote, colloscope, Apple…) ; chacu
 - **Largeur** : l'accueil occupe toute la largeur de l'écran (jusqu'à 1880 px), pensé pour un écran de Mac.
 - **Ordinateur** : bandeau fin Espace révision + Défi du jour, puis **3 colonnes** : calendrier (semaines) | avancement du programme | Reprendre + 3 exercices + grade. Sous 1100 px : 2 colonnes, la 3e passe dessous.
 - **Mode jour / mode nuit** : en mode jour le logo passe en version or (`logo-inverse.svg`, classe `.lg-l`), en mode nuit version sombre (`logo.svg`, classe `.lg-d`) — barre du haut, accueil et pied de page.
+
+## Planning des DS de la classe (1ECG 2026-2027)
+- Fichier `outils/assets/ds.js` (inclus dans toutes les pages) : `HGG_DS.hgg` = DS d'HGG-ESH (3 oct., 5 déc., 16 janv., 27 mars) + concours blanc (18-21 mai) ; `HGG_DS.autres` = les autres DS (pour information).
+- **Plan / Centre de contrôle** : « Calendrier DS 1ECG » est ajouté d'office comme source d'agenda ; le prochain DS d'HGG devient automatiquement l'échéance du plan (sauf plan réglé à la main). Retirable avec ✕ (mémorisé dans `hgg-ds-off`).
+- **Accueil** : bandeau « 📝 Prochain DS d'HGG : … · demain / dans N jours » et semaines de DS cerclées d'or dans le calendrier.
+- Le **colloscope** reste personnel : chacun importe son .ics.
+- Pour l'année suivante : remplacer les dates dans `ds.js`.

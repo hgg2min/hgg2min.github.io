@@ -355,6 +355,16 @@ main{padding-block:18px 48px}
   }
   // plusieurs agendas possibles (Pronote, colloscope, Google…) : chaque source est gardée à part, puis tout est fusionné
   const echs = () => { const E = load(EKEY, { list: [], src: '', at: 0 }); if (!E.srcs) E.srcs = E.list.length ? { [E.src || 'agenda']: { list: E.list, at: E.at } } : {}; return E; };
+  // planning des DS de la classe (assets/ds.js) : ajouté d'office comme source, retirable avec ✕
+  const DSKEY = 'hgg-ds-off';
+  function addClassDs() {
+    if (!window.HGG_DS) return;
+    const E = echs(), name = HGG_DS.nom;
+    let off = false; try { off = localStorage.getItem(DSKEY) === '1'; } catch (e) {}
+    if (off || E.srcs[name]) return;
+    E.srcs[name] = { list: HGG_DS.hgg.filter((e) => e.d >= today()).map((e) => ({ d: e.d, t: e.t, k: 'ds', lab: /blanc/i.test(e.t) ? 'Concours blanc' : 'DS de géopolitique' })), at: Date.now() };
+    saveEchs(E.srcs);
+  }
   function saveEchs(srcs) {
     const t = today(), seen = new Set(), names = Object.keys(srcs);
     const list = names.flatMap((n) => srcs[n].list).filter((e) => e.d >= t && !seen.has(e.d + e.t) && seen.add(e.d + e.t)).sort((a, b) => a.d.localeCompare(b.d)).slice(0, 40);
@@ -438,7 +448,7 @@ main{padding-block:18px 48px}
         if (mm) mm.textContent = res.map(([n, k]) => `${n} : ${k ? `${k} DS ou colle${k > 1 ? 's' : ''} de géopolitique` : 'aucun DS ni colle de géopolitique à venir'}`).join(' · ');
       });
     });
-    planEl.querySelectorAll('[data-rm]').forEach((b) => b.addEventListener('click', () => { const E = echs(); delete E.srcs[b.dataset.rm]; saveEchs(E.srcs); drawPlan(); }));
+    planEl.querySelectorAll('[data-rm]').forEach((b) => b.addEventListener('click', () => { const E = echs(); if (window.HGG_DS && b.dataset.rm === HGG_DS.nom) try { localStorage.setItem(DSKEY, '1'); } catch (e) {} delete E.srcs[b.dataset.rm]; saveEchs(E.srcs); drawPlan(); }));
     planEl.querySelectorAll('[data-use]').forEach((b) => b.addEventListener('click', () => {
       const e = echs().list.find((x) => x.d === b.dataset.use), P = load(PKEY, null); if (!e) return;
       savePlan({ label: e.lab, date: e.d, ch: P && P.ch ? P.ch : DATA.fiches.map((x) => x.file), from: today(), auto: false });
@@ -500,7 +510,7 @@ main{padding-block:18px 48px}
     planEl.querySelector('#pl-e').addEventListener('click', () => { planEdit = true; drawPlan(); });
     planEl.querySelectorAll('a[data-k]').forEach((a) => a.addEventListener('click', () => { const all = load('hgg-plan-done', {}); all[today()] = Object.assign(all[today()] || {}, { [a.dataset.k]: 1 }); for (const k of Object.keys(all)) if (k < today()) delete all[k]; try { localStorage.setItem('hgg-plan-done', JSON.stringify(all)); } catch (e) {} }));
   }
-  setTimeout(() => { autoPlan(); drawPlan(); }, 0);
+  setTimeout(() => { addClassDs(); autoPlan(); drawPlan(); }, 0);
 
   // ---------- classement aux points et grades (mêmes grades que les séances) ----------
   const GRADES = HGG_RANK.GRADES;

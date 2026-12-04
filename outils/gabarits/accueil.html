@@ -151,6 +151,8 @@ main .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important}
 .cal .grid i.end{background:#F2C94C}
 .cal .weeks{display:grid;grid-template-columns:repeat(auto-fill,minmax(13px,1fr));gap:3px}
 .cal .weeks i{aspect-ratio:1;border-radius:3px;background:var(--empty)}
+.cal .weeks i.ds{box-shadow:inset 0 0 0 2px #F2C94C}.cal .maplegend i.lg-ds{background:transparent;box-shadow:inset 0 0 0 2px #F2C94C}
+.cal .nds{margin:4px 0 6px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,#F2C94C 14%,transparent);font-size:13.5px}
 .cal .weeks i.done{background:#1E7A4C}.cal .weeks i.today{background:#B3372C}.cal .weeks i.end{background:#F2C94C}
 .cal .grid span{font-size:10px;color:var(--sub);white-space:nowrap;overflow:visible;height:13px;line-height:13px}
 .cal .bar{height:7px;border-radius:4px;background:var(--empty);margin-top:12px;overflow:hidden}
@@ -524,6 +526,7 @@ main .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important}
   const DAY = 864e5, days = (a, b) => Math.round((b - a) / DAY);
   const mondayOf = (d) => { const m = new Date(d); m.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return m; };
   const thisMonday = mondayOf(now);
+  const DS = window.HGG_DS ? HGG_DS.hgg : [];
   const WEEKS = () => true; // vue « semaines » partout (la vue jour par jour reste disponible en mettant false)
   const MONTHS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
   // une grille par année : une colonne par semaine (lundi → dimanche), une case par jour
@@ -536,7 +539,8 @@ main .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important}
         const first = new Date(monday); first.setDate(monday.getDate() + w * 7);
         const last = new Date(first); last.setDate(first.getDate() + 6);
         const c = last >= end && first <= end ? 'end' : +first === +thisMonday ? 'today' : first < thisMonday ? 'done' : '';
-        cells += `<i class="${c}" title="semaine du ${first.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}"></i>`;
+        const ds = DS.find((x) => { const d = ymd(x.d); return d >= first && d <= last; });
+        cells += `<i class="${c}${ds ? ' ds' : ''}" title="semaine du ${first.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}${ds ? ' · ' + ds.t : ''}"></i>`;
       }
       return `<div class="weeks">${cells}</div>`;
     }
@@ -566,12 +570,18 @@ main .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important}
   const allWeeks = Math.ceil((days(mondayOf(start), end) + 1) / 7);
   const weeksDone = Math.max(0, Math.min(allWeeks, Math.floor(days(mondayOf(start), thisMonday) / 7)));
   const year = now < y2 ? 1 : 2, left = Math.max(0, days(now, end));
+  function nextDs() {
+    const n = window.HGG_DS && HGG_DS.next(); if (!n) return '';
+    const k = days(now, ymd(n.d)), when = k === 0 ? "aujourd'hui" : k === 1 ? 'demain' : `dans ${k} jours`;
+    return `<p class="nds">📝 Prochain DS d'HGG : <b>${ymd(n.d).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).replace(/^./, (c) => c.toUpperCase())}</b> · ${when}</p>`;
+  }
   const draw = () => box.innerHTML = `<h2>Ma prépa, semaine après semaine</h2>
     <div class="stats"><div><b>${year === 1 ? '1re' : '2e'}</b>année</div><div><b>${weeksDone}</b>semaine${weeksDone > 1 ? 's' : ''} faite${weeksDone > 1 ? 's' : ''}</div><div><b>${allWeeks - weeksDone}</b>semaines restantes</div><div><b>J-${left}</b>avant le concours (${end.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })})</div></div>
+    ${nextDs()}
     <p class="yr">1re année · ${start.getFullYear()}-${start.getFullYear() + 1}</p>${grid(start, endY1)}
     <p class="yr">2e année · ${y2.getFullYear()}-${y2.getFullYear() + 1} · concours</p>${grid(y2, end)}
     <div class="bar" title="${Math.round(done / total * 100)} % du chemin"><i style="width:${done / total * 100}%"></i></div>
-    <div class="maplegend"><span><i style="background:#1E7A4C"></i>semaine faite</span>${WEEKS() ? '<span><i style="background:#B3372C"></i>cette semaine</span>' : `<span><i style="background:#6BBF8E"></i>semaine en cours</span><span><i style="background:#B3372C"></i>aujourd'hui</span>`}<span><i style="background:#F2C94C"></i>concours</span></div>`;
+    <div class="maplegend"><span><i style="background:#1E7A4C"></i>semaine faite</span>${WEEKS() ? '<span><i style="background:#B3372C"></i>cette semaine</span>' : `<span><i style="background:#6BBF8E"></i>semaine en cours</span><span><i style="background:#B3372C"></i>aujourd'hui</span>`}${DS.length ? '<span><i class="lg-ds"></i>DS d\'HGG</span>' : ''}<span><i style="background:#F2C94C"></i>concours</span></div>`;
   draw();
 
 }
