@@ -16,7 +16,7 @@ const app = initializeApp({
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-const KEYS = ['hgg-srs', 'hgg-pc-perso', 'hgg-pc-off', 'hgg-ess-perso', 'hgg-ess-off', 'hgg-theme', 'hgg-maps', 'hgg-defi', 'hgg-placer', 'hgg-placer-srs', 'hgg-pseudo', 'hgg-pb', 'hgg-srs-log', 'hgg-read', 'hgg-frises', 'hgg-kholles', 'hgg-annales', 'hgg-frises-ex', 'hgg-ambiance', 'hgg-texte', 'hgg-erreurs', 'hgg-last', 'hgg-plan', 'hgg-plan-done', 'hgg-sprint', 'hgg-ordres', 'hgg-rappel', 'hgg-seances', 'hgg-xp', 'hgg-quiz', 'hgg-echeances'];
+const KEYS = ['hgg-qdc', 'hgg-srs', 'hgg-pc-perso', 'hgg-pc-off', 'hgg-ess-perso', 'hgg-ess-off', 'hgg-theme', 'hgg-maps', 'hgg-defi', 'hgg-placer', 'hgg-placer-srs', 'hgg-pseudo', 'hgg-pb', 'hgg-srs-log', 'hgg-read', 'hgg-frises', 'hgg-kholles', 'hgg-annales', 'hgg-frises-ex', 'hgg-ambiance', 'hgg-texte', 'hgg-erreurs', 'hgg-last', 'hgg-plan', 'hgg-plan-done', 'hgg-sprint', 'hgg-ordres', 'hgg-rappel', 'hgg-seances', 'hgg-xp', 'hgg-quiz', 'hgg-echeances'];
 const MOD = 'hgg-mod';   // date de dernière modification locale de chaque donnée
 const ls = {
   get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -354,3 +354,48 @@ function mount() {
   render();
 }
 mount();
+
+// ---- Correction des questions de cours par l'IA (Gemini, par Firebase AI Logic) ----
+// Il faut, dans la console Firebase du projet : « AI Logic » activé avec l'API Gemini Developer (gratuite),
+// et « App Check » branché sur une clé reCAPTCHA Enterprise (Firebase l'exige pour l'IA) : cette clé va ci-dessous.
+// Tant qu'elle est vide, le site corrige seul, d'après le barème.
+const RECAPTCHA = '';
+const AI_MODELS = ['gemini-flash-lite-latest', 'gemini-flash-latest', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-2.5-flash-lite', 'gemini-2.5-flash'];
+let appCheck = null;
+async function appCheckToken() {
+  if (!appCheck) {
+    const m = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js');
+    appCheck = { m, ac: m.initializeAppCheck(app, { provider: new m.ReCaptchaEnterpriseProvider(RECAPTCHA), isTokenAutoRefreshEnabled: true }) };
+  }
+  return (await appCheck.m.getToken(appCheck.ac, false)).token;
+}
+window.HGG_AI = RECAPTCHA ? {
+  // body : requête generateContent de l'API Gemini ; renvoie le texte de la réponse
+  async generate(body) {
+    const token = await appCheckToken();
+    let pref = null;
+    try { pref = localStorage.getItem('hgg-ai-model'); } catch (e) {}
+    let last = null;
+    for (const model of [...new Set([pref, ...AI_MODELS].filter(Boolean))]) {
+      const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 45000);
+      let r;
+      try {
+        r = await fetch(`https://firebasevertexai.googleapis.com/v1beta/projects/${app.options.projectId}/models/${model}:generateContent`, {
+          method: 'POST', signal: ctl.signal, body: JSON.stringify(body),
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': app.options.apiKey, 'X-Firebase-AppCheck': token },
+        });
+      } finally { clearTimeout(to); }
+      if (r.ok) {
+        try { localStorage.setItem('hgg-ai-model', model); } catch (e) {}
+        const j = await r.json();
+        return ((((j.candidates || [])[0] || {}).content || {}).parts || []).map((x) => x.text || '').join('');
+      }
+      const t = await r.text().catch(() => '');
+      last = new Error(`IA ${r.status} ${t.slice(0, 300)}`); last.status = r.status;
+      // modèle retiré ou quota du jour atteint : on essaie le suivant
+      if (r.status === 404 || r.status === 429 || (r.status === 400 && /model|not found|not supported/i.test(t))) continue;
+      break;
+    }
+    throw last || new Error('IA indisponible');
+  },
+} : null;

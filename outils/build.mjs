@@ -209,6 +209,7 @@ const NAV_DATA = {
     { href: 'quiz.html', t: 'Quiz (niveaux 1, 2, 3)', i: 'check' },
     { href: 'exercices.html#page-blanche', t: 'Page blanche', i: 'pen' },
     { href: 'exercices.html#seance', t: 'Séance d\'apprentissage', i: 'target' },
+    { href: 'exercices.html#questions-de-cours', t: 'Questions de cours', i: 'pen' },
     { href: 'exercices.html#deux-minutes', t: 'Mode 2 minutes', i: 'cal' },
     { href: 'exercices.html#plan-dissertation', t: 'Plan de dissertation', i: 'pen' },
     { href: 'exercices.html#ordres-de-grandeur', t: 'Ordre de grandeur', i: 'chart' },
@@ -655,6 +656,32 @@ for (const f of ordered) {
     sujets.push({ f: f.file, a: id, t: en.titre, loc: lx ? lx.loc : '', txt: text(body.replace(/^[^>]*>/, '')).slice(0, 1600), k });
   }
 }
+// Questions de cours (questions-de-cours.txt) : questions de synthèse + barème, pour l'exercice du même nom et les contrôles de la séance
+const qdc = (() => {
+  let src = '';
+  try { src = fs.readFileSync(path.join(ROOT, 'questions-de-cours.txt'), 'utf8'); } catch { console.warn('⚠ questions-de-cours.txt absent'); return []; }
+  const out = [], ids = new Set(); let f = null, q = null;
+  const slugQ = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  src.split('\n').forEach((raw, ln) => {
+    const l = raw.trim(); let m;
+    if (!l || l.startsWith('#')) return;
+    if ((m = l.match(/^==\s*(\d+)/))) { f = ordered.find((x) => x.ch === +m[1]) || null; if (!f) console.warn(`⚠ questions-de-cours.txt l.${ln + 1} : chapitre ${m[1]} introuvable`); q = null; return; }
+    if (!f) return;
+    if (l.startsWith('? ')) { q = { id: '', f: f.file, n: f.ch, q: l.slice(2).trim(), refs: [], a: [] }; out.push(q); return; }
+    if (!q) return;
+    if (l.startsWith('@ ')) {
+      q.refs = l.slice(2).split(/\s+/).filter((id) => { if (f.entries[id]) return true; console.warn(`⚠ questions-de-cours.txt l.${ln + 1} : article « ${id} » introuvable dans le chapitre ${f.ch}`); return false; }).map((id) => [id, text(f.entries[id].titre)]);
+      return;
+    }
+    if (l.startsWith('- ')) {
+      const mm = l.slice(2).match(/^(.*?)\s*\[([^\]]+)\]\s*$/);
+      if (!mm) { console.warn(`⚠ questions-de-cours.txt l.${ln + 1} : élément attendu sans mots-clés entre crochets`); q.a.push({ t: l.slice(2).trim(), k: [] }); return; }
+      q.a.push({ t: mm[1].trim(), k: mm[2].split(';').map((g) => g.split('|').map((w) => w.trim()).filter(Boolean)).filter((g) => g.length) });
+    }
+  });
+  out.forEach((x) => { let id = x.n + ':' + slugQ(x.q).slice(0, 48); while (ids.has(id)) id += '-'; ids.add(id); x.id = id; if (!x.refs.length || x.a.length < 2) console.warn(`⚠ questions-de-cours.txt : question incomplète (${x.q})`); });
+  return out.filter((x) => x.a.length >= 2);
+})();
 fs.writeFileSync(path.join(OUT, 'exercices.html'), tpl('exercices.html', {
   TITRE: esc(site.titre), REPRISE: asset('reprise.js'),
   DATA: JSON.stringify({
@@ -663,6 +690,7 @@ fs.writeFileSync(path.join(OUT, 'exercices.html'), tpl('exercices.html', {
     // citations : réponse sans le commentaire qui la trahirait ; « p » = pièges écrits à la main (essentiel.json)
     cards: ordered.flatMap((f) => f.ess.filter((g) => FLASH.includes(g.k)).flatMap((g) => g.items.map((it, i) => ({ id: `${f.file}#${g.k}#${i}`, f: f.file, a: it.id, type: g.k, q: it.q, r: g.k === 'citations' ? it.r.replace(/(»)\s*(?:\(|[–-]).*$/, '$1').trim() : it.r, ...(it.p ? { p: it.p } : {}) })))),
     sujets,
+    qdc,
     // plans des fiches (parties → cartes) : exercice « plan de dissertation »
     plans: ordered.filter((f) => f.plan.length >= 2).map((f) => ({ f: f.file, t: f.titre, parts: f.plan.map((p) => ({ t: p.t.replace(/^[IVX]+\.\s*/, ''), ids: p.subs.flatMap((x) => x.ids).filter((id) => f.entries[id]).map((id) => [id, f.entries[id].titre]) })).filter((p) => p.ids.length) })).filter((p) => p.parts.length >= 2),
     // vrais sujets (annales de concours, colles de la prépa) : plans transversaux sur plusieurs chapitres (dissertations.json)

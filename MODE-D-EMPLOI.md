@@ -419,16 +419,16 @@ Après chaque réponse, la fiche de l'événement s'affiche en grand, en haut de
 
 Outils de révision → **Séance d'apprentissage** (ou `exercices.html#seance`).
 
-1. Choisis une durée entre **15 min et 3 h** (15 min, 30 min, 45 min, 1 h, 1 h 30, 2 h, 2 h 30 ou 3 h). Choisis ensuite **un ou plusieurs chapitres** en les touchant (par ex. 5 et 6, ou 4, 5 et 6) : tous les exercices, les cartes à revoir et les contrôles écrits viennent alors de ces chapitres seulement. Touche à nouveau un chapitre pour le retirer ; « Tous les chapitres » (ou rien de coché) révise tout le programme. Ton choix est gardé pour la séance suivante. Le programme s'affiche avant de commencer.
-2. La séance est découpée en **blocs d'une demi-heure** (un bloc de 15 min pour les durées en « et demie »). Chaque bloc enchaîne des exercices variés : flashcards, vrai ou faux, QCM, ordres de grandeur, chronologie à remettre dans l'ordre, plan de dissertation, rappel libre de 3 min.
+1. Choisis une durée entre **15 min et 3 h** (15 min, 30 min, 45 min, 1 h, 1 h 30, 2 h, 2 h 30 ou 3 h). Choisis ensuite **un ou plusieurs chapitres** en les touchant (par ex. 5 et 6, ou 4, 5 et 6) : tous les exercices, les cartes à revoir et les questions de cours des contrôles viennent alors de ces chapitres seulement. Touche à nouveau un chapitre pour le retirer ; « Tous les chapitres » (ou rien de coché) révise tout le programme. Ton choix est gardé pour la séance suivante. Le programme s'affiche avant de commencer.
+2. La séance est découpée en **blocs d'une demi-heure** (un bloc de 15 min pour les durées en « et demie »). Chaque bloc enchaîne des exercices variés : flashcards, vrai ou faux, QCM, ordres de grandeur, chronologie à remettre dans l'ordre, plan de dissertation. (Le rappel libre et ses mots-clés ont été retirés : ils sont remplacés par les questions de cours du contrôle.)
    - Le premier bloc commence par tes erreurs à revoir.
    - À partir du bloc 2, un **rattrapage** reprend tout de suite ce que tu as raté depuis le début de la séance.
    - À partir d'une heure, une **pause de 5 min** sépare les blocs. Tu peux la passer.
    - **Flashcards jusqu'à maîtrise** : une carte mise en « ✗ À revoir » repasse 3 cartes plus loin (ou en fin d'étape), avec la mention « 🔁 2e passage », « 3e passage »…, jusqu'à ce que tu répondes « ✓ Je savais ». Elle reste quand même dans « Mes erreurs » pour revenir le lendemain, et seul le premier passage compte dans le bilan.
    - **Vrai ou faux et QCM : le temps de lire** : après ta réponse, la correction reste affichée le temps de la lire (3 à 7 s si c'est juste, 5 à 11 s si c'est faux, selon la longueur du texte). Une barre se remplit sous « Suivant → », puis la question suivante arrive toute seule. « Suivant » (ou Entrée) passe tout de suite ; « Rester sur cette question » arrête le compte, et tu passes à la suite quand tu veux.
-3. **Chaque bloc se termine par un contrôle de 5 questions à réponse écrite.** Dans une longue séance, tu fais donc ce contrôle plusieurs fois. Le dernier est le **contrôle final** : 5 questions, ou 10 à partir de 1 h 30. Les contrôles reprennent en priorité ce que tu viens de rater. La correction tolère les fautes de frappe ; si elle se trompe, le bouton « En fait, j'avais bon » rectifie.
+3. **Chaque bloc se termine par un contrôle de questions de cours**, notées sur 20 (voir « Questions de cours » plus bas) : 2 questions par bloc d'une demi-heure, 1 pour un bloc de 15 min, 3 au contrôle final à partir de 1 h 30. Les questions portent en priorité sur les articles du cours que tu viens de rater (une carte ratée sur Bandung → une question sur le Tiers-monde), puis sur les questions jamais faites ou mal réussies. Les parties de plan ratées ne deviennent plus ni des questions ni des flashcards.
 4. Si tu quittes ou si la page se recharge, ta séance est gardée pendant 20 h : le bouton **Reprendre** te ramène où tu en étais.
-5. **À la fin, la correction complète**, comme après un quiz : chaque erreur de la séance (flashcards, vrai ou faux, QCM, chiffres, chronologie, plan, questions écrites) est remise en contexte, avec ta réponse, la bonne, « pourquoi c'est faux » et le texte à déplier (contexte et fonctionnement). Si tu pars lire un article ou le lexique, elle se rouvre au même endroit en revenant ; l'écran de départ propose aussi « Reprendre la correction de ta dernière séance » jusqu'à ce que tu lances une nouvelle séance.
+5. **À la fin, la correction complète**, comme après un quiz : chaque erreur de la séance (flashcards, vrai ou faux, QCM, chiffres, chronologie, plan, ce qui manquait à tes questions de cours) est remise en contexte, avec ta réponse, la bonne, « pourquoi c'est faux » et le texte à déplier (contexte et fonctionnement). Si tu pars lire un article ou le lexique, elle se rouvre au même endroit en revenant ; l'écran de départ propose aussi « Reprendre la correction de ta dernière séance » jusqu'à ce que tu lances une nouvelle séance.
 
 ### Points et grades
 
@@ -441,11 +441,10 @@ Chaque bonne réponse rapporte des points :
 | Chiffre bien estimé | jusqu'à +10 |
 | Événement bien classé | +5 |
 | Partie de plan bien placée | +8 |
-| Élément retrouvé au rappel libre | +4 |
-| Question écrite juste (presque juste) | +20 (+10) |
+| Question de cours | 2 pts par point de la note sur 20 (jusqu'à +40) |
 | Bloc terminé | +25 |
 | Séance terminée | +50 |
-| Contrôle parfait | +30 |
+| Contrôle parfait (moyenne de 16/20 ou plus) | +30 |
 
 🔥 Une série de bonnes réponses multiplie les points : ×1,5 dès 3 d'affilée, ×2 dès 8.
 
@@ -611,3 +610,24 @@ On peut importer plusieurs fichiers .ics (Pronote, colloscope, Apple…) ; chacu
 - `essentiel.json`, citations : champ facultatif **`pieges`** = 3 fausses réponses très proches (citation légèrement modifiée : mots inversés ou remplacés ; ou auteurs plausibles de la même époque). Utilisé par le quiz et le défi/les exercices à la place des réponses d'autres cartes (qui étaient trop faciles à éliminer car attribuées à quelqu'un d'autre). Les 15 citations actuelles en ont.
 - Dans les propositions, une citation est affichée sans son commentaire entre parenthèses ou après un tiret (ex. « (1919) – théorie de 1904 ») pour ne pas trahir la bonne réponse.
 - Chiffres : chaque question doit dire QUAND (année ou période) ; 5 questions complétées (or mondial de l'Europe en 1913, etc.). Dans le quiz, les questions de chiffres et de dates affichent toujours le chapitre et l'article, à tous les niveaux.
+
+## Questions de cours (notées sur 20)
+
+Outils de révision → **Questions de cours** (ou `exercices.html#questions-de-cours`), et dans chaque contrôle de la séance d'apprentissage.
+
+- **De vraies questions de synthèse**, comme en khôlle : « Pourquoi la Seconde Guerre mondiale accélère-t-elle la décolonisation ? », « Le monde de la Guerre froide est-il vraiment bipolaire ? », « Qu'est-ce que la vision rostovienne du développement, et quelles critiques lui oppose-t-on ? »… 63 questions sur les 6 chapitres, écrites dans `questions-de-cours.txt` avec leur **barème** : 3 à 5 éléments attendus par question, et les articles du cours qui y répondent.
+- Choisis tes chapitres et 3, 5 ou 10 questions. Réponds en quelques phrases (Ctrl+Entrée pour corriger), ou « Je sèche » pour voir directement ce qu'il fallait dire.
+- **La correction** : une note sur 20 et une mention, puis chaque élément du barème marqué ✓ (acquis), ≈ (en partie) ou ✗ (manquant), ta réponse, et les liens « Relire dans le cours ». Si tu pars relire un article, la série reprend où tu en étais.
+- **Correction par l'IA** (quand elle est branchée) : Gemini lit ta réponse comme un prof, d'après le barème et les articles du cours. Il comprend une idée formulée autrement, commente chaque élément, relève les erreurs (« Bandung, c'est 1955, pas 1956 »), signale ce qui est bien vu en plus, et donne un conseil. Ta réponse et la question sont alors envoyées à Gemini (Google), par le projet Firebase du site.
+- **Sans IA** (pas encore branchée, hors ligne, ou quota du jour épuisé) : le site corrige seul d'après les mots-clés du barème. Les mots déjà dans la question ne rapportent rien (recopier la question = 0), une faute de frappe est tolérée, les dates et chiffres doivent être exacts. Touche un élément pour le valider si tu l'avais dit autrement : la note se recalcule.
+- **Les questions reviennent** : la dernière note de chaque question est gardée (et synchronisée avec ton compte). Les jamais faites et les moins bien réussies passent en premier, et une question réussie il y a moins d'un jour attend son tour.
+
+### Brancher l'IA (une fois, dans la console Firebase du projet hgg-cb0c6)
+
+Firebase exige App Check pour l'IA : sans lui, les requêtes sont refusées.
+
+1. **AI Logic** (menu de gauche, rubrique IA) → « Commencer » → choisir **API Gemini Developer** (gratuite, sans carte bancaire) → activer.
+2. **App Check** → onglet Applications → l'application web → **reCAPTCHA Enterprise** : créer la clé (Google Cloud → Sécurité → reCAPTCHA → Créer une clé : type « Site Web », domaine `hgg2min.github.io`, sans case à cocher), coller son identifiant, enregistrer. Puis App Check → API → Firebase AI Logic → **Appliquer**.
+3. Mettre l'identifiant de la clé (une valeur publique) dans `RECAPTCHA`, en bas de `outils/assets/sync.js`, puis republier. L'exercice affiche alors « ✨ Correction par l'IA ».
+
+Le site essaie les modèles Gemini « flash » dans l'ordre (`AI_MODELS`, même fichier) et garde le premier qui répond ; si le quota gratuit du jour est atteint, il passe au suivant, puis à la correction par barème.
