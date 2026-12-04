@@ -164,6 +164,14 @@ html.hgg-exo{--exo-w:1220px}
 .se-durs button:hover{border-color:var(--ink)}
 .se-durs button:active{transform:scale(.96)}
 .se-durs button[aria-checked=true]{background:#2F4858;border-color:#2F4858;color:#fff}
+.se-chs{display:flex;flex-wrap:wrap;gap:6px}
+.se-chs button{font:600 14px Inter,system-ui,sans-serif;padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:left;transition:background .15s,border-color .15s,transform .1s}
+.se-chs button:hover{border-color:var(--ink)}
+.se-chs button:active{transform:scale(.96)}
+.se-chs button b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line);font-size:12px;margin-right:4px}
+.se-chs button[aria-pressed=true]{background:#2F4858;border-color:#2F4858;color:#fff}
+.se-chs button[aria-pressed=true] b{background:rgba(255,255,255,.25)}
+.se-chn{display:block;margin-top:6px;color:var(--sub);font-size:13px}
 .se-plan{position:relative}
 .se-plan>.lt{font:700 11.5px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--sub)}
 .se-org{margin:6px 0 8px;font-size:14px;line-height:1.5;color:var(--sub)}.se-org b{color:var(--ink)}
@@ -946,8 +954,11 @@ html.hgg-exo{--exo-w:1220px}
     };
   }
   function blocsOf(d) { if (d === 15) return [15]; const n = Math.round(d / 30), out = []; for (let k = 0; k < n; k++) out.push(30); if (d % 30) out.push(15); return out; }
-  function compose(dur, ch) {
-    const inCh = (f) => !ch || f === ch, steps = [], B = blocsOf(dur), nb = B.length;
+  // chapitres choisis pour la séance : une liste de fiches (vide = tout le programme ; ancienne séance : un seul chapitre)
+  const chList = (v) => (Array.isArray(v) ? v : v ? [v] : []).filter((f) => DATA.fiches.some((F) => F.file === f));
+  function compose(dur, chs) {
+    chs = chList(chs);
+    const inCh = (f) => !chs.length || chs.includes(f), steps = [], B = blocsOf(dur), nb = B.length;
     const cards = pioche(DATA.cards.filter((c) => inCh(c.f)), true);
     const chif = pioche(DATA.chiffres.filter((c) => inCh(c.f)), nb > 2);
     const plans = pioche(DATA.plans.filter((p) => inCh(p.f)), false);
@@ -958,7 +969,7 @@ html.hgg-exo{--exo-w:1220px}
     B.forEach((len, b) => {
       const N = BLOC[len], last = b === nb - 1, add = (k, items, label, x) => { if (items.length) steps.push(Object.assign({ k, b, items, label }, x || {})); };
       if (b === 0) {
-        const errs = window.HGG_ERR ? HGG_ERR.due().filter((e) => !ch || String(e.u || '').includes(ch)).slice(0, len === 15 ? 4 : 6) : [];
+        const errs = window.HGG_ERR ? HGG_ERR.due().filter((e) => !chs.length || chs.some((f) => String(e.u || '').includes(f))).slice(0, len === 15 ? 4 : 6) : [];
         add('err', errs.map((e) => ({ id: e.id, q: e.q, r: e.r, u: e.u })), plural(errs.length, 'carte') + ' à revoir');
       } else steps.push({ k: 'rat', b, items: [], label: 'les ratés de la séance' });
       add('flash', cards(N.flash).map(cardItem), plural(N.flash, 'carte'));
@@ -996,21 +1007,34 @@ html.hgg-exo{--exo-w:1220px}
 
   function seLaunch() {
     seStop();
-    const H = load('hgg-seances', []), last = H[H.length - 1], pref = load('hgg-seance-pref', { d: 30, ch: '' }), X = load('hgg-xp', { xp: 0 }), sv = seSaved();
+    const H = load('hgg-seances', []), last = H[H.length - 1], pref = load('hgg-seance-pref', { d: 30, ch: [] }), X = load('hgg-xp', { xp: 0 }), sv = seSaved();
     if (!SE_DUR.includes(+pref.d)) pref.d = 30;
     seEl.innerHTML = `<div class="hgg-launch se-launch" style="--c:#2F4858">${window.HGG_ICONE ? HGG_ICONE('chrono', 'lw') : ''}` +
       rankBox(X.xp || 0) +
       (sv ? `<div class="se-resume"><span>⏸️ Séance de ${durTxt(sv.d)} en cours · bloc ${(sv.steps[sv.i] || {}).b + 1}/${sv.nb} · ${fmtP(sv.pts)} pts</span><div><button class="btn primary" type="button" id="se-res">Reprendre</button><button class="btn" type="button" id="se-drop">Abandonner</button></div></div>` : '') +
       `<h2 class="lt">Nouvelle séance</h2><p data-bulb="" data-bulb-at="prev">Choisis ta durée. Le site enchaîne des exercices variés par blocs d'une demi-heure, et chaque bloc se termine par un contrôle de 5 questions à réponse écrite.</p>` +
       `<div class="lf"><span class="lt" id="se-dl">Durée</span><div class="se-durs" role="radiogroup" aria-labelledby="se-dl">${SE_DUR.map((d) => `<button type="button" role="radio" data-d="${d}" aria-checked="${d === +pref.d}">${durTxt(d)}</button>`).join('')}</div></div>` +
-      `<div class="lf"><label class="lt" for="se-ch">Chapitre</label><select id="se-ch"><option value="">Tous les chapitres</option>${DATA.fiches.map((f) => `<option value="${esc(f.file)}"${f.file === pref.ch ? ' selected' : ''}>${f.n}. ${esc(f.t)}</option>`).join('')}</select></div>` +
+      `<div class="lf"><span class="lt" id="se-cl">Chapitres</span><div class="se-chs" id="se-ch" role="group" aria-labelledby="se-cl"></div><small class="se-chn" id="se-chn"></small></div>` +
       `<div class="se-plan"><span class="lt">Au programme</span><p class="se-org" id="se-org"></p><ul id="se-prog"></ul></div>` +
       `<button class="go" type="button" id="se-go">Commencer la séance</button>` +
       (H.length ? `<p class="se-hist">${plural(H.length, 'séance')} terminée${H.length > 1 ? 's' : ''}${X.best ? ` · record : ${fmtP(X.best)} pts en une séance` : ''}${last ? ` · dernière le ${new Date(last.at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })} (${durTxt(last.d)}${last.pts != null ? ', ' + fmtP(last.pts) + ' pts' : ''})` : ''}</p>` : '') + '</div>';
     let dur = +pref.d;
     const ch = document.getElementById('se-ch'), prog = document.getElementById('se-prog'), org = document.getElementById('se-org');
+    // un ou plusieurs chapitres (ex. 4, 5 et 6) ; rien de coché = tout le programme
+    const sel = new Set(chList(pref.ch));
+    const chips = () => {
+      ch.innerHTML = `<button type="button" data-f="" aria-pressed="${!sel.size}">Tous les chapitres</button>` + DATA.fiches.map((f) => `<button type="button" data-f="${esc(f.file)}" aria-pressed="${sel.has(f.file)}" title="${esc(f.t)}"><b>${f.n}</b> ${esc(f.t)}</button>`).join('');
+      const L = DATA.fiches.filter((f) => sel.has(f.file));
+      document.getElementById('se-chn').textContent = L.length ? `Séance sur ${L.length > 1 ? 'les chapitres ' + L.map((f) => f.n).join(', ').replace(/, (\d+)$/, ' et $1') : 'le chapitre ' + L[0].n} · touche un chapitre pour l'ajouter ou le retirer` : 'Tout le programme · touche un ou plusieurs chapitres pour cibler ta séance';
+    };
+    ch.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-f]'); if (!b) return;
+      const f = b.dataset.f;
+      if (!f) sel.clear(); else { if (sel.has(f)) sel.delete(f); else sel.add(f); if (sel.size === DATA.fiches.length) sel.clear(); }
+      chips(); prev(); save('hgg-seance-pref', { d: dur, ch: [...sel] });
+    });
     const prev = () => {
-      const { steps, nb } = compose(dur, ch.value), tot = {};
+      const { steps, nb } = compose(dur, [...sel]), tot = {};
       steps.forEach((s) => { if (s.k === 'rat' || s.k === 'pause') return; const k = s.k === 'fin' ? 'ctrl' : s.k; tot[k] = (tot[k] || 0) + (s.n || (s.k === 'chrono' ? s.items.length * 4 : s.items.length)); });
       const nCtrl = steps.filter((s) => s.k === 'ctrl' || s.k === 'fin').length, fin = steps[steps.length - 1];
       org.innerHTML = nb === 1 ? `Un bloc de ${dur} min, terminé par <b>5 questions à réponse écrite</b>.` : `<b>${nb} blocs</b>, chacun terminé par un contrôle de 5 questions${fin.n > 5 ? `, et un contrôle final de ${fin.n}` : ''} : <b>${nCtrl} contrôles</b> au total.${dur >= 60 ? ' Pause de 5 min entre les blocs.' : ''} Dès le bloc 2, un rattrapage reprend tes ratés.`;
@@ -1026,7 +1050,7 @@ html.hgg-exo{--exo-w:1220px}
       const i = SE_DUR.indexOf(dur) + (/Right|Down/.test(e.key) ? 1 : -1); if (i < 0 || i >= SE_DUR.length) return;
       const b = seEl.querySelector(`.se-durs [data-d="${SE_DUR[i]}"]`); b.click(); b.focus();
     });
-    ch.addEventListener('change', prev); prev();
+    chips(); prev();
     const begin = (state) => {
       SE = state; SE.asked = new Set(SE.asked); SE.cAsked = new Set(SE.cAsked);
       HGG_GO(state.resumed ? 'On reprend !' : 'Au travail !'); seEl.querySelector('.hgg-launch').classList.add('hgg-leaving');
@@ -1035,9 +1059,9 @@ html.hgg-exo{--exo-w:1220px}
       setTimeout(() => { seDraw(); scrollTo(0, 0); }, 260);
     };
     document.getElementById('se-go').addEventListener('click', () => {
-      save('hgg-seance-pref', { d: dur, ch: ch.value });
-      const { steps, nb } = compose(dur, ch.value);
-      begin({ d: dur, ch: ch.value, steps, nb, i: 0, j: 0, ph: 'intro', t0: Date.now(), miss: [], ratDone: [], asked: [], cAsked: [], res: {}, pts: 0, combo: 0, bestCombo: 0, x0: X.xp || 0, ctrls: [] });
+      save('hgg-seance-pref', { d: dur, ch: [...sel] });
+      const { steps, nb } = compose(dur, [...sel]);
+      begin({ d: dur, ch: [...sel], steps, nb, i: 0, j: 0, ph: 'intro', t0: Date.now(), miss: [], ratDone: [], asked: [], cAsked: [], res: {}, pts: 0, combo: 0, bestCombo: 0, x0: X.xp || 0, ctrls: [] });
       seSave();
     });
     if (sv) {
@@ -1185,7 +1209,7 @@ html.hgg-exo{--exo-w:1220px}
     const short = (a, b) => (a.r.length > 80) - (b.r.length > 80);
     shuf(SE.miss.filter((m) => !SE.cAsked.has(m.id))).sort(short).forEach(add);
     if (fin) shuf(SE.miss).sort(short).forEach(add);
-    const pool = shuf(DATA.cards.filter((c) => (!SE.ch || c.f === SE.ch) && c.r.length <= 80)).sort((a, b) => (SE.cAsked.has('c:' + a.id) - SE.cAsked.has('c:' + b.id)) || (SE.asked.has('c:' + b.id) - SE.asked.has('c:' + a.id)));
+    const pool = shuf(DATA.cards.filter((c) => { const L = chList(SE.ch); return (!L.length || L.includes(c.f)) && c.r.length <= 80; })).sort((a, b) => (SE.cAsked.has('c:' + a.id) - SE.cAsked.has('c:' + b.id)) || (SE.asked.has('c:' + b.id) - SE.asked.has('c:' + a.id)));
     pool.map(cardItem).forEach(add);
     out.forEach((x) => SE.cAsked.add(x.id));
     return out;

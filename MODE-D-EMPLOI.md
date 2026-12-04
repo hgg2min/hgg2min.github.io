@@ -419,7 +419,7 @@ Après chaque réponse, la fiche de l'événement s'affiche en grand, en haut de
 
 Outils de révision → **Séance d'apprentissage** (ou `exercices.html#seance`).
 
-1. Choisis une durée entre **15 min et 3 h** (15 min, 30 min, 45 min, 1 h, 1 h 30, 2 h, 2 h 30 ou 3 h). Tu peux aussi choisir un chapitre, ou réviser tous les chapitres. Le programme s'affiche avant de commencer.
+1. Choisis une durée entre **15 min et 3 h** (15 min, 30 min, 45 min, 1 h, 1 h 30, 2 h, 2 h 30 ou 3 h). Choisis ensuite **un ou plusieurs chapitres** en les touchant (par ex. 5 et 6, ou 4, 5 et 6) : tous les exercices, les cartes à revoir et les contrôles écrits viennent alors de ces chapitres seulement. Touche à nouveau un chapitre pour le retirer ; « Tous les chapitres » (ou rien de coché) révise tout le programme. Ton choix est gardé pour la séance suivante. Le programme s'affiche avant de commencer.
 2. La séance est découpée en **blocs d'une demi-heure** (un bloc de 15 min pour les durées en « et demie »). Chaque bloc enchaîne des exercices variés : flashcards, vrai ou faux, QCM, ordres de grandeur, chronologie à remettre dans l'ordre, plan de dissertation, rappel libre de 3 min.
    - Le premier bloc commence par tes erreurs à revoir.
    - À partir du bloc 2, un **rattrapage** reprend tout de suite ce que tu as raté depuis le début de la séance.
