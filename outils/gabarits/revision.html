@@ -200,10 +200,10 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
   const DATA = JSON.parse(document.getElementById('data').textContent);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const TYPES = { ...DATA.groups, perso: { t: 'Ajouté par toi', c: '#1C1C1A' } };
-  // cartes « À revoir » de la séance en cours (gardées pour l'onglet : « Faire le point » survit à un passage par le cours ou le lexique)
+  // cartes « À revoir » de la séance en cours (gardées sur l'appareil : « Faire le point » survit à un passage par le cours, à une page fermée ou coupée)
   const SK = 'hgg-flash-sess';
-  const SESS = new Map((() => { try { const o = JSON.parse(sessionStorage.getItem(SK)); return o && Date.now() - o.at < 6 * 3600e3 && Array.isArray(o.c) ? o.c : []; } catch (e) { return []; } })());
-  const keepSess = () => { try { if (SESS.size) sessionStorage.setItem(SK, JSON.stringify({ at: Date.now(), c: [...SESS] })); else sessionStorage.removeItem(SK); } catch (e) {} };
+  const SESS = new Map((() => { try { const o = JSON.parse(localStorage.getItem(SK)); return o && Date.now() - o.at < 6 * 3600e3 && Array.isArray(o.c) ? o.c : []; } catch (e) { return []; } })());
+  const keepSess = () => { try { if (SESS.size) localStorage.setItem(SK, JSON.stringify({ at: Date.now(), c: [...SESS] })); else localStorage.removeItem(SK); } catch (e) {} };
   const COLORS = ['#1E7A4C', '#1C5FA8', '#7A4C9C', '#B3372C'];
   const fiche = Object.fromEntries(DATA.fiches.map((f) => [f.file, f]));
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
@@ -303,15 +303,22 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
       const list = all.filter((c) => c.f === f.file), q = queue(f.file), n = q.fresh.length + q.learn.length + q.review.length;
       return `<button class="deck ch" type="button" data-f="${f.file}" style="--c:${PAL[i % PAL.length]}"><span class="num">${f.n}</span><h3>${esc(f.t)}</h3>${pills(q)}${bar(list)}${n ? `<span class="bd">${n}</span>` : ''}</button>`;
     }).join('') + '</div><p class="note" data-bulb="Bon à savoir">20 nouvelles cartes par jour au maximum, comme dans Anki. Ajoute tes propres cartes avec la cible ◎ à côté du titre de chaque carte, dans les fiches.</p>';
-    pane.innerHTML = h;
+    // paquet interrompu (page fermée, téléphone qui coupe l'onglet) : on le propose en haut
+    const R = window.HGG_RUN && HGG_RUN.get('flash', 864e5), rn = R && (R.err ? (window.HGG_ERR ? 'Mes erreurs' : '') : R.deck ? (fiche[R.deck] ? `${fiche[R.deck].n}. ${fiche[R.deck].t}` : '') : 'Toutes les fiches');
+    pane.innerHTML = (rn ? HGG_RUN.bar(`Tu révisais « ${esc(rn)} »${R.n ? ` · ${R.n} carte${R.n > 1 ? 's' : ''} faite${R.n > 1 ? 's' : ''}` : ''}${SESS.size ? ` · ${SESS.size} à revoir` : ''}`) : '') + h;
+    if (rn) HGG_RUN.hook(pane, () => { if (R.err) studyErr(); else { deck = R.deck || null; study(); } window.scrollTo(0, 0); }, () => { HGG_RUN.del('flash'); SESS.clear(); keepSess(); decks(); });
+    else if (R && window.HGG_RUN) HGG_RUN.del('flash');
   }
+  const flashRun = (err) => { if (!window.HGG_RUN) return; const R = HGG_RUN.get('flash', 864e5), same = R && !!R.err === !!err && (err || R.deck === deck); HGG_RUN.set('flash', { deck: err ? null : deck, err: !!err, n: same ? R.n || 0 : 0 }); };
+  const flashDone = () => { if (!window.HGG_RUN) return; const R = HGG_RUN.get('flash', 864e5); if (R) HGG_RUN.set('flash', { ...R, n: (R.n || 0) + 1 }); };
   function study(force) {
     const q = queue(deck);
     card = (force && allCards().find((c) => c.id === force)) || pick(q);
     shown = false; mode = card ? '' : 'done';
     const name = deck ? `${fiche[deck].n}. ${fiche[deck].t}` : 'Toutes les fiches';
-    window.HGG_SUB = { t: deck ? fiche[deck].t : 'Toutes les fiches', back: () => { card = null; decks(); } }; dispatchEvent(new Event('hgg-sub'));
-    if (window.HGG_EXO) HGG_EXO.on(() => { card = null; decks(); });
+    window.HGG_SUB = { t: deck ? fiche[deck].t : 'Toutes les fiches', back: () => { card = null; flashStop(); decks(); } }; dispatchEvent(new Event('hgg-sub'));
+    if (window.HGG_EXO) HGG_EXO.on(() => { card = null; flashStop(); decks(); });
+    if (card) flashRun(false); else if (window.HGG_RUN) HGG_RUN.del('flash');
     const head = `<div class="sbar"><button class="btn" type="button" data-back>← Paquets</button>${SESS.size ? `<button class="btn" type="button" data-rp>Faire le point · ${SESS.size}</button>` : ''}${undoBtn()}<div class="cnt"><span class="n">${q.fresh.length}</span><span class="l">${q.learn.length}</span><span class="r">${q.review.length}</span></div></div>`;
     if (!card) {
       pane.innerHTML = '<div class="study">' + head + `<div class="flash done"><h2>Bravo, c'est fini pour aujourd'hui</h2><p>${esc(name)} : plus aucune carte à revoir pour le moment. Reviens demain, les cartes réapparaîtront au bon moment.</p></div><div id="rp-host"></div></div>`;
@@ -344,8 +351,9 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
     const list = HGG_ERR.due(), A = HGG_ERR.all();
     card = force && A[force] ? Object.assign({ err: true, id: force }, A[force]) : list.length ? Object.assign({ err: true }, list[Math.floor(Math.random() * list.length)]) : null;
     shown = false; mode = '';
-    window.HGG_SUB = { t: 'Mes erreurs', back: () => { card = null; decks(); } }; dispatchEvent(new Event('hgg-sub'));
-    if (window.HGG_EXO) HGG_EXO.on(() => { card = null; decks(); });
+    window.HGG_SUB = { t: 'Mes erreurs', back: () => { card = null; flashStop(); decks(); } }; dispatchEvent(new Event('hgg-sub'));
+    if (window.HGG_EXO) HGG_EXO.on(() => { card = null; flashStop(); decks(); });
+    if (card) flashRun(true); else if (window.HGG_RUN) HGG_RUN.del('flash');
     const head = `<div class="sbar"><button class="btn" type="button" data-back>← Paquets</button>${undoBtn()}<div class="cnt"><span class="l">${list.length}</span></div></div>`;
     if (!card) {
       const all = Object.keys(HGG_ERR.all()).length;
@@ -360,9 +368,11 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
       '<div id="act"><button class="show" type="button" data-show>Afficher la réponse <kbd>espace</kbd></button></div><p class="keys" data-bulb="Raccourcis">Clavier : espace pour retourner ; ← Q encore · → D je savais</p></div>';
     keepCur();
   }
+  // on quitte exprès le paquet : rien à reprendre (les cartes déjà vues sont enregistrées dans le planning)
+  const flashStop = () => { if (window.HGG_RUN) HGG_RUN.del('flash'); };
   function errAnswer(ok) {
     if (!card || !card.err || !shown) return;
-    snap(card);
+    snap(card); flashDone();
     if (ok) HGG_ERR.ok(card.id); else HGG_ERR.again(card.id);
     if (navigator.vibrate) try { navigator.vibrate(ok ? 12 : [8, 40, 8]); } catch (e) {}
     studyErr();
@@ -429,7 +439,7 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
   function answer(b) {
     if (!card || !shown) return;
     if (card.err) { errAnswer(b >= 3); return; }
-    snap(card);
+    snap(card); flashDone();
     if (b === 1) { SESS.set(card.id, card); keepSess(); }   // carte ratée pendant la séance : elle ira dans la reprise
     if (window.HGG_ERR) { if (b === 1) HGG_ERR.add({ id: 'c:' + card.id, q: card.q, r: card.r, src: 'Flashcards', u: `cours/${card.f}#${card.a}` }); else if (b >= 3) HGG_ERR.ok('c:' + card.id); }
     const s = st(card.id);
@@ -447,7 +457,7 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
     if (e.target.closest('[data-err]')) { if (window.HGG_GO) HGG_GO(); studyErr(); if (window.HGG_REVEAL) HGG_REVEAL(pane.querySelector('.flash')); return; }
     if (e.target.closest('[data-e]')) { errAnswer(e.target.closest('[data-e]').dataset.e === 'ok'); return; }
     if (d) { deck = d.dataset.f || null; if (window.HGG_GO) HGG_GO(); study(); if (window.HGG_REVEAL) HGG_REVEAL(pane.querySelector('.flash')); return; }
-    if (e.target.closest('[data-back]')) { card = null; decks(); return; }
+    if (e.target.closest('[data-back]')) { card = null; flashStop(); decks(); return; }
     if (e.target.closest('[data-rp]')) { point(); return; }
     if (e.target.closest('[data-undo]')) { undo(); return; }
     if (e.target.closest('[data-cont]')) { study(); return; }

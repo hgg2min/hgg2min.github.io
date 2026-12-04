@@ -321,6 +321,34 @@ Page blanche, défi du jour, khôlles et Placer commencent par un panneau de ré
 - Khôlles et « sujet au hasard » : les titres défilent façon machine à sous avant que le vrai sujet s'arrête.
 - Flashcards et entraînement des frises : même tampon au démarrage.
 - « ✕ Quitter » ou « ← Réglages » ramène au panneau. Dans Placer, une série commencée se reprend (« Reprendre la série »).
+
+## Reprendre un exercice interrompu (tous les exercices)
+
+Page fermée par erreur, téléphone qui coupe l'onglet en arrière-plan, batterie à plat, rechargement, ou « ✕ Quitter » trop vite : l'exercice en cours est **gardé sur l'appareil**, et tu le reprends là où tu en étais.
+
+- **Même onglet** (rechargement, onglet que le téléphone rouvre) : l'exercice revient **tout seul**, à la même question.
+- **Plus tard** (appli rouverte, autre onglet, après « ✕ Quitter ») : un bandeau **« ⏸️ … en cours · Reprendre / Abandonner »** s'affiche en haut du panneau de l'exercice. « Reprendre » te ramène à ta question ; « Abandonner » efface l'exercice gardé (une confirmation est demandée si tu perdrais un texte écrit). Lancer un nouvel exercice remplace l'ancien.
+
+Ce qui est gardé, exercice par exercice :
+
+| Exercice | Ce qui est gardé | Combien de temps |
+|---|---|---|
+| Page blanche | le sujet, ton texte, le temps restant du chrono | 3 jours |
+| Défi du jour | la question où tu en es, ton score | le jour même (le défi change chaque jour) |
+| Mode 2 minutes | les cartes, les points, les erreurs, **le temps restant** (le chrono se met aussi en pause quand tu quittes l'appli ou verrouilles le téléphone) | 1 jour |
+| Plan de dissertation | le sujet, les parties déjà ordonnées, les exemples rangés | 3 jours |
+| Ordre de grandeur | les 10 chiffres tirés, la question en cours, les points | 3 jours |
+| Questions de cours | la série, **ta réponse en train d'être écrite**, les corrections déjà faites | 3 jours |
+| Séance d'apprentissage | tout (voir plus bas) | 20 h |
+| Quiz | la question en cours, le score, les erreurs (bandeau noir « Quiz en cours ») | jusqu'à la fin du quiz |
+| Flashcards | le paquet en cours et les cartes « À revoir » (« Faire le point ») ; le planning de chaque carte est de toute façon enregistré à chaque réponse | 1 jour (6 h pour « Faire le point ») |
+| Frises (s'entraîner) | la frise, le mode, les cartes déjà posées ; revenir sur « S'entraîner » pour la même frise retrouve aussi les cartes | 3 jours |
+| Khôlles | le sujet, ton plan, la méthode cochée, l'étape et le chrono (arrêté pendant l'interruption), le bilan pas encore enregistré | 2 jours |
+| Placer | la série (« Reprendre la série ») | jusqu'à la fin de la série |
+
+Fermer exprès un paquet de flashcards (« ← Paquets », « ✕ Quitter ») ne laisse pas de bandeau : il n'y a rien à reprendre, les cartes déjà vues sont enregistrées.
+
+Rien de tout cela ne part dans ton compte : c'est gardé sur l'appareil où tu fais l'exercice. Code commun : `HGG_RUN` dans `outils/assets/nav.js` (clés `hgg-run-…` du navigateur), bandeau `.hgg-resume` dans `site.css`.
 - Code commun : `HGG_LAUNCH`, `HGG_GO`, `HGG_REVEAL`, `HGG_SHUFFLE` dans `outils/assets/nav.js`, styles `.hgg-launch` / `.hgg-work` dans `site.css`.
 
 ## Chercher un mot incompris
@@ -427,7 +455,8 @@ Outils de révision → **Séance d'apprentissage** (ou `exercices.html#seance`)
    - **Flashcards jusqu'à maîtrise** : une carte mise en « ✗ À revoir » repasse 3 cartes plus loin (ou en fin d'étape), avec la mention « 🔁 2e passage », « 3e passage »…, jusqu'à ce que tu répondes « ✓ Je savais ». Elle reste quand même dans « Mes erreurs » pour revenir le lendemain, et seul le premier passage compte dans le bilan.
    - **Vrai ou faux et QCM : le temps de lire** : après ta réponse, la correction reste affichée le temps de la lire (3 à 7 s si c'est juste, 5 à 11 s si c'est faux, selon la longueur du texte). Une barre se remplit sous « Suivant → », puis la question suivante arrive toute seule. « Suivant » (ou Entrée) passe tout de suite ; « Rester sur cette question » arrête le compte, et tu passes à la suite quand tu veux.
 3. **Chaque bloc se termine par un contrôle de questions de cours**, notées sur 20 (voir « Questions de cours » plus bas) : 2 questions par bloc d'une demi-heure, 1 pour un bloc de 15 min, 3 au contrôle final à partir de 1 h 30. Les questions portent en priorité sur les articles du cours que tu viens de rater (une carte ratée sur Bandung → une question sur le Tiers-monde), puis sur les questions jamais faites ou mal réussies. Les parties de plan ratées ne deviennent plus ni des questions ni des flashcards.
-4. Si tu quittes ou si la page se recharge, ta séance est gardée pendant 20 h : le bouton **Reprendre** te ramène où tu en étais.
+4. Si tu quittes ou si la page se recharge, ta séance est gardée pendant 20 h : le bouton **Reprendre** te ramène où tu en étais. Si la page se recharge toute seule (ou si le téléphone rouvre l'onglet), la séance reprend directement, sans passer par le bouton.
+   - **Séances commencées avant la fin du rappel libre** : leurs rappels libres restent, avec une correction plus juste. Ce que le titre donne déjà (les dates de « Détente (1962-1975) ») ne compte ni comme trouvé ni comme oublié ; le correcteur est celui de la page blanche (synonymes, mots de la même famille, fautes de frappe, « de 1962 à 1975 », une seule des deux années d'une période suffit) ; et dans « Pas retrouvés », **touche un élément que tu avais dit autrement** : il passe dans les éléments retrouvés, avec ses 4 points. Un rappel déjà corrigé avec l'ancien correcteur est recorrigé tout seul quand tu le rouvres, et les points manquants sont ajoutés.
 5. **À la fin, la correction complète**, comme après un quiz : chaque erreur de la séance (flashcards, vrai ou faux, QCM, chiffres, chronologie, plan, ce qui manquait à tes questions de cours) est remise en contexte, avec ta réponse, la bonne, « pourquoi c'est faux » et le texte à déplier (contexte et fonctionnement). Si tu pars lire un article ou le lexique, elle se rouvre au même endroit en revenant ; l'écran de départ propose aussi « Reprendre la correction de ta dernière séance » jusqu'à ce que tu lances une nouvelle séance.
 
 ### Points et grades

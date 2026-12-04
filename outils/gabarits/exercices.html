@@ -272,6 +272,10 @@ html.hgg-exo{--exo-w:1220px}
 .se-rapc.low{color:#C62828}
 .se-kw{line-height:2;font-size:14px}
 .se-kw .mark{padding:2px 7px;border-radius:6px;background:var(--bg2);margin-right:2px;white-space:nowrap}
+.se-kw .rap-ok{font:600 14px Inter,system-ui,sans-serif;padding:3px 10px;margin:2px 2px 2px 0;border-radius:999px;border:1.5px dashed color-mix(in srgb,#C62828 55%,var(--line));background:none;color:var(--ink);cursor:pointer}
+.se-kw .rap-ok:hover{border-style:solid;border-color:#1E7A4C}
+.se-kw .rap-ok::before{content:"+ ";color:#1E7A4C;font-weight:800}
+.se-hint{margin:4px 0 0;font-size:12.5px;color:var(--sub);line-height:1.4}
 .se-end{display:flex;flex-direction:column;gap:12px}
 .se-end b{font:inherit;font-weight:700;font-size:inherit}
 .se-end .se-rank,.se-end .se-ladder{max-width:520px;width:100%;margin:0 auto;box-sizing:border-box}
@@ -315,6 +319,7 @@ html.hgg-exo{--exo-w:1220px}
     <div class="hgg-launch" data-ic="plume" style="--c:#1F3A5F">
       <h2>Page blanche</h2>
       <p>Choisis ton sujet et ton temps, puis lance-toi : écris tout ce que tu sais.</p>
+      <div id="pb-run"></div>
       <div class="lf"><span class="lt">Format</span><span class="seg" id="mode"><button type="button" data-m="pb">Sujet complet</button><button type="button" data-m="q">Question courte</button></span></div>
       <p class="note" id="modehelp" data-bulb="" data-bulb-at="prev"></p>
       <div class="lg">
@@ -408,24 +413,49 @@ html.hgg-exo{--exo-w:1220px}
   function stop() { clearInterval(tick); tick = 0; timerEl.textContent = ''; timerEl.classList.remove('low'); }
   function showTime() { timerEl.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`; timerEl.classList.toggle('low', left <= 20); }
   const pbSec = document.getElementById('p-page-blanche');
-  function begin() {
-    stop();
-    answer.value = ''; count();
+  // R : une page blanche interrompue (texte et temps restant), reprise là où elle en était
+  function begin(R) {
+    stop(); pbDone = false;
+    if (!R && window.HGG_RUN) HGG_RUN.del('pb');
+    answer.value = R ? R.ans || '' : ''; count();
     document.getElementById('grade').innerHTML = '';
-    if (window.HGG_EXO) HGG_EXO.on(() => { stop(); HGG_LAUNCH.back(pbSec); });
-    setTimeout(() => answer.focus({ preventScroll: true }), 350);
-    left = +document.getElementById('dur').value;
-    if (!left) return;
+    if (window.HGG_EXO) HGG_EXO.on(pbLeave);
+    setTimeout(() => { answer.focus({ preventScroll: true }); if (R) answer.setSelectionRange(answer.value.length, answer.value.length); }, 350);
+    left = R ? R.left || 0 : +document.getElementById('dur').value;
+    if (!left) { pbKeep(); return; }
     showTime();
-    tick = setInterval(() => { left--; showTime(); if (left <= 0) { stop(); timerEl.textContent = 'Temps écoulé'; correct(); } }, 1000);
+    tick = setInterval(() => { left--; showTime(); if (left % 5 === 0) pbKeep(); if (left <= 0) { stop(); timerEl.textContent = 'Temps écoulé'; correct(); } }, 1000);
+    pbKeep();
   }
+  // ---- exercice interrompu : le sujet, le texte déjà écrit et le temps restant sont gardés sur l'appareil ----
+  let pbDone = false, pbT = 0;
+  function pbKeep() {
+    if (!window.HGG_RUN || pbDone || !sujet || !pbSec.classList.contains('is-on')) return;
+    if (!answer.value.trim() && !tick) { HGG_RUN.del('pb'); return; }
+    HGG_RUN.set('pb', { si: DATA.sujets.indexOf(sujet), t: sujet.t, q: qmode, ans: answer.value, left: tick ? left : 0 });
+  }
+  function pbLeave() { pbKeep(); stop(); if (window.HGG_RUN) HGG_RUN.pause('pb'); HGG_LAUNCH.back(pbSec); pbBar(); }
+  const pbRun = () => { const R = window.HGG_RUN && HGG_RUN.get('pb'), s = R && DATA.sujets[R.si]; return s && s.t === R.t ? R : null; };
+  function pbResume(R) {
+    const s = DATA.sujets[R.si];
+    ch.value = s.f; fillSujets(); setMode(R.q ? 'q' : 'pb'); pick(s);
+    HGG_LAUNCH(pbSec, () => begin(R), 'On reprend !');
+  }
+  function pbBar() {
+    const el = document.getElementById('pb-run'), R = pbRun();
+    if (!R) { el.innerHTML = ''; return; }
+    const n = norm(R.ans || '').split(' ').filter(Boolean).length;
+    el.innerHTML = HGG_RUN.bar(`${R.q ? 'Question courte' : 'Page blanche'} en cours : « ${esc(DATA.sujets[R.si].t)} »${n ? ' · ' + plural(n, 'mot') + ' écrit' + (n > 1 ? 's' : '') : ''}${R.left ? ` · ${Math.floor(R.left / 60)}:${String(R.left % 60).padStart(2, '0')} restantes` : ''}`);
+    HGG_RUN.hook(el, () => pbResume(R), () => { HGG_RUN.del('pb'); pbBar(); }, n > 8 ? 'Abandonner cette page blanche ? Ton texte sera effacé.' : '');
+  }
+  answer.addEventListener('input', () => { clearTimeout(pbT); pbT = setTimeout(pbKeep, 400); });
   document.getElementById('go').addEventListener('click', () => { if (sujet) HGG_LAUNCH(pbSec, begin); });
-  document.getElementById('back').addEventListener('click', () => { stop(); if (window.HGG_EXO) HGG_EXO.off(); HGG_LAUNCH.back(pbSec); });
-  document.getElementById('again').addEventListener('click', () => { stop(); answer.value = ''; count(); document.getElementById('grade').innerHTML = ''; answer.focus(); });
+  document.getElementById('back').addEventListener('click', () => { if (window.HGG_EXO) HGG_EXO.off(); pbLeave(); });
+  document.getElementById('again').addEventListener('click', () => { stop(); pbDone = false; answer.value = ''; count(); document.getElementById('grade').innerHTML = ''; pbKeep(); answer.focus(); });
   const count = () => { const n = norm(answer.value).split(' ').filter(Boolean).length; document.getElementById('cnt').textContent = n ? n + ' mot' + (n > 1 ? 's' : '') : ''; };
   answer.addEventListener('input', count);
   // commencer à écrire, même sans chrono, fait passer en mode exercice
-  answer.addEventListener('input', () => { if (window.HGG_EXO && !HGG_EXO.active() && answer.value.trim().length > 2) HGG_EXO.on(() => stop()); });
+  answer.addEventListener('input', () => { if (window.HGG_EXO && !HGG_EXO.active() && answer.value.trim().length > 2) HGG_EXO.on(pbLeave); });
 
   // ---------- correcteur automatique ----------
   // 1) repère dans la réponse les éléments de la carte (dates, acteurs, lieux, chiffres, notions), avec crédit partiel ;
@@ -531,7 +561,7 @@ html.hgg-exo{--exo-w:1220px}
     const raw = answer.value.trim();
     const box = document.getElementById('grade');
     if (norm(raw).split(' ').filter(Boolean).length < 5) { box.innerHTML = '<div class="grade"><p class="red">Écris au moins quelques phrases avant de demander la correction.</p></div>'; return; }
-    stop();
+    stop(); pbDone = true; if (window.HGG_RUN) HGG_RUN.del('pb');
     const A = { text: ' ' + norm(raw) + ' ', toks: new Set(toks(raw)), years: yearsOf(raw), nums: numsOf(raw) };
     A.text = ' ' + alias(A.text.trim()) + ' ' + norm(raw) + ' ';
     const res = {}, missing = {}, partial = [], hits = [], hitK = [];
@@ -673,31 +703,43 @@ html.hgg-exo{--exo-w:1220px}
       `<div class="days" title="14 derniers jours">${days.map(([k, v]) => `<i title="${k}${v != null ? ' : ' + v + '/10' : ''}" style="${v != null ? `background:${v >= 8 ? '#1E7A4C' : v >= 5 ? '#C2410C' : '#C62828'}` : ''}">${v ?? ''}</i>`).join('')}</div>`;
   }
   let Q = [], idx = 0, score = 0;
+  // défi interrompu : on le reprend à la question où on s'était arrêté (le jour même : les questions changent chaque jour)
+  const dfRun = () => { const R = window.HGG_RUN && HGG_RUN.get('defi'); return R && R.d === today() && R.idx < 10 ? R : null; };
+  function dfResume(R) {
+    startDefi.replay = !!R.rp; Q = questions(); idx = R.idx; score = R.score;
+    HGG_RUN.mark('defi'); show(); HGG_REVEAL(pane.querySelector('.qcard')); scrollTo(0, 0);
+  }
   function startDefi() {
-    const hist = load('hgg-defi', {});
-    if (hist[today()] != null && !startDefi.replay) {
+    const hist = load('hgg-defi', {}), R = dfRun();
+    if (R && HGG_RUN.live('defi')) return dfResume(R);
+    if (hist[today()] != null && !startDefi.replay && !R) {
       pane.innerHTML = head(hist) + `<div class="qcard end"><b>${hist[today()]}/10</b><p>Défi du jour déjà fait. Reviens demain pour une nouvelle série et allonger ta série de jours !</p><button class="btn" type="button" id="replay">Rejouer pour s'entraîner</button></div>`;
       document.getElementById('replay').addEventListener('click', () => { startDefi.replay = true; startDefi(); });
       return;
     }
     // panneau de lancement centré, puis « C'est parti ! » et la première question tombe
-    pane.innerHTML = `<div class="hgg-launch" style="--c:#8B4A1C">${window.HGG_ICONE ? HGG_ICONE('medaille', 'lw') : ''}${head(hist)}<button class="go" type="button" id="dgo">${startDefi.replay ? 'Rejouer le défi' : 'Commencer le défi'}</button></div>`;
+    pane.innerHTML = `<div class="hgg-launch" style="--c:#8B4A1C">${window.HGG_ICONE ? HGG_ICONE('medaille', 'lw') : ''}${head(hist)}` +
+      (R ? HGG_RUN.bar(`${R.rp ? 'Défi rejoué' : 'Défi du jour'} en cours · question ${R.idx + 1}/10 · ${R.score} bonne${R.score > 1 ? 's' : ''} réponse${R.score > 1 ? 's' : ''}`) : '') +
+      `<button class="go" type="button" id="dgo">${startDefi.replay || hist[today()] != null ? 'Rejouer le défi' : R ? 'Recommencer le défi' : 'Commencer le défi'}</button></div>`;
+    if (R) HGG_RUN.hook(pane, () => dfResume(R), () => { HGG_RUN.del('defi'); startDefi(); });
     document.getElementById('dgo').addEventListener('click', () => {
       const L = pane.querySelector('.hgg-launch');
       HGG_GO(); L.classList.add('hgg-leaving');
-      setTimeout(() => { Q = questions(); idx = 0; score = 0; show(); HGG_REVEAL(pane.querySelector('.qcard')); scrollTo(0, 0); }, 260);
+      if (hist[today()] != null) startDefi.replay = true;
+      setTimeout(() => { Q = questions(); idx = 0; score = 0; dfKeep(0); show(); HGG_REVEAL(pane.querySelector('.qcard')); scrollTo(0, 0); }, 260);
     });
   }
   function show() {
     const hist = load('hgg-defi', {});
     if (idx >= Q.length) {
       if (window.HGG_EXO) HGG_EXO.off();
+      if (window.HGG_RUN) HGG_RUN.del('defi');
       if (hist[today()] == null) { hist[today()] = score; save('hgg-defi', hist); }
       pane.innerHTML = head(load('hgg-defi', {})) + `<div class="qcard end"><b>${score}/10</b><p>${score >= 8 ? 'Excellent !' : score >= 5 ? 'Pas mal, continue demain !' : 'Révise les flashcards et retente demain.'}</p><a class="btn" href="revision.html">Réviser les flashcards</a></div>`;
       return;
     }
     const { c, opts } = Q[idx], g = DATA.groups[c.type], f = fiche[c.f];
-    if (window.HGG_EXO) HGG_EXO.on(() => { startDefi(); });
+    if (window.HGG_EXO) HGG_EXO.on(() => { if (window.HGG_RUN) HGG_RUN.pause('defi'); startDefi(); });
     pane.innerHTML = (window.HGG_EXO ? '' : head(hist)) + `<div class="qcard"><span class="ty" style="background:${g.c}">${g.t}</span> <span style="font-size:13px;color:var(--sub)">· ${f.n}. ${esc(f.t)} · question ${idx + 1}/10</span>` +
       `<p class="q">${esc(c.q)}</p><div class="opts">${opts.map((o, i) => `<button class="opt" type="button" data-i="${i}">${esc(o)}</button>`).join('')}</div><div class="prog"><i style="width:${idx * 10}%"></i></div></div>`;
   }
@@ -707,8 +749,10 @@ html.hgg-exo{--exo-w:1220px}
     const { c, opts } = Q[idx];
     pane.querySelectorAll('.opt').forEach((o) => { o.disabled = true; if (opts[+o.dataset.i] === c.r) o.classList.add('ok'); });
     if (opts[+b.dataset.i] === c.r) score++; else { b.classList.add('ko'); if (window.HGG_ERR) HGG_ERR.add({ id: 'c:' + c.id, q: c.q, r: c.r, src: 'Défi du jour', u: `cours/${c.f}#${c.a}` }); }
+    dfKeep(idx + 1);
     setTimeout(() => { idx++; show(); }, 1100);
   });
+  const dfKeep = (i) => { if (window.HGG_RUN && i < Q.length) HGG_RUN.set('defi', { d: today(), idx: i, score, rp: !!startDefi.replay }); };
 
   // ================= mode 2 minutes : un maximum de bonnes réponses en 120 secondes =================
   const sp = document.getElementById('p-sprint');
@@ -716,24 +760,42 @@ html.hgg-exo{--exo-w:1220px}
   function sprintLaunch() {
     SPV = null;
     const best = load('hgg-sprint', {}).best || 0, F = spFin();
+    const R = spRun();
+    if (R && HGG_RUN.live('sprint')) { HGG_GO('On reprend !'); return sprintStart(R); }
     sp.innerHTML = `<div class="hgg-launch" style="--c:#B8860B">${window.HGG_ICONE ? HGG_ICONE('chrono', 'lw') : ''}<h2 class="lt">Mode 2 minutes</h2><p class="lf" style="text-align:center;color:var(--sub);margin:0">Dates, chiffres, citations, définitions : réponds au plus vite. Les réponses enchaînées rapportent un bonus ; tes erreurs partent dans « Mes erreurs ».</p>` +
-      `${best ? `<p class="sp-best" style="text-align:center">Record : <b>${best} points</b></p>` : ''}<button class="go" type="button" id="spgo">Lancer le chrono</button>` +
+      (R ? HGG_RUN.bar(`Partie en cours · ${Math.floor(R.left / 60)}:${String(R.left % 60).padStart(2, '0')} restantes · ${R.pts} points`) : '') +
+      `${best ? `<p class="sp-best" style="text-align:center">Record : <b>${best} points</b></p>` : ''}<button class="go" type="button" id="spgo">${R ? 'Nouvelle partie' : 'Lancer le chrono'}</button>` +
       `${F && F.miss.length ? `<button class="sp-fin" type="button" id="spfin">Reprendre la correction de ta dernière partie · ${F.miss.length} erreur${F.miss.length > 1 ? 's' : ''}</button>` : ''}</div>`;
     const fb = document.getElementById('spfin'); if (fb) fb.addEventListener('click', () => { const G = spFin(); if (G) { sprintDraw(G); window.scrollTo(0, 0); } });
+    if (R) HGG_RUN.hook(sp, () => { HGG_GO('On reprend !'); sp.querySelector('.hgg-launch').classList.add('hgg-leaving'); setTimeout(() => sprintStart(R), 260); }, () => { HGG_RUN.del('sprint'); sprintLaunch(); });
     document.getElementById('spgo').addEventListener('click', () => {
       HGG_GO('2 minutes !'); sp.querySelector('.hgg-launch').classList.add('hgg-leaving');
-      setTimeout(sprintStart, 260);
+      setTimeout(() => sprintStart(), 260);
     });
   }
-  function sprintStart() {
+  // R : une partie interrompue, reprise avec le temps qu'il restait (le chrono s'arrête aussi quand on quitte l'appli)
+  function sprintStart(R) {
     SPV = null; try { localStorage.removeItem(SPF); } catch (e) {}
-    const r = Math.random;
-    S = { left: 120, pts: 0, ok: 0, n: 0, combo: 0, pool: shuffle(DATA.cards, r), i: 0, t0: Date.now(), miss: [] };
+    const seed = R ? R.seed : String(Math.random()).slice(2, 12), left = R ? R.left : 120;
+    const byId = R ? new Map(DATA.cards.map((c) => [c.id, c])) : null;
+    S = { left, pts: R ? R.pts : 0, ok: R ? R.ok : 0, n: R ? R.n : 0, combo: R ? R.combo : 0, seed, pool: shuffle(DATA.cards, rng('sp|' + seed)), i: R ? R.i : 0, t0: Date.now() - (120 - left) * 1000, miss: R ? R.miss.map((m) => ({ c: byId.get(m.id), pick: m.pick == null ? undefined : m.pick })).filter((m) => m.c) : [] };
     if (window.HGG_REPRISE) HGG_REPRISE.data();   // le contexte du cours, pour la reprise de fin
-    if (window.HGG_EXO) HGG_EXO.on(() => { clearInterval(S.tick); S = null; sprintLaunch(); });
-    S.tick = setInterval(() => { if (!S) return; S.left = Math.max(0, 120 - Math.round((Date.now() - S.t0) / 1000)); paintClock(); if (S.left <= 0) sprintEnd(); }, 250);
+    if (window.HGG_EXO) HGG_EXO.on(() => { spKeep(); clearInterval(S.tick); S = null; if (window.HGG_RUN) HGG_RUN.pause('sprint'); sprintLaunch(); });
+    S.tick = setInterval(() => { if (!S || S.hid) return; const l = S.left; S.left = Math.max(0, 120 - Math.round((Date.now() - S.t0) / 1000)); paintClock(); if (S.left <= 0) sprintEnd(); else if (S.left !== l && S.left % 5 === 0) spKeep(); }, 250);
     sprintAsk();
+    spKeep();
   }
+  const spRun = () => { const R = window.HGG_RUN && HGG_RUN.get('sprint', 864e5); return R && R.left > 0 && R.seed ? R : null; };
+  function spKeep() {
+    if (!S || !window.HGG_RUN || S.left <= 0) return;
+    HGG_RUN.set('sprint', { seed: S.seed, i: S.i - (S.cur && !S.cur.done ? 1 : 0), left: S.left, pts: S.pts, ok: S.ok, n: S.n, combo: S.combo, miss: S.miss.map(({ c, pick }) => ({ id: c.id, pick: pick === undefined ? null : pick })) });
+  }
+  // téléphone verrouillé, appel, autre appli : le chrono se met en pause et la partie est gardée
+  document.addEventListener('visibilitychange', () => {
+    if (!S) return;
+    if (document.hidden) { if (!S.hid) { S.hid = Date.now(); spKeep(); } }
+    else if (S.hid) { S.t0 += Date.now() - S.hid; S.hid = 0; }
+  });
   function paintClock() {
     const c = sp.querySelector('.sp-clock'); if (!c) return;
     c.querySelector('.fg').style.strokeDashoffset = String(157 * (1 - S.left / 120));
@@ -750,14 +812,17 @@ html.hgg-exo{--exo-w:1220px}
   sp.addEventListener('click', (e) => {
     const b = e.target.closest('.opt[data-s]'); if (!b || !S || b.disabled) return;
     const { c, opts } = S.cur, good = opts[+b.dataset.s] === c.r;
+    S.cur.done = true;
     sp.querySelectorAll('.opt').forEach((o) => { o.disabled = true; if (opts[+o.dataset.s] === c.r) o.classList.add('ok'); });
     S.n++;
     if (good) { S.ok++; S.combo++; S.pts += 10 + Math.min(5, S.combo - 1) * 2; if (navigator.vibrate) try { navigator.vibrate(10); } catch (err) {} }
     else { S.combo = 0; b.classList.add('ko'); if (!S.miss.some((m) => m.c.id === c.id)) S.miss.push({ c, pick: opts[+b.dataset.s] }); if (window.HGG_ERR) HGG_ERR.add({ id: 'c:' + c.id, q: c.q, r: c.r, src: 'Mode 2 minutes', u: `cours/${c.f}#${c.a}` }); if (navigator.vibrate) try { navigator.vibrate([8, 40, 8]); } catch (err) {} }
+    spKeep();
     setTimeout(() => { if (S && S.left > 0) sprintAsk(); }, good ? 350 : 1000);
   });
   function sprintEnd() {
     clearInterval(S.tick);
+    if (window.HGG_RUN) HGG_RUN.del('sprint');
     if (window.HGG_EXO) HGG_EXO.off();
     const st = load('hgg-sprint', {}), rec = S.pts > (st.best || 0);
     if (rec) st.best = S.pts; st.n = (st.n || 0) + 1; save('hgg-sprint', st);
@@ -812,7 +877,18 @@ html.hgg-exo{--exo-w:1220px}
     ...DATA.plans.map((p) => ({ t: p.t, src: 'Plan de la fiche', kind: 'fiche', ch: [chN(p.f)], pb: '', parts: p.parts.map((q) => ({ t: q.t, ids: q.ids.map(([id, t]) => [p.f, id, t]) })) })),
   ];
   const DS_KIND = { tout: 'Tous', concours: 'Annales de concours', colle: 'Colles de ta prépa', fiche: 'Plans des fiches' };
+  // plan interrompu : le sujet, l'ordre choisi et les exemples déjà rangés sont gardés
+  const dsRun = () => { const R = window.HGG_RUN && HGG_RUN.get('ds'); return R && DSALL[R.pi] && DSALL[R.pi].t === R.t && R.step < 3 ? R : null; };
+  const dsLeave = () => { if (window.HGG_RUN) HGG_RUN.pause('ds'); DS = null; dsLaunch(); };
+  function dsResume(R) {
+    DS = { P: DSALL[R.pi], order: R.order, pick: R.pick, ex: R.ex, ans: R.ans || {}, step: R.step };
+    HGG_GO('On reprend !'); HGG_RUN.mark('ds');
+    if (window.HGG_EXO) HGG_EXO.on(dsLeave);
+    dsDraw(); scrollTo(0, 0);
+  }
   function dsLaunch() {
+    const R = dsRun();
+    if (R && HGG_RUN.live('ds')) return dsResume(R);
     const pref = load('hgg-ds-pref', { ch: [], k: 'tout' });
     let sel = new Set(pref.ch || []), kind = DS_KIND[pref.k] ? pref.k : 'tout';
     dsEl.innerHTML = `<div class="hgg-launch ds-launch" style="--c:#5A3A12">${window.HGG_ICONE ? HGG_ICONE('plume', 'lw') : ''}<h2 class="lt">Plan de dissertation</h2><p style="text-align:center;color:var(--sub);margin:0">De vrais sujets tombés aux concours et en colle, qui croisent plusieurs chapitres. Remets le plan dans l'ordre, puis range chaque exemple du cours dans la bonne partie.</p>` +
@@ -820,6 +896,7 @@ html.hgg-exo{--exo-w:1220px}
       `<div class="lf"><span class="lt">Origine</span><div class="ds-kinds" id="dsk">${Object.entries(DS_KIND).map(([k, t]) => `<button type="button" data-k="${k}">${t}</button>`).join('')}</div></div>` +
       `<div class="lf"><span class="lt" id="dsn"></span><div class="ds-list" id="dslist"></div></div>` +
       `<button class="go" type="button" id="dsgo">Sujet au hasard</button></div>`;
+    if (R) { dsEl.querySelector('.hgg-launch > p').insertAdjacentHTML('afterend', HGG_RUN.bar(`Plan en cours : « ${esc(DSALL[R.pi].t)} » · ${R.step < 2 ? 'étape 1, remettre les parties dans l\'ordre' : `étape 2, ranger les exemples (${Object.keys(R.ans || {}).length}/${R.ex.length})`}`)); HGG_RUN.hook(dsEl, () => dsResume(R), () => { HGG_RUN.del('ds'); dsLaunch(); }); }
     const chs = document.getElementById('dschs'), list = document.getElementById('dslist');
     const pool = () => DSALL.filter((x) => (kind === 'tout' || x.kind === kind) && (!sel.size || x.ch.every((n) => sel.has(n))));
     const draw = () => {
@@ -843,7 +920,7 @@ html.hgg-exo{--exo-w:1220px}
     const ex = []; for (let r = 0; ex.length < 6 && r < 6; r++) byPart.forEach((L) => { if (L[r] && ex.length < 6) ex.push(L[r]); });
     DS = { P, order: shuf(P.parts.map((p, k) => k)), pick: [], ex: shuf(ex), ans: {}, step: 1 };
     HGG_GO('Au plan !');
-    if (window.HGG_EXO) HGG_EXO.on(() => { DS = null; dsLaunch(); });
+    if (window.HGG_EXO) HGG_EXO.on(dsLeave);
     dsDraw(); scrollTo(0, 0);
   }
   function dsDraw() {
@@ -870,6 +947,7 @@ html.hgg-exo{--exo-w:1220px}
         `<p><button class="btn primary" type="button" id="dsagain">Un autre sujet</button> ${files.map((f) => `<a class="btn" href="cours/${encodeURIComponent(f)}">Relire ${esc(chLab(f).replace('ch.', 'le chapitre'))}</a>`).join(' ')}</p></div>`;
     }
     dsEl.innerHTML = h + '</div>';
+    if (window.HGG_RUN) { if (step < 3) HGG_RUN.set('ds', { pi: DSALL.indexOf(P), t: P.t, order, pick, ex, ans, step }); else HGG_RUN.del('ds'); }
   }
   dsEl.addEventListener('click', (e) => {
     if (!DS) return;
@@ -895,14 +973,23 @@ html.hgg-exo{--exo-w:1220px}
   const ogEl = document.getElementById('p-ordres');
   let OG = null;
   const fmtN = (v) => (v >= 100 ? Math.round(v).toLocaleString('fr-FR') : v >= 10 ? (Math.round(v * 10) / 10).toLocaleString('fr-FR') : (Math.round(v * 100) / 100).toLocaleString('fr-FR'));
+  // série interrompue : les 10 chiffres tirés, la question en cours et les points sont gardés
+  const ogRun = () => { const R = window.HGG_RUN && HGG_RUN.get('og'); return R && Array.isArray(R.qi) && R.qi.every((k) => DATA.chiffres[k]) && R.i < R.qi.length ? R : null; };
+  const ogLeave = () => { if (window.HGG_RUN) HGG_RUN.pause('og'); OG = null; ogLaunch(); };
+  const ogKeep = () => { if (OG && window.HGG_RUN) HGG_RUN.set('og', { qi: OG.Q.map((c) => DATA.chiffres.indexOf(c)), i: OG.cur && OG.cur.done ? OG.i + 1 : OG.i, pts: OG.pts }); };
+  function ogGo(R) {
+    OG = R ? { Q: R.qi.map((k) => DATA.chiffres[k]), i: R.i, pts: R.pts } : { Q: shuf(DATA.chiffres).slice(0, 10), i: 0, pts: 0 };
+    HGG_GO(R ? 'On reprend !' : 'Estime !'); if (window.HGG_EXO) HGG_EXO.on(ogLeave);
+    ogAsk();
+  }
   function ogLaunch() {
-    const best = load('hgg-ordres', {}).best || 0;
-    ogEl.innerHTML = `<div class="hgg-launch" style="--c:#0E6E6A">${window.HGG_ICONE ? HGG_ICONE('chrono', 'lw') : ''}<h2 class="lt">Ordre de grandeur</h2><p style="text-align:center;color:var(--sub);margin:0">Les chiffres clés des fiches, sans le chiffre : fais glisser la règle jusqu'à ton estimation. Pile dessus = 10 points.</p>${best ? `<p class="sp-best" style="text-align:center">Record : <b>${best} / 100</b></p>` : ''}<button class="go" type="button" id="oggo">10 chiffres, c'est parti</button></div>`;
-    document.getElementById('oggo').addEventListener('click', () => {
-      OG = { Q: shuf(DATA.chiffres).slice(0, 10), i: 0, pts: 0 };
-      HGG_GO('Estime !'); if (window.HGG_EXO) HGG_EXO.on(() => { OG = null; ogLaunch(); });
-      ogAsk();
-    });
+    const best = load('hgg-ordres', {}).best || 0, R = ogRun();
+    if (R && HGG_RUN.live('og')) return ogGo(R);
+    ogEl.innerHTML = `<div class="hgg-launch" style="--c:#0E6E6A">${window.HGG_ICONE ? HGG_ICONE('chrono', 'lw') : ''}<h2 class="lt">Ordre de grandeur</h2><p style="text-align:center;color:var(--sub);margin:0">Les chiffres clés des fiches, sans le chiffre : fais glisser la règle jusqu'à ton estimation. Pile dessus = 10 points.</p>` +
+      (R ? HGG_RUN.bar(`Série en cours · chiffre ${R.i + 1}/${R.qi.length} · ${R.pts} pts`) : '') +
+      `${best ? `<p class="sp-best" style="text-align:center">Record : <b>${best} / 100</b></p>` : ''}<button class="go" type="button" id="oggo">${R ? 'Nouvelle série de 10 chiffres' : '10 chiffres, c\'est parti'}</button></div>`;
+    if (R) HGG_RUN.hook(ogEl, () => ogGo(R), () => { HGG_RUN.del('og'); ogLaunch(); });
+    document.getElementById('oggo').addEventListener('click', () => ogGo());
   }
   function ogAsk() {
     const c = OG.Q[OG.i], pct = c.unit === '%' || c.unit === '-30 %';
@@ -918,6 +1005,7 @@ html.hgg-exo{--exo-w:1220px}
     const paint = () => { out.textContent = fmtN(val()); };
     r.addEventListener('input', paint); paint();
     OG.val = val;
+    ogKeep();
   }
   ogEl.addEventListener('click', (e) => {
     if (!OG) return;
@@ -929,7 +1017,7 @@ html.hgg-exo{--exo-w:1220px}
       const err = cur.pct ? Math.abs(g - c.v) : Math.abs(Math.log10(g / c.v));
       const T = cur.pct ? [3, 8, 15] : [0.06, 0.15, 0.3];
       const p = err <= T[0] ? 10 : err <= T[1] ? 7 : err <= T[2] ? 4 : 0;
-      OG.pts += p;
+      OG.pts += p; ogKeep();
       const msg = p === 10 ? '🎯 Pile !' : p === 7 ? 'Très proche' : p === 4 ? 'Bon ordre de grandeur' : 'Trop loin';
       document.getElementById('ogres').innerHTML = `<div class="res"><b>${msg}</b> · +${p} pts<br>La bonne réponse : <b>${esc(c.nom)}</b> (toi : ${fmtN(g)} ${esc(c.unit)})${c.a ? ` · <a href="cours/${encodeURIComponent(c.f)}#${encodeURIComponent(c.a)}">voir la carte</a>` : ''}</div>`;
       document.getElementById('ogr').disabled = true;
@@ -942,6 +1030,7 @@ html.hgg-exo{--exo-w:1220px}
   });
   function ogEnd() {
     if (window.HGG_EXO) HGG_EXO.off();
+    if (window.HGG_RUN) HGG_RUN.del('og');
     const st = load('hgg-ordres', {}), rec = OG.pts > (st.best || 0); if (rec) st.best = OG.pts; save('hgg-ordres', st);
     ogEl.innerHTML = `<div class="qcard end"><b>${OG.pts}</b><p>points sur 100${rec ? ' · 🏆 nouveau record !' : ` · record : ${st.best}`}</p><button class="btn primary" type="button" id="ogagain">Rejouer</button></div>`;
     OG = null;
@@ -1099,11 +1188,14 @@ html.hgg-exo{--exo-w:1220px}
 
   // ---- exercice « Questions de cours » : une série de 3, 5 ou 10 questions ----
   const qcEl = document.getElementById('p-qdc');
-  const QCK = 'hgg-qc-run';
   let QR = null;
-  const qcSave = () => { try { if (QR) sessionStorage.setItem(QCK, JSON.stringify(QR)); else sessionStorage.removeItem(QCK); } catch (e) {} };
+  // série interrompue : questions tirées, réponses déjà écrites et corrections sont gardées sur l'appareil
+  const qcSave = () => { if (!window.HGG_RUN || !QR) return; if (QR.k < QR.ids.length) HGG_RUN.set('qc', { ...QR, st: QR.st.map((x) => ({ ...x, busy: undefined })) }); else HGG_RUN.del('qc'); };
+  const qcRun = () => { const R = window.HGG_RUN && HGG_RUN.get('qc'); return R && Array.isArray(R.ids) && Array.isArray(R.st) && R.k < R.ids.length && R.ids.some((id) => QC.byId(id)) ? R : null; };
+  function qcResume(R) { QR = R; QR.st.forEach((x) => { delete x.busy; }); HGG_RUN.mark('qc'); qcDraw(); window.scrollTo(0, 0); }
   function qcLaunch() {
-    try { const x = JSON.parse(sessionStorage.getItem(QCK) || 'null'); if (x && x.ids && Date.now() - x.at < 6 * 3600e3) { QR = x; return qcDraw(); } } catch (e) {}
+    const R = qcRun();
+    if (R && HGG_RUN.live('qc')) return qcResume(R);
     QR = null;
     const pref = load('hgg-qc-pref', { ch: [], n: 5 }), sel = new Set(chList(pref.ch)), H = load('hgg-qdc', {});
     const done = Object.values(H), moy = done.length ? done.reduce((a, h) => a + h.last, 0) / done.length : 0;
@@ -1113,8 +1205,10 @@ html.hgg-exo{--exo-w:1220px}
       `<div class="lf"><span class="lt" id="qc-cl">Chapitres</span><div class="se-chs" id="qc-ch" role="group" aria-labelledby="qc-cl"></div></div>` +
       `<div class="lf"><span class="lt" id="qc-nl">Nombre de questions</span><span class="seg" id="qc-n" role="radiogroup" aria-labelledby="qc-nl">${[3, 5, 10].map((k) => `<button type="button" role="radio" data-n="${k}" aria-pressed="${k === n}" aria-checked="${k === n}">${k}</button>`).join('')}</span></div>` +
       `<p class="qc-ai">${window.HGG_AI ? '✨ Correction par l\'IA : elle lit ta réponse comme un prof, d\'après le barème et ton cours.' : 'Correction automatique d\'après le barème, que tu peux rectifier.'}</p>` +
-      `<button class="go" type="button" id="qc-go">Commencer</button>` +
+      (R ? HGG_RUN.bar(`Série en cours · question ${R.k + 1}/${R.ids.length}${R.st[R.k] && R.st[R.k].ans && !R.st[R.k].res ? ' · ta réponse est gardée' : ''}`) : '') +
+      `<button class="go" type="button" id="qc-go">${R ? 'Nouvelle série' : 'Commencer'}</button>` +
       (done.length ? `<p class="se-hist">${plural(done.length, 'question')} déjà travaillée${done.length > 1 ? 's' : ''} sur ${DATA.qdc.length} · moyenne de tes dernières notes : ${QC.fmt(Math.round(moy * 2) / 2)}/20</p>` : `<p class="se-hist">${DATA.qdc.length} questions sur les ${DATA.fiches.length} chapitres</p>`) + '</div>';
+    if (R) HGG_RUN.hook(qcEl, () => qcResume(R), () => { HGG_RUN.del('qc'); qcLaunch(); });
     const ch = document.getElementById('qc-ch');
     const chips = () => { ch.innerHTML = `<button type="button" data-f="" aria-pressed="${!sel.size}">Tous les chapitres</button>` + DATA.fiches.filter((f) => DATA.qdc.some((q) => q.f === f.file)).map((f) => `<button type="button" data-f="${esc(f.file)}" aria-pressed="${sel.has(f.file)}" title="${esc(f.t)}"><b>${f.n}</b> ${esc(f.t)}</button>`).join(''); };
     chips();
@@ -1147,7 +1241,8 @@ html.hgg-exo{--exo-w:1220px}
   }
   qcEl.addEventListener('click', async (e) => {
     const b = e.target.closest('[data-qr],[data-qc],[data-qct]'); if (!b || !QR) return;
-    if (b.dataset.qr === 'new' || b.dataset.qr === 'stop') { QR = null; qcSave(); qcLaunch(); window.scrollTo(0, 0); return; }
+    if (b.dataset.qr === 'new') { QR = null; if (window.HGG_RUN) HGG_RUN.del('qc'); qcLaunch(); window.scrollTo(0, 0); return; }
+    if (b.dataset.qr === 'stop') { qcSave(); QR = null; if (window.HGG_RUN) HGG_RUN.pause('qc'); qcLaunch(); window.scrollTo(0, 0); return; }
     if (b.dataset.qr === 'next') { QR.k++; qcSave(); qcDraw(); window.scrollTo(0, 0); return; }
     const q = QC.byId(QR.ids[QR.k]), st = QR.st[QR.k]; if (!q) return;
     if (b.dataset.qct != null) { if (QC.toggle(st, +b.dataset.qct)) { QC.record(q, st.res.note); qcSave(); const y = scrollY; qcDraw(); window.scrollTo({ top: y, behavior: 'instant' }); } return; }
@@ -1160,6 +1255,8 @@ html.hgg-exo{--exo-w:1220px}
     if (QR && QR.st[QR.k] === st) { qcDraw(); const r = qcEl.querySelector('.qc-res'); if (r) r.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
   });
   qcEl.addEventListener('click', () => { if (QR) qcSave(); }, true);
+  let qcT = 0;
+  qcEl.addEventListener('input', () => { clearTimeout(qcT); qcT = setTimeout(() => { if (QR) qcSave(); }, 400); });
 
   // ================= séance d'apprentissage : 15 min → 3 h, en blocs d'exercices variés terminés chacun par un contrôle (questions de cours) =================
   // Dans un bloc : on réactive (erreurs / rattrapage), on encode (flashcards), on récupère (vrai-faux, QCM, chiffres, chronologie),
@@ -1256,7 +1353,7 @@ html.hgg-exo{--exo-w:1220px}
   const SAVE_K = 'hgg-seance-cours';
   function seSave() { if (!SE) return; try { localStorage.setItem(SAVE_K, JSON.stringify({ ...SE, tick: 0, rapT: 0, og: 0, rt: 0, rtEnd: 0, el: Date.now() - SE.t0, at: Date.now(), asked: [...SE.asked], cAsked: [...SE.cAsked] })); } catch (e) {} }
   function seSaved() { try { const x = JSON.parse(localStorage.getItem(SAVE_K) || 'null'); return x && Date.now() - x.at < 36e5 * 20 ? x : null; } catch (e) { return null; } }
-  const seForget = () => { try { localStorage.removeItem(SAVE_K); } catch (e) {} };
+  const seForget = () => { try { localStorage.removeItem(SAVE_K); } catch (e) {} if (window.HGG_RUN) HGG_RUN.pause('seance'); };
 
   function rankBox() {
     const R = HGG_RANK.now(), xp = R.pts, k = R.k, g = GRADES[k], nx = GRADES[k + 1], sh = R.m.share;
@@ -1318,7 +1415,8 @@ html.hgg-exo{--exo-w:1220px}
       SE = state; SE.asked = new Set(SE.asked); SE.cAsked = new Set(SE.cAsked); SEV = null;
       if (window.HGG_REPRISE) HGG_REPRISE.data();
       HGG_GO(state.resumed ? 'On reprend !' : 'Au travail !'); seEl.querySelector('.hgg-launch').classList.add('hgg-leaving');
-      if (window.HGG_EXO) HGG_EXO.on(() => { seSave(); seLaunch(); });
+      if (window.HGG_EXO) HGG_EXO.on(() => { seSave(); if (window.HGG_RUN) HGG_RUN.pause('seance'); seLaunch(); });
+      if (window.HGG_RUN) HGG_RUN.mark('seance');
       SE.tick = setInterval(seClock, 1000);
       setTimeout(() => { seDraw(); scrollTo(0, 0); }, 260);
     };
@@ -1333,7 +1431,8 @@ html.hgg-exo{--exo-w:1220px}
     if (sv) {
       document.getElementById('se-res').addEventListener('click', () => { sv.t0 = Date.now() - sv.el; sv.resumed = 1; sv.rapEnd = 0; sv.pauseEnd = 0; begin(sv); });
       // retour depuis « Relire la carte » : la séance reprend toute seule
-      try { if (sessionStorage.getItem('hgg-se-back')) { sessionStorage.removeItem('hgg-se-back'); document.getElementById('se-res').click(); } } catch (e) {}
+      // ou rechargement de la page, onglet rouvert par le téléphone : pareil
+      try { if (sessionStorage.getItem('hgg-se-back') || (window.HGG_RUN && HGG_RUN.live('seance'))) { sessionStorage.removeItem('hgg-se-back'); document.getElementById('se-res').click(); } } catch (e) {}
       document.getElementById('se-drop').addEventListener('click', () => { if (confirm('Abandonner la séance en cours ? Les points déjà gagnés restent acquis.')) { seForget(); seLaunch(); } });
     }
   }
@@ -1465,7 +1564,8 @@ html.hgg-exo{--exo-w:1220px}
     }
     if (s.k === 'rap') {
       if (!SE.rapEnd && !it.checked) SE.rapEnd = Date.now() + RAP_S * 1000;
-      seEl.innerHTML = top() + `<div class="qcard se-card"><span class="ty" style="background:#1F3A5F">Rappel libre</span> <span class="se-rapc">${mmss(RAP_S)}</span><p class="q">${esc(it.t)}</p>` +
+      rapRegrade(it);
+      seEl.innerHTML = top() + `<div class="qcard se-card"><span class="ty" style="background:#1F3A5F">Rappel libre</span>${it.checked ? '' : ` <span class="se-rapc">${mmss(RAP_S)}</span>`}<p class="q">${esc(it.t)}</p>` +
         (it.checked ? rapResult(it) : `<textarea class="se-ta" id="se-ta" rows="8" placeholder="Tout ce que tu sais : dates, acteurs, lieux, chiffres, notions…">${esc(it.ans || '')}</textarea><p style="margin-top:10px"><button class="btn primary" type="button" data-se="rap">J'ai fini</button></p>`) + '</div>';
       const ta = document.getElementById('se-ta'); if (ta) { ta.addEventListener('input', () => { it.ans = ta.value; }); ta.focus(); }
       seClock();
@@ -1575,25 +1675,58 @@ html.hgg-exo{--exo-w:1220px}
     const s = step(), it = s.items[SE.j]; if (it.checked) return;
     const ta = document.getElementById('se-ta'); if (ta) it.ans = ta.value;
     SE.rapEnd = 0; it.checked = true;
-    const T = norm(it.ans || '');
+    rapGrade(it);
+    const tot = it.found.length + it.missing.length;
+    it.r = tot ? it.found.length / tot : 0; tally('rap', it.r);
+    it.p = award(Math.min(40, it.found.length * PTS.rapEl));
+    rapErr(it);
+    seSave(); seDraw();
+  }
+  // Correction du rappel libre : le même correcteur que la page blanche (synonymes, mots de la même famille, fautes de frappe,
+  // « de 1962 à 1975 » = « 1962-1975 », une des deux années d'une période suffit à moitié…).
+  // Ce que le titre donne déjà (« Détente (1962-1975) » : les dates) ne compte ni comme trouvé ni comme oublié.
+  function rapGrade(it) {
+    const raw = it.ans || '', A = { text: ' ' + norm(raw) + ' ', toks: new Set(toks(raw)), years: yearsOf(raw), nums: numsOf(raw) };
+    A.text = ' ' + alias(A.text.trim()) + ' ' + norm(raw) + ' ';
+    const tY = yearsOf(it.t || ''), tN = ' ' + norm(it.t || '') + ' ', seen = new Set();
     it.found = []; it.missing = [];
     for (const [kind, list] of Object.entries(it.k || {})) for (const w of list) {
-      if (!w || w.length < 3) continue;
-      const ok = /^\d/.test(w) ? T.includes(norm(w)) : norm(w).split(' ').filter((x) => x.length >= 4).some((x) => T.includes(x)) || T.includes(norm(w));
-      (ok ? it.found : it.missing).push({ w, kind });
+      const n = norm(w || '');
+      if (n.length < 3 || seen.has(n)) continue;
+      seen.add(n);
+      const ys = yearsOf(w);
+      if (tN.includes(' ' + n + ' ') || (ys.length && ys.every((y) => tY.includes(y)) && !MONTHS.some((m) => n.includes(m)))) continue;
+      (credit(kind, w, A).c >= 0.5 ? it.found : it.missing).push({ w, kind });
     }
-    const tot = it.found.length + it.missing.length;
-    tally('rap', tot ? it.found.length / tot : 0);
-    it.p = award(Math.min(40, it.found.length * PTS.rapEl));
-    if (it.missing.length && window.HGG_ERR) HGG_ERR.add({ id: 'pb:' + it.f + '#' + it.a, q: `Rappel libre : « ${it.t} » — qu'avais-tu oublié ?`, r: it.missing.map((m) => m.w).join(' · '), src: 'Séance', u: `cours/${it.f}#${it.a}` });
-    seSave(); seDraw();
+    it.g = 2;
+  }
+  function rapErr(it) {
+    if (!window.HGG_ERR) return;
+    const id = 'pb:' + it.f + '#' + it.a;
+    if (it.missing.length) HGG_ERR.add({ id, q: `Rappel libre : « ${it.t} » — qu'avais-tu oublié ?`, r: it.missing.map((m) => m.w).join(' · '), src: 'Séance', u: `cours/${it.f}#${it.a}` });
+    else HGG_ERR.ok(id);
+  }
+  // les points suivent la correction : un élément en plus (recorrigé ou validé à la main) rapporte ses points
+  function rapPts(it) {
+    const tot = it.found.length + it.missing.length, r = tot ? it.found.length / tot : 0;
+    if (SE.res.rap && it.r != null) SE.res.rap.ok += r - it.r;
+    it.r = r;
+    const want = Math.min(40, it.found.length * PTS.rapEl);
+    if (want > (it.p || 0)) it.p = (it.p || 0) + award(want - (it.p || 0));
+    rapErr(it);
+  }
+  // une séance commencée avant cette correction : on recorrige la réponse déjà donnée
+  function rapRegrade(it) {
+    if (!it.checked || it.g === 2) return;
+    if (it.r == null) { const t0 = it.found.length + it.missing.length; it.r = t0 ? it.found.length / t0 : 0; }
+    rapGrade(it); rapPts(it); seSave();
   }
   function rapResult(it) {
     const K = { date: 'k-date', person: 'k-person', place: 'k-place', chiffre: 'k-chiffre', term: 'k-term' };
     const tot = it.found.length + it.missing.length;
     return `<p class="se-l">${it.found.length}/${tot} éléments du cours retrouvés${it.p ? ` <span class="se-gain">+${it.p} pts</span>` : ''}</p>` +
       (it.found.length ? `<p class="se-kw">${it.found.map((m) => `<span class="mark ${K[m.kind] || ''}">✓ ${esc(m.w)}</span>`).join(' ')}</p>` : '') +
-      (it.missing.length ? `<p class="se-kw miss"><b class="red">Oubliés :</b> ${it.missing.map((m) => esc(m.w)).join(' · ')}</p>` : '') +
+      (it.missing.length ? `<div class="se-kw miss"><b class="red">Pas retrouvés :</b> ${it.missing.map((m, i) => `<button type="button" class="rap-ok" data-rapok="${i}" title="Je l'avais dit autrement : compter ce point">${esc(m.w)}</button>`).join(' ')}<p class="se-hint">Tu l'avais dit autrement ? Touche l'élément : il compte, avec ses points.</p></div>` : '') +
       `<p style="margin-top:12px"><a class="btn" href="cours/${encodeURIComponent(it.f)}#${encodeURIComponent(it.a)}">📖 Relire la carte</a> <button class="btn primary" type="button" data-se="next">Suivant →</button></p>`;
   }
   seEl.addEventListener('click', (e) => { if (SE && e.target.closest('a[href*="cours/"]')) { seSave(); try { sessionStorage.setItem('hgg-se-back', '1'); } catch (err) {} } }, true);
@@ -1601,6 +1734,12 @@ html.hgg-exo{--exo-w:1220px}
     if (!SE) return;
     const s = step(), it = s.items[SE.j], b = e.target.closest('[data-se]'), a = b && b.dataset.se;
     if (a === 'go') { SE.ph = 'item'; return seDraw(); }
+    const ro = e.target.closest('[data-rapok]');
+    if (ro && it && it.checked && it.missing) {
+      const m = it.missing.splice(+ro.dataset.rapok, 1)[0];
+      if (m) { it.found.push(m); rapPts(it); seSave(); const y = scrollY; seDraw(); window.scrollTo({ top: y, behavior: 'instant' }); }
+      return;
+    }
     const qb = e.target.closest('[data-qc],[data-qct]');
     if (qb && it && it.qid) return seQc(s, it, qb);
     if (a === 'pause') { SE.pauseEnd = 0; return next(); }
@@ -1753,7 +1892,7 @@ html.hgg-exo{--exo-w:1220px}
 
   // ================= onglets =================
   function route() {
-    if (S) { clearInterval(S.tick); S = null; }
+    if (S) { spKeep(); clearInterval(S.tick); S = null; }
     const t = { '#defi': 'defi', '#deux-minutes': 'deux-minutes', '#plan-dissertation': 'dissert', '#ordres-de-grandeur': 'ordres', '#seance': 'seance', '#questions-de-cours': 'qdc' }[location.hash] || 'page-blanche';
     // chaque exercice a sa propre page : titre, explication (💡) et onglet du navigateur
     const xh = document.getElementById('xh'), T = { defi: 'Défi du jour', 'deux-minutes': 'Mode 2 minutes', dissert: 'Plan de dissertation', ordres: 'Ordre de grandeur', seance: 'Séance d\'apprentissage', qdc: 'Questions de cours' }[t] || 'Page blanche';
@@ -1762,6 +1901,8 @@ html.hgg-exo{--exo-w:1220px}
     if (xp) xp.textContent = t === 'seance' ? 'De 15 min à 3 h : le site enchaîne des blocs d\'exercices variés, chacun terminé par des questions de cours notées sur 20. Gagne des points et monte en grade, d\'apprenti géopolitologue à secrétaire général de l\'ONU.' : t === 'qdc' ? 'De vraies questions de synthèse, comme en khôlle : tu réponds en quelques phrases, la correction te note sur 20 et te montre ce qui était attendu.' : t === 'dissert' ? 'Remets le plan d\'un sujet dans l\'ordre, puis range les exemples dans la bonne partie.' : t === 'ordres' ? 'Estime les chiffres clés du cours sur une règle : pile dessus = 10 points.' : t === 'deux-minutes' ? 'Deux minutes chrono : un maximum de bonnes réponses, bonus pour les séries.' : t === 'defi' ? '10 questions tirées de tes flashcards, une nouvelle série chaque jour.' : 'Un sujet, un chrono : écris tout ce que tu sais, puis correction automatique avec une note sur 20 et les éléments manquants.';
     document.title = T + document.title.replace(/^[^—]*/, ' ');
     document.querySelectorAll('.hgg-drawer a[href*="exercices.html"]').forEach((a) => { const h = a.getAttribute('href').split('#')[1]; const on = h === ((location.hash.slice(1) in { defi: 1, 'deux-minutes': 1, 'plan-dissertation': 1, 'ordres-de-grandeur': 1, seance: 1, 'questions-de-cours': 1 }) ? location.hash.slice(1) : 'page-blanche'); a.classList.toggle('here', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    // on quitte une page blanche en cours pour un autre exercice : elle est gardée, chrono arrêté, et reprend au retour
+    if (t !== 'page-blanche' && pbSec.classList.contains('is-on') && !pbDone) { pbKeep(); stop(); HGG_LAUNCH.back(pbSec); }
     document.getElementById('p-page-blanche').hidden = t !== 'page-blanche';
     document.getElementById('p-defi').hidden = t !== 'defi';
     sp.hidden = t !== 'deux-minutes';
@@ -1776,10 +1917,14 @@ html.hgg-exo{--exo-w:1220px}
     if (t === 'dissert') dsLaunch();
     if (t === 'ordres') ogLaunch();
     if (t === 'qdc') qcLaunch();
+    if (t === 'page-blanche') { const R = pbRun(); if (R && HGG_RUN.live('pb') && !pbSec.classList.contains('is-on')) pbResume(R); else pbBar(); }
     if (t === 'seance') { const B = seBack, F = B && seFin(); seBack = null; if (F && !seSaved()) seEndDraw(F, B.v); else seLaunch(); }
     else SEV = null;
   }
   window.addEventListener('hashchange', route);
+  const keepAll = () => { pbKeep(); spKeep(); ogKeep(); if (QR) qcSave(); if (SE) seSave(); };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) keepAll(); });
+  addEventListener('pagehide', keepAll);
   // retour du cours ou du lexique alors qu'on lisait la correction de la séance : elle se rouvre au même endroit
   let seBack = null;
   try { const B = JSON.parse(sessionStorage.getItem('hgg-seance-back') || 'null'); sessionStorage.removeItem('hgg-seance-back'); if (B && Date.now() - B.t < 6 * 3600e3 && seFin()) { seBack = B; if (location.hash !== '#seance') history.replaceState(null, '', location.pathname + location.search + '#seance'); } } catch (e) {}

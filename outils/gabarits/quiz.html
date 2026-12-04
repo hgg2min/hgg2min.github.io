@@ -382,7 +382,7 @@ html.hgg-exo{--exo-w:1220px}
   document.getElementById('res').addEventListener('click', (e) => {
     const R = load('hgg-quiz-cours', null);
     if (e.target.id === 'rgo' && R) start(R.ci, R.pi, R.qi, R.L, R);
-    if (e.target.id === 'rno') { try { localStorage.removeItem('hgg-quiz-cours'); } catch (err) {} drawCat(); }
+    if (e.target.id === 'rno') { try { localStorage.removeItem('hgg-quiz-cours'); } catch (err) {} if (window.HGG_RUN) HGG_RUN.pause('quiz'); drawCat(); }
     const F = load(FIN, null);
     if (e.target.id === 'fgo' && finOk(F)) reopen(F);
     if (e.target.id === 'fno') { try { localStorage.removeItem(FIN); } catch (err) {} drawCat(); }
@@ -433,6 +433,7 @@ html.hgg-exo{--exo-w:1220px}
     G = { ci, pi, qi, L, Q, i: R ? R.i : 0, ok: R ? R.ok : 0, pts: R ? R.pts : 0, combo: 0, bad: R ? R.bad : [], pk: (R && R.pk) || {}, hn: 0, done: false };
     cat.hidden = true; play.hidden = false; window.scrollTo(0, 0);
     if (window.HGG_EXO) HGG_EXO.on(quit);
+    keep(); if (window.HGG_RUN) HGG_RUN.mark('quiz');   // gardé dès la 1re question : un rechargement ou une coupure le reprend ici
     ask();
   }
   // « Refaire mes erreurs » : seulement les questions ratées, propositions mélangées autrement
@@ -444,7 +445,7 @@ html.hgg-exo{--exo-w:1220px}
     if (window.HGG_EXO) HGG_EXO.on(quit);
     ask();
   }
-  function quit() { if (window.HGG_EXO) HGG_EXO.off(); G = null; play.hidden = true; cat.hidden = false; drawCat(); window.scrollTo(0, 0); }
+  function quit() { if (window.HGG_EXO) HGG_EXO.off(); if (window.HGG_RUN) HGG_RUN.pause('quiz'); G = null; play.hidden = true; cat.hidden = false; drawCat(); window.scrollTo(0, 0); }
   const keep = () => { if (!G.retry) save('hgg-quiz-cours', { ci: G.ci, pi: G.pi, qi: G.qi, L: G.L, i: G.i, ok: G.ok, pts: G.pts, bad: G.bad, pk: G.pk, of: G.Q.length }); };
   function top() {
     const n = G.Q.length;
@@ -523,6 +524,7 @@ html.hgg-exo{--exo-w:1220px}
     G.rec = false;
     if (!G.retry) {
       try { localStorage.removeItem('hgg-quiz-cours'); } catch (e) {}
+      if (window.HGG_RUN) HGG_RUN.pause('quiz');
       const id = idOf(G.ci, G.pi, G.qi, G.L), S = ST(), s0 = S[id] || { best: 0, n: 0 };
       const s = s0.of && s0.of !== n ? { ...s0, best: 0 } : s0;   // quiz raccourci : l'ancien record (sur 50) ne compte plus
       G.rec = G.ok > s.best && !!s.n;
@@ -583,7 +585,8 @@ html.hgg-exo{--exo-w:1220px}
   drawCat();
   try {
     const R0 = load('hgg-quiz-cours', null);
-    if (sessionStorage.getItem('hgg-quiz-back')) { sessionStorage.removeItem('hgg-quiz-back'); if (R0 && (R0.ci === -1 || DATA.quiz[R0.ci])) start(R0.ci, R0.pi, R0.qi, R0.L, R0); }
+    // retour du cours, ou page rechargée / rouverte par le téléphone en plein quiz : il reprend tout seul
+    if (sessionStorage.getItem('hgg-quiz-back') || (window.HGG_RUN && HGG_RUN.live('quiz'))) { sessionStorage.removeItem('hgg-quiz-back'); if (R0 && (R0.ci === -1 || DATA.quiz[R0.ci])) start(R0.ci, R0.pi, R0.qi, R0.L, R0); }
     // retour du cours, du lexique ou d'une autre page alors qu'on lisait la correction : elle se rouvre au même endroit
     const B = JSON.parse(sessionStorage.getItem('hgg-quiz-fin-back') || 'null'); sessionStorage.removeItem('hgg-quiz-fin-back');
     const F0 = load(FIN, null);

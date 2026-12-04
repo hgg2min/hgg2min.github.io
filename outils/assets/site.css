@@ -173,6 +173,11 @@ html.hgg-focus .hgg-exit{display:none}
 .hgg-launch.hgg-leaving{animation:hggLeave .26s ease-in forwards;pointer-events:none}
 @keyframes hggLeave{to{opacity:0;transform:scale(.94) translateY(-12px);filter:blur(3px)}}
 .is-on .hgg-launch{display:none!important}
+.hgg-resume{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;padding:12px 14px;border-radius:14px;background:var(--bg2);border:1.5px dashed var(--tool,var(--line));font:600 14px/1.4 Inter,system-ui,sans-serif;color:var(--ink);text-align:left}
+.hgg-resume .hr-t{display:flex;gap:8px;align-items:flex-start;flex:1 1 220px;min-width:0}
+.hgg-resume .hr-t i{font-style:normal}
+.hgg-resume .hr-t span{overflow-wrap:anywhere}
+.hgg-resume .hr-b{display:flex;gap:8px;flex-wrap:wrap}
 .hgg-work{display:none!important}
 .is-on .hgg-work:not([hidden]){display:block!important;animation:hggWork .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes hggWork{from{opacity:0;transform:translateY(18px)}}

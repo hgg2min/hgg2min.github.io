@@ -91,6 +91,7 @@ details.plan pre{white-space:pre-wrap;font:13.5px/1.45 Inter,system-ui,sans-seri
     <div class="hgg-launch" data-ic="micro" style="--c:#4A2E4F">
       <h2>Khôlle blanche</h2>
       <p>Un sujet tiré au sort, une préparation chronométrée où tu bâtis ton plan, puis l'exposé.</p>
+      <div id="k-run"></div>
       <div class="lf"><label class="lt" for="ch">Chapitre</label><select id="ch"></select></div>
       <div class="lf"><label class="lt" for="src">Sujets</label><select id="src"><option value="">Tous les sujets</option><option value="prepa" selected>Colles de ta prépa</option><option value="ent">Sujets d'entraînement</option></select></div>
       <div class="lg">
@@ -211,8 +212,31 @@ details.plan pre{white-space:pre-wrap;font:13.5px/1.45 Inter,system-ui,sans-seri
   }
   function start(s, from) {
     clearInterval(timer);
+    if (window.HGG_RUN) HGG_RUN.del('kholle');
     cur = { s, from: from || 'banque', stage: 'ready', plan: '', checks: new Set(), t0: 0, prepSec: 0, oralSec: 0 };
     draw();
+  }
+  // khôlle interrompue (page fermée, téléphone qui coupe l'onglet) : sujet, plan déjà écrit, méthode cochée et chrono gardés sur l'appareil.
+  // Le chrono s'arrête pendant l'interruption et repart d'où il en était.
+  function khKeep() {
+    if (!window.HGG_RUN || !cur || cur.stage === 'ready') return;
+    const run = cur.stage === 'prep' || cur.stage === 'oral';
+    HGG_RUN.set('kholle', { s: cur.s, from: cur.from, stage: cur.stage, plan: cur.plan || '', checks: [...cur.checks], el: run ? (Date.now() - cur.t0) / 1000 : 0, prepSec: cur.prepSec, oralSec: cur.oralSec, note: cur.note, com: cur.com, rang: cur.rang, prep: +prepSel.value, oral: +oralSel.value });
+  }
+  const khRun = () => { const R = window.HGG_RUN && HGG_RUN.get('kholle', 2 * 864e5); return R && R.s && R.s.t && /^(prep|oral|end)$/.test(R.stage) ? R : null; };
+  function khResume(R) {
+    if ([...prepSel.options].some((o) => +o.value === R.prep)) prepSel.value = R.prep;
+    if ([...oralSel.options].some((o) => +o.value === R.oral)) oralSel.value = R.oral;
+    cur = { s: R.s, from: R.from, stage: R.stage, plan: R.plan, checks: new Set(R.checks || []), t0: Date.now() - (R.el || 0) * 1000, prepSec: R.prepSec || 0, oralSec: R.oralSec || 0, note: R.note, com: R.com, rang: R.rang };
+    HGG_RUN.mark('kholle');
+    HGG_LAUNCH(SEC, draw, 'On reprend !');
+  }
+  function khBar() {
+    const el = document.getElementById('k-run'), R = khRun();
+    if (!R) { el.innerHTML = ''; return; }
+    const at = R.stage === 'prep' ? `préparation, ${mmss(Math.round(R.el || 0))} écoulées` : R.stage === 'oral' ? `exposé, ${mmss(Math.round(R.el || 0))}` : 'bilan à enregistrer';
+    el.innerHTML = HGG_RUN.bar(`Khôlle en cours : « ${esc(R.s.t)} » · ${at}`);
+    HGG_RUN.hook(el, () => khResume(R), () => { HGG_RUN.del('kholle'); khBar(); }, (R.plan || '').trim().length > 40 && (R.plan || '') !== PLAN ? 'Abandonner cette khôlle ? Ton plan sera effacé.' : '');
   }
   function head() {
     const s = cur.s;
@@ -224,13 +248,13 @@ details.plan pre{white-space:pre-wrap;font:13.5px/1.45 Inter,system-ui,sans-seri
   function draw() {
     clearInterval(timer);
     if (!cur) {
-      SEC.classList.remove('is-on');
+      SEC.classList.remove('is-on'); khBar();
       K.innerHTML = `<p class="empty">Choisis un chapitre (ou tout le programme) puis clique sur « Tirer un sujet ». Tu peux aussi lancer un sujet depuis <a href="#annales">tes annales</a>.</p>`;
       return;
     }
     const st = cur.stage;
     SEC.classList.add('is-on');
-    if (window.HGG_EXO) HGG_EXO.on(() => { clearInterval(timer); cur = null; draw(); });
+    if (window.HGG_EXO) HGG_EXO.on(() => { khKeep(); clearInterval(timer); cur = null; if (window.HGG_RUN) HGG_RUN.pause('kholle'); draw(); });
     if (st === 'ready') {
       K.innerHTML = head() + `<div class="row"><button class="btn primary" type="button" data-go="prep">▶ Commencer la préparation (${prepSel.value} min)</button>${cur.from === 'annale' ? '' : '<button class="btn" type="button" data-go="other">Autre sujet</button>'}</div>`;
     } else if (st === 'prep' || st === 'oral') {
@@ -252,10 +276,12 @@ details.plan pre{white-space:pre-wrap;font:13.5px/1.45 Inter,system-ui,sans-seri
         clock.classList.toggle('late', st === 'prep' ? left < 0 : el > total);
         bar.style.width = Math.min(100, el / total * 100) + '%';
         if (st === 'prep' && left <= 0 && !cur.rang) { cur.rang = 1; beep(); }
+        if (++khN % 10 === 0) khKeep();
       };
       tick(); timer = setInterval(tick, 500);
       const ta = document.getElementById('plan');
-      if (ta) { ta.addEventListener('input', () => { cur.plan = ta.value; }); cur.plan = ta.value; }
+      if (ta) { ta.addEventListener('input', () => { cur.plan = ta.value; clearTimeout(khT); khT = setTimeout(khKeep, 400); }); cur.plan = ta.value; }
+      khKeep();
     } else if (st === 'end') {
       const exp = expected(cur.s), txt = cur.plan || '';
       const res = exp.map((e) => ({ e, ok: found(e, txt) })), got = res.filter((r) => r.ok).length;
@@ -275,9 +301,10 @@ details.plan pre{white-space:pre-wrap;font:13.5px/1.45 Inter,system-ui,sans-seri
           <details class="plan"><summary>Revoir mon plan</summary><pre>${esc(txt)}</pre></details>
         </div></div>`;
       const n = document.getElementById('note');
-      n.addEventListener('input', () => { cur.note = +n.value; document.getElementById('noteV').textContent = String(n.value).replace('.', ',') + '/20'; });
-      document.getElementById('com').addEventListener('input', (e) => { cur.com = e.target.value; });
+      n.addEventListener('input', () => { cur.note = +n.value; document.getElementById('noteV').textContent = String(n.value).replace('.', ',') + '/20'; khKeep(); });
+      document.getElementById('com').addEventListener('input', (e) => { cur.com = e.target.value; clearTimeout(khT); khT = setTimeout(khKeep, 400); });
       cur.exp = exp.length; cur.got = got;
+      if (!cur.saved) khKeep();
     }
   }
   function beep() {
@@ -287,12 +314,16 @@ details.plan pre{white-space:pre-wrap;font:13.5px/1.45 Inter,system-ui,sans-seri
       o.connect(g); g.connect(A.destination); o.start(); o.stop(A.currentTime + 0.65);
     } catch (e) {}
   }
-  K.addEventListener('change', (e) => { const c = e.target.closest('[data-c]'); if (c) { c.checked ? cur.checks.add(+c.dataset.c) : cur.checks.delete(+c.dataset.c); } });
+  K.addEventListener('change', (e) => { const c = e.target.closest('[data-c]'); if (c) { c.checked ? cur.checks.add(+c.dataset.c) : cur.checks.delete(+c.dataset.c); khKeep(); } });
+  let khT = 0, khN = 0;
+  const khAway = () => { if (cur && cur.stage !== 'ready' && !cur.saved) khKeep(); };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) khAway(); });
+  addEventListener('pagehide', khAway);
   K.addEventListener('click', (e) => {
     const b = e.target.closest('[data-go]');
     if (!b) return;
     const go = b.dataset.go;
-    if (go === 'back') { clearInterval(timer); cur = null; if (window.HGG_EXO) HGG_EXO.off(); draw(); scrollTo(0, 0); return; }
+    if (go === 'back') { if (!cur.saved) khKeep(); clearInterval(timer); cur = null; if (window.HGG_EXO) HGG_EXO.off(); if (window.HGG_RUN) HGG_RUN.pause('kholle'); draw(); scrollTo(0, 0); return; }
     if (go === 'other' || go === 'next') { if (cur.from === 'annale' && go === 'other') return; tirage(); return; }
     if (go === 'prep') { cur.stage = 'prep'; cur.t0 = Date.now(); }
     else if (go === 'oral') { cur.stage = 'oral'; cur.t0 = Date.now(); }
@@ -301,6 +332,7 @@ details.plan pre{white-space:pre-wrap;font:13.5px/1.45 Inter,system-ui,sans-seri
       const h = load('hgg-kholles', []);
       h.unshift({ at: Date.now(), t: cur.s.t, f: cur.s.f || '', from: cur.from, plan: (cur.plan || '').slice(0, 6000), note: cur.note, com: cur.com || '', exp: cur.exp, got: cur.got, prep: Math.round(cur.prepSec), oral: Math.round(cur.oralSec), m: cur.checks.size });
       save('hgg-kholles', h.slice(0, 300));
+      cur.saved = true; if (window.HGG_RUN) HGG_RUN.del('kholle');
       b.textContent = '✓ Enregistré'; b.disabled = true;
       return;
     }
@@ -373,6 +405,8 @@ details.plan pre{white-space:pre-wrap;font:13.5px/1.45 Inter,system-ui,sans-seri
   addEventListener('hgg-sync', () => { drawAnnales(); if (!document.getElementById('p-hist').hidden) drawHist(); });
 
   drawAnnales(); draw(); tab();
+  // rechargement ou onglet rouvert par le téléphone en pleine khôlle : elle reprend toute seule
+  { const R = khRun(); if (R && HGG_RUN.live('kholle') && !cur && !location.hash.slice(1).match(/^(annales|historique)$/)) khResume(R); }
 }
 </script>
 </body>

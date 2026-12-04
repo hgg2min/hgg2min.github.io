@@ -244,6 +244,26 @@
     active: function () { return document.documentElement.classList.contains('hgg-exo'); },
   };
 
+  // Exercice interrompu (page fermée, téléphone qui coupe l'onglet, rechargement, batterie…) : on garde où on en était, sur cet appareil.
+  //   HGG_RUN.set(k, état) à chaque étape ; au lancement, HGG_RUN.get(k) → bandeau « ⏸️ … Reprendre / Abandonner » (HGG_RUN.bar + HGG_RUN.hook).
+  //   Dans le même onglet (rechargement, onglet rouvert par le téléphone), HGG_RUN.live(k) : on reprend tout seul, sans bandeau.
+  //   HGG_RUN.pause(k) quand on quitte exprès (l'état reste, le bandeau le proposera) ; HGG_RUN.del(k) quand c'est fini ou abandonné.
+  window.HGG_RUN = {
+    get: function (k, ttl) { try { var x = JSON.parse(localStorage.getItem('hgg-run-' + k)); return x && Date.now() - (x.at || 0) < (ttl || 3 * 864e5) ? x : null; } catch (e) { return null; } },
+    set: function (k, v) { try { var o = Object.assign({}, v, { at: Date.now() }); localStorage.setItem('hgg-run-' + k, JSON.stringify(o)); sessionStorage.setItem('hgg-live-' + k, '1'); } catch (e) {} },
+    del: function (k) { try { localStorage.removeItem('hgg-run-' + k); sessionStorage.removeItem('hgg-live-' + k); } catch (e) {} },
+    pause: function (k) { try { sessionStorage.removeItem('hgg-live-' + k); } catch (e) {} },
+    mark: function (k) { try { sessionStorage.setItem('hgg-live-' + k, '1'); } catch (e) {} },
+    live: function (k) { try { return sessionStorage.getItem('hgg-live-' + k) === '1'; } catch (e) { return false; } },
+    bar: function (txt) { return '<div class="hgg-resume" role="group" aria-label="Exercice en cours"><span class="hr-t"><i aria-hidden="true">⏸️</i><span>' + txt + '</span></span><span class="hr-b"><button class="btn primary" type="button" data-run="go">Reprendre</button><button class="btn" type="button" data-run="drop">Abandonner</button></span></div>'; },
+    // ask : texte de confirmation avant d'abandonner (si on perdrait quelque chose d'écrit)
+    hook: function (root, go, drop, ask) {
+      var b = root && root.querySelector('.hgg-resume'); if (!b) return;
+      b.querySelector('[data-run="go"]').addEventListener('click', function (e) { e.stopPropagation(); go(); });
+      b.querySelector('[data-run="drop"]').addEventListener('click', function (e) { e.stopPropagation(); if (ask && !confirm(ask)) return; drop(); });
+    },
+  };
+
   // Lancement d'un exercice, le même partout :
   //   un panneau de choix centré (.hgg-launch) → « Commencer » → tampon « C'est parti ! » → l'exercice (.hgg-work) apparaît,
   //   et ce qui porte data-reveal (le sujet) arrive comme un coup de tampon.
