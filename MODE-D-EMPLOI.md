@@ -1,5 +1,7 @@
 # Mode d'emploi — L'HGG en un peu plus de 2 min
 
+Adresse du site : **https://hgg2min.github.io/** (projet GitHub : hgg2min/hgg2min.github.io).
+
 Tu n'as jamais besoin de toucher au code. Tout se fait depuis le site de GitHub, dans ton navigateur.
 
 ## Ajouter une nouvelle fiche
