@@ -1260,14 +1260,14 @@ html.hgg-exo{--exo-w:1220px}
 
   // ================= séance d'apprentissage : 15 min → 3 h, en blocs d'exercices variés terminés chacun par un contrôle (questions de cours) =================
   // Dans un bloc : on réactive (erreurs / rattrapage), on encode (flashcards), on récupère (vrai-faux, QCM, chiffres, chronologie),
-  // on structure (plan), puis on produit : des questions de cours notées sur 20 (le rappel libre ne sert plus qu'aux séances déjà commencées). Points et grades : de l'apprenti géopolitologue au secrétaire général de l'ONU.
+  // puis on produit (les plans de dissertation tirés du cours sont exclus de la séance) : des questions de cours notées sur 20 (le rappel libre ne sert plus qu'aux séances déjà commencées). Points et grades : de l'apprenti géopolitologue au secrétaire général de l'ONU.
   const seEl = document.getElementById('p-seance');
   let SE = null;
   const SE_DUR = [15, 30, 45, 60, 90, 120, 150, 180];
   const durTxt = (d) => d < 60 ? `${d} min` : `${Math.floor(d / 60)} h${d % 60 ? ' ' + (d % 60) : ''}`;
   const BLOC = {
-    15: { flash: 8, vf: 6, qcm: 6, og: 2, chrono: 1, plan: 0, rap: 0 },
-    30: { flash: 12, vf: 8, qcm: 10, og: 3, chrono: 1, plan: 1, rap: 0 },
+    15: { flash: 8, vf: 6, qcm: 6, og: 2, chrono: 1, rap: 0 },
+    30: { flash: 12, vf: 8, qcm: 10, og: 3, chrono: 1, rap: 0 },
   };
   const RAP_S = 180, PAUSE_S = 300;
   const STEP = {
@@ -1320,7 +1320,6 @@ html.hgg-exo{--exo-w:1220px}
     const inCh = (f) => !chs.length || chs.includes(f), steps = [], B = blocsOf(dur), nb = B.length;
     const cards = pioche(DATA.cards.filter((c) => inCh(c.f)), true);
     const chif = pioche(DATA.chiffres.filter((c) => inCh(c.f)), nb > 2);
-    const plans = pioche(DATA.plans.filter((p) => inCh(p.f)), false);
     const sujets = pioche(DATA.sujets.filter((s) => inCh(s.f) && kwOf(s).length >= 4), false);
     let dates = DATA.cards.filter((c) => c.type === 'dates' && yearOf(c));
     if (dates.filter((c) => inCh(c.f)).length >= 4) dates = dates.filter((c) => inCh(c.f));
@@ -1328,7 +1327,7 @@ html.hgg-exo{--exo-w:1220px}
     B.forEach((len, b) => {
       const N = BLOC[len], last = b === nb - 1, add = (k, items, label, x) => { if (items.length) steps.push(Object.assign({ k, b, items, label }, x || {})); };
       if (b === 0) {
-        const errs = window.HGG_ERR ? HGG_ERR.due().filter((e) => !chs.length || chs.some((f) => String(e.u || '').includes(f))).slice(0, len === 15 ? 4 : 6) : [];
+        const errs = window.HGG_ERR ? HGG_ERR.due().filter((e) => !/^ds:/.test(e.id)).filter((e) => !chs.length || chs.some((f) => String(e.u || '').includes(f))).slice(0, len === 15 ? 4 : 6) : [];
         add('err', errs.map((e) => ({ id: e.id, q: e.q, r: e.r, u: e.u })), plural(errs.length, 'carte') + ' à revoir');
       } else steps.push({ k: 'rat', b, items: [], label: 'les ratés de la séance' });
       add('flash', cards(N.flash).map(cardItem), plural(N.flash, 'carte'));
@@ -1340,7 +1339,6 @@ html.hgg-exo{--exo-w:1220px}
       mid.push(['chrono', ch4, plural(ch4.length * 4, 'événement') + ' à classer']);
       if (b % 2) mid.splice(0, 2, mid[1], mid[0]);   // d'un bloc à l'autre, l'ordre change un peu
       mid.forEach(([k, it, l]) => add(k, it, l));
-      const pl = plans(N.plan); add('plan', pl.map((x) => ({ ...x })), plural(pl.length, 'plan') + ' à remettre dans l\'ordre');
       const rp = sujets(N.rap); add('rap', rp.map((x) => ({ ...x })), plural(rp.length, 'sujet') + ' · 3 min');
       const nq = last && dur >= 90 ? 3 : len === 15 ? 1 : 2;
       steps.push({ k: last ? 'fin' : 'ctrl', b, n: nq, items: [], label: `${plural(nq, 'question')} de cours` });
@@ -1361,7 +1359,7 @@ html.hgg-exo{--exo-w:1220px}
     return `<div class="se-rank" style="--g:${g.c}">${medal(k, 58)}<div class="se-rk"><span class="se-gl">Grade ${k + 1}/${GRADES.length}</span><b>${g.t}</b>` +
       `<div class="se-bar"><i style="width:${pc}%"></i></div><small>${fmtP(xp)} pts${nx ? ` · pour devenir <b>${nx.t}</b> : ${[xp < nx.xp ? `encore ${fmtP(nx.xp - xp)} pts` : '', sh < nx.m ? `${Math.round(nx.m * 100)} % du programme des 2 ans maîtrisé` : ''].filter(Boolean).join(' et ')}` : ' · grade maximal, chapeau !'}</small></div></div>` +
       `<details class="se-ladder"><summary>Voir tous les grades</summary><ol>${GRADES.map((G, i) => `<li class="${i <= k ? 'got' : ''}${i === k ? ' here' : ''}">${medal(i, 34, i > k)}<span><b>${G.t}</b><small>${i ? fmtP(G.xp) + ' pts' + (G.m ? ` · ${Math.round(G.m * 100)} % du programme maîtrisé` : '') : 'Départ'}</small></span></li>`).join('')}</ol>` +
-      `<p class="se-how" data-bulb="Comment gagner des points">Comment gagner des points : flashcard sue ou vrai/faux juste +5 · QCM +10 · chiffre bien estimé jusqu'à +10 · événement bien classé +5 · partie de plan bien placée +8 · question de cours : 2 pts par point de ta note sur 20 (jusqu'à +40). Bloc terminé +25, séance terminée +50, contrôle parfait +30. 🔥 Une série de bonnes réponses multiplie les points (×1,5 dès 3 d'affilée, ×2 dès 8).</p></details>`;
+      `<p class="se-how" data-bulb="Comment gagner des points">Comment gagner des points : flashcard sue ou vrai/faux juste +5 · QCM +10 · chiffre bien estimé jusqu'à +10 · événement bien classé +5 · question de cours : 2 pts par point de ta note sur 20 (jusqu'à +40). Bloc terminé +25, séance terminée +50, contrôle parfait +30. 🔥 Une série de bonnes réponses multiplie les points (×1,5 dès 3 d'affilée, ×2 dès 8).</p></details>`;
   }
 
   function seLaunch() {
@@ -1413,6 +1411,8 @@ html.hgg-exo{--exo-w:1220px}
     chips(); prev();
     const begin = (state) => {
       SE = state; SE.asked = new Set(SE.asked); SE.cAsked = new Set(SE.cAsked); SEV = null;
+      if (SE.steps[SE.i] && SE.steps[SE.i].k === 'plan') { SE.j = 0; SE.ph = 'intro'; }
+      SE.steps = SE.steps.filter((x, k) => x.k !== 'plan' || k < SE.i);   // plus de plan de dissertation (plans du cours) en séance
       if (window.HGG_REPRISE) HGG_REPRISE.data();
       HGG_GO(state.resumed ? 'On reprend !' : 'Au travail !'); seEl.querySelector('.hgg-launch').classList.add('hgg-leaving');
       if (window.HGG_EXO) HGG_EXO.on(() => { seSave(); if (window.HGG_RUN) HGG_RUN.pause('seance'); seLaunch(); });
