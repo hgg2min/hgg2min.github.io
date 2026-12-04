@@ -40,7 +40,9 @@ Garde le même modèle de fiche que la Guerre froide :
 
 Si tu fais tes fiches avec Claude, demande-lui simplement de « garder exactement la même structure que la fiche Guerre froide ».
 
-**Barre de recherche fixe** : sur la page Lexique, le champ de recherche reste collé sous la barre du haut quand tu fais défiler la liste, pour lancer une autre recherche sans remonter. Si tu tapes une date (« 1956 », « mai 1968 », « années 60 », « XIXe siècle »), un bouton **📅 Voir cette date dans les frises** ouvre la recherche par dates.
+**Barre de recherche fixe** : sur la page Lexique, le champ de recherche reste collé sous la barre du haut quand tu fais défiler la liste, pour lancer une autre recherche sans remonter.
+
+**Seconde partie : 📅 Dates.** Le lexique contient aussi **toutes les dates répertoriées** (les 21 frises thématiques et les frises du cours, sans doublon, dans l'ordre chronologique, rangées par décennie). Sur ordinateur, elles sont dans une colonne plus discrète à droite, visible dès l'arrivée ; sur téléphone, dans l'onglet **📅 Dates** à côté de **📖 Termes**. La même barre de recherche filtre les deux : une année (`1956`), une période (`1947-1950`), un mois (`mai 1968`), une décennie (`années 60`), un siècle (`XIXe`) ou un mot (`Suez`). Touche une date pour lire son article dans la fiche ; « Voir sur les frises → » ouvre la même recherche sur la page Frises. Sur téléphone, taper une date dans les termes fait apparaître le bouton **📅 Voir les dates →**. Les dates viennent de `frises-themes.json` et des fiches (fichier `dates.json` créé à la publication) : compléter une frise complète donc aussi le lexique.
 
 ## Changer un titre, le nombre de sous-chapitres d'un thème…
 
@@ -173,9 +175,11 @@ Les textes « Le contexte » et « Comment ça fonctionne » sont dans le dossie
 - `contexte` : pourquoi et quand la notion apparaît (1 ou 2 phrases) ;
 - `fonctionnement` : comment elle marche, ce qu'elle produit, ses limites (2 ou 3 phrases) ;
 - `titre` ne sert qu'à s'y retrouver ;
-- `long` (facultatif) : une version développée pour les fiches, `"long": { "contexte": "…", "fonctionnement": "…" }`. Pour faire plusieurs paragraphes, laisse une ligne vide (`\n\n`) ; `**gras**` et `*italique*` sont reconnus.
+- `long` (facultatif) : le **complément** affiché dans les fiches, `"long": { "contexte": "…", "fonctionnement": "…" }`. Pour faire plusieurs paragraphes, laisse une ligne vide (`\n\n`) ; `**gras**` et `*italique*` sont reconnus.
 
-**Dans les fiches**, chaque article se termine par un encadré beige **Contexte / Comment ça fonctionne** (ou « Ce qui se joue », « Le raisonnement »). Il reprend `long` s'il existe, sinon le texte court. Quand le texte est long, l'encadré est un **menu dépliant** « ▸ Contexte et explication · N min de lecture » : clique pour l'ouvrir. L'encadré disparaît en mode « Me tester » et s'imprime avec la fiche.
+**Dans les fiches : la montre à gousset 🕰.** Au bout du titre d'un article, une petite montre dorée signale un complément. Touche-la : ses aiguilles tournent à l'envers (on remonte le temps) et le complément se déplie juste sous le titre, en deux parties, **Contexte** puis **Comment ça fonctionne** (ou « Ce qui se joue », « Le raisonnement »). Touche-la encore pour le replier. La montre disparaît en mode « Me tester » ; à l'impression, seuls les compléments ouverts sont imprimés.
+
+Règle d'écriture : le complément **n'est que du complément**. Il ne redit rien de l'article, même en partie ; il apporte des faits, des causes, des débats ou des exemples absents des points clés. Seul `long` est affiché dans les fiches (les textes courts `contexte` / `fonctionnement` servent à la reprise après un quiz). À chaque publication, le programme compare chaque phrase de `long` à l'article et affiche **⚠ redite possible (fiche #article) : « … »** quand une phrase partage la moitié de ses mots avec l'article ou en reprend quatre mots d'affilée : reformule ou supprime la phrase.
 
 Pour corriger un texte : ouvre le fichier sur GitHub, clique sur le crayon, change le texte entre guillemets (garde les guillemets et la virgule de fin), puis « Commit changes ». Pour une nouvelle fiche, crée un fichier du même nom dans `explications` ; un article sans explication garde l'ancien texte automatique (repères + phrases du cours). Si une clé ne correspond à aucun article, la publication l'indique par un ⚠ sans rien casser.
 - **Mode 2 minutes** : la reprise apparaît sous le score quand les 2 minutes sont écoulées, avec toutes les cartes ratées pendant le chrono (une fois chacune). Elle explique aussi d'où vient chaque mauvaise réponse : réponse d'une autre carte, piège de citation, date ou chiffre décalés.
@@ -287,6 +291,10 @@ On peut glisser les cartes à la souris ou au doigt, ou cliquer sur une carte pu
 - un mot, seul ou avec une date : `Suez`, `1956 Hongrie`.
 
 Les résultats viennent des 21 frises et des frises du cours, sans doublon, dans l'ordre chronologique ; en dessous, **Périodes en cours** liste les phases qui couvrent la date (ex. « Guerre d'Algérie 1954-1962 » pour 1956). Touche une ligne pour ouvrir son article, puis **Voir la frise « … »** pour aller sur sa frise. Une adresse comme `frises.html?d=1956` lance directement la recherche.
+
+**Flèches** : chaque flèche va de sa case à la date exacte, à angle droit, sans jamais traverser une case, une année ni une étiquette (▲ / ▼). Une case de la 2ᵉ ligne garde un couloir libre dans la 1ʳᵉ ligne pour que sa flèche passe ; s'il n'y en a pas, la flèche fait un petit détour par l'espace entre les deux lignes. Les étiquettes des deux camps (▲ FRANCE, ▼ ALGÉRIE…) sont au bord extérieur de leur moitié.
+
+**Pendant les jeux** (« Placer les événements », « Placer les dates »), les années de l'axe et les dates des loupes sont cachées : seules les cases, les phases et les flèches restent, pour ne pas souffler la réponse.
 
 Les frises sont définies dans `frises-themes.json`, qu'on peut compléter. Pour chaque frise :
 - `phases` : début `a` et fin `b` en [année, mois, jour], `k` = type de phase, `l` = ligne 0 ou 1 si deux phases se chevauchent ;

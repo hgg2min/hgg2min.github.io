@@ -240,11 +240,30 @@ const withPrint = (h) => {
   if (!/name="viewport"/i.test(h)) h = h.replace(/<meta charset="utf-8">/i, '$&\n<meta name="viewport" content="width=device-width, initial-scale=1">');
   return h.replace('</head>', PRINT_CSS + '</head>').replace('</body>', PRINT_JS + '</body>');
 };
-// contexte et explication de chaque article, affichés sous l'article dans la fiche en ligne (version développée « long » si elle existe)
-const explFiche = (file) => {
-  let E = {}; try { E = JSON.parse(fs.readFileSync(path.join(ROOT, 'explications', file.replace(/\.html$/, '.json')), 'utf8')); } catch { return {}; }
+// complément de chaque article (montre à gousset dans la fiche en ligne) : seulement la version « long », rédigée pour compléter l'article sans le répéter
+const STOP = new Set('alors aussi autre autres avec avoir bien cela celle celles celui ceux cette ces dans depuis deux donc dont elle elles encore entre est etre fait faire font leur leurs lors mais meme moins tous tout toute toutes plus pour quand que qui sans selon sont sous suite tres une avant apres comme ainsi enfin elle ils son ses sur par pas peu ont'.split(' '));
+const words = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/<[^>]+>/g, ' ').match(/[a-z0-9]{4,}/g) || [];
+const explFiche = (f) => {
+  let E = {}; try { E = JSON.parse(fs.readFileSync(path.join(ROOT, 'explications', f.file.replace(/\.html$/, '.json')), 'utf8')); } catch { return {}; }
   const o = {};
-  for (const [id, e] of Object.entries(E)) { if (id.startsWith('_') || !e) continue; const L = e.long || {}; const c = L.contexte || e.contexte || '', x = L.fonctionnement || e.fonctionnement || ''; if (c || x) o[id] = { k: e.type || 'notion', c, f: x }; }
+  for (const [id, e] of Object.entries(E)) {
+    if (id.startsWith('_') || !e || !e.long) continue;
+    const c = e.long.contexte || '', x = e.long.fonctionnement || '';
+    if (!c && !x) continue;
+    o[id] = { k: e.type || 'notion', c, f: x };
+    // contrôle : une phrase du complément ne doit pas redire l'article (même partiellement)
+    const at = f.html.indexOf(`<div class="entry" id="${id}"`);
+    if (at < 0) { console.warn(`⚠ explications/${f.file.replace(/\.html$/, '.json')} : article ${id} introuvable`); continue; }
+    const body = f.html.slice(at, f.html.indexOf('<div class="divider">', at) >>> 0 || undefined);
+    const bw = new Set(words(decode(body))), bt = decode(body.replace(/<[^>]+>/g, ' ')).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ');
+    for (const ph of (c + ' ' + x).replace(/\*/g, '').split(/(?<=[.!?…])\s+/)) {
+      const w = words(ph).filter((y) => !STOP.has(y)); if (w.length < 5) continue;
+      const share = w.filter((y) => bw.has(y)).length / w.length;
+      const raw = ph.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(' ');
+      let seq = ''; for (let i = 0; i + 4 <= raw.length; i++) { const g = raw.slice(i, i + 4).join(' '); if (g.length > 14 && bt.includes(' ' + g + ' ')) { seq = g; break; } }
+      if (share >= 0.5 || seq) console.warn(`⚠ redite possible (${f.court || f.file} #${id}) : « ${ph.slice(0, 90)}… »${seq ? ` [« ${seq} »]` : ''} ${Math.round(share * 100)} % de mots communs`);
+    }
+  }
   return o;
 };
 const READ = `<style>\n${asset('lecture.css')}</style>\n<script>\n${asset('lecture.js')}</script>\n`;
@@ -254,7 +273,7 @@ const dock = (f) => `
   <a class="dl" href="../telechargements/${f.file}" download title="Télécharger la fiche en HTML (interactive, s'ouvre dans le navigateur)">⬇ HTML</a>
 </nav>
 <script>window.HGG_ESS = ${JSON.stringify({ file: f.file, ids: [...f.essIds].filter((id) => f.entries[id]), flash: [...new Set(f.ess.filter((g) => FLASH.includes(g.k)).flatMap((g) => g.items.map((it) => it.id)))].filter((id) => f.entries[id]) })};</script>
-<script>window.HGG_EXPL = ${JSON.stringify(explFiche(f.file)).replace(/</g, '\\u003c')};</script>
+<script>window.HGG_EXPL = ${JSON.stringify(explFiche(f)).replace(/</g, '\\u003c')};</script>
 ${READ}`;
 for (const f of fiches) {
   const h = withPrint(f.html);
@@ -621,6 +640,26 @@ fs.writeFileSync(path.join(OUT, 'reviser.html'), tpl('reviser.html', { TITRE: es
     }
     console.log(`✓ frises thématiques : ${nl}/${nt} cases reliées à un article du cours`);
   }
+  // dates.json : toutes les dates répertoriées (frises thématiques + frises du cours), sans doublon, dans l'ordre chronologique — partie « Dates » du lexique
+  {
+    const out = [], seen = new Set(), nrm = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const add = (o) => {
+      const ks = [o.y + '|' + (o.y2 || '') + '|' + nrm(o.t)];
+      if (o.h) ks.push(o.y + '|' + (o.m || '') + '|' + (o.y2 || '') + '|' + o.h);
+      if (ks.some((k) => seen.has(k))) return; ks.forEach((k) => seen.add(k)); out.push(o);
+    };
+    const ch = (file) => { const f = ordered.find((g) => g.file === file); return f ? `Ch. ${f.ch} · ${f.court}` : ''; };
+    for (const th of themes) {
+      for (const e of th.events) add({ y: e.y, m: e.m || 0, d: e.d || 0, t: e.t, x: e.x || '', h: e.u || '', s: th.t });
+      for (const p of th.phases) add({ y: p.a[0], m: p.a[1] || 0, y2: p.b[0], t: p.t, x: p.x || '', h: p.u || '', s: th.t });
+    }
+    for (const x of items) add({ y: x.y, m: x.m || 0, d: x.d || 0, ...(x.y2 ? { y2: x.y2 } : {}), t: x.t, x: '', h: x.a ? (x.af || x.f) + '#' + x.a : '', s: ch(x.f) });
+    const v = (o) => o.y + (o.m ? (o.m - 1) / 12 + ((o.d || 15) - 1) / 365 : 0.5);
+    out.sort((a, b) => v(a) - v(b) || (a.y2 || a.y) - (b.y2 || b.y));
+    for (const o of out) { for (const k of ['m', 'd', 'x', 'h']) if (!o[k]) delete o[k]; }
+    fs.writeFileSync(path.join(OUT, 'dates.json'), JSON.stringify(out));
+    console.log(`✓ dates.json : ${out.length} dates répertoriées (partie « Dates » du lexique)`);
+  }
   fs.writeFileSync(path.join(OUT, 'frises.html'), tpl('frises.html', {
     TITRE: esc(site.titre),
     DATA: JSON.stringify({ fiches: ordered.map((f) => ({ file: f.file, t: f.court, n: f.ch })), items, themes }).replace(/</g, '\\u003c'),
@@ -864,7 +903,7 @@ fs.writeFileSync(path.join(OUT, 'manifest.webmanifest'), JSON.stringify({
   icons: [{ src: 'assets/icone-192.png?v=' + ICON_V, sizes: '192x192', type: 'image/png' }, { src: 'assets/icone-512.png?v=' + ICON_V, sizes: '512x512', type: 'image/png' }, { src: 'assets/icone-512.png?v=' + ICON_V, sizes: '512x512', type: 'image/png', purpose: 'maskable' }, { src: 'assets/icone.svg', sizes: 'any', type: 'image/svg+xml' }],
 }, null, 2));
 {
-  const files = ['./', ...fs.readdirSync(OUT).filter((n) => n.endsWith('.html')), ...fs.readdirSync(path.join(OUT, 'cours')).map((n) => 'cours/' + n), `assets/site.css?v=${CSS_V}`, 'notions.json', 'assets/logo.svg', 'assets/logo-inverse.svg', 'assets/icone-192.png', 'assets/icone.svg', 'manifest.webmanifest'];
+  const files = ['./', ...fs.readdirSync(OUT).filter((n) => n.endsWith('.html')), ...fs.readdirSync(path.join(OUT, 'cours')).map((n) => 'cours/' + n), `assets/site.css?v=${CSS_V}`, 'notions.json', 'dates.json', 'assets/logo.svg', 'assets/logo-inverse.svg', 'assets/icone-192.png', 'assets/icone.svg', 'manifest.webmanifest'];
   const h = createHash('sha1');
   for (const f of files) { const fp = path.join(OUT, f.split('?')[0]); if (fs.existsSync(fp) && fs.statSync(fp).isFile()) h.update(fs.readFileSync(fp)); }
   fs.writeFileSync(path.join(OUT, 'sw.js'), asset('sw.js').replace('__V__', h.digest('hex').slice(0, 10)).replace('__FILES__', JSON.stringify(files)));

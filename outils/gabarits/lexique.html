@@ -46,6 +46,40 @@
 .it .o a:hover{border-color:var(--ink)}
 .it .o a span{font-weight:500;color:var(--sub);white-space:nowrap}
 .empty{padding:40px 0;color:var(--sub)}
+/* ---- seconde partie : toutes les dates (colonne discrète à droite sur ordinateur, onglet sur téléphone) ---- */
+.lxg{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:0 34px;align-items:start}
+.dcol{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--top-h,52px) + var(--qbar-h,64px) + 8px);max-height:calc(100vh - var(--top-h,52px) - var(--qbar-h,64px) - 20px);overflow:auto;overscroll-behavior:contain;margin-top:14px;padding:12px 12px 14px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);font-size:14px}
+.dcol h2{margin:0 0 2px;font:700 15px Inter,system-ui,sans-serif;display:flex;align-items:baseline;gap:8px}
+.dcol h2 small{font-weight:500;color:var(--sub);font-size:12.5px}
+.dcol .dsub{margin:0 0 8px;color:var(--sub);font-size:12.5px;line-height:1.4}
+.decs{display:flex;flex-wrap:wrap;gap:3px;margin:0 0 6px}
+.decs a{font:700 12px Inter,system-ui,sans-serif;text-decoration:none;color:var(--sub);padding:3px 6px;border-radius:5px}
+.decs a:hover{background:var(--card);color:var(--ink)}
+.dec{margin:12px 0 4px;font:800 11.5px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);scroll-margin-top:8px}
+.dli{display:grid;grid-template-columns:76px 1fr;gap:0 8px;padding:6px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);border-radius:6px}
+a.dli:hover{background:var(--card)}
+.dli b{font:800 12.5px/1.35 Inter,system-ui,sans-serif;color:#B3372C}
+.dli span{font:600 13.5px/1.35 Inter,system-ui,sans-serif}
+.dli small{grid-column:2;color:var(--sub);font-size:11.5px;line-height:1.3}
+.dli.per b{color:#8A6D1E}
+.dli em{grid-column:2;font-style:normal;color:var(--sub);font-size:12.5px;line-height:1.4;margin-top:2px}
+html[data-theme=dark] .dli b{color:#F0857A}html[data-theme=dark] .dli.per b{color:#E0BE5A}
+.dfr{display:inline-block;margin:4px 0 2px;font:700 12.5px Inter,system-ui,sans-serif;color:var(--ink)}
+.lxtabs{display:none}
+@media(max-width:999px){
+  .lxg{display:block}
+  .lxtabs{display:flex;gap:6px;margin:10px 0 0}
+  .lxtabs button{font:700 14px Inter,system-ui,sans-serif;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--sub);cursor:pointer}
+  .lxtabs button small{font-weight:500;opacity:.75;margin-left:4px}
+  .lxtabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .lxtabs button.sec:not([aria-selected=true]){border-style:dashed}
+  .dcol{position:static;max-height:none;overflow:visible;background:none;border:0;padding:0;margin-top:8px}
+  .dcol h2{display:none}
+  main.v-d .tools,main.v-d #list,main.v-d .count-m{display:none}
+  main:not(.v-d) .dcol{display:none}
+  .dli{grid-template-columns:84px 1fr;padding:9px 4px}
+  .dli span{font-size:15px}
+}
 .ggl{font-weight:700;color:var(--ink)}
 </style>
 </head>
@@ -65,17 +99,28 @@
 <div class="qbar" id="qbar"><div class="wrap">
   <label for="q" hidden>Chercher</label>
   <input id="q" type="search" placeholder="Chercher parmi les {{NBTERMES}} entrées…" autocomplete="off">
-  <a class="qdate" id="qdate" href="frises.html" hidden>📅 Voir cette date dans les frises →</a>
+  <button class="qdate" id="qdate" type="button" hidden>📅 Voir les dates →</button>
   <p class="count" id="count"></p>
 </div></div>
 
-<main class="wrap">
-  <div class="tools">
-    <div class="chips" id="cats"></div>
-    <div class="letters" id="letters"></div>
+<main class="wrap" id="lxm">
+  <div class="lxtabs" role="tablist" aria-label="Partie du lexique"><button type="button" role="tab" data-v="t" aria-selected="true">📖 Termes<small>{{NBTERMES}}</small></button><button type="button" role="tab" class="sec" data-v="d" aria-selected="false">📅 Dates<small id="dn"></small></button></div>
+  <div class="lxg">
+    <div>
+      <div class="tools">
+        <div class="chips" id="cats"></div>
+        <div class="letters" id="letters"></div>
+      </div>
+      <p class="count count-m" id="count-m"></p>
+      <div id="list"></div>
+    </div>
+    <aside class="dcol" id="dcol" aria-label="Toutes les dates">
+      <h2>📅 Dates <small id="dn2"></small></h2>
+      <p class="dsub" id="dsub">Toutes les dates des frises et des fiches, dans l'ordre. Tape une année, « mai 1968 », « années 60 » ou un mot.</p>
+      <div class="decs" id="decs"></div>
+      <div id="dlist"><p class="dsub">Chargement…</p></div>
+    </aside>
   </div>
-  <p class="count count-m" id="count-m"></p>
-  <div id="list"></div>
 </main>
 
 
@@ -166,11 +211,83 @@
       groups[L].map(card).join('') +
       '</div>').join('');
   }
-  // une date tapée (1956, mai 1968, années 60, XIXe siècle…) → raccourci vers la recherche par dates des frises
+  // ---------- seconde partie : toutes les dates répertoriées (dates.json), filtrées par la même barre de recherche ----------
+  const lxm = document.getElementById('lxm'), dlist = document.getElementById('dlist'), dsub = document.getElementById('dsub'), decs = document.getElementById('decs');
+  const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+  const MOS = ['janvier', 'fevrier', 'mars', 'avril', 'mai', 'juin', 'juillet', 'aout', 'septembre', 'octobre', 'novembre', 'decembre'];
+  const YR = '(1[5-9]\\d\\d|20[0-4]\\d)';
+  const dl = (o) => o.y2 ? `${o.y} – ${o.y2}` : o.m ? `${o.d ? o.d + ' ' : ''}${MOIS[o.m - 1]} ${o.y}` : String(o.y);
+  function parseD(raw) {
+    const q = ' ' + norm(raw).replace(/[–—]/g, '-').replace(/[^a-z0-9\- ]/g, ' ') + ' ';
+    let lo = 0, hi = 0, mo = 0, day = 0, m;
+    const ROM = { xvi: 16, xvii: 17, xviii: 18, xix: 19, xx: 20, xxi: 21 };
+    if ((m = q.match(/ (xvi|xvii|xviii|xix|xx|xxi|1[6-9]|2[01])\s?(?:e|eme|em) ?(?:siecle|s)? /))) { const c = ROM[m[1]] || +m[1]; lo = (c - 1) * 100 + 1; hi = c * 100; }
+    else if ((m = q.match(/ annees? (\d{1,3})0 /)) || (m = q.match(/ (1[5-9]\d)0s /))) { const d = m[1]; lo = d.length === 3 ? +d * 10 : d.length === 2 ? 1000 + +d * 10 : 1900 + +d * 10; hi = lo + 9; }
+    else if ((m = q.match(new RegExp(' (?:de |entre )?' + YR + ' ?(?:-|a|au|et|jusqu a) ?(' + YR.slice(1, -1) + '|\\d\\d) ')))) { lo = +m[1]; hi = m[2].length === 2 ? Math.floor(lo / 100) * 100 + +m[2] : +m[2]; if (hi < lo) [lo, hi] = [hi, lo]; }
+    else if ((m = q.match(new RegExp(' (?:(\\d{1,2})(?:er)? )?(?:(' + MOS.join('|') + ') )?' + YR + ' ')))) { lo = hi = +m[3]; mo = m[2] ? MOS.indexOf(m[2]) + 1 : 0; day = m[1] && mo ? +m[1] : 0; }
+    const words = q.replace(m ? m[0] : '', ' ').split(/\s+/).filter((w) => w.length >= 3 && !/^(les|des|une|dans|pour|avec|annee|annees|siecle|entre|date|dates)$/.test(w) && !/^\d+$/.test(w));
+    return { lo, hi, mo, day, words };
+  }
+  let DATES = null, view = 't';
+  const row = (o, full) => {
+    const inner = `<b>${esc(dl(o))}</b><span>${esc(o.t)}</span><small>${esc(o.s || '')}</small>` + (full && o.x ? `<em>${esc(o.x)}</em>` : '');
+    return o.h ? `<a class="dli${o.y2 ? ' per' : ''}" href="cours/${o.h.split('#').map(encodeURIComponent).join('#')}" title="${esc(o.x || 'Lire l\'article')}">${inner}</a>` : `<div class="dli${o.y2 ? ' per' : ''}">${inner}</div>`;
+  };
+  function renderDates() {
+    if (!DATES) return;
+    const raw = q.value.trim(), Q = parseD(raw);
+    const fr = raw ? `<a class="dfr" href="frises.html?d=${encodeURIComponent(raw)}">Voir sur les frises →</a>` : '';
+    if (!raw || (!Q.lo && !Q.words.length)) {
+      // tout, rangé par décennie
+      const by = {};
+      DATES.forEach((o) => { const k = Math.floor(o.y / 10) * 10; (by[k] = by[k] || []).push(o); });
+      const ks = Object.keys(by).map(Number).sort((a, b) => a - b);
+      decs.innerHTML = ks.map((k) => `<a href="#D-${k}">${k}</a>`).join('');
+      dsub.textContent = "Toutes les dates des frises et des fiches, dans l'ordre. Tape une année, « mai 1968 », « années 60 » ou un mot.";
+      dlist.innerHTML = ks.map((k) => `<h3 class="dec" id="D-${k}">Années ${k}</h3>` + by[k].map(row).join('')).join('');
+      return;
+    }
+    decs.innerHTML = '';
+    const txt = (o) => Q.words.every((w) => o.k.includes(w));
+    let ex = [], dur = [], note = '';
+    const pass = () => {
+      ex = []; dur = [];
+      for (const o of DATES) {
+        if (!txt(o)) continue;
+        if (!Q.lo) { ex.push(o); continue; }
+        const b = o.y2 || o.y;
+        if (Q.mo) { if (!o.y2 && o.y === Q.lo && o.m === Q.mo && (!Q.day || o.d === Q.day)) ex.push(o); else if (o.y2 && o.y <= Q.lo && b >= Q.lo) dur.push(o); continue; }
+        if (!o.y2 && o.y >= Q.lo && o.y <= Q.hi) ex.push(o);
+        else if (o.y2 && o.y <= Q.hi && b >= Q.lo) (o.y >= Q.lo && b <= Q.hi && Q.hi > Q.lo ? ex : dur).push(o);
+      }
+    };
+    pass();
+    if (Q.mo && !ex.length) { note = `Rien de daté en ${Q.day ? Q.day + ' ' : ''}${MOIS[Q.mo - 1]} ${Q.lo} : voici toute l'année. `; Q.mo = Q.day = 0; pass(); }
+    const lbl = !Q.lo ? '' : Q.lo === Q.hi ? String(Q.lo) : `${Q.lo} – ${Q.hi}`;
+    dsub.innerHTML = esc(note) + (ex.length ? `${ex.length} date${ex.length > 1 ? 's' : ''}` : 'Aucune date précise') + (lbl ? ' · ' + esc(lbl) : '') + (Q.words.length ? ` · « ${esc(Q.words.join(' '))} »` : '') + '<br>' + fr;
+    dlist.innerHTML = ex.map((o) => row(o, ex.length <= 12)).join('') + (dur.length ? `<h3 class="dec">Périodes en cours${lbl ? ' en ' + esc(lbl) : ''}</h3>` + dur.map(row).join('') : '');
+    return ex.length + dur.length;
+  }
+  const setView = (v) => {
+    view = v; lxm.classList.toggle('v-d', v === 'd');
+    document.querySelectorAll('.lxtabs [data-v]').forEach((b) => b.setAttribute('aria-selected', b.dataset.v === v));
+    dateBtn();
+  };
+  document.querySelector('.lxtabs').addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (b) { setView(b.dataset.v); toResults(); } });
+  fetch('dates.json').then((r) => r.json()).then((D) => {
+    DATES = D.map((o) => ({ ...o, k: norm(o.t + ' ' + (o.x || '') + ' ' + (o.s || '')) }));
+    document.getElementById('dn').textContent = DATES.length; document.getElementById('dn2').textContent = DATES.length + ' dates';
+    renderDates(); dateBtn();
+  }).catch(() => { dlist.innerHTML = '<p class="dsub">Dates indisponibles hors connexion.</p>'; });
+  // une date tapée (1956, mai 1968, années 60, XIXe siècle…) dans les termes, sur téléphone → bouton vers la partie Dates
   const qd = document.getElementById('qdate');
   const isDate = (v) => /(^|\D)(1[5-9]\d\d|20[0-4]\d)(\D|$)|\bann[ée]es?\s*\d0\b|\b(xvi|xvii|xviii|xix|xx|xxi|1[6-9]|2[01])\s?(e|ème|eme)\s*(siècle|s\.?)\b/i.test(v);
-  const dateLink = () => { const v = q.value.trim(); qd.hidden = !isDate(v); if (!qd.hidden) qd.href = 'frises.html?d=' + encodeURIComponent(v); };
-  q.addEventListener('input', () => { render(); toResults(); dateLink(); });
+  const wide = matchMedia('(min-width:1000px)');
+  function dateBtn() { qd.hidden = wide.matches || view === 'd' || !isDate(q.value.trim()); }
+  qd.addEventListener('click', () => { setView('d'); toResults(); });
+  wide.addEventListener && wide.addEventListener('change', dateBtn);
+  if (location.hash === '#dates' || (params && params.get('v') === 'dates')) setView('d');
+  q.addEventListener('input', () => { render(); renderDates(); toResults(); dateBtn(); });
   // Entrée sans aucun résultat (même approché) → recherche Google
   q.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter' || !window.HGG_FUZZY) return;
