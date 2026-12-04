@@ -168,6 +168,18 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
 .deck.errd{width:100%;min-height:0;margin-bottom:8px}
 .deck.errd p{margin:0;font-size:14px;opacity:.9}
 .decks{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.mix{margin-top:6px}
+.mixh{margin:-4px 0 10px;color:var(--sub);font-size:14.5px}
+.mixc{display:flex;flex-wrap:wrap;gap:6px}
+.mixc button{font:600 14px Inter,system-ui,sans-serif;padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:left;transition:background .15s,border-color .15s,transform .1s}
+.mixc button:hover{border-color:var(--ink)}
+.mixc button:active{transform:scale(.96)}
+.mixc button b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line);font-size:12px;margin-right:4px}
+.mixc button[aria-pressed=true]{background:#7A1F2B;border-color:#7A1F2B;color:#fff}
+.mixc button[aria-pressed=true] b{background:rgba(255,255,255,.25);box-shadow:none}
+.mixc .ord{display:inline-block;margin-left:7px;padding:1px 7px;border-radius:999px;background:#F2C94C;color:#1C1C1A;font:800 11.5px Inter,system-ui,sans-serif;font-style:normal;vertical-align:1px}
+.mixr{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.mixn{display:block;margin-top:6px;color:var(--sub);font-size:13px}
 .sec{margin:22px 0 12px;font:400 22px "Stardos Stencil","Source Serif 4",Georgia,serif;text-transform:uppercase;letter-spacing:.04em}
 @media(max-width:560px){.decks{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.deck.ch{padding:14px}.deck.ch .pl{display:none}.deck.ch h3{font-size:15px;padding-right:0}.deck .num{font-size:30px}.deck.hero{padding:22px}}
 </style>
@@ -251,10 +263,13 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
   }
   const fmt = (r) => r.m !== undefined && r.s !== 'review' ? (r.m < 1 ? '< 1 min' : Math.round(r.m) + ' min') : (r.ivl < 30 ? r.ivl + ' j' : r.ivl < 365 ? (r.ivl / 30).toFixed(1).replace('.0', '').replace('.', ',') + ' mois' : (r.ivl / 365).toFixed(1).replace('.', ',') + ' an');
 
-  // file d'attente du jour pour un paquet (null = toutes les fiches)
+  // paquet : null = toutes les fiches ; « fiche.html » = un chapitre ; « A.html|B.html » = plusieurs chapitres, dans l'ordre de priorité
+  const deckList = (d) => (d ? String(d).split('|').filter((f) => fiche[f]) : []);
+  const deckName = (d) => { const L = deckList(d); return !L.length ? 'Toutes les fiches' : L.length === 1 ? `${fiche[L[0]].n}. ${fiche[L[0]].t}` : `Chapitres ${L.map((f) => fiche[f].n).join(' → ')}`; };
+  // file d'attente du jour pour un paquet
   function queue(deck) {
-    const now = Date.now(), end = startOfToday() + DAY;
-    const cards = allCards().filter((c) => !deck || c.f === deck);
+    const now = Date.now(), end = startOfToday() + DAY, L = deckList(deck), rank = (c) => (L.length > 1 ? L.indexOf(c.f) : 0);
+    const cards = allCards().filter((c) => !L.length || L.includes(c.f));
     const learn = [], review = [], fresh = [];
     for (const c of cards) {
       const s = st(c.id);
@@ -262,11 +277,20 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
       else if (s.s === 'review') { if (s.due < end) review.push(c); }
       else if (s.due <= now + CONF.learnAhead * MIN) learn.push(c);
     }
-    learn.sort((a, b) => st(a.id).due - st(b.id).due);
+    learn.sort((a, b) => rank(a) - rank(b) || st(a.id).due - st(b.id).due);
+    review.sort((a, b) => rank(a) - rank(b)); fresh.sort((a, b) => rank(a) - rank(b));   // le 1er chapitre choisi d'abord (nouvelles cartes comprises)
     const left = Math.max(0, CONF.newPerDay - newDone());
-    return { learn, review, fresh: fresh.slice(0, left), now };
+    return { learn, review, fresh: fresh.slice(0, left), now, L };
   }
   function pick(q) {
+    // plusieurs chapitres : tout ce qui est à faire dans le 1er (cartes en cours, à revoir, nouvelles), puis le 2e…
+    if (q.L && q.L.length > 1) {
+      for (const f of q.L) {
+        const c = q.learn.find((x) => x.f === f && st(x.id).due <= q.now) || q.review.find((x) => x.f === f) || q.fresh.find((x) => x.f === f);
+        if (c) return c;
+      }
+      return q.learn[0] || null;
+    }
     const due = q.learn.filter((c) => st(c.id).due <= q.now);
     if (due.length) return due[0];
     if (q.review.length) return q.review[0];
@@ -299,12 +323,17 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
     let h = `<button class="deck hero" type="button" data-f="" style="--c:#7A1F2B"><svg class="big" viewBox="0 0 24 24"><path d="${ICO}"/></svg>` +
       `<small class="kk">Toutes les fiches · ${all.length} cartes</small><h2>${todo ? `${todo} carte${todo > 1 ? 's' : ''} à faire aujourd'hui` : 'Rien à faire aujourd\'hui'}</h2>${pills(q0)}${bar(all)}<span class="go">${todo ? 'Commencer' : 'Réviser quand même'} →</span></button>`;
     if (errAll) h += `<button class="deck errd" type="button" data-err style="--c:#B3372C"><svg class="big" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17v.1"/></svg><small class="kk">Mes erreurs</small><h3>${errs.length ? `${errs.length} à revoir aujourd'hui` : 'À jour'}</h3><p>${errAll} au total, venues du défi, des quiz, des flashcards et de Placer.</p></button>`;
+    // plusieurs chapitres dans l'ordre de priorité : l'ordre où on les touche = l'ordre de passage
+    const MIX = load('hgg-flash-mix', []).filter((f) => fiche[f]), qm = MIX.length ? queue(MIX.join('|')) : null, nm = qm ? qm.fresh.length + qm.learn.length + qm.review.length : 0;
+    h += `<section class="mix"><h2 class="sec">Plusieurs chapitres, dans ton ordre</h2><p class="mixh">Touche les chapitres dans l'ordre où tu veux les faire : toutes les cartes du 1er passent d'abord, puis celles du 2e, et ainsi de suite.</p>` +
+      `<div class="mixc" role="group" aria-label="Chapitres, par ordre de priorité">${DATA.fiches.map((f) => { const k = MIX.indexOf(f.file); return `<button type="button" data-mix="${f.file}" aria-pressed="${k >= 0}"><b>${f.n}</b> ${esc(f.t)}${k >= 0 ? `<i class="ord">${k ? k + 1 + 'e' : '1er'}</i>` : ''}</button>`; }).join('')}</div>` +
+      (MIX.length ? `<div class="mixr"><button class="btn primary" type="button" data-mixgo>Commencer : ch. ${MIX.map((f) => fiche[f].n).join(' puis ')} · ${nm ? `${nm} carte${nm > 1 ? 's' : ''} à faire` : 'rien à faire aujourd\'hui'}</button><button class="btn" type="button" data-mixclr>Effacer</button></div><small class="mixn">Pour changer l'ordre, retire un chapitre et touche-le à nouveau.</small>` : '') + '</section>';
     h += '<h2 class="sec">Par chapitre</h2><div class="decks">' + DATA.fiches.map((f, i) => {
       const list = all.filter((c) => c.f === f.file), q = queue(f.file), n = q.fresh.length + q.learn.length + q.review.length;
       return `<button class="deck ch" type="button" data-f="${f.file}" style="--c:${PAL[i % PAL.length]}"><span class="num">${f.n}</span><h3>${esc(f.t)}</h3>${pills(q)}${bar(list)}${n ? `<span class="bd">${n}</span>` : ''}</button>`;
     }).join('') + '</div><p class="note" data-bulb="Bon à savoir">20 nouvelles cartes par jour au maximum, comme dans Anki. Ajoute tes propres cartes avec la cible ◎ à côté du titre de chaque carte, dans les fiches.</p>';
     // paquet interrompu (page fermée, téléphone qui coupe l'onglet) : on le propose en haut
-    const R = window.HGG_RUN && HGG_RUN.get('flash', 864e5), rn = R && (R.err ? (window.HGG_ERR ? 'Mes erreurs' : '') : R.deck ? (fiche[R.deck] ? `${fiche[R.deck].n}. ${fiche[R.deck].t}` : '') : 'Toutes les fiches');
+    const R = window.HGG_RUN && HGG_RUN.get('flash', 864e5), rn = R && (R.err ? (window.HGG_ERR ? 'Mes erreurs' : '') : R.deck ? (deckList(R.deck).length ? deckName(R.deck) : '') : 'Toutes les fiches');
     pane.innerHTML = (rn ? HGG_RUN.bar(`Tu révisais « ${esc(rn)} »${R.n ? ` · ${R.n} carte${R.n > 1 ? 's' : ''} faite${R.n > 1 ? 's' : ''}` : ''}${SESS.size ? ` · ${SESS.size} à revoir` : ''}`) : '') + h;
     if (rn) HGG_RUN.hook(pane, () => { if (R.err) studyErr(); else { deck = R.deck || null; study(); } window.scrollTo(0, 0); }, () => { HGG_RUN.del('flash'); SESS.clear(); keepSess(); decks(); });
     else if (R && window.HGG_RUN) HGG_RUN.del('flash');
@@ -315,8 +344,8 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
     const q = queue(deck);
     card = (force && allCards().find((c) => c.id === force)) || pick(q);
     shown = false; mode = card ? '' : 'done';
-    const name = deck ? `${fiche[deck].n}. ${fiche[deck].t}` : 'Toutes les fiches';
-    window.HGG_SUB = { t: deck ? fiche[deck].t : 'Toutes les fiches', back: () => { card = null; flashStop(); decks(); } }; dispatchEvent(new Event('hgg-sub'));
+    const name = deckName(deck), DL = deckList(deck);
+    window.HGG_SUB = { t: DL.length === 1 ? fiche[DL[0]].t : name, back: () => { card = null; flashStop(); decks(); } }; dispatchEvent(new Event('hgg-sub'));
     if (window.HGG_EXO) HGG_EXO.on(() => { card = null; flashStop(); decks(); });
     if (card) flashRun(false); else if (window.HGG_RUN) HGG_RUN.del('flash');
     const head = `<div class="sbar"><button class="btn" type="button" data-back>← Paquets</button>${SESS.size ? `<button class="btn" type="button" data-rp>Faire le point · ${SESS.size}</button>` : ''}${undoBtn()}<div class="cnt"><span class="n">${q.fresh.length}</span><span class="l">${q.learn.length}</span><span class="r">${q.review.length}</span></div></div>`;
@@ -453,7 +482,10 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
     study();
   }
   pane.addEventListener('click', (e) => {
-    const d = e.target.closest('.deck');
+    const d = e.target.closest('.deck'), mx = e.target.closest('[data-mix]');
+    if (mx) { const M = load('hgg-flash-mix', []).filter((f) => fiche[f]), f = mx.dataset.mix, k = M.indexOf(f); if (k >= 0) M.splice(k, 1); else M.push(f); save('hgg-flash-mix', M); const y = window.scrollY; decks(); window.scrollTo(0, y); const b = pane.querySelector(`[data-mix="${f}"]`); if (b) b.focus({ preventScroll: true }); return; }
+    if (e.target.closest('[data-mixclr]')) { save('hgg-flash-mix', []); const y = window.scrollY; decks(); window.scrollTo(0, y); return; }
+    if (e.target.closest('[data-mixgo]')) { deck = load('hgg-flash-mix', []).filter((f) => fiche[f]).join('|') || null; if (window.HGG_GO) HGG_GO(); study(); window.scrollTo(0, 0); if (window.HGG_REVEAL) HGG_REVEAL(pane.querySelector('.flash')); return; }
     if (e.target.closest('[data-err]')) { if (window.HGG_GO) HGG_GO(); studyErr(); if (window.HGG_REVEAL) HGG_REVEAL(pane.querySelector('.flash')); return; }
     if (e.target.closest('[data-e]')) { errAnswer(e.target.closest('[data-e]').dataset.e === 'ok'); return; }
     if (d) { deck = d.dataset.f || null; if (window.HGG_GO) HGG_GO(); study(); if (window.HGG_REVEAL) HGG_REVEAL(pane.querySelector('.flash')); return; }
