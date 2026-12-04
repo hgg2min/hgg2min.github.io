@@ -471,6 +471,14 @@ fs.writeFileSync(path.join(OUT, 'revision.html'), tpl('revision.html', {
     const pOf = {}, sOf = {}; f.plan.forEach((p, pi) => p.subs.forEach((x) => x.ids.forEach((id) => { if (!(id in pOf)) { pOf[id] = pi; sOf[id] = x.t.replace(/\s+/g, ' ').trim(); } })));
     const arts = {}; let o = 0;
     for (const id of Object.keys(bodies)) if (f.entries[id]) arts[id] = { t: f.entries[id].titre, p: pOf[id] ?? -1, s: sOf[id] || '', o: o++, b: bul(id).slice(0, 8) };
+    // explications/<fiche>.json : contexte et fonctionnement de chaque notion, rédigés pour la reprise
+    let expl = {};
+    try { expl = JSON.parse(fs.readFileSync(path.join(ROOT, 'explications', f.file.replace(/\.html$/, '.json')), 'utf8')); } catch (e) { if (e.code !== 'ENOENT') console.warn(`⚠ explications/${f.file.replace(/\.html$/, '.json')} illisible : ${e.message}`); }
+    for (const [id, e] of Object.entries(expl)) {
+      if (id.startsWith('_')) continue;
+      if (!arts[id]) { console.warn(`⚠ explications : article ${id} introuvable dans ${f.file}`); continue; }
+      arts[id].x = { k: e.type || 'notion', c: e.contexte || '', f: e.fonctionnement || '' };
+    }
     NOTIONS[f.file] = { n: f.ch, t: f.court, parts: f.plan.map((p) => ({ r: (p.t.match(/^([IVX]+)\./) || [])[1] || '', t: p.t.replace(/^[IVX]+\.\s*/, ''), c: p.c || '' })), arts };
     const parts = f.plan.map((p) => {
       const ids = [...new Set(p.subs.flatMap((x) => x.ids))].filter((id) => f.entries[id] && bodies[id]);

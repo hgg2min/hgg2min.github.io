@@ -23,15 +23,15 @@
   // couleurs des fiches (clair / sombre) : dates, acteurs, lieux, chiffres, notions
   const CSS = `
 .rp,.rpc{--rp-d:light-dark(#B3372C,#F0857A);--rp-p:light-dark(#1E7A4C,#5CC58F);--rp-l:light-dark(#C23B82,#E683BA);--rp-c:light-dark(#9C7A1E,#E0BE5A);--rp-t:light-dark(#A9E4DC,#1E4E4A);--rp-ok:light-dark(#1E7A4C,#5CC58F);--rp-ko:light-dark(#B3372C,#F0857A);--rp-hl:light-dark(#FFF1B8,#4A3F12)}
-.rp{text-align:left;margin-top:26px;border-top:1px solid var(--line);padding-top:22px;font:16px/1.65 Inter,system-ui,sans-serif;color:var(--ink)}
+.rp{text-align:left;margin-top:26px;border-top:1px solid var(--line);padding-top:22px;font:17px/1.65 Inter,system-ui,sans-serif;color:var(--ink)}
 .rp h2.rp-h{font:700 clamp(24px,3vw,30px)/1.15 'Source Serif 4',Georgia,serif;margin:0 0 8px}
 .rp .rp-lead{color:var(--sub);margin:0 0 16px;max-width:760px}
 .rp .rp-ch{margin:28px 0 10px;display:flex;align-items:center;gap:10px;font:700 20px/1.2 'Source Serif 4',Georgia,serif}
 .rp .rp-ch .n{flex:none;display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:9px;background:var(--ink);color:var(--bg);font:800 15px/1 Inter,sans-serif}
 .rp .rp-card{border:1px solid var(--line);border-left:6px solid var(--pc,var(--line));border-radius:14px;background:var(--card);padding:16px 18px;margin:12px 0}
-.rp .rp-path,.rpc .rp-path{display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center;font:700 12px/1.4 Inter,sans-serif;color:var(--sub);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
-.rp .rp-path b,.rpc .rp-path b{color:#fff;background:var(--pc,#555);padding:2px 7px;border-radius:5px;letter-spacing:.02em}
-.rp .rp-path i,.rpc .rp-path i{font-style:normal;opacity:.6}
+.rp .rp-path,.rpc .rp-path{display:block;font:700 12px/1.7 Inter,sans-serif;color:var(--sub);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+.rp .rp-path b,.rpc .rp-path b{display:inline-block;line-height:1.4;margin-right:3px;color:#fff;background:var(--pc,#555);padding:2px 7px;border-radius:5px;letter-spacing:.02em}
+.rp .rp-path i,.rpc .rp-path i{font-style:normal;opacity:.6;margin:0 5px}
 .rp .rp-title{margin:0 0 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;font:700 19px/1.3 'Source Serif 4',Georgia,serif}
 .rp .rp-term{font-weight:700;border-radius:6px;padding:1px 9px;background:var(--rp-t)}
 .rp .rp-title .when{font:600 14px/1.3 Inter,sans-serif;color:var(--sub)}
@@ -49,6 +49,15 @@
 .rp-reps{display:flex;flex-wrap:wrap;gap:6px 14px;margin:2px 0 8px;font-size:14px}
 .rp-reps > span{display:inline}
 .rp-reps em{font:700 11px/1 Inter,sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:.05em;color:var(--sub);margin-right:6px}
+.rp .rp-short{margin:10px 0 0;padding:10px 13px;border-radius:9px;background:color-mix(in srgb,var(--rp-ko) 8%,var(--card));border-left:4px solid var(--rp-ko);font-size:16.5px;line-height:1.55}
+.rp .rp-short b:first-child{display:block;font:800 12px/1.3 Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--rp-ko);margin-bottom:3px}
+details.rp-more,details.fbc{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
+details.rp-more > summary,details.fbc > summary{cursor:pointer;list-style:none;padding:12px 16px;font:700 15px/1.35 Inter,system-ui,sans-serif;color:var(--ink);display:flex;align-items:center;gap:10px}
+details.rp-more > summary::-webkit-details-marker,details.fbc > summary::-webkit-details-marker{display:none}
+details.rp-more > summary::before,details.fbc > summary::before{content:'▸';display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--card);border:1px solid var(--line);font-size:13px;transition:transform .15s}
+details.rp-more[open] > summary::before,details.fbc[open] > summary::before{transform:rotate(90deg)}
+details.rp-more > .rp-in,details.fbc > .rpc,details.fbc > .lk{padding:0 16px 14px}
+details.fbc > .lk{display:block}
 .rp .rp-why{margin-top:12px;padding:10px 13px;border-radius:10px;border:1px solid color-mix(in srgb,var(--rp-ko) 35%,transparent);background:color-mix(in srgb,var(--rp-ko) 6%,transparent)}
 .rp .rp-why h4{margin-top:0;color:var(--rp-ko)}
 .rp .rp-why p{margin:0 0 4px}
@@ -70,7 +79,8 @@
 .rp .rp-leg{display:flex;flex-wrap:wrap;gap:10px 14px;margin:14px 0 0;font-size:13px;color:var(--sub)}
 .rp .rp-wait{color:var(--sub)}
 .rp .d,.rpc .d{font-weight:700;color:var(--rp-d)}.rp .p,.rpc .p{font-weight:600;color:var(--rp-p)}.rp .l,.rpc .l{font-weight:600;color:var(--rp-l)}.rp .c,.rpc .c{font-weight:700;color:var(--rp-c)}.rp .t,.rpc .t{font-weight:700;border-radius:4px;padding:0 5px;background:var(--rp-t)}
-.rpc{font-size:15px;line-height:1.6}
+.rpc{font-size:16px;line-height:1.65}
+.rpc .rp-txt{margin:0 0 4px}
 @media (max-width:620px){.rp .rp-vs{grid-template-columns:1fr}.rp .rp-card{padding:13px 14px}}`;
   function style() {
     if (document.getElementById('rp-css')) return;
@@ -200,49 +210,78 @@
     const w = whenOf(x.A), av = (avoid || []).map(norm);
     return `<div class="rpc" style="--pc:${esc((x.P && x.P.c) || '#555')}">${path(x, true, av)}${reps(x.A, av, near(w, av) ? '' : w)}</div>`;
   }
-  // ---------- remise en contexte courte (après chaque réponse du quiz) ----------
+  // ---------- explication complète d'une notion (dans le texte repliable) ----------
+  // contexte rédigé + fonctionnement (explications/*.json), puis ce que dit le cours
+  const LAB = { notion: 'Comment ça fonctionne', evenement: 'Ce qui se joue', auteur: 'Le raisonnement' };
+  const prose = (s) => esc(s).replace(/\b(1[5-9]\d\d|20\d\d)\b/g, '<span class="d">$1</span>');
+  function explain(x, want, skip) {
+    const { A } = x, X = A.x, w = whenOf(A);
+    let h = `<h4>Le contexte</h4>${reps(A, [], w)}`;
+    if (X && (X.c || X.f)) {
+      h += `<p class="rp-txt">${now(x)}${X.c ? prose(X.c) : ''}</p>`;
+      if (X.f) h += `<h4>${LAB[X.k] || LAB.notion}</h4><p class="rp-txt">${prose(X.f)}</p>`;
+      const l = lesson(A, want, 3, skip);
+      if (l) h += `<h4>Dans le cours</h4><p class="rp-txt">${l}</p>`;
+    } else h += `<p class="rp-txt">${now(x)}${lesson(A, want, 4, skip)}</p>`;
+    return h;
+  }
+  // titre du texte repliable, selon le type de notion
+  const more = (A) => `Comprendre : le contexte et ${A && A.x && A.x.k === 'evenement' ? 'ce qui se joue' : A && A.x && A.x.k === 'auteur' ? 'le raisonnement' : 'le fonctionnement'}`;
+  const label = (f, a) => { const x = art(f, a); return more(x && x.A); };
+  // ---------- après chaque réponse du quiz : le texte repliable ----------
   function context(f, a, want, skip) {
     const x = DATA && art(f, a);
     if (!x) return '';
-    return `<div class="rpc" style="--pc:${esc((x.P && x.P.c) || '#555')}">${path(x, true)}${reps(x.A, [], whenOf(x.A))}<p class="rp-txt">${now(x)}${lesson(x.A, want, 3, skip)}</p>${go(f, a, x.A.t)}</div>`;
+    return `<div class="rpc" style="--pc:${esc((x.P && x.P.c) || '#555')}">${path(x, true)}${explain(x, want, skip)}${go(f, a, x.A.t)}</div>`;
   }
 
-  // ---------- d'où vient l'erreur : la réponse choisie, replacée dans son propre contexte ----------
-  function whyHtml(it, x) {
-    const e = it.ex || {}, A = x && x.A;
-    let h = '';
+  // ---------- pourquoi c'est faux, en une ou deux phrases ----------
+  // « Qu'est-ce que la dénazification ? » → « la dénazification » ; '' si la question n'a pas cette forme
+  const nOf = (q) => {
+    const d = String(q || '').match(/^Définition (de la |du |des |de l['’]|d['’]une? |d['’])(.+?)\s*(?:\([^)]*\))?\s*$/i);
+    if (d) return ({ 'de la ': 'la ', 'du ': 'le ', 'des ': 'les ' }[d[1].toLowerCase()] || (/une? $/i.test(d[1]) ? d[1].slice(2) : "l'")) + d[2];
+    const n = notion(q, ''); return /^(?:le|la|les|l['’]|un|une|des|du)\b/i.test(n) ? n : '';
+  };
+  function short(it) {
+    const e = it.ex || {}, n = Math.abs(e.d || 0);
     if (it.vf) {
       const v = it.vf;
-      if (v.fake) {
-        h = `<p>Tu as dit « ${esc(v.said)} », mais la phrase était fausse : le cours dit <b>${esc(v.real)}</b>, et non ${esc(v.fake)}.</p>`;
-        const y = year(v.fake), o = y && year(v.real) ? yearOf(y, it.f, it.a) : null;
-        if (o) h += `<p><span class="d">${y}</span>, c'est plutôt l'année de « ${esc(o.t)} » (chapitre ${esc(o.n)}).</p>`;
-      } else h = `<p>Tu as dit « ${esc(v.said)} », mais la phrase était juste, telle quelle : ${bullet(v.li)}</p>`;
-    } else if (it.pick && (e.k === 'def' || e.k === 'flr') && e.f) {
-      const y2 = art(e.f, e.a), cn = notion(e.q, y2 ? y2.A.t : ''), w2 = y2 ? enDate(whenOf(y2.A)) : '';
-      const same = e.f === it.f, closeOne = (it.fam && e.fam === it.fam) || same;
-      const sameArt = same && e.a === it.a;
-      const where = sameArt ? 'dans le même article du cours' : y2 ? (same ? `dans ce même chapitre${y2.P && x && x.P !== y2.P ? `, partie « ${esc(y2.P.t)} »` : ''}` : `au chapitre ${esc(y2.C.n)} (${esc(y2.C.t)})`) : '';
-      h = `<p>Tu as choisi ${e.k === 'def' ? `la définition ${esc(de(cn))}` : `la réponse à une autre question (« ${esc(e.q)} »)`}${where ? (e.k === 'def' ? `, une notion qu'on voit ${where}` : `, vue ${where}`) : ''}${w2 && !sameArt ? `, ${esc(w2)}` : ''}.</p>`;
-      const pk = toks(it.pick), sit = y2 && (y2.A.b || []).find((li) => { const t = toks(plain(li)); let n = 0; for (const w of t) if (pk.has(w)) n++; return t.size && n / t.size < 0.4; });
-      if (sit && !sameArt) h += `<p>Pour la situer : ${sent(sit)}</p>`;
-      if (closeOne && e.k === 'def') h += `<div class="rp-vs"><div class="ok"><h5>✓ ${esc(notion(it.q, it.at))}</h5><small>${x ? esc(clean(x.A.t)) : ''}${x && whenOf(x.A) ? ` · ${esc(whenOf(x.A))}` : ''}</small><p>${esc(it.ans)}</p></div><div class="ko"><h5>✗ ${esc(cn)}</h5><small>${y2 ? esc(clean(y2.A.t)) : ''}${y2 && whenOf(y2.A) ? ` · ${esc(whenOf(y2.A))}` : ''}</small><p>${esc(it.pick)}</p></div></div>`;
-      else if (!closeOne) h += `<p>Elle n'a rien à voir avec la question : repars du contexte ci-dessus.</p>`;
-    } else if (it.pick && e.k === 'year') {
-      const o = yearOf(e.y, it.f, it.a), n = Math.abs(e.d);
-      h = `<p>Tu as répondu « ${esc(it.pick)} » : ${plural(n, 'an')} trop ${e.d < 0 ? 'tôt' : 'tard'}.</p>` + (o ? `<p><span class="d">${e.y}</span>, c'est plutôt l'année de « ${esc(o.t)} » (chapitre ${esc(o.n)}).</p>` : '');
-    } else if (it.pick && e.k === 'num') {
-      h = `<p>Tu as répondu « ${esc(it.pick)} » : c'est trop ${e.up ? 'élevé' : 'bas'}. Retiens l'ordre de grandeur avec son contexte : <span class="c">${esc(it.ans)}</span>.</p>`;
-    } else if (it.pick && e.k === 'day') {
-      h = `<p>Tu as répondu « ${esc(it.pick)} » : la bonne année, mais ${plural(Math.abs(e.d), 'jour')} trop ${e.d < 0 ? 'tôt' : 'tard'}. Retiens la date exacte : <span class="d">${esc(it.ans)}</span>.</p>`;
-    } else if (it.pick && e.k === 'cit') {
-      h = `<p>Tu as choisi une version déformée de la citation : quelques mots changent. Retiens la formule exacte, avec son auteur et son moment.</p>`;
-    } else if (it.pick && e.k === 'aut') {
-      h = `<p>Tu as choisi <b>${esc(it.pick)}</b>, un auteur de la même époque, mais ce n'est pas lui. Rattache la phrase à son contexte pour retrouver le bon auteur.</p>`;
-    } else if (it.pick) {
-      h = `<p>Tu as répondu « ${esc(it.pick)} », qui ne correspond pas à ce moment du cours.</p>`;
+      if (!v.fake) return `La phrase était juste, telle quelle : il fallait répondre « Vrai ».`;
+      const y = year(v.fake), o = y && year(v.real) ? yearOf(y, it.f, it.a) : null;
+      return `La phrase était fausse : le cours dit <b>${esc(v.real)}</b>, et non ${esc(v.fake)}${o ? ` (<span class="d">${y}</span>, c'est plutôt « ${esc(o.t)} »)` : ''}.`;
     }
-    return h ? `<div class="rp-why"><h4>D'où vient ton erreur</h4>${h}</div>` : '';
+    if (!it.pick) {
+      const x = art(it.f, it.a), b = x && lesson(x.A, [it.ans, it.q].join(' '), 1);
+      return b || '';
+    }
+    if ((e.k === 'def' || e.k === 'flr') && e.f) {
+      const y2 = art(e.f, e.a), cn = notion(e.q, y2 ? y2.A.t : ''), here = nOf(it.q);
+      const where = e.f === it.f ? (e.a === it.a ? 'même article' : 'même chapitre') : y2 ? `chapitre ${esc(y2.C.n)}, ${esc(y2.C.t)}` : '';
+      if (e.k === 'def') return `Tu as pris la définition ${esc(de(cn))}${where ? ` (${where})` : ''} ${here ? `pour celle ${esc(de(here))}` : 'à la place de la bonne'}.`;
+      return `Tu as donné la réponse d'une autre question : « ${esc(e.q)} »${where ? ` (${where})` : ''}.`;
+    }
+    if (e.k === 'year') { const o = !String(it.ans).includes(e.y) && yearOf(e.y, it.f, it.a); return `Mauvaise date : ${plural(n, 'an')} trop ${e.d < 0 ? 'tôt' : 'tard'}${o ? `. <span class="d">${e.y}</span>, c'est plutôt « ${esc(o.t)} » (chapitre ${esc(o.n)})` : ''}.`; }
+    if (e.k === 'day') return `Bonne année, mais ${plural(n, 'jour')} trop ${e.d < 0 ? 'tôt' : 'tard'}.`;
+    if (e.k === 'num') return `Ordre de grandeur trop ${e.up ? 'élevé' : 'bas'}.`;
+    if (e.k === 'cit') return `Citation déformée : quelques mots ont été changés.`;
+    if (e.k === 'aut') return `Mauvais auteur : ${esc(it.pick)} est de la même époque, mais la phrase n'est pas de lui.`;
+    return `Ta réponse ne correspond pas à cette notion : relis son contexte ci-dessous.`;
+  }
+  // ---------- la notion confondue, en détail (dans le texte repliable) ----------
+  function confusion(it, x) {
+    const e = it.ex || {};
+    if (it.vf && !it.vf.fake) return `<h4>La phrase du cours</h4><p class="rp-txt">${sent(it.vf.li)}</p>`;
+    if (!(it.pick && e.k === 'def' && e.f) && !(it.pick && e.k === 'flr' && e.f)) return '';
+    const y2 = art(e.f, e.a), cn = notion(e.q, y2 ? y2.A.t : ''), sameArt = e.f === it.f && e.a === it.a;
+    let h = `<h4>${e.k === 'def' ? `L'autre notion : ${esc(cn)}` : 'La question dont tu as donné la réponse'}</h4>`;
+    if (y2 && !sameArt) {
+      const pk = toks(it.pick), sit = (y2.A.b || []).find((li) => { const t = toks(plain(li)); let k = 0; for (const w of t) if (pk.has(w)) k++; return t.size && k / t.size < 0.4; });
+      const w2 = enDate(whenOf(y2.A));
+      h += `<p class="rp-txt">On la voit ${e.f === it.f ? 'dans ce même chapitre' : `au chapitre ${esc(y2.C.n)} (${esc(y2.C.t)})`}${y2.P ? `, partie « ${esc(y2.P.t)} »` : ''}${w2 ? `, ${esc(w2)}` : ''}.${y2.A.x && y2.A.x.c ? ' ' + prose(y2.A.x.c) : sit ? ' ' + sent(sit) : ''}</p>`;
+    }
+    if (e.k === 'def') h += `<div class="rp-vs"><div class="ok"><h5>✓ ${esc(nOf(it.q) || clean(x ? x.A.t : it.at))}</h5><small>${x ? esc(clean(x.A.t)) : ''}${x && whenOf(x.A) ? ` · ${esc(whenOf(x.A))}` : ''}</small><p>${esc(it.ans)}</p></div><div class="ko"><h5>✗ ${esc(cn)}</h5><small>${y2 ? esc(clean(y2.A.t)) : ''}${y2 && whenOf(y2.A) ? ` · ${esc(whenOf(y2.A))}` : ''}</small><p>${esc(it.pick)}</p></div></div>`;
+    else h += `<p class="rp-txt">« ${esc(e.q)} » : ${esc(it.pick)}</p>`;
+    return h;
   }
   function qaHtml(it, src) {
     let h = `<div class="rp-qa"><p class="rp-q"><span class="ty">${esc(it.label || 'Question')}</span>${esc(it.q)}</p>`;
@@ -251,18 +290,18 @@
       if (it.pick && src !== 'flash') h += `<p class="rp-ko">✗ Ta réponse : <s>${esc(it.pick)}</s></p>`;
       h += `<p class="rp-ok">✓ ${esc(it.ans)}</p>`;
     }
-    return h + '</div>';
+    const s = short(it);
+    return h + (s ? `<p class="rp-short"><b>${it.pick || it.vf ? 'Pourquoi c\'est faux' : 'Pour t\'en souvenir'}</b>${s}</p>` : '') + '</div>';
   }
   function card(g, src) {
     const x = g.x, it = g.items[0];
-    if (!x) return `<div class="rp-card">${g.items.map((i) => qaHtml(i, src) + whyHtml(i, null)).join('')}${it.f && it.a ? go(it.f, it.a, it.at) : ''}</div>`;
-    const { A, P } = x, w = whenOf(A), want = g.items.map((i) => [i.ans, i.q, i.vf ? plain(i.vf.li) : ''].join(' ')).join(' ');
+    if (!x) return `<div class="rp-card">${g.items.map((i) => qaHtml(i, src)).join('')}${it.f && it.a ? go(it.f, it.a, it.at) : ''}</div>`;
+    const { A, P } = x, want = g.items.map((i) => [i.ans, i.q, i.vf ? plain(i.vf.li) : ''].join(' ')).join(' ');
     let h = `<div class="rp-card" style="--pc:${esc((P && P.c) || '#555')}">${path(x, false)}` +
       `<h3 class="rp-title"><span class="rp-term">${esc(clean(A.t))}</span>${A.t !== clean(A.t) ? `<span class="when">${esc((String(A.t).match(/\(([^)]*)\)/) || [])[1] || '')}</span>` : ''}</h3>`;
     h += g.items.map((i) => qaHtml(i, src)).join('');
-    h += `<h4>Remise en contexte</h4>${reps(A, [], w)}<p class="rp-txt">${now(x)}${lesson(A, want, 3)}</p>`;
-    h += g.items.map((i) => whyHtml(i, x)).join('');
-    return h + go(it.f, it.a) + '</div>';
+    h += `<details class="rp-more"><summary>${more(A)}</summary><div class="rp-in">${explain(x, want)}${g.items.map((i) => confusion(i, x)).join('')}${go(it.f, it.a)}</div></details>`;
+    return h + '</div>';
   }
 
   async function render(el, items, opt) {
@@ -282,7 +321,7 @@
     const chs = [...new Set(G.map((g) => g.f))].sort((a, b) => ((DATA[a] && DATA[a].n) || 99) - ((DATA[b] && DATA[b].n) || 99));
     const nE = items.length;
     let h = `<div class="rp"><h2 class="rp-h">Reprise : ${nE > 1 ? `tes ${nE} erreurs` : 'ton erreur'} remise${nE > 1 ? 's' : ''} en contexte</h2>` +
-      `<p class="rp-lead">Pour chaque ${opt.src === 'flash' ? 'carte à revoir' : 'erreur'} : où on en est dans le cours, le moment et les acteurs, ce que dit le cours, puis d'où vient ta confusion. ${opt.tail || (opt.src === 'flash' ? 'Ces cartes reviendront demain : tu les reconnaîtras.' : 'Refais ensuite tes erreurs : les mêmes pièges reviendront.')}</p>`;
+      `<p class="rp-lead">Pour chaque ${opt.src === 'flash' ? 'carte à revoir' : 'erreur'} : ${opt.src === 'flash' ? 'l\'essentiel à retenir' : 'pourquoi c\'est faux, en une phrase'}, puis un texte à déplier pour comprendre la notion (contexte, fonctionnement, ce que dit le cours). ${opt.tail || (opt.src === 'flash' ? 'Ces cartes reviendront demain : tu les reconnaîtras.' : 'Refais ensuite tes erreurs : les mêmes pièges reviendront.')}</p>`;
     // tes erreurs dans le temps (si elles sont datées)
     const dated = G.filter((g) => g.x && !life(g.x.A)).map((g) => ({ g, y: year(whenOf(g.x.A)) })).filter((d) => d.y).sort((a, b) => a.y - b.y);
     if (dated.length >= 3) h += `<h4 style="margin:0 0 6px;font:800 12px/1.3 Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--sub)">Dans le temps</h4><div class="rp-frise">${dated.map((d) => `<span><span class="d">${d.y}</span> ${esc(clean(d.g.x.A.t))}</span>`).join('<i>→</i>')}</div>`;
@@ -296,5 +335,5 @@
       `<div class="rp-leg">Code couleur des fiches : <span class="d">dates</span><span class="p">acteurs</span><span class="l">lieux</span><span class="c">chiffres</span><span class="t">notions</span></div></div></div>`;
     el.innerHTML = h;
   }
-  window.HGG_REPRISE = { render, data, hint, context, yearOf, notion, de, style, ready: () => !!DATA };
+  window.HGG_REPRISE = { render, data, hint, context, short, label, yearOf, notion, de, style, ready: () => !!DATA };
 })();
