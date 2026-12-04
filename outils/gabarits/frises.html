@@ -252,6 +252,51 @@ html.hgg-zoom.hgg-zt .tray{position:fixed;left:0;right:0;bottom:0;z-index:1001;m
 .hint{font-size:12.5px;color:var(--sub);margin:6px 0 0}
 @media(max-width:860px){.maker{grid-template-columns:minmax(0,1fr)}}
 @media print{.lhead,.row,.tabs,.panel,.zb,.hint,.tray,.th-act{display:none!important}.ft{overflow:visible;border:0}.tl{border:0;break-inside:avoid}@page{size:A4 landscape;margin:10mm}}
+
+/* ---- article d'une case (touchée sur la frise ou trouvée par date) ---- */
+.artp{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px}
+.artp[hidden]{display:none}
+.artp-bg{position:absolute;inset:0;background:rgba(20,18,14,.45);animation:apIn .15s ease-out}
+.artp-box{position:relative;width:min(640px,100%);max-height:min(86vh,860px);overflow:auto;background:var(--card);color:var(--ink);border-radius:18px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.3);padding:22px 22px 18px;animation:apUp .2s ease-out;overscroll-behavior:contain}
+@keyframes apIn{from{opacity:0}}@keyframes apUp{from{opacity:0;transform:translateY(14px)}}
+.artp-x{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--sub);font:600 20px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.artp-x:hover{color:var(--ink);border-color:var(--ink)}
+.artp-d{margin:0 44px 4px 0;font:800 13px Inter,system-ui,sans-serif;color:#B3372C;letter-spacing:.02em}
+.artp h2{margin:0 44px 10px 0;font:700 clamp(20px,3.4vw,25px)/1.25 "Source Serif 4",Georgia,serif}
+.artp-ev{margin:0 0 14px;font-size:16px;line-height:1.6}
+.artp-c{border-top:1px solid var(--line);padding-top:12px}
+.artp-lb{margin:0 0 4px;font:700 11.5px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--sub)}
+.artp h3{margin:0 0 6px;font:700 17px/1.3 Inter,system-ui,sans-serif}
+.artp ul{margin:0 0 10px;padding-left:20px;font-size:15px;line-height:1.55}
+.artp li{margin:2px 0}
+.artp .m-d{color:#B3372C;font-weight:600}.artp .m-p{color:#1E7A4C;font-weight:600}.artp .m-l{color:#C23B82;font-weight:600}.artp .m-c{color:#9C7A1E;font-weight:600}.artp .m-t{font-weight:700}
+.artp details{margin:4px 0 12px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
+.artp summary{padding:9px 12px;font:700 14px Inter,system-ui,sans-serif;cursor:pointer}
+.artp details>div{padding:0 14px 10px;font-size:15px;line-height:1.6}
+.artp h5{margin:8px 0 2px;font:800 11px Inter,system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8A6D1E}
+.artp details p{margin:0 0 6px}
+.artp-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.artp-load{color:var(--sub);font-size:14px}
+html[data-theme=dark] .artp .m-d{color:#F0857A}html[data-theme=dark] .artp .m-p{color:#5CC58F}html[data-theme=dark] .artp .m-l{color:#E683BA}html[data-theme=dark] .artp .m-c{color:#E0BE5A}html[data-theme=dark] .artp-d{color:#F0857A}html[data-theme=dark] .artp h5{color:#E0BE5A}
+@media(max-width:560px){.artp{align-items:flex-end;padding:0}.artp-box{border-radius:18px 18px 0 0;max-height:88vh;padding:20px 16px calc(16px + env(safe-area-inset-bottom,0px))}}
+/* ---- recherche par dates ---- */
+.dsr{margin:14px 0 6px}
+.dsr label{display:block;font:700 13px Inter,system-ui,sans-serif;color:var(--sub);margin:0 0 6px}
+.dsr input{font:16px Inter,system-ui,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);width:100%;max-width:40em}
+.dsr input:focus{outline:none;border-color:var(--ink)}
+.dsr .ex{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dsr .ex button{font:600 13px Inter,system-ui,sans-serif;padding:5px 11px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--sub);cursor:pointer}
+.dsr .ex button:hover{color:var(--ink);border-color:var(--ink)}
+.dres{margin-top:12px;max-width:52em}
+.dres h3{margin:14px 0 6px;font:700 13px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--sub)}
+.dres .sum{margin:0;color:var(--sub);font-size:14px}
+.dr{display:grid;grid-template-columns:minmax(92px,auto) 1fr;gap:2px 12px;width:100%;text-align:left;padding:10px 12px;margin:0 0 6px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
+.dr:hover{border-color:var(--ink)}
+.dr b{font:800 14px Inter,system-ui,sans-serif;color:#B3372C;white-space:nowrap}
+.dr span{font:600 15px/1.35 Inter,system-ui,sans-serif}
+.dr small{grid-column:2;color:var(--sub);font-size:12.5px}
+html[data-theme=dark] .dr b{color:#F0857A}
+@media(max-width:520px){.dr{grid-template-columns:1fr}.dr small{grid-column:1}}
 </style>
 </head>
 <body>
@@ -269,6 +314,13 @@ html.hgg-zoom.hgg-zt .tray{position:fixed;left:0;right:0;bottom:0;z-index:1001;m
 </div></div>
 
 <main class="wrap">
+  <section class="dsr" id="dsr" aria-label="Chercher par date">
+    <label for="dq">📅 Chercher une date ou un événement</label>
+    <input id="dq" type="search" placeholder="1956 · 1947-1950 · mai 1968 · années 60 · XIXe siècle · Suez…" autocomplete="off" enterkeyhint="search">
+    <div class="ex" id="dex"><button type="button">1947</button><button type="button">1956</button><button type="button">1960-1962</button><button type="button">octobre 1973</button><button type="button">années 30</button></div>
+    <div class="dres" id="dres" hidden aria-live="polite"></div>
+  </section>
+  <div class="artp" id="artp" hidden><div class="artp-bg" data-close></div><div class="artp-box" role="dialog" aria-modal="true" aria-labelledby="artp-h"><button class="artp-x" type="button" data-close aria-label="Fermer">×</button><div id="artp-in"></div></div></div>
   <section class="pane picking" id="p-themes">
     <div id="fr-run"></div>
     <div class="gr" id="gr">
@@ -409,7 +461,7 @@ html.hgg-zoom.hgg-zt .tray{position:fixed;left:0;right:0;bottom:0;z-index:1001;m
   // ---------- frises du cours ----------
   const COLS = DATA.fiches.map((f, i) => PALETTE[i % PALETTE.length]);
   const colOf = (file) => COLS[DATA.fiches.findIndex((f) => f.file === file)] || '#1C5FA8';
-  const courseItems = DATA.items.map((x) => ({ ...x, v: dec(x.y, x.m, x.d), v2: x.y2 ? dec(x.y2) + 0.5 : 0, href: x.a ? `cours/${encodeURIComponent(x.f)}#${encodeURIComponent(x.a)}` : '', c: colOf(x.f) }));
+  const courseItems = DATA.items.map((x) => ({ ...x, v: dec(x.y, x.m, x.d), v2: x.y2 ? dec(x.y2) + 0.5 : 0, href: x.a ? `cours/${encodeURIComponent(x.af || x.f)}#${encodeURIComponent(x.a)}` : '', c: colOf(x.f) }));
 
   // ---------- frises thématiques : bandeau en flèche, phases colorées ou hachurées, événements dans des cases ----------
   // Apprendre : tout est affiché. S'entraîner : les cases sont vides, on y glisse les cartes (souris, doigt ou clic puis clic).
@@ -558,11 +610,11 @@ html.hgg-zoom.hgg-zt .tray{position:fixed;left:0;right:0;bottom:0;z-index:1001;m
       const a = Math.max(x0, X(q.va)), w = Math.min(x1, X(q.vb)) - a, dark = t.kinds[q.p.k].s !== 'hatch', href = !train && linkOf(q.p);
       const inner = `${q.p.f && window.HGG_DRAPEAU ? HGG_DRAPEAU(q.p.f) : ''}${esc(q.p.t)}`;
       html += `<div class="phl${dark ? ' dark' : ''}${q.fit.cls}" style="left:${a}px;top:${bt + ly(q.p.l)}px;width:${w}px;height:${lh(q.p.l)}px">` +
-        (thMode === 'ev' ? slotHtml('p' + q.i, 'sp') : href ? `<a href="${href}" title="${esc(q.p.t)} : voir dans le cours">${inner}</a>` : `<span title="${esc(q.p.t)}">${inner}</span>`) + '</div>';
+        (thMode === 'ev' ? slotHtml('p' + q.i, 'sp') : href ? `<a href="${href}" data-d="${q.p.a[0]}-${q.p.b[0]}" data-x="${esc(q.p.x || '')}" data-t="${esc(q.p.t)}" title="${esc(q.p.t)} : voir l'article">${inner}</a>` : `<span title="${esc(q.p.t)}">${inner}</span>`) + '</div>';
     }
     for (const p of placed) {
       const k = kindOf(p.e), href = linkOf(p.e);
-      const date = `<b>${esc(dlabel(p.e))}</b>`, txt = href && !train ? `<a class="k-${k}" href="${href}" title="Voir dans le cours">${esc(p.e.t)}</a>` : `<span class="k-${k}">${esc(p.e.t)}</span>`;
+      const date = `<b>${esc(dlabel(p.e))}</b>`, txt = href && !train ? `<a class="k-${k}" href="${href}" data-d="${esc(dlabel(p.e))}" data-x="${esc(p.e.x || '')}" data-t="${esc(p.e.t)}" title="Voir l'article">${esc(p.e.t)}</a>` : `<span class="k-${k}">${esc(p.e.t)}</span>`;
       html += `<div class="box${p.e.f ? ' hasf' : ''}" style="left:${p.left}px;top:${rowTop(p.row)}px;width:${bw}px;height:${bh}px;--k:var(--k-${k})">` + (p.e.f && window.HGG_DRAPEAU ? HGG_DRAPEAU(p.e.f, 'flag bf') : '') +
         (thMode === 'ev' ? date + slotHtml('e' + p.i, 'se') : thMode === 'dt' ? slotHtml('e' + p.i, 'sd') + txt : date + txt) + '</div>';
     }
@@ -905,6 +957,119 @@ html.hgg-zoom.hgg-zt .tray{position:fixed;left:0;right:0;bottom:0;z-index:1001;m
     if (P.classList.contains('picking')) { const was = grd.classList.contains('stack'); grScale(); grPaint(); if (was !== isStack()) goTo(grIdx, false); return; }
     if (!P.hidden && ft.clientWidth !== thW) { thW = ft.clientWidth; drawTheme(); }
   });
+
+
+  // ---------- l'article d'une case : on touche une case (ou un résultat de date) → l'article s'ouvre par-dessus la frise ----------
+  const ap = document.getElementById('artp'), apIn = document.getElementById('artp-in');
+  let NOT = null, apFrom = null;
+  const notions = () => NOT || (NOT = fetch('notions.json').then((r) => r.json()).catch(() => { NOT = null; return null; }));
+  const marks = (s) => esc(s).replace(/⟦([dplct])\|([^⟧]*)⟧/g, (_, k, v) => `<span class="m-${k}">${v}</span>`);
+  const LAB = { notion: 'Comment ça fonctionne', evenement: 'Ce qui se joue', auteur: 'Le raisonnement' };
+  const chOf = (file) => DATA.fiches.find((f) => f.file === file);
+  async function openArt(o) {
+    apFrom = document.activeElement;
+    const href = o.f ? `cours/${encodeURIComponent(o.f)}#${encodeURIComponent(o.id)}` : '';
+    const th = o.th != null ? TH[o.th] : null, fi = o.f ? chOf(o.f) : null;
+    const head = `<p class="artp-d">${esc(o.dl || '')}</p><h2 id="artp-h">${esc(o.t)}</h2>` + (o.x ? `<p class="artp-ev">${esc(o.x)}</p>` : '');
+    const acts = `<div class="artp-acts">${href ? `<a class="btn primary" href="${href}">Lire l'article dans la fiche →</a>` : ''}${th && (P.classList.contains('picking') || thSel.value !== th.id) ? `<button class="btn" type="button" data-frise="${th.id}">Voir la frise « ${esc(th.t)} »</button>` : ''}</div>`;
+    apIn.innerHTML = head + (href ? '<div class="artp-c"><p class="artp-load">Chargement de l\'article…</p></div>' : '') + acts;
+    ap.hidden = false; document.documentElement.style.overflow = 'hidden';
+    ap.querySelector('.artp-x').focus({ preventScroll: true });
+    if (!href) return;
+    const N = await notions(), A = N && N[o.f] && N[o.f].arts[o.id], c = apIn.querySelector('.artp-c');
+    if (!c) return;
+    if (!A) { c.remove(); return; }
+    const X = A.x || {};
+    c.innerHTML = `<p class="artp-lb">Dans le cours${fi ? ` · Ch. ${esc(String(fi.n))} · ${esc(fi.t)}` : ''}</p><h3>${esc(A.t)}</h3>` +
+      (A.b && A.b.length ? `<ul>${A.b.map((b) => `<li>${marks(b)}</li>`).join('')}</ul>` : '') +
+      (X.c || X.f ? `<details${o.x ? '' : ' open'}><summary>Contexte et explication</summary><div>${X.c ? `<h5>Contexte</h5><p>${esc(X.c)}</p>` : ''}${X.f ? `<h5>${LAB[X.k] || LAB.notion}</h5><p>${esc(X.f)}</p>` : ''}</div></details>` : '');
+  }
+  function closeArt() { if (ap.hidden) return; ap.hidden = true; document.documentElement.style.overflow = ''; if (apFrom && apFrom.focus) apFrom.focus({ preventScroll: true }); }
+  ap.addEventListener('click', (e) => {
+    if (e.target.closest('[data-close]')) { closeArt(); return; }
+    const b = e.target.closest('[data-frise]');
+    if (b) { closeArt(); thSel.value = b.dataset.frise; grShowFrise(); }
+  });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !ap.hidden) { e.stopPropagation(); closeArt(); } }, true);
+  const thOfEl = (el) => { const v = el.closest('#frview') ? thSel.value : null; const i = TH.findIndex((t) => t.id === v); return i < 0 ? null : i; };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="cours/"]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button || !a.closest('#ft')) return;
+    e.preventDefault();
+    const [f, id] = a.getAttribute('href').slice(6).split('#').map(decodeURIComponent);
+    openArt({ t: a.dataset.t || a.textContent.trim(), dl: a.dataset.d || '', x: a.dataset.x || '', f, id, th: thOfEl(a) });
+  });
+
+  // ---------- recherche par dates : une année, une période, un mois, une décennie, un siècle, ou un mot ----------
+  const DIDX = (() => {
+    const out = [], seen = new Set(), fOf = (u) => (u || '').split('#');
+    TH.forEach((t, ti) => {
+      t.events.forEach((e) => { const [f, id] = fOf(e.u); out.push({ y: e.y, m: e.m || 0, d: e.d || 0, t: e.t, x: e.x || '', f, id, th: ti, src: t.t }); });
+      t.phases.forEach((p) => { const [f, id] = fOf(p.u); out.push({ y: p.a[0], m: p.a[1] || 0, y2: p.b[0], t: p.t, x: p.x || '', f, id, th: ti, src: t.t, ph: 1 }); });
+    });
+    DATA.items.forEach((x) => { const fi = chOf(x.f); out.push({ y: x.y, m: x.m || 0, d: x.d || 0, y2: x.y2 || 0, t: x.t, x: '', f: x.a ? (x.af || x.f) : '', id: x.a || '', th: null, src: fi ? `Ch. ${fi.n} · ${fi.t}` : '' }); });
+    return out.filter((e) => {
+      const ks = [e.y + '|' + (e.y2 || '') + '|' + norm(e.t).replace(/[^a-z0-9]/g, '')];
+      if (e.id) ks.push(e.y + '|' + (e.m || '') + '|' + (e.y2 || '') + '|' + e.f + '#' + e.id);   // même date, même article → une seule ligne
+      if (ks.some((k) => seen.has(k))) return false; ks.forEach((k) => seen.add(k)); return true;
+    })
+      .map((e) => ({ ...e, k: norm(e.t + ' ' + e.x + ' ' + e.src), v: dec(e.y, e.m, e.d) }));
+  })();
+  const MOS = ['janvier', 'fevrier', 'mars', 'avril', 'mai', 'juin', 'juillet', 'aout', 'septembre', 'octobre', 'novembre', 'decembre'];
+  const YR = '(1[5-9]\\d\\d|20[0-4]\\d)';
+  function parseD(raw) {
+    let q = ' ' + norm(raw).replace(/[–—]/g, '-').replace(/[^a-z0-9\- ]/g, ' ') + ' ', lo = 0, hi = 0, mo = 0, day = 0, m;
+    const ROM = { xvi: 16, xvii: 17, xviii: 18, xix: 19, xx: 20, xxi: 21 };
+    if ((m = q.match(/ (xvi|xvii|xviii|xix|xx|xxi|1[6-9]|2[01])\s?(?:e|eme|em) ?(?:siecle|s)? /))) { const c = ROM[m[1]] || +m[1]; lo = (c - 1) * 100 + 1; hi = c * 100; }
+    else if ((m = q.match(/ annees? (\d{1,3})0 /)) || (m = q.match(/ (1[5-9]\d)0s /))) { const d = m[1]; lo = d.length === 3 ? +d * 10 : d.length === 2 ? 1000 + +d * 10 : 1900 + +d * 10; hi = lo + 9; }
+    else if ((m = q.match(new RegExp(' (?:de |entre )?' + YR + ' ?(?:-|a|au|et|jusqu a) ?(' + YR.slice(1, -1) + '|\\d\\d) ')))) { lo = +m[1]; hi = m[2].length === 2 ? Math.floor(lo / 100) * 100 + +m[2] : +m[2]; if (hi < lo) [lo, hi] = [hi, lo]; }
+    else if ((m = q.match(new RegExp(' (?:(\\d{1,2})(?:er)? )?(?:(' + MOS.join('|') + ') )?' + YR + ' ')))) { lo = hi = +m[3]; mo = m[2] ? MOS.indexOf(m[2]) + 1 : 0; day = m[1] && mo ? +m[1] : 0; }
+    const words = q.replace(m ? m[0] : '', ' ').split(/\s+/).filter((w) => w.length >= 3 && !/^(les|des|une|dans|pour|avec|annee|annees|siecle|entre|evenement|evenements|date|dates)$/.test(w) && !/^\d+$/.test(w));
+    return { lo, hi, mo, day, words };
+  }
+  const dres = document.getElementById('dres'), dq = document.getElementById('dq');
+  let DR = [];
+  function dSearch() {
+    const raw = dq.value.trim();
+    if (!raw) { dres.hidden = true; dres.innerHTML = ''; return; }
+    const Q = parseD(raw);
+    let note = '';
+    if (!Q.lo && !Q.words.length) { dres.hidden = false; dres.innerHTML = '<p class="sum">Tape une année (1956), une période (1947-1950), un mois (mai 1968), une décennie (années 60), un siècle (XIXe) ou un mot (Suez).</p>'; return; }
+    const txt = (e) => Q.words.every((w) => e.k.includes(w));
+    const exact = [], during = [];
+    for (const e of DIDX) {
+      if (!txt(e)) continue;
+      if (!Q.lo) { exact.push(e); continue; }
+      const a = e.y, b = e.y2 || e.y;
+      if (Q.mo) { if (!e.y2 && a === Q.lo && e.m === Q.mo && (!Q.day || e.d === Q.day)) exact.push(e); else if (e.y2 && a <= Q.lo && b >= Q.lo) during.push(e); continue; }
+      if (!e.y2 && a >= Q.lo && a <= Q.hi) exact.push(e);
+      else if (e.y2 && a <= Q.hi && b >= Q.lo) (a >= Q.lo && b <= Q.hi && Q.hi > Q.lo ? exact : during).push(e);
+    }
+    if (Q.mo && !exact.length) {   // rien ce mois-là : on montre l'année entière
+      note = `Rien de daté en ${Q.day ? Q.day + ' ' : ''}${MOIS[Q.mo - 1]} ${Q.lo} dans les frises — voici toute l'année ${Q.lo}.`;
+      Q.mo = 0; Q.day = 0; during.length = 0;
+      for (const e of DIDX) { if (!txt(e)) continue; if (!e.y2 && e.y === Q.lo) exact.push(e); else if (e.y2 && e.y <= Q.lo && e.y2 >= Q.lo) during.push(e); }
+    }
+    const by = (x, y) => x.v - y.v || (x.y2 || x.y) - (y.y2 || y.y);
+    exact.sort(by); during.sort(by);
+    DR = exact.concat(during);
+    const lbl = !Q.lo ? '' : Q.mo ? `${Q.day ? Q.day + ' ' : ''}${MOIS[Q.mo - 1]} ${Q.lo}` : Q.lo === Q.hi ? String(Q.lo) : `${Q.lo} – ${Q.hi}`;
+    const row = (e) => { const i = DR.indexOf(e); return `<button type="button" class="dr" data-dr="${i}"><b>${esc(e.y2 ? e.y + ' – ' + e.y2 : dlabel(e))}</b><span>${esc(e.t)}</span><small>${esc(e.src)}${e.f ? '' : ' · pas d\'article'}</small></button>`; };
+    dres.hidden = false;
+    dres.innerHTML = !DR.length ? `<p class="sum">Aucun événement${lbl ? ' en ' + esc(lbl) : ''}${Q.words.length ? ` pour « ${esc(Q.words.join(' '))} »` : ''} dans les frises et les fiches.</p>`
+      : (note ? `<p class="sum">${esc(note)}</p>` : '') + `<p class="sum">${exact.length ? `${exact.length} événement${exact.length > 1 ? 's' : ''}` : 'Aucun événement précis'}${lbl ? ' · ' + esc(lbl) : ''}${Q.words.length ? ` · « ${esc(Q.words.join(' '))} »` : ''} — touche une ligne pour lire l'article.</p>` +
+        (exact.length ? exact.slice(0, 120).map(row).join('') : '') +
+        (during.length ? `<h3>Périodes en cours${lbl ? ' en ' + esc(lbl) : ''}</h3>` + during.slice(0, 40).map(row).join('') : '');
+  }
+  let dT = 0;
+  dq.addEventListener('input', () => { clearTimeout(dT); dT = setTimeout(dSearch, 120); });
+  document.getElementById('dex').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; dq.value = b.textContent; dSearch(); dq.focus({ preventScroll: true }); });
+  dres.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-dr]'); if (!b) return;
+    const o = DR[+b.dataset.dr];
+    openArt({ t: o.t, dl: o.y2 ? o.y + ' – ' + o.y2 : dlabel(o), x: o.x, f: o.f, id: o.id, th: o.th });
+  });
+  try { const d0 = new URLSearchParams(location.search).get('d'); if (d0) { dq.value = d0; dSearch(); } } catch (e) {}
 
   // ---------- onglets ----------
   function route() {

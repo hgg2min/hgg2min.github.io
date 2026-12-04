@@ -111,7 +111,7 @@
       var pts = [].map.call(block.querySelectorAll(':scope > .pts > li'), txt).join(' ; ');
       // recto = l'en-tête (terme + date, auteur…), sans les points, encadrés ni boutons
       var head = block.cloneNode(true);
-      head.querySelectorAll('.pts, .sub, .hgg-target').forEach(function (x) { x.remove(); });
+      head.querySelectorAll('.pts, .sub, .hgg-target, .hgg-ex').forEach(function (x) { x.remove(); });
       return { k: key, f: PC.file, a: card.id, q: txt(head), r: pts, d: Date.now() };
     }
     function make(kind) {
@@ -316,6 +316,27 @@
     vv.addEventListener('scroll', kick);
     window.addEventListener('scroll', kick, { passive: true });
     return { refresh: function () { prev = ''; sync(); } };
+  })();
+
+  // ---------- contexte et explication sous chaque article (explications/<fiche>.json) ; menu dépliant si l'article devient long ----------
+  (function () {
+    var X = window.HGG_EXPL;
+    if (!X) return;
+    var LAB = { notion: 'Comment ça fonctionne', evenement: 'Ce qui se joue', auteur: 'Le raisonnement' };
+    function fmt(p) { return esc(p.trim()).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>'); }
+    function paras(s) { return s.split(/\n\s*\n/).filter(function (p) { return p.trim(); }).map(function (p) { return '<p>' + fmt(p) + '</p>'; }).join(''); }
+    document.querySelectorAll('.entry[id]').forEach(function (en) {
+      var x = X[en.id];
+      if (!x) return;
+      var body = (x.c ? '<h5>Contexte</h5>' + paras(x.c) : '') + (x.f ? '<h5>' + (LAB[x.k] || LAB.notion) + '</h5>' + paras(x.f) : '');
+      var n = (x.c + x.f).length, long = n > 520 || n + txt(en).length > 900;
+      var box = document.createElement(long ? 'details' : 'div');
+      box.className = 'hgg-ex' + (long ? '' : ' open');
+      box.innerHTML = long
+        ? '<summary><span>Contexte et explication</span><small>' + Math.max(1, Math.round(n / 1100)) + ' min de lecture</small></summary><div class="b">' + body + '</div>'
+        : '<div class="b">' + body + '</div>';
+      en.appendChild(box);
+    });
   })();
 
   // ---------- « Me tester » : les mots-clés colorés sont masqués, on touche pour révéler, puis on note l'article ----------

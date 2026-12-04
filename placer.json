@@ -82,7 +82,8 @@
   {
    "c": "M1-T1-C3",
    "t": "Révolutions russes",
-   "y": 1917
+   "y": 1917,
+   "a": "M1-T1-C3#revolution-russe"
   },
   {
    "c": "M1-T1-C3",
@@ -97,12 +98,14 @@
    "t": "Signature du traité de Versailles",
    "y": 1919,
    "m": 6,
-   "d": 28
+   "d": 28,
+   "a": "M1-T1-C3#traite-de-versailles"
   },
   {
    "c": "M1-T1-C3",
    "t": "Accords de Locarno",
-   "y": 1925
+   "y": 1925,
+   "a": "M1-T1-C3#esprit-de-locarno"
   },
   {
    "c": "M1-T1-C3",
@@ -117,7 +120,8 @@
    "t": "Krach de Wall Street",
    "y": 1929,
    "m": 10,
-   "d": 24
+   "d": 24,
+   "a": "M1-T1-C3#krach-de-wall-street"
   },
   {
    "c": "M1-T1-C3",
@@ -140,26 +144,30 @@
    "t": "L'Italie envahit l'Éthiopie",
    "y": 1935,
    "m": 10,
-   "d": 3
+   "d": 3,
+   "a": "M1-T1-C3#guerre-d-ethiopie"
   },
   {
    "c": "M1-T1-C3",
    "t": "Début de la guerre d'Espagne",
    "y": 1936,
    "m": 7,
-   "d": 17
+   "d": 17,
+   "a": "M1-T1-C3#guerre-d-espagne"
   },
   {
    "c": "M1-T1-C3",
    "t": "Anschluss et accords de Munich",
-   "y": 1938
+   "y": 1938,
+   "a": "M1-T1-C3#accords-de-munich"
   },
   {
    "c": "M1-T1-C3",
    "t": "Pacte germano-soviétique",
    "y": 1939,
    "m": 8,
-   "d": 23
+   "d": 23,
+   "a": "M1-T1-C3#pacte-germano-sovietique"
   },
   {
    "c": "M1-T1-C4",
@@ -202,21 +210,24 @@
   {
    "c": "M1-T1-C5",
    "t": "Doctrine Truman et plan Marshall",
-   "y": 1947
+   "y": 1947,
+   "a": "M1-T1-C5#truman"
   },
   {
    "c": "M1-T1-C5",
    "t": "Début du blocus de Berlin",
    "y": 1948,
    "m": 6,
-   "d": 24
+   "d": 24,
+   "a": "M1-T1-C5#blocus-berlin"
   },
   {
    "c": "M1-T1-C5",
    "t": "Création de l'OTAN",
    "y": 1949,
    "m": 4,
-   "d": 4
+   "d": 4,
+   "a": "M1-T1-C5#otan"
   },
   {
    "c": "M1-T1-C5",
@@ -231,7 +242,8 @@
    "t": "Début de la guerre de Corée",
    "y": 1950,
    "m": 6,
-   "d": 25
+   "d": 25,
+   "a": "M1-T1-C5#guerre-coree"
   },
   {
    "c": "M1-T1-C5",
@@ -260,7 +272,8 @@
   {
    "c": "M1-T1-C5",
    "t": "Crise de Suez",
-   "y": 1956
+   "y": 1956,
+   "a": "M1-T1-C5#suez"
   },
   {
    "c": "M1-T1-C5",
@@ -268,20 +281,22 @@
    "y": 1957,
    "m": 3,
    "d": 25,
-   "a": "-"
+   "a": "M1-T1-C5#marshall"
   },
   {
    "c": "M1-T1-C5",
    "t": "Construction du mur de Berlin",
    "y": 1961,
    "m": 8,
-   "d": 13
+   "d": 13,
+   "a": "M1-T1-C5#mur-berlin"
   },
   {
    "c": "M1-T1-C5",
    "t": "Crise des missiles de Cuba",
    "y": 1962,
-   "m": 10
+   "m": 10,
+   "a": "M1-T1-C5#cuba"
   },
   {
    "c": "M1-T1-C5",
@@ -294,7 +309,8 @@
   {
    "c": "M1-T1-C5",
    "t": "Printemps de Prague",
-   "y": 1968
+   "y": 1968,
+   "a": "M1-T1-C5#normalisation"
   },
   {
    "c": "M1-T1-C5",
@@ -331,7 +347,8 @@
    "c": "M1-T1-C5",
    "t": "Invasion soviétique de l'Afghanistan",
    "y": 1979,
-   "m": 12
+   "m": 12,
+   "a": "M1-T1-C5#guerre-afghanistan"
   },
   {
    "c": "M1-T1-C5",

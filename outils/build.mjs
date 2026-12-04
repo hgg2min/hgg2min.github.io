@@ -240,6 +240,13 @@ const withPrint = (h) => {
   if (!/name="viewport"/i.test(h)) h = h.replace(/<meta charset="utf-8">/i, '$&\n<meta name="viewport" content="width=device-width, initial-scale=1">');
   return h.replace('</head>', PRINT_CSS + '</head>').replace('</body>', PRINT_JS + '</body>');
 };
+// contexte et explication de chaque article, affichés sous l'article dans la fiche en ligne (version développée « long » si elle existe)
+const explFiche = (file) => {
+  let E = {}; try { E = JSON.parse(fs.readFileSync(path.join(ROOT, 'explications', file.replace(/\.html$/, '.json')), 'utf8')); } catch { return {}; }
+  const o = {};
+  for (const [id, e] of Object.entries(E)) { if (id.startsWith('_') || !e) continue; const L = e.long || {}; const c = L.contexte || e.contexte || '', x = L.fonctionnement || e.fonctionnement || ''; if (c || x) o[id] = { k: e.type || 'notion', c, f: x }; }
+  return o;
+};
 const READ = `<style>\n${asset('lecture.css')}</style>\n<script>\n${asset('lecture.js')}</script>\n`;
 const dock = (f) => `
 <nav id="hgg-dock" aria-label="Navigation du site">
@@ -247,6 +254,7 @@ const dock = (f) => `
   <a class="dl" href="../telechargements/${f.file}" download title="Télécharger la fiche en HTML (interactive, s'ouvre dans le navigateur)">⬇ HTML</a>
 </nav>
 <script>window.HGG_ESS = ${JSON.stringify({ file: f.file, ids: [...f.essIds].filter((id) => f.entries[id]), flash: [...new Set(f.ess.filter((g) => FLASH.includes(g.k)).flatMap((g) => g.items.map((it) => it.id)))].filter((id) => f.entries[id]) })};</script>
+<script>window.HGG_EXPL = ${JSON.stringify(explFiche(f.file)).replace(/</g, '\\u003c')};</script>
 ${READ}`;
 for (const f of fiches) {
   const h = withPrint(f.html);
@@ -521,7 +529,7 @@ fs.writeFileSync(path.join(OUT, 'reviser.html'), tpl('reviser.html', { TITRE: es
     let a = '';
     if (x.a && x.a !== '-') a = x.a.includes('#') ? x.a.split('#')[1] : x.a;
     const ff = x.a && x.a.includes('#') ? fileOf(x.a.split('#')[0]) : f;
-    items.push({ f, t: x.t, y: x.y, m: x.m || 0, d: x.d || 0, a: a && ff === f ? a : '' });
+    items.push({ f, t: x.t, y: x.y, m: x.m || 0, d: x.d || 0, a, ...(a && ff && ff !== f ? { af: ff } : {}) });
     if (a) seen.add(f + '#' + a);
   }
   const Y = '(1[5-9]\\d\\d|20[0-4]\\d)';
@@ -597,10 +605,19 @@ fs.writeFileSync(path.join(OUT, 'reviser.html'), tpl('reviser.html', { TITRE: es
     // pas d'article : lien vers le lexique, sur le mot le plus rare de la case que le cours emploie
     const kw = (t) => wds(t).filter((w) => df[w] && !WEAK.has(w)).sort((a, b) => df[a] - df[b])[0];
     let nl = 0, nt = 0;
+    // article choisi à la main dans frises-themes.json (art = "C5#truman") : prioritaire sur le rapprochement automatique ;
+    // x = court article propre à l'événement, affiché avec l'article du cours quand on touche la case
+    const pick = (x) => {
+      const A = x.art; delete x.art;
+      if (!A) return null;
+      const [c, id] = A.split('#'), f = ordered.find((g) => g.file.includes('-' + c + '-'));
+      if (!f || !f.entries[id]) { console.warn(`⚠ frises-themes.json : article ${A} introuvable (${x.t})`); return null; }
+      return { f: f.file, a: id };
+    };
     for (const th of themes) {
-      for (const e of th.events) { nt++; const m = best(e.t, e.y, th.ch); if (m) { nl++; e.u = m.f + '#' + m.a; } else if (kw(e.t)) e.q = kw(e.t);
+      for (const e of th.events) { nt++; const m = pick(e) || best(e.t, e.y, th.ch); if (m) { nl++; e.u = m.f + '#' + m.a; } else if (kw(e.t)) e.q = kw(e.t);
         if (!e.k) e.k = kindOf(e.t); if (process.env.DBG) console.log('E', e.t, '=>', m ? ordered.find((f) => f.file === m.f).entries[m.a].titre + ' [' + m.cat + ']' : '-'); }
-      for (const ph of th.phases) { nt++; const m = best(ph.t, ph.a[0], th.ch, ph.b[0]); if (m) { nl++; ph.u = m.f + '#' + m.a; } else if (kw(ph.t)) ph.q = kw(ph.t); if (process.env.DBG) console.log('P', ph.t, '=>', m ? ordered.find((f) => f.file === m.f).entries[m.a].titre : '-'); }
+      for (const ph of th.phases) { nt++; const m = pick(ph) || best(ph.t, ph.a[0], th.ch, ph.b[0]); if (m) { nl++; ph.u = m.f + '#' + m.a; } else if (kw(ph.t)) ph.q = kw(ph.t); if (process.env.DBG) console.log('P', ph.t, '=>', m ? ordered.find((f) => f.file === m.f).entries[m.a].titre : '-'); }
     }
     console.log(`✓ frises thématiques : ${nl}/${nt} cases reliées à un article du cours`);
   }

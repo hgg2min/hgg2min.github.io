@@ -10,8 +10,18 @@
 <link rel="stylesheet" href="assets/site.css">
 <style>
 .tools{display:flex;flex-direction:column;gap:12px}
-.tools input{font:16px Inter,system-ui,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%;max-width:36em}
-.tools input:focus{outline:none;border-color:var(--ink)}
+.qbar input{font:16px Inter,system-ui,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%;max-width:36em;min-width:0;flex:1 1 auto}
+.qbar input:focus{outline:none;border-color:var(--ink)}
+/* barre de recherche qui suit le défilement, juste sous l'en-tête */
+.qbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--top-h,52px));z-index:15;background:var(--bg);padding:10px 0;transition:box-shadow .2s}
+.qbar>.wrap{display:flex;align-items:center;gap:12px}
+.qbar.stuck{box-shadow:0 6px 14px -10px rgba(0,0,0,.35);border-bottom:1px solid var(--line)}
+.qbar .count{margin:0;white-space:nowrap;flex:none}
+.qdate{flex:none;font:700 13.5px Inter,system-ui,sans-serif;padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;white-space:nowrap}
+.qdate:hover{border-color:var(--ink)}
+.qdate[hidden]{display:none}
+@media(max-width:520px){.qbar>.wrap{flex-wrap:wrap;gap:8px}.qdate{order:3}}
+@media(max-width:520px){.qbar .count{display:none}}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{font:600 14px Inter,system-ui,sans-serif;padding:8px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -20,7 +30,9 @@
 .letters a{font-weight:700;font-size:14px;text-decoration:none;padding:4px 7px;border-radius:5px;color:var(--sub)}
 .letters a:hover{background:var(--bg2);color:var(--ink)}
 .count{color:var(--sub);font-size:14px;margin:18px 0 0}
-.letter{font-family:"Source Serif 4",Georgia,serif;font-size:30px;font-weight:700;margin:28px 0 6px;padding-bottom:4px;border-bottom:2px solid var(--ink);scroll-margin-top:60px}
+.count-m{display:none}
+@media(max-width:520px){.count-m{display:block}}
+.letter{font-family:"Source Serif 4",Georgia,serif;font-size:30px;font-weight:700;margin:28px 0 6px;padding-bottom:4px;border-bottom:2px solid var(--ink);scroll-margin-top:calc(var(--top-h,52px) + var(--qbar-h,64px) + 10px)}
 .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:0 32px}
 .letter.small{font-size:20px;color:var(--sub);border-bottom-width:1px}
 .it{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;min-width:0}
@@ -48,16 +60,21 @@
 <div class="lhead"><div class="wrap">
   <h1>Lexique général</h1>
   <p>Tous les termes de toutes les fiches, au même endroit. Chaque terme renvoie à l'endroit exact où il est traité, dans chaque fiche où il apparaît.</p>
-  <div class="tools">
-    <label for="q" hidden>Chercher</label>
-    <input id="q" type="search" placeholder="Chercher parmi les {{NBTERMES}} entrées…" autocomplete="off">
-    <div class="chips" id="cats"></div>
-    <div class="letters" id="letters"></div>
-  </div>
+</div></div>
+
+<div class="qbar" id="qbar"><div class="wrap">
+  <label for="q" hidden>Chercher</label>
+  <input id="q" type="search" placeholder="Chercher parmi les {{NBTERMES}} entrées…" autocomplete="off">
+  <a class="qdate" id="qdate" href="frises.html" hidden>📅 Voir cette date dans les frises →</a>
+  <p class="count" id="count"></p>
 </div></div>
 
 <main class="wrap">
-  <p class="count" id="count"></p>
+  <div class="tools">
+    <div class="chips" id="cats"></div>
+    <div class="letters" id="letters"></div>
+  </div>
+  <p class="count count-m" id="count-m"></p>
   <div id="list"></div>
 </main>
 
@@ -71,6 +88,15 @@
   const letterOf = (t) => { const c = norm(t.replace(/^[«"“\s~]+/, ''))[0] || '#'; return /[a-z]/.test(c) ? c.toUpperCase() : '#'; };
   const items = DATA.items.map((e) => ({ ...e, k: norm(e.t + ' ' + (e.d || '') + ' ' + (e.v || '')), L: letterOf(e.t) }));
   const q = document.getElementById('q');
+  const setCount = (t) => { document.getElementById('count').textContent = t; document.getElementById('count-m').textContent = t; };
+  // la barre de recherche reste sous l'en-tête pendant le défilement : hauteurs mesurées pour les ancres des lettres
+  const bar = document.getElementById('qbar'), hdr = document.querySelector('header.top');
+  const sizes = () => { const r = document.documentElement.style; if (hdr) r.setProperty('--top-h', hdr.offsetHeight + 'px'); r.setProperty('--qbar-h', bar.offsetHeight + 'px'); };
+  sizes(); addEventListener('resize', sizes); if (window.ResizeObserver && hdr) new ResizeObserver(sizes).observe(hdr);
+  const stuck = () => bar.classList.toggle('stuck', bar.getBoundingClientRect().top <= (hdr ? hdr.getBoundingClientRect().bottom : 0) + 1 && scrollY > 4);
+  addEventListener('scroll', stuck, { passive: true }); stuck();
+  // on tape plus bas dans la liste : on remonte au début des résultats (la barre reste en place)
+  const toResults = () => { const top = document.querySelector('main.wrap').getBoundingClientRect().top, lim = bar.getBoundingClientRect().bottom; if (top < lim - 2) scrollTo({ top: scrollY + top - lim - 4, behavior: 'instant' }); };
   const list = document.getElementById('list');
   let cat = 'tout';
 
@@ -110,14 +136,14 @@
     const phrase = norm(q.value.trim()).replace(/\s+/g, ' ');
     const words = phrase.split(' ').filter(Boolean);
     const shown = items.filter((e) => (cat === 'tout' || e.c === cat || (cat === 'ess' && e.s)) && words.every((w) => e.k.includes(w)));
-    document.getElementById('count').textContent = shown.length + (shown.length > 1 ? ' entrées' : ' entrée');
+    setCount(shown.length + (shown.length > 1 ? ' entrées' : ' entrée'));
     if (!shown.length) {
       document.getElementById('letters').innerHTML = '';
       // faute de frappe ? on propose les termes les plus proches ; vraiment rien → Google
       const pool = items.filter((e) => cat === 'tout' || e.c === cat || (cat === 'ess' && e.s));
       const fz = window.HGG_FUZZY && phrase.length >= 2 ? HGG_FUZZY.find(q.value, pool, 12) : [];
       const gg = window.HGG_FUZZY ? `<a class="ggl" href="${HGG_FUZZY.google(q.value.trim())}" target="_blank" rel="noopener">Chercher « ${esc(q.value.trim())} » sur Google ↗</a>` : '';
-      document.getElementById('count').textContent = fz.length ? 'Aucune entrée exacte' : '0 entrée';
+      setCount(fz.length ? 'Aucune entrée exacte' : '0 entrée');
       list.innerHTML = fz.length ? `<h2 class="letter">Tu voulais dire…</h2><div class="items">${fz.map(card).join('')}</div><p class="empty">${gg}</p>`
         : `<p class="empty">Rien dans le lexique. ${gg}<br><small>Appuie sur Entrée pour lancer la recherche Google.</small></p>`;
       return;
@@ -140,7 +166,11 @@
       groups[L].map(card).join('') +
       '</div>').join('');
   }
-  q.addEventListener('input', render);
+  // une date tapée (1956, mai 1968, années 60, XIXe siècle…) → raccourci vers la recherche par dates des frises
+  const qd = document.getElementById('qdate');
+  const isDate = (v) => /(^|\D)(1[5-9]\d\d|20[0-4]\d)(\D|$)|\bann[ée]es?\s*\d0\b|\b(xvi|xvii|xviii|xix|xx|xxi|1[6-9]|2[01])\s?(e|ème|eme)\s*(siècle|s\.?)\b/i.test(v);
+  const dateLink = () => { const v = q.value.trim(); qd.hidden = !isDate(v); if (!qd.hidden) qd.href = 'frises.html?d=' + encodeURIComponent(v); };
+  q.addEventListener('input', () => { render(); toResults(); dateLink(); });
   // Entrée sans aucun résultat (même approché) → recherche Google
   q.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter' || !window.HGG_FUZZY) return;

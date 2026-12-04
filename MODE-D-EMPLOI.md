@@ -40,6 +40,8 @@ Garde le même modèle de fiche que la Guerre froide :
 
 Si tu fais tes fiches avec Claude, demande-lui simplement de « garder exactement la même structure que la fiche Guerre froide ».
 
+**Barre de recherche fixe** : sur la page Lexique, le champ de recherche reste collé sous la barre du haut quand tu fais défiler la liste, pour lancer une autre recherche sans remonter. Si tu tapes une date (« 1956 », « mai 1968 », « années 60 », « XIXe siècle »), un bouton **📅 Voir cette date dans les frises** ouvre la recherche par dates.
+
 ## Changer un titre, le nombre de sous-chapitres d'un thème…
 
 Tout est dans le fichier **`programme.json`**. Le plus simple : demande à Claude de le faire pour toi.
@@ -170,7 +172,10 @@ Les textes « Le contexte » et « Comment ça fonctionne » sont dans le dossie
 - `type` : `notion` (titre « Comment ça fonctionne »), `evenement` (« Ce qui se joue ») ou `auteur` (« Le raisonnement ») ;
 - `contexte` : pourquoi et quand la notion apparaît (1 ou 2 phrases) ;
 - `fonctionnement` : comment elle marche, ce qu'elle produit, ses limites (2 ou 3 phrases) ;
-- `titre` ne sert qu'à s'y retrouver.
+- `titre` ne sert qu'à s'y retrouver ;
+- `long` (facultatif) : une version développée pour les fiches, `"long": { "contexte": "…", "fonctionnement": "…" }`. Pour faire plusieurs paragraphes, laisse une ligne vide (`\n\n`) ; `**gras**` et `*italique*` sont reconnus.
+
+**Dans les fiches**, chaque article se termine par un encadré beige **Contexte / Comment ça fonctionne** (ou « Ce qui se joue », « Le raisonnement »). Il reprend `long` s'il existe, sinon le texte court. Quand le texte est long, l'encadré est un **menu dépliant** « ▸ Contexte et explication · N min de lecture » : clique pour l'ouvrir. L'encadré disparaît en mode « Me tester » et s'imprime avec la fiche.
 
 Pour corriger un texte : ouvre le fichier sur GitHub, clique sur le crayon, change le texte entre guillemets (garde les guillemets et la virgule de fin), puis « Commit changes ». Pour une nouvelle fiche, crée un fichier du même nom dans `explications` ; un article sans explication garde l'ancien texte automatique (repères + phrases du cours). Si une clé ne correspond à aucun article, la publication l'indique par un ⚠ sans rien casser.
 - **Mode 2 minutes** : la reprise apparaît sous le score quand les 2 minutes sont écoulées, avec toutes les cartes ratées pendant le chrono (une fois chacune). Elle explique aussi d'où vient chaque mauvaise réponse : réponse d'une autre carte, piège de citation, date ou chiffre décalés.
@@ -271,9 +276,22 @@ Il y a trois modes :
 
 On peut glisser les cartes à la souris ou au doigt, ou cliquer sur une carte puis sur une case. Le bac de cartes reste collé en bas de l'écran. « Vérifier » colore les cartes en vert ou en rouge, et le meilleur score est gardé.
 
+**L'article de chaque case** : en mode Apprendre, touche une case ou une phase (texte bleu ↗) : un panneau s'ouvre par-dessus la frise (en bas de l'écran sur téléphone) avec la date, un court texte qui raconte l'événement, puis **l'article du cours** correspondant (chapitre, points clés en couleurs, « Contexte et explication » dépliable) et le bouton **Lire l'article dans la fiche →**. Échap, × ou un clic à côté ferment le panneau. Les 259 cases des 21 frises et tous les éléments des frises du cours ont leur article.
+
+**Chercher par date** (en haut de la page Frises) : tape
+- une année : `1956` ;
+- une période : `1947-1950`, `de 1947 à 1950`, `1960-62` ;
+- un mois ou un jour : `octobre 1973`, `12 mars 1947` (s'il n'y a rien ce mois-là, toute l'année s'affiche) ;
+- une décennie : `années 60`, `années 1930` ;
+- un siècle : `XIXe siècle`, `XXe` ;
+- un mot, seul ou avec une date : `Suez`, `1956 Hongrie`.
+
+Les résultats viennent des 21 frises et des frises du cours, sans doublon, dans l'ordre chronologique ; en dessous, **Périodes en cours** liste les phases qui couvrent la date (ex. « Guerre d'Algérie 1954-1962 » pour 1956). Touche une ligne pour ouvrir son article, puis **Voir la frise « … »** pour aller sur sa frise. Une adresse comme `frises.html?d=1956` lance directement la recherche.
+
 Les frises sont définies dans `frises-themes.json`, qu'on peut compléter. Pour chaque frise :
 - `phases` : début `a` et fin `b` en [année, mois, jour], `k` = type de phase, `l` = ligne 0 ou 1 si deux phases se chevauchent ;
-- `events` : `y`, `m`, `d` et le texte `t`.
+- `events` : `y`, `m`, `d` et le texte `t` ;
+- pour les deux, facultatif : `art` = l'article du cours à ouvrir, sous la forme `"C5#truman"` (numéro du chapitre, puis ce qui suit le `#` dans l'adresse de la fiche), et `x` = le court texte affiché dans le panneau. Sans `art`, le site choisit tout seul l'article le plus proche (même titre, même date). Dans `placer.json`, le champ `a` d'une date (`"M1-T1-C5#marshall"`) joue le même rôle.
 
 Navigation : sur PC, les frises et le jeu Placer utilisent toute la largeur de l'écran. Les frises du cours glissent par la carte graphique : le dessin n'est pas recalculé pendant le déplacement, il est seulement redessiné net après un zoom.
 

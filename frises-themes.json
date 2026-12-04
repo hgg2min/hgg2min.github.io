@@ -32,7 +32,9 @@
      1890
     ],
     "t": "Système bismarckien",
-    "k": "equi"
+    "k": "equi",
+    "art": "C2#systeme-d-alliances",
+    "x": "De 1871 à 1890, Bismarck isole la France par une toile d'alliances (Entente des trois empereurs, Triple Alliance, traité de réassurance avec la Russie). Son renvoi par Guillaume II en 1890 met fin au système."
    },
    {
     "a": [
@@ -42,7 +44,9 @@
      1904
     ],
     "t": "Rivalités coloniales",
-    "k": "imp"
+    "k": "imp",
+    "art": "C2#second-age-colonial",
+    "x": "Les Européens se disputent l'Afrique et l'Asie : Fachoda (1898) entre Français et Britanniques, guerre des Boers, Weltpolitik allemande. Ces rivalités se règlent encore par la négociation."
    },
    {
     "a": [
@@ -53,7 +57,9 @@
      8
     ],
     "t": "Crises et course aux armements",
-    "k": "cris"
+    "k": "cris",
+    "art": "C2#engrenage-des-alliances",
+    "x": "Crises marocaines, crise bosniaque (1908), guerres balkaniques : chaque crise raidit les deux blocs. Course navale anglo-allemande et service militaire allongé (loi des trois ans en France, 1913) préparent l'engrenage de 1914."
    }
   ],
   "events": [
@@ -62,21 +68,27 @@
     "t": "Proclamation de l'Empire allemand",
     "m": 1,
     "d": 18,
-    "f": "de1"
+    "f": "de1",
+    "art": "C2#systeme-d-alliances",
+    "x": "Le 18 janvier 1871, dans la galerie des Glaces de Versailles, Guillaume Ier de Prusse est proclamé empereur allemand au lendemain de la victoire sur la France. Bismarck isole ensuite la France, amputée de l'Alsace-Moselle, par un jeu d'alliances."
    },
    {
     "y": 1882,
     "t": "Triple Alliance",
     "m": 5,
     "d": 20,
-    "f": "de1"
+    "f": "de1",
+    "art": "C2#systeme-d-alliances",
+    "x": "Alliance défensive de l'Allemagne, de l'Autriche-Hongrie et de l'Italie (20 mai 1882), pièce maîtresse du système bismarckien. Elle forme plus tard un bloc continental face à la Triple Entente."
    },
    {
     "y": 1884,
     "t": "Conférence de Berlin sur l'Afrique",
     "m": 11,
     "d": 15,
-    "f": "de1"
+    "f": "de1",
+    "art": "C2#partage-de-l-afrique",
+    "x": "Réunie par Bismarck (novembre 1884-février 1885), elle fixe les règles du partage de l'Afrique : pour revendiquer une côte, une puissance doit l'occuper effectivement. Le Congo devient la propriété personnelle de Léopold II."
    },
    {
     "y": 1898,
@@ -96,26 +108,34 @@
     "t": "Première crise marocaine (Tanger)",
     "m": 3,
     "d": 31,
-    "f": "de1"
+    "f": "de1",
+    "art": "C2#crises-marocaines",
+    "x": "Guillaume II débarque à Tanger (31 mars 1905) pour contester l'influence française au Maroc. La conférence d'Algésiras (1906) donne raison à la France, soutenue par le Royaume-Uni : l'Entente cordiale en sort renforcée."
    },
    {
     "y": 1907,
     "t": "Accord anglo-russe : Triple Entente",
     "m": 8,
     "d": 31,
-    "f": "gb"
+    "f": "gb",
+    "art": "C2#systeme-d-alliances",
+    "x": "Londres et Saint-Pétersbourg règlent leurs rivalités en Asie (Perse, Afghanistan, Tibet). Avec l'alliance franco-russe (1892) et l'Entente cordiale (1904), l'accord forme la Triple Entente face à la Triple Alliance."
    },
    {
     "y": 1911,
     "t": "Crise d'Agadir",
     "m": 7,
     "d": 1,
-    "f": "de1"
+    "f": "de1",
+    "art": "C2#crises-marocaines",
+    "x": "L'Allemagne envoie la canonnière Panther à Agadir (1er juillet 1911). Elle laisse finalement le Maroc à la France contre une partie du Congo : la crise durcit les opinions et relance la course aux armements."
    },
    {
     "y": 1912,
     "t": "Guerres balkaniques",
-    "m": 10
+    "m": 10,
+    "art": "C2#guerres-balkaniques",
+    "x": "En 1912, la Ligue balkanique (Serbie, Bulgarie, Grèce, Monténégro) chasse presque entièrement l'Empire ottoman d'Europe ; en 1913, les vainqueurs se déchirent pour le partage. La Serbie agrandie inquiète l'Autriche-Hongrie."
    }
   ]
  },
@@ -148,7 +168,9 @@
      11
     ],
     "t": "Guerre de mouvement",
-    "k": "mvt"
+    "k": "mvt",
+    "art": "C3#nouvelle-guerre-de-trente-ans",
+    "x": "Août-novembre 1914 : invasion de la Belgique, bataille des frontières, Marne puis « course à la mer ». Les pertes sont énormes : plus de 300 000 morts français en cinq mois."
    },
    {
     "a": [
@@ -160,7 +182,9 @@
      3
     ],
     "t": "Guerre de position (tranchées)",
-    "k": "pos"
+    "k": "pos",
+    "art": "C3#brutalisation",
+    "x": "De fin 1914 à 1918, le front occidental se fige sur 700 km de tranchées. Les offensives (Verdun, Somme, Chemin des Dames) ne percent pas : c'est la guerre d'usure, qui mobilise toute la société (guerre totale)."
    },
    {
     "a": [
@@ -173,7 +197,9 @@
      11
     ],
     "t": "Retour du mouvement",
-    "k": "mvt"
+    "k": "mvt",
+    "art": "C3#traite-de-brest-litovsk",
+    "x": "Libérée du front russe par Brest-Litovsk, l'Allemagne lance ses offensives du printemps 1918. Elles échouent ; la contre-offensive alliée, avec les chars et l'arrivée massive des Américains, force l'armistice."
    }
   ],
   "events": [
@@ -183,14 +209,18 @@
     "d": 28,
     "t": "Attentat de Sarajevo",
     "f": "at",
-    "s": "s"
+    "s": "s",
+    "art": "C2#crise-de-juillet-1914",
+    "x": "Le 28 juin 1914, l'archiduc François-Ferdinand, héritier de l'Autriche-Hongrie, est assassiné à Sarajevo par Gavrilo Princip, un nationaliste serbe de Bosnie. Le jeu des alliances transforme l'attentat en guerre européenne en cinq semaines."
    },
    {
     "y": 1914,
     "m": 9,
     "t": "Bataille de la Marne",
     "f": "fr",
-    "s": "n"
+    "s": "n",
+    "art": "C3#nouvelle-guerre-de-trente-ans",
+    "x": "Début septembre 1914, Joffre arrête l'offensive allemande à l'est de Paris : le plan Schlieffen (battre la France en six semaines) échoue. Après la « course à la mer », le front se fige : la guerre sera longue."
    },
    {
     "y": 1916,
@@ -198,7 +228,9 @@
     "d": 21,
     "t": "Début de la bataille de Verdun",
     "f": "fr",
-    "s": "n"
+    "s": "n",
+    "art": "C3#brutalisation",
+    "x": "De février à décembre 1916, Allemands et Français s'affrontent à Verdun : environ 300 000 morts pour un front presque inchangé. La bataille symbolise la guerre d'usure et la violence de masse des tranchées."
    },
    {
     "y": 1916,
@@ -206,7 +238,9 @@
     "d": 1,
     "t": "Offensive de la Somme",
     "f": "gb",
-    "s": "n"
+    "s": "n",
+    "art": "C3#brutalisation",
+    "x": "Offensive franco-britannique lancée le 1er juillet 1916 pour soulager Verdun ; le premier jour coûte près de 20 000 morts aux Britanniques. Plus d'un million de victimes au total pour quelques kilomètres gagnés."
    },
    {
     "y": 1917,
@@ -230,7 +264,9 @@
     "d": 11,
     "t": "Armistice (Rethondes)",
     "f": "fr",
-    "s": "n"
+    "s": "n",
+    "art": "C3#conference-de-la-paix",
+    "x": "Signé le 11 novembre 1918 dans un wagon à Rethondes (forêt de Compiègne), il arrête les combats alors que l'Allemagne n'a pas été envahie, ce qui nourrit ensuite la légende du « coup de poignard dans le dos »."
    },
    {
     "y": 1919,
@@ -294,7 +330,9 @@
      1928
     ],
     "t": "NEP",
-    "k": "nep"
+    "k": "nep",
+    "art": "C3#grand-tournant-stalinien",
+    "x": "La Nouvelle politique économique (1921-1928) rétablit un peu de marché (petit commerce, paysans libres de vendre) après le désastre du communisme de guerre. Staline l'abandonne en 1928-1929."
    },
    {
     "a": [
@@ -305,7 +343,9 @@
      6
     ],
     "t": "Plans quinquennaux et terreur",
-    "k": "stal"
+    "k": "stal",
+    "art": "C3#grand-tournant-stalinien",
+    "x": "Industrialisation à marche forcée, collectivisation, famines, Goulag et Grande Terreur : l'URSS devient une puissance industrielle au prix de millions de morts."
    },
    {
     "a": [
@@ -318,7 +358,9 @@
     ],
     "t": "Grande Guerre patriotique",
     "k": "guerre",
-    "f": "urss"
+    "f": "urss",
+    "art": "C4#operation-barbarossa",
+    "x": "Nom soviétique de la guerre contre l'Allemagne (juin 1941-mai 1945). L'URSS y perd environ 26 millions de personnes, mais l'Armée rouge, victorieuse à Stalingrad, va jusqu'à Berlin."
    },
    {
     "a": [
@@ -330,7 +372,9 @@
      3
     ],
     "t": "Apogée du stalinisme",
-    "k": "stal"
+    "k": "stal",
+    "art": "C5#sovietisme",
+    "x": "Après 1945, Staline est au faîte de sa puissance : culte de la personnalité, glacis des démocraties populaires, nouvelles purges (« complot des blouses blanches », 1953). Sa mort ouvre la déstalinisation."
    }
   ],
   "events": [
@@ -338,14 +382,18 @@
     "y": 1917,
     "t": "Révolution de février : abdication du tsar",
     "m": 3,
-    "f": "ru"
+    "f": "ru",
+    "art": "C3#revolution-russe",
+    "x": "En février 1917 (mars selon notre calendrier), émeutes de la faim et mutineries à Petrograd : Nicolas II abdique. Un gouvernement provisoire libéral cohabite avec les soviets d'ouvriers et de soldats et poursuit la guerre."
    },
    {
     "y": 1917,
     "t": "Révolution d'octobre : les bolcheviks au pouvoir",
     "m": 11,
     "d": 7,
-    "f": "urss"
+    "f": "urss",
+    "art": "C3#revolution-russe",
+    "x": "Les 24-25 octobre 1917 (6-7 novembre), les bolcheviks de Lénine et Trotski prennent le pouvoir à Petrograd. Ils signent la paix avec l'Allemagne et instaurent la dictature du parti unique."
    },
    {
     "y": 1918,
@@ -359,30 +407,40 @@
     "t": "Création de l'URSS",
     "m": 12,
     "d": 30,
-    "f": "urss"
+    "f": "urss",
+    "art": "C3#guerre-civile-russe",
+    "x": "Le 30 décembre 1922, après la victoire des Rouges dans la guerre civile, la Russie, l'Ukraine, la Biélorussie et la Transcaucasie forment l'Union des républiques socialistes soviétiques, État fédéral tenu par le parti communiste."
    },
    {
     "y": 1924,
     "t": "Mort de Lénine",
     "m": 1,
     "d": 21,
-    "f": "urss"
+    "f": "urss",
+    "art": "C3#grand-tournant-stalinien",
+    "x": "Lénine meurt le 21 janvier 1924. Staline, secrétaire général du parti, élimine ensuite ses rivaux (Trotski est exilé en 1929) et s'impose seul à la fin des années 1920."
    },
    {
     "y": 1928,
     "t": "Premier plan quinquennal",
     "m": 10,
-    "f": "urss"
+    "f": "urss",
+    "art": "C3#grand-tournant-stalinien",
+    "x": "Lancé en 1928, il fixe des objectifs de production à l'industrie lourde (acier, charbon, électricité). Il va de pair avec la collectivisation forcée des terres : c'est le « grand tournant » qui met fin à la NEP."
    },
    {
     "y": 1932,
     "t": "Grande famine en Ukraine",
-    "f": "urss"
+    "f": "urss",
+    "art": "C3#grand-tournant-stalinien",
+    "x": "En 1932-1933, la collectivisation et les réquisitions provoquent une famine qui tue environ 4 millions d'Ukrainiens (l'Holodomor) et des millions d'autres Soviétiques, au Kazakhstan notamment."
    },
    {
     "y": 1937,
     "t": "Grande Terreur",
-    "f": "urss"
+    "f": "urss",
+    "art": "C3#totalitarisme",
+    "x": "En 1937-1938, la police politique (NKVD) arrête plus d'1,5 million de personnes et en exécute environ 700 000 : cadres du parti, officiers, simples citoyens. Les procès de Moscou mettent en scène des aveux forcés."
    },
    {
     "y": 1939,
@@ -396,7 +454,9 @@
     "t": "Mort de Staline",
     "m": 3,
     "d": 5,
-    "f": "urss"
+    "f": "urss",
+    "art": "C5#degel",
+    "x": "Staline meurt le 5 mars 1953. Une direction collective lui succède, puis Khrouchtchev : c'est le début du « dégel » (libérations du Goulag, armistice en Corée, détente prudente)."
    }
   ]
  },
@@ -457,7 +517,9 @@
      9
     ],
     "t": "Montée des tensions",
-    "k": "tens"
+    "k": "tens",
+    "art": "C3#coups-de-force-hitleriens",
+    "x": "De 1933 à 1939, Hitler multiplie les coups de force : sortie de la SDN (1933), réarmement (1935), Rhénanie (1936), Anschluss et Sudètes (1938), Prague (mars 1939). Les démocraties pratiquent l'apaisement jusqu'à Munich."
    }
   ],
   "events": [
@@ -498,7 +560,9 @@
     "y": 1936,
     "m": 7,
     "t": "Début de la guerre d'Espagne",
-    "f": "es"
+    "f": "es",
+    "art": "C3#guerre-d-espagne",
+    "x": "Les 17-18 juillet 1936, le général Franco se soulève contre la République du Front populaire. L'Allemagne et l'Italie l'aident, l'URSS soutient les républicains, la France et le Royaume-Uni choisissent la non-intervention."
    },
    {
     "y": 1938,
@@ -519,7 +583,9 @@
     "m": 9,
     "d": 1,
     "t": "Invasion de la Pologne",
-    "f": "de1"
+    "f": "de1",
+    "art": "C3#pacte-germano-sovietique",
+    "x": "Le 1er septembre 1939, la Wehrmacht envahit la Pologne ; le 3, la France et le Royaume-Uni déclarent la guerre à l'Allemagne. Le 17, l'Armée rouge envahit l'est du pays, comme prévu par le protocole secret du pacte."
    }
   ],
   "ic": "drapeau"
@@ -559,7 +625,9 @@
     ],
     "t": "Crise de l'après-guerre",
     "k": "crise",
-    "l": 0
+    "l": 0,
+    "art": "C3#brutalisation",
+    "x": "En Italie (« victoire mutilée ») comme en Allemagne (défaite, Versailles), l'après-guerre est fait de crise sociale, de peur du bolchevisme et de violence des anciens combattants : le terreau des fascismes."
    },
    {
     "a": [
@@ -573,7 +641,9 @@
     "t": "Italie fasciste",
     "k": "it",
     "l": 0,
-    "f": "it"
+    "f": "it",
+    "art": "C3#fascisme",
+    "x": "De la marche sur Rome (1922) à la chute de Mussolini (juillet 1943), le fascisme encadre la société (jeunesse, corporatisme), exalte la nation et l'empire, puis s'aligne sur l'Allemagne (Axe, lois raciales de 1938)."
    },
    {
     "a": [
@@ -587,7 +657,9 @@
     "t": "Allemagne nazie",
     "k": "de",
     "l": 1,
-    "f": "de1"
+    "f": "de1",
+    "art": "C3#nazisme",
+    "x": "De 1933 à 1945, le IIIe Reich impose un régime totalitaire : parti unique, Gestapo, camps, persécution des Juifs, réarmement et guerre de conquête de l'« espace vital », jusqu'à la Shoah."
    }
   ],
   "events": [
@@ -596,28 +668,36 @@
     "t": "Fondation des Faisceaux de combat",
     "m": 3,
     "d": 23,
-    "f": "it"
+    "f": "it",
+    "art": "C3#fascisme",
+    "x": "Le 23 mars 1919 à Milan, Mussolini fonde les Faisceaux italiens de combat avec d'anciens combattants. Leurs squadristes attaquent socialistes et syndicats ; le mouvement devient le Parti national fasciste en 1921."
    },
    {
     "y": 1922,
     "t": "Marche sur Rome",
     "m": 10,
     "d": 28,
-    "f": "it"
+    "f": "it",
+    "art": "C3#fascisme",
+    "x": "Fin octobre 1922, des milliers de chemises noires convergent vers Rome. Le roi Victor-Emmanuel III refuse l'état de siège et nomme Mussolini président du Conseil (30 octobre) : le fascisme arrive au pouvoir légalement."
    },
    {
     "y": 1923,
     "t": "Putsch de la Brasserie (Munich)",
     "m": 11,
     "d": 8,
-    "f": "de1"
+    "f": "de1",
+    "art": "C3#montee-electorale-du-nazisme",
+    "x": "Les 8-9 novembre 1923 à Munich, Hitler tente un coup d'État contre la Bavière. Il échoue ; en prison, il écrit Mein Kampf et choisit ensuite la voie électorale vers le pouvoir."
    },
    {
     "y": 1925,
     "t": "Mussolini instaure la dictature",
     "m": 1,
     "d": 3,
-    "f": "it"
+    "f": "it",
+    "art": "C3#fascisme",
+    "x": "Après l'assassinat du député socialiste Matteotti (1924), Mussolini assume la violence (discours du 3 janvier 1925) et instaure la dictature : partis dissous, presse muselée, lois « fascistissimes » de 1925-1926."
    },
    {
     "y": 1933,
@@ -631,21 +711,27 @@
     "t": "Loi des pleins pouvoirs",
     "m": 3,
     "d": 23,
-    "f": "de1"
+    "f": "de1",
+    "art": "C3#nazisme",
+    "x": "Le 23 mars 1933, le Reichstag vote les pleins pouvoirs à Hitler pour quatre ans. Les partis sont dissous ou se sabordent : en juillet, le parti nazi est parti unique."
    },
    {
     "y": 1935,
     "t": "Lois de Nuremberg",
     "m": 9,
     "d": 15,
-    "f": "de1"
+    "f": "de1",
+    "art": "C3#nazisme",
+    "x": "Adoptées le 15 septembre 1935, elles retirent la citoyenneté aux Juifs allemands et interdisent mariages et relations entre Juifs et « Aryens ». L'antisémitisme devient loi d'État."
    },
    {
     "y": 1935,
     "t": "Invasion de l'Éthiopie",
     "m": 10,
     "d": 3,
-    "f": "it"
+    "f": "it",
+    "art": "C3#guerre-d-ethiopie",
+    "x": "En octobre 1935, l'Italie envahit l'Éthiopie, membre de la SDN. Les sanctions de la SDN, timides (pas d'embargo sur le pétrole), échouent ; Mussolini proclame l'empire en mai 1936 et se rapproche d'Hitler."
    },
    {
     "y": 1936,
@@ -659,7 +745,9 @@
     "t": "Nuit de cristal",
     "m": 11,
     "d": 9,
-    "f": "de1"
+    "f": "de1",
+    "art": "C3#nazisme",
+    "x": "Les 9-10 novembre 1938, un pogrom organisé par les nazis détruit synagogues et commerces juifs dans tout le Reich ; une centaine de Juifs sont tués et 30 000 envoyés en camp de concentration."
    }
   ]
  },
@@ -705,7 +793,9 @@
      9
     ],
     "t": "Réponses à la crise",
-    "k": "rep"
+    "k": "rep",
+    "art": "C3#politiques-de-lutte-contre-la-crise",
+    "x": "Déflation (Brüning, Laval), dévaluations, New Deal aux États-Unis, réarmement et autarcie en Allemagne, Front populaire en France : les États interviennent de plus en plus, avec des résultats inégaux."
    }
   ],
   "events": [
@@ -721,27 +811,35 @@
     "t": "Tarif Hawley-Smoot (protectionnisme)",
     "m": 6,
     "d": 17,
-    "f": "us"
+    "f": "us",
+    "art": "C3#repli-et-blocs-monetaires",
+    "x": "En juin 1930, les États-Unis relèvent fortement leurs droits de douane. Les autres pays ripostent : le commerce mondial s'effondre des deux tiers entre 1929 et 1933 et la crise se propage."
    },
    {
     "y": 1931,
     "t": "Faillite du Kredit-Anstalt (Vienne)",
     "m": 5,
     "d": 11,
-    "f": "at"
+    "f": "at",
+    "art": "C3#grande-depression",
+    "x": "En mai 1931, la faillite de la plus grande banque autrichienne déclenche une panique bancaire en Europe centrale puis en Allemagne : la crise américaine devient mondiale et financière."
    },
    {
     "y": 1931,
     "t": "Le Royaume-Uni abandonne l'étalon-or",
     "m": 9,
     "d": 21,
-    "f": "gb"
+    "f": "gb",
+    "art": "C3#repli-et-blocs-monetaires",
+    "x": "Le 21 septembre 1931, le Royaume-Uni suspend la convertibilité de la livre en or et la dévalue. C'est la fin de l'étalon de change-or et le début des blocs monétaires (sterling, dollar, or)."
    },
    {
     "y": 1932,
     "t": "Conférence d'Ottawa : préférence impériale",
     "m": 7,
-    "f": "gb"
+    "f": "gb",
+    "art": "C3#repli-et-blocs-monetaires",
+    "x": "À l'été 1932, le Royaume-Uni et ses dominions adoptent la préférence impériale : tarifs réduits entre membres de l'Empire, barrières face aux autres. Le libre-échange britannique est abandonné."
    },
    {
     "y": 1933,
@@ -755,7 +853,9 @@
     "t": "Échec de la conférence de Londres",
     "m": 6,
     "d": 12,
-    "f": "gb"
+    "f": "gb",
+    "art": "C3#repli-et-blocs-monetaires",
+    "x": "En juin-juillet 1933, 66 pays tentent de stabiliser les monnaies et de relancer le commerce. Roosevelt, qui vient de dévaluer le dollar, refuse tout accord : chacun choisit sa propre politique."
    },
    {
     "y": 1936,
@@ -807,7 +907,9 @@
      9
     ],
     "t": "Exclusion et persécutions",
-    "k": "excl"
+    "k": "excl",
+    "art": "C3#nazisme",
+    "x": "De 1933 à 1939, les Juifs allemands sont exclus pas à pas : boycott, fonction publique, lois de Nuremberg, « aryanisation » des biens, Nuit de cristal. La moitié environ émigre."
    },
    {
     "a": [
@@ -819,7 +921,9 @@
      6
     ],
     "t": "Ghettos",
-    "k": "ghetto"
+    "k": "ghetto",
+    "art": "C4#shoah",
+    "x": "Après l'invasion de la Pologne, les nazis concentrent les Juifs dans des ghettos fermés (Lodz, Varsovie). La faim et les épidémies y tuent des centaines de milliers de personnes."
    },
    {
     "a": [
@@ -831,7 +935,9 @@
      5
     ],
     "t": "Extermination",
-    "k": "ext"
+    "k": "ext",
+    "art": "C4#genocide",
+    "x": "De 1941 à 1945, fusillades de masse à l'Est puis centres de mise à mort (Chelmno, Belzec, Sobibor, Treblinka, Auschwitz-Birkenau) : environ 6 millions de Juifs sont assassinés."
    }
   ],
   "events": [
@@ -839,54 +945,72 @@
     "y": 1933,
     "t": "Boycott des commerces juifs",
     "m": 4,
-    "d": 1
+    "d": 1,
+    "art": "C3#nazisme",
+    "x": "Le 1er avril 1933, les SA appellent au boycott des magasins, médecins et avocats juifs. Une semaine plus tard, les fonctionnaires juifs sont exclus : la persécution légale commence."
    },
    {
     "y": 1935,
     "t": "Lois de Nuremberg",
     "m": 9,
-    "d": 15
+    "d": 15,
+    "art": "C3#nazisme",
+    "x": "Septembre 1935 : les Juifs deviennent des « ressortissants » sans droits politiques ; mariages et relations avec des « Aryens » sont interdits. L'exclusion est désormais inscrite dans la loi."
    },
    {
     "y": 1938,
     "t": "Nuit de cristal",
     "m": 11,
-    "d": 9
+    "d": 9,
+    "art": "C3#nazisme",
+    "x": "Pogrom des 9-10 novembre 1938 : synagogues incendiées, magasins pillés, 30 000 Juifs internés. Les Juifs sont ensuite exclus de l'économie ; beaucoup cherchent à émigrer."
    },
    {
     "y": 1940,
     "t": "Fermeture du ghetto de Varsovie",
     "m": 11,
-    "d": 15
+    "d": 15,
+    "art": "C4#shoah",
+    "x": "En novembre 1940, les nazis enferment plus de 400 000 Juifs dans le ghetto de Varsovie. La faim et le typhus y tuent environ 100 000 personnes avant les déportations vers Treblinka (1942)."
    },
    {
     "y": 1941,
     "t": "Massacres par les Einsatzgruppen",
-    "m": 6
+    "m": 6,
+    "art": "C4#shoah",
+    "x": "Derrière l'invasion de l'URSS (été 1941), des unités mobiles de la SS fusillent les Juifs en masse : 33 771 à Babi Yar, près de Kiev, en deux jours (septembre 1941). C'est la « Shoah par balles », environ 1,5 million de victimes."
    },
    {
     "y": 1942,
     "t": "Conférence de Wannsee",
     "m": 1,
-    "d": 20
+    "d": 20,
+    "art": "C4#shoah",
+    "x": "Le 20 janvier 1942, Heydrich réunit de hauts fonctionnaires près de Berlin pour coordonner la « solution finale » : la déportation et l'extermination des 11 millions de Juifs d'Europe."
    },
    {
     "y": 1942,
     "t": "Rafle du Vél' d'Hiv",
     "m": 7,
-    "d": 16
+    "d": 16,
+    "art": "C4#shoah",
+    "x": "Les 16 et 17 juillet 1942, la police française arrête 13 000 Juifs à Paris, dont 4 000 enfants, à la demande des nazis et avec l'accord de Vichy. Presque tous sont déportés à Auschwitz."
    },
    {
     "y": 1943,
     "t": "Insurrection du ghetto de Varsovie",
     "m": 4,
-    "d": 19
+    "d": 19,
+    "art": "C4#shoah",
+    "x": "Le 19 avril 1943, les derniers Juifs du ghetto de Varsovie se soulèvent contre la SS venue les déporter. Ils tiennent près d'un mois ; le ghetto est rasé."
    },
    {
     "y": 1945,
     "t": "Libération d'Auschwitz",
     "m": 1,
-    "d": 27
+    "d": 27,
+    "art": "C4#decouverte-des-camps",
+    "x": "Le 27 janvier 1945, l'Armée rouge entre à Auschwitz-Birkenau, où plus d'un million de personnes, en très grande majorité juives, ont été assassinées. Le monde découvre l'ampleur du génocide."
    }
   ]
  },
@@ -941,7 +1065,9 @@
     "t": "Expansion japonaise",
     "k": "jap",
     "l": 1,
-    "f": "jp"
+    "f": "jp",
+    "art": "C6#choc-de-l-occupation-japonaise",
+    "x": "De Pearl Harbor (décembre 1941) au printemps 1942, le Japon conquiert les Philippines, la Malaisie, Singapour, les Indes néerlandaises et la Birmanie, au nom d'une « sphère de coprospérité » asiatique."
    },
    {
     "a": [
@@ -956,7 +1082,9 @@
     "t": "Reconquête américaine",
     "k": "us",
     "l": 1,
-    "f": "us"
+    "f": "us",
+    "art": "C4#grands-tournants-de-la-guerre",
+    "x": "De Midway (1942) à Okinawa (1945), les Américains reprennent les îles une à une (« saut de puce »), puis bombardent le Japon (Tokyo, mars 1945) jusqu'aux bombes atomiques."
    }
   ],
   "events": [
@@ -966,7 +1094,9 @@
     "m": 7,
     "d": 7,
     "f": "jp",
-    "s": "s"
+    "s": "s",
+    "art": "C3#guerre-sino-japonaise",
+    "x": "Le 7 juillet 1937, un accrochage entre soldats chinois et japonais près de Pékin sert de prétexte au Japon pour envahir la Chine du Nord puis de l'Est : c'est le début de la guerre sino-japonaise."
    },
    {
     "y": 1937,
@@ -974,7 +1104,9 @@
     "m": 12,
     "d": 13,
     "f": "jp",
-    "s": "s"
+    "s": "s",
+    "art": "C3#guerre-sino-japonaise",
+    "x": "Après la prise de Nankin, capitale nationaliste (décembre 1937), l'armée japonaise massacre pendant six semaines civils et prisonniers : de 100 000 à 300 000 morts selon les estimations, et des viols de masse."
    },
    {
     "y": 1941,
@@ -990,7 +1122,9 @@
     "m": 2,
     "d": 15,
     "f": "jp",
-    "s": "s"
+    "s": "s",
+    "art": "C6#choc-de-l-occupation-japonaise",
+    "x": "Le 15 février 1942, la base britannique de Singapour capitule devant le Japon : 80 000 soldats sont faits prisonniers. Cette défaite humiliante ruine le prestige des Européens en Asie."
    },
    {
     "y": 1942,
@@ -998,7 +1132,9 @@
     "m": 6,
     "d": 4,
     "f": "us",
-    "s": "n"
+    "s": "n",
+    "art": "C4#grands-tournants-de-la-guerre",
+    "x": "Du 4 au 7 juin 1942, l'aéronavale américaine coule quatre porte-avions japonais près de l'atoll de Midway. Le Japon perd l'initiative dans le Pacifique."
    },
    {
     "y": 1942,
@@ -1006,7 +1142,9 @@
     "m": 8,
     "d": 7,
     "f": "us",
-    "s": "n"
+    "s": "n",
+    "art": "C4#grands-tournants-de-la-guerre",
+    "x": "D'août 1942 à février 1943, les Américains disputent l'île de Guadalcanal (îles Salomon) aux Japonais : première victoire terrestre alliée dans le Pacifique et début de la reconquête."
    },
    {
     "y": 1944,
@@ -1014,7 +1152,9 @@
     "m": 10,
     "d": 23,
     "f": "us",
-    "s": "n"
+    "s": "n",
+    "art": "C4#grands-tournants-de-la-guerre",
+    "x": "En octobre 1944, la plus grande bataille navale de l'histoire, aux Philippines, détruit l'essentiel de la flotte japonaise. Les premiers kamikazes y apparaissent."
    },
    {
     "y": 1945,
@@ -1022,7 +1162,9 @@
     "m": 4,
     "d": 1,
     "f": "us",
-    "s": "n"
+    "s": "n",
+    "art": "C4#hiroshima-et-nagasaki",
+    "x": "D'avril à juin 1945, la conquête de l'île d'Okinawa coûte plus de 12 000 morts américains et plus de 100 000 morts japonais, civils compris. Ce prix pèse dans la décision d'employer la bombe atomique."
    },
    {
     "y": 1945,
@@ -1038,7 +1180,9 @@
     "m": 9,
     "d": 2,
     "f": "jp",
-    "s": "s"
+    "s": "s",
+    "art": "C4#capitulation-sans-conditions",
+    "x": "Après Hiroshima, Nagasaki et l'entrée en guerre de l'URSS, l'empereur Hirohito annonce la capitulation le 15 août 1945 ; elle est signée le 2 septembre sur le cuirassé Missouri."
    }
   ],
   "split": [
@@ -1081,7 +1225,9 @@
     ],
     "t": "L'Axe domine",
     "k": "axe",
-    "f": "de1"
+    "f": "de1",
+    "art": "C4#guerre-totale",
+    "x": "De 1939 à 1942, l'Allemagne et ses alliés dominent : Pologne, France, Balkans, invasion de l'URSS ; le Japon conquiert l'Asie du Sud-Est. Le Royaume-Uni résiste seul jusqu'à l'entrée en guerre de l'URSS et des États-Unis (1941)."
    },
    {
     "a": [
@@ -1093,7 +1239,9 @@
      7
     ],
     "t": "Le tournant",
-    "k": "tour"
+    "k": "tour",
+    "art": "C4#grands-tournants-de-la-guerre",
+    "x": "Fin 1942-1943 : Midway, El-Alamein, débarquement en Afrique du Nord, Stalingrad. L'Axe perd l'initiative partout ; la puissance industrielle américaine fait la différence."
    },
    {
     "a": [
@@ -1107,7 +1255,9 @@
     ],
     "t": "Reflux de l'Axe",
     "k": "all",
-    "f": "de1"
+    "f": "de1",
+    "art": "C4#debarquement-de-normandie",
+    "x": "De 1943 à 1945, l'Axe recule : Italie (1943), offensives soviétiques, débarquements de Normandie et de Provence (1944), reconquête du Pacifique, jusqu'aux capitulations de mai et septembre 1945."
    }
   ],
   "events": [
@@ -1117,7 +1267,9 @@
     "d": 1,
     "t": "Invasion de la Pologne",
     "f": "de1",
-    "s": "s"
+    "s": "s",
+    "art": "C3#pacte-germano-sovietique",
+    "x": "Le 1er septembre 1939, l'Allemagne attaque la Pologne, vaincue en un mois et partagée avec l'URSS. La France et le Royaume-Uni déclarent la guerre le 3 septembre."
    },
    {
     "y": 1940,
@@ -1125,7 +1277,9 @@
     "d": 22,
     "t": "Armistice : défaite de la France",
     "f": "de1",
-    "s": "s"
+    "s": "s",
+    "art": "C4#grands-tournants-de-la-guerre",
+    "x": "Après la percée allemande de mai 1940, le maréchal Pétain signe l'armistice le 22 juin 1940 à Rethondes : la France est coupée en deux et le régime de Vichy collabore. De Gaulle a appelé à résister le 18 juin."
    },
    {
     "y": 1941,
@@ -1149,7 +1303,9 @@
     "d": 2,
     "t": "Capitulation allemande à Stalingrad",
     "f": "urss",
-    "s": "n"
+    "s": "n",
+    "art": "C4#bataille-de-stalingrad",
+    "x": "Le 2 février 1943, la VIe armée allemande de von Paulus capitule à Stalingrad après cinq mois de combats. C'est le tournant de la guerre à l'Est."
    },
    {
     "y": 1944,
@@ -1165,7 +1321,9 @@
     "d": 8,
     "t": "Capitulation de l'Allemagne",
     "f": "de1",
-    "s": "s"
+    "s": "s",
+    "art": "C4#capitulation-sans-conditions",
+    "x": "Hitler s'est suicidé le 30 avril 1945. L'Allemagne capitule sans conditions à Reims le 7 mai, puis à Berlin le 8 mai (le 9 pour les Soviétiques)."
    },
    {
     "y": 1945,
@@ -1181,7 +1339,9 @@
     "d": 2,
     "t": "Capitulation du Japon",
     "f": "jp",
-    "s": "s"
+    "s": "s",
+    "art": "C4#capitulation-sans-conditions",
+    "x": "Le Japon capitule le 2 septembre 1945 en baie de Tokyo, après les bombes d'Hiroshima et de Nagasaki et l'offensive soviétique en Mandchourie : fin de la Seconde Guerre mondiale."
    }
   ],
   "ic": "char",
@@ -1223,7 +1383,9 @@
      9
     ],
     "t": "Guerre mondiale",
-    "k": "guerre"
+    "k": "guerre",
+    "art": "C4#genese-des-nations-unies",
+    "x": "Pendant la guerre, les Alliés préparent déjà la paix : Charte de l'Atlantique (1941), Déclaration des Nations unies (1942), Bretton Woods et Dumbarton Oaks (1944), Yalta (1945)."
    },
    {
     "a": [
@@ -1235,7 +1397,9 @@
      3
     ],
     "t": "Nouvel ordre mondial",
-    "k": "ordre"
+    "k": "ordre",
+    "art": "C4#moment-1945-1947",
+    "x": "De 1945 à 1947, les vainqueurs bâtissent l'ONU, le FMI et la Banque mondiale, jugent les criminels de guerre et redessinent l'Europe ; l'entente entre Américains et Soviétiques se défait vite."
    },
    {
     "a": [
@@ -1247,7 +1411,9 @@
      12
     ],
     "t": "Début de la guerre froide",
-    "k": "rupt"
+    "k": "rupt",
+    "art": "C4#rideau-de-fer",
+    "x": "De 1947 à 1949, le monde se coupe en deux : doctrine Truman et plan Marshall, doctrine Jdanov, coup de Prague, blocus de Berlin, OTAN et bombe atomique soviétique."
    }
   ],
   "events": [
@@ -1287,14 +1453,18 @@
     "y": 1945,
     "m": 11,
     "t": "Ouverture du procès de Nuremberg",
-    "f": "onu"
+    "f": "onu",
+    "art": "C4#proces-de-nuremberg",
+    "x": "Le 20 novembre 1945 s'ouvre devant un tribunal militaire international le procès de 24 dirigeants nazis. Douze sont condamnés à mort : pour la première fois, des crimes contre l'humanité sont jugés."
    },
    {
     "y": 1947,
     "m": 3,
     "d": 12,
     "t": "Doctrine Truman",
-    "f": "us"
+    "f": "us",
+    "art": "C5#truman",
+    "x": "Le 12 mars 1947, Truman demande au Congrès d'aider la Grèce et la Turquie : les États-Unis s'engagent à « contenir » l'expansion communiste partout dans le monde. C'est la fin de l'isolationnisme et l'acte de naissance de la guerre froide."
    },
    {
     "y": 1947,
@@ -1348,7 +1518,9 @@
     ],
     "t": "République de Chine",
     "k": "rep",
-    "f": "roc"
+    "f": "roc",
+    "art": "C3#guerre-civile-chinoise",
+    "x": "De 1912 à 1949, la République est déchirée : seigneurs de la guerre, unification par le Guomindang de Tchang Kaï-chek (1928), guerre civile contre les communistes, invasion japonaise (1937-1945)."
    },
    {
     "a": [
@@ -1361,7 +1533,9 @@
     ],
     "t": "Chine de Mao",
     "k": "mao",
-    "f": "cn"
+    "f": "cn",
+    "art": "C5#maoisme",
+    "x": "De 1949 à 1976, Mao construit un communisme chinois : réforme agraire, Grand Bond en avant, rupture avec l'URSS (1960-1962), Révolution culturelle, puis rapprochement avec les États-Unis."
    },
    {
     "a": [
@@ -1373,7 +1547,9 @@
     ],
     "t": "Réformes de Deng Xiaoping",
     "k": "deng",
-    "f": "cn"
+    "f": "cn",
+    "art": "C6#dragons-asiatiques",
+    "x": "À partir de 1978, Deng Xiaoping associe ouverture économique (« socialisme de marché ») et maintien du parti unique, comme le montre la répression de Tian'anmen en 1989."
    }
   ],
   "events": [
@@ -1382,64 +1558,84 @@
     "t": "Révolution : fin de l'empire",
     "m": 10,
     "d": 10,
-    "f": "roc"
+    "f": "roc",
+    "art": "C2#revolution-chinoise",
+    "x": "En octobre 1911, une insurrection à Wuchang renverse la dynastie mandchoue des Qing. Sun Yat-sen proclame la République le 1er janvier 1912 ; le dernier empereur, Puyi, abdique en février."
    },
    {
     "y": 1921,
     "t": "Fondation du Parti communiste chinois",
     "m": 7,
-    "f": "cn"
+    "f": "cn",
+    "art": "C3#guerre-civile-chinoise",
+    "x": "Le Parti communiste chinois est fondé à Shanghai en juillet 1921, avec l'aide du Komintern ; Mao Zedong est parmi les délégués. Allié d'abord au Guomindang, il est écrasé par Tchang Kaï-chek en 1927."
    },
    {
     "y": 1934,
     "t": "Longue Marche",
     "m": 10,
-    "f": "cn"
+    "f": "cn",
+    "art": "C3#guerre-civile-chinoise",
+    "x": "En 1934-1935, encerclés par le Guomindang, les communistes parcourent environ 10 000 km du Jiangxi au Shaanxi. Seuls quelques milliers arrivent, mais Mao en sort chef du parti et la marche devient un mythe fondateur."
    },
    {
     "y": 1949,
     "t": "Mao proclame la République populaire",
     "m": 10,
     "d": 1,
-    "f": "cn"
+    "f": "cn",
+    "art": "C5#maoisme",
+    "x": "Le 1er octobre 1949, à Pékin, Mao proclame la République populaire de Chine après sa victoire sur Tchang Kaï-chek, qui se replie à Taïwan. Le communisme gouverne désormais le pays le plus peuplé du monde."
    },
    {
     "y": 1958,
     "t": "Grand Bond en avant",
-    "f": "cn"
+    "f": "cn",
+    "art": "C5#maoisme",
+    "x": "En 1958, Mao veut rattraper l'Occident en quelques années : communes populaires, petits hauts-fourneaux de village. La production s'effondre et la famine de 1959-1961 tue 30 à 45 millions de personnes."
    },
    {
     "y": 1966,
     "t": "Révolution culturelle",
     "m": 5,
     "d": 16,
-    "f": "cn"
+    "f": "cn",
+    "art": "C5#maoisme",
+    "x": "En 1966, Mao lance les Gardes rouges contre les « révisionnistes » du parti pour reprendre la main. Jusqu'en 1976 : humiliations publiques, purges, jeunes envoyés à la campagne, plus d'un million de morts."
    },
    {
     "y": 1972,
     "t": "Nixon à Pékin",
     "m": 2,
-    "f": "us"
+    "f": "us",
+    "art": "C5#realpolitik",
+    "x": "En février 1972, Nixon rencontre Mao à Pékin, voyage préparé en secret par Kissinger. Profitant de la rupture sino-soviétique, Washington joue la Chine contre l'URSS : la Realpolitik l'emporte sur l'idéologie."
    },
    {
     "y": 1976,
     "t": "Mort de Mao",
     "m": 9,
     "d": 9,
-    "f": "cn"
+    "f": "cn",
+    "art": "C5#maoisme",
+    "x": "Mao meurt le 9 septembre 1976. La « bande des Quatre », dont sa veuve, est arrêtée un mois plus tard ; la Révolution culturelle prend fin et Deng Xiaoping revient au premier plan."
    },
    {
     "y": 1978,
     "t": "Deng lance les réformes",
     "m": 12,
-    "f": "cn"
+    "f": "cn",
+    "art": "C6#dragons-asiatiques",
+    "x": "En décembre 1978, Deng Xiaoping lance les « quatre modernisations » : fin des communes populaires, zones économiques spéciales ouvertes aux capitaux étrangers (Shenzhen). La Chine suit à son tour la voie des dragons asiatiques."
    },
    {
     "y": 1989,
     "t": "Répression de Tian'anmen",
     "m": 6,
     "d": 4,
-    "f": "cn"
+    "f": "cn",
+    "art": "C5#acceleration-histoire",
+    "x": "Au printemps 1989, étudiants et ouvriers réclament des libertés sur la place Tian'anmen. Le 4 juin, l'armée les écrase (des centaines, peut-être des milliers de morts) : contrairement à l'Europe de l'Est, le parti garde le pouvoir."
    }
   ]
  },
@@ -1491,7 +1687,9 @@
      11
     ],
     "t": "Coexistence pacifique et crises",
-    "k": "coex"
+    "k": "coex",
+    "art": "C5#degel",
+    "x": "De 1953 à 1962, Khrouchtchev prône la coexistence pacifique, mais les crises se succèdent : Hongrie et Suez (1956), Spoutnik, mur de Berlin (1961), jusqu'à la crise de Cuba (1962) qui pousse à la détente."
    },
    {
     "a": [
@@ -1541,14 +1739,18 @@
     "m": 6,
     "t": "Blocus de Berlin",
     "f": "urss",
-    "s": "s"
+    "s": "s",
+    "art": "C5#blocus-berlin",
+    "x": "Le 24 juin 1948, Staline coupe les accès terrestres à Berlin-Ouest pour empêcher la naissance d'un État ouest-allemand. Le pont aérien américain ravitaille la ville pendant onze mois ; Staline cède en mai 1949."
    },
    {
     "y": 1950,
     "m": 6,
     "t": "Début de la guerre de Corée",
     "f": "kp",
-    "s": "s"
+    "s": "s",
+    "art": "C5#guerre-coree",
+    "x": "Le 25 juin 1950, la Corée du Nord communiste envahit le Sud. Une force de l'ONU menée par les Américains riposte, la Chine intervient ; l'armistice de Panmunjom (juillet 1953) rétablit la frontière du 38e parallèle."
    },
    {
     "y": 1961,
@@ -1570,14 +1772,18 @@
     "m": 5,
     "t": "Accords SALT I",
     "f": "us",
-    "s": "n"
+    "s": "n",
+    "art": "C5#detente",
+    "x": "Signés à Moscou le 26 mai 1972 par Nixon et Brejnev, les accords SALT I plafonnent les missiles stratégiques et limitent les missiles antimissiles (traité ABM). C'est le sommet de la détente."
    },
    {
     "y": 1979,
     "m": 12,
     "t": "Invasion soviétique de l'Afghanistan",
     "f": "urss",
-    "s": "s"
+    "s": "s",
+    "art": "C5#guerre-afghanistan",
+    "x": "Le 27 décembre 1979, l'Armée rouge entre en Afghanistan pour sauver un régime communiste menacé. La guerre contre les moudjahidines, aidés par les États-Unis, enlise l'URSS jusqu'en 1989 et met fin à la détente."
    },
    {
     "y": 1989,
@@ -1585,7 +1791,9 @@
     "d": 9,
     "t": "Chute du mur de Berlin",
     "f": "rda",
-    "s": "s"
+    "s": "s",
+    "art": "C5#rideau-fer",
+    "x": "Le 9 novembre 1989, après des semaines de manifestations, le régime est-allemand ouvre les points de passage : les Berlinois franchissent et abattent le Mur. Le communisme s'effondre en Europe de l'Est."
    },
    {
     "y": 1991,
@@ -1593,7 +1801,9 @@
     "d": 26,
     "t": "Disparition de l'URSS",
     "f": "urss",
-    "s": "s"
+    "s": "s",
+    "art": "C5#acceleration-histoire",
+    "x": "Après l'échec du putsch d'août 1991, les républiques proclament leur indépendance ; la CEI remplace l'URSS le 8 décembre et Gorbatchev démissionne le 25 décembre 1991. La guerre froide est finie."
    }
   ],
   "ic": "mur",
@@ -1642,7 +1852,9 @@
      5
     ],
     "t": "Occupation à quatre",
-    "k": "occ"
+    "k": "occ",
+    "art": "C4#occupation-de-l-allemagne",
+    "x": "De 1945 à 1949, l'Allemagne et Berlin sont divisés en quatre zones (américaine, britannique, française, soviétique) gérées par un Conseil de contrôle allié, vite paralysé par la guerre froide."
    },
    {
     "a": [
@@ -1654,7 +1866,9 @@
      8
     ],
     "t": "Deux Allemagnes",
-    "k": "deux"
+    "k": "deux",
+    "art": "C5#blocus-berlin",
+    "x": "De 1949 à 1961, RFA et RDA coexistent ; Berlin reste ouverte et des millions d'Allemands de l'Est passent à l'Ouest, attirés par le « miracle économique » ouest-allemand."
    },
    {
     "a": [
@@ -1667,7 +1881,9 @@
     ],
     "t": "Le Mur",
     "k": "mur",
-    "f": "rda"
+    "f": "rda",
+    "art": "C5#mur-berlin",
+    "x": "De 1961 à 1989, le Mur (155 km autour de Berlin-Ouest) coupe la ville. Plus de 140 personnes meurent en tentant de le franchir ; il devient le symbole de la division du monde."
    },
    {
     "a": [
@@ -1697,7 +1913,9 @@
     "m": 6,
     "d": 24,
     "f": "urss",
-    "s": "s"
+    "s": "s",
+    "art": "C5#blocus-berlin",
+    "x": "Juin 1948 : en réponse à la création du Deutsche Mark dans les zones occidentales, Staline bloque routes, voies ferrées et canaux vers Berlin-Ouest. Plus de 2 millions de tonnes sont livrées par avion."
    },
    {
     "y": 1949,
@@ -1705,7 +1923,9 @@
     "m": 5,
     "d": 23,
     "f": "de",
-    "s": "n"
+    "s": "n",
+    "art": "C5#blocus-berlin",
+    "x": "La République fédérale d'Allemagne naît le 23 mai 1949 des trois zones occidentales, avec Bonn pour capitale et Konrad Adenauer pour chancelier. Elle s'ancre à l'Ouest (OTAN en 1955)."
    },
    {
     "y": 1949,
@@ -1713,7 +1933,9 @@
     "m": 10,
     "d": 7,
     "f": "rda",
-    "s": "s"
+    "s": "s",
+    "art": "C5#blocus-berlin",
+    "x": "La République démocratique allemande est proclamée le 7 octobre 1949 dans la zone soviétique, avec Berlin-Est pour capitale. C'est une démocratie populaire dirigée par le SED de Walter Ulbricht."
    },
    {
     "y": 1953,
@@ -1721,7 +1943,9 @@
     "m": 6,
     "d": 17,
     "f": "rda",
-    "s": "s"
+    "s": "s",
+    "art": "C5#degel",
+    "x": "Le 17 juin 1953, une grève des ouvriers du bâtiment de Berlin-Est contre la hausse des normes de travail devient un soulèvement dans toute la RDA. Les chars soviétiques l'écrasent en quelques jours."
    },
    {
     "y": 1961,
@@ -1729,7 +1953,9 @@
     "m": 8,
     "d": 13,
     "f": "rda",
-    "s": "s"
+    "s": "s",
+    "art": "C5#mur-berlin",
+    "x": "Dans la nuit du 12 au 13 août 1961, la RDA ferme la frontière et élève un mur autour de Berlin-Ouest pour stopper la fuite de sa population (2,5 millions de départs depuis 1949)."
    },
    {
     "y": 1963,
@@ -1737,7 +1963,9 @@
     "m": 6,
     "d": 26,
     "f": "us",
-    "s": "n"
+    "s": "n",
+    "art": "C5#mur-berlin",
+    "x": "Le 26 juin 1963, devant une foule immense, Kennedy déclare « Ich bin ein Berliner » : les États-Unis garantissent la liberté de Berlin-Ouest, sans pour autant agir contre le Mur."
    },
    {
     "y": 1987,
@@ -1745,7 +1973,9 @@
     "m": 6,
     "d": 12,
     "f": "us",
-    "s": "n"
+    "s": "n",
+    "art": "C5#guerre-fraiche",
+    "x": "Le 12 juin 1987, devant la porte de Brandebourg, Reagan lance à Gorbatchev : « Tear down this wall ! ». Le discours illustre la fermeté américaine de la « guerre fraîche » au moment où l'URSS se réforme."
    },
    {
     "y": 1989,
@@ -1753,7 +1983,9 @@
     "m": 11,
     "d": 9,
     "f": "de",
-    "s": "n"
+    "s": "n",
+    "art": "C5#rideau-fer",
+    "x": "9 novembre 1989 : un porte-parole annonce par erreur l'ouverture immédiate de la frontière ; la foule force les postes-frontières. L'Allemagne est réunifiée moins d'un an plus tard."
    },
    {
     "y": 1990,
@@ -1804,7 +2036,9 @@
      3
     ],
     "t": "CECA",
-    "k": "ceca"
+    "k": "ceca",
+    "art": "C5#marshall",
+    "x": "1951-1957 : la CECA met en commun charbon et acier ; l'échec de la CED (1954) montre que l'Europe politique et militaire est prématurée, d'où la relance par l'économie à Messine (1955)."
    },
    {
     "a": [
@@ -1817,7 +2051,9 @@
     ],
     "t": "Communautés européennes",
     "k": "cee",
-    "f": "eu"
+    "f": "eu",
+    "art": "C5#marshall",
+    "x": "1957-1986 : CEE et Euratom, politique agricole commune (1962), union douanière (1968), élargissements (1973, 1981, 1986), Parlement européen élu au suffrage universel (1979)."
    },
    {
     "a": [
@@ -1830,7 +2066,9 @@
     ],
     "t": "Vers l'Union",
     "k": "ue",
-    "f": "eu"
+    "f": "eu",
+    "art": "C5#apres-1991",
+    "x": "1986-1992 : Acte unique, grand marché, puis traité de Maastricht : la Communauté devient une Union, avec une monnaie commune en projet, au moment où la fin de la guerre froide réunifie l'Allemagne."
    }
   ],
   "events": [
@@ -1846,62 +2084,80 @@
     "t": "Conseil de l'Europe",
     "m": 5,
     "d": 5,
-    "f": "eu"
+    "f": "eu",
+    "art": "C5#marshall",
+    "x": "Fondé le 5 mai 1949 à Londres par dix États d'Europe de l'Ouest, il siège à Strasbourg et défend la démocratie et les droits de l'homme (Convention européenne des droits de l'homme, 1950). C'est une coopération entre États, sans supranationalité."
    },
    {
     "y": 1950,
     "t": "Déclaration Schuman",
     "m": 5,
     "d": 9,
-    "f": "fr"
+    "f": "fr",
+    "art": "C5#marshall",
+    "x": "Le 9 mai 1950, Robert Schuman, inspiré par Jean Monnet, propose de mettre en commun le charbon et l'acier français et allemands sous une Haute Autorité : rendre la guerre « matériellement impossible » et arrimer la RFA à l'Ouest."
    },
    {
     "y": 1951,
     "t": "Traité de Paris : la CECA",
     "m": 4,
     "d": 18,
-    "f": "eu"
+    "f": "eu",
+    "art": "C5#marshall",
+    "x": "Le traité de Paris (18 avril 1951) crée la Communauté européenne du charbon et de l'acier entre la France, la RFA, l'Italie et le Benelux. C'est la première institution supranationale, présidée par Jean Monnet."
    },
    {
     "y": 1954,
     "t": "Échec de la CED",
     "m": 8,
     "d": 30,
-    "f": "fr"
+    "f": "fr",
+    "art": "C5#otan",
+    "x": "Le projet d'armée européenne (Communauté européenne de défense), imaginé pour réarmer la RFA pendant la guerre de Corée, est rejeté par l'Assemblée nationale française le 30 août 1954. La RFA entre finalement dans l'OTAN (1955)."
    },
    {
     "y": 1957,
     "t": "Traités de Rome : la CEE",
     "m": 3,
     "d": 25,
-    "f": "eu"
+    "f": "eu",
+    "art": "C5#marshall",
+    "x": "Le 25 mars 1957, les Six créent la Communauté économique européenne (marché commun, union douanière achevée en 1968) et l'Euratom. L'Europe se construit d'abord par l'économie."
    },
    {
     "y": 1963,
     "t": "Traité de l'Élysée",
     "m": 1,
     "d": 22,
-    "f": "fr"
+    "f": "fr",
+    "art": "C5#doctrine-gaulliste",
+    "x": "Le 22 janvier 1963, de Gaulle et Adenauer signent un traité d'amitié franco-allemand (sommets réguliers, échanges de jeunes). Il scelle la réconciliation et fait du couple franco-allemand le moteur de l'Europe."
    },
    {
     "y": 1973,
     "t": "Premier élargissement (Royaume-Uni)",
     "m": 1,
     "d": 1,
-    "f": "gb"
+    "f": "gb",
+    "art": "C5#doctrine-gaulliste",
+    "x": "Le 1er janvier 1973, le Royaume-Uni, l'Irlande et le Danemark entrent dans la CEE. De Gaulle avait mis son veto à la candidature britannique en 1963 et 1967, jugeant Londres trop liée aux États-Unis."
    },
    {
     "y": 1986,
     "t": "Acte unique européen",
     "m": 2,
-    "f": "eu"
+    "f": "eu",
+    "art": "C5#marshall",
+    "x": "Signé en février 1986, l'Acte unique européen prévoit un grand marché intérieur sans frontières pour fin 1992 (libre circulation des marchandises, des services, des capitaux et des personnes) et étend le vote à la majorité."
    },
    {
     "y": 1992,
     "t": "Traité de Maastricht",
     "m": 2,
     "d": 7,
-    "f": "eu"
+    "f": "eu",
+    "art": "C5#apres-1991",
+    "x": "Signé le 7 février 1992, le traité crée l'Union européenne, la citoyenneté européenne et prévoit la monnaie unique (l'euro, 1999-2002). L'Europe passe de l'économie au politique au lendemain de la guerre froide."
    }
   ]
  },
@@ -1940,7 +2196,9 @@
      10
     ],
     "t": "Guerres israélo-arabes",
-    "k": "guerre"
+    "k": "guerre",
+    "art": "C5#guerre-six-jours",
+    "x": "De 1948 à 1973, quatre guerres opposent Israël à ses voisins arabes : 1948-1949, Suez (1956), Six-Jours (1967), Kippour (1973). Israël l'emporte à chaque fois et s'agrandit fortement en 1967."
    },
    {
     "a": [
@@ -1952,7 +2210,9 @@
      3
     ],
     "t": "Paix égypto-israélienne",
-    "k": "paix"
+    "k": "paix",
+    "art": "C5#camp-david",
+    "x": "De la visite de Sadate à Jérusalem (novembre 1977) au traité de Washington (mars 1979), l'Égypte fait la paix avec Israël et récupère le Sinaï ; elle est exclue de la Ligue arabe."
    },
    {
     "a": [
@@ -1965,7 +2225,9 @@
     ],
     "t": "Première intifada",
     "k": "inti",
-    "f": "arab"
+    "f": "arab",
+    "art": "C5#accords-oslo",
+    "x": "De 1987 à 1993, le soulèvement palestinien dure jusqu'aux accords d'Oslo, où Israël et l'OLP se reconnaissent mutuellement et prévoient une autonomie palestinienne."
    }
   ],
   "events": [
@@ -1998,7 +2260,9 @@
     "m": 5,
     "d": 28,
     "f": "arab",
-    "s": "s"
+    "s": "s",
+    "art": "C5#olp",
+    "x": "Créée en 1964 au Caire sous l'égide de la Ligue arabe, l'Organisation de libération de la Palestine passe sous le contrôle du Fatah de Yasser Arafat en 1969 et mène la lutte armée contre Israël."
    },
    {
     "y": 1967,
@@ -2029,14 +2293,18 @@
     "t": "Intervention israélienne au Liban",
     "m": 6,
     "f": "il",
-    "s": "n"
+    "s": "n",
+    "art": "C5#liban",
+    "x": "En juin 1982, Israël envahit le Liban (« Paix en Galilée ») pour chasser l'OLP, qui doit quitter Beyrouth. En septembre, des miliciens chrétiens alliés d'Israël massacrent des centaines de Palestiniens à Sabra et Chatila."
    },
    {
     "y": 1987,
     "t": "Première intifada",
     "m": 12,
     "f": "arab",
-    "s": "s"
+    "s": "s",
+    "art": "C5#olp",
+    "x": "En décembre 1987, les Palestiniens de Gaza et de Cisjordanie se soulèvent contre l'occupation (« guerre des pierres »). L'Intifada révèle leur situation au monde et pousse l'OLP vers la négociation."
    },
    {
     "y": 1993,
@@ -2096,7 +2364,9 @@
      26
     ],
     "t": "Effondrement du bloc",
-    "k": "eff"
+    "k": "eff",
+    "art": "C5#rideau-fer",
+    "x": "De 1989 à 1991, les démocraties populaires tombent une à une, l'Allemagne se réunifie, le pacte de Varsovie et le CAEM sont dissous (1991), puis l'URSS elle-même disparaît."
    }
   ],
   "events": [
@@ -2106,7 +2376,9 @@
     "m": 3,
     "d": 11,
     "f": "urss",
-    "s": "s"
+    "s": "s",
+    "art": "C5#perestroika",
+    "x": "Le 11 mars 1985, Mikhaïl Gorbatchev, 54 ans, devient secrétaire général du PCUS après trois dirigeants âgés et malades. Il veut sauver le système en le réformant : perestroïka et glasnost."
    },
    {
     "y": 1986,
@@ -2114,7 +2386,9 @@
     "m": 4,
     "d": 26,
     "f": "urss",
-    "s": "s"
+    "s": "s",
+    "art": "C5#perestroika",
+    "x": "Le 26 avril 1986, un réacteur de la centrale de Tchernobyl (Ukraine) explose. Le pouvoir tarde à informer : la catastrophe révèle les défaillances du système et accélère la glasnost."
    },
    {
     "y": 1987,
@@ -2122,7 +2396,9 @@
     "m": 12,
     "d": 8,
     "f": "us",
-    "s": "n"
+    "s": "n",
+    "art": "C5#acceleration-histoire",
+    "x": "Signé à Washington le 8 décembre 1987 par Reagan et Gorbatchev, le traité sur les forces nucléaires intermédiaires supprime tous les missiles de moyenne portée en Europe (SS-20, Pershing) : premier vrai désarmement."
    },
    {
     "y": 1989,
@@ -2130,7 +2406,9 @@
     "m": 2,
     "d": 15,
     "f": "urss",
-    "s": "s"
+    "s": "s",
+    "art": "C5#guerre-afghanistan",
+    "x": "Les dernières troupes soviétiques quittent l'Afghanistan le 15 février 1989, après dix ans de guerre et environ 15 000 soldats tués. L'Armée rouge a été tenue en échec."
    },
    {
     "y": 1989,
@@ -2138,7 +2416,9 @@
     "m": 6,
     "d": 4,
     "f": "pl",
-    "s": "s"
+    "s": "s",
+    "art": "C5#solidarnosc",
+    "x": "Le 4 juin 1989, après les accords de la Table ronde, Solidarnosc remporte presque tous les sièges ouverts aux élections semi-libres. Tadeusz Mazowiecki devient le premier chef de gouvernement non communiste du bloc de l'Est."
    },
    {
     "y": 1989,
@@ -2146,7 +2426,9 @@
     "m": 11,
     "d": 9,
     "f": "de",
-    "s": "n"
+    "s": "n",
+    "art": "C5#rideau-fer",
+    "x": "Le 9 novembre 1989, l'ouverture du Mur sous la pression de la rue entraîne en quelques semaines la chute des régimes communistes d'Europe de l'Est (révolution de velours, chute de Ceausescu)."
    },
    {
     "y": 1989,
@@ -2154,7 +2436,9 @@
     "m": 12,
     "d": 2,
     "f": "us",
-    "s": "n"
+    "s": "n",
+    "art": "C5#acceleration-histoire",
+    "x": "Les 2 et 3 décembre 1989, George Bush et Gorbatchev se rencontrent au large de Malte et annoncent l'entrée dans une nouvelle ère : on y voit symboliquement la fin de la guerre froide."
    },
    {
     "y": 1990,
@@ -2170,7 +2454,9 @@
     "m": 8,
     "d": 19,
     "f": "urss",
-    "s": "s"
+    "s": "s",
+    "art": "C5#acceleration-histoire",
+    "x": "Du 19 au 21 août 1991, des communistes conservateurs tentent de renverser Gorbatchev. Boris Eltsine, monté sur un char, mène la résistance ; l'échec du putsch précipite la fin du parti et de l'URSS."
    },
    {
     "y": 1991,
@@ -2178,7 +2464,9 @@
     "m": 12,
     "d": 26,
     "f": "urss",
-    "s": "s"
+    "s": "s",
+    "art": "C5#acceleration-histoire",
+    "x": "Le 8 décembre 1991, Russie, Ukraine et Biélorussie fondent la CEI ; le 25 décembre, Gorbatchev démissionne et le drapeau rouge est descendu du Kremlin. Quinze États indépendants succèdent à l'URSS."
    }
   ],
   "split": [
@@ -2217,7 +2505,9 @@
     "t": "Guerre d'indépendance indonésienne",
     "k": "guerre",
     "l": 0,
-    "f": "id"
+    "f": "id",
+    "art": "C6#indonesie",
+    "x": "De 1945 à 1949, les nationalistes de Soekarno, qui ont proclamé l'indépendance le 17 août 1945, combattent le retour des Néerlandais, qui lancent deux « actions de police » meurtrières."
    },
    {
     "a": [
@@ -2243,7 +2533,9 @@
     ],
     "t": "Indépendances négociées",
     "k": "nego",
-    "l": 0
+    "l": 0,
+    "art": "C6#commonwealth",
+    "x": "Dans les années 1950, le Royaume-Uni négocie le départ de la plupart de ses colonies d'Asie (Ceylan en 1948, Malaisie en 1957), qui rejoignent le plus souvent le Commonwealth."
    }
   ],
   "events": [
@@ -2253,7 +2545,9 @@
     "d": 2,
     "t": "Hô Chi Minh proclame l'indépendance du Vietnam",
     "f": "vn",
-    "s": "s"
+    "s": "s",
+    "art": "C6#guerre-d-indochine",
+    "x": "Le 2 septembre 1945 à Hanoï, profitant de la défaite japonaise, Hô Chi Minh proclame l'indépendance de la République démocratique du Vietnam. La France veut rétablir sa souveraineté : la guerre éclate fin 1946."
    },
    {
     "y": 1947,
@@ -2268,7 +2562,9 @@
     "m": 1,
     "t": "Indépendance de la Birmanie",
     "f": "mm",
-    "s": "s"
+    "s": "s",
+    "art": "C6#choc-de-l-occupation-japonaise",
+    "x": "Occupée par le Japon puis libérée, la Birmanie obtient du Royaume-Uni son indépendance le 4 janvier 1948, sans entrer dans le Commonwealth. Son chef Aung San, assassiné en 1947, n'en voit pas l'aboutissement."
    },
    {
     "y": 1949,
@@ -2276,7 +2572,9 @@
     "d": 27,
     "t": "Les Pays-Bas reconnaissent l'indépendance de l'Indonésie",
     "f": "nl",
-    "s": "n"
+    "s": "n",
+    "art": "C6#indonesie",
+    "x": "Après quatre ans de guerre et sous la pression de l'ONU et des États-Unis, les Pays-Bas reconnaissent l'indépendance de l'Indonésie de Soekarno le 27 décembre 1949."
    },
    {
     "y": 1954,
@@ -2306,7 +2604,9 @@
     "d": 31,
     "t": "Indépendance de la Malaisie",
     "f": "my",
-    "s": "s"
+    "s": "s",
+    "art": "C6#commonwealth",
+    "x": "La Fédération de Malaisie devient indépendante le 31 août 1957 et reste dans le Commonwealth, après une longue guérilla communiste réprimée par les Britanniques (l'« état d'urgence », 1948-1960)."
    }
   ],
   "ic": "chaine",
@@ -2366,7 +2666,9 @@
     "t": "Guerre du Vietnam",
     "k": "vn",
     "l": 0,
-    "f": "us"
+    "f": "us",
+    "art": "C5#guerre-vietnam",
+    "x": "De 1955 à 1975, le Nord communiste et le Viêt-cong combattent le Sud soutenu par les États-Unis. Bombardements massifs, napalm, défoliants : plus de 2 millions de morts vietnamiens."
    },
    {
     "a": [
@@ -2380,7 +2682,9 @@
     "t": "Engagement américain",
     "k": "us",
     "l": 1,
-    "f": "us"
+    "f": "us",
+    "art": "C5#guerre-vietnam",
+    "x": "De 1965 à 1973, les États-Unis engagent jusqu'à 540 000 soldats (1968). 58 000 Américains meurent ; la contestation et la « vietnamisation » de Nixon mènent au retrait."
    }
   ],
   "events": [
@@ -2390,7 +2694,9 @@
     "m": 9,
     "d": 2,
     "f": "vn",
-    "s": "s"
+    "s": "s",
+    "art": "C6#guerre-d-indochine",
+    "x": "Le 2 septembre 1945 à Hanoï, Hô Chi Minh, chef du Vietminh communiste, proclame l'indépendance du Vietnam en citant la Déclaration d'indépendance américaine."
    },
    {
     "y": 1946,
@@ -2398,7 +2704,9 @@
     "m": 11,
     "d": 23,
     "f": "fr",
-    "s": "n"
+    "s": "n",
+    "art": "C6#guerre-d-indochine",
+    "x": "Le 23 novembre 1946, la marine française bombarde le port de Haiphong (plusieurs milliers de morts). En décembre, le Vietminh attaque à Hanoï : la guerre d'Indochine commence."
    },
    {
     "y": 1954,
@@ -2421,7 +2729,9 @@
     "t": "Incident du golfe du Tonkin",
     "m": 8,
     "f": "us",
-    "s": "n"
+    "s": "n",
+    "art": "C5#guerre-vietnam",
+    "x": "En août 1964, des incidents (en partie inventés) entre navires américains et nord-vietnamiens dans le golfe du Tonkin permettent à Johnson d'obtenir du Congrès carte blanche : les États-Unis entrent massivement en guerre."
    },
    {
     "y": 1968,
@@ -2429,7 +2739,9 @@
     "m": 1,
     "d": 30,
     "f": "vn",
-    "s": "s"
+    "s": "s",
+    "art": "C5#guerre-vietnam",
+    "x": "Le 31 janvier 1968, le Viêt-cong attaque en même temps une centaine de villes du Sud, jusqu'à l'ambassade américaine de Saïgon. Échec militaire mais choc politique : l'opinion américaine bascule contre la guerre."
    },
    {
     "y": 1973,
@@ -2437,7 +2749,9 @@
     "m": 1,
     "d": 27,
     "f": "us",
-    "s": "n"
+    "s": "n",
+    "art": "C5#guerre-vietnam",
+    "x": "Le 27 janvier 1973, les États-Unis signent à Paris un cessez-le-feu et retirent leurs troupes. Kissinger et Lê Duc Tho reçoivent le prix Nobel de la paix ; la guerre continue entre Vietnamiens."
    },
    {
     "y": 1975,
@@ -2445,7 +2759,9 @@
     "m": 4,
     "d": 30,
     "f": "vn",
-    "s": "s"
+    "s": "s",
+    "art": "C5#guerre-vietnam",
+    "x": "Le 30 avril 1975, les chars nord-vietnamiens entrent dans Saïgon, rebaptisée Hô-Chi-Minh-Ville. Le Vietnam est réunifié sous un régime communiste ; des centaines de milliers de « boat people » fuient par la mer."
    }
   ],
   "split": [
@@ -2496,7 +2812,9 @@
     ],
     "t": "Vague des indépendances",
     "k": "vague",
-    "l": 1
+    "l": 1,
+    "art": "C6#afrique-subsaharienne",
+    "x": "De 1956 à 1960, le Soudan, le Ghana, la Guinée puis presque toute l'Afrique française et belge deviennent indépendants, le plus souvent par la négociation."
    },
    {
     "a": [
@@ -2510,7 +2828,9 @@
     "t": "Guerres coloniales portugaises",
     "k": "guerre",
     "l": 1,
-    "f": "pt"
+    "f": "pt",
+    "art": "C6#dernieres-decolonisations",
+    "x": "De 1961 à 1974, le Portugal de Salazar refuse de décoloniser et combat les guérillas en Angola, au Mozambique et en Guinée-Bissau. L'usure de l'armée provoque la révolution des Œillets."
    }
   ],
   "events": [
@@ -2519,14 +2839,18 @@
     "m": 12,
     "t": "Indépendance de la Libye",
     "f": "afr",
-    "s": "s"
+    "s": "s",
+    "art": "C6#afrique-du-nord",
+    "x": "Ancienne colonie italienne administrée par les Britanniques et les Français après 1943, la Libye devient le 24 décembre 1951 un royaume indépendant sous Idris Ier, sur décision de l'ONU."
    },
    {
     "y": 1956,
     "m": 3,
     "t": "Indépendance du Maroc et de la Tunisie",
     "f": "ma",
-    "s": "s"
+    "s": "s",
+    "art": "C6#discours-de-carthage",
+    "x": "Après le discours de Carthage de Mendès France (1954), la Tunisie de Bourguiba et le Maroc du sultan Mohammed V obtiennent leur indépendance en mars 1956 : la France veut garder l'Algérie."
    },
    {
     "y": 1957,
@@ -2534,7 +2858,9 @@
     "d": 6,
     "t": "Indépendance du Ghana",
     "f": "gh",
-    "s": "s"
+    "s": "s",
+    "art": "C6#panafricanisme",
+    "x": "Le 6 mars 1957, la Gold Coast britannique devient le Ghana indépendant, sous Kwame Nkrumah : premier État d'Afrique subsaharienne à se libérer et modèle pour tout le continent."
    },
    {
     "y": 1958,
@@ -2547,7 +2873,9 @@
     "y": 1960,
     "t": "« Année de l'Afrique » : 17 indépendances",
     "f": "afr",
-    "s": "s"
+    "s": "s",
+    "art": "C6#afrique-subsaharienne",
+    "x": "En 1960, dix-sept pays africains deviennent indépendants, dont quatorze anciennes colonies françaises (Sénégal, Côte d'Ivoire, Madagascar…), le Nigeria et le Congo belge. L'Afrique entre en masse à l'ONU."
    },
    {
     "y": 1962,
@@ -2562,27 +2890,35 @@
     "m": 5,
     "t": "Création de l'OUA",
     "f": "afr",
-    "s": "s"
+    "s": "s",
+    "art": "C5#oua",
+    "x": "Le 25 mai 1963, 32 États fondent à Addis-Abeba l'Organisation de l'unité africaine. Elle soutient les luttes de libération mais choisit l'intangibilité des frontières héritées de la colonisation."
    },
    {
     "y": 1975,
     "t": "Indépendance de l'Angola et du Mozambique",
     "f": "afr",
-    "s": "s"
+    "s": "s",
+    "art": "C6#dernieres-decolonisations",
+    "x": "Après la révolution des Œillets au Portugal (avril 1974), l'Angola et le Mozambique deviennent indépendants en 1975. En Angola, la guerre civile commence aussitôt, avec Cubains et Sud-Africains."
    },
    {
     "y": 1980,
     "m": 4,
     "t": "Indépendance du Zimbabwe",
     "f": "afr",
-    "s": "s"
+    "s": "s",
+    "art": "C6#dernieres-decolonisations",
+    "x": "La Rhodésie du Sud, où une minorité blanche avait proclamé seule l'indépendance en 1965, devient le Zimbabwe indépendant le 18 avril 1980 après une guerre de libération ; Robert Mugabe prend le pouvoir."
    },
    {
     "y": 1990,
     "m": 3,
     "t": "Indépendance de la Namibie",
     "f": "afr",
-    "s": "s"
+    "s": "s",
+    "art": "C6#apartheid",
+    "x": "Occupée par l'Afrique du Sud de l'apartheid depuis 1915, la Namibie obtient son indépendance le 21 mars 1990, après la guérilla de la SWAPO et des accords liés au retrait cubain d'Angola."
    }
   ],
   "ic": "chaine",
@@ -2622,7 +2958,9 @@
     ],
     "t": "IVe République dans la guerre",
     "k": "iv",
-    "f": "fr"
+    "f": "fr",
+    "art": "C6#guerre-d-algerie",
+    "x": "De 1954 à 1958, les gouvernements de la IVe République (Mendès France, Mollet) refusent l'indépendance et intensifient la guerre, jusqu'à la chute du régime en mai 1958."
    },
    {
     "a": [
@@ -2636,7 +2974,9 @@
     ],
     "t": "Vers l'indépendance",
     "k": "dg",
-    "f": "dz"
+    "f": "dz",
+    "art": "C6#retour-de-de-gaulle",
+    "x": "De 1958 à 1962, de Gaulle passe du « Je vous ai compris » à l'autodétermination puis aux négociations d'Évian, malgré les barricades, le putsch et l'OAS."
    }
   ],
   "events": [
@@ -2646,7 +2986,9 @@
     "m": 11,
     "d": 1,
     "f": "dz",
-    "s": "s"
+    "s": "s",
+    "art": "C6#guerre-d-algerie",
+    "x": "Dans la nuit du 1er novembre 1954, le FLN commet une trentaine d'attentats dans toute l'Algérie. Le gouvernement Mendès France répond : « L'Algérie, c'est la France »."
    },
    {
     "y": 1955,
@@ -2654,7 +2996,9 @@
     "m": 8,
     "d": 20,
     "f": "dz",
-    "s": "s"
+    "s": "s",
+    "art": "C6#guerre-d-algerie",
+    "x": "Le 20 août 1955, le FLN tue des civils européens et musulmans dans le Nord-Constantinois (123 morts). La répression fait des milliers de morts : la guerre se radicalise."
    },
    {
     "y": 1956,
@@ -2662,14 +3006,18 @@
     "m": 3,
     "d": 12,
     "f": "fr",
-    "s": "n"
+    "s": "n",
+    "art": "C6#guerre-d-algerie",
+    "x": "Le 12 mars 1956, l'Assemblée vote des pouvoirs spéciaux au gouvernement Guy Mollet : le contingent est envoyé en Algérie, jusqu'à 400 000 soldats."
    },
    {
     "y": 1957,
     "t": "Bataille d'Alger",
     "m": 1,
     "f": "fr",
-    "s": "n"
+    "s": "n",
+    "art": "C6#bataille-d-alger",
+    "x": "En 1957, les parachutistes du général Massu démantèlent le réseau FLN d'Alger. Victoire militaire obtenue par la torture, qui choque une partie de l'opinion française."
    },
    {
     "y": 1958,
@@ -2677,7 +3025,9 @@
     "m": 5,
     "d": 13,
     "f": "fr",
-    "s": "n"
+    "s": "n",
+    "art": "C6#retour-de-de-gaulle",
+    "x": "Le 13 mai 1958, les partisans de l'Algérie française et l'armée prennent le pouvoir à Alger et réclament de Gaulle. La IVe République cède : de Gaulle revient et fonde la Ve République."
    },
    {
     "y": 1959,
@@ -2685,7 +3035,9 @@
     "m": 9,
     "d": 16,
     "f": "fr",
-    "s": "n"
+    "s": "n",
+    "art": "C6#retour-de-de-gaulle",
+    "x": "Le 16 septembre 1959, de Gaulle reconnaît aux Algériens le droit de choisir leur avenir par référendum. Les partisans de l'Algérie française se sentent trahis."
    },
    {
     "y": 1961,
@@ -2693,7 +3045,9 @@
     "m": 4,
     "d": 21,
     "f": "fr",
-    "s": "n"
+    "s": "n",
+    "art": "C6#guerre-d-algerie",
+    "x": "Le 21 avril 1961, quatre généraux (Challe, Salan, Jouhaud, Zeller) prennent le pouvoir à Alger contre la politique de De Gaulle. Le contingent ne suit pas et le putsch échoue en quatre jours ; l'OAS prend le relais par le terrorisme."
    },
    {
     "y": 1961,
@@ -2701,7 +3055,9 @@
     "m": 10,
     "d": 17,
     "f": "fr",
-    "s": "n"
+    "s": "n",
+    "art": "C6#guerre-d-algerie",
+    "x": "Le 17 octobre 1961, la police du préfet Papon réprime une manifestation pacifique d'Algériens à Paris : des dizaines, peut-être plus de cent morts, dont des corps jetés dans la Seine."
    },
    {
     "y": 1962,
@@ -2717,7 +3073,9 @@
     "m": 7,
     "d": 5,
     "f": "dz",
-    "s": "s"
+    "s": "s",
+    "art": "C6#accords-d-evian",
+    "x": "Approuvée par référendum, l'indépendance est proclamée le 5 juillet 1962. Près d'un million de pieds-noirs quittent l'Algérie ; des harkis restés sur place sont massacrés."
    }
   ],
   "split": [
@@ -2782,14 +3140,18 @@
     "t": "Nasser nationalise le canal de Suez",
     "m": 7,
     "d": 26,
-    "f": "eg"
+    "f": "eg",
+    "art": "C5#suez",
+    "x": "Le 26 juillet 1956, Nasser nationalise la Compagnie du canal de Suez pour financer le barrage d'Assouan. L'expédition franco-britannique et israélienne qui suit échoue sous la pression des deux Grands : Nasser devient le héros du Tiers-monde."
    },
    {
     "y": 1960,
     "t": "Résolution 1514 de l'ONU sur la décolonisation",
     "m": 12,
     "d": 14,
-    "f": "onu"
+    "f": "onu",
+    "art": "C6#anticolonialisme-international",
+    "x": "Le 14 décembre 1960, l'Assemblée générale de l'ONU adopte la Déclaration sur l'octroi de l'indépendance aux pays et aux peuples coloniaux : le colonialisme est condamné et l'indépendance devient un droit."
    },
    {
     "y": 1961,
@@ -2802,7 +3164,9 @@
     "t": "CNUCED et groupe des 77",
     "m": 6,
     "d": 15,
-    "f": "onu"
+    "f": "onu",
+    "art": "C6#organisations-du-tiers-monde",
+    "x": "En 1964, la première Conférence des Nations unies sur le commerce et le développement, menée par Raúl Prebisch, voit 77 pays du Sud s'unir pour réclamer des prix plus justes pour leurs matières premières."
    },
    {
     "y": 1966,
@@ -2814,7 +3178,9 @@
     "y": 1973,
     "t": "Premier choc pétrolier",
     "m": 10,
-    "f": "arab"
+    "f": "arab",
+    "art": "C5#chocs-petroliers",
+    "x": "En octobre 1973, pendant la guerre du Kippour, les pays arabes producteurs réduisent leur production et décrètent un embargo : le prix du baril quadruple. Le Tiers-monde découvre l'arme des matières premières."
    },
    {
     "y": 1974,
