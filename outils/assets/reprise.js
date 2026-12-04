@@ -51,13 +51,12 @@
 .rp-reps em{font:700 11px/1 Inter,sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:.05em;color:var(--sub);margin-right:6px}
 .rp .rp-short{margin:10px 0 0;padding:10px 13px;border-radius:9px;background:color-mix(in srgb,var(--rp-ko) 8%,var(--card));border-left:4px solid var(--rp-ko);font-size:16.5px;line-height:1.55}
 .rp .rp-short b:first-child{display:block;font:800 12px/1.3 Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--rp-ko);margin-bottom:3px}
-details.rp-more,details.fbc{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
-details.rp-more > summary,details.fbc > summary{cursor:pointer;list-style:none;padding:12px 16px;font:700 15px/1.35 Inter,system-ui,sans-serif;color:var(--ink);display:flex;align-items:center;gap:10px}
-details.rp-more > summary::-webkit-details-marker,details.fbc > summary::-webkit-details-marker{display:none}
-details.rp-more > summary::before,details.fbc > summary::before{content:'▸';display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--card);border:1px solid var(--line);font-size:13px;transition:transform .15s}
-details.rp-more[open] > summary::before,details.fbc[open] > summary::before{transform:rotate(90deg)}
-details.rp-more > .rp-in,details.fbc > .rpc,details.fbc > .lk{padding:0 16px 14px}
-details.fbc > .lk{display:block}
+details.rp-more{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
+details.rp-more > summary{cursor:pointer;list-style:none;padding:12px 16px;font:700 15px/1.35 Inter,system-ui,sans-serif;color:var(--ink);display:flex;align-items:center;gap:10px}
+details.rp-more > summary::-webkit-details-marker{display:none}
+details.rp-more > summary::before{content:'▸';display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--card);border:1px solid var(--line);font-size:13px;transition:transform .15s}
+details.rp-more[open] > summary::before{transform:rotate(90deg)}
+details.rp-more > .rp-in{padding:0 16px 14px}
 .rp .rp-why{margin-top:12px;padding:10px 13px;border-radius:10px;border:1px solid color-mix(in srgb,var(--rp-ko) 35%,transparent);background:color-mix(in srgb,var(--rp-ko) 6%,transparent)}
 .rp .rp-why h4{margin-top:0;color:var(--rp-ko)}
 .rp .rp-why p{margin:0 0 4px}
@@ -227,12 +226,11 @@ details.fbc > .lk{display:block}
   }
   // titre du texte repliable, selon le type de notion
   const more = (A) => `Comprendre : le contexte et ${A && A.x && A.x.k === 'evenement' ? 'ce qui se joue' : A && A.x && A.x.k === 'auteur' ? 'le raisonnement' : 'le fonctionnement'}`;
-  const label = (f, a) => { const x = art(f, a); return more(x && x.A); };
-  // ---------- après chaque réponse du quiz : le texte repliable ----------
+  // ---------- remise en contexte courte (après chaque réponse du quiz) ----------
   function context(f, a, want, skip) {
     const x = DATA && art(f, a);
     if (!x) return '';
-    return `<div class="rpc" style="--pc:${esc((x.P && x.P.c) || '#555')}">${path(x, true)}${explain(x, want, skip)}${go(f, a, x.A.t)}</div>`;
+    return `<div class="rpc" style="--pc:${esc((x.P && x.P.c) || '#555')}">${path(x, true)}${reps(x.A, [], whenOf(x.A))}<p class="rp-txt">${now(x)}${lesson(x.A, want, 3, skip)}</p>${go(f, a, x.A.t)}</div>`;
   }
 
   // ---------- pourquoi c'est faux, en une ou deux phrases ----------
@@ -335,5 +333,5 @@ details.fbc > .lk{display:block}
       `<div class="rp-leg">Code couleur des fiches : <span class="d">dates</span><span class="p">acteurs</span><span class="l">lieux</span><span class="c">chiffres</span><span class="t">notions</span></div></div></div>`;
     el.innerHTML = h;
   }
-  window.HGG_REPRISE = { render, data, hint, context, short, label, yearOf, notion, de, style, ready: () => !!DATA };
+  window.HGG_REPRISE = { render, data, hint, context, short, yearOf, notion, de, style, ready: () => !!DATA };
 })();
