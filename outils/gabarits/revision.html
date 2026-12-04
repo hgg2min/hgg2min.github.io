@@ -190,11 +190,13 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
 
 
 <script id="data" type="application/json">{{DATA}}</script>
+<script>{{REPRISE}}</script>
 <script>
 {
   const DATA = JSON.parse(document.getElementById('data').textContent);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const TYPES = { ...DATA.groups, perso: { t: 'Ajouté par toi', c: '#1C1C1A' } };
+  const SESS = new Map();   // cartes « À revoir » de la séance en cours
   const COLORS = ['#1E7A4C', '#1C5FA8', '#7A4C9C', '#B3372C'];
   const fiche = Object.fromEntries(DATA.fiches.map((f) => [f.file, f]));
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
@@ -301,9 +303,10 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
     const name = deck ? `${fiche[deck].n}. ${fiche[deck].t}` : 'Toutes les fiches';
     window.HGG_SUB = { t: deck ? fiche[deck].t : 'Toutes les fiches', back: () => { card = null; decks(); } }; dispatchEvent(new Event('hgg-sub'));
     if (window.HGG_EXO) HGG_EXO.on(() => { card = null; decks(); });
-    const head = `<div class="sbar"><button class="btn" type="button" data-back>← Paquets</button><div class="cnt"><span class="n">${q.fresh.length}</span><span class="l">${q.learn.length}</span><span class="r">${q.review.length}</span></div></div>`;
+    const head = `<div class="sbar"><button class="btn" type="button" data-back>← Paquets</button>${SESS.size ? `<button class="btn" type="button" data-rp>Faire le point · ${SESS.size}</button>` : ''}<div class="cnt"><span class="n">${q.fresh.length}</span><span class="l">${q.learn.length}</span><span class="r">${q.review.length}</span></div></div>`;
     if (!card) {
-      pane.innerHTML = '<div class="study">' + head + `<div class="flash done"><h2>Bravo, c'est fini pour aujourd'hui</h2><p>${esc(name)} : plus aucune carte à revoir pour le moment. Reviens demain, les cartes réapparaîtront au bon moment.</p></div></div>`;
+      pane.innerHTML = '<div class="study">' + head + `<div class="flash done"><h2>Bravo, c'est fini pour aujourd'hui</h2><p>${esc(name)} : plus aucune carte à revoir pour le moment. Reviens demain, les cartes réapparaîtront au bon moment.</p></div><div id="rp-host"></div></div>`;
+      reprise();
       keepCur();
       return;
     }
@@ -314,6 +317,16 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
       `<p class="src">${f.n}. ${esc(f.t)} · <a href="cours/${encodeURIComponent(card.f)}#${encodeURIComponent(card.a)}">voir la carte</a></p></div></div>` +
       '<div id="act"><button class="show" type="button" data-show>Afficher la réponse <kbd>espace</kbd></button></div><p class="keys" data-bulb="Raccourcis">Clavier : espace pour retourner la carte ; ← Q à revoir · ↓ S difficile · ↑ Z correct · → D facile</p><p class="swhint">Touche la carte pour la retourner, puis swipe : → facile · ↑ correct · ↓ difficile · ← à revoir</p></div>';
     keepCur();
+  }
+  // ---------- reprise : un petit cours rédigé sur les cartes « À revoir » de la séance ----------
+  function reprise() {
+    const el = document.getElementById('rp-host');
+    if (!el || !SESS.size || !window.HGG_REPRISE) return;
+    HGG_REPRISE.render(el, [...SESS.values()].map((c) => ({ f: c.f, a: c.a, at: c.q, label: (TYPES[c.type] || {}).t || 'Carte', q: c.q, ans: c.r })), { src: 'flash' });
+  }
+  function point() {
+    pane.innerHTML = `<div class="study"><div class="sbar"><button class="btn" type="button" data-cont>← Reprendre la séance</button></div><div id="rp-host"></div></div>`;
+    reprise(); window.scrollTo(0, 0);
   }
   // ---------- « Mes erreurs » : on revoit ce qu'on a raté, « Je savais » le retire du carnet ----------
   function studyErr(force) {
@@ -377,6 +390,7 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
   function answer(b) {
     if (!card || !shown) return;
     if (card.err) { errAnswer(b >= 3); return; }
+    if (b === 1) SESS.set(card.id, card);   // carte ratée pendant la séance : elle ira dans la reprise
     if (window.HGG_ERR) { if (b === 1) HGG_ERR.add({ id: 'c:' + card.id, q: card.q, r: card.r, src: 'Flashcards', u: `cours/${card.f}#${card.a}` }); else if (b >= 3) HGG_ERR.ok('c:' + card.id); }
     const s = st(card.id);
     logReview(card, s, b);
@@ -394,6 +408,8 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
     if (e.target.closest('[data-e]')) { errAnswer(e.target.closest('[data-e]').dataset.e === 'ok'); return; }
     if (d) { deck = d.dataset.f || null; if (window.HGG_GO) HGG_GO(); study(); if (window.HGG_REVEAL) HGG_REVEAL(pane.querySelector('.flash')); return; }
     if (e.target.closest('[data-back]')) { card = null; decks(); return; }
+    if (e.target.closest('[data-rp]')) { point(); return; }
+    if (e.target.closest('[data-cont]')) { study(); return; }
     if (e.target.closest('[data-show]')) { reveal(); return; }
     const b = e.target.closest('[data-b]');
     if (b) answer(+b.dataset.b);

@@ -94,33 +94,56 @@ Les sujets se mettent à jour tout seuls quand tu ajoutes ou modifies une fiche.
 ## Quiz
 Page **Quiz** (Outils de révision → Chaque jour) :
 - Les quiz sont rangés par chapitre (pastilles en haut), puis par grande partie du plan (I, II, III…).
-- Il y a trois sortes de quiz :
-  - un **grand quiz** sur tout le programme, en haut de la page, qui pioche à tour de rôle dans chaque partie de chaque chapitre ;
-  - un **quiz du chapitre**, qui mélange toutes les parties du chapitre ;
-  - un **quiz par grande partie**. Seules les deux parties très fournies (300 questions possibles ou plus) en ont deux.
-- Cela fait 30 quiz en tout, chacun en 3 niveaux.
-- Chaque quiz compte 50 questions et existe en 3 niveaux, chacun avec sa couleur :
+- Il y a trois sortes de quiz, 28 en tout, chacun en 3 niveaux :
+  - le **grand quiz** sur tout le programme, en haut de la page : **30 questions** ;
+  - un **quiz du chapitre**, qui mélange toutes les parties : **20 questions** ;
+  - un **quiz par grande partie** : **15 questions** au plus. Une partie qui a peu de notions en a moins (5 ou 6), car il y a **une seule question par notion**.
+- Les 3 niveaux, chacun avec sa couleur :
 
 | Niveau | Couleur | Pièges |
 |---|---|---|
-| ★ Niveau 1 · découverte | vert | tirés d'autres chapitres, dates décalées de 9 à 30 ans |
-| ★★ Niveau 2 · maîtrise | orange | tirés du même chapitre, dates à 3-10 ans près |
-| ★★★ Niveau 3 · expert | rouge | tirés de la même partie, dates à 1-3 ans près ; l'article n'est plus indiqué |
+| ★ Niveau 1 · découverte | vert | tirés d'autres chapitres, dates éloignées |
+| ★★ Niveau 2 · maîtrise | orange | tirés du même chapitre |
+| ★★★ Niveau 3 · expert | rouge | tirés de la même partie, dates à 1 ou 2 ans près |
 
-- Les questions viennent des puces des fiches. Il y a plusieurs types :
-  - texte à trous : quelle date, qui, où, quel chiffre, quelle notion ;
-  - vrai ou faux ;
-  - « de quel article vient cette idée ? » ;
-  - « quelle idée vient de cet article ? » ;
-  - flashcards par cœur.
+- Les sortes de questions :
+  - **« Qu'est-ce que… ? »** (Définition) : « Qu'est-ce qu'un régime de parti unique ? », « Qu'est-ce que le soft power ? »… Les mauvaises réponses sont les définitions de notions voisines (un régime militaire, une démocratie libérale…), donc il faut vraiment connaître la notion ;
+  - **flashcards par cœur** et **citations** (qui a dit… ?) ;
+  - **vrai ou faux** sur une idée du cours, seulement pour les articles qui n'ont pas encore de question.
+- Il n'y a plus de textes à trous (« complète la phrase »), ni de questions « de quel article vient cette idée ? », ni deux questions sur la même chose.
+- Les propositions sont alignées les unes sous les autres.
 - Les questions d'un quiz sont toujours les mêmes : on peut le refaire pour battre son record.
-- Après chaque réponse, la puce du cours s'affiche avec la bonne réponse surlignée, et un lien mène à l'article.
+- Après chaque réponse, la bonne réponse et la puce du cours s'affichent, avec un lien vers l'article.
 - Clavier : touches 1 à 4 pour répondre, Entrée pour passer à la suite.
 - Un quiz interrompu se reprend depuis le bandeau noir en haut de la page.
-- À la fin, tu vois ta note sur 20, ton record et la liste de tes erreurs. Les erreurs rejoignent « Mes erreurs ».
+- À la fin : ta note sur 20, ton record, puis la **reprise** de tes erreurs (voir plus bas). Les erreurs rejoignent aussi « Mes erreurs ».
 - Les points (combo ×1,5 dès 3 bonnes réponses d'affilée, ×2 dès 8) s'ajoutent à ceux des séances et font monter en grade.
-- Le quiz est validé (✓) à partir de 40/50.
-- Les quiz se mettent à jour tout seuls quand une fiche change.
+- Le quiz est validé (✓) à partir de 80 % de bonnes réponses.
+- Les quiz se mettent à jour tout seuls quand une fiche change. Les anciens records sur 50 ne comptent plus depuis que les quiz sont plus courts.
+
+### Ajouter ou corriger une question « Qu'est-ce que… ? »
+Les définitions sont dans le fichier **`quiz-definitions.json`** (à la racine du projet), rangées par fiche. Une ligne par notion :
+
+```
+{"a": "nouveaux-etats-fragiles", "fam": "regime", "q": "Qu'est-ce qu'un régime de parti unique ?", "r": "Un régime où un seul parti est autorisé et contrôle l'État, les élections et la vie politique"}
+```
+
+- `a` : l'article du cours où se trouve la notion (ce qui suit le `#` dans l'adresse de la fiche) ;
+- `q` : la question ;
+- `r` : la bonne définition, courte (une ligne) ;
+- `fam` : la famille de notions : `regime`, `ri` (relations internationales), `eco`, `ecole` (écoles de pensée), `concept`, `idee`, `colonial`, `crime`, `org` (organisations), `these`, `conflit`.
+
+Les mauvaises réponses proposées sont les définitions des autres notions de la même famille. Plus une famille est fournie, plus les pièges sont proches. Pour modifier le fichier : ouvre-le sur GitHub, clique sur le crayon, change la ligne, puis « Commit changes ». Le site se met à jour en quelques minutes.
+
+## Reprise d'évaluation (après un quiz ou des flashcards)
+À la fin d'un quiz, sous la note, le site rédige un **petit cours sur tes erreurs** : « Reprise : comprendre tes N erreurs ».
+- Les erreurs sont rangées comme dans le cours : chapitre (pastille numérotée), puis grande partie (bandeau de la couleur de la partie), puis notion.
+- **Erreurs liées** : quand plusieurs erreurs portent sur la même partie ou la même famille de notions, un encadré « Ces erreurs sont liées… » explique le lien, avec une petite chronologie des dates concernées. Un tableau « Même famille » compare les notions voisines.
+- **Confusions** : si tu as choisi la définition d'une autre notion proche, les deux sont montrées côte à côte (✓ la bonne, ✗ celle que tu as choisie) avec « Ne confonds pas les deux ». Si ta réponse n'avait rien à voir, la reprise le dit simplement.
+- **Erreurs isolées** : elles sont reprises « à part », avec leur contexte (chapitre, partie, article).
+- Pour chaque notion : la question, ta réponse et la bonne, puis « À retenir » (les puces du cours les plus utiles) et un lien « Relire dans la fiche → ».
+- Le texte reprend le **code couleur des fiches** : dates en rouge, personnes en vert, lieux en rose, chiffres en or, notions surlignées. Une légende est en bas, avec « À retenir en une ligne ».
+- En **flashcards** : pendant une séance, le bouton **« Faire le point · N »** (en haut) apparaît dès que tu as mis des cartes en « À revoir ». Il ouvre la reprise de ces cartes, puis « ← Reprendre la séance » te ramène où tu en étais. La reprise s'affiche aussi d'elle-même à la fin de la séance.
 
 ## Khôlles & annales
 Page **Khôlles & annales** (Outils de révision) :

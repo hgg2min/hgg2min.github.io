@@ -377,7 +377,7 @@ fs.writeFileSync(path.join(OUT, 'essentiel.html'), tpl('essentiel.html', {
 
 // Espace révision : flashcards (répétition espacée façon Anki) sur l'essentiel de chaque chapitre
 fs.writeFileSync(path.join(OUT, 'revision.html'), tpl('revision.html', {
-  TITRE: esc(site.titre),
+  TITRE: esc(site.titre), REPRISE: asset('reprise.js'),
   DATA: JSON.stringify({
     fiches: ordered.map((f) => ({ file: f.file, t: f.court, n: f.ch, m: f.mod, th: f.th })),
     groups: Object.fromEntries(ESS_GROUPS.map((g) => [g.k, { t: g.label, c: g.c }])),
@@ -452,7 +452,9 @@ fs.writeFileSync(path.join(OUT, 'revision.html'), tpl('revision.html', {
 // Quiz : pour chaque chapitre et chaque grande partie du plan, les puces du cours avec leurs éléments repérés
 // (dates, acteurs, lieux, chiffres, notions) ; la page fabrique les questions (texte à trous, article à retrouver, flashcards)
 {
-  const Q = [];
+  const Q = [], NOTIONS = {};
+  let qdefs = {};
+  try { qdefs = JSON.parse(fs.readFileSync(path.join(ROOT, 'quiz-definitions.json'), 'utf8')); } catch { console.warn('⚠ quiz-definitions.json absent ou illisible'); }
   for (const f of ordered) {
     const bodies = {};
     for (const b of f.html.split('<div class="entry" id="').slice(1)) {
@@ -461,19 +463,35 @@ fs.writeFileSync(path.join(OUT, 'revision.html'), tpl('revision.html', {
     }
     const flash = {};
     for (const g of f.ess) if (FLASH.includes(g.k)) for (const it of g.items) (flash[it.id] = flash[it.id] || []).push([it.q, it.r, g.k, it.p || []]);   // [question, réponse, type, pièges]
+    // puces d'un article, avec les repères du code couleur : ⟦d|date⟧ ⟦p|acteur⟧ ⟦l|lieu⟧ ⟦c|chiffre⟧ ⟦t|notion⟧
+    const bul = (id) => [...bodies[id].matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => decode(m[1]
+      .replace(/<span class="(date|person|place|chiffre|term)">([\s\S]*?)<\/span>/g, (_, c, v) => `⟦${c[0]}|${text(v)}⟧`)
+      .replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim()).filter((x) => x.length > 12 && x.length < 420);
+    // notions.json : de quoi rédiger la reprise des erreurs (partie, couleur de la partie, puces de chaque article)
+    const pOf = {}; f.plan.forEach((p, pi) => p.subs.forEach((x) => x.ids.forEach((id) => { if (!(id in pOf)) pOf[id] = pi; })));
+    const arts = {}; let o = 0;
+    for (const id of Object.keys(bodies)) if (f.entries[id]) arts[id] = { t: f.entries[id].titre, p: pOf[id] ?? -1, o: o++, b: bul(id).slice(0, 8) };
+    NOTIONS[f.file] = { n: f.ch, t: f.court, parts: f.plan.map((p) => ({ r: (p.t.match(/^([IVX]+)\./) || [])[1] || '', t: p.t.replace(/^[IVX]+\.\s*/, ''), c: p.c || '' })), arts };
     const parts = f.plan.map((p) => {
       const ids = [...new Set(p.subs.flatMap((x) => x.ids))].filter((id) => f.entries[id] && bodies[id]);
       const e = ids.map((id) => {
-        const l = [...bodies[id].matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => decode(m[1]
-          .replace(/<span class="(date|person|place|chiffre|term)">([\s\S]*?)<\/span>/g, (_, c, v) => `⟦${c[0]}|${text(v)}⟧`)
-          .replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim()).filter((x) => x.length > 12 && x.length < 420);
+        const l = bul(id);
         return { a: id, t: f.entries[id].titre, l, fl: flash[id] || [] };
       }).filter((x) => x.l.length || x.fl.length);
       return { t: p.t.replace(/^[IVX]+\.\s*/, ''), r: (p.t.match(/^([IVX]+)\./) || [])[1] || '', e };
     }).filter((p) => p.e.length >= 3);
+    // questions « Qu'est-ce que… ? » (quiz-definitions.json) : rangées avec leur article ; article hors du plan → 1re partie
+    for (const d of qdefs[f.file] || []) {
+      if (!f.entries[d.a]) { console.warn(`⚠ quiz-definitions.json : article ${d.a} introuvable dans ${f.file}`); continue; }
+      let host = null;
+      for (const P of parts) for (const E of P.e) if (E.a === d.a) host = E;
+      if (!host && parts.length) host = parts[0].e[0];
+      if (host) (host.df = host.df || []).push([d.q, d.r, d.fam || '', d.a, f.entries[d.a].titre]);   // [question, définition, famille, article, titre]
+    }
     if (parts.length) Q.push({ f: f.file, n: f.ch, t: f.court, parts });
   }
-  fs.writeFileSync(path.join(OUT, 'quiz.html'), tpl('quiz.html', { TITRE: esc(site.titre), DATA: JSON.stringify({ quiz: Q }).replace(/</g, '\\u003c') }));
+  fs.writeFileSync(path.join(OUT, 'quiz.html'), tpl('quiz.html', { TITRE: esc(site.titre), DATA: JSON.stringify({ quiz: Q }).replace(/</g, '\\u003c'), REPRISE: asset('reprise.js') }));
+  fs.writeFileSync(path.join(OUT, 'notions.json'), JSON.stringify(NOTIONS));
 }
 
 // Outils de révision : page de choix
@@ -635,7 +653,7 @@ fs.writeFileSync(path.join(OUT, 'exercices.html'), tpl('exercices.html', {
     fiches: ordered.map((f) => ({ file: f.file, t: f.court, n: f.ch })),
     groups: Object.fromEntries(ESS_GROUPS.map((g) => [g.k, { t: g.label, c: g.c }])),
     // citations : réponse sans le commentaire qui la trahirait ; « p » = pièges écrits à la main (essentiel.json)
-    cards: ordered.flatMap((f) => f.ess.filter((g) => FLASH.includes(g.k)).flatMap((g) => g.items.map((it, i) => ({ id: `${f.file}#${g.k}#${i}`, f: f.file, a: it.id, type: g.k, q: it.q, r: g.k === 'citations' ? it.r.replace(/(»)\s*(\([^)]*\)|[–-].*)$/, '$1').trim() : it.r, ...(it.p ? { p: it.p } : {}) })))),
+    cards: ordered.flatMap((f) => f.ess.filter((g) => FLASH.includes(g.k)).flatMap((g) => g.items.map((it, i) => ({ id: `${f.file}#${g.k}#${i}`, f: f.file, a: it.id, type: g.k, q: it.q, r: g.k === 'citations' ? it.r.replace(/(»)\s*(?:\(|[–-]).*$/, '$1').trim() : it.r, ...(it.p ? { p: it.p } : {}) })))),
     sujets,
     // plans des fiches (parties → cartes) : exercice « plan de dissertation »
     plans: ordered.filter((f) => f.plan.length >= 2).map((f) => ({ f: f.file, t: f.titre, parts: f.plan.map((p) => ({ t: p.t.replace(/^[IVX]+\.\s*/, ''), ids: p.subs.flatMap((x) => x.ids).filter((id) => f.entries[id]).map((id) => [id, f.entries[id].titre]) })).filter((p) => p.ids.length) })).filter((p) => p.parts.length >= 2),
@@ -772,7 +790,7 @@ fs.writeFileSync(path.join(OUT, 'manifest.webmanifest'), JSON.stringify({
   icons: [{ src: 'assets/icone-192.png?v=' + ICON_V, sizes: '192x192', type: 'image/png' }, { src: 'assets/icone-512.png?v=' + ICON_V, sizes: '512x512', type: 'image/png' }, { src: 'assets/icone-512.png?v=' + ICON_V, sizes: '512x512', type: 'image/png', purpose: 'maskable' }, { src: 'assets/icone.svg', sizes: 'any', type: 'image/svg+xml' }],
 }, null, 2));
 {
-  const files = ['./', ...fs.readdirSync(OUT).filter((n) => n.endsWith('.html')), ...fs.readdirSync(path.join(OUT, 'cours')).map((n) => 'cours/' + n), `assets/site.css?v=${CSS_V}`, 'assets/logo.svg', 'assets/logo-inverse.svg', 'assets/icone-192.png', 'assets/icone.svg', 'manifest.webmanifest'];
+  const files = ['./', ...fs.readdirSync(OUT).filter((n) => n.endsWith('.html')), ...fs.readdirSync(path.join(OUT, 'cours')).map((n) => 'cours/' + n), `assets/site.css?v=${CSS_V}`, 'notions.json', 'assets/logo.svg', 'assets/logo-inverse.svg', 'assets/icone-192.png', 'assets/icone.svg', 'manifest.webmanifest'];
   const h = createHash('sha1');
   for (const f of files) { const fp = path.join(OUT, f.split('?')[0]); if (fs.existsSync(fp) && fs.statSync(fp).isFile()) h.update(fs.readFileSync(fp)); }
   fs.writeFileSync(path.join(OUT, 'sw.js'), asset('sw.js').replace('__V__', h.digest('hex').slice(0, 10)).replace('__FILES__', JSON.stringify(files)));

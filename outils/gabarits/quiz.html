@@ -60,8 +60,7 @@ html.hgg-exo{--exo-w:960px}
 .qcard .q{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(21px,2.8vw,29px);line-height:1.35;margin:12px 0 18px}
 .qcard .q .k{font-weight:700}
 .qcard .q .hole{display:inline-block;min-width:4.5em;border-bottom:3px solid var(--lc);color:var(--lc);text-align:center;font-weight:700}
-.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-@media(max-width:620px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opts{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;max-width:860px}
 .opt{display:flex;gap:10px;align-items:flex-start;text-align:left;font:500 16px/1.4 Inter,system-ui,sans-serif;padding:13px 14px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .opt kbd{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--empty,#eee);font:700 12px Inter,system-ui,sans-serif;color:var(--sub)}
 .opt:hover:not(:disabled){border-color:var(--ink)}
@@ -95,7 +94,7 @@ html.hgg-exo{--exo-w:960px}
 
 <div class="lhead"><div class="wrap">
   <h1>Quiz</h1>
-  <p>Des quiz de 50 questions tirés des puces des fiches : un grand quiz sur tout le programme, un quiz par chapitre qui mélange toutes ses parties, puis un quiz par grande partie. Chacun existe en trois niveaux : les pièges sont de plus en plus proches de la bonne réponse.</p>
+  <p>Des quiz courts, une question par notion : surtout des « Qu'est-ce que… ? », des dates, des chiffres et des citations à connaître. Un grand quiz sur tout le programme (30 questions), un quiz par chapitre (20), un quiz par grande partie (15), chacun en trois niveaux : les pièges sont de plus en plus proches. À la fin, une reprise rédigée t'explique tes erreurs.</p>
 </div></div>
 
 <main class="wrap">
@@ -112,6 +111,7 @@ html.hgg-exo{--exo-w:960px}
 </main>
 
 <script id="data" type="application/json">{{DATA}}</script>
+<script>{{REPRISE}}</script>
 <script>
 {
   const DATA = JSON.parse(document.getElementById('data').textContent);
@@ -124,22 +124,39 @@ html.hgg-exo{--exo-w:960px}
   const shuf = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const ROM = ['I', 'II', 'III', 'IV', 'V', 'VI'];
   const LV = [null, { c: 'var(--l1)', s: '★', n: 'Niveau 1', x: 1 }, { c: 'var(--l2)', s: '★★', n: 'Niveau 2', x: 1.5 }, { c: 'var(--l3)', s: '★★★', n: 'Niveau 3', x: 2 }];
-  const NQ = 50, KIND = { d: 'Quelle date ?', p: 'Qui ?', l: 'Où ?', c: 'Quel chiffre ?', t: 'Quelle notion ?' };
+  const NQ = 50, KIND = { d: 'Quelle date ?', p: 'Qui ?', g: 'Quelle organisation ?', m: 'Qui ?', e: 'Qui ?', y: 'Quel pays ?', l: 'Où ?', c: 'Quel chiffre ?', t: 'Quelle notion ?' };
   const MARK = /⟦(\w)\|([^⟧]*)⟧/g;
+  const NOW = new Date().getFullYear();
+  const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  // le cours repère tous les acteurs de la même façon : on sépare personnes (p), pays (y), lieux (l), organisations (g), mouvements (m) et entreprises (e)
+  // pour que les pièges soient toujours du même genre que la réponse (jamais « Dresde » à côté de « Mao »)
+  const SET = (s) => new Set(s.split('|').map((x) => norm(x)));
+  const PAYS = SET('États-Unis|USA|Royaume-Uni|Grande-Bretagne|Russie|URSS|Allemagne|RFA|RDA|Ukraine|Canada|Argentine|Australie|Italie|Liberia|Éthiopie|Congo|Soudan|Afrique du Sud|Chine|France|Empire ottoman|Égypte|Japon|Autriche-Hongrie|Autriche|Espagne|Philippines|Cuba|Panama|Corée|Corée du Nord|Corée du Sud|Chili|Inde|Serbie|Pologne|Tchécoslovaquie|Yougoslavie|Irak|Palestine|Syrie|Liban|Transjordanie|Jordanie|Hongrie|Bulgarie|Brésil|Portugal|Mexique|Roumanie|Israël|Algérie|Turquie|Pakistan|Arabie saoudite|Taïwan|Singapour|Iran|Koweït|Indonésie|Birmanie|Malaisie|Pays-Bas|Maroc|Tunisie|Sénégal|Ghana|Nigeria|Angola|Mozambique|Zimbabwe|Namibie|Vietnam');
+  const LIEUX = SET('Kiev|Crimée|Sébastopol|Donbass|Amérique latine|Afrique|Londres|Paris|Vienne|Rome|Berlin|Berlin-Ouest|Prague|Varsovie|Alaska|canal de Suez|Suez|Rotterdam|Anvers|Le Havre|Nantes|Balkans|Porto Rico|Guam|Tsushima|Formose|Tanger|Agadir|Bosnie-Herzégovine|Sarajevo|Alsace-Lorraine|Alsace-Moselle|corridor de Dantzig|Rhénanie|Sudètes|Levant|Fiume|Ottawa|Mandchourie|Indochine|Coventry|Hambourg|Dresde|Auschwitz|Auschwitz-Birkenau|Poméranie|Silésie|Kaliningrad|38e|Yalta|San Francisco|La Haye|Saïgon|Hong Kong|Gaza|Cisjordanie|Sinaï|Jérusalem|Jérusalem-Est|Golan|Halabja|Katanga|Biafra');
+  const ORGS = SET('Union européenne|SDN|ONU|OTAN|CIA|CEE|ACP|OUA');   // organisations
+  const MOUV = SET('Boxers|bolcheviks|Parti du Congrès|parti Baas|FLN|UNITA|Viet Minh|fedayin');   // mouvements et partis
+  const FIRMES = SET('Reuters|Havas|Mitsui|Mitsubishi|Kreditanstalt');   // entreprises et banques
+  // une vraie date (« 1945 », « 6 août 1945 », « années 1930 », « 1905-1913 ») et pas un nom d'événement (« Suez (1956) », « 11-Septembre »)
+  const MOIS = '(?:janv|févr|mars|avr|mai|juin|juil|août|sept|oct|nov|déc)[a-zéû]*\\.?';
+  const DATE_OK = new RegExp(`^(?:(?:\\d{1,2}|1er)\\s+)?(?:${MOIS}(?:-${MOIS})?\\s+)?\\d{4}(?:\\s*[-/]\\s*\\d{2,4})?$|^(?:\\d{1,2}|1er)\\s+${MOIS}$|^années\\s+\\d{2,4}(?:-\\d{2,4})?$`, 'i');
+  const kindOf = (k, v) => k === 'p' ? (PAYS.has(norm(v)) ? 'y' : LIEUX.has(norm(v)) ? 'l' : ORGS.has(norm(v)) ? 'g' : MOUV.has(norm(v)) ? 'm' : FIRMES.has(norm(v)) ? 'e' : norm(v) === 'deux grands' ? null : 'p') : k === 'd' ? (DATE_OK.test(v.trim()) ? 'd' : null) : k === 't' && v.length < 3 ? null : k;
+  // le sujet sans ses parenthèses (« Procès de Nuremberg (1945-1946) » → « Procès de Nuremberg »)
+  const cleanT = (t) => t.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
   const plain = (li) => li.replace(MARK, '$2');
   const rich = (li) => esc(li).replace(/⟦(\w)\|([^⟧]*)⟧/g, '<span class="k">$2</span>');
 
   // ---------- banque de valeurs (pour les pièges) ----------
-  const VALS = { d: [], p: [], l: [], c: [], t: [] }, TITLES = [], FLR = [], LIS = [];
+  const VALS = { d: [], p: [], g: [], m: [], e: [], y: [], l: [], c: [], t: [] }, FLR = [], DEFS = [];
   // mots porteurs de sens (pour trouver les pièges qui se confondent : Bandung / Belgrade, Yalta / Potsdam…)
   const STOP = new Set('avec dans pour par sur sous entre contre vers chez sans selon apres avant pendant depuis leur leurs cette ces son ses une des les aux qui que quoi dont elle elles ils est sont ont fait plus moins tres tout tous toute toutes autre autres meme comme mais donc ainsi alors aussi deux trois premier premiere grand grande grands grandes nouveau nouvelle etre avoir entre lors celui celle'.split(' '));
   const toks = (s) => new Set(norm(s).split(' ').filter((w) => w.length > 3 && !STOP.has(w) && !/^\d+$/.test(w)).map((w) => w.slice(0, 7)));
   const shape = (v) => norm(v).replace(/\d+/g, '9').replace(/[a-z]+/g, 'w');
   const inter = (a, b) => { let n = 0; for (const w of a) if (b.has(w)) n++; return n; };
   DATA.quiz.forEach((C, ci) => C.parts.forEach((P, pi) => P.e.forEach((E) => {
-    TITLES.push({ v: E.t, ci, pi, tk: toks(E.t + ' ' + E.l.map(plain).join(' ')) });
-    E.l.forEach((li) => { const tk = toks(plain(li)); LIS.push({ v: plain(li), ci, pi, a: E.a, tk }); for (const m of li.matchAll(MARK)) if (VALS[m[1]] && m[2].length > 1) VALS[m[1]].push({ v: m[2], ci, pi, tk: toks(plain(li).replace(m[2], '') + ' ' + E.t) }); });
-    E.fl.forEach(([q, r]) => FLR.push({ v: r, ci, pi, tk: toks(q + ' ' + E.t) }));
+    E.l.forEach((li) => { for (const m of li.matchAll(MARK)) { const kk = kindOf(m[1], m[2]); if (kk && VALS[kk] && m[2].length > 1) VALS[kk].push({ v: m[2], ci, pi, tk: toks(plain(li).replace(m[2], '') + ' ' + E.t) }); } });
+    E.fl.forEach(([q, r, k]) => { FLR.push({ v: r, k, q, f: C.f, a: E.a, ci, pi, tk: toks(q + ' ' + E.t) }); if (k === 'definitions') DEFS.push({ v: r, fam: '', q, f: C.f, a: E.a, ci, pi, tk: toks(q + ' ' + r) }); });
+    // définitions « Qu'est-ce que… ? » : chacune sert de piège aux notions de la même famille
+    (E.df || []).forEach(([q, r, fam, a]) => DEFS.push({ v: r, fam, q, f: C.f, a, ci, pi, tk: toks(q + ' ' + r) }));
   })));
   for (const k in VALS) { const seen = new Set(); VALS[k] = VALS[k].filter((x) => { const n = norm(x.v); if (seen.has(n)) return false; seen.add(n); return true; }); }
 
@@ -152,7 +169,7 @@ html.hgg-exo{--exo-w:960px}
     const out = v.replace(/\d+(?:[   ]\d{3})*(?:,\d+)?/g, (m, i, s) => {
       const after = s.slice(i + m.length);
       const n = parseFloat(m.replace(/[   ]/g, '').replace(',', '.'));
-      if (/^\d{4}$/.test(m) && n >= 1000 && n <= 2100) { changed = true; return String(n + sh); }
+      if (/^\d{4}$/.test(m) && n >= 1000 && n <= 2100) { changed = true; return String(n + sh > NOW && n <= NOW ? n - Math.abs(sh) : n + sh); }
       if (/^\s*(janv|févr|mars|avr|mai|juin|juil|août|sept|oct|nov|déc)/i.test(after) && n <= 31) return L === 3 && r() < 0.5 ? (changed = true, String(Math.max(1, Math.min(28, n + (r() < 0.5 ? -3 : 4))))) : m;
       if (/e$|^e\b/.test(after.slice(0, 1))) return m;
       const dec = (m.split(',')[1] || '').length;
@@ -169,6 +186,11 @@ html.hgg-exo{--exo-w:960px}
   function fromPool(pool, ans, ctx, L, r, avoid, kind) {
     if (kind === 'p') { const h = human(ans); pool = pool.filter((x) => human(x.v) === h); }
     const na = norm(ans), out = [], seen = new Set([na]);
+    // pas de piège presque identique à la réponse (« Auschwitz » / « Auschwitz-Birkenau ») ni qui casse la phrase (« l'Israël »)
+    const near = (n, b) => n.length > 2 && b.length > 2 && (` ${n} `.includes(` ${b} `) || ` ${b} `.includes(` ${n} `));
+    const clash = (v) => { const n = norm(v); return near(n, na) || (avoid || []).some((b) => near(n, b)); };
+    const fits = (v) => !ctx.fit || ctx.fit(v);
+    pool = pool.filter((x) => !clash(x.v) && fits(x.v));
     const tiers = L === 1 ? [(x) => x.ci !== ctx.ci, () => true] : L === 2 ? [(x) => x.ci === ctx.ci && x.pi !== ctx.pi, (x) => x.ci === ctx.ci, () => true] : [(x) => x.ci === ctx.ci && x.pi === ctx.pi, (x) => x.ci === ctx.ci, () => true];
     const len = ans.length;
     // d'abord les pièges « jumeaux » : des valeurs qui apparaissent dans un contexte proche de la question
@@ -191,16 +213,16 @@ html.hgg-exo{--exo-w:960px}
     return out;
   }
   function distract(kind, ans, ctx, L, r, avoid) {
-    const out = [];
+    const out = [], flr = ctx.fk ? FLR.filter((x) => x.k === ctx.fk) : FLR;
     if (/\d/.test(ans) && (kind === 'd' || kind === 'c' || kind === 'f')) {
       const seen = new Set([norm(ans)]);
       // dates : on mélange les dates d'événements voisins qu'on peut confondre (1955 Bandung / 1961 Belgrade) avec des dates décalées
-      const twinPool = kind === 'd' ? VALS.d.filter((x) => shape(x.v) === shape(ans)) : kind === 'f' ? FLR.filter((x) => /\d/.test(x.v) && Math.abs(Math.log((x.v.length + 4) / (ans.length + 4))) < 0.7) : null;
+      const twinPool = kind === 'd' ? VALS.d.filter((x) => shape(x.v) === shape(ans)) : kind === 'f' ? flr.filter((x) => /\d/.test(x.v) && Math.abs(Math.log((x.v.length + 4) / (ans.length + 4))) < 0.7) : null;
       if (twinPool && ctx.tk) for (const v of fromPool(twinPool, ans, { ...ctx, only: true }, 3, r, avoid, kind).slice(0, L === 1 ? 1 : 2)) { if (!seen.has(norm(v))) { seen.add(norm(v)); out.push(v); } }
       for (let t = 0; t < 40 && out.length < 3; t++) { const v = tweak(ans, L, r); if (v && !seen.has(norm(v))) { seen.add(norm(v)); out.push(v); } }
     }
     if (out.length < 3) {
-      const pool = kind === 'f' ? FLR : kind === 'ti' ? TITLES : VALS[kind] || VALS.t;
+      const pool = kind === 'f' ? flr : VALS[kind] || VALS.t;
       out.push(...fromPool(pool, ans, ctx, L, r, [...(avoid || []), ...out.map(norm)], kind));
       if (out.length < 3 && kind === 'p') out.push(...fromPool(VALS.p, ans, ctx, L, r, [...(avoid || []), ...out.map(norm)]).slice(0, 3 - out.length));
     }
@@ -208,98 +230,109 @@ html.hgg-exo{--exo-w:960px}
   }
 
   // ---------- fabrication des quiz ----------
-  // candidats d'une partie : chaque élément repéré d'une puce (texte à trous), chaque article (le retrouver à partir d'une puce), chaque flashcard
+  // candidats d'une partie : chaque définition « Qu'est-ce que… ? », chaque carte par cœur, un « vrai ou faux » par puce (plus de textes à trous)
   function cands(C, P, pi, ci) {
     const out = [];
     P.e.forEach((E, ei) => {
       E.l.forEach((li, j) => {
-        const ms = [...li.matchAll(MARK)];
+        const ms = [...li.matchAll(MARK)], pl = plain(li);
+        // une puce qui n'est qu'une liste de noms (« Varsovie, Rotterdam, Coventry (1940)… ») ne fait pas une bonne question
+        const prose = li.replace(MARK, '').replace(/[^A-Za-zÀ-ÿ]+/g, '').length >= 18;
+        let vf = false;   // un seul « vrai ou faux » par puce
         ms.forEach((m, k) => {
-          const v = m[2], others = plain(li).replace(v, '');
-          if (v.length < 2 || norm(others).includes(norm(v)) || !KIND[m[1]]) return;
-          out.push({ ci, pi, ty: 'b', ei, j, k, kind: m[1] });
-          if (m[1] !== 't') out.push({ ci, pi, ty: 'v', ei, j, k, kind: m[1] });
+          const v = m[2], others = pl.replace(v, ''), kind = kindOf(m[1], v);
+          if (!prose || !kind || v.length < 2 || norm(others).includes(norm(v)) || !KIND[kind]) return;
+          // un nom seul entre parenthèses au bout d'une phrase courte (« arme du gaz (?) ») : question trop floue
+          if (kind !== 'd' && kind !== 'c' && pl.length < 70 && new RegExp(`\\(\\s*${reEsc(v)}\\s*\\)`).test(pl)) return;
+          if (!vf && kind !== 't') { out.push({ ci, pi, ty: 'v', ei, j, k, kind }); vf = true; }
         });
-        if (plain(li).length > 25) { out.push({ ci, pi, ty: 'i', ei, j }); out.push({ ci, pi, ty: 'r', ei, j }); }
       });
       E.fl.forEach((x, j) => out.push({ ci, pi, ty: 'f', ei, j }));
+      (E.df || []).forEach((x, j) => out.push({ ci, pi, ty: 'q', ei, j }));
     });
     return out;
   }
-  // nombre de quiz d'une partie : un seul, deux seulement pour une partie très fournie (le temps de révision est compté)
-  const META = DATA.quiz.map((C, ci) => ({ parts: C.parts.map((P, pi) => { const n = cands(C, P, pi, ci).length; return { n, k: n >= 300 ? 2 : 1 }; }) }));
+  // un quiz par partie ; nombre de notions différentes qu'il peut interroger
+  const META = DATA.quiz.map((C, ci) => ({ parts: C.parts.map((P, pi) => ({ n: new Set(cands(C, P, pi, ci).map((x) => x.ei)).size, k: 1 })) }));
+  // taille des quiz : courts, une question par notion
+  const SIZE = (ci, pi) => (ci < 0 ? 30 : pi < 0 ? 20 : 15);
+  const W = (x, L) => (x.ty === 'q' ? [0, 2.4, 2.2, 2][L] : x.ty === 'f' ? 1.8 : 1);
+  // choix des questions : jamais deux questions qui se recoupent sur la même notion.
+  // 1er passage : définitions (deux au plus par article, si ce sont deux notions différentes) et cartes par cœur (une par article) ;
+  // 2e passage : un « vrai ou faux » seulement pour les articles encore sans question.
+  function select(pool, max, r, cap) {
+    pool = pool.map((x) => ({ x, s: -Math.log(1 - r()) / x.w })).sort((a, b) => a.s - b.s).map((o) => o.x);
+    const per = {}, part = {}, out = [];
+    const key = (x) => `${x.ci}:${x.pi}:${x.ei}`, pk = (x) => `${x.ci}:${x.pi}`;
+    for (const pass of [1, 2]) for (const x of pool) {
+      if (out.length >= max) break;
+      if ((pass === 1) === (x.ty === 'v')) continue;
+      const k = key(x), n = per[k] || (per[k] = { q: 0, f: 0, v: 0 });
+      if (x.ty === 'q' ? n.q >= 2 || n.f : x.ty === 'f' ? n.f || n.q : n.q + n.f + n.v) continue;
+      if (cap && (part[pk(x)] || 0) >= cap) continue;   // quiz mélangés : toutes les parties sont représentées
+      n[x.ty]++; part[pk(x)] = (part[pk(x)] || 0) + 1; out.push(x);
+    }
+    return shuf(out, r);
+  }
   // quiz qui mélangent : pi = -1 → tout le chapitre ci ; ci = -1 → tous les chapitres
   function buildMix(ci, L) {
-    const r = rng(`${ci < 0 ? 'tout' : DATA.quiz[ci].f}|mix|${L}`);
-    const w = (x) => (x.ty === 'i' || x.ty === 'r' ? [0, 0.55, 0.4, 0.3][L] : x.ty === 'v' ? [0, 0.8, 0.6, 0.45][L] : x.ty === 'f' ? 1.2 : x.kind === 'd' || x.kind === 'c' ? [0, 1.2, 1.4, 1.7][L] : 1.3);
-    const groups = shuf((ci < 0 ? DATA.quiz.map((_, c) => c) : [ci]).flatMap((c) => DATA.quiz[c].parts.map((P, p) => cands(DATA.quiz[c], P, p, c).map((x) => ({ x, s: -Math.log(1 - r()) / w(x) })).sort((a, b) => a.s - b.s).map((o) => o.x))), r);
-    const pick = [], seen = new Set(), pos = groups.map(() => 0);
-    // à tour de rôle dans chaque partie de chaque chapitre : toutes les notions sont représentées
-    for (let round = 0; pick.length < NQ + 12 && round < 400; round++) for (let g = 0; g < groups.length && pick.length < NQ + 12; g++) {
-      while (pos[g] < groups[g].length) { const x = groups[g][pos[g]++], key = `${x.ci}:${x.pi}:${x.ei}:${x.j}`; if (seen.has(key)) continue; seen.add(key); pick.push(x); break; }
-    }
-    return finish(pick, L, r);
+    const r = rng(`${ci < 0 ? 'tout' : DATA.quiz[ci].f}|mix|${L}`), max = SIZE(ci, -1);
+    const pool = (ci < 0 ? DATA.quiz.map((_, c) => c) : [ci]).flatMap((c) => DATA.quiz[c].parts.flatMap((P, p) => cands(DATA.quiz[c], P, p, c))).map((x) => ({ ...x, w: W(x, L) }));
+    const nParts = new Set(pool.map((x) => `${x.ci}:${x.pi}`)).size;
+    let pick = select(pool, max, r, Math.ceil(max / nParts) + 1);
+    if (pick.length < max) pick = select(pool, max, r);
+    return finish(pick, L, r, max);
   }
   function build(ci, pi, qi, L) {
     if (pi < 0) return buildMix(ci, L);
-    const C = DATA.quiz[ci], P = C.parts[pi], K = META[ci].parts[pi].k;
-    // les articles de la partie sont répartis entre ses K quiz (tranches qui se suivent)
-    const all = cands(C, P, pi, ci), per = all.length / K;
-    let acc = 0; const owner = P.e.map((E, ei) => { const n = all.filter((x) => x.ei === ei).length; const q = Math.min(K - 1, Math.floor((acc + n / 2) / per)); acc += n; return q; });
-    let pool = all.filter((x) => owner[x.ei] === qi);
-    const r = rng(`${C.f}|${pi}|${qi}|${L}`);
-    // niveau 1 : plus de « retrouve l'article » ; niveau 3 : surtout des trous dans les puces
-    const w = (x) => (x.ty === 'i' || x.ty === 'r' ? [0, 0.55, 0.4, 0.3][L] : x.ty === 'v' ? [0, 0.8, 0.6, 0.45][L] : x.ty === 'f' ? 1.2 : x.kind === 'd' || x.kind === 'c' ? [0, 1.2, 1.4, 1.7][L] : 1.3);
-    pool = pool.map((x) => ({ x, s: -Math.log(1 - r()) / w(x) })).sort((a, b) => a.s - b.s).map((o) => o.x);
-    const perLi = {}, pick = [];
-    const over = [];
-    for (const x of pool) { if (pick.length >= NQ + 12) break; const key = x.ei + ':' + (x.ty === 'f' ? 'f' + x.j : x.j); if ((perLi[key] = (perLi[key] || 0) + 1) > 2) { over.push(x); continue; } pick.push(x); }
-    for (const x of over) { if (pick.length >= NQ + 12) break; pick.push(x); }
-    // pas assez dans la tranche ? on complète avec le reste de la partie
-    if (pick.length < NQ + 12) for (const x of shuf(all.filter((x) => owner[x.ei] !== qi), r)) { if (pick.length >= NQ + 12) break; pick.push(x); }
-    // partie trop courte : on complète avec les parties voisines du même chapitre
-    const near = C.parts.map((_, j) => j).filter((j) => j !== pi).sort((a, b) => Math.abs(a - pi) - Math.abs(b - pi));
-    for (const j of near) { if (pick.length >= NQ + 12) break; for (const x of shuf(cands(C, C.parts[j], j, ci).filter((x) => x.ty !== 'v'), r).slice(0, NQ + 12 - pick.length)) pick.push(x); }
-    return finish(pick, L, r);
+    const C = DATA.quiz[ci], P = C.parts[pi], r = rng(`${C.f}|${pi}|${qi}|${L}`), max = SIZE(ci, pi);
+    return finish(select(cands(C, P, pi, ci).map((x) => ({ ...x, w: W(x, L) })), max, r), L, r, max);
   }
-  function finish(pick, L, r) {
+  // le sujet de la question : le titre (sans ses parenthèses si elles donnent la réponse), sinon le chapitre ; rien si les deux la donnent
+  function topic(C, E, ...ans) {
+    const bad = (t) => ans.some((a) => a && norm(t).includes(norm(a)));
+    for (const t of [E.t, cleanT(E.t), C.t]) if (t && !bad(t)) return t;
+    return '';
+  }
+  function defWrong(ans, fam, ctx, L, r) {
+    const pool = DEFS.filter((y) => norm(y.v) !== norm(ans));
+    const out = fam ? fromPool(pool.filter((y) => y.fam === fam), ans, ctx, L, r) : [];
+    if (out.length < 3) out.push(...fromPool(pool.filter((y) => y.ci === ctx.ci), ans, ctx, L, r, out.map(norm)).slice(0, 3 - out.length));
+    if (out.length < 3) out.push(...fromPool(pool, ans, ctx, L, r, out.map(norm)).slice(0, 3 - out.length));
+    return out;
+  }
+  function finish(pick, L, r, max) {
     return pick.map((x) => {
       const ci = x.ci, C = DATA.quiz[ci], E = C.parts[x.pi].e[x.ei], base = { a: E.a, at: E.t, f: C.f };
-      const ctx = { ci, pi: x.pi, tk: x.ty === 'b' || x.ty === 'v' ? toks(plain(E.l[x.j]).replace([...E.l[x.j].matchAll(MARK)][x.k][2], '') + ' ' + E.t) : x.ty === 'f' ? toks(E.fl[x.j][0] + ' ' + E.t) : x.ty === 'r' ? toks(E.t) : toks(plain(E.l[x.j])) };
-      if (x.ty === 'b') {
-        const li = E.l[x.j], m = [...li.matchAll(MARK)][x.k], ans = m[2];
-        let k = -1;
-        const q = esc(li).replace(/⟦(\w)\|([^⟧]*)⟧/g, (_, c, v) => (++k === x.k ? '<span class="hole">?</span>' : `<span class="k">${v}</span>`));
-        const avoid = [...li.matchAll(MARK)].map((mm) => norm(mm[2]));
-        return { ...base, ty: KIND[x.kind], q, ctx: L < 3 ? `Article : ${E.t}` : '', ans, opts: shuf([ans, ...distract(x.kind, ans, ctx, L, r, avoid)], r), li, hit: x.k, key: `${E.a}#${x.j}#${x.k}` };
+      const ctx = { ci, pi: x.pi, tk: x.ty === 'v' ? toks(plain(E.l[x.j]).replace([...E.l[x.j].matchAll(MARK)][x.k][2], '') + ' ' + E.t) : x.ty === 'f' ? toks(E.fl[x.j][0] + ' ' + E.t) : x.ty === 'q' ? toks(E.df[x.j][0] + ' ' + E.df[x.j][1]) : toks(plain(E.l[x.j])) };
+      if (x.ty === 'v') {
+        const mm = [...E.l[x.j].matchAll(MARK)][x.k], before = plain(E.l[x.j].slice(0, mm.index)), voy = (v) => /^[aeiouyàâéèêëîïôöûüœh]/i.test(v);
+        if (/(?:^|[\s(])[ldjnmsc]['’]$/i.test(before)) ctx.fit = voy;
+        else if (/(?:^|[\s(])(?:le|la|de|du|ce|que)\s$/i.test(before)) ctx.fit = (v) => !voy(v) || /^h/i.test(v);
       }
       if (x.ty === 'v') {
         const li = E.l[x.j], m = [...li.matchAll(MARK)][x.k], avoid = [...li.matchAll(MARK)].map((mm) => norm(mm[2]));
         const fake = r() < 0.5 ? distract(x.kind, m[2], ctx, L, r, avoid)[0] : null;
         let k = -1;
         const q = esc(li).replace(/⟦(\w)\|([^⟧]*)⟧/g, (_, c, v) => (++k === x.k ? `<span class="k" style="text-decoration:underline">${fake ? esc(fake) : v}</span>` : `<span class="k">${v}</span>`));
-        return { ...base, ty: 'Vrai ou faux ?', q, ctx: L < 3 ? `Article : ${E.t}` : '', ans: fake ? 'Faux' : 'Vrai', opts: ['Vrai', 'Faux'], li, fake: fake ? `et non ${fake}` : '', key: `${E.a}#${x.j}#${x.k}v` };
+        return { ...base, ty: 'Vrai ou faux ?', q, ctx: topic(C, E, m[2], fake), ans: fake ? 'Faux' : 'Vrai', opts: ['Vrai', 'Faux'], li, fake: fake ? `et non ${fake}` : '', fv: fake || '', rv: m[2], key: `${E.a}#${x.j}#${x.k}v` };
       }
-      if (x.ty === 'r') {
-        const li = E.l[x.j], v = plain(li);
-        const pool = LIS.filter((y) => y.a !== E.a);
-        return { ...base, ty: 'Quelle idée ?', q: `Quelle idée vient de l'article « ${esc(E.t)} » ?`, ctx: '', ans: v, opts: shuf([v, ...fromPool(pool, v, ctx, L, r, E.l.map((z) => norm(plain(z))))], r), li, key: `${E.a}#${x.j}r` };
-      }
-      if (x.ty === 'i') {
-        const li = E.l[x.j];
-        return { ...base, ty: 'Quel article ?', q: `De quel article du cours vient cette idée ?<br><span style="font-size:.82em;font-style:italic">« ${rich(li)} »</span>`, ctx: '', ans: E.t, opts: shuf([E.t, ...distract('ti', E.t, ctx, L, r)], r), li, key: `${E.a}#i` };
+      if (x.ty === 'q') {
+        const [dq, ans, fam, da, dt] = E.df[x.j];
+        return { ...base, a: da, at: dt, fam, ty: 'Définition', q: esc(dq), ctx: '', ans, opts: shuf([ans, ...defWrong(ans, fam, ctx, L, r)], r), key: `${da}#q${x.j}` };
       }
       const [fq, fr0, fk, fp] = E.fl[x.j];
       // citations : on ne montre que la citation (sans le commentaire entre parenthèses qui la trahirait)
-      const clip = (s) => fk === 'citations' ? String(s).replace(/(»)\s*(\([^)]*\)|[–-].*)$/, '$1').trim() : s;
+      const clip = (s) => fk === 'citations' ? String(s).replace(/(»)\s*(?:\(|[–-]).*$/, '$1').trim() : s;
       const fr = clip(fr0);
       // pièges écrits à la main (citation légèrement modifiée, auteur plausible) ; sinon citations sans auteur visible
-      let wrong = fp && fp.length ? shuf(fp.map(clip), r).slice(0, L === 1 ? 2 : 3) : distract('f', fr0, ctx, L, r).map(clip);
+      ctx.fk = fk;
+      let wrong = fp && fp.length ? shuf(fp.map(clip), r).slice(0, L === 1 ? 2 : 3) : fk === 'definitions' ? defWrong(fr0, '', ctx, L, r) : distract('f', fr0, ctx, L, r).map(clip);
       if (fk === 'citations' && !(fp && fp.length) && /^«/.test(fr)) wrong = wrong.filter((w) => /^«/.test(w));
       // chiffres et dates : toujours le contexte (chapitre + article) pour savoir « quand »
-      const cx = fk === 'chiffres' || fk === 'dates' ? `${C.t} · ${E.t}` : L < 3 ? `Article : ${E.t}` : '';
-      return { ...base, ty: fk === 'citations' ? 'Citation' : 'Par cœur', q: esc(fq), ctx: cx, ans: fr, opts: shuf([fr, ...wrong.filter((w) => norm(w) !== norm(fr))], r), key: `${E.a}#f${x.j}` };
-    }).filter((q) => q.opts.length >= 3 || (q.opts.length === 2 && q.ans !== q.opts[0] + q.opts[1])).slice(0, NQ);
+      const tp = topic(C, E, fr), cx = (fk === 'chiffres' || fk === 'dates') && tp && tp !== C.t ? `${C.t} · ${tp}` : tp;
+      return { ...base, ty: fk === 'citations' ? 'Citation' : fk === 'definitions' ? 'Définition' : 'Par cœur', q: esc(fq), ctx: cx, ans: fr, opts: shuf([fr, ...wrong.filter((w) => norm(w) !== norm(fr))], r), key: `${E.a}#f${x.j}` };
+    }).filter((q) => q.opts.length >= 3 || (q.opts.length === 2 && q.ans !== q.opts[0] + q.opts[1])).slice(0, max);
   }
 
   // ---------- catalogue ----------
@@ -313,13 +346,13 @@ html.hgg-exo{--exo-w:960px}
     chs.innerHTML = DATA.quiz.map((C, ci) => `<button type="button" data-ch="${ci}" aria-pressed="${ci === CH}">${C.n}. ${esc(C.t)} <small style="opacity:.7;font-weight:500">· ${chN(ci)} q.</small></button>`).join('');
     const S = ST(), C = DATA.quiz[CH];
     // une ligne de 3 boutons (niveaux 1, 2, 3) pour un quiz qui mélange
-    const mixRow = (ci, pi = -1, qi = 0) => '<div class="mix">' + [1, 2, 3].map((L) => { const s = S[idOf(ci, pi, qi, L)]; return `<button class="qz big${s && s.best >= 40 ? ' done' : ''}" type="button" data-q="${ci},${pi},${qi},${L}" style="--lc:${LV[L].c}"><span class="ic">${LV[L].s}</span><span class="nm">${LV[L].n}<small>${['', 'découverte', 'maîtrise', 'expert'][L]} · ${s ? `${s.n} essai${s.n > 1 ? 's' : ''}` : 'jamais fait'}</small></span><span class="sc">${s ? `${s.best}/${s.of || NQ}` : ''}</span></button>`; }).join('') + '</div>';
-    document.getElementById('glob').innerHTML = `<div class="part gl"><div class="part-h"><span class="rom">★</span><div><h2>Grand quiz : tous les chapitres</h2><small>${NQ} questions tirées des <b>${DATA.quiz.reduce((a, _, ci) => a + chN(ci), 0)} questions</b> de tout le programme</small></div></div>${mixRow(-1)}</div>`;
-    partsBox.innerHTML = `<div class="part chq"><div class="part-h"><span class="rom">${C.n}</span><div><h2>Quiz du chapitre : ${esc(C.t)}</h2><small>${NQ} questions tirées des <b>${chN(CH)} questions</b> du chapitre : ${C.parts.map((P, pi) => `${P.r || ROM[pi]} ${META[CH].parts[pi].n}`).join(' · ')}</small></div></div>${mixRow(CH)}</div>` + C.parts.map((P, pi) => {
+    const mixRow = (ci, pi = -1, qi = 0) => '<div class="mix">' + [1, 2, 3].map((L) => { const s = S[idOf(ci, pi, qi, L)]; return `<button class="qz big${s && s.best >= 0.8 * (s.of || NQ) ? ' done' : ''}" type="button" data-q="${ci},${pi},${qi},${L}" style="--lc:${LV[L].c}"><span class="ic">${LV[L].s}</span><span class="nm">${LV[L].n}<small>${['', 'découverte', 'maîtrise', 'expert'][L]} · ${s ? `${s.n} essai${s.n > 1 ? 's' : ''}` : 'jamais fait'}</small></span><span class="sc">${s ? `${s.best}/${s.of || NQ}` : ''}</span></button>`; }).join('') + '</div>';
+    document.getElementById('glob').innerHTML = `<div class="part gl"><div class="part-h"><span class="rom">★</span><div><h2>Grand quiz : tous les chapitres</h2><small>${SIZE(-1)} questions sur les <b>${DATA.quiz.reduce((a, _, ci) => a + chN(ci), 0)} notions</b> de tout le programme</small></div></div>${mixRow(-1)}</div>`;
+    partsBox.innerHTML = `<div class="part chq"><div class="part-h"><span class="rom">${C.n}</span><div><h2>Quiz du chapitre : ${esc(C.t)}</h2><small>${SIZE(CH, -1)} questions sur les <b>${chN(CH)} notions</b> du chapitre : ${C.parts.map((P, pi) => `${P.r || ROM[pi]} ${META[CH].parts[pi].n}`).join(' · ')}</small></div></div>${mixRow(CH)}</div>` + C.parts.map((P, pi) => {
       const K = META[CH].parts[pi].k;
-      return `<div class="part"><div class="part-h"><span class="rom">${P.r || ROM[pi]}</span><div><h2>${esc(P.t)}</h2><small>${P.e.length} articles · <b>${META[CH].parts[pi].n} questions</b> dans la banque de cette partie · ${K > 1 ? `${K} quiz` : '1 quiz'} de ${NQ} questions × 3 niveaux</small></div></div>` + (K === 1 ? mixRow(CH, pi, 0) + '</div>' : '<div class="series">' +
+      return `<div class="part"><div class="part-h"><span class="rom">${P.r || ROM[pi]}</span><div><h2>${esc(P.t)}</h2><small>${P.e.length} articles · <b>${Math.min(SIZE(CH, pi), META[CH].parts[pi].n)} questions</b>, une par notion · 3 niveaux</small></div></div>` + (K === 1 ? mixRow(CH, pi, 0) + '</div>' : '<div class="series">' +
         [1, 2, 3].map((L) => `<div class="serie" style="--lc:${LV[L].c}"><div class="sh"><span class="lv" style="--lc:${LV[L].c}"><i>${LV[L].s}</i> ${LV[L].n}</span><span>${['', 'découverte', 'maîtrise', 'expert'][L]}</span></div>` +
-          Array.from({ length: K }, (_, qi) => { const s = S[idOf(CH, pi, qi, L)]; return `<button class="qz${s && s.best >= 40 ? ' done' : ''}" type="button" data-q="${CH},${pi},${qi},${L}"><span class="ic">${qi + 1}</span><span class="nm">Quiz ${qi + 1}<small>${s ? `${s.n} essai${s.n > 1 ? 's' : ''}` : 'jamais fait'}</small></span><span class="sc">${s ? `${s.best}/${s.of || NQ}` : ''}</span></button>`; }).join('') + '</div>').join('') + '</div></div>');
+          Array.from({ length: K }, (_, qi) => { const s = S[idOf(CH, pi, qi, L)]; return `<button class="qz${s && s.best >= 0.8 * (s.of || NQ) ? ' done' : ''}" type="button" data-q="${CH},${pi},${qi},${L}"><span class="ic">${qi + 1}</span><span class="nm">Quiz ${qi + 1}<small>${s ? `${s.n} essai${s.n > 1 ? 's' : ''}` : 'jamais fait'}</small></span><span class="sc">${s ? `${s.best}/${s.of || NQ}` : ''}</span></button>`; }).join('') + '</div>').join('') + '</div></div>');
     }).join('');
     const R = load('hgg-quiz-cours', null), res = document.getElementById('res');
     res.innerHTML = R && (R.ci === -1 || DATA.quiz[R.ci]) ? `<div class="resume"><b>Quiz en cours : ${esc(nameOf(R.ci, R.pi, R.qi, R.L))} (question ${R.i + 1}/${R.of})</b><button type="button" id="rgo" style="background:#F2C94C;color:#1C1C1A">Reprendre</button><button type="button" id="rno" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)">Abandonner</button></div>` : '';
@@ -336,13 +369,13 @@ html.hgg-exo{--exo-w:960px}
   let G = null;
   function start(ci, pi, qi, L, R) {
     const Q = build(ci, pi, qi, L);
-    G = { ci, pi, qi, L, Q, i: R ? R.i : 0, ok: R ? R.ok : 0, pts: R ? R.pts : 0, combo: 0, bad: R ? R.bad : [], done: false };
+    G = { ci, pi, qi, L, Q, i: R ? R.i : 0, ok: R ? R.ok : 0, pts: R ? R.pts : 0, combo: 0, bad: R ? R.bad : [], pk: (R && R.pk) || {}, done: false };
     cat.hidden = true; play.hidden = false; window.scrollTo(0, 0);
     if (window.HGG_EXO) HGG_EXO.on(quit);
     ask();
   }
   function quit() { if (window.HGG_EXO) HGG_EXO.off(); G = null; play.hidden = true; cat.hidden = false; drawCat(); window.scrollTo(0, 0); }
-  const keep = () => save('hgg-quiz-cours', { ci: G.ci, pi: G.pi, qi: G.qi, L: G.L, i: G.i, ok: G.ok, pts: G.pts, bad: G.bad, of: G.Q.length });
+  const keep = () => save('hgg-quiz-cours', { ci: G.ci, pi: G.pi, qi: G.qi, L: G.L, i: G.i, ok: G.ok, pts: G.pts, bad: G.bad, pk: G.pk, of: G.Q.length });
   function top() {
     const n = G.Q.length;
     return `<div class="qtop" style="--lc:${LV[G.L].c}"><span class="lv" style="--lc:${LV[G.L].c}"><i>${LV[G.L].s}</i> ${LV[G.L].n}</span><span class="nm">${esc(nameOf(G.ci, G.pi, G.qi, G.L).replace(/ · Niveau \d$/, ''))}</span>${G.combo >= 3 ? `<span class="combo">🔥 combo ×${G.combo >= 8 ? 2 : 1.5}</span>` : ''}<span class="pts">${G.ok}/${G.i + (G.answered ? 1 : 0)} · ${G.pts} pts</span></div><div class="pbar" style="--lc:${LV[G.L].c}"><i style="width:${(G.i + (G.answered ? 1 : 0)) / n * 100}%"></i></div>`;
@@ -361,7 +394,7 @@ html.hgg-exo{--exo-w:960px}
     play.querySelectorAll('.opt').forEach((b, j) => { b.disabled = true; if (q.opts[j] === q.ans) b.classList.add('ok'); else if (j === i) b.classList.add('ko'); });
     if (good) { G.ok++; G.combo++; const m = G.combo >= 8 ? 2 : G.combo >= 3 ? 1.5 : 1; G.pts += Math.round(10 * LV[G.L].x * m); if (navigator.vibrate) try { navigator.vibrate(8); } catch (e) {} }
     else {
-      G.combo = 0; G.bad.push(G.i);
+      G.combo = 0; G.bad.push(G.i); G.pk[G.i] = q.opts[i];
       if (window.HGG_ERR) HGG_ERR.add({ id: 'qz:' + q.f + '#' + q.key, q: plainQ(q), r: rOf(q), src: 'Quiz', u: `cours/${q.f}#${q.a}` });
       if (navigator.vibrate) try { navigator.vibrate([8, 40, 8]); } catch (e) {}
     }
@@ -378,7 +411,8 @@ html.hgg-exo{--exo-w:960px}
   function next() { G.i++; ask(); window.scrollTo(0, 0); }
   function end() {
     try { localStorage.removeItem('hgg-quiz-cours'); } catch (e) {}
-    const n = G.Q.length, id = idOf(G.ci, G.pi, G.qi, G.L), S = ST(), s = S[id] || { best: 0, n: 0 };
+    const n = G.Q.length, id = idOf(G.ci, G.pi, G.qi, G.L), S = ST(), s0 = S[id] || { best: 0, n: 0 };
+    const s = s0.of && s0.of !== n ? { ...s0, best: 0 } : s0;   // quiz raccourci : l'ancien record (sur 50) ne compte plus
     const rec = G.ok > s.best;
     S[id] = { best: Math.max(s.best, G.ok), n: s.n + 1, of: n, last: G.ok, d: Date.now() }; save('hgg-quiz', S);
     // les points du quiz s'ajoutent à ceux des séances (grades)
@@ -390,8 +424,15 @@ html.hgg-exo{--exo-w:960px}
     play.innerHTML = `<div class="qcard end" style="--lc:${LV[G.L].c}"><div class="medal">${medal}</div><div class="score">${G.ok} / ${n}</div><p class="sub">soit <b>${String(note).replace('.', ',')}/20</b> · +${G.pts} points${rec && s.n ? ' · nouveau record !' : ''}</p><span class="lv" style="--lc:${LV[G.L].c}"><i>${LV[G.L].s}</i> ${esc(nameOf(G.ci, G.pi, G.qi, G.L))}</span>` +
       `<p class="sub" style="margin-top:14px">${pc >= 0.8 ? (G.L < 3 ? 'Très solide : passe au niveau supérieur, les pièges seront plus proches.' : 'Niveau expert maîtrisé, bravo !') : pc >= 0.5 ? 'Pas mal : relis les articles de tes erreurs, puis recommence ce niveau.' : 'Relis la partie dans la fiche, puis retente ce niveau : les questions restent les mêmes.'}</p>` +
       `<div class="acts">${nxt && pc >= 0.6 ? `<button class="btn primary big" type="button" data-go="${G.ci},${nxt.join(',')}">${nxt[2] > G.L ? `Passer au ${LV[nxt[2]].n} →` : `Quiz ${nxt[1] + 1} →`}</button>` : ''}<button class="btn big" type="button" data-go="${G.ci},${G.pi},${G.qi},${G.L}">↻ Recommencer</button><button class="btn big" type="button" id="back">Tous les quiz</button></div>` +
-      (G.bad.length ? `<div class="errs"><h3>Tes ${G.bad.length} erreur${G.bad.length > 1 ? 's' : ''} (ajoutées à « Mes erreurs »)</h3><ol>${G.bad.map((i) => { const q = G.Q[i]; return `<li>${esc(plainQ(q)).slice(0, 260)}<br><b>→ ${esc(rOf(q))}</b> <small><a href="cours/${q.f}#${q.a}">${esc(q.at)}</a></small></li>`; }).join('')}</ol></div>` : '') + '</div>';
+      (G.bad.length ? `<p class="sub" style="margin-top:16px">Tes erreurs sont aussi rangées dans « Mes erreurs ».</p><div id="rp-host"></div>` : '') + '</div>';
     G.done = true;
+    // reprise rédigée : un petit cours sur les notions ratées
+    if (G.bad.length && window.HGG_REPRISE) HGG_REPRISE.render(document.getElementById('rp-host'), G.bad.map((i) => {
+      const q = G.Q[i], pick = G.pk[i], it = { f: q.f, a: q.a, at: q.at, label: q.ty, q: plainQ(q), ans: q.ans, pick, fam: q.fam || '' };
+      if (q.opts.length === 2) it.vf = { said: pick || (q.ans === 'Vrai' ? 'Faux' : 'Vrai'), fake: q.fv, real: q.rv, li: q.li };
+      else { const c = pick && (DEFS.find((d) => d.v === pick) || FLR.find((d) => d.v === pick)); if (c && c.a !== q.a) it.conf = { q: c.q, f: c.f, a: c.a, fam: c.fam || '' }; }
+      return it;
+    }), { src: 'quiz' });
   }
   play.addEventListener('click', (e) => {
     const o = e.target.closest('.opt'); if (o && !o.disabled) return answer(+o.dataset.i);
