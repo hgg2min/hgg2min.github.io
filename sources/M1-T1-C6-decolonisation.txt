@@ -272,6 +272,13 @@ intro: L'affaiblissement des puissances européennes après la Seconde Guerre mo
 - les prix des matières premières exportées baissent par rapport à ceux des produits industriels importés
 - le Sud doit exporter toujours plus pour acheter autant : piège du sous-développement
 
+@Étapes de la croissance || ({p:Walt W. Rostow}, {d:1960})
+- *Les Étapes de la croissance économique. Un manifeste non communiste* : l'économiste américain, conseiller de {p:Kennedy} et de {p:Johnson}, répond à Marx
+- {c:5} étapes que toute société traverse : société traditionnelle → conditions préalables au démarrage → décollage (*take-off*) → marche vers la maturité → ère de la consommation de masse
+- {t:vision rostovienne} : le sous-développement est un *retard*, pas une domination ; il suffit d'épargner et d'investir (capitaux, aide extérieure) pour « décoller »
+- un modèle unique, celui de l'Occident ({l:Royaume-Uni}, {l:États-Unis}), à imiter : l'aide au développement devient une arme contre le communisme
+- critiquée par les théoriciens de la dépendance ({p:Raúl Prebisch}) : le retard vient d'une insertion dominée dans le commerce mondial (termes de l'échange) ; les {t:dragons asiatiques} semblent pourtant lui donner raison
+
 @Conventions de Lomé || ({d:1975})
 - CEE / pays ACP (Afrique, Caraïbes, Pacifique), anciennes colonies : accès libre au marché européen, sans réciprocité
 - {c:46} signataires, puis {c:70} en {d:1990}
@@ -314,6 +321,7 @@ intro: L'affaiblissement des puissances européennes après la Seconde Guerre mo
 ! Alfred Sauvy | tiers-monde | démographe ; invente l'expression « Tiers-Monde » ({d:1952}).
 ! René Dumont | neocolonialisme | agronome, critique du néocolonialisme en Afrique.
 ! Raúl Prebisch | degradation-des-termes-de-l-echange | économiste argentin ; théorie de la dégradation des termes de l'échange.
+! Walt W. Rostow | etapes-de-la-croissance | économiste américain, conseiller de Kennedy et Johnson ; théorie des étapes de la croissance ({d:1960}) : le sous-développement est un retard à rattraper.
 ! FLN | guerre-d-algerie | Front de libération nationale, mène la guerre d'indépendance algérienne.
 
 % chiffres | Les ordres de grandeur des décolonisations et du Tiers-monde.

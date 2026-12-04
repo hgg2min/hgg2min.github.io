@@ -92,6 +92,8 @@ html.hgg-exo{--exo-w:1220px}
 .sp-score{font:800 26px Inter,system-ui,sans-serif}.sp-score small{display:block;font:600 12px Inter,system-ui,sans-serif;color:var(--sub)}
 .sp-combo{margin-left:auto;font:800 14px Inter,system-ui,sans-serif;color:#B8860B}
 .sp-best{color:var(--sub);font-size:14px}
+.sp-fin{display:block;margin:14px auto 0;padding:6px 10px;background:none;border:0;border-radius:8px;font:600 14px/1.4 Inter,system-ui,sans-serif;color:var(--sub);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:center}
+.sp-fin:hover,.sp-fin:focus-visible{color:var(--ink,inherit)}
 /* plan de dissertation */
 .ds-parts{display:grid;gap:8px;margin-top:12px}
 .ds-parts button{display:flex;align-items:center;gap:12px;text-align:left;font:600 15.5px/1.35 Inter,system-ui,sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
@@ -656,15 +658,19 @@ html.hgg-exo{--exo-w:1220px}
   const sp = document.getElementById('p-sprint');
   let S = null;
   function sprintLaunch() {
-    const best = load('hgg-sprint', {}).best || 0;
+    SPV = null;
+    const best = load('hgg-sprint', {}).best || 0, F = spFin();
     sp.innerHTML = `<div class="hgg-launch" style="--c:#B8860B">${window.HGG_ICONE ? HGG_ICONE('chrono', 'lw') : ''}<h2 class="lt">Mode 2 minutes</h2><p class="lf" style="text-align:center;color:var(--sub);margin:0">Dates, chiffres, citations, définitions : réponds au plus vite. Les réponses enchaînées rapportent un bonus ; tes erreurs partent dans « Mes erreurs ».</p>` +
-      `${best ? `<p class="sp-best" style="text-align:center">Record : <b>${best} points</b></p>` : ''}<button class="go" type="button" id="spgo">Lancer le chrono</button></div>`;
+      `${best ? `<p class="sp-best" style="text-align:center">Record : <b>${best} points</b></p>` : ''}<button class="go" type="button" id="spgo">Lancer le chrono</button>` +
+      `${F && F.miss.length ? `<button class="sp-fin" type="button" id="spfin">Reprendre la correction de ta dernière partie · ${F.miss.length} erreur${F.miss.length > 1 ? 's' : ''}</button>` : ''}</div>`;
+    const fb = document.getElementById('spfin'); if (fb) fb.addEventListener('click', () => { const G = spFin(); if (G) { sprintDraw(G); window.scrollTo(0, 0); } });
     document.getElementById('spgo').addEventListener('click', () => {
       HGG_GO('2 minutes !'); sp.querySelector('.hgg-launch').classList.add('hgg-leaving');
       setTimeout(sprintStart, 260);
     });
   }
   function sprintStart() {
+    SPV = null; try { localStorage.removeItem(SPF); } catch (e) {}
     const r = Math.random;
     S = { left: 120, pts: 0, ok: 0, n: 0, combo: 0, pool: shuffle(DATA.cards, r), i: 0, t0: Date.now(), miss: [] };
     if (window.HGG_REPRISE) HGG_REPRISE.data();   // le contexte du cours, pour la reprise de fin
@@ -701,16 +707,29 @@ html.hgg-exo{--exo-w:1220px}
     if (rec) st.best = S.pts; st.n = (st.n || 0) + 1; save('hgg-sprint', st);
     if (window.HGG_PLAN_DONE) HGG_PLAN_DONE('2min');   // sprint terminé → coché dans le programme du jour
     try { const all = JSON.parse(localStorage.getItem('hgg-plan-done')) || {}; const d = new Date(); if (d.getHours() < 4) d.setDate(d.getDate() - 1); const k = d.toISOString().slice(0, 10); all[k] = Object.assign(all[k] || {}, { '2min': 1 }); localStorage.setItem('hgg-plan-done', JSON.stringify(all)); } catch (err) {}
-    sp.innerHTML = `<div class="qcard end"><b>${S.pts}</b><p>points · ${S.ok} bonne${S.ok > 1 ? 's' : ''} réponse${S.ok > 1 ? 's' : ''} sur ${S.n}${rec ? ' · 🏆 nouveau record !' : ` · record : ${st.best}`}</p>` +
-      `<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn primary" type="button" id="spagain">Rejouer</button>${S.n > S.ok ? '<a class="btn" href="revision.html#erreurs">Revoir mes erreurs</a>' : ''}</div></div>` +
-      (S.miss.length && window.HGG_REPRISE ? '<div id="rp-host" style="max-width:1160px;margin-inline:auto"></div>' : '');
-    document.getElementById('spagain').addEventListener('click', sprintLaunch);
-    // reprise : chaque erreur du chrono remise dans son contexte, comme après un quiz
-    if (S.miss.length && window.HGG_REPRISE) HGG_REPRISE.render(document.getElementById('rp-host'), S.miss.map(({ c, pick }) => ({
-      f: c.f, a: c.a, at: '', label: (DATA.groups[c.type] || {}).t || 'Carte', q: c.q, ans: c.r, pick, ex: spOrigin(c, pick),
-    })), { src: 'sprint', tail: 'Elles sont aussi rangées dans « Mes erreurs » : elles reviendront demain.' });
+    // la correction est gardée : on peut aller lire le cours ou le lexique et la retrouver au retour
+    const F = { pts: S.pts, ok: S.ok, n: S.n, rec, best: st.best, miss: S.miss.map(({ c, pick }) => ({ c, pick: pick === undefined ? null : pick })), d: Date.now() };
+    save(SPF, F);
     S = null;
+    sprintDraw(F);
   }
+  const SPF = 'hgg-sprint-fin';
+  let SPV = null;   // la correction affichée (pour la retrouver au retour du cours)
+  function sprintDraw(F, v) {
+    SPV = F;
+    sp.innerHTML = `<div class="qcard end"><b>${F.pts}</b><p>points · ${F.ok} bonne${F.ok > 1 ? 's' : ''} réponse${F.ok > 1 ? 's' : ''} sur ${F.n}${F.rec ? ' · 🏆 nouveau record !' : ` · record : ${F.best}`}</p>` +
+      `<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn primary" type="button" id="spagain">Rejouer</button>${F.n > F.ok ? '<a class="btn" href="revision.html#erreurs">Revoir mes erreurs</a>' : ''}</div></div>` +
+      (F.miss.length && window.HGG_REPRISE ? '<div id="rp-host" style="max-width:1160px;margin-inline:auto"></div>' : '');
+    document.getElementById('spagain').addEventListener('click', () => { try { localStorage.removeItem(SPF); } catch (e) {} sprintLaunch(); });
+    // reprise : chaque erreur du chrono remise dans son contexte, comme après un quiz
+    if (F.miss.length && window.HGG_REPRISE) HGG_REPRISE.render(document.getElementById('rp-host'), F.miss.map(({ c, pick }) => ({
+      f: c.f, a: c.a, at: '', label: (DATA.groups[c.type] || {}).t || 'Carte', q: c.q, ans: c.r, pick, ex: spOrigin(c, pick),
+    })), { src: 'sprint', tail: 'Elles sont aussi rangées dans « Mes erreurs » : elles reviendront demain.' }).then(() => { if (v) HGG_REPRISE.back(v); });
+    else if (v) window.scrollTo({ top: v.y || 0, behavior: 'instant' });
+  }
+  const spFin = () => { const F = load(SPF, null); return F && Array.isArray(F.miss) && Date.now() - F.d < 7 * 864e5 ? F : null; };
+  addEventListener('pagehide', () => { if (SPV && !sp.hidden && !S) try { sessionStorage.setItem('hgg-sprint-back', JSON.stringify({ t: Date.now(), v: window.HGG_REPRISE ? HGG_REPRISE.view() : { y: Math.round(scrollY) } })); } catch (e) {} });
+  addEventListener('pageshow', (e) => { if (e.persisted) try { sessionStorage.removeItem('hgg-sprint-back'); } catch (err) {} });
   // d'où vient une mauvaise réponse : la réponse d'une autre carte, un piège écrit à la main, une date ou un chiffre décalés
   function spOrigin(c, o) {
     if (o == null || o === c.r) return {};
@@ -1356,12 +1375,16 @@ html.hgg-exo{--exo-w:1220px}
     if (window.HGG_TOOL) HGG_TOOL({ defi: '#8B4A1C', 'deux-minutes': '#B8860B', dissert: '#5A3A12', ordres: '#0E6E6A', seance: '#2F4858' }[t] || '#1F3A5F');
     if (window.HGG_EXO) HGG_EXO.off();
     if (t === 'defi') startDefi();
-    if (t === 'deux-minutes') sprintLaunch();
+    if (t === 'deux-minutes') { const B = spBack, F = B && spFin(); spBack = null; if (F) sprintDraw(F, B.v); else sprintLaunch(); }
+    else SPV = null;
     if (t === 'dissert') dsLaunch();
     if (t === 'ordres') ogLaunch();
     if (t === 'seance') seLaunch();
   }
   window.addEventListener('hashchange', route);
+  // retour du cours ou du lexique alors qu'on lisait la correction du Mode 2 minutes : elle se rouvre au même endroit
+  let spBack = null;
+  try { const B = JSON.parse(sessionStorage.getItem('hgg-sprint-back') || 'null'); sessionStorage.removeItem('hgg-sprint-back'); if (B && Date.now() - B.t < 6 * 3600e3 && spFin()) { spBack = B; if (location.hash !== '#deux-minutes') history.replaceState(null, '', location.pathname + location.search + '#deux-minutes'); } } catch (e) {}
   fillSujets();
   setMode(qmode ? 'q' : 'pb');
   route();

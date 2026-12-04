@@ -268,6 +268,7 @@
       add: function (e) { if (!e || !e.id) return; var o = rd(), old = o[e.id]; o[e.id] = { q: e.q, r: e.r, src: e.src, u: e.u || '', t: Date.now(), due: tomorrow(), n: (old ? old.n : 0) + 1 }; wr(o); },
       ok: function (id) { var o = rd(); if (o[id]) { delete o[id]; wr(o); } },
       again: function (id) { var o = rd(); if (o[id]) { o[id].due = tomorrow(); o[id].n++; wr(o); } },
+      put: function (id, v) { var o = rd(); if (v) o[id] = v; else delete o[id]; wr(o); },   // remettre une erreur telle qu'elle était (annuler)
       due: function () { var o = rd(), now = Date.now(); return Object.keys(o).filter(function (k) { return o[k].due <= now; }).map(function (k) { var x = o[k]; x.id = k; return x; }); },
     };
   })();

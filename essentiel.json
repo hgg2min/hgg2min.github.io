@@ -997,6 +997,13 @@
     "r": "Souveraineté et intégrité territoriale ; égalité des races et des nations ; non-ingérence (et règlement pacifique des conflits)"
    }
   ],
+  "oeuvres": [
+   {
+    "id": "etapes-de-la-croissance",
+    "q": "Rostow : ouvrage, date et thèse",
+    "r": "Les Étapes de la croissance économique. Un manifeste non communiste (1960) : 5 étapes, le sous-développement est un retard à rattraper"
+   }
+  ],
   "notions": [
    {
     "id": "decolonisation"
@@ -1030,6 +1037,9 @@
    },
    {
     "id": "neocolonialisme"
+   },
+   {
+    "id": "etapes-de-la-croissance"
    }
   ],
   "acteurs": [
@@ -1053,6 +1063,9 @@
    },
    {
     "id": "act-tito"
+   },
+   {
+    "id": "act-walt-w-rostow"
    }
   ],
   "dates": [

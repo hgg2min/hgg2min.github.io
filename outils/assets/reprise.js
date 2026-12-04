@@ -338,5 +338,17 @@ details.rp-more > .rp-in{padding:0 16px 14px}
       `<div class="rp-leg">Code couleur des fiches : <span class="d">dates</span><span class="p">acteurs</span><span class="l">lieux</span><span class="c">chiffres</span><span class="t">notions</span></div></div></div>`;
     el.innerHTML = h;
   }
-  window.HGG_REPRISE = { render, data, hint, context, short, yearOf, notion, de, style, ready: () => !!DATA };
+  // garder sa place dans la correction quand on part lire le cours ou le lexique : position et textes dépliés
+  function view() {
+    const ds = [...document.querySelectorAll('.rp details.rp-more')];
+    return { y: Math.round(window.scrollY), open: ds.map((d, i) => (d.open ? i : -1)).filter((i) => i >= 0) };
+  }
+  function back(v) {
+    if (!v) return;
+    const ds = document.querySelectorAll('.rp details.rp-more');
+    (v.open || []).forEach((i) => { if (ds[i]) ds[i].open = true; });
+    const go = () => window.scrollTo({ top: v.y || 0, behavior: 'instant' });
+    go(); requestAnimationFrame(go); setTimeout(go, 120);
+  }
+  window.HGG_REPRISE = { render, data, hint, context, short, yearOf, notion, de, style, view, back, ready: () => !!DATA };
 })();

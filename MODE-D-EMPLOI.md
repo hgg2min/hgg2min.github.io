@@ -69,6 +69,7 @@ Pour corriger ou compléter l'une de ces fiches (par exemple avec tes notes manu
 - **Cible ◎** à côté du titre de chaque carte et encadré : un appui l'ajoute à **ton** essentiel (ou retire un élément de la sélection). Tes ajouts apparaissent dans « Mes ajouts » sur la page L'essentiel et dans les flashcards.
 - **Écran d'entrée** : à la première visite (une fois par session), on fait glisser le curseur (ou on maintient la barre espace) pour que l'avion tire sur la cible et ouvre le site.
 - **Flashcards** (bouton sur l'accueil, ou ◎ dans la barre) : répétition espacée d'Anki (espace = retourner ; ← Q à revoir, ↓ S difficile, → D correct, ↑ Z facile ; 20 nouvelles cartes par jour).
+- **Revenir à la carte d'avant** (mauvaise touche, swipe raté) : le petit lien discret **« ↶ Carte précédente »** en haut à droite (juste « ↶ » sur téléphone), ou **Ctrl+Z** (⌘+Z sur Mac). La réponse est annulée (planning de la carte, carnet d'erreurs, compteur du jour, « Faire le point ») et la carte revient, déjà retournée : tu peux répondre à nouveau. On peut annuler plusieurs fois de suite (jusqu'à 30 cartes) ; revenir à la liste des paquets vide l'historique.
 - Onglet **Statistiques** des flashcards : cartes vues aujourd'hui, minutes, série de jours, taux de réussite sur 30 jours, graphique des 30 derniers jours, état des cartes (nouvelles → maîtrisées), prévision des 14 prochains jours et tableau par chapitre.
 
 ## Synchronisation entre appareils (Firebase)
@@ -121,6 +122,7 @@ Page **Quiz** (Outils de révision → Chaque jour) :
 - Les pièges chiffrés gardent l'année de référence (« … de sa superficie de 1937 ») et changent les fractions en d'autres fractions simples.
 - Clavier : touches 1 à 4 pour répondre, I pour l'indice, Entrée pour passer à la suite.
 - Un quiz interrompu se reprend depuis le bandeau noir en haut de la page.
+- **La correction se garde aussi** : si tu quittes l'écran de fin pour lire un article (« Relire l'article »), le lexique ou n'importe quelle autre page, la correction se rouvre toute seule en revenant sur la page Quiz (par « ← Revenir à Quiz », la flèche du navigateur ou le menu), au même endroit, avec les mêmes textes dépliés. Si tu es revenu à la liste des quiz, un bandeau noir propose **« Reprendre la correction »** (ou « Fermer »). Lancer un autre quiz remplace l'ancienne correction.
 - À la fin : ta note sur 20, ton record, le nombre d'indices, puis :
   - **↻ Refaire mes erreurs** : un mini-quiz avec seulement les questions ratées, propositions remélangées (ne compte pas pour le record). On peut recommencer tant qu'il en reste ;
   - **Réviser en flashcards** : ouvre directement le carnet « Mes erreurs » (les erreurs du quiz y sont rangées) ;
@@ -170,6 +172,7 @@ Les textes « Le contexte » et « Comment ça fonctionne » sont dans le dossie
 Pour corriger un texte : ouvre le fichier sur GitHub, clique sur le crayon, change le texte entre guillemets (garde les guillemets et la virgule de fin), puis « Commit changes ». Pour une nouvelle fiche, crée un fichier du même nom dans `explications` ; un article sans explication garde l'ancien texte automatique (repères + phrases du cours). Si une clé ne correspond à aucun article, la publication l'indique par un ⚠ sans rien casser.
 - **Mode 2 minutes** : la reprise apparaît sous le score quand les 2 minutes sont écoulées, avec toutes les cartes ratées pendant le chrono (une fois chacune). Elle explique aussi d'où vient chaque mauvaise réponse : réponse d'une autre carte, piège de citation, date ou chiffre décalés.
 - En **flashcards** : pendant une séance, le bouton **« Faire le point · N »** (en haut) apparaît dès que tu as mis des cartes en « À revoir ». Il ouvre la reprise de ces cartes, puis « ← Reprendre la séance » te ramène où tu en étais. La reprise s'affiche aussi d'elle-même à la fin de la séance.
+- **Partir lire le cours ou le lexique puis revenir** : la reprise n'est jamais perdue. Après un quiz, le Mode 2 minutes ou « Faire le point », elle se rouvre au même endroit (mêmes textes dépliés) quand tu reviens sur la page, même par le menu. Le Mode 2 minutes propose aussi, sous « Lancer le chrono », **« Reprendre la correction de ta dernière partie »** (jusqu'à ce que tu relances une partie). En flashcards, les cartes « À revoir » de la séance restent dans « Faire le point » tant que l'onglet est ouvert (6 h au plus), même après un rechargement.
 
 ## Khôlles & annales
 Page **Khôlles & annales** (Outils de révision) :

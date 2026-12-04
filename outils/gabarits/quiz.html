@@ -373,8 +373,9 @@ html.hgg-exo{--exo-w:1220px}
         [1, 2, 3].map((L) => `<div class="serie" style="--lc:${LV[L].c}"><div class="sh"><span class="lv" style="--lc:${LV[L].c}"><i>${LV[L].s}</i> ${LV[L].n}</span><span>${['', 'découverte', 'maîtrise', 'expert'][L]}</span></div>` +
           Array.from({ length: K }, (_, qi) => { const s = S[idOf(CH, pi, qi, L)]; return `<button class="qz${s && s.best >= 0.8 * (s.of || NQ) ? ' done' : ''}" type="button" data-q="${CH},${pi},${qi},${L}"><span class="ic">${qi + 1}</span><span class="nm">Quiz ${qi + 1}<small>${s ? `${s.n} essai${s.n > 1 ? 's' : ''}` : 'jamais fait'}</small></span><span class="sc">${s ? `${s.best}/${s.of || NQ}` : ''}</span></button>`; }).join('') + '</div>').join('') + '</div></div>');
     }).join('');
-    const R = load('hgg-quiz-cours', null), res = document.getElementById('res');
-    res.innerHTML = R && (R.ci === -1 || DATA.quiz[R.ci]) ? `<div class="resume"><b>Quiz en cours : ${esc(nameOf(R.ci, R.pi, R.qi, R.L))} (question ${R.i + 1}/${R.of})</b><button type="button" id="rgo" style="background:#F2C94C;color:#1C1C1A">Reprendre</button><button type="button" id="rno" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)">Abandonner</button></div>` : '';
+    const R = load('hgg-quiz-cours', null), res = document.getElementById('res'), F = load(FIN, null);
+    res.innerHTML = (R && (R.ci === -1 || DATA.quiz[R.ci]) ? `<div class="resume"><b>Quiz en cours : ${esc(nameOf(R.ci, R.pi, R.qi, R.L))} (question ${R.i + 1}/${R.of})</b><button type="button" id="rgo" style="background:#F2C94C;color:#1C1C1A">Reprendre</button><button type="button" id="rno" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)">Abandonner</button></div>` : '') +
+      (finOk(F) && F.Q.length && Date.now() - F.d < 7 * 864e5 ? `<div class="resume"><b>Correction ${F.retry ? 'de « Mes erreurs » · ' : 'du quiz '}${esc(nameOf(F.ci, F.pi, F.qi, F.L))} : ${F.ok}/${F.n}, ${F.Q.length} erreur${F.Q.length > 1 ? 's' : ''} expliquée${F.Q.length > 1 ? 's' : ''}</b><button type="button" id="fgo" style="background:#F2C94C;color:#1C1C1A">Reprendre la correction</button><button type="button" id="fno" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)">Fermer</button></div>` : '');
   }
   chs.addEventListener('click', (e) => { const b = e.target.closest('[data-ch]'); if (!b) return; CH = +b.dataset.ch; save('hgg-quiz-ch', CH); drawCat(); });
   cat.addEventListener('click', (e) => { const b = e.target.closest('[data-q]'); if (!b) return; const [ci, pi, qi, L] = b.dataset.q.split(',').map(Number); start(ci, pi, qi, L); });
@@ -382,6 +383,9 @@ html.hgg-exo{--exo-w:1220px}
     const R = load('hgg-quiz-cours', null);
     if (e.target.id === 'rgo' && R) start(R.ci, R.pi, R.qi, R.L, R);
     if (e.target.id === 'rno') { try { localStorage.removeItem('hgg-quiz-cours'); } catch (err) {} drawCat(); }
+    const F = load(FIN, null);
+    if (e.target.id === 'fgo' && finOk(F)) reopen(F);
+    if (e.target.id === 'fno') { try { localStorage.removeItem(FIN); } catch (err) {} drawCat(); }
   });
 
   // ---------- partie ----------
@@ -424,6 +428,7 @@ html.hgg-exo{--exo-w:1220px}
   }
   let G = null;
   function start(ci, pi, qi, L, R) {
+    try { localStorage.removeItem(FIN); } catch (e) {}
     const Q = build(ci, pi, qi, L);
     G = { ci, pi, qi, L, Q, i: R ? R.i : 0, ok: R ? R.ok : 0, pts: R ? R.pts : 0, combo: 0, bad: R ? R.bad : [], pk: (R && R.pk) || {}, hn: 0, done: false };
     cat.hidden = true; play.hidden = false; window.scrollTo(0, 0);
@@ -511,10 +516,26 @@ html.hgg-exo{--exo-w:1220px}
   const rOf = (q) => (q.opts.length === 2 ? `${q.ans} : « ${plain(q.li)} »` : q.ans);
   function next() { G.i++; ask(); window.scrollTo(0, 0); }
   function end() {
-    const n = G.Q.length, note = Math.round(G.ok / n * 200) / 10, pc = G.ok / n;
+    const n = G.Q.length;
     // les points du quiz s'ajoutent à ceux des séances (grades)
     const X = load('hgg-xp', { xp: 0 }); X.xp = (X.xp || 0) + G.pts; save('hgg-xp', X);
     if (window.HGG_EXO) HGG_EXO.off();
+    G.rec = false;
+    if (!G.retry) {
+      try { localStorage.removeItem('hgg-quiz-cours'); } catch (e) {}
+      const id = idOf(G.ci, G.pi, G.qi, G.L), S = ST(), s0 = S[id] || { best: 0, n: 0 };
+      const s = s0.of && s0.of !== n ? { ...s0, best: 0 } : s0;   // quiz raccourci : l'ancien record (sur 50) ne compte plus
+      G.rec = G.ok > s.best && !!s.n;
+      S[id] = { best: Math.max(s.best, G.ok), n: s.n + 1, of: n, last: G.ok, d: Date.now() }; save('hgg-quiz', S);
+    }
+    G.done = true; G.n = n;
+    // la correction est gardée : on peut aller lire le cours ou le lexique et la retrouver au retour
+    save(FIN, { ci: G.ci, pi: G.pi, qi: G.qi, L: G.L, n, ok: G.ok, pts: G.pts, hn: G.hn, rec: G.rec, retry: !!G.retry, Q: G.bad.map((i) => G.Q[i]), pk: G.bad.map((i) => (G.pk[i] === undefined ? null : G.pk[i])), d: Date.now() });
+    return drawEnd();
+  }
+  // l'écran de fin et sa correction (reprise rédigée)
+  function drawEnd() {
+    const n = G.n || G.Q.length, note = Math.round(G.ok / n * 200) / 10, pc = G.ok / n;
     const hints = G.hn ? ` · ${G.hn} indice${G.hn > 1 ? 's' : ''}` : '';
     const redo = G.bad.length ? `<button class="btn primary big" type="button" data-retry>↻ Refaire ${G.bad.length > 1 ? `mes ${G.bad.length} erreurs` : 'mon erreur'}</button><a class="btn big" href="revision.html#erreurs">Réviser en flashcards</a>` : '';
     if (G.retry) {
@@ -522,21 +543,25 @@ html.hgg-exo{--exo-w:1220px}
         `<div class="acts">${redo}<button class="btn big" type="button" data-go="${G.ci},${G.pi},${G.qi},${G.L}">↻ Tout le quiz</button><button class="btn big" type="button" id="back">Tous les quiz</button></div>` +
         (G.bad.length ? '<div id="rp-host"></div>' : '') + '</div>';
     } else {
-      try { localStorage.removeItem('hgg-quiz-cours'); } catch (e) {}
-      const id = idOf(G.ci, G.pi, G.qi, G.L), S = ST(), s0 = S[id] || { best: 0, n: 0 };
-      const s = s0.of && s0.of !== n ? { ...s0, best: 0 } : s0;   // quiz raccourci : l'ancien record (sur 50) ne compte plus
-      const rec = G.ok > s.best;
-      S[id] = { best: Math.max(s.best, G.ok), n: s.n + 1, of: n, last: G.ok, d: Date.now() }; save('hgg-quiz', S);
       const medal = pc >= 0.9 ? '🏆' : pc >= 0.8 ? '🥇' : pc >= 0.65 ? '🥈' : pc >= 0.5 ? '🥉' : '📚';
       const K = G.pi < 0 ? 1 : META[G.ci].parts[G.pi].k, nxt = G.L < 3 ? [G.pi, G.qi, G.L + 1] : G.qi + 1 < K ? [G.pi, G.qi + 1, 1] : null;
-      play.innerHTML = `<div class="qcard end" style="--lc:${LV[G.L].c}"><div class="medal">${medal}</div><div class="score">${G.ok} / ${n}</div><p class="sub">soit <b>${String(note).replace('.', ',')}/20</b> · +${G.pts} points${hints}${rec && s.n ? ' · nouveau record !' : ''}</p><span class="lv" style="--lc:${LV[G.L].c}"><i>${LV[G.L].s}</i> ${esc(nameOf(G.ci, G.pi, G.qi, G.L))}</span>` +
+      play.innerHTML = `<div class="qcard end" style="--lc:${LV[G.L].c}"><div class="medal">${medal}</div><div class="score">${G.ok} / ${n}</div><p class="sub">soit <b>${String(note).replace('.', ',')}/20</b> · +${G.pts} points${hints}${G.rec ? ' · nouveau record !' : ''}</p><span class="lv" style="--lc:${LV[G.L].c}"><i>${LV[G.L].s}</i> ${esc(nameOf(G.ci, G.pi, G.qi, G.L))}</span>` +
         `<p class="sub" style="margin-top:14px">${pc >= 0.8 ? (G.L < 3 ? 'Très solide : passe au niveau supérieur, les pièges seront plus proches.' : 'Niveau expert maîtrisé, bravo !') : pc >= 0.5 ? 'Pas mal : lis la reprise de tes erreurs, puis refais-les.' : 'Lis la reprise de tes erreurs, refais-les, puis retente ce niveau : les questions restent les mêmes.'}</p>` +
         `<div class="acts">${redo}${nxt && pc >= 0.6 ? `<button class="btn${G.bad.length ? '' : ' primary'} big" type="button" data-go="${G.ci},${nxt.join(',')}">${nxt[2] > G.L ? `Passer au ${LV[nxt[2]].n} →` : `Quiz ${nxt[1] + 1} →`}</button>` : ''}<button class="btn big" type="button" data-go="${G.ci},${G.pi},${G.qi},${G.L}">↻ Recommencer</button><button class="btn big" type="button" id="back">Tous les quiz</button></div>` +
         (G.bad.length ? `<p class="sub" style="margin-top:16px">Tes erreurs sont aussi rangées dans « Mes erreurs ».</p><div id="rp-host"></div>` : '') + '</div>';
     }
-    G.done = true;
     // reprise rédigée : chaque erreur remise dans son contexte
-    if (G.bad.length && RP()) RP().render(document.getElementById('rp-host'), G.bad.map((i) => itemOf(G.Q[i], G.pk[i])), { src: 'quiz' });
+    if (G.bad.length && RP()) return RP().render(document.getElementById('rp-host'), G.bad.map((i) => itemOf(G.Q[i], G.pk[i])), { src: 'quiz' });
+    return Promise.resolve();
+  }
+  // rouvrir la correction gardée (retour du cours ou du lexique, ou bouton « Reprendre la correction »)
+  const FIN = 'hgg-quiz-fin';
+  const finOk = (F) => F && Array.isArray(F.Q) && F.n && (F.ci === -1 || DATA.quiz[F.ci]) && (F.pi < 0 || (META[F.ci] && META[F.ci].parts[F.pi]));
+  function reopen(F, v) {
+    const pk = {}; (F.pk || []).forEach((x, i) => { if (x != null) pk[i] = x; });
+    G = { ci: F.ci, pi: F.pi, qi: F.qi, L: F.L, Q: F.Q, n: F.n, i: F.n, ok: F.ok, pts: F.pts, combo: 0, bad: F.Q.map((_, i) => i), pk, hn: F.hn || 0, done: true, retry: !!F.retry, rec: !!F.rec };
+    cat.hidden = true; play.hidden = false; window.scrollTo(0, 0);
+    drawEnd().then(() => { if (v && RP()) RP().back(v); });
   }
   play.addEventListener('click', (e) => {
     const o = e.target.closest('.opt'); if (o && !o.disabled) return answer(+o.dataset.i);
@@ -559,8 +584,13 @@ html.hgg-exo{--exo-w:1220px}
   try {
     const R0 = load('hgg-quiz-cours', null);
     if (sessionStorage.getItem('hgg-quiz-back')) { sessionStorage.removeItem('hgg-quiz-back'); if (R0 && (R0.ci === -1 || DATA.quiz[R0.ci])) start(R0.ci, R0.pi, R0.qi, R0.L, R0); }
+    // retour du cours, du lexique ou d'une autre page alors qu'on lisait la correction : elle se rouvre au même endroit
+    const B = JSON.parse(sessionStorage.getItem('hgg-quiz-fin-back') || 'null'); sessionStorage.removeItem('hgg-quiz-fin-back');
+    const F0 = load(FIN, null);
+    if (B && !G && Date.now() - B.t < 6 * 3600e3 && finOk(F0)) reopen(F0, B.v);
   } catch (err) {}
-  addEventListener('pageshow', (e) => { if (e.persisted) try { sessionStorage.removeItem('hgg-quiz-back'); } catch (err) {} });
+  addEventListener('pagehide', () => { if (G && G.done && !play.hidden) try { sessionStorage.setItem('hgg-quiz-fin-back', JSON.stringify({ t: Date.now(), v: RP() ? RP().view() : null })); } catch (err) {} });
+  addEventListener('pageshow', (e) => { if (e.persisted) try { sessionStorage.removeItem('hgg-quiz-back'); sessionStorage.removeItem('hgg-quiz-fin-back'); } catch (err) {} });
 }
 </script>
 

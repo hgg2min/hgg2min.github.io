@@ -28,6 +28,10 @@ html.hgg-exo{--exo-w:1220px}
 html.hgg-exo .flash{min-height:440px}
 html.hgg-exo .flash .q{font-size:clamp(26px,3.2vw,36px)}
 .sbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.sbar .undo{margin-left:auto;background:none;border:0;padding:4px 6px;font:600 12.5px Inter,system-ui,sans-serif;color:var(--sub);opacity:.75;cursor:pointer;border-radius:6px;white-space:nowrap}
+@media (max-width:600px){.sbar .undo{font-size:19px;padding:4px 8px}.sbar .undo span{display:none}}
+.sbar .undo:hover,.sbar .undo:focus-visible{opacity:1;text-decoration:underline}
+.sbar .undo + .cnt{margin-left:0}
 .flash{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:clamp(24px,5vw,48px);min-height:max(380px,48vh);display:flex;flex-direction:column;gap:14px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
 .flash .ty{align-self:flex-start;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#fff;padding:3px 9px;border-radius:999px}
 .flash .q{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(24px,3.4vw,34px);line-height:1.3;margin:0}
@@ -196,7 +200,10 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
   const DATA = JSON.parse(document.getElementById('data').textContent);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const TYPES = { ...DATA.groups, perso: { t: 'Ajouté par toi', c: '#1C1C1A' } };
-  const SESS = new Map();   // cartes « À revoir » de la séance en cours
+  // cartes « À revoir » de la séance en cours (gardées pour l'onglet : « Faire le point » survit à un passage par le cours ou le lexique)
+  const SK = 'hgg-flash-sess';
+  const SESS = new Map((() => { try { const o = JSON.parse(sessionStorage.getItem(SK)); return o && Date.now() - o.at < 6 * 3600e3 && Array.isArray(o.c) ? o.c : []; } catch (e) { return []; } })());
+  const keepSess = () => { try { if (SESS.size) sessionStorage.setItem(SK, JSON.stringify({ at: Date.now(), c: [...SESS] })); else sessionStorage.removeItem(SK); } catch (e) {} };
   const COLORS = ['#1E7A4C', '#1C5FA8', '#7A4C9C', '#B3372C'];
   const fiche = Object.fromEntries(DATA.fiches.map((f) => [f.file, f]));
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
@@ -269,13 +276,15 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
 
   // ---------- flashcards ----------
   const pane = document.getElementById('p-flashcards');
-  let deck = null, card = null, shown = false;
+  let deck = null, card = null, shown = false, mode = '', pendV = null;   // mode : '' (une carte), 'pt' (faire le point), 'done' (paquet terminé)
   // carte en cours gardée pour l'onglet : après « voir la carte » dans la fiche, le retour retombe sur la même flashcard
   const CUR = 'hgg-flash-cur';
-  const keepCur = () => { try { if (card) sessionStorage.setItem(CUR, JSON.stringify({ deck, err: !!card.err, id: card.id, shown, at: Date.now() })); else sessionStorage.removeItem(CUR); } catch (e) {} };
+  const keepCur = (v) => { try { if (card || mode) sessionStorage.setItem(CUR, JSON.stringify({ deck, err: !!(card && card.err), id: card ? card.id : null, shown, mode, v: v && v.y != null ? v : null, at: Date.now() })); else sessionStorage.removeItem(CUR); } catch (e) {} };
   const readCur = () => { try { const c = JSON.parse(sessionStorage.getItem(CUR)); return c && Date.now() - c.at < 6 * 3600e3 ? c : null; } catch (e) { return null; } };
   function decks() {
+    mode = '';
     try { sessionStorage.removeItem(CUR); } catch (e) {}
+    UNDO.length = 0;   // on ne revient pas en arrière d'un paquet à l'autre
     if (window.HGG_EXO) HGG_EXO.off();
     window.HGG_SUB = null; dispatchEvent(new Event('hgg-sub'));
     // même style que les grandes cartes des outils de révision : dégradé, gros chiffre, compteurs en pastilles
@@ -299,11 +308,11 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
   function study(force) {
     const q = queue(deck);
     card = (force && allCards().find((c) => c.id === force)) || pick(q);
-    shown = false;
+    shown = false; mode = card ? '' : 'done';
     const name = deck ? `${fiche[deck].n}. ${fiche[deck].t}` : 'Toutes les fiches';
     window.HGG_SUB = { t: deck ? fiche[deck].t : 'Toutes les fiches', back: () => { card = null; decks(); } }; dispatchEvent(new Event('hgg-sub'));
     if (window.HGG_EXO) HGG_EXO.on(() => { card = null; decks(); });
-    const head = `<div class="sbar"><button class="btn" type="button" data-back>← Paquets</button>${SESS.size ? `<button class="btn" type="button" data-rp>Faire le point · ${SESS.size}</button>` : ''}<div class="cnt"><span class="n">${q.fresh.length}</span><span class="l">${q.learn.length}</span><span class="r">${q.review.length}</span></div></div>`;
+    const head = `<div class="sbar"><button class="btn" type="button" data-back>← Paquets</button>${SESS.size ? `<button class="btn" type="button" data-rp>Faire le point · ${SESS.size}</button>` : ''}${undoBtn()}<div class="cnt"><span class="n">${q.fresh.length}</span><span class="l">${q.learn.length}</span><span class="r">${q.review.length}</span></div></div>`;
     if (!card) {
       pane.innerHTML = '<div class="study">' + head + `<div class="flash done"><h2>Bravo, c'est fini pour aujourd'hui</h2><p>${esc(name)} : plus aucune carte à revoir pour le moment. Reviens demain, les cartes réapparaîtront au bon moment.</p></div><div id="rp-host"></div></div>`;
       reprise();
@@ -321,21 +330,23 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
   // ---------- reprise : un petit cours rédigé sur les cartes « À revoir » de la séance ----------
   function reprise() {
     const el = document.getElementById('rp-host');
+    const v = pendV; pendV = null;
     if (!el || !SESS.size || !window.HGG_REPRISE) return;
-    HGG_REPRISE.render(el, [...SESS.values()].map((c) => ({ f: c.f, a: c.a, at: c.q, label: (TYPES[c.type] || {}).t || 'Carte', q: c.q, ans: c.r })), { src: 'flash' });
+    HGG_REPRISE.render(el, [...SESS.values()].map((c) => ({ f: c.f, a: c.a, at: c.q, label: (TYPES[c.type] || {}).t || 'Carte', q: c.q, ans: c.r })), { src: 'flash' }).then(() => { if (v) HGG_REPRISE.back(v); });
   }
-  function point() {
+  function point(v) {
+    mode = 'pt'; keepCur();
     pane.innerHTML = `<div class="study"><div class="sbar"><button class="btn" type="button" data-cont>← Reprendre la séance</button></div><div id="rp-host"></div></div>`;
-    reprise(); window.scrollTo(0, 0);
+    window.scrollTo(0, 0); pendV = v || null; reprise();
   }
   // ---------- « Mes erreurs » : on revoit ce qu'on a raté, « Je savais » le retire du carnet ----------
   function studyErr(force) {
     const list = HGG_ERR.due(), A = HGG_ERR.all();
     card = force && A[force] ? Object.assign({ err: true, id: force }, A[force]) : list.length ? Object.assign({ err: true }, list[Math.floor(Math.random() * list.length)]) : null;
-    shown = false;
+    shown = false; mode = '';
     window.HGG_SUB = { t: 'Mes erreurs', back: () => { card = null; decks(); } }; dispatchEvent(new Event('hgg-sub'));
     if (window.HGG_EXO) HGG_EXO.on(() => { card = null; decks(); });
-    const head = `<div class="sbar"><button class="btn" type="button" data-back>← Paquets</button><div class="cnt"><span class="l">${list.length}</span></div></div>`;
+    const head = `<div class="sbar"><button class="btn" type="button" data-back>← Paquets</button>${undoBtn()}<div class="cnt"><span class="l">${list.length}</span></div></div>`;
     if (!card) {
       const all = Object.keys(HGG_ERR.all()).length;
       pane.innerHTML = '<div class="study">' + head + `<div class="flash done"><h2>Carnet d'erreurs à jour</h2><p>${all ? `${all} erreur(s) reviendront demain : c'est le bon moment pour les revoir.` : 'Plus aucune erreur à revoir. Bravo !'}</p></div></div>`;
@@ -351,6 +362,7 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
   }
   function errAnswer(ok) {
     if (!card || !card.err || !shown) return;
+    snap(card);
     if (ok) HGG_ERR.ok(card.id); else HGG_ERR.again(card.id);
     if (navigator.vibrate) try { navigator.vibrate(ok ? 12 : [8, 40, 8]); } catch (e) {}
     studyErr();
@@ -375,6 +387,33 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
     pane.querySelector('.flash').classList.add('sw-on');
     document.getElementById('act').innerHTML = '<div class="ans">' + [1, 2, 3, 4].map((b) => `<button class="${cls[b - 1]}" type="button" data-b="${b}"><small>${fmt(next(s, b, now))}</small>${labels[b - 1]}<kbd>${keys[b - 1]}</kbd></button>`).join('') + '</div>';
   }
+  // ---------- annuler : revenir à la carte d'avant après une mauvaise manip ----------
+  // on garde, pour chaque réponse de la séance, l'état d'avant (planning, journal, carnet d'erreurs, « Faire le point »)
+  const UNDO = [];
+  const copy = (o) => (o === undefined ? undefined : JSON.parse(JSON.stringify(o)));
+  const undoBtn = () => (UNDO.length ? '<button class="undo" type="button" data-undo title="Revenir à la carte d\'avant (Ctrl+Z)" aria-label="Revenir à la carte d\'avant">↶<span> Carte précédente</span></button>' : '');
+  function snap(c) {
+    const eid = c.err ? c.id : 'c:' + c.id, E = window.HGG_ERR ? HGG_ERR.all() : {};
+    UNDO.push({ card: c, deck, srs: copy(SRS[c.id]), nw: copy(SRS._new), day: today(), log: copy(load('hgg-srs-log', {})[today()]), eid, err: copy(E[eid]), sess: SESS.has(c.id) });
+    if (UNDO.length > 30) UNDO.shift();
+  }
+  function undo() {
+    const u = UNDO.pop(); if (!u) return;
+    const c = u.card;
+    if (!c.err) {
+      // date de maintenant : l'état d'avant l'emporte aussi sur les autres appareils
+      SRS[c.id] = Object.assign(copy(u.srs) || { s: 'new' }, { t: Date.now() });
+      if (u.nw === undefined) delete SRS._new; else SRS._new = u.nw;
+      save('hgg-srs', SRS);
+      const L = load('hgg-srs-log', {}); if (u.log === undefined) delete L[u.day]; else L[u.day] = u.log; save('hgg-srs-log', L);
+      if (!u.sess) { SESS.delete(c.id); keepSess(); }
+    }
+    if (window.HGG_ERR && HGG_ERR.put) HGG_ERR.put(u.eid, u.err);
+    if (navigator.vibrate) try { navigator.vibrate(6); } catch (e) {}
+    deck = u.deck;
+    if (c.err) studyErr(c.id); else study(c.id);
+    if (card && card.id === c.id) reveal();   // la carte revient retournée : il n'y a plus qu'à choisir le bon bouton
+  }
   // journal des révisions (statistiques) : par jour, réponses, temps passé, réussite sur les cartes déjà apprises, par chapitre
   let shownAt = Date.now();
   function logReview(card, s, b) {
@@ -390,7 +429,8 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
   function answer(b) {
     if (!card || !shown) return;
     if (card.err) { errAnswer(b >= 3); return; }
-    if (b === 1) SESS.set(card.id, card);   // carte ratée pendant la séance : elle ira dans la reprise
+    snap(card);
+    if (b === 1) { SESS.set(card.id, card); keepSess(); }   // carte ratée pendant la séance : elle ira dans la reprise
     if (window.HGG_ERR) { if (b === 1) HGG_ERR.add({ id: 'c:' + card.id, q: card.q, r: card.r, src: 'Flashcards', u: `cours/${card.f}#${card.a}` }); else if (b >= 3) HGG_ERR.ok('c:' + card.id); }
     const s = st(card.id);
     logReview(card, s, b);
@@ -409,13 +449,16 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
     if (d) { deck = d.dataset.f || null; if (window.HGG_GO) HGG_GO(); study(); if (window.HGG_REVEAL) HGG_REVEAL(pane.querySelector('.flash')); return; }
     if (e.target.closest('[data-back]')) { card = null; decks(); return; }
     if (e.target.closest('[data-rp]')) { point(); return; }
+    if (e.target.closest('[data-undo]')) { undo(); return; }
     if (e.target.closest('[data-cont]')) { study(); return; }
     if (e.target.closest('[data-show]')) { reveal(); return; }
     const b = e.target.closest('[data-b]');
     if (b) answer(+b.dataset.b);
   });
   document.addEventListener('keydown', (e) => {
-    if (!card || document.getElementById('p-flashcards').hidden || e.target.closest('input,textarea')) return;
+    if (document.getElementById('p-flashcards').hidden || e.target.closest('input,textarea')) return;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { if (UNDO.length) { e.preventDefault(); undo(); } return; }
+    if (!card || e.ctrlKey || e.metaKey || e.altKey) return;
     const KEYS = { ArrowLeft: 1, q: 1, ArrowDown: 2, s: 2, ArrowUp: 3, z: 3, ArrowRight: 4, d: 4 };
     const k = KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key];
     if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); shown ? answer(3) : reveal(); }
@@ -598,7 +641,10 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
     card = null;
     if (t === 'stats') { window.HGG_SUB = { t: 'Statistiques', back: () => { location.hash = ''; } }; dispatchEvent(new Event('hgg-sub')); stats(); return; }
     const cur = readCur();
-    if (cur && (!cur.err || window.HGG_ERR)) {   // retour depuis la fiche : on reprend la même carte, retournée si elle l'était
+    // retour pendant « Faire le point » ou sur la reprise de fin de paquet : la correction se rouvre au même endroit
+    if (cur && cur.mode === 'pt' && SESS.size) { deck = cur.deck; point(cur.v); return; }
+    if (cur && cur.mode === 'done' && !cur.err) { deck = cur.deck; pendV = cur.v; study(); return; }
+    if (cur && cur.id && (!cur.err || window.HGG_ERR)) {   // retour depuis la fiche : on reprend la même carte, retournée si elle l'était
       if (cur.err) studyErr(cur.id); else { deck = cur.deck; study(cur.id); }
       if (cur.shown && card && card.id === cur.id) reveal();
       return;
@@ -606,8 +652,9 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
     if (location.hash === '#erreurs' && window.HGG_ERR) studyErr(); else decks();
   }
   window.addEventListener('hashchange', route);
+  addEventListener('pagehide', () => { if (!pane.hidden && (mode === 'pt' || mode === 'done') && window.HGG_REPRISE) keepCur(HGG_REPRISE.view()); });
   // progression reçue d'un autre appareil : on recharge, sauf au milieu d'une carte
-  window.addEventListener('hgg-sync', () => { SRS = load('hgg-srs', {}); if (!card) route(); });
+  window.addEventListener('hgg-sync', () => { SRS = load('hgg-srs', {}); if (!card && !mode) route(); });
   document.querySelector('.tabs a[data-t="cards"]').addEventListener('click', (e) => { e.preventDefault(); history.pushState(null, '', location.pathname); route(); });
   route();
 }
