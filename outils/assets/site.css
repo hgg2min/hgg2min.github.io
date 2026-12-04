@@ -25,6 +25,8 @@ h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;letter-spacing:-.02em;line-h
 .top .logo span{color:var(--gold)}
 .top .logo{display:inline-flex;align-items:center;gap:8px}.top .logo .hgg-mark{flex:none;width:26px;height:26px;border-radius:7px;box-shadow:0 0 0 1px rgba(242,201,76,.25)}
 @media(max-width:480px){.top .logo .hgg-mark{width:22px;height:22px}}
+/* logo : version sombre en mode nuit, version or (cadre jaune) en mode jour */
+:root[data-theme=dark] .lg-l,:root:not([data-theme=dark]) .lg-d{display:none!important}
 .top nav{display:flex;gap:2px;flex-wrap:wrap;padding-left:12px;border-left:1px solid rgba(255,255,255,.18)}
 .top nav a{text-decoration:none;font-size:14px;padding:6px 10px;border-radius:6px;opacity:.85;white-space:nowrap}
 .top nav a:hover{opacity:1;background:rgba(255,255,255,.14)}

@@ -524,3 +524,4 @@ On peut importer plusieurs fichiers .ics (Pronote, colloscope, Apple…) ; chacu
 - **Calendrier** : vue « une case par semaine » partout (`const WEEKS = () => true` dans accueil.html ; mettre false pour revenir à la vue jour par jour sur grand écran).
 - **Largeur** : l'accueil occupe toute la largeur de l'écran (jusqu'à 1880 px), pensé pour un écran de Mac.
 - **Ordinateur** : bandeau fin Espace révision + Défi du jour, puis **3 colonnes** : calendrier (semaines) | avancement du programme | Reprendre + 3 exercices + grade. Sous 1100 px : 2 colonnes, la 3e passe dessous.
+- **Mode jour / mode nuit** : en mode jour le logo passe en version or (`logo-inverse.svg`, classe `.lg-l`), en mode nuit version sombre (`logo.svg`, classe `.lg-d`) — barre du haut, accueil et pied de page.

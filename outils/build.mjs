@@ -186,7 +186,7 @@ for (const d of ['cours', 'telechargements', 'assets']) fs.mkdirSync(path.join(O
 const ASSETS = path.join(ROOT, 'outils', 'assets');
 const asset = (name) => fs.readFileSync(path.join(ASSETS, name), 'utf8');
 fs.copyFileSync(path.join(ASSETS, 'site.css'), path.join(OUT, 'assets', 'site.css'));
-for (const n of ['icone-192.png', 'icone-512.png', 'icone-180.png', 'icone.svg', 'logo.svg']) fs.copyFileSync(path.join(ASSETS, n), path.join(OUT, 'assets', n));
+for (const n of ['icone-192.png', 'icone-512.png', 'icone-180.png', 'icone.svg', 'logo.svg', 'logo-inverse.svg', 'logo-cercle.svg']) fs.copyFileSync(path.join(ASSETS, n), path.join(OUT, 'assets', n));
 
 const site = programme.site;
 // Numéro de version de la feuille de style : force les navigateurs à recharger la nouvelle version
@@ -767,7 +767,7 @@ fs.writeFileSync(path.join(OUT, 'manifest.webmanifest'), JSON.stringify({
   icons: [{ src: 'assets/icone-192.png', sizes: '192x192', type: 'image/png' }, { src: 'assets/icone-512.png', sizes: '512x512', type: 'image/png' }, { src: 'assets/icone-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }, { src: 'assets/icone.svg', sizes: 'any', type: 'image/svg+xml' }],
 }, null, 2));
 {
-  const files = ['./', ...fs.readdirSync(OUT).filter((n) => n.endsWith('.html')), ...fs.readdirSync(path.join(OUT, 'cours')).map((n) => 'cours/' + n), `assets/site.css?v=${CSS_V}`, 'assets/logo.svg', 'assets/icone-192.png', 'assets/icone.svg', 'manifest.webmanifest'];
+  const files = ['./', ...fs.readdirSync(OUT).filter((n) => n.endsWith('.html')), ...fs.readdirSync(path.join(OUT, 'cours')).map((n) => 'cours/' + n), `assets/site.css?v=${CSS_V}`, 'assets/logo.svg', 'assets/logo-inverse.svg', 'assets/icone-192.png', 'assets/icone.svg', 'manifest.webmanifest'];
   const h = createHash('sha1');
   for (const f of files) { const fp = path.join(OUT, f.split('?')[0]); if (fs.existsSync(fp) && fs.statSync(fp).isFile()) h.update(fs.readFileSync(fp)); }
   fs.writeFileSync(path.join(OUT, 'sw.js'), asset('sw.js').replace('__V__', h.digest('hex').slice(0, 10)).replace('__FILES__', JSON.stringify(files)));

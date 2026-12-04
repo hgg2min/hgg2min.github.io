@@ -461,7 +461,7 @@
 
     // fil d'Ariane : où suis-je ? (Outils de révision › Flashcards)
     var logo = host.querySelector('.logo');
-    if (logo && !logo.querySelector('.hgg-mark')) logo.insertAdjacentHTML('afterbegin', '<img class="hgg-mark" src="' + BASE + 'assets/logo.svg" alt="" width="26" height="26">');
+    if (logo && !logo.querySelector('.hgg-mark')) logo.insertAdjacentHTML('afterbegin', '<img class="hgg-mark lg-d" src="' + BASE + 'assets/logo.svg" alt="" width="26" height="26"><img class="hgg-mark lg-l" src="' + BASE + 'assets/logo-inverse.svg" alt="" width="26" height="26">');
     if (logo) {
       var trail = [], rev = NAV.pages.filter(function (p) { return p.href === 'reviser.html'; })[0];
       var mine = NAV.pages.concat(NAV.revision || [], NAV.outils || []).filter(function (p) { return isHere(p.href); })[0];
