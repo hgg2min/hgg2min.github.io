@@ -186,7 +186,7 @@ for (const d of ['cours', 'telechargements', 'assets']) fs.mkdirSync(path.join(O
 const ASSETS = path.join(ROOT, 'outils', 'assets');
 const asset = (name) => fs.readFileSync(path.join(ASSETS, name), 'utf8');
 fs.copyFileSync(path.join(ASSETS, 'site.css'), path.join(OUT, 'assets', 'site.css'));
-for (const n of ['icone-192.png', 'icone-512.png', 'icone-180.png', 'icone.svg', 'logo.svg', 'logo-inverse.svg', 'logo-cercle.svg']) fs.copyFileSync(path.join(ASSETS, n), path.join(OUT, 'assets', n));
+for (const n of ['icone-192.png', 'icone-512.png', 'icone-180.png', 'icone-32.png', 'icone-64.png', 'icone.svg', 'logo.svg', 'logo-inverse.svg', 'logo-cercle.svg']) fs.copyFileSync(path.join(ASSETS, n), path.join(OUT, 'assets', n));
 
 const site = programme.site;
 // Numéro de version de la feuille de style : force les navigateurs à recharger la nouvelle version
@@ -222,7 +222,9 @@ const NAV_DATA = {
 };
 // les polices viennent de fonts.gstatic.com : connexion ouverte d'avance (gagne ~100-300 ms au premier affichage)
 const PRECO = (m) => '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' + m;
-const NAV = (base, here) => `<link rel="manifest" href="${base}manifest.webmanifest">\n<link rel="icon" href="${base}assets/icone.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="${base}assets/icone-180.png">\n<meta name="theme-color" content="#1C1C1A">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<script>window.HGG_NAV = ${JSON.stringify(NAV_DATA).replace(/</g, '\\u003c')}; window.HGG_BASE = '${base}'; window.HGG_HERE = '${here}';</script>\n<script>\n${asset('nav.js')}</script>\n<script type="module">\n${asset('sync.js')}</script>\n`;
+// version des icônes dans l'adresse : Safari et l'écran d'accueil reprennent le nouveau logo dès qu'il change
+const ICON_V = createHash('md5').update(fs.readFileSync(path.join(ASSETS, 'icone-180.png'))).update(fs.readFileSync(path.join(ASSETS, 'logo.svg'))).digest('hex').slice(0, 8);
+const NAV = (base, here) => `<link rel="manifest" href="${base}manifest.webmanifest?v=${ICON_V}">\n<link rel="icon" href="${base}assets/icone.svg?v=${ICON_V}" type="image/svg+xml">\n<link rel="icon" href="${base}assets/icone-32.png?v=${ICON_V}" type="image/png" sizes="32x32">\n<link rel="icon" href="${base}assets/icone-64.png?v=${ICON_V}" type="image/png" sizes="64x64">\n<link rel="apple-touch-icon" sizes="180x180" href="${base}assets/icone-180.png?v=${ICON_V}">\n<meta name="theme-color" content="#1C1C1A">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<script>window.HGG_NAV = ${JSON.stringify(NAV_DATA).replace(/</g, '\\u003c')}; window.HGG_BASE = '${base}'; window.HGG_HERE = '${here}';</script>\n<script>\n${asset('nav.js')}</script>\n<script type="module">\n${asset('sync.js')}</script>\n`;
 const tpl = (name, vars, here = name === 'accueil.html' ? 'index.html' : name) => fs.readFileSync(path.join(TPL, name), 'utf8')
   .replace(/\{\{(\w+)\}\}/g, (_, k) => vars[k] ?? '')
   .replace('</head>', THEME + NAV('', here) + '</head>')
@@ -766,7 +768,7 @@ if (HAS_PDF) {
 fs.writeFileSync(path.join(OUT, 'manifest.webmanifest'), JSON.stringify({
   name: site.titre || "L'HGG en un peu plus de 2 min", short_name: "L'HGG", lang: 'fr', start_url: './index.html', scope: './', display: 'standalone',
   background_color: '#F7F5F0', theme_color: '#1C1C1A', description: 'Fiches, flashcards et exercices pour réviser l\'HGG en prépa.',
-  icons: [{ src: 'assets/icone-192.png', sizes: '192x192', type: 'image/png' }, { src: 'assets/icone-512.png', sizes: '512x512', type: 'image/png' }, { src: 'assets/icone-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }, { src: 'assets/icone.svg', sizes: 'any', type: 'image/svg+xml' }],
+  icons: [{ src: 'assets/icone-192.png?v=' + ICON_V, sizes: '192x192', type: 'image/png' }, { src: 'assets/icone-512.png?v=' + ICON_V, sizes: '512x512', type: 'image/png' }, { src: 'assets/icone-512.png?v=' + ICON_V, sizes: '512x512', type: 'image/png', purpose: 'maskable' }, { src: 'assets/icone.svg', sizes: 'any', type: 'image/svg+xml' }],
 }, null, 2));
 {
   const files = ['./', ...fs.readdirSync(OUT).filter((n) => n.endsWith('.html')), ...fs.readdirSync(path.join(OUT, 'cours')).map((n) => 'cours/' + n), `assets/site.css?v=${CSS_V}`, 'assets/logo.svg', 'assets/logo-inverse.svg', 'assets/icone-192.png', 'assets/icone.svg', 'manifest.webmanifest'];

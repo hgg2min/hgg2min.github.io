@@ -544,3 +544,8 @@ On peut importer plusieurs fichiers .ics (Pronote, colloscope, Apple…) ; chacu
 - Avant : frise / page blanche / Placer / 2 minutes se cochaient dès qu'on ouvrait la page.
 - Maintenant : `HGG_PLAN_DONE(k)` (dans `assets/rang.js`) est appelé à la FIN de l'exercice : frise → bouton Vérifier (frises.html), page blanche → correction (exercices.html), Placer → fin de série (placer.html), 2 minutes → fin du sprint (exercices.html). Flashcards et défi du jour : inchangés (déjà automatiques).
 - La page Progression se remet à jour quand on y revient avec « Précédent ».
+
+## Icônes (Safari, écran d'accueil) et affichage téléphone
+- Icônes déclarées avec `?v=ICON_V` (empreinte de `icone-180.png` + `logo.svg`, calculée par build.mjs) : quand le logo change, Safari, l'écran d'accueil et le manifeste reprennent la nouvelle image au lieu de l'ancienne en cache. Favicons PNG 32 et 64 px (`icone-32.png`, `icone-64.png`, faits depuis `logo.svg`) en plus du SVG.
+- Outils de révision sur téléphone : la grande case du haut prend une seule rangée et une case restée seule prend toute la largeur (plus de trou à côté de Quiz).
+- Crédit « site conçu par Matéo… » : sur téléphone, en bas de page au lieu d'être collé par-dessus le contenu.

@@ -126,6 +126,7 @@
     // mention discrète en bas à droite de toutes les pages
     '.hgg-credit{position:fixed;right:10px;bottom:3px;z-index:9998;font:500 11px/1.2 Inter,system-ui,sans-serif;color:currentColor;opacity:.35;pointer-events:none;' +
       'padding-bottom:env(safe-area-inset-bottom,0px)}' +
+    '@media (max-width:860px){.hgg-credit{position:static;display:block;text-align:center;padding:22px 16px calc(18px + env(safe-area-inset-bottom,0px));opacity:.45}}' +
     '@media print{.hgg-nav,.hgg-drawer,.hgg-veil,.hgg-credit{display:none!important}}' +
     '@media (prefers-reduced-motion:reduce){.hgg-drawer,.hgg-veil{transition:none}}';
 
