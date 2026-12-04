@@ -116,7 +116,9 @@ Page **Quiz** (Outils de révision → Chaque jour) :
 - Inspiré des quiz de NotebookLM :
   - **💡 Indice** (bouton sous les propositions, ou touche I) : il situe la question dans le cours (chapitre › partie › sous-partie) et donne des repères (dates, lieux, acteurs), sans jamais montrer la réponse ni un mot d'une proposition. Une bonne réponse avec indice rapporte deux fois moins de points ;
   - **une explication sous chaque proposition** après ta réponse : ✓ pour la bonne ; pour les mauvaises, ce qu'elles sont vraiment (« C'est la définition d'une thalassocratie · même chapitre », « 3 ans trop tard · 1922, c'est plutôt « Traité de Rapallo » », « Trop élevé », « Citation déformée »…) ;
-  - **la remise en contexte** juste en dessous : où on est dans le cours, le moment (« Nous sommes en février 1945 » ou « Le cadre : le monde en 1945 »), les repères en couleur, ce que dit le cours (la phrase utile surlignée) et un lien pour relire l'article.
+  - **Pourquoi c'est faux** : en cas d'erreur, une phrase courte, juste sous la bonne réponse (« Tu as pris la définition d'une thalassocratie (même article) pour celle d'une tellurocratie. », « Mauvaise date : 3 ans trop tard. », « La phrase était fausse : le cours dit… ») ;
+  - **Comprendre : le contexte et le fonctionnement** : un texte **repliable** en dessous (clique sur la flèche ▸). Il contient où on est dans le cours, les repères en couleur, le contexte de la notion, **comment elle fonctionne** (« Ce qui se joue » pour un événement, « Le raisonnement » pour un auteur), ce que dit le cours, et un lien pour relire l'article. Si tu l'ouvres une fois, il reste ouvert pour les questions suivantes (et refermé si tu le refermes).
+- Le cadre de jeu est plus large et le texte plus grand qu'avant, pour lire facilement (sur ordinateur comme sur téléphone).
 - Les pièges chiffrés gardent l'année de référence (« … de sa superficie de 1937 ») et changent les fractions en d'autres fractions simples.
 - Clavier : touches 1 à 4 pour répondre, I pour l'indice, Entrée pour passer à la suite.
 - Un quiz interrompu se reprend depuis le bandeau noir en haut de la page.
@@ -148,10 +150,25 @@ Les mauvaises réponses proposées sont les définitions des autres notions de l
 - Les erreurs sont rangées par chapitre, dans l'ordre du cours. Chaque erreur a sa fiche, bordée de la couleur de sa partie :
   - **où on est** : partie › sous-partie (« II La paix inachevée › A. Les négociations ») et le titre de la notion ;
   - la question, ta réponse barrée et la bonne réponse ;
-  - **Remise en contexte** : les repères (Dates, Où, Acteurs) puis un petit texte : le moment (« Nous sommes en février 1945 », « Le cadre : la Guerre froide (1945–1953) », ou « Repère : Friedrich Ratzel (1844-1904) » pour un auteur), puis ce que dit le cours rédigé en phrases, la plus utile surlignée ;
-  - **D'où vient ton erreur** : ta réponse est elle-même replacée dans son contexte. Si c'est la définition d'une autre notion, la reprise dit laquelle, où elle se trouve dans le cours et quand, avec une phrase pour la situer ; si les deux notions sont voisines, elles sont montrées côte à côte (✓ / ✗). Une mauvaise date : « 3 ans trop tard », et ce qui se passe plutôt cette année-là. Un mauvais jour : « la bonne année, mais 2 jours trop tôt ». Un chiffre : trop élevé ou trop bas. Une citation : déformée, ou autre auteur de la même époque. Un vrai ou faux : ce que dit vraiment le cours.
+  - **Pourquoi c'est faux**, en une ou deux phrases : la définition d'une autre notion (laquelle, et dans quel chapitre), une date décalée (« 3 ans trop tard », et ce qui se passe plutôt cette année-là), un mauvais jour, un chiffre trop élevé ou trop bas, une citation déformée ou un autre auteur, ou ce que dit vraiment le cours pour un vrai ou faux. En flashcards (pas de mauvaise réponse), c'est **Pour t'en souvenir** : la phrase clé du cours ;
+  - **Comprendre : le contexte et le fonctionnement**, texte **repliable** (clique pour l'ouvrir) : les repères (Dates, Où, Acteurs), **le contexte** de la notion, **comment elle fonctionne** (ou « Ce qui se joue » pour un événement, « Le raisonnement » pour un auteur), **dans le cours** (les phrases du cours, la plus utile surlignée), puis le détail de ta confusion : l'autre notion replacée dans le cours, et les deux définitions côte à côte (✓ / ✗).
 - Le texte reprend le **code couleur des fiches** : dates en rouge, acteurs en vert, lieux en rose, chiffres en or, notions surlignées. Une légende et « À retenir en une ligne » terminent la reprise.
-- Les dates viennent du titre des articles (la parenthèse datée), sinon de la sous-partie ou du chapitre : pour améliorer la remise en contexte d'une notion, il suffit de dater son titre dans la fiche.
+- Les dates viennent du titre des articles (la parenthèse datée), sinon de la sous-partie ou du chapitre : pour améliorer les repères d'une notion, il suffit de dater son titre dans la fiche.
+
+### Modifier une explication (contexte et fonctionnement)
+Les textes « Le contexte » et « Comment ça fonctionne » sont dans le dossier **`explications`**, un fichier par fiche (même nom que la fiche, en `.json`). Les 361 articles des 6 chapitres en ont un. Une ligne par article :
+
+```
+"ostpolitik": { "titre": "Ostpolitik (dès 1969)", "type": "notion", "contexte": "En 1969, le chancelier…", "fonctionnement": "C'est une politique d'ouverture vers l'Est…" },
+```
+
+- la clé (`"ostpolitik"`) : l'article du cours (ce qui suit le `#` dans l'adresse de la fiche) ;
+- `type` : `notion` (titre « Comment ça fonctionne »), `evenement` (« Ce qui se joue ») ou `auteur` (« Le raisonnement ») ;
+- `contexte` : pourquoi et quand la notion apparaît (1 ou 2 phrases) ;
+- `fonctionnement` : comment elle marche, ce qu'elle produit, ses limites (2 ou 3 phrases) ;
+- `titre` ne sert qu'à s'y retrouver.
+
+Pour corriger un texte : ouvre le fichier sur GitHub, clique sur le crayon, change le texte entre guillemets (garde les guillemets et la virgule de fin), puis « Commit changes ». Pour une nouvelle fiche, crée un fichier du même nom dans `explications` ; un article sans explication garde l'ancien texte automatique (repères + phrases du cours). Si une clé ne correspond à aucun article, la publication l'indique par un ⚠ sans rien casser.
 - **Mode 2 minutes** : la reprise apparaît sous le score quand les 2 minutes sont écoulées, avec toutes les cartes ratées pendant le chrono (une fois chacune). Elle explique aussi d'où vient chaque mauvaise réponse : réponse d'une autre carte, piège de citation, date ou chiffre décalés.
 - En **flashcards** : pendant une séance, le bouton **« Faire le point · N »** (en haut) apparaît dès que tu as mis des cartes en « À revoir ». Il ouvre la reprise de ces cartes, puis « ← Reprendre la séance » te ramène où tu en étais. La reprise s'affiche aussi d'elle-même à la fin de la séance.
 

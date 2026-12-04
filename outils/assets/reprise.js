@@ -218,7 +218,7 @@ details.fbc > .lk{display:block}
     const { A } = x, X = A.x, w = whenOf(A);
     let h = `<h4>Le contexte</h4>${reps(A, [], w)}`;
     if (X && (X.c || X.f)) {
-      h += `<p class="rp-txt">${now(x)}${X.c ? prose(X.c) : ''}</p>`;
+      h += `<p class="rp-txt">${X.c ? prose(X.c) : now(x)}</p>`;   // le contexte rédigé dit déjà le moment
       if (X.f) h += `<h4>${LAB[X.k] || LAB.notion}</h4><p class="rp-txt">${prose(X.f)}</p>`;
       const l = lesson(A, want, 3, skip);
       if (l) h += `<h4>Dans le cours</h4><p class="rp-txt">${l}</p>`;
