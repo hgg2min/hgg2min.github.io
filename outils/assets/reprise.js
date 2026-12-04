@@ -227,10 +227,15 @@ details.rp-more > .rp-in{padding:0 16px 14px}
   // titre du texte repliable, selon le type de notion
   const more = (A) => `Comprendre : le contexte et ${A && A.x && A.x.k === 'evenement' ? 'ce qui se joue' : A && A.x && A.x.k === 'auteur' ? 'le raisonnement' : 'le fonctionnement'}`;
   // ---------- remise en contexte courte (après chaque réponse du quiz) ----------
+  // quand le moment n'est pas clair (pas de date précise) ou que le cours tient en peu de mots,
+  // on ajoute le contexte rédigé (explications/*.json) avant ce que dit le cours
   function context(f, a, want, skip) {
     const x = DATA && art(f, a);
     if (!x) return '';
-    return `<div class="rpc" style="--pc:${esc((x.P && x.P.c) || '#555')}">${path(x, true)}${reps(x.A, [], whenOf(x.A))}<p class="rp-txt">${now(x)}${lesson(x.A, want, 3, skip)}</p>${go(f, a, x.A.t)}</div>`;
+    const { A } = x, l = lesson(A, want, 3, skip), clear = life(A) || !!whenOf(A);
+    const thin = l.replace(/<[^>]+>/g, '').length < 120, c = A.x && A.x.c && (!clear || thin) ? A.x.c : '';
+    const txt = c ? `<p class="rp-txt">${clear ? now(x) : ''}${prose(c)}</p><p class="rp-txt">${l}</p>` : `<p class="rp-txt">${now(x)}${l}</p>`;
+    return `<div class="rpc" style="--pc:${esc((x.P && x.P.c) || '#555')}">${path(x, true)}${reps(A, [], whenOf(A))}${txt}${go(f, a, A.t)}</div>`;
   }
 
   // ---------- pourquoi c'est faux, en une ou deux phrases ----------
