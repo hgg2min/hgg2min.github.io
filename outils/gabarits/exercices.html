@@ -179,8 +179,6 @@ html.hgg-exo{--exo-w:1220px}
 .se-chs button b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line);font-size:12px;margin-right:4px}
 .se-chs button[aria-pressed=true]{background:#2F4858;border-color:#2F4858;color:#fff}
 .se-chs button[aria-pressed=true] b{background:rgba(255,255,255,.25)}
-.se-ordp{display:block;margin-top:6px;font-weight:600}
-.se-chs button .ord{display:inline-block;margin-left:7px;padding:1px 7px;border-radius:999px;background:#F2C94C;color:#1C1C1A;font:800 11.5px Inter,system-ui,sans-serif;font-style:normal;vertical-align:1px}
 .se-chn{display:block;margin-top:6px;color:var(--sub);font-size:13px}
 .se-plan{position:relative}
 .se-plan>.lt{font:700 11.5px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--sub)}
@@ -1139,14 +1137,7 @@ html.hgg-exo{--exo-w:1220px}
         return s;
       };
       const pool = DATA.qdc.filter((q) => (!chs.length || chs.includes(q.f)) && !(skip && skip.has(q.id))).map((q) => [sc(q), q]).sort((a, b) => b[0] - a[0]).map((x) => x[1]);
-      // plusieurs chapitres choisis : dans l'ordre de priorité (le 1er choisi a la plus grosse part et passe d'abord)
-      if (chs.length > 1) {
-        const out = [];
-        chs.forEach((f, i) => out.push(...pool.filter((q) => q.f === f).slice(0, Math.floor(n / chs.length) + (i < n % chs.length ? 1 : 0))));
-        for (const q of pool) if (out.length < n && !out.includes(q)) out.push(q);
-        return out.sort((a, b) => chs.indexOf(a.f) - chs.indexOf(b.f));
-      }
-      // tout le programme : on fait tourner les chapitres
+      // plusieurs chapitres : on les fait tourner
       const out = [], used = new Set();
       for (const q of pool) if (out.length < n && !used.has(q.f)) { out.push(q); used.add(q.f); }
       for (const q of pool) if (out.length < n && !out.includes(q)) out.push(q);
@@ -1211,7 +1202,7 @@ html.hgg-exo{--exo-w:1220px}
     let n = [3, 5, 10].includes(+pref.n) ? +pref.n : 5;
     qcEl.innerHTML = `<div class="hgg-launch" style="--c:#1F3A5F">${window.HGG_ICONE ? HGG_ICONE('plume', 'lw') : ''}<h2 class="lt">Questions de cours</h2>` +
       `<p style="text-align:center;color:var(--sub);margin:0">De vraies questions de synthèse, comme en khôlle. Tu réponds en quelques phrases, puis la correction te note sur 20 et te montre, point par point, ce qui était attendu.</p>` +
-      `<div class="lf"><span class="lt" id="qc-cl">Chapitres</span><div class="se-chs" id="qc-ch" role="group" aria-labelledby="qc-cl"></div><small class="se-chn" id="qc-chn"></small></div>` +
+      `<div class="lf"><span class="lt" id="qc-cl">Chapitres</span><div class="se-chs" id="qc-ch" role="group" aria-labelledby="qc-cl"></div></div>` +
       `<div class="lf"><span class="lt" id="qc-nl">Nombre de questions</span><span class="seg" id="qc-n" role="radiogroup" aria-labelledby="qc-nl">${[3, 5, 10].map((k) => `<button type="button" role="radio" data-n="${k}" aria-pressed="${k === n}" aria-checked="${k === n}">${k}</button>`).join('')}</span></div>` +
       `<p class="qc-ai">${window.HGG_AI ? '✨ Correction par l\'IA : elle lit ta réponse comme un prof, d\'après le barème et ton cours.' : 'Correction automatique d\'après le barème, que tu peux rectifier.'}</p>` +
       (R ? HGG_RUN.bar(`Série en cours · question ${R.k + 1}/${R.ids.length}${R.st[R.k] && R.st[R.k].ans && !R.st[R.k].res ? ' · ta réponse est gardée' : ''}`) : '') +
@@ -1219,7 +1210,7 @@ html.hgg-exo{--exo-w:1220px}
       (done.length ? `<p class="se-hist">${plural(done.length, 'question')} déjà travaillée${done.length > 1 ? 's' : ''} sur ${DATA.qdc.length} · moyenne de tes dernières notes : ${QC.fmt(Math.round(moy * 2) / 2)}/20</p>` : `<p class="se-hist">${DATA.qdc.length} questions sur les ${DATA.fiches.length} chapitres</p>`) + '</div>';
     if (R) HGG_RUN.hook(qcEl, () => qcResume(R), () => { HGG_RUN.del('qc'); qcLaunch(); });
     const ch = document.getElementById('qc-ch');
-    const chips = () => { ch.innerHTML = chipsHTML(sel, DATA.fiches.filter((f) => DATA.qdc.some((q) => q.f === f.file))); document.getElementById('qc-chn').textContent = ordLine(sel); };
+    const chips = () => { ch.innerHTML = `<button type="button" data-f="" aria-pressed="${!sel.size}">Tous les chapitres</button>` + DATA.fiches.filter((f) => DATA.qdc.some((q) => q.f === f.file)).map((f) => `<button type="button" data-f="${esc(f.file)}" aria-pressed="${sel.has(f.file)}" title="${esc(f.t)}"><b>${f.n}</b> ${esc(f.t)}</button>`).join(''); };
     chips();
     ch.addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (!b) return; const f = b.dataset.f; if (!f) sel.clear(); else { if (sel.has(f)) sel.delete(f); else sel.add(f); if (sel.size === DATA.fiches.length) sel.clear(); } chips(); save('hgg-qc-pref', { ch: [...sel], n }); });
     document.getElementById('qc-n').addEventListener('click', (e) => { const b = e.target.closest('[data-n]'); if (!b) return; n = +b.dataset.n; qcEl.querySelectorAll('#qc-n [data-n]').forEach((x) => { x.setAttribute('aria-pressed', String(x === b)); x.setAttribute('aria-checked', String(x === b)); }); save('hgg-qc-pref', { ch: [...sel], n }); });
@@ -1323,46 +1314,27 @@ html.hgg-exo{--exo-w:1220px}
   }
   function blocsOf(d) { if (d === 15) return [15]; const n = Math.round(d / 30), out = []; for (let k = 0; k < n; k++) out.push(30); if (d % 30) out.push(15); return out; }
   // chapitres choisis pour la séance : une liste de fiches (vide = tout le programme ; ancienne séance : un seul chapitre)
-  // boutons de chapitres : l'ordre où on les touche = l'ordre de priorité (pastille 1er, 2e…)
-  const ordTxt = (i) => (i ? `${i + 1}e` : '1er');
-  const chipsHTML = (sel, list) => { const o = [...sel]; return `<button type="button" data-f="" aria-pressed="${!sel.size}">Tous les chapitres</button>` + list.map((f) => `<button type="button" data-f="${esc(f.file)}" aria-pressed="${sel.has(f.file)}" title="${esc(f.t)}"><b>${f.n}</b> ${esc(f.t)}${o.length > 1 && sel.has(f.file) ? `<i class="ord">${ordTxt(o.indexOf(f.file))}</i>` : ''}</button>`).join(''); };
-  const ordLine = (sel) => { const L = [...sel].map((f) => DATA.fiches.find((F) => F.file === f)).filter(Boolean); return L.length > 1 ? `Ordre de priorité : ${L.map((f) => f.n).join(' → ')} · le 1er touché passe d'abord. Pour changer l'ordre, retire un chapitre et touche-le à nouveau.` : ''; };
   const chList = (v) => (Array.isArray(v) ? v : v ? [v] : []).filter((f) => DATA.fiches.some((F) => F.file === f));
   function compose(dur, chs) {
     chs = chList(chs);
-    const inCh = (f) => !chs.length || chs.includes(f), steps = [], B = blocsOf(dur), nb = B.length, K = chs.length;
-    // ordre de priorité : les chapitres passent dans l'ordre où on les a choisis, le 1er d'abord (et avec la plus grosse part).
-    // Assez de blocs : chaque bloc a son chapitre (2 blocs, chapitres 6 puis 5 → bloc 1 = ch. 6, bloc 2 = ch. 5) ;
-    // sinon un bloc en mêle plusieurs, et leurs exercices viennent dans le même ordre.
-    const blocCh = (b) => (K < 2 ? chs : nb >= K ? [chs[Math.floor(b * K / nb)]] : chs.slice(Math.floor(b * K / nb), Math.floor((b + 1) * K / nb)));
-    const share = (n, L) => L.map((_, i) => Math.floor(n / L.length) + (i < n % L.length ? 1 : 0));
-    const byCh = (arr, again) => {
-      const P = { '': pioche(arr, again) }; if (K > 1) chs.forEach((f) => { P[f] = pioche(arr.filter((x) => x.f === f), again); });
-      return (n, L) => {
-        if (K < 2 || !L) return P[''](n);
-        const out = []; share(n, L).forEach((k, i) => out.push(...P[L[i]](k)));
-        if (out.length < n) for (const x of P[''](n * 2)) if (out.length < n && !out.includes(x)) out.push(x);
-        return out;
-      };
-    };
-    const cards = byCh(DATA.cards.filter((c) => inCh(c.f)), true);
-    const chif = byCh(DATA.chiffres.filter((c) => inCh(c.f)), nb > 2);
+    const inCh = (f) => !chs.length || chs.includes(f), steps = [], B = blocsOf(dur), nb = B.length;
+    const cards = pioche(DATA.cards.filter((c) => inCh(c.f)), true);
+    const chif = pioche(DATA.chiffres.filter((c) => inCh(c.f)), nb > 2);
     const sujets = pioche(DATA.sujets.filter((s) => inCh(s.f) && kwOf(s).length >= 4), false);
-    const allDates = DATA.cards.filter((c) => c.type === 'dates' && yearOf(c)), DTS = {};
-    // chronologie : les dates des chapitres du bloc (sinon de la séance, sinon de tout le programme)
-    const dtsOf = (L) => { const k = L.join('|'); if (!DTS[k]) { let d = allDates.filter((c) => L.includes(c.f)); if (d.length < 4) d = allDates.filter((c) => inCh(c.f)); if (d.length < 4) d = allDates; DTS[k] = pioche(d, true); } return DTS[k]; };
+    let dates = DATA.cards.filter((c) => c.type === 'dates' && yearOf(c));
+    if (dates.filter((c) => inCh(c.f)).length >= 4) dates = dates.filter((c) => inCh(c.f));
+    const dts = pioche(dates, true);
     B.forEach((len, b) => {
-      const N = BLOC[len], last = b === nb - 1, L = blocCh(b), dts = dtsOf(L.length ? L : chs), add = (k, items, label, x) => { if (items.length) steps.push(Object.assign({ k, b, items, label }, x || {})); };
+      const N = BLOC[len], last = b === nb - 1, add = (k, items, label, x) => { if (items.length) steps.push(Object.assign({ k, b, items, label }, x || {})); };
       if (b === 0) {
-        const pr = (e) => { const i = chs.findIndex((f) => String(e.u || '').includes(f)); return i < 0 ? 99 : i; };
-        const errs = window.HGG_ERR ? HGG_ERR.due().filter((e) => !/^ds:/.test(e.id)).filter((e) => !chs.length || chs.some((f) => String(e.u || '').includes(f))).sort((a, c) => pr(a) - pr(c)).slice(0, len === 15 ? 4 : 6) : [];
+        const errs = window.HGG_ERR ? HGG_ERR.due().filter((e) => !/^ds:/.test(e.id)).filter((e) => !chs.length || chs.some((f) => String(e.u || '').includes(f))).slice(0, len === 15 ? 4 : 6) : [];
         add('err', errs.map((e) => ({ id: e.id, q: e.q, r: e.r, u: e.u })), plural(errs.length, 'carte') + ' à revoir');
       } else steps.push({ k: 'rat', b, items: [], label: 'les ratés de la séance' });
-      add('flash', cards(N.flash, L).map(cardItem), plural(N.flash, 'carte'));
+      add('flash', cards(N.flash).map(cardItem), plural(N.flash, 'carte'));
       const mid = [];
-      mid.push(['vf', cards(N.vf, L).map((c) => { const t = Math.random() < 0.5, ds = t ? [] : distractors(c, Math.random); return { c, prop: t || !ds.length ? c.r : ds[0], t: t || !ds.length }; }), plural(N.vf, 'affirmation')]);
-      mid.push(['qcm', cards(N.qcm, L).map((c) => ({ c, opts: shuf([c.r, ...distractors(c, Math.random)]) })), plural(N.qcm, 'question')]);
-      const og = chif(N.og, L); mid.push(['og', og.map((x) => ({ ...x })), plural(og.length, 'chiffre') + ' à estimer']);
+      mid.push(['vf', cards(N.vf).map((c) => { const t = Math.random() < 0.5, ds = t ? [] : distractors(c, Math.random); return { c, prop: t || !ds.length ? c.r : ds[0], t: t || !ds.length }; }), plural(N.vf, 'affirmation')]);
+      mid.push(['qcm', cards(N.qcm).map((c) => ({ c, opts: shuf([c.r, ...distractors(c, Math.random)]) })), plural(N.qcm, 'question')]);
+      const og = chif(N.og); mid.push(['og', og.map((x) => ({ ...x })), plural(og.length, 'chiffre') + ' à estimer']);
       const ch4 = []; for (let k = 0; k < N.chrono; k++) { const ev = []; for (let t = 0; t < 12 && ev.length < 4; t++) { const c = dts(1)[0]; if (c && !ev.some((e) => yearOf(e) === yearOf(c))) ev.push(c); } if (ev.length === 4) ch4.push({ ev, order: shuf([0, 1, 2, 3]) }); }
       mid.push(['chrono', ch4, plural(ch4.length * 4, 'événement') + ' à classer']);
       if (b % 2) mid.splice(0, 2, mid[1], mid[0]);   // d'un bloc à l'autre, l'ordre change un peu
@@ -1372,8 +1344,7 @@ html.hgg-exo{--exo-w:1220px}
       steps.push({ k: last ? 'fin' : 'ctrl', b, n: nq, items: [], label: `${plural(nq, 'question')} de cours` });
       if (!last && dur >= 60) steps.push({ k: 'pause', b, items: [], label: '5 minutes' });
     });
-    if (K > 1) steps.forEach((x) => { x.chs = blocCh(x.b); });
-    return { steps, nb, bch: B.map((_, b) => blocCh(b)) };
+    return { steps, nb };
   }
 
   // ---- sauvegarde : une longue séance survit à un rechargement ou à une coupure ----
@@ -1410,9 +1381,9 @@ html.hgg-exo{--exo-w:1220px}
     // un ou plusieurs chapitres (ex. 4, 5 et 6) ; rien de coché = tout le programme
     const sel = new Set(chList(pref.ch));
     const chips = () => {
-      ch.innerHTML = chipsHTML(sel, DATA.fiches);
-      const L = [...sel].map((f) => DATA.fiches.find((F) => F.file === f)).filter(Boolean);
-      document.getElementById('se-chn').textContent = L.length > 1 ? ordLine(sel) : L.length ? `Séance sur le chapitre ${L[0].n} · touche d'autres chapitres pour les ajouter, dans l'ordre où tu veux les travailler` : 'Tout le programme · touche un ou plusieurs chapitres pour cibler ta séance (dans l\'ordre où tu veux les travailler)';
+      ch.innerHTML = `<button type="button" data-f="" aria-pressed="${!sel.size}">Tous les chapitres</button>` + DATA.fiches.map((f) => `<button type="button" data-f="${esc(f.file)}" aria-pressed="${sel.has(f.file)}" title="${esc(f.t)}"><b>${f.n}</b> ${esc(f.t)}</button>`).join('');
+      const L = DATA.fiches.filter((f) => sel.has(f.file));
+      document.getElementById('se-chn').textContent = L.length ? `Séance sur ${L.length > 1 ? 'les chapitres ' + L.map((f) => f.n).join(', ').replace(/, (\d+)$/, ' et $1') : 'le chapitre ' + L[0].n} · touche un chapitre pour l'ajouter ou le retirer` : 'Tout le programme · touche un ou plusieurs chapitres pour cibler ta séance';
     };
     ch.addEventListener('click', (e) => {
       const b = e.target.closest('[data-f]'); if (!b) return;
@@ -1421,15 +1392,10 @@ html.hgg-exo{--exo-w:1220px}
       chips(); prev(); save('hgg-seance-pref', { d: dur, ch: [...sel] });
     });
     const prev = () => {
-      const { steps, nb, bch } = compose(dur, [...sel]), tot = {};
+      const { steps, nb } = compose(dur, [...sel]), tot = {};
       steps.forEach((s) => { if (s.k === 'rat' || s.k === 'pause') return; const k = s.k === 'fin' ? 'ctrl' : s.k; tot[k] = (tot[k] || 0) + (s.n || (s.k === 'chrono' ? s.items.length * 4 : s.items.length)); });
       const nCtrl = steps.filter((s) => s.k === 'ctrl' || s.k === 'fin').length, fin = steps[steps.length - 1];
       org.innerHTML = nb === 1 ? `Un bloc de ${dur} min, terminé par <b>${plural(fin.n, 'question')} de cours</b> notée${fin.n > 1 ? 's' : ''} sur 20.` : `<b>${nb} blocs</b>, chacun terminé par un contrôle de questions de cours notées sur 20${fin.n > 2 ? `, et un contrôle final de ${fin.n} questions` : ''} : <b>${nCtrl} contrôles</b> au total.${dur >= 60 ? ' Pause de 5 min entre les blocs.' : ''} Dès le bloc 2, un rattrapage reprend tes ratés.`;
-      if (sel.size > 1) {
-        const cn = (f) => DATA.fiches.find((F) => F.file === f).n, grp = [];
-        bch.forEach((L, b) => { const t = L.map(cn).join(' puis '); if (grp.length && grp[grp.length - 1].t === t) grp[grp.length - 1].b.push(b + 1); else grp.push({ t, b: [b + 1] }); });
-        org.innerHTML += nb === 1 ? ` <span class="se-ordp">Ordre : chapitre ${bch[0].map(cn).join(', puis ')}.</span>` : ` <span class="se-ordp">Ordre : ${grp.map((g) => `${g.b.length > 1 ? `blocs ${g.b[0]} à ${g.b[g.b.length - 1]}` : `bloc ${g.b[0]}`} → ch. ${g.t}`).join(' · ')}.</span>`;
-      }
       const U = { err: ['carte à revoir', 'cartes à revoir'], flash: ['carte', 'cartes'], vf: ['affirmation', 'affirmations'], qcm: ['question', 'questions'], og: ['chiffre', 'chiffres'], chrono: ['événement à classer', 'événements à classer'], plan: ['plan', 'plans'], rap: ['sujet · 3 min', 'sujets · 3 min'], ctrl: ['question de cours', 'questions de cours'] };
       prog.innerHTML = Object.keys(STEP).filter((k) => tot[k]).map((k) => `<li style="--c:${STEP[k].c}"><span class="se-e" aria-hidden="true">${STEP[k].e}</span><b>${k === 'ctrl' ? 'Contrôles' : STEP[k].t}</b><small>${tot[k]} ${U[k][tot[k] > 1 ? 1 : 0]}</small></li>`).join('');
     };
@@ -1492,7 +1458,7 @@ html.hgg-exo{--exo-w:1220px}
   function top() {
     const s = step(), blocSteps = SE.steps.map((x, k) => [x, k]).filter(([x]) => x.b === s.b && x.k !== 'pause');
     const mult = SE.combo >= 8 ? 2 : SE.combo >= 3 ? 1.5 : 1;
-    return `<div class="se-top"><span class="se-bl">${SE.nb > 1 ? `Bloc ${s.b + 1}/${SE.nb}` : 'Séance'}${s.chs && s.chs.length ? ` · ch. ${s.chs.map((f) => (DATA.fiches.find((F) => F.file === f) || {}).n).join(', ')}` : ''}</span><div class="se-steps">${blocSteps.map(([x, k]) => `<i class="${k < SE.i ? 'done' : k === SE.i ? 'on' : ''}" style="--c:${STEP[x.k].c}" title="${STEP[x.k].t}"></i>`).join('')}</div>` +
+    return `<div class="se-top"><span class="se-bl">${SE.nb > 1 ? `Bloc ${s.b + 1}/${SE.nb}` : 'Séance'}</span><div class="se-steps">${blocSteps.map(([x, k]) => `<i class="${k < SE.i ? 'done' : k === SE.i ? 'on' : ''}" style="--c:${STEP[x.k].c}" title="${STEP[x.k].t}"></i>`).join('')}</div>` +
       `<span class="se-pts" aria-live="polite">${mult > 1 ? `<em class="se-fire" title="Série de ${SE.combo} bonnes réponses">🔥×${String(mult).replace('.', ',')}</em>` : ''}★ <b class="se-pn">${fmtP(SE.pts)}</b></span></div>` +
       (SE.nb > 1 ? `<div class="se-all"><i style="width:${(SE.i / SE.steps.length * 100).toFixed(1)}%"></i></div>` : '') +
       `<p class="se-where"><span class="se-e" aria-hidden="true">${STEP[s.k].e}</span> <b style="color:${STEP[s.k].c}">${s.k === 'ctrl' ? `Contrôle ${s.b + 1}` : STEP[s.k].t}</b>${SE.ph === 'item' && s.items.length > 1 ? ` · ${SE.j + 1}/${s.items.length}` : ''}<span class="se-time">${mmss((Date.now() - SE.t0) / 1000)} / ${mmss(SE.d * 60)}</span></p>`;
@@ -1536,7 +1502,7 @@ html.hgg-exo{--exo-w:1220px}
     const s = step();
     if (s.k === 'rat' && !s.filled) { s.filled = 1; s.items = SE.miss.filter((m) => !m.noQ && !/^(ds|qc|pb):/.test(m.id) && !SE.ratDone.includes(m.id)).slice(0, 8).map((m) => ({ ...m, shown: false })); s.items.forEach((m) => SE.ratDone.push(m.id)); s.label = plural(s.items.length, 'carte') + ' ratée' + (s.items.length > 1 ? 's' : ''); }
     if (s.k === 'rat' && !s.items.length) { SE.i++; SE.j = 0; SE.ph = 'intro'; return seDraw(); }
-    if ((s.k === 'ctrl' || s.k === 'fin') && !s.filled) { s.filled = 1; s.items = ctrlQs(s.n || 5, s.k === 'fin', s.chs); }
+    if ((s.k === 'ctrl' || s.k === 'fin') && !s.filled) { s.filled = 1; s.items = ctrlQs(s.n || 5, s.k === 'fin'); }
     if (SE.ph === 'intro') {
       const isP = s.k === 'pause';
       if (isP && !SE.pauseEnd) { SE.pauseEnd = Date.now() + PAUSE_S * 1000; SE.pauseRang = 0; }
@@ -1622,8 +1588,8 @@ html.hgg-exo{--exo-w:1220px}
     }
   }
   // contrôle : des questions de cours, en priorité sur les articles du cours que tu viens de rater
-  function ctrlQs(n, fin, bl) {
-    const L = !fin && bl && bl.length ? bl : chList(SE.ch), focus = new Set();
+  function ctrlQs(n, fin) {
+    const L = chList(SE.ch), focus = new Set();
     (fin ? SE.miss : SE.miss.filter((m) => !SE.cAsked.has(m.id))).forEach((m) => { const mm = String(m.u || '').match(/cours\/([^#]+)#(.+)/); if (mm) focus.add(decodeURIComponent(mm[1]) + '#' + decodeURIComponent(mm[2])); });
     SE.miss.forEach((m) => SE.cAsked.add(m.id));
     const skip = new Set([...SE.cAsked].filter((x) => x.startsWith('q:')).map((x) => x.slice(2)));
