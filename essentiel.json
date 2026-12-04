@@ -1,31 +1,56 @@
 {
- "_aide": "L'essentiel de chaque chapitre, en une seule catégorie. Groupes : citations, definitions, oeuvres (auteur + œuvre + date), notions, acteurs, dates, chiffres, echelles. Pour citations / définitions / œuvres / dates / chiffres : « id » = carte, « q » = question (recto), « r » = réponse exacte (verso). Pour notions / acteurs / echelles (et chiffres de l'index) : « id » seul ; le recto et le verso sont tirés de la fiche (titre et définition, ou portrait de l'index). « pourquoi » (facultatif) dit pourquoi c'est important.",
+ "_aide": "L'essentiel de chaque chapitre, en une seule catégorie. Groupes : citations, definitions, oeuvres (auteur + œuvre + date), notions, acteurs, dates, chiffres, echelles. Pour citations / définitions / œuvres / dates / chiffres : « id » = carte, « q » = question (recto), « r » = réponse exacte (verso). Pour notions / acteurs / echelles (et chiffres de l'index) : « id » seul ; le recto et le verso sont tirés de la fiche (titre et définition, ou portrait de l'index). « pourquoi » (facultatif) dit pourquoi c'est important. « pieges » (facultatif, citations) : 3 fausses réponses très proches de la vraie (citation légèrement modifiée, ou auteurs plausibles de la même époque) utilisées comme propositions dans le quiz à la place des réponses d'autres cartes. Les questions de chiffres doivent toujours dire QUAND (année ou période).",
  "M1-T1-C1-geopolitique.html": {
   "citations": [
    {
     "id": "geopolitique",
     "q": "« La politique de toutes les puissances est dans leur géographie » : qui ?",
-    "r": "Napoléon Ier"
+    "r": "Napoléon Ier",
+    "pieges": [
+     "Bismarck",
+     "Talleyrand",
+     "Frédéric II de Prusse"
+    ]
    },
    {
     "id": "heartland",
     "q": "Citation de Mackinder sur le Heartland",
-    "r": "« Qui contrôle le cœur du monde contrôle l'île mondiale ; qui contrôle l'île mondiale commande le monde » (1919) – théorie de 1904"
+    "r": "« Qui contrôle le cœur du monde contrôle l'île mondiale ; qui contrôle l'île mondiale commande le monde » (1919) – théorie de 1904",
+    "pieges": [
+     "« Qui contrôle l'île mondiale contrôle le cœur du monde ; qui contrôle le cœur du monde commande le monde »",
+     "« Qui contrôle le cœur du monde contrôle l'Europe ; qui contrôle l'Europe commande le monde »",
+     "« Qui contrôle les mers contrôle l'île mondiale ; qui contrôle l'île mondiale commande le monde »"
+    ]
    },
    {
     "id": "rimland",
     "q": "Citation de Spykman sur le Rimland",
-    "r": "« Qui contrôle le Rimland tient l'Eurasie ; qui tient l'Eurasie contrôle le destin du monde »"
+    "r": "« Qui contrôle le Rimland tient l'Eurasie ; qui tient l'Eurasie contrôle le destin du monde »",
+    "pieges": [
+     "« Qui contrôle l'Eurasie tient le Rimland ; qui tient le Rimland contrôle le destin du monde »",
+     "« Qui contrôle le Rimland tient les mers ; qui tient les mers contrôle le destin du monde »",
+     "« Qui contrôle le Rimland tient l'Europe ; qui tient l'Europe contrôle le destin du monde »"
+    ]
    },
    {
     "id": "histoire-et-geographie",
     "q": "Élisée Reclus : la géographie, c'est…",
-    "r": "« L'Histoire dans l'espace, de même que l'Histoire est la Géographie dans le temps »"
+    "r": "« L'Histoire dans l'espace, de même que l'Histoire est la Géographie dans le temps »",
+    "pieges": [
+     "« L'Histoire dans le temps, de même que la Géographie est l'Histoire dans l'espace »",
+     "« L'espace de l'Histoire, de même que l'Histoire est le temps de la Géographie »",
+     "« Le temps dans l'espace, de même que l'Histoire est la Géographie des peuples »"
+    ]
    },
    {
     "id": "constructivisme",
     "q": "Formule de Wendt (1992)",
-    "r": "« L'anarchie est ce que les États en font » (Anarchy is what states make of it)"
+    "r": "« L'anarchie est ce que les États en font » (Anarchy is what states make of it)",
+    "pieges": [
+     "« L'anarchie est ce que les puissances en font »",
+     "« L'anarchie est ce que les institutions en font »",
+     "« L'État est ce que l'anarchie en fait »"
+    ]
    }
   ],
   "definitions": [
@@ -159,12 +184,22 @@
    {
     "id": "mission-civilisatrice",
     "q": "« Le fardeau de l'homme blanc » : qui ?",
-    "r": "Rudyard Kipling"
+    "r": "Rudyard Kipling",
+    "pieges": [
+     "Jules Ferry",
+     "Joseph Chamberlain",
+     "Cecil Rhodes"
+    ]
    },
    {
     "id": "engrenage-des-alliances",
     "q": "Guillaume II réclame…",
-    "r": "« Une place au soleil » (Weltpolitik)"
+    "r": "« Une place au soleil » (Weltpolitik)",
+    "pieges": [
+     "« Une place sur les mers »",
+     "« Une part au soleil »",
+     "« Un empire sous le soleil »"
+    ]
    }
   ],
   "definitions": [
@@ -277,7 +312,7 @@
    },
    {
     "id": "revolution-des-transports-et-des-communications",
-    "q": "Part européenne de la flotte de commerce mondiale ; part britannique des câbles sous-marins",
+    "q": "Part européenne de la flotte de commerce mondiale ; part britannique des câbles sous-marins (en 1913)",
     "r": "83 % ; 62 % des 450 000 km de câbles"
    },
    {
@@ -287,7 +322,7 @@
    },
    {
     "id": "gold-standard",
-    "q": "Part du stock d'or mondial détenue par l'Europe",
+    "q": "Part du stock d'or mondial détenue par l'Europe en 1913",
     "r": "Plus de 60 %"
    },
    {
@@ -316,7 +351,12 @@
    {
     "id": "declin-de-l-europe",
     "q": "« Nous autres civilisations, nous savons maintenant que nous sommes mortelles » : qui, quand ?",
-    "r": "Paul Valéry, 1919"
+    "r": "Paul Valéry, 1919",
+    "pieges": [
+     "Paul Valéry, 1939",
+     "Albert Demangeon, 1920",
+     "Oswald Spengler, 1918"
+    ]
    }
   ],
   "definitions": [
@@ -478,12 +518,22 @@
    {
     "id": "un-monde-oeuvre-de-hitler",
     "q": "« Le monde d'aujourd'hui […] est l'œuvre de Hitler » : qui, quand ?",
-    "r": "Sebastian Haffner, 1978"
+    "r": "Sebastian Haffner, 1978",
+    "pieges": [
+     "Sebastian Haffner, 1945",
+     "Hannah Arendt, 1951",
+     "Joachim Fest, 1973"
+    ]
    },
    {
     "id": "desarroi-moral",
     "q": "Camus, Combat, 8 août 1945 : formule clé",
-    "r": "« La civilisation mécanique vient de parvenir à son dernier degré de sauvagerie » ; choisir « entre l'enfer et la raison »"
+    "r": "« La civilisation mécanique vient de parvenir à son dernier degré de sauvagerie » ; choisir « entre l'enfer et la raison »",
+    "pieges": [
+     "« La civilisation mécanique vient de parvenir à son dernier degré de puissance » ; choisir « entre la guerre et la paix »",
+     "« La civilisation scientifique vient de parvenir à son dernier degré de barbarie » ; choisir « entre l'enfer et le néant »",
+     "« La civilisation mécanique vient de parvenir à son plus haut degré de progrès » ; choisir « entre la raison et la force »"
+    ]
    }
   ],
   "definitions": [
@@ -593,12 +643,12 @@
   "chiffres": [
    {
     "id": "bilan-humain",
-    "q": "Bilan humain de la Seconde Guerre mondiale",
+    "q": "Bilan humain de la Seconde Guerre mondiale (1939-1945)",
     "r": "≈ 72,7 millions de morts, dont 47,5 millions de civils et ≈ 5,8 millions de victimes de génocide"
    },
    {
     "id": "bilan-humain",
-    "q": "Part de la population tuée : URSS et Allemagne",
+    "q": "Part de la population tuée pendant la Seconde Guerre mondiale (1939-1945) : URSS et Allemagne",
     "r": "URSS 13,7 % ; Allemagne 10,5 %"
    },
    {
@@ -608,7 +658,7 @@
    },
    {
     "id": "glissement-de-la-pologne-vers-l-ouest",
-    "q": "Territoire perdu par l'Allemagne",
+    "q": "Territoire perdu par l'Allemagne en 1945 (par rapport à ses frontières de 1937)",
     "r": "Plus de 100 000 km², près d'1/4 de sa superficie de 1937"
    }
   ],
@@ -632,7 +682,12 @@
    {
     "id": "guerre-froide",
     "q": "Formule de Raymond Aron sur la Guerre froide (1962)",
-    "r": "« Paix impossible, guerre improbable »"
+    "r": "« Paix impossible, guerre improbable »",
+    "pieges": [
+     "« Paix improbable, guerre impossible »",
+     "« Paix possible, guerre improbable »",
+     "« Paix improbable, guerre inévitable »"
+    ]
    }
   ],
   "definitions": [
@@ -897,22 +952,42 @@
    {
     "id": "tiers-monde",
     "q": "Sauvy, L'Observateur, 14 août 1952 : citation clé",
-    "r": "« Ce Tiers-Monde ignoré, exploité, méprisé comme le Tiers-État, veut, lui aussi, être quelque chose »"
+    "r": "« Ce Tiers-Monde ignoré, exploité, méprisé comme le Tiers-État, veut, lui aussi, être quelque chose »",
+    "pieges": [
+     "« Ce Tiers-Monde ignoré, exploité, méprisé comme le Tiers-État, veut, lui aussi, devenir tout »",
+     "« Ce Tiers-Monde oublié, colonisé, méprisé comme le Tiers-État, veut, lui aussi, être indépendant »",
+     "« Ce Tiers-Monde ignoré, exploité, méprisé comme le prolétariat, veut, lui aussi, être quelque chose »"
+    ]
    },
    {
     "id": "economies-extraverties",
     "q": "Sauvy : les pays sous-développés ont…",
-    "r": "« notre mortalité en 1914 et notre natalité du XVIIIe siècle »"
+    "r": "« notre mortalité en 1914 et notre natalité du XVIIIe siècle »",
+    "pieges": [
+     "« notre natalité en 1914 et notre mortalité du XVIIIe siècle »",
+     "« notre mortalité du XVIIIe siècle et notre natalité de 1914 »",
+     "« notre mortalité en 1945 et notre natalité du XIXe siècle »"
+    ]
    },
    {
     "id": "tricontinentale",
     "q": "Che Guevara à la Tricontinentale (La Havane, 1966)",
-    "r": "« Deux, trois, plusieurs Vietnam »"
+    "r": "« Deux, trois, plusieurs Vietnam »",
+    "pieges": [
+     "« Deux, trois, plusieurs Cuba »",
+     "« Un, deux, trois Vietnam »",
+     "« Deux, trois, mille Vietnam »"
+    ]
    },
    {
     "id": "neocolonialisme",
     "q": "René Dumont sur le néocolonialisme",
-    "r": "« Le néocolonialisme pourrait bientôt s'appeler Eurafrique »"
+    "r": "« Le néocolonialisme pourrait bientôt s'appeler Eurafrique »",
+    "pieges": [
+     "« Le néocolonialisme pourrait bientôt s'appeler Françafrique »",
+     "« Le néocolonialisme pourrait bientôt s'appeler coopération »",
+     "« Le colonialisme pourrait bientôt s'appeler Eurafrique »"
+    ]
    }
   ],
   "definitions": [

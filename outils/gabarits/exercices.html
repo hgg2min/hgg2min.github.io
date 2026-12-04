@@ -584,6 +584,7 @@ html.hgg-exo{--exo-w:960px}
     return changed ? out : null;
   }
   function distractors(c, rand) {
+    if (c.p && c.p.length >= 3) return shuffle(c.p, rand).slice(0, 3);   // pièges écrits à la main (citation modifiée, auteur plausible)
     const out = new Set();
     for (let t = 0; t < 30 && out.size < 3; t++) { const v = tweak(c.r, rand); if (v && v !== c.r) out.add(v); }
     if (out.size >= 3) return [...out].slice(0, 3);

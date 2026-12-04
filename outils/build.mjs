@@ -134,7 +134,7 @@ for (const f of fiches) {
       }
       const lx = f.lex.find((l) => l.ancre === it.id);
       const loc = lx && /^(Intro|I|II|III|IV|V)/.test(lx.loc) ? lx.loc : '';
-      items.push({ id: it.id, q, r, w: it.pourquoi || '', loc });
+      items.push({ id: it.id, q, r, w: it.pourquoi || '', loc, ...(it.pieges && it.pieges.length ? { p: it.pieges } : {}) });
       f.essIds.add(it.id);
     }
     if (items.length) f.ess.push({ ...g, items });
@@ -460,7 +460,7 @@ fs.writeFileSync(path.join(OUT, 'revision.html'), tpl('revision.html', {
       bodies[id] = b.slice(0, b.search(/<div class="divider">|<\/section>/) >>> 0 || undefined);
     }
     const flash = {};
-    for (const g of f.ess) if (FLASH.includes(g.k)) for (const it of g.items) (flash[it.id] = flash[it.id] || []).push([it.q, it.r]);
+    for (const g of f.ess) if (FLASH.includes(g.k)) for (const it of g.items) (flash[it.id] = flash[it.id] || []).push([it.q, it.r, g.k, it.p || []]);   // [question, réponse, type, pièges]
     const parts = f.plan.map((p) => {
       const ids = [...new Set(p.subs.flatMap((x) => x.ids))].filter((id) => f.entries[id] && bodies[id]);
       const e = ids.map((id) => {
@@ -634,7 +634,8 @@ fs.writeFileSync(path.join(OUT, 'exercices.html'), tpl('exercices.html', {
   DATA: JSON.stringify({
     fiches: ordered.map((f) => ({ file: f.file, t: f.court, n: f.ch })),
     groups: Object.fromEntries(ESS_GROUPS.map((g) => [g.k, { t: g.label, c: g.c }])),
-    cards: ordered.flatMap((f) => f.ess.filter((g) => FLASH.includes(g.k)).flatMap((g) => g.items.map((it, i) => ({ id: `${f.file}#${g.k}#${i}`, f: f.file, a: it.id, type: g.k, q: it.q, r: it.r })))),
+    // citations : réponse sans le commentaire qui la trahirait ; « p » = pièges écrits à la main (essentiel.json)
+    cards: ordered.flatMap((f) => f.ess.filter((g) => FLASH.includes(g.k)).flatMap((g) => g.items.map((it, i) => ({ id: `${f.file}#${g.k}#${i}`, f: f.file, a: it.id, type: g.k, q: it.q, r: g.k === 'citations' ? it.r.replace(/(»)\s*(\([^)]*\)|[–-].*)$/, '$1').trim() : it.r, ...(it.p ? { p: it.p } : {}) })))),
     sujets,
     // plans des fiches (parties → cartes) : exercice « plan de dissertation »
     plans: ordered.filter((f) => f.plan.length >= 2).map((f) => ({ f: f.file, t: f.titre, parts: f.plan.map((p) => ({ t: p.t.replace(/^[IVX]+\.\s*/, ''), ids: p.subs.flatMap((x) => x.ids).filter((id) => f.entries[id]).map((id) => [id, f.entries[id].titre]) })).filter((p) => p.ids.length) })).filter((p) => p.parts.length >= 2),

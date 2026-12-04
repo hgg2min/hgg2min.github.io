@@ -549,3 +549,8 @@ On peut importer plusieurs fichiers .ics (Pronote, colloscope, Apple…) ; chacu
 - Icônes déclarées avec `?v=ICON_V` (empreinte de `icone-180.png` + `logo.svg`, calculée par build.mjs) : quand le logo change, Safari, l'écran d'accueil et le manifeste reprennent la nouvelle image au lieu de l'ancienne en cache. Favicons PNG 32 et 64 px (`icone-32.png`, `icone-64.png`, faits depuis `logo.svg`) en plus du SVG.
 - Outils de révision sur téléphone : la grande case du haut prend une seule rangée et une case restée seule prend toute la largeur (plus de trou à côté de Quiz).
 - Crédit « site conçu par Matéo… » : sur téléphone, en bas de page au lieu d'être collé par-dessus le contenu.
+
+## Questions plus exigeantes (citations pièges, chiffres datés)
+- `essentiel.json`, citations : champ facultatif **`pieges`** = 3 fausses réponses très proches (citation légèrement modifiée : mots inversés ou remplacés ; ou auteurs plausibles de la même époque). Utilisé par le quiz et le défi/les exercices à la place des réponses d'autres cartes (qui étaient trop faciles à éliminer car attribuées à quelqu'un d'autre). Les 15 citations actuelles en ont.
+- Dans les propositions, une citation est affichée sans son commentaire entre parenthèses ou après un tiret (ex. « (1919) – théorie de 1904 ») pour ne pas trahir la bonne réponse.
+- Chiffres : chaque question doit dire QUAND (année ou période) ; 5 questions complétées (or mondial de l'Europe en 1913, etc.). Dans le quiz, les questions de chiffres et de dates affichent toujours le chapitre et l'article, à tous les niveaux.
