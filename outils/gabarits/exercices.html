@@ -137,6 +137,14 @@ html.hgg-exo{--exo-w:1220px}
 .og .res b{font-size:18px}
 /* séance d'apprentissage */
 #p-seance .qcard{max-width:1160px;margin-inline:auto}
+#p-seance .se-rp{max-width:1160px;margin:18px auto 0}
+.se-nx{position:relative;overflow:hidden}
+.se-rt{position:absolute;left:0;bottom:0;height:4px;width:100%;background:rgba(255,255,255,.8);transform-origin:left center;transform:scaleX(0);animation-name:se-rt;animation-timing-function:linear;animation-fill-mode:forwards;pointer-events:none}
+@keyframes se-rt{to{transform:scaleX(1)}}
+.se-hold{background:none;border:0;padding:6px 8px;margin-left:6px;font:600 13.5px Inter,system-ui,sans-serif;color:var(--sub);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.se-hold:hover,.se-hold:focus-visible{color:var(--ink)}
+.se-again{display:inline-block;margin-left:8px;padding:3px 9px;border-radius:999px;background:rgba(179,55,44,.12);color:#B3372C;font:700 12px Inter,system-ui,sans-serif;vertical-align:middle}
+.se-qr{margin-top:12px}
 .se-launch{max-width:680px}
 .se-e{display:inline-block;width:1.4em;text-align:center;font-style:normal}
 .se-rank{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--g) 9%,var(--card));border:1.5px solid color-mix(in srgb,var(--g) 30%,var(--line));text-align:left}
@@ -914,7 +922,7 @@ html.hgg-exo{--exo-w:1220px}
   const STEP = {
     err: { t: 'Mes erreurs', e: '📌', c: '#B3372C', x: 'Ce que tu as raté ces derniers jours. Cherche la réponse dans ta tête avant de retourner la carte.' },
     rat: { t: 'Rattrapage', e: '🔁', c: '#B3372C', x: 'Ce que tu as raté depuis le début de la séance revient tout de suite : c\'est là qu\'on retient le mieux.' },
-    flash: { t: 'Flashcards', e: '🃏', c: '#7A1F2B', x: 'Lis la question, cherche la réponse, puis retourne la carte et sois honnête avec toi-même.' },
+    flash: { t: 'Flashcards', e: '🃏', c: '#7A1F2B', x: 'Lis la question, cherche la réponse, puis retourne la carte et sois honnête avec toi-même. Une carte ratée repasse quelques cartes plus loin, jusqu\'à ce que tu la saches.' },
     vf: { t: 'Vrai ou faux', e: '⚖️', c: '#6B4E9B', x: 'Une affirmation : vraie ou fausse ? Va vite, mais méfie-toi des détails.' },
     qcm: { t: 'QCM', e: '🔘', c: '#8B4A1C', x: 'Une seule bonne réponse parmi quatre. Attention : les propositions se ressemblent.' },
     og: { t: 'Ordre de grandeur', e: '📏', c: '#0E6E6A', x: 'Fais glisser la règle jusqu\'à ton estimation du chiffre clé.' },
@@ -992,7 +1000,7 @@ html.hgg-exo{--exo-w:1220px}
 
   // ---- sauvegarde : une longue séance survit à un rechargement ou à une coupure ----
   const SAVE_K = 'hgg-seance-cours';
-  function seSave() { if (!SE) return; try { localStorage.setItem(SAVE_K, JSON.stringify({ ...SE, tick: 0, rapT: 0, og: 0, el: Date.now() - SE.t0, at: Date.now(), asked: [...SE.asked], cAsked: [...SE.cAsked] })); } catch (e) {} }
+  function seSave() { if (!SE) return; try { localStorage.setItem(SAVE_K, JSON.stringify({ ...SE, tick: 0, rapT: 0, og: 0, rt: 0, rtEnd: 0, el: Date.now() - SE.t0, at: Date.now(), asked: [...SE.asked], cAsked: [...SE.cAsked] })); } catch (e) {} }
   function seSaved() { try { const x = JSON.parse(localStorage.getItem(SAVE_K) || 'null'); return x && Date.now() - x.at < 36e5 * 20 ? x : null; } catch (e) { return null; } }
   const seForget = () => { try { localStorage.removeItem(SAVE_K); } catch (e) {} };
 
@@ -1006,7 +1014,7 @@ html.hgg-exo{--exo-w:1220px}
   }
 
   function seLaunch() {
-    seStop();
+    seStop(); SEV = null;
     const H = load('hgg-seances', []), last = H[H.length - 1], pref = load('hgg-seance-pref', { d: 30, ch: [] }), X = load('hgg-xp', { xp: 0 }), sv = seSaved();
     if (!SE_DUR.includes(+pref.d)) pref.d = 30;
     seEl.innerHTML = `<div class="hgg-launch se-launch" style="--c:#2F4858">${window.HGG_ICONE ? HGG_ICONE('chrono', 'lw') : ''}` +
@@ -1017,6 +1025,7 @@ html.hgg-exo{--exo-w:1220px}
       `<div class="lf"><span class="lt" id="se-cl">Chapitres</span><div class="se-chs" id="se-ch" role="group" aria-labelledby="se-cl"></div><small class="se-chn" id="se-chn"></small></div>` +
       `<div class="se-plan"><span class="lt">Au programme</span><p class="se-org" id="se-org"></p><ul id="se-prog"></ul></div>` +
       `<button class="go" type="button" id="se-go">Commencer la séance</button>` +
+      (seFin() && seFin().items.length ? `<button class="sp-fin" type="button" id="se-fin">Reprendre la correction de ta dernière séance · ${seFin().items.length} erreur${seFin().items.length > 1 ? 's' : ''}</button>` : '') +
       (H.length ? `<p class="se-hist">${plural(H.length, 'séance')} terminée${H.length > 1 ? 's' : ''}${X.best ? ` · record : ${fmtP(X.best)} pts en une séance` : ''}${last ? ` · dernière le ${new Date(last.at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })} (${durTxt(last.d)}${last.pts != null ? ', ' + fmtP(last.pts) + ' pts' : ''})` : ''}</p>` : '') + '</div>';
     let dur = +pref.d;
     const ch = document.getElementById('se-ch'), prog = document.getElementById('se-prog'), org = document.getElementById('se-org');
@@ -1052,13 +1061,16 @@ html.hgg-exo{--exo-w:1220px}
     });
     chips(); prev();
     const begin = (state) => {
-      SE = state; SE.asked = new Set(SE.asked); SE.cAsked = new Set(SE.cAsked);
+      SE = state; SE.asked = new Set(SE.asked); SE.cAsked = new Set(SE.cAsked); SEV = null;
+      if (window.HGG_REPRISE) HGG_REPRISE.data();
       HGG_GO(state.resumed ? 'On reprend !' : 'Au travail !'); seEl.querySelector('.hgg-launch').classList.add('hgg-leaving');
       if (window.HGG_EXO) HGG_EXO.on(() => { seSave(); seLaunch(); });
       SE.tick = setInterval(seClock, 1000);
       setTimeout(() => { seDraw(); scrollTo(0, 0); }, 260);
     };
+    const fb = document.getElementById('se-fin'); if (fb) fb.addEventListener('click', () => { const F = seFin(); if (F) { seEndDraw(F); window.scrollTo(0, 0); } });
     document.getElementById('se-go').addEventListener('click', () => {
+      try { localStorage.removeItem(SEF); } catch (e) {}
       save('hgg-seance-pref', { d: dur, ch: [...sel] });
       const { steps, nb } = compose(dur, [...sel]);
       begin({ d: dur, ch: [...sel], steps, nb, i: 0, j: 0, ph: 'intro', t0: Date.now(), miss: [], ratDone: [], asked: [], cAsked: [], res: {}, pts: 0, combo: 0, bestCombo: 0, x0: X.xp || 0, ctrls: [] });
@@ -1071,7 +1083,18 @@ html.hgg-exo{--exo-w:1220px}
       document.getElementById('se-drop').addEventListener('click', () => { if (confirm('Abandonner la séance en cours ? Les points déjà gagnés restent acquis.')) { seForget(); seLaunch(); } });
     }
   }
-  function seStop() { if (SE) { clearInterval(SE.tick); seSave(); } SE = null; }
+  function seStop() { if (SE) { clearInterval(SE.tick); clearTimeout(SE.rt); SE.rtEnd = 0; seSave(); } SE = null; }
+  // temps de lecture avant de passer tout seul à la question suivante : selon la longueur du texte, plus long après une erreur
+  const readMs = (txt, ok) => { const n = String(txt).length; return ok ? Math.min(7000, Math.max(3000, 1800 + 30 * n)) : Math.min(11000, Math.max(5500, 3500 + 45 * n)); };
+  function readThen(s, it, ms) {
+    clearTimeout(SE.rt); SE.rtMs = ms; SE.rtEnd = Date.now() + ms;
+    SE.rt = setTimeout(() => { if (SE && SE.rtEnd && step() === s && s.items[SE.j] === it) next(); }, ms);
+  }
+  // « Suivant » avec la barre qui se remplit pendant le temps de lecture, et de quoi rester sur la question
+  const nextBtn = () => {
+    const on = SE.rtEnd && SE.rtEnd > Date.now(), el = on ? Math.max(0, SE.rtMs - (SE.rtEnd - Date.now())) : 0;
+    return `<p class="se-qr"><button class="btn primary se-nx" type="button" data-se="next">Suivant →${on ? `<i class="se-rt" style="animation-duration:${SE.rtMs}ms;animation-delay:-${Math.round(el)}ms"></i>` : ''}</button>${on ? '<button class="se-hold" type="button" data-se="hold">Rester sur cette question</button>' : ''}</p>`;
+  };
   function seClock() {
     if (!SE) return;
     const el = seEl.querySelector('.se-time'); if (el) el.textContent = `${mmss((Date.now() - SE.t0) / 1000)} / ${mmss(SE.d * 60)}`;
@@ -1112,6 +1135,7 @@ html.hgg-exo{--exo-w:1220px}
   const miss = (x) => { if (!SE.miss.some((m) => m.id === x.id)) SE.miss.push(x); };
   const tally = (k, ok) => { const r = SE.res[k] || (SE.res[k] = { ok: 0, n: 0 }); r.n++; r.ok += ok; };
   function next() {
+    clearTimeout(SE.rt); SE.rtEnd = 0;
     const s = step();
     SE.j++;
     if (SE.ph === 'intro' || SE.j >= s.items.length) {
@@ -1138,21 +1162,21 @@ html.hgg-exo{--exo-w:1220px}
     const it = s.items[SE.j];
     if (s.k === 'err' || s.k === 'flash' || s.k === 'rat') {
       const ty = it.ty && DATA.groups[it.ty];
-      seEl.innerHTML = top() + `<div class="qcard se-card"><span class="ty" style="background:${ty ? ty.c : STEP[s.k].c}">${ty ? ty.t : 'À revoir'}</span><p class="q">${esc(it.q)}</p>` +
-        (it.shown ? `<p class="se-r">${esc(it.r)}</p><div class="se-two"><button class="btn ko" type="button" data-se="no">✗ À revoir</button><button class="btn ok" type="button" data-se="yes">✓ Je savais <small>+${PTS.flash}</small></button></div>`
+      seEl.innerHTML = top() + `<div class="qcard se-card"><span class="ty" style="background:${ty ? ty.c : STEP[s.k].c}">${ty ? ty.t : 'À revoir'}</span>${it.again ? `<span class="se-again" title="Cette carte revient jusqu'à ce que tu la saches">🔁 ${it.again + 1}e passage</span>` : ''}<p class="q">${esc(it.q)}</p>` +
+        (it.shown ? `<p class="se-r">${esc(it.r)}</p><div class="se-two"><button class="btn ko" type="button" data-se="no">✗ À revoir <small>elle repassera</small></button><button class="btn ok" type="button" data-se="yes">✓ Je savais <small>+${PTS.flash}</small></button></div>`
           : `<button class="btn primary se-flip" type="button" data-se="flip">Retourner la carte <small>espace</small></button>`) + '</div>';
       return;
     }
     if (s.k === 'vf') {
       const c = it.c, g = DATA.groups[c.type];
       seEl.innerHTML = top() + `<div class="qcard se-card"><span class="ty" style="background:${g.c}">${g.t}</span><p class="q">${esc(c.q)}</p><p class="se-prop">${esc(it.prop)}</p>` +
-        (it.done ? `<p class="se-r ${it.ok ? 'okc' : 'koc'}"><b>${it.ok ? '✓ Bien vu' : '✗ Raté'}</b>${it.t ? ' · c\'est vrai' : ` · c'est faux, la bonne réponse : ${esc(c.r)}`}</p><p><button class="btn primary" type="button" data-se="next">Suivant →</button></p>`
+        (it.done ? `<p class="se-r ${it.ok ? 'okc' : 'koc'}"><b>${it.ok ? '✓ Bien vu' : '✗ Raté'}</b>${it.t ? ' · c\'est vrai' : ` · c'est faux, la bonne réponse : ${esc(c.r)}`}</p>${nextBtn()}`
           : `<div class="se-vf"><button class="btn" type="button" data-v="1">✓ Vrai</button><button class="btn" type="button" data-v="0">✗ Faux</button></div>`) + '</div>';
       return;
     }
     if (s.k === 'qcm') {
       const c = it.c, g = DATA.groups[c.type];
-      seEl.innerHTML = top() + `<div class="qcard se-card"><span class="ty" style="background:${g.c}">${g.t}</span><p class="q">${esc(c.q)}</p><div class="opts">${it.opts.map((o, k) => `<button class="opt${it.done && o === c.r ? ' ok' : ''}" type="button" data-o="${k}"${it.done ? ' disabled' : ''}>${esc(o)}</button>`).join('')}</div>${it.done ? '<p style="margin-top:12px"><button class="btn primary" type="button" data-se="next">Suivant →</button></p>' : ''}</div>`;
+      seEl.innerHTML = top() + `<div class="qcard se-card"><span class="ty" style="background:${g.c}">${g.t}</span><p class="q">${esc(c.q)}</p><div class="opts">${it.opts.map((o, k) => `<button class="opt${it.done && o === c.r ? ' ok' : ''}${it.done && k === it.pick && o !== c.r ? ' ko' : ''}" type="button" data-o="${k}"${it.done ? ' disabled' : ''}>${esc(o)}</button>`).join('')}</div>${it.done ? `<p class="se-r ${it.ok ? 'okc' : 'koc'}"><b>${it.ok ? '✓ Bien vu' : '✗ Raté'}</b>${it.ok ? '' : ` · la bonne réponse : ${esc(c.r)}`}</p>${nextBtn()}` : ''}</div>`;
       return;
     }
     if (s.k === 'og') {
@@ -1274,12 +1298,18 @@ html.hgg-exo{--exo-w:1220px}
     if (a === 'pause') { SE.pauseEnd = 0; return next(); }
     if (a === 'flip') { it.shown = true; return seDraw(); }
     if (a === 'yes' || a === 'no') {
-      const ok = a === 'yes'; tally(s.k === 'err' || s.k === 'rat' ? s.k : 'flash', ok ? 1 : 0); SE.asked.add(it.id);
+      const ok = a === 'yes', re = !!it.again;   // re : la carte repasse (déjà ratée dans cette étape)
+      if (!re) tally(s.k === 'err' || s.k === 'rat' ? s.k : 'flash', ok ? 1 : 0);
+      SE.asked.add(it.id);
       award(ok ? PTS.flash : 0, ok);
       if (!ok) miss(it);
-      if (window.HGG_ERR) { if (ok) HGG_ERR.ok(it.id); else if (s.k === 'err') HGG_ERR.again(it.id); else HGG_ERR.add({ id: it.id, q: it.q, r: it.r, src: 'Séance', u: it.u }); }
+      // une carte ratée puis sue dans la séance reste dans « Mes erreurs » : elle reviendra demain
+      if (window.HGG_ERR && !re) { if (ok) HGG_ERR.ok(it.id); else if (s.k === 'err') HGG_ERR.again(it.id); else HGG_ERR.add({ id: it.id, q: it.q, r: it.r, src: 'Séance', u: it.u }); }
+      // ratée : elle repasse 3 cartes plus loin (ou à la fin de l'étape), jusqu'à ce que tu la saches
+      if (!ok) { const left = s.items.length - SE.j - 1; s.items.splice(SE.j + 1 + Math.min(left, 3), 0, { ...it, shown: false, again: (it.again || 0) + 1 }); }
       return next();
     }
+    if (a === 'hold') { clearTimeout(SE.rt); SE.rtEnd = 0; return seDraw(); }
     if (a === 'og') {
       if (SE.og.done) return next();
       SE.og.done = true;
@@ -1287,7 +1317,7 @@ html.hgg-exo{--exo-w:1220px}
       const p = err <= T[0] ? 10 : err <= T[1] ? 7 : err <= T[2] ? 4 : 0;
       tally('og', p >= 7 ? 1 : p ? 0.5 : 0);
       const won = award(p, p >= 7 ? true : p ? undefined : false);
-      if (!p) miss({ id: 'og:' + it.f + '#' + it.nom, q: `${it.txt.replace(/^./, (x) => x.toUpperCase())} : combien ?`, r: it.nom, u: it.a ? `cours/${it.f}#${it.a}` : '' });
+      if (!p) miss({ id: 'og:' + it.f + '#' + it.nom, q: `${it.txt.replace(/^./, (x) => x.toUpperCase())} : combien ?`, r: it.nom, u: it.a ? `cours/${it.f}#${it.a}` : '', pick: `${fmtN(g)} ${it.unit}`, ex: { k: 'num', up: g > it.v } });
       document.getElementById('se-ogres').innerHTML = `<div class="res"><b>${p === 10 ? '🎯 Pile !' : p === 7 ? 'Très proche' : p ? 'Bon ordre de grandeur' : 'Trop loin'}</b>${won ? ` <span class="se-gain">+${won} pts</span>` : ''}<br>La bonne réponse : <b>${esc(it.nom)}</b> (toi : ${fmtN(g)} ${esc(it.unit)})</div>`;
       document.getElementById('se-ogr').disabled = true; b.textContent = 'Suivant →';
       return;
@@ -1305,19 +1335,18 @@ html.hgg-exo{--exo-w:1220px}
     if (v && s.k === 'vf' && !it.done) {
       it.done = true; it.ok = (v.dataset.v === '1') === it.t; SE.asked.add('c:' + it.c.id);
       tally('vf', it.ok ? 1 : 0); award(it.ok ? PTS.vf : 0, it.ok);
-      if (!it.ok) { miss(cardItem(it.c)); if (window.HGG_ERR) HGG_ERR.add({ id: 'c:' + it.c.id, q: it.c.q, r: it.c.r, src: 'Séance', u: `cours/${it.c.f}#${it.c.a}` }); }
+      if (!it.ok) { miss({ ...cardItem(it.c), vf: { said: v.dataset.v === '1' ? 'Vrai' : 'Faux', fake: it.t ? '' : it.prop, real: it.c.r, li: `${it.c.q} : ${it.c.r}` } }); if (window.HGG_ERR) HGG_ERR.add({ id: 'c:' + it.c.id, q: it.c.q, r: it.c.r, src: 'Séance', u: `cours/${it.c.f}#${it.c.a}` }); }
       try { if (navigator.vibrate) navigator.vibrate(it.ok ? 10 : [8, 40, 8]); } catch (err) {}
-      if (it.ok) { seDraw(); setTimeout(() => { if (SE && step() === s && s.items[SE.j] === it) next(); }, 750); } else seDraw();
+      readThen(s, it, readMs(`${it.c.q} ${it.prop} ${it.ok ? '' : it.c.r}`, it.ok)); seDraw();
       return;
     }
     const o = e.target.closest('[data-o]');
     if (o && s.k === 'qcm' && !it.done) {
-      it.done = true; const c = it.c, ok = it.opts[+o.dataset.o] === c.r;
-      seEl.querySelectorAll('.opt').forEach((x) => { x.disabled = true; if (it.opts[+x.dataset.o] === c.r) x.classList.add('ok'); });
-      if (!ok) { o.classList.add('ko'); miss(cardItem(c)); if (window.HGG_ERR) HGG_ERR.add({ id: 'c:' + c.id, q: c.q, r: c.r, src: 'Séance', u: `cours/${c.f}#${c.a}` }); }
+      it.done = true; const c = it.c, k = +o.dataset.o, ok = it.opts[k] === c.r; it.pick = k; it.ok = ok;
+      if (!ok) { miss({ ...cardItem(c), pick: it.opts[k], ex: spOrigin(c, it.opts[k]) }); if (window.HGG_ERR) HGG_ERR.add({ id: 'c:' + c.id, q: c.q, r: c.r, src: 'Séance', u: `cours/${c.f}#${c.a}` }); }
       tally('qcm', ok ? 1 : 0); SE.asked.add('c:' + c.id); award(ok ? PTS.qcm : 0, ok);
       try { if (navigator.vibrate) navigator.vibrate(ok ? 10 : [8, 40, 8]); } catch (err) {}
-      setTimeout(next, ok ? 700 : 1500);
+      readThen(s, it, readMs(`${c.q} ${ok ? c.r : it.opts[k] + ' ' + c.r}`, ok)); seDraw();
       return;
     }
     const cc = e.target.closest('[data-c]');
@@ -1349,6 +1378,7 @@ html.hgg-exo{--exo-w:1220px}
     const s = step();
     if (e.key === ' ' && SE.ph === 'item' && (s.k === 'flash' || s.k === 'err' || s.k === 'rat') && !s.items[SE.j].shown) { e.preventDefault(); s.items[SE.j].shown = true; seDraw(); }
     if (SE.ph === 'item' && s.k === 'vf' && !s.items[SE.j].done && /^[vf]$/i.test(e.key)) { const b = seEl.querySelector(`[data-v="${/v/i.test(e.key) ? 1 : 0}"]`); if (b) b.click(); }
+    if (e.key === 'Enter' && SE.ph === 'item' && (s.k === 'vf' || s.k === 'qcm') && s.items[SE.j].done && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('button,a'))) { e.preventDefault(); next(); }
   });
   function stars(sc, n) { const r = sc / n, k = r >= 1 ? 3 : r >= 0.7 ? 2 : r >= 0.4 ? 1 : 0; return `<span class="se-stars" aria-label="${k} étoile${k > 1 ? 's' : ''} sur 3">${'★'.repeat(k)}<i>${'★'.repeat(3 - k)}</i></span>`; }
   function seEnd() {
@@ -1366,7 +1396,7 @@ html.hgg-exo{--exo-w:1220px}
     if (window.HGG_EXO) HGG_EXO.off();
     seForget();
     const nMiss = SE.miss.length;
-    seEl.innerHTML = `<div class="qcard end se-end"><p class="se-l">Séance terminée · ${durTxt(min)}${SE.bestCombo >= 3 ? ` · meilleure série : ${SE.bestCombo} 🔥` : ''}</p>` +
+    const html = `<div class="qcard end se-end"><p class="se-l">Séance terminée · ${durTxt(min)}${SE.bestCombo >= 3 ? ` · meilleure série : ${SE.bestCombo} 🔥` : ''}</p>` +
       `<p class="se-won">+${fmtP(SE.pts)}<small> points</small></p>` +
       (g1 > g0 ? `<p class="se-up" style="--g:${GRADES[g1].c}">🎉 Promotion : tu deviens <b>${GRADES[g1].t}</b> !</p>` : '') +
       rankBox(X.xp) +
@@ -1375,9 +1405,43 @@ html.hgg-exo{--exo-w:1220px}
       `${qs.length ? `<details class="se-det"><summary>Revoir les ${qs.length} questions écrites</summary><ol>${qs.map((x) => `<li class="${x.v === 1 ? 'okc' : x.v ? 'midc' : 'koc'}"><b>${esc(x.q)}</b><br>Ta réponse : ${esc(x.a || '—')}<br>Attendu : ${esc(x.r)}</li>`).join('')}</ol></details>` : ''}` +
       `${nMiss ? `<p class="disc">${plural(nMiss, 'élément')} raté${nMiss > 1 ? 's' : ''} ajouté${nMiss > 1 ? 's' : ''} à « Mes erreurs » : ils reviendront demain.</p>` : ''}` +
       `<div class="se-two" style="justify-content:center"><button class="btn primary" type="button" id="se-again">Nouvelle séance</button>${nMiss ? '<a class="btn" href="revision.html#erreurs">Mes erreurs</a>' : ''}</div></div>`;
-    clearInterval(SE.tick); SE = null;
-    document.getElementById('se-again').addEventListener('click', seLaunch);
+    // la correction complète, comme après un quiz : gardée pour la retrouver après un passage par le cours ou le lexique
+    const F = { html, items: seRpItems(SE.miss), d: Date.now() };
+    save(SEF, F);
+    clearInterval(SE.tick); clearTimeout(SE.rt); SE = null;
+    seEndDraw(F);
   }
+  // chaque erreur de la séance, prête pour la reprise (même correction que le quiz et le Mode 2 minutes)
+  const SEF = 'hgg-seance-fin';
+  let SEV = null;   // la correction de fin de séance affichée
+  function seRpItems(miss) {
+    const LAB = { og: 'Ordre de grandeur', ds: 'Plan de dissertation', pb: 'Rappel libre' };
+    return (miss || []).map((m) => {
+      const id = String(m.id || ''), card = id.startsWith('c:') ? DATA.cards.find((c) => 'c:' + c.id === id) : null;
+      const u = String(m.u || ''), mm = u.match(/cours\/([^#]+)(?:#(.+))?/);
+      const f = (card && card.f) || (mm && decodeURIComponent(mm[1])) || (id.match(/^(?:og|ds|pb):(.+?\.html)/) || [])[1] || '';
+      const a = (card && card.a) || (mm && mm[2] ? decodeURIComponent(mm[2]) : '');
+      const ty = (card && card.type) || m.ty, g = ty && DATA.groups[ty];
+      const wr = m.pick == null && typeof m.a === 'string' && m.a.trim() ? m.a.trim() : null;   // m.a : ta réponse écrite au contrôle
+      const pick = m.pick != null ? m.pick : wr;
+      let ex = m.ex || {};
+      if (wr) { ex = spOrigin({ r: m.r }, wr); if (!ex.k) ex = { k: 'ecrit' }; }   // réponse écrite : date ou chiffre décalés, sinon l'élément attendu manquait
+      const it = { f, a, at: '', label: g ? g.t : LAB[id.split(':')[0]] || 'Question', q: m.q, ans: m.r, pick, ex };
+      if (m.vf) it.vf = m.vf;
+      return it;
+    }).filter((it) => it.f && it.q);
+  }
+  function seEndDraw(F, v) {
+    SEV = F;
+    const n = F.items.length, rp = n && window.HGG_REPRISE;
+    seEl.innerHTML = F.html + (rp ? '<div id="rp-host" class="se-rp"></div>' : '');
+    document.getElementById('se-again').addEventListener('click', () => { try { localStorage.removeItem(SEF); } catch (e) {} seLaunch(); window.scrollTo(0, 0); });
+    if (rp) HGG_REPRISE.render(document.getElementById('rp-host'), F.items, { src: 'seance', tail: 'Elles sont aussi rangées dans « Mes erreurs » : elles reviendront demain.' }).then(() => { if (v) HGG_REPRISE.back(v); });
+    else if (v) window.scrollTo({ top: v.y || 0, behavior: 'instant' });
+  }
+  const seFin = () => { const F = load(SEF, null); return F && F.html && Array.isArray(F.items) && Date.now() - F.d < 7 * 864e5 ? F : null; };
+  addEventListener('pagehide', () => { if (SEV && !seEl.hidden && !SE) try { sessionStorage.setItem('hgg-seance-back', JSON.stringify({ t: Date.now(), v: window.HGG_REPRISE ? HGG_REPRISE.view() : { y: Math.round(scrollY) } })); } catch (e) {} });
+  addEventListener('pageshow', (e) => { if (e.persisted) try { sessionStorage.removeItem('hgg-seance-back'); } catch (err) {} });
 
   // ================= onglets =================
   function route() {
@@ -1403,9 +1467,13 @@ html.hgg-exo{--exo-w:1220px}
     else SPV = null;
     if (t === 'dissert') dsLaunch();
     if (t === 'ordres') ogLaunch();
-    if (t === 'seance') seLaunch();
+    if (t === 'seance') { const B = seBack, F = B && seFin(); seBack = null; if (F && !seSaved()) seEndDraw(F, B.v); else seLaunch(); }
+    else SEV = null;
   }
   window.addEventListener('hashchange', route);
+  // retour du cours ou du lexique alors qu'on lisait la correction de la séance : elle se rouvre au même endroit
+  let seBack = null;
+  try { const B = JSON.parse(sessionStorage.getItem('hgg-seance-back') || 'null'); sessionStorage.removeItem('hgg-seance-back'); if (B && Date.now() - B.t < 6 * 3600e3 && seFin()) { seBack = B; if (location.hash !== '#seance') history.replaceState(null, '', location.pathname + location.search + '#seance'); } } catch (e) {}
   // retour du cours ou du lexique alors qu'on lisait la correction du Mode 2 minutes : elle se rouvre au même endroit
   let spBack = null;
   try { const B = JSON.parse(sessionStorage.getItem('hgg-sprint-back') || 'null'); sessionStorage.removeItem('hgg-sprint-back'); if (B && Date.now() - B.t < 6 * 3600e3 && spFin()) { spBack = B; if (location.hash !== '#deux-minutes') history.replaceState(null, '', location.pathname + location.search + '#deux-minutes'); } } catch (e) {}

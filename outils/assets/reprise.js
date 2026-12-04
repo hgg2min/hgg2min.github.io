@@ -267,6 +267,7 @@ details.rp-more > .rp-in{padding:0 16px 14px}
     if (e.k === 'day') return `Bonne année, mais ${plural(n, 'jour')} trop ${e.d < 0 ? 'tôt' : 'tard'}.`;
     if (e.k === 'num') return `Ordre de grandeur trop ${e.up ? 'élevé' : 'bas'}.`;
     if (e.k === 'cit') return `Citation déformée : quelques mots ont été changés.`;
+    if (e.k === 'ecrit') return `À l'écrit, il fallait retrouver l'élément clé : <b>${esc(it.ans)}</b>. Déplie le texte ci-dessous pour l'accrocher à un repère du cours.`;
     if (e.k === 'aut') return `Mauvais auteur : ${esc(it.pick)} est de la même époque, mais la phrase n'est pas de lui.`;
     return `Ta réponse ne correspond pas à cette notion : relis son contexte ci-dessous.`;
   }

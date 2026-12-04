@@ -424,8 +424,11 @@ Outils de révision → **Séance d'apprentissage** (ou `exercices.html#seance`)
    - Le premier bloc commence par tes erreurs à revoir.
    - À partir du bloc 2, un **rattrapage** reprend tout de suite ce que tu as raté depuis le début de la séance.
    - À partir d'une heure, une **pause de 5 min** sépare les blocs. Tu peux la passer.
+   - **Flashcards jusqu'à maîtrise** : une carte mise en « ✗ À revoir » repasse 3 cartes plus loin (ou en fin d'étape), avec la mention « 🔁 2e passage », « 3e passage »…, jusqu'à ce que tu répondes « ✓ Je savais ». Elle reste quand même dans « Mes erreurs » pour revenir le lendemain, et seul le premier passage compte dans le bilan.
+   - **Vrai ou faux et QCM : le temps de lire** : après ta réponse, la correction reste affichée le temps de la lire (3 à 7 s si c'est juste, 5 à 11 s si c'est faux, selon la longueur du texte). Une barre se remplit sous « Suivant → », puis la question suivante arrive toute seule. « Suivant » (ou Entrée) passe tout de suite ; « Rester sur cette question » arrête le compte, et tu passes à la suite quand tu veux.
 3. **Chaque bloc se termine par un contrôle de 5 questions à réponse écrite.** Dans une longue séance, tu fais donc ce contrôle plusieurs fois. Le dernier est le **contrôle final** : 5 questions, ou 10 à partir de 1 h 30. Les contrôles reprennent en priorité ce que tu viens de rater. La correction tolère les fautes de frappe ; si elle se trompe, le bouton « En fait, j'avais bon » rectifie.
 4. Si tu quittes ou si la page se recharge, ta séance est gardée pendant 20 h : le bouton **Reprendre** te ramène où tu en étais.
+5. **À la fin, la correction complète**, comme après un quiz : chaque erreur de la séance (flashcards, vrai ou faux, QCM, chiffres, chronologie, plan, questions écrites) est remise en contexte, avec ta réponse, la bonne, « pourquoi c'est faux » et le texte à déplier (contexte et fonctionnement). Si tu pars lire un article ou le lexique, elle se rouvre au même endroit en revenant ; l'écran de départ propose aussi « Reprendre la correction de ta dernière séance » jusqu'à ce que tu lances une nouvelle séance.
 
 ### Points et grades
 
