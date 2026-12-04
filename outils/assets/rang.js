@@ -37,3 +37,15 @@
   function ix(pts, share) { var k = 0; GRADES.forEach(function (g, i) { if (pts >= g.xp && share >= g.m - 1e-9) k = i; }); return k; }
   window.HGG_RANK = { GRADES: GRADES, score: score, mastery: mastery, ix: ix, now: function () { var s = score(), m = mastery(); return { pts: s, m: m, k: ix(s, m.share) }; } };
 })();
+
+// Programme du jour (plan de révision) : un exercice n'est coché qu'une fois TERMINÉ (pas en ouvrant la page).
+// k = 'frise' | 'pb' | 'placer' | '2min' ; même « jour » que la page Progression (bascule à 4 h du matin).
+window.HGG_PLAN_DONE = function (k) {
+  try {
+    var d = new Date(); if (d.getHours() < 4) d.setDate(d.getDate() - 1);
+    var t = d.toISOString().slice(0, 10), all = JSON.parse(localStorage.getItem('hgg-plan-done') || '{}') || {};
+    all[t] = all[t] || {}; all[t][k] = 1;
+    for (var x in all) if (x < t) delete all[x];
+    localStorage.setItem('hgg-plan-done', JSON.stringify(all));
+  } catch (e) {}
+};

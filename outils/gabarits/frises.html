@@ -609,6 +609,7 @@ html.hgg-zoom.hgg-zt .tray{position:fixed;left:0;right:0;bottom:0;z-index:1001;m
       const okN = Object.entries(ex.slots).filter(([s, c]) => cardOf(c).txt === expect(s)).length, pct = Math.round(okN / ex.cards.length * 100);
       const all = load('hgg-frises-ex', {}), k = t.id + ':' + thMode;
       if (!(all[k] >= pct)) { all[k] = pct; save('hgg-frises-ex', all); }
+      if (window.HGG_PLAN_DONE) HGG_PLAN_DONE('frise');   // frise terminée → cochée dans le programme du jour
       // cases fausses → « Mes erreurs » ; cases justes → retirées de « Mes erreurs »
       if (window.HGG_ERR) for (const [sl, cid] of Object.entries(ex.slots)) {
         const good = cardOf(cid).txt === expect(sl), i = +sl.slice(1), id = 'fr:' + t.id + ':' + thMode + ':' + sl;

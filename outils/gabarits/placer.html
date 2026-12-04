@@ -304,6 +304,7 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
         // statistiques personnelles + classement
         const st = load('hgg-placer', {}), k = st[opts.kind] || { n: 0, sum: 0, err: 0, q: 0 };
         k.n++; k.sum += pct; k.err += G.err[0]; k.q += G.err[1]; st[opts.kind] = k; save('hgg-placer', st);
+        if (window.HGG_PLAN_DONE) HGG_PLAN_DONE('placer');   // série terminée → cochée dans le programme du jour
         let sent = '';
         if (window.HGG_CLOUD && window.HGG_CLOUD.user()) { window.HGG_CLOUD.addPlacer(opts.kind, pct, G.err[0], G.err[1]).catch(() => {}); sent = '<p class="lvl">Résultat ajouté au <a href="#classement">classement</a>.</p>'; }
         else sent = '<p class="lvl">Connecte-toi (menu ☰ → Se connecter avec Google) pour apparaître au <a href="#classement">classement</a>.</p>';

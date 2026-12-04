@@ -519,6 +519,7 @@ html.hgg-exo{--exo-w:960px}
     const res_ = load('hgg-pb', {}), key = sujet.f + '#' + sujet.a, prev = res_[key] || { n: 0, best: 0 };
     res_[key] = { n: prev.n + 1, best: Math.max(prev.best, note), last: note, at: Date.now() };
     save('hgg-pb', res_);
+    if (window.HGG_PLAN_DONE) HGG_PLAN_DONE('pb');   // page blanche corrigée → cochée dans le programme du jour
     const verdict = offTopic ? 'Hors sujet : ta réponse ne parle presque pas de ce sujet.' : note >= 16 ? 'Excellent : l\'essentiel y est.' : note >= 12 ? 'Bien : il manque encore quelques éléments.' : note >= 8 ? 'Moyen : relis la carte et complète les éléments en rouge.' : 'Insuffisant : la plupart des éléments attendus manquent.';
     // ta réponse : mots reconnus surlignés en vert, dates douteuses en orange
     const okToks = new Set([...common, ...hits.flatMap((h) => toks(h))]);
@@ -695,6 +696,7 @@ html.hgg-exo{--exo-w:960px}
     if (window.HGG_EXO) HGG_EXO.off();
     const st = load('hgg-sprint', {}), rec = S.pts > (st.best || 0);
     if (rec) st.best = S.pts; st.n = (st.n || 0) + 1; save('hgg-sprint', st);
+    if (window.HGG_PLAN_DONE) HGG_PLAN_DONE('2min');   // sprint terminé → coché dans le programme du jour
     try { const all = JSON.parse(localStorage.getItem('hgg-plan-done')) || {}; const d = new Date(); if (d.getHours() < 4) d.setDate(d.getDate() - 1); const k = d.toISOString().slice(0, 10); all[k] = Object.assign(all[k] || {}, { '2min': 1 }); localStorage.setItem('hgg-plan-done', JSON.stringify(all)); } catch (err) {}
     sp.innerHTML = `<div class="qcard end"><b>${S.pts}</b><p>points · ${S.ok} bonne${S.ok > 1 ? 's' : ''} réponse${S.ok > 1 ? 's' : ''} sur ${S.n}${rec ? ' · 🏆 nouveau record !' : ` · record : ${st.best}`}</p>` +
       `<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn primary" type="button" id="spagain">Rejouer</button>${S.n > S.ok ? '<a class="btn" href="revision.html#erreurs">Revoir mes erreurs</a>' : ''}</div></div>`;

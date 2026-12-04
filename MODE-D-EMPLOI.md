@@ -539,3 +539,8 @@ On peut importer plusieurs fichiers .ics (Pronote, colloscope, Apple…) ; chacu
 - **Lexique** : aucune entrée exacte → « Tu voulais dire… » avec les termes proches ; vraiment rien → lien Google, et Entrée lance Google.
 - Les termes sont injectés à la compilation (`{{TERMES}}` dans accueil.html).
 - **Haut de page plein écran (ordinateur)** : le bloc du haut fait au moins la hauteur de l'écran ; le Module 1 n'apparaît qu'en descendant (flèche « Le programme » collée en bas).
+
+## Programme du jour : coché seulement quand l'exercice est fini
+- Avant : frise / page blanche / Placer / 2 minutes se cochaient dès qu'on ouvrait la page.
+- Maintenant : `HGG_PLAN_DONE(k)` (dans `assets/rang.js`) est appelé à la FIN de l'exercice : frise → bouton Vérifier (frises.html), page blanche → correction (exercices.html), Placer → fin de série (placer.html), 2 minutes → fin du sprint (exercices.html). Flashcards et défi du jour : inchangés (déjà automatiques).
+- La page Progression se remet à jour quand on y revient avec « Précédent ».

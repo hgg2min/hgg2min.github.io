@@ -505,12 +505,13 @@ main{padding-block:18px 48px}
     planEl.innerHTML = `<div class="ph"><div><h2>${esc(P.label)}</h2><span style="opacity:.85;font-size:13.5px">${new Date(P.date + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}${P.auto ? ' · 📅 repéré dans ton agenda' : ''}</span></div>` +
       `<div class="j">J-${left}<small>${left > 1 ? 'jours restants' : 'c\'est demain !'}</small></div><button class="ed" type="button" id="pl-e">Modifier</button></div>` +
       `<div class="pb"><ul class="todo">${tasks.map((t) => `<li class="${t.d ? 'done' : ''}"><a href="${t.u}"${t.k ? ` data-k="${t.k}"` : ''}><i>${t.d ? '✓' : ''}</i><span><b>${esc(t.b)}</b><small>${esc(t.s)}</small></span><em>${t.e}</em></a></li>`).join('')}</ul>` +
-      `<div class="bar"><i style="width:${Math.round(nd / tasks.length * 100)}%"></i></div><p class="note">Aujourd'hui : ${nd}/${tasks.length} fait${nd > 1 ? 's' : ''}.<span data-bulb="">Les flashcards et le défi se cochent tout seuls ; le reste se coche quand tu ouvres l'exercice.</span></p>${agendaHtml()}${rappelHtml()}</div>`;
+      `<div class="bar"><i style="width:${Math.round(nd / tasks.length * 100)}%"></i></div><p class="note">Aujourd'hui : ${nd}/${tasks.length} fait${nd > 1 ? 's' : ''}.<span data-bulb="">Chaque exercice se coche tout seul une fois terminé (pas en ouvrant la page).</span></p>${agendaHtml()}${rappelHtml()}</div>`;
     bindRappel(); bindAgenda();
     planEl.querySelector('#pl-e').addEventListener('click', () => { planEdit = true; drawPlan(); });
-    planEl.querySelectorAll('a[data-k]').forEach((a) => a.addEventListener('click', () => { const all = load('hgg-plan-done', {}); all[today()] = Object.assign(all[today()] || {}, { [a.dataset.k]: 1 }); for (const k of Object.keys(all)) if (k < today()) delete all[k]; try { localStorage.setItem('hgg-plan-done', JSON.stringify(all)); } catch (e) {} }));
   }
   setTimeout(() => { addClassDs(); autoPlan(); drawPlan(); }, 0);
+  // retour sur la page (bouton Précédent) : on remet le programme du jour à jour
+  addEventListener('pageshow', (e) => { if (e.persisted && !planEdit) drawPlan(); });
 
   // ---------- classement aux points et grades (mêmes grades que les séances) ----------
   const GRADES = HGG_RANK.GRADES;
