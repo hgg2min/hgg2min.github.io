@@ -135,6 +135,19 @@ html.hgg-exo{--exo-w:1220px}
 .og .sc{display:flex;justify-content:space-between;font-size:12px;color:var(--sub)}
 .og .res{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--bg2);font-size:15px}
 .og .res b{font-size:18px}
+.se-sur{display:block;margin:14px 0 -4px;padding:3px 0 3px 12px;border-left:5px solid #9C2A4A;font:800 clamp(19px,2.4vw,26px)/1.2 Inter,system-ui,sans-serif;color:var(--ink)}
+.se-sur small{display:block;margin-bottom:2px;font:700 11.5px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.7px;color:var(--sub)}
+.se-card .opt small.why{display:block;margin-top:4px;font-size:13.5px;font-weight:600;color:var(--sub)}
+.se-card .opt.ok small.why{color:#1E7A4C}
+.se-card .pl-axis,.se-card.se-pl .res{width:100%}
+.se-pl .pl-axis{position:relative;padding:0 0 30px;margin-top:22px}
+.se-pl input[type=range]{width:100%;accent-color:#3D5A80;height:34px;margin:0}
+.se-pl .pl-ticks span{position:absolute;bottom:4px;transform:translateX(-50%);font:600 12px Inter,system-ui,sans-serif;color:var(--sub)}
+.se-pl .pl-ticks span::before{content:"";position:absolute;left:50%;top:-9px;width:1px;height:7px;background:var(--line)}
+.se-pl .pl-true{position:absolute;top:-6px;width:3px;height:46px;margin-left:-1.5px;background:#1E7A4C;border-radius:2px}
+.se-pl .pl-true b{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font:800 13px Inter,system-ui,sans-serif;color:#1E7A4C}
+.se-pl .res{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--bg2);font-size:15px}
+.se-pl .res b{font-size:18px}
 /* séance d'apprentissage */
 #p-seance .qcard{max-width:1160px;margin-inline:auto}
 #p-seance .se-rp{max-width:1160px;margin:18px auto 0}
@@ -1266,8 +1279,8 @@ html.hgg-exo{--exo-w:1220px}
   const SE_DUR = [15, 30, 45, 60, 90, 120, 150, 180];
   const durTxt = (d) => d < 60 ? `${d} min` : `${Math.floor(d / 60)} h${d % 60 ? ' ' + (d % 60) : ''}`;
   const BLOC = {
-    15: { flash: 8, vf: 6, qcm: 6, og: 2, chrono: 1, rap: 0 },
-    30: { flash: 12, vf: 8, qcm: 10, og: 3, chrono: 1, rap: 0 },
+    15: { flash: 8, vf: 4, qcm: 5, quiz: 4, og: 2, chrono: 1, placer: 2, rap: 0 },
+    30: { flash: 12, vf: 6, qcm: 8, quiz: 6, og: 3, chrono: 1, placer: 3, rap: 0 },
   };
   const RAP_S = 180, PAUSE_S = 300;
   const STEP = {
@@ -1277,6 +1290,8 @@ html.hgg-exo{--exo-w:1220px}
     vf: { t: 'Vrai ou faux', e: '⚖️', c: '#6B4E9B', x: 'Une affirmation : vraie ou fausse ? Va vite, mais méfie-toi des détails.' },
     qcm: { t: 'QCM', e: '🔘', c: '#8B4A1C', x: 'Une seule bonne réponse parmi quatre. Attention : les propositions se ressemblent.' },
     og: { t: 'Ordre de grandeur', e: '📏', c: '#0E6E6A', x: 'Fais glisser la règle jusqu\'à ton estimation du chiffre clé.' },
+    quiz: { t: 'Quiz', e: '❓', c: '#9C2A4A', x: 'De vraies questions sur le cours, une seule bonne réponse. Après ta réponse, chaque piège est expliqué.' },
+    placer: { t: 'Placer sur la frise', e: '📍', c: '#3D5A80', x: 'Fais glisser le curseur jusqu\'à l\'année de l\'événement, puis valide. Pile : +10 pts, à 1 an près : +8, et ainsi de suite.' },
     chrono: { t: 'Chronologie', e: '🗓️', c: '#2E6B3A', x: 'Touche les événements du plus ancien au plus récent.' },
     plan: { t: 'Plan de dissertation', e: '🏛️', c: '#5A3A12', x: 'Touche les grandes parties dans l\'ordre du plan du cours.' },
     rap: { t: 'Rappel libre', e: '✍️', c: '#1F3A5F', x: 'Écris tout ce que tu sais sur le sujet avant la fin du chrono : dates, acteurs, lieux, chiffres, notions.' },
@@ -1285,7 +1300,7 @@ html.hgg-exo{--exo-w:1220px}
     pause: { t: 'Pause', e: '☕', c: '#7B8794', x: 'Lève-toi, bois de l\'eau, regarde au loin. Le cerveau consolide pendant les pauses.' },
   };
   // points : ce qu'on gagne quand c'est juste (les séries de bonnes réponses multiplient les points)
-  const PTS = { flash: 5, err: 5, rat: 5, vf: 5, qcm: 10, chronoItem: 5, planPart: 8, rapEl: 4, ctrl: 20, qc: 2, bloc: 25, seance: 50, parfait: 30 };
+  const PTS = { flash: 5, err: 5, rat: 5, vf: 5, qcm: 10, quiz: 10, placer: 10, chronoItem: 5, planPart: 8, rapEl: 4, ctrl: 20, qc: 2, bloc: 25, seance: 50, parfait: 30 };
   // grades : petit médaillon dessiné à la main pour chacun
   // grades communs au site (nav.js) : points de tout le travail + maîtrise du programme des deux ans
   const GRADES = HGG_RANK.GRADES;
@@ -1294,6 +1309,14 @@ html.hgg-exo{--exo-w:1220px}
   const fmtP = (n) => Math.round(n).toLocaleString('fr-FR');
   const plural = (n, w) => `${n} ${w}${n > 1 ? 's' : ''}`;
   const mmss = (s) => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
+  // sujet d'une question de quiz : le titre de l'article, sans ses parenthèses s'il trahit la réponse, sinon le chapitre
+  const surOf = (x) => {
+    const yrs = (t) => String(t).match(/\b1[5-9]\d\d\b|\b20\d\d\b/g) || [], all = [x.r, ...x.p.map((p) => p[0])];
+    const bad = (t) => all.some((a) => norm(t).includes(norm(a)) || yrs(t).some((y) => String(a).includes(y)));
+    const F = DATA.fiches.find((f) => f.file === x.f);
+    for (const t of [x.at, x.at.replace(/\s*\([^)]*\)\s*/g, ' ').trim(), F ? F.t : '']) if (t && !bad(t)) return t;
+    return F ? F.t : '';
+  };
   const kwOf = (s) => [...new Set(Object.values(s.k || {}).flat())].filter((w) => w && w.length > 2);
   const cardItem = (c) => ({ id: 'c:' + c.id, q: c.q, r: c.r, u: `cours/${c.f}#${c.a}`, ty: c.type, f: c.f });
   const yearOf = (c) => { const y = [...new Set((c.r.match(/\b(1[0-9]\d\d|20\d\d)\b/g) || []))]; return y.length === 1 ? +y[0] : null; };
@@ -1320,6 +1343,8 @@ html.hgg-exo{--exo-w:1220px}
     const inCh = (f) => !chs.length || chs.includes(f), steps = [], B = blocsOf(dur), nb = B.length;
     const cards = pioche(DATA.cards.filter((c) => inCh(c.f)), true);
     const chif = pioche(DATA.chiffres.filter((c) => inCh(c.f)), nb > 2);
+    const qz = pioche((DATA.quiz || []).filter((x) => inCh(x.f)), nb > 2);
+    const frPool = (DATA.frise || []).filter((x) => inCh(x.f)), frs = pioche(frPool.length >= 4 ? frPool : DATA.frise || [], true);
     const sujets = pioche(DATA.sujets.filter((s) => inCh(s.f) && kwOf(s).length >= 4), false);
     let dates = DATA.cards.filter((c) => c.type === 'dates' && yearOf(c));
     if (dates.filter((c) => inCh(c.f)).length >= 4) dates = dates.filter((c) => inCh(c.f));
@@ -1334,9 +1359,11 @@ html.hgg-exo{--exo-w:1220px}
       const mid = [];
       mid.push(['vf', cards(N.vf).map((c) => { const t = Math.random() < 0.5, ds = t ? [] : distractors(c, Math.random); return { c, prop: t || !ds.length ? c.r : ds[0], t: t || !ds.length }; }), plural(N.vf, 'affirmation')]);
       mid.push(['qcm', cards(N.qcm).map((c) => ({ c, opts: shuf([c.r, ...distractors(c, Math.random)]) })), plural(N.qcm, 'question')]);
+      const qq = qz(N.quiz); mid.push(['quiz', qq.map((x) => ({ x, opts: shuf([x.r, ...x.p.map((p) => p[0])]) })), plural(qq.length, 'question')]);
       const og = chif(N.og); mid.push(['og', og.map((x) => ({ ...x })), plural(og.length, 'chiffre') + ' à estimer']);
       const ch4 = []; for (let k = 0; k < N.chrono; k++) { const ev = []; for (let t = 0; t < 12 && ev.length < 4; t++) { const c = dts(1)[0]; if (c && !ev.some((e) => yearOf(e) === yearOf(c))) ev.push(c); } if (ev.length === 4) ch4.push({ ev, order: shuf([0, 1, 2, 3]) }); }
       mid.push(['chrono', ch4, plural(ch4.length * 4, 'événement') + ' à classer']);
+      const pl = frs(N.placer); mid.push(['placer', pl.map((x) => ({ ...x })), plural(pl.length, 'date') + ' à placer']);
       if (b % 2) mid.splice(0, 2, mid[1], mid[0]);   // d'un bloc à l'autre, l'ordre change un peu
       mid.forEach(([k, it, l]) => add(k, it, l));
       const rp = sujets(N.rap); add('rap', rp.map((x) => ({ ...x })), plural(rp.length, 'sujet') + ' · 3 min');
@@ -1359,7 +1386,7 @@ html.hgg-exo{--exo-w:1220px}
     return `<div class="se-rank" style="--g:${g.c}">${medal(k, 58)}<div class="se-rk"><span class="se-gl">Grade ${k + 1}/${GRADES.length}</span><b>${g.t}</b>` +
       `<div class="se-bar"><i style="width:${pc}%"></i></div><small>${fmtP(xp)} pts${nx ? ` · pour devenir <b>${nx.t}</b> : ${[xp < nx.xp ? `encore ${fmtP(nx.xp - xp)} pts` : '', sh < nx.m ? `${Math.round(nx.m * 100)} % du programme des 2 ans maîtrisé` : ''].filter(Boolean).join(' et ')}` : ' · grade maximal, chapeau !'}</small></div></div>` +
       `<details class="se-ladder"><summary>Voir tous les grades</summary><ol>${GRADES.map((G, i) => `<li class="${i <= k ? 'got' : ''}${i === k ? ' here' : ''}">${medal(i, 34, i > k)}<span><b>${G.t}</b><small>${i ? fmtP(G.xp) + ' pts' + (G.m ? ` · ${Math.round(G.m * 100)} % du programme maîtrisé` : '') : 'Départ'}</small></span></li>`).join('')}</ol>` +
-      `<p class="se-how" data-bulb="Comment gagner des points">Comment gagner des points : flashcard sue ou vrai/faux juste +5 · QCM +10 · chiffre bien estimé jusqu'à +10 · événement bien classé +5 · question de cours : 2 pts par point de ta note sur 20 (jusqu'à +40). Bloc terminé +25, séance terminée +50, contrôle parfait +30. 🔥 Une série de bonnes réponses multiplie les points (×1,5 dès 3 d'affilée, ×2 dès 8).</p></details>`;
+      `<p class="se-how" data-bulb="Comment gagner des points">Comment gagner des points : flashcard sue ou vrai/faux juste +5 · QCM ou question de quiz +10 · chiffre bien estimé jusqu'à +10 · date placée sur la frise jusqu'à +10 · événement bien classé +5 · question de cours : 2 pts par point de ta note sur 20 (jusqu'à +40). Bloc terminé +25, séance terminée +50, contrôle parfait +30. 🔥 Une série de bonnes réponses multiplie les points (×1,5 dès 3 d'affilée, ×2 dès 8).</p></details>`;
   }
 
   function seLaunch() {
@@ -1396,7 +1423,7 @@ html.hgg-exo{--exo-w:1220px}
       steps.forEach((s) => { if (s.k === 'rat' || s.k === 'pause') return; const k = s.k === 'fin' ? 'ctrl' : s.k; tot[k] = (tot[k] || 0) + (s.n || (s.k === 'chrono' ? s.items.length * 4 : s.items.length)); });
       const nCtrl = steps.filter((s) => s.k === 'ctrl' || s.k === 'fin').length, fin = steps[steps.length - 1];
       org.innerHTML = nb === 1 ? `Un bloc de ${dur} min, terminé par <b>${plural(fin.n, 'question')} de cours</b> notée${fin.n > 1 ? 's' : ''} sur 20.` : `<b>${nb} blocs</b>, chacun terminé par un contrôle de questions de cours notées sur 20${fin.n > 2 ? `, et un contrôle final de ${fin.n} questions` : ''} : <b>${nCtrl} contrôles</b> au total.${dur >= 60 ? ' Pause de 5 min entre les blocs.' : ''} Dès le bloc 2, un rattrapage reprend tes ratés.`;
-      const U = { err: ['carte à revoir', 'cartes à revoir'], flash: ['carte', 'cartes'], vf: ['affirmation', 'affirmations'], qcm: ['question', 'questions'], og: ['chiffre', 'chiffres'], chrono: ['événement à classer', 'événements à classer'], plan: ['plan', 'plans'], rap: ['sujet · 3 min', 'sujets · 3 min'], ctrl: ['question de cours', 'questions de cours'] };
+      const U = { err: ['carte à revoir', 'cartes à revoir'], flash: ['carte', 'cartes'], vf: ['affirmation', 'affirmations'], qcm: ['question', 'questions'], og: ['chiffre', 'chiffres'], quiz: ['question', 'questions'], placer: ['date à placer', 'dates à placer'], chrono: ['événement à classer', 'événements à classer'], plan: ['plan', 'plans'], rap: ['sujet · 3 min', 'sujets · 3 min'], ctrl: ['question de cours', 'questions de cours'] };
       prog.innerHTML = Object.keys(STEP).filter((k) => tot[k]).map((k) => `<li style="--c:${STEP[k].c}"><span class="se-e" aria-hidden="true">${STEP[k].e}</span><b>${k === 'ctrl' ? 'Contrôles' : STEP[k].t}</b><small>${tot[k]} ${U[k][tot[k] > 1 ? 1 : 0]}</small></li>`).join('');
     };
     seEl.querySelector('.se-durs').addEventListener('click', (e) => {
@@ -1530,6 +1557,26 @@ html.hgg-exo{--exo-w:1220px}
     if (s.k === 'qcm') {
       const c = it.c, g = DATA.groups[c.type];
       seEl.innerHTML = top() + `<div class="qcard se-card"><span class="ty" style="background:${g.c}">${g.t}</span><p class="q">${esc(c.q)}</p><div class="opts">${it.opts.map((o, k) => `<button class="opt${it.done && o === c.r ? ' ok' : ''}${it.done && k === it.pick && o !== c.r ? ' ko' : ''}" type="button" data-o="${k}"${it.done ? ' disabled' : ''}>${esc(o)}</button>`).join('')}</div>${it.done ? `<p class="se-r ${it.ok ? 'okc' : 'koc'}"><b>${it.ok ? '✓ Bien vu' : '✗ Raté'}</b>${it.ok ? '' : ` · la bonne réponse : ${esc(c.r)}`}</p>${nextBtn()}` : ''}</div>`;
+      return;
+    }
+    if (s.k === 'quiz') {
+      const x = it.x, why = (o) => (x.p.find((p) => p[0] === o) || [])[1] || '';
+      seEl.innerHTML = top() + `<div class="qcard se-card"><span class="ty" style="background:${STEP.quiz.c}">Quiz</span><span class="se-sur"><small>Sur</small>${esc(surOf(x))}</span><p class="q">${esc(x.q)}</p><div class="opts">${it.opts.map((o, k) => `<button class="opt${it.done && o === x.r ? ' ok' : ''}${it.done && k === it.pick && o !== x.r ? ' ko' : ''}" type="button" data-o="${k}"${it.done ? ' disabled' : ''}>${esc(o)}${it.done ? (o === x.r ? '<small class="why">✓ Bonne réponse</small>' : why(o) ? `<small class="why">✗ ${esc(why(o))}</small>` : '') : ''}</button>`).join('')}</div>` +
+        (it.done ? `<p class="se-r ${it.ok ? 'okc' : 'koc'}"><b>${it.ok ? '✓ Bien vu' : '✗ Raté'}</b>${it.ok ? '' : ` · la bonne réponse : ${esc(x.r)}`} · <a href="cours/${x.f}#${x.a}">relire l'article</a></p>${nextBtn()}` : '') + '</div>';
+      return;
+    }
+    if (s.k === 'placer') {
+      if (it.lo == null) { const span = 24 + Math.floor(Math.random() * 30), u = 0.15 + Math.random() * 0.7, top_ = new Date().getFullYear(); it.lo = Math.round(it.y - span * u); it.hi = it.lo + span; if (it.hi > top_) { it.hi = top_; it.lo = it.hi - span; } }
+      const pos = (v) => `calc(8px + (100% - 16px) * ${((v - it.lo) / (it.hi - it.lo)).toFixed(4)})`, mid0 = Math.round((it.lo + it.hi) / 2), ticks = [];
+      for (let t = Math.ceil(it.lo / 10) * 10; t <= it.hi; t += 10) ticks.push(t);
+      const when = `${it.d ? (it.d === 1 ? '1er' : it.d) + ' ' : ''}${it.m ? MONTHS[it.m - 1].replace('fevrier', 'février').replace('aout', 'août').replace('decembre', 'décembre') + ' ' : ''}${it.y}`;
+      const dy = it.done ? Math.abs(it.g - it.y) : 0;
+      seEl.innerHTML = top() + `<div class="qcard se-card se-pl"><span class="ty" style="background:${STEP.placer.c}">Placer sur la frise</span><p class="q">${esc(it.t)}</p>` +
+        `<div class="og-val" id="se-plv">${it.done ? it.g : mid0}</div><div class="pl-axis"><input type="range" id="se-plr" min="${it.lo}" max="${it.hi}" step="1" value="${it.done ? it.g : mid0}" aria-label="Année de l'événement"${it.done ? ' disabled' : ''}>` +
+        (it.done ? `<i class="pl-true" style="left:${pos(it.y)}"><b>${it.y}</b></i>` : '') + `<div class="pl-ticks">${ticks.map((t) => `<span style="left:${pos(t)}">${t}</span>`).join('')}</div></div>` +
+        (it.done ? `<div class="res"><b>${!dy ? '🎯 Pile !' : dy === 1 ? 'À un an près' : dy <= 3 ? 'Proche' : dy <= 4 ? 'Pas loin' : 'Trop loin'}</b>${it.p ? ` <span class="se-gain">+${it.p} pts</span>` : ''}<br>C'était ${it.d ? 'le' : 'en'} <b>${esc(when)}</b>${dy ? ` · toi : ${it.g} (${plural(dy, 'an')} trop ${it.g < it.y ? 'tôt' : 'tard'})` : ''}</div>` : '') +
+        `<p style="margin-top:12px"><button class="btn primary" type="button" data-se="pl">${it.done ? 'Suivant →' : 'Valider'}</button></p></div>`;
+      if (!it.done) { const r = document.getElementById('se-plr'), v = document.getElementById('se-plv'); r.addEventListener('input', () => { v.textContent = r.value; }); }
       return;
     }
     if (s.k === 'og') {
@@ -1769,6 +1816,16 @@ html.hgg-exo{--exo-w:1220px}
       document.getElementById('se-ogr').disabled = true; b.textContent = 'Suivant →';
       return;
     }
+    if (a === 'pl') {
+      if (it.done) return next();
+      const g = +document.getElementById('se-plr').value, dy = Math.abs(g - it.y), p = Math.max(0, 10 - 2 * dy);
+      it.done = true; it.g = g;
+      tally('placer', dy <= 1 ? 1 : dy <= 3 ? 0.5 : 0);
+      it.p = award(p, dy <= 1 ? true : p ? undefined : false);
+      if (dy > 3) miss({ id: 'pl:' + it.t, noQ: 1, q: `En quelle année ? ${it.t}`, r: String(it.y), u: `cours/${it.f}`, f: it.f, pick: String(g), ex: { k: 'year', d: g - it.y, y: g } });
+      try { if (navigator.vibrate) navigator.vibrate(dy <= 1 ? 10 : [8, 40, 8]); } catch (err) {}
+      return seDraw();
+    }
     if (a === 'rap') return rapCheck();
     if (a === 'fin') return finCheck();
     if (a === 'override') {
@@ -1794,6 +1851,16 @@ html.hgg-exo{--exo-w:1220px}
       tally('qcm', ok ? 1 : 0); SE.asked.add('c:' + c.id); award(ok ? PTS.qcm : 0, ok);
       try { if (navigator.vibrate) navigator.vibrate(ok ? 10 : [8, 40, 8]); } catch (err) {}
       readThen(s, it, readMs(`${c.q} ${ok ? c.r : it.opts[k] + ' ' + c.r}`, ok)); seDraw();
+      return;
+    }
+    if (o && s.k === 'quiz' && !it.done) {
+      const x = it.x, k = +o.dataset.o, ok = it.opts[k] === x.r, u = `cours/${x.f}#${x.a}`, why = (x.p.find((p) => p[0] === it.opts[k]) || [])[1] || '';
+      it.done = true; it.pick = k; it.ok = ok;
+      if (!ok) { miss({ id: 'qs:' + x.id, q: x.q, r: x.r, u, f: x.f, a: x.a, pick: it.opts[k], ex: { k: 'pw', t: why } }); if (window.HGG_ERR) HGG_ERR.add({ id: 'qs:' + x.id, q: x.q, r: x.r, src: 'Séance', u }); }
+      else if (window.HGG_ERR) HGG_ERR.ok('qs:' + x.id);
+      tally('quiz', ok ? 1 : 0); award(ok ? PTS.quiz : 0, ok);
+      try { if (navigator.vibrate) navigator.vibrate(ok ? 10 : [8, 40, 8]); } catch (err) {}
+      readThen(s, it, readMs(`${x.q} ${ok ? x.r : it.opts[k] + ' ' + why + ' ' + x.r}`, ok)); seDraw();
       return;
     }
     const cc = e.target.closest('[data-c]');
@@ -1825,7 +1892,7 @@ html.hgg-exo{--exo-w:1220px}
     const s = step();
     if (e.key === ' ' && SE.ph === 'item' && (s.k === 'flash' || s.k === 'err' || s.k === 'rat') && !s.items[SE.j].shown) { e.preventDefault(); s.items[SE.j].shown = true; seDraw(); }
     if (SE.ph === 'item' && s.k === 'vf' && !s.items[SE.j].done && /^[vf]$/i.test(e.key)) { const b = seEl.querySelector(`[data-v="${/v/i.test(e.key) ? 1 : 0}"]`); if (b) b.click(); }
-    if (e.key === 'Enter' && SE.ph === 'item' && (s.k === 'vf' || s.k === 'qcm') && s.items[SE.j].done && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('button,a'))) { e.preventDefault(); next(); }
+    if (e.key === 'Enter' && SE.ph === 'item' && (s.k === 'vf' || s.k === 'qcm' || s.k === 'quiz') && s.items[SE.j].done && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('button,a'))) { e.preventDefault(); next(); }
   });
   function stars(sc, n) { const r = sc / n, k = r >= 1 ? 3 : r >= 0.7 ? 2 : r >= 0.4 ? 1 : 0; return `<span class="se-stars" aria-label="${k} étoile${k > 1 ? 's' : ''} sur 3">${'★'.repeat(k)}<i>${'★'.repeat(3 - k)}</i></span>`; }
   function seEnd() {
@@ -1835,7 +1902,7 @@ html.hgg-exo{--exo-w:1220px}
     const g0 = gradeIx(SE.x0), g1 = gradeIx(X.xp);
     const ctrls = SE.ctrls.filter(Boolean), qs = SE.steps.filter((s) => s.k === 'ctrl' || s.k === 'fin').flatMap((s) => s.items);
     const right = qs.reduce((a, x) => a + (x.v || 0), 0);
-    const kinds = ['err', 'rat', 'flash', 'vf', 'qcm', 'og', 'chrono', 'plan', 'rap'].filter((k) => SE.res[k]);   // (questions de cours : dans « Contrôles »)
+    const kinds = ['err', 'rat', 'flash', 'vf', 'qcm', 'quiz', 'og', 'chrono', 'placer', 'plan', 'rap'].filter((k) => SE.res[k]);   // (questions de cours : dans « Contrôles »)
     const rows = kinds.map((k) => { const r = SE.res[k]; const v = k === 'rap' || k === 'plan' || k === 'chrono' ? `${Math.round(r.ok / Math.max(1, r.n) * 100)} %` : `${String(Math.round(r.ok * 2) / 2).replace('.', ',')}/${r.n}`; return `<li style="--c:${STEP[k].c}"><span class="se-e" aria-hidden="true">${STEP[k].e}</span><b>${STEP[k].t}</b><span>${v}</span></li>`; }).join('');
     const H = load('hgg-seances', []); H.push({ at: Date.now(), d: SE.d, ch: SE.ch, min, pts: SE.pts, fin: right, nq: qs.length }); save('hgg-seances', H.slice(-60));
     const all = load('hgg-plan-done', {}), td = `${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, '0')}-${String(new Date().getDate()).padStart(2, '0')}`;

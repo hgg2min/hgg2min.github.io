@@ -712,6 +712,22 @@ fs.writeFileSync(path.join(OUT, 'exercices.html'), tpl('exercices.html', {
         }).filter(Boolean) })),
       }));
     })(),
+    // dates à placer sur une frise (placer.json : frise + banques de dates par thème) : étape « Placer » de la séance
+    frise: (() => {
+      let P = { frise: [], themes: [] };
+      try { P = JSON.parse(fs.readFileSync(path.join(ROOT, 'placer.json'), 'utf8')); } catch { return []; }
+      const fOf = (c) => (ordered.find((f) => f.file.startsWith(c)) || {}).file, out = [], seen = new Set();
+      const add = (c, t, y, m, d) => { const f = fOf(c), k = t.toLowerCase(); if (!f || !y || seen.has(k)) return; seen.add(k); out.push({ f, t, y, m: m || 0, d: d || 0 }); };
+      P.frise.forEach((x) => add(x.c, x.t, x.y, x.m, x.d));
+      (P.themes || []).forEach((th) => th.ev.forEach(([y, m, d, t]) => add(th.c, t, y, m, d)));
+      return out;
+    })(),
+    // questions à choix multiples rédigées (quiz-questions.json) : étape « Quiz » de la séance
+    quiz: (() => {
+      let Q = {};
+      try { Q = JSON.parse(fs.readFileSync(path.join(ROOT, 'quiz-questions.json'), 'utf8')); } catch { return []; }
+      return ordered.flatMap((f) => (Q[f.file] || []).filter((x) => f.entries[x.a]).map((x, i) => ({ id: `${f.file}#${x.a}#${i}`, f: f.file, a: x.a, at: f.entries[x.a].titre, q: x.q, r: x.r, p: x.p })));
+    })(),
     // chiffres clés : exercice « ordre de grandeur »
     chiffres: ordered.flatMap((f) => [...f.html.matchAll(/<div id="(chf-[^"]+)">([\s\S]*?)<\/div>\s*\n/g)].map((m) => {
       const t = text(m[2]), i = t.indexOf(' — '), link = m[2].match(/href="#([^"]+)"/);
