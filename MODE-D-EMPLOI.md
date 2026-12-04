@@ -113,10 +113,17 @@ Page **Quiz** (Outils de révision → Chaque jour) :
 - Il n'y a plus de textes à trous (« complète la phrase »), ni de questions « de quel article vient cette idée ? », ni deux questions sur la même chose.
 - Les propositions sont alignées les unes sous les autres.
 - Les questions d'un quiz sont toujours les mêmes : on peut le refaire pour battre son record.
-- Après chaque réponse, la bonne réponse et la puce du cours s'affichent, avec un lien vers l'article.
-- Clavier : touches 1 à 4 pour répondre, Entrée pour passer à la suite.
+- Inspiré des quiz de NotebookLM :
+  - **💡 Indice** (bouton sous les propositions, ou touche I) : il situe la question dans le cours (chapitre › partie › sous-partie) et donne des repères (dates, lieux, acteurs), sans jamais montrer la réponse ni un mot d'une proposition. Une bonne réponse avec indice rapporte deux fois moins de points ;
+  - **une explication sous chaque proposition** après ta réponse : ✓ pour la bonne ; pour les mauvaises, ce qu'elles sont vraiment (« C'est la définition d'une thalassocratie · même chapitre », « 3 ans trop tard · 1922, c'est plutôt « Traité de Rapallo » », « Trop élevé », « Citation déformée »…) ;
+  - **la remise en contexte** juste en dessous : où on est dans le cours, le moment (« Nous sommes en février 1945 » ou « Le cadre : le monde en 1945 »), les repères en couleur, ce que dit le cours (la phrase utile surlignée) et un lien pour relire l'article.
+- Les pièges chiffrés gardent l'année de référence (« … de sa superficie de 1937 ») et changent les fractions en d'autres fractions simples.
+- Clavier : touches 1 à 4 pour répondre, I pour l'indice, Entrée pour passer à la suite.
 - Un quiz interrompu se reprend depuis le bandeau noir en haut de la page.
-- À la fin : ta note sur 20, ton record, puis la **reprise** de tes erreurs (voir plus bas). Les erreurs rejoignent aussi « Mes erreurs ».
+- À la fin : ta note sur 20, ton record, le nombre d'indices, puis :
+  - **↻ Refaire mes erreurs** : un mini-quiz avec seulement les questions ratées, propositions remélangées (ne compte pas pour le record). On peut recommencer tant qu'il en reste ;
+  - **Réviser en flashcards** : ouvre directement le carnet « Mes erreurs » (les erreurs du quiz y sont rangées) ;
+  - la **reprise** de tes erreurs, remises en contexte (voir plus bas).
 - Les points (combo ×1,5 dès 3 bonnes réponses d'affilée, ×2 dès 8) s'ajoutent à ceux des séances et font monter en grade.
 - Le quiz est validé (✓) à partir de 80 % de bonnes réponses.
 - Les quiz se mettent à jour tout seuls quand une fiche change. Les anciens records sur 50 ne comptent plus depuis que les quiz sont plus courts.
@@ -136,13 +143,15 @@ Les définitions sont dans le fichier **`quiz-definitions.json`** (à la racine 
 Les mauvaises réponses proposées sont les définitions des autres notions de la même famille. Plus une famille est fournie, plus les pièges sont proches. Pour modifier le fichier : ouvre-le sur GitHub, clique sur le crayon, change la ligne, puis « Commit changes ». Le site se met à jour en quelques minutes.
 
 ## Reprise d'évaluation (après un quiz ou des flashcards)
-À la fin d'un quiz, sous la note, le site rédige un **petit cours sur tes erreurs** : « Reprise : comprendre tes N erreurs ».
-- Les erreurs sont rangées comme dans le cours : chapitre (pastille numérotée), puis grande partie (bandeau de la couleur de la partie), puis notion.
-- **Erreurs liées** : quand plusieurs erreurs portent sur la même partie ou la même famille de notions, un encadré « Ces erreurs sont liées… » explique le lien, avec une petite chronologie des dates concernées. Un tableau « Même famille » compare les notions voisines.
-- **Confusions** : si tu as choisi la définition d'une autre notion proche, les deux sont montrées côte à côte (✓ la bonne, ✗ celle que tu as choisie) avec « Ne confonds pas les deux ». Si ta réponse n'avait rien à voir, la reprise le dit simplement.
-- **Erreurs isolées** : elles sont reprises « à part », avec leur contexte (chapitre, partie, article).
-- Pour chaque notion : la question, ta réponse et la bonne, puis « À retenir » (les puces du cours les plus utiles) et un lien « Relire dans la fiche → ».
-- Le texte reprend le **code couleur des fiches** : dates en rouge, personnes en vert, lieux en rose, chiffres en or, notions surlignées. Une légende est en bas, avec « À retenir en une ligne ».
+À la fin d'un quiz, sous la note : « Reprise : tes N erreurs remises en contexte ». Elle ne s'occupe pas des liens entre articles : elle **remet chaque erreur dans son contexte**, et l'article n'apparaît qu'en lien (« Relire l'article → »).
+- **Dans le temps** : si au moins trois erreurs sont datées, une petite frise les range dans l'ordre chronologique.
+- Les erreurs sont rangées par chapitre, dans l'ordre du cours. Chaque erreur a sa fiche, bordée de la couleur de sa partie :
+  - **où on est** : partie › sous-partie (« II La paix inachevée › A. Les négociations ») et le titre de la notion ;
+  - la question, ta réponse barrée et la bonne réponse ;
+  - **Remise en contexte** : les repères (Dates, Où, Acteurs) puis un petit texte : le moment (« Nous sommes en février 1945 », « Le cadre : la Guerre froide (1945–1953) », ou « Repère : Friedrich Ratzel (1844-1904) » pour un auteur), puis ce que dit le cours rédigé en phrases, la plus utile surlignée ;
+  - **D'où vient ton erreur** : ta réponse est elle-même replacée dans son contexte. Si c'est la définition d'une autre notion, la reprise dit laquelle, où elle se trouve dans le cours et quand, avec une phrase pour la situer ; si les deux notions sont voisines, elles sont montrées côte à côte (✓ / ✗). Une mauvaise date : « 3 ans trop tard », et ce qui se passe plutôt cette année-là. Un mauvais jour : « la bonne année, mais 2 jours trop tôt ». Un chiffre : trop élevé ou trop bas. Une citation : déformée, ou autre auteur de la même époque. Un vrai ou faux : ce que dit vraiment le cours.
+- Le texte reprend le **code couleur des fiches** : dates en rouge, acteurs en vert, lieux en rose, chiffres en or, notions surlignées. Une légende et « À retenir en une ligne » terminent la reprise.
+- Les dates viennent du titre des articles (la parenthèse datée), sinon de la sous-partie ou du chapitre : pour améliorer la remise en contexte d'une notion, il suffit de dater son titre dans la fiche.
 - En **flashcards** : pendant une séance, le bouton **« Faire le point · N »** (en haut) apparaît dès que tu as mis des cartes en « À revoir ». Il ouvre la reprise de ces cartes, puis « ← Reprendre la séance » te ramène où tu en étais. La reprise s'affiche aussi d'elle-même à la fin de la séance.
 
 ## Khôlles & annales

@@ -78,6 +78,19 @@ html.hgg-exo{--exo-w:960px}
 .end .score{font:700 clamp(46px,8vw,72px)/1 "Source Serif 4",Georgia,serif;margin:8px 0 2px}
 .end .sub{color:var(--sub);margin:0 0 16px}
 .end .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.opt > span{min-width:0}
+.opt .why{display:block;margin-top:4px;font:500 13px/1.4 Inter,system-ui,sans-serif;color:var(--sub)}
+.opt.ok .why{color:light-dark(#1E7A4C,#5CC58F);font-weight:700}
+.opt.ko .why{color:light-dark(#C62828,#F0857A)}
+.hrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.hintb{display:inline-flex;align-items:center;gap:8px;font:600 14px Inter,system-ui,sans-serif;padding:8px 14px;border-radius:999px;border:1.5px dashed color-mix(in srgb,#C27C0E 60%,var(--line));background:transparent;color:var(--ink);cursor:pointer}
+.hintb:disabled{opacity:.55;cursor:default}
+.hintb kbd{display:grid;place-items:center;width:20px;height:20px;border-radius:5px;background:var(--empty,#eee);font:700 11px Inter,system-ui,sans-serif;color:var(--sub)}
+.hrow .hn{font-size:12.5px;color:var(--sub)}
+.hbox{margin-top:10px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,#F2C94C 13%,var(--card));border:1px solid color-mix(in srgb,#F2C94C 50%,transparent);font-size:14.5px}
+.hbox > b{display:block;margin-bottom:6px}
+.fbc{margin-top:12px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg2)}
+.fbc > h4{margin:0 0 6px;font:800 12px/1.3 Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
 .errs{text-align:left;margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
 .errs h3{font-size:17px;margin:0 0 8px}
 .errs li{margin:0 0 10px;font-size:14.5px;line-height:1.45}
@@ -94,7 +107,7 @@ html.hgg-exo{--exo-w:960px}
 
 <div class="lhead"><div class="wrap">
   <h1>Quiz</h1>
-  <p>Des quiz courts, une question par notion : surtout des « Qu'est-ce que… ? », des dates, des chiffres et des citations à connaître. Un grand quiz sur tout le programme (30 questions), un quiz par chapitre (20), un quiz par grande partie (15), chacun en trois niveaux : les pièges sont de plus en plus proches. À la fin, une reprise rédigée t'explique tes erreurs.</p>
+  <p>Des quiz courts, une question par notion : surtout des « Qu'est-ce que… ? », des dates, des chiffres et des citations à connaître. Un grand quiz sur tout le programme (30 questions), un quiz par chapitre (20), un quiz par grande partie (15), chacun en trois niveaux : les pièges sont de plus en plus proches. Comme dans NotebookLM : un indice si tu bloques, une explication sous chaque proposition, la remise en contexte après chaque réponse, puis une reprise de tes erreurs et « Refaire mes erreurs ».</p>
 </div></div>
 
 <main class="wrap">
@@ -143,6 +156,8 @@ html.hgg-exo{--exo-w:960px}
   // le sujet sans ses parenthèses (« Procès de Nuremberg (1945-1946) » → « Procès de Nuremberg »)
   const cleanT = (t) => t.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
   const plain = (li) => li.replace(MARK, '$2');
+  // citations : on ne montre que la citation (sans le commentaire entre parenthèses qui la trahirait)
+  const clipC = (s) => String(s).replace(/(»)\s*(?:\(|[–-]).*$/, '$1').trim();
   const rich = (li) => esc(li).replace(/⟦(\w)\|([^⟧]*)⟧/g, '<span class="k">$2</span>');
 
   // ---------- banque de valeurs (pour les pièges) ----------
@@ -166,10 +181,14 @@ html.hgg-exo{--exo-w:960px}
   function tweak(v, L, r) {
     let changed = false;
     const sh = SHIFT[L][Math.floor(r() * SHIFT[L].length)] * (r() < 0.5 ? -1 : 1), fc = FAC[L][Math.floor(r() * FAC[L].length)];
-    const out = v.replace(/\d+(?:[   ]\d{3})*(?:,\d+)?/g, (m, i, s) => {
+    // un chiffre daté (« 100 000 km² … de 1937 ») garde son année de référence ; une fraction devient une autre fraction simple
+    const lead = (v.match(/\d+(?:[   ]\d{3})*(?:,\d+)?/) || [''])[0], keepYears = !(/^\d{4}$/.test(lead) && +lead >= 1000 && +lead <= 2100);
+    const FR = ['1/2', '1/3', '1/4', '1/5', '1/10', '2/3', '3/4'];
+    const out = v.replace(/(\d+)\s*\/\s*(\d+)|\d+(?:[   ]\d{3})*(?:,\d+)?/g, (m, a, b2, i, s) => {
+      if (a) { const o = FR.filter((x) => x !== `${a}/${b2}`); changed = true; return o[Math.floor(r() * o.length)]; }
       const after = s.slice(i + m.length);
       const n = parseFloat(m.replace(/[   ]/g, '').replace(',', '.'));
-      if (/^\d{4}$/.test(m) && n >= 1000 && n <= 2100) { changed = true; return String(n + sh > NOW && n <= NOW ? n - Math.abs(sh) : n + sh); }
+      if (/^\d{4}$/.test(m) && n >= 1000 && n <= 2100) { if (keepYears) return m; changed = true; return String(n + sh > NOW && n <= NOW ? n - Math.abs(sh) : n + sh); }
       if (/^\s*(janv|févr|mars|avr|mai|juin|juil|août|sept|oct|nov|déc)/i.test(after) && n <= 31) return L === 3 && r() < 0.5 ? (changed = true, String(Math.max(1, Math.min(28, n + (r() < 0.5 ? -3 : 4))))) : m;
       if (/e$|^e\b/.test(after.slice(0, 1))) return m;
       const dec = (m.split(',')[1] || '').length;
@@ -178,7 +197,7 @@ html.hgg-exo{--exo-w:960px}
       if (x === m) return m;
       changed = true; return x.length > 3 && !dec ? x.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : x;
     });
-    return changed ? out : null;
+    return changed ? out.replace(/\bd['’](?=[2-79]|10)/g, 'de ') : null;   // « près d'1/4 » → « près de 3/4 »
   }
   // pièges : niveau 1 = autres chapitres, 2 = même chapitre, 3 = même partie
   // « acteurs » : une personne (Prénom Nom) ne doit pas avoir pour pièges des pays ou des organisations, et inversement
@@ -290,7 +309,8 @@ html.hgg-exo{--exo-w:960px}
   }
   // le sujet de la question : le titre (sans ses parenthèses si elles donnent la réponse), sinon le chapitre ; rien si les deux la donnent
   function topic(C, E, ...ans) {
-    const bad = (t) => ans.some((a) => a && norm(t).includes(norm(a)));
+    const yrs = (t) => String(t).match(/\b1[5-9]\d\d\b|\b20\d\d\b/g) || [];
+    const bad = (t) => ans.some((a) => a && (norm(t).includes(norm(a)) || yrs(t).some((y) => String(a).includes(y))));
     for (const t of [E.t, cleanT(E.t), C.t]) if (t && !bad(t)) return t;
     return '';
   }
@@ -303,7 +323,7 @@ html.hgg-exo{--exo-w:960px}
   }
   function finish(pick, L, r, max) {
     return pick.map((x) => {
-      const ci = x.ci, C = DATA.quiz[ci], E = C.parts[x.pi].e[x.ei], base = { a: E.a, at: E.t, f: C.f };
+      const ci = x.ci, C = DATA.quiz[ci], E = C.parts[x.pi].e[x.ei], base = { a: E.a, at: E.t, f: C.f, ci };
       const ctx = { ci, pi: x.pi, tk: x.ty === 'v' ? toks(plain(E.l[x.j]).replace([...E.l[x.j].matchAll(MARK)][x.k][2], '') + ' ' + E.t) : x.ty === 'f' ? toks(E.fl[x.j][0] + ' ' + E.t) : x.ty === 'q' ? toks(E.df[x.j][0] + ' ' + E.df[x.j][1]) : toks(plain(E.l[x.j])) };
       if (x.ty === 'v') {
         const mm = [...E.l[x.j].matchAll(MARK)][x.k], before = plain(E.l[x.j].slice(0, mm.index)), voy = (v) => /^[aeiouyàâéèêëîïôöûüœh]/i.test(v);
@@ -322,16 +342,15 @@ html.hgg-exo{--exo-w:960px}
         return { ...base, a: da, at: dt, fam, ty: 'Définition', q: esc(dq), ctx: '', ans, opts: shuf([ans, ...defWrong(ans, fam, ctx, L, r)], r), key: `${da}#q${x.j}` };
       }
       const [fq, fr0, fk, fp] = E.fl[x.j];
-      // citations : on ne montre que la citation (sans le commentaire entre parenthèses qui la trahirait)
-      const clip = (s) => fk === 'citations' ? String(s).replace(/(»)\s*(?:\(|[–-]).*$/, '$1').trim() : s;
+      const clip = (s) => (fk === 'citations' ? clipC(s) : s);
       const fr = clip(fr0);
       // pièges écrits à la main (citation légèrement modifiée, auteur plausible) ; sinon citations sans auteur visible
       ctx.fk = fk;
       let wrong = fp && fp.length ? shuf(fp.map(clip), r).slice(0, L === 1 ? 2 : 3) : fk === 'definitions' ? defWrong(fr0, '', ctx, L, r) : distract('f', fr0, ctx, L, r).map(clip);
       if (fk === 'citations' && !(fp && fp.length) && /^«/.test(fr)) wrong = wrong.filter((w) => /^«/.test(w));
       // chiffres et dates : toujours le contexte (chapitre + article) pour savoir « quand »
-      const tp = topic(C, E, fr), cx = (fk === 'chiffres' || fk === 'dates') && tp && tp !== C.t ? `${C.t} · ${tp}` : tp;
-      return { ...base, ty: fk === 'citations' ? 'Citation' : fk === 'definitions' ? 'Définition' : 'Par cœur', q: esc(fq), ctx: cx, ans: fr, opts: shuf([fr, ...wrong.filter((w) => norm(w) !== norm(fr))], r), key: `${E.a}#f${x.j}` };
+      const tp = topic(C, E, fr), cy = (C.t.match(/\b\d{4}\b/) || [])[0], cx = (fk === 'chiffres' || fk === 'dates') && tp && tp !== C.t && !(cy && fk === 'dates' && fr.includes(cy)) ? `${C.t} · ${tp}` : tp;
+      return { ...base, ty: fk === 'citations' ? 'Citation' : fk === 'definitions' ? 'Définition' : 'Par cœur', q: esc(fq), ctx: cx, ans: fr, opts: shuf([fr, ...wrong.filter((w) => norm(w) !== norm(fr))], r), fk, pg: (fp || []).map(clip), key: `${E.a}#f${x.j}` };
     }).filter((q) => q.opts.length >= 3 || (q.opts.length === 2 && q.ans !== q.opts[0] + q.opts[1])).slice(0, max);
   }
 
@@ -366,33 +385,98 @@ html.hgg-exo{--exo-w:960px}
   });
 
   // ---------- partie ----------
+  const RP = () => window.HGG_REPRISE;
+  if (RP()) { RP().style(); RP().data(); }   // le contexte du cours (notions.json) est chargé tout de suite
+  // d'où vient une proposition fausse (comme NotebookLM : chaque réponse a son explication)
+  const yr4 = (s) => { const m = String(s).match(/\b(1[5-9]\d\d|20\d\d)\b/); return m ? +m[1] : null; };
+  const num1 = (s) => { const m = String(s).replace(/[\s  ]/g, '').match(/\d+(?:,\d+)?/); return m ? parseFloat(m[0].replace(',', '.')) : null; };
+  function origin(q, o) {
+    if (o == null || o === q.ans || q.opts.length === 2) return null;
+    const d = DEFS.find((x) => x.v === o);
+    if (d) return { k: 'def', q: d.q, f: d.f, a: d.a, ci: d.ci, fam: d.fam };
+    if (q.pg && q.pg.includes(o)) return { k: /^«/.test(o) ? 'cit' : 'aut' };
+    const fl = FLR.find((x) => x.v === o || (x.k === 'citations' && clipC(x.v) === o));
+    if (fl) return { k: 'flr', q: fl.q, f: fl.f, a: fl.a, ci: fl.ci };
+    const na = num1(q.ans), no = num1(o), ya = yr4(q.ans), yo = yr4(o);
+    const MO = /(?:janv|févr|mars|avr|mai|juin|juil|août|sept|oct|nov|déc)[a-zéû]*\.?\s+\d{4}/i, day = (s) => { const m = String(s).match(/\b(\d{1,2}|1er)\s+(?:janv|févr|mars|avr|mai|juin|juil|août|sept|oct|nov|déc)/i); return m ? parseInt(m[1], 10) : null; };
+    if (ya && yo && (na === ya || MO.test(q.ans))) {
+      if (ya !== yo) return { k: 'year', d: yo - ya, y: yo };
+      const da = day(q.ans), dd = day(o);
+      if (da && dd && da !== dd) return { k: 'day', d: dd - da };
+      return { k: '' };
+    }
+    if (na != null && no != null && na !== no) return { k: 'num', up: no > na };
+    return { k: '' };
+  }
+  function whyLine(q, o) {
+    const e = origin(q, o), R = RP();
+    if (!e) return '';
+    const ch = (ci) => (ci === q.ci ? 'même chapitre' : `ch. ${DATA.quiz[ci].n}`);
+    let t = '';
+    if (e.k === 'def') t = `C'est la définition ${R ? R.de(R.notion(e.q, '')) : "d'une autre notion"} · ${ch(e.ci)}`;
+    else if (e.k === 'flr') t = `C'est la réponse à : « ${e.q} » · ${ch(e.ci)}`;
+    else if (e.k === 'cit') t = 'Citation déformée : quelques mots changent';
+    else if (e.k === 'aut') t = "Un auteur de la même époque, mais ce n'est pas lui";
+    else if (e.k === 'year') { const y = R && R.ready() && R.yearOf(e.y, q.f, q.a), n = Math.abs(e.d); t = `${n} an${n > 1 ? 's' : ''} trop ${e.d < 0 ? 'tôt' : 'tard'}${y ? ` · ${e.y}, c'est plutôt « ${y.t} »` : ''}`; }
+    else if (e.k === 'day') { const n = Math.abs(e.d); t = `Bonne année, mais ${n} jour${n > 1 ? 's' : ''} trop ${e.d < 0 ? 'tôt' : 'tard'}`; }
+    else if (e.k === 'num') t = `Trop ${e.up ? 'élevé' : 'bas'}`;
+    return t ? `<small class="why">✗ ${esc(t)}</small>` : '';
+  }
   let G = null;
   function start(ci, pi, qi, L, R) {
     const Q = build(ci, pi, qi, L);
-    G = { ci, pi, qi, L, Q, i: R ? R.i : 0, ok: R ? R.ok : 0, pts: R ? R.pts : 0, combo: 0, bad: R ? R.bad : [], pk: (R && R.pk) || {}, done: false };
+    G = { ci, pi, qi, L, Q, i: R ? R.i : 0, ok: R ? R.ok : 0, pts: R ? R.pts : 0, combo: 0, bad: R ? R.bad : [], pk: (R && R.pk) || {}, hn: 0, done: false };
     cat.hidden = true; play.hidden = false; window.scrollTo(0, 0);
     if (window.HGG_EXO) HGG_EXO.on(quit);
     ask();
   }
+  // « Refaire mes erreurs » : seulement les questions ratées, propositions mélangées autrement
+  function retry() {
+    const r = rng('retry|' + Date.now()), P = G;
+    const Q = P.bad.map((i) => ({ ...P.Q[i], opts: P.Q[i].opts.length === 2 ? P.Q[i].opts : shuf(P.Q[i].opts, r) }));
+    G = { ci: P.ci, pi: P.pi, qi: P.qi, L: P.L, Q, i: 0, ok: 0, pts: 0, combo: 0, bad: [], pk: {}, hn: 0, done: false, retry: true };
+    window.scrollTo(0, 0);
+    if (window.HGG_EXO) HGG_EXO.on(quit);
+    ask();
+  }
   function quit() { if (window.HGG_EXO) HGG_EXO.off(); G = null; play.hidden = true; cat.hidden = false; drawCat(); window.scrollTo(0, 0); }
-  const keep = () => save('hgg-quiz-cours', { ci: G.ci, pi: G.pi, qi: G.qi, L: G.L, i: G.i, ok: G.ok, pts: G.pts, bad: G.bad, pk: G.pk, of: G.Q.length });
+  const keep = () => { if (!G.retry) save('hgg-quiz-cours', { ci: G.ci, pi: G.pi, qi: G.qi, L: G.L, i: G.i, ok: G.ok, pts: G.pts, bad: G.bad, pk: G.pk, of: G.Q.length }); };
   function top() {
     const n = G.Q.length;
-    return `<div class="qtop" style="--lc:${LV[G.L].c}"><span class="lv" style="--lc:${LV[G.L].c}"><i>${LV[G.L].s}</i> ${LV[G.L].n}</span><span class="nm">${esc(nameOf(G.ci, G.pi, G.qi, G.L).replace(/ · Niveau \d$/, ''))}</span>${G.combo >= 3 ? `<span class="combo">🔥 combo ×${G.combo >= 8 ? 2 : 1.5}</span>` : ''}<span class="pts">${G.ok}/${G.i + (G.answered ? 1 : 0)} · ${G.pts} pts</span></div><div class="pbar" style="--lc:${LV[G.L].c}"><i style="width:${(G.i + (G.answered ? 1 : 0)) / n * 100}%"></i></div>`;
+    return `<div class="qtop" style="--lc:${LV[G.L].c}"><span class="lv" style="--lc:${LV[G.L].c}"><i>${LV[G.L].s}</i> ${LV[G.L].n}</span><span class="nm">${G.retry ? 'Mes erreurs · ' : ''}${esc(nameOf(G.ci, G.pi, G.qi, G.L).replace(/ · Niveau \d$/, ''))}</span>${G.combo >= 3 ? `<span class="combo">🔥 combo ×${G.combo >= 8 ? 2 : 1.5}</span>` : ''}<span class="pts">${G.ok}/${G.i + (G.answered ? 1 : 0)} · ${G.pts} pts</span></div><div class="pbar" style="--lc:${LV[G.L].c}"><i style="width:${(G.i + (G.answered ? 1 : 0)) / n * 100}%"></i></div>`;
   }
   function ask() {
     if (G.i >= G.Q.length) return end();
-    G.answered = false;
+    G.answered = false; G.hinted = false;
     const q = G.Q[G.i];
     play.innerHTML = top() + `<div class="qcard" style="--lc:${LV[G.L].c}"><span class="ty">${esc(q.ty)}</span><span style="float:right;font:600 13px Inter,sans-serif;color:var(--sub)">${G.i + 1} / ${G.Q.length}</span>${q.ctx ? `<span class="ctx">${esc(q.ctx)}</span>` : ''}<div class="q">${q.q}</div>` +
-      `<div class="opts">${q.opts.map((o, i) => `<button class="opt" type="button" data-i="${i}"><kbd>${i + 1}</kbd><span>${esc(o)}</span></button>`).join('')}</div><div id="fbx"></div></div>`;
+      `<div class="opts">${q.opts.map((o, i) => `<button class="opt" type="button" data-i="${i}"><kbd>${i + 1}</kbd><span>${esc(o)}</span></button>`).join('')}</div>` +
+      (RP() ? `<div class="hrow"><button class="hintb" type="button" id="hb"><kbd>I</kbd>💡 Indice</button><span class="hn">situe la question dans le cours · points ÷ 2</span></div><div id="hbx"></div>` : '') + `<div id="fbx"></div></div>`;
+  }
+  // indice : où et quand on est dans le cours, sans dévoiler la réponse ni les propositions
+  function showHint() {
+    const q = G && G.Q[G.i], R = RP();
+    if (!q || G.answered || G.hinted || !R) return;
+    G.hinted = true; G.hn++;
+    const hb = play.querySelector('#hb'); if (hb) hb.disabled = true;
+    R.data().then(() => {
+      const bx = play.querySelector('#hbx'); if (!bx || !G || G.Q[G.i] !== q) return;
+      const h = R.hint(q.f, q.a, q.opts.length === 2 ? [q.rv, q.fv] : q.opts);
+      bx.innerHTML = `<div class="hbox"><b>💡 Indice : situe-toi</b>${h || 'Pas de repère de plus pour cette question.'}</div>`;
+    });
   }
   function answer(i) {
     const q = G.Q[G.i]; if (G.answered) return;
     G.answered = true;
-    const good = q.opts[i] === q.ans;
-    play.querySelectorAll('.opt').forEach((b, j) => { b.disabled = true; if (q.opts[j] === q.ans) b.classList.add('ok'); else if (j === i) b.classList.add('ko'); });
-    if (good) { G.ok++; G.combo++; const m = G.combo >= 8 ? 2 : G.combo >= 3 ? 1.5 : 1; G.pts += Math.round(10 * LV[G.L].x * m); if (navigator.vibrate) try { navigator.vibrate(8); } catch (e) {} }
+    const good = q.opts[i] === q.ans, mcq = q.opts.length > 2;
+    play.querySelectorAll('.opt').forEach((b, j) => {
+      b.disabled = true;
+      const o = q.opts[j], sp = b.querySelector('span');
+      if (o === q.ans) { b.classList.add('ok'); if (mcq) sp.insertAdjacentHTML('beforeend', '<small class="why">✓ Bonne réponse</small>'); }
+      else { if (j === i) b.classList.add('ko'); if (mcq) sp.insertAdjacentHTML('beforeend', whyLine(q, o)); }
+    });
+    const hb = play.querySelector('.hrow'); if (hb) hb.remove();
+    if (good) { G.ok++; G.combo++; const m = G.combo >= 8 ? 2 : G.combo >= 3 ? 1.5 : 1; G.pts += Math.round(10 * LV[G.L].x * m * (G.hinted ? 0.5 : 1)); if (navigator.vibrate) try { navigator.vibrate(8); } catch (e) {} }
     else {
       G.combo = 0; G.bad.push(G.i); G.pk[G.i] = q.opts[i];
       if (window.HGG_ERR) HGG_ERR.add({ id: 'qz:' + q.f + '#' + q.key, q: plainQ(q), r: rOf(q), src: 'Quiz', u: `cours/${q.f}#${q.a}` });
@@ -402,7 +486,16 @@ html.hgg-exo{--exo-w:960px}
     const li = q.li ? esc(q.li).replace(/⟦(\w)\|([^⟧]*)⟧/g, (_, c, v) => (norm(v) === norm(q.ans) ? `<mark>${v}</mark>` : `<b>${v}</b>`)) : '';
     play.querySelector('.qtop').outerHTML = top().replace(/<div class="pbar"[\s\S]*$/, '');
     play.querySelector('.pbar i').style.width = (G.i + 1) / G.Q.length * 100 + '%';
-    play.querySelector('#fbx').innerHTML = `<div class="fb" style="--fc:${good ? '#1E7A4C' : '#C62828'}"><b class="t">${q.opts.length === 2 ? (good ? '✓ Bien vu : c\'était ' : '✗ Non : c\'était ') + (q.fake ? 'faux, ' + esc(q.fake) : 'vrai') + (good && G.combo >= 3 ? ` · combo ${G.combo} 🔥` : '') : good ? '✓ Bonne réponse' + (G.combo >= 3 ? ` · combo ${G.combo} 🔥` : '') : '✗ C\'était : ' + esc(q.ans)}</b>${li ? `Dans le cours : ${li}<br>` : ''}<a class="lk" href="cours/${q.f}#${q.a}">Relire « ${esc(q.at)} » →</a></div><div class="next"><button class="btn primary big" type="button" id="nx">${G.i + 1 < G.Q.length ? 'Suivant →' : 'Voir mon score'}</button></div>`;
+    const combo = G.combo >= 3 ? ` · combo ${G.combo} 🔥` : '';
+    const head = !mcq ? (good ? '✓ Bien vu : c\'était ' : '✗ Non : c\'était ') + (q.fake ? 'faux, ' + esc(q.fake) : 'vrai') + (good ? combo : '') : good ? '✓ Bonne réponse' + combo : '✗ Raté : la bonne réponse est en vert, et chaque proposition est expliquée';
+    play.querySelector('#fbx').innerHTML = `<div class="fb" style="--fc:${good ? '#1E7A4C' : '#C62828'}"><b class="t">${head}</b>${li ? `Dans le cours : ${li}` : ''}</div>` +
+      `<div class="fbc" id="fbc"><a class="lk" href="cours/${q.f}#${q.a}">Relire « ${esc(q.at)} » →</a></div>` +
+      `<div class="next"><button class="btn primary big" type="button" id="nx">${G.i + 1 < G.Q.length ? 'Suivant →' : 'Voir mon score'}</button></div>`;
+    // remise en contexte : où on est dans le cours, le moment, les acteurs, ce que dit le cours
+    if (RP()) RP().data().then(() => {
+      const el = play.querySelector('#fbc'), h = el && G && G.Q[G.i] === q ? RP().context(q.f, q.a, q.ans + ' ' + plainQ(q), q.li) : '';
+      if (h) el.innerHTML = `<h4>Remise en contexte</h4>${h}`;
+    });
     G.i++; keep(); G.i--;
     play.querySelector('#nx').focus({ preventScroll: true });
   }
@@ -410,39 +503,50 @@ html.hgg-exo{--exo-w:960px}
   const rOf = (q) => (q.opts.length === 2 ? `${q.ans} : « ${plain(q.li)} »` : q.ans);
   function next() { G.i++; ask(); window.scrollTo(0, 0); }
   function end() {
-    try { localStorage.removeItem('hgg-quiz-cours'); } catch (e) {}
-    const n = G.Q.length, id = idOf(G.ci, G.pi, G.qi, G.L), S = ST(), s0 = S[id] || { best: 0, n: 0 };
-    const s = s0.of && s0.of !== n ? { ...s0, best: 0 } : s0;   // quiz raccourci : l'ancien record (sur 50) ne compte plus
-    const rec = G.ok > s.best;
-    S[id] = { best: Math.max(s.best, G.ok), n: s.n + 1, of: n, last: G.ok, d: Date.now() }; save('hgg-quiz', S);
+    const n = G.Q.length, note = Math.round(G.ok / n * 200) / 10, pc = G.ok / n;
     // les points du quiz s'ajoutent à ceux des séances (grades)
     const X = load('hgg-xp', { xp: 0 }); X.xp = (X.xp || 0) + G.pts; save('hgg-xp', X);
-    const note = Math.round(G.ok / n * 200) / 10, pc = G.ok / n;
-    const medal = pc >= 0.9 ? '🏆' : pc >= 0.8 ? '🥇' : pc >= 0.65 ? '🥈' : pc >= 0.5 ? '🥉' : '📚';
-    const K = G.pi < 0 ? 1 : META[G.ci].parts[G.pi].k, nxt = G.L < 3 ? [G.pi, G.qi, G.L + 1] : G.qi + 1 < K ? [G.pi, G.qi + 1, 1] : null;
     if (window.HGG_EXO) HGG_EXO.off();
-    play.innerHTML = `<div class="qcard end" style="--lc:${LV[G.L].c}"><div class="medal">${medal}</div><div class="score">${G.ok} / ${n}</div><p class="sub">soit <b>${String(note).replace('.', ',')}/20</b> · +${G.pts} points${rec && s.n ? ' · nouveau record !' : ''}</p><span class="lv" style="--lc:${LV[G.L].c}"><i>${LV[G.L].s}</i> ${esc(nameOf(G.ci, G.pi, G.qi, G.L))}</span>` +
-      `<p class="sub" style="margin-top:14px">${pc >= 0.8 ? (G.L < 3 ? 'Très solide : passe au niveau supérieur, les pièges seront plus proches.' : 'Niveau expert maîtrisé, bravo !') : pc >= 0.5 ? 'Pas mal : relis les articles de tes erreurs, puis recommence ce niveau.' : 'Relis la partie dans la fiche, puis retente ce niveau : les questions restent les mêmes.'}</p>` +
-      `<div class="acts">${nxt && pc >= 0.6 ? `<button class="btn primary big" type="button" data-go="${G.ci},${nxt.join(',')}">${nxt[2] > G.L ? `Passer au ${LV[nxt[2]].n} →` : `Quiz ${nxt[1] + 1} →`}</button>` : ''}<button class="btn big" type="button" data-go="${G.ci},${G.pi},${G.qi},${G.L}">↻ Recommencer</button><button class="btn big" type="button" id="back">Tous les quiz</button></div>` +
-      (G.bad.length ? `<p class="sub" style="margin-top:16px">Tes erreurs sont aussi rangées dans « Mes erreurs ».</p><div id="rp-host"></div>` : '') + '</div>';
+    const hints = G.hn ? ` · ${G.hn} indice${G.hn > 1 ? 's' : ''}` : '';
+    const redo = G.bad.length ? `<button class="btn primary big" type="button" data-retry>↻ Refaire ${G.bad.length > 1 ? `mes ${G.bad.length} erreurs` : 'mon erreur'}</button><a class="btn big" href="revision.html#erreurs">Réviser en flashcards</a>` : '';
+    if (G.retry) {
+      play.innerHTML = `<div class="qcard end" style="--lc:${LV[G.L].c}"><div class="medal">${G.bad.length ? '🔁' : '✅'}</div><div class="score">${G.ok} / ${n}</div><p class="sub">${G.bad.length ? `erreurs corrigées · encore ${G.bad.length} à revoir` : 'toutes tes erreurs sont corrigées'} · +${G.pts} points${hints}</p><span class="lv" style="--lc:${LV[G.L].c}"><i>${LV[G.L].s}</i> Mes erreurs · ${esc(nameOf(G.ci, G.pi, G.qi, G.L))}</span>` +
+        `<div class="acts">${redo}<button class="btn big" type="button" data-go="${G.ci},${G.pi},${G.qi},${G.L}">↻ Tout le quiz</button><button class="btn big" type="button" id="back">Tous les quiz</button></div>` +
+        (G.bad.length ? '<div id="rp-host"></div>' : '') + '</div>';
+    } else {
+      try { localStorage.removeItem('hgg-quiz-cours'); } catch (e) {}
+      const id = idOf(G.ci, G.pi, G.qi, G.L), S = ST(), s0 = S[id] || { best: 0, n: 0 };
+      const s = s0.of && s0.of !== n ? { ...s0, best: 0 } : s0;   // quiz raccourci : l'ancien record (sur 50) ne compte plus
+      const rec = G.ok > s.best;
+      S[id] = { best: Math.max(s.best, G.ok), n: s.n + 1, of: n, last: G.ok, d: Date.now() }; save('hgg-quiz', S);
+      const medal = pc >= 0.9 ? '🏆' : pc >= 0.8 ? '🥇' : pc >= 0.65 ? '🥈' : pc >= 0.5 ? '🥉' : '📚';
+      const K = G.pi < 0 ? 1 : META[G.ci].parts[G.pi].k, nxt = G.L < 3 ? [G.pi, G.qi, G.L + 1] : G.qi + 1 < K ? [G.pi, G.qi + 1, 1] : null;
+      play.innerHTML = `<div class="qcard end" style="--lc:${LV[G.L].c}"><div class="medal">${medal}</div><div class="score">${G.ok} / ${n}</div><p class="sub">soit <b>${String(note).replace('.', ',')}/20</b> · +${G.pts} points${hints}${rec && s.n ? ' · nouveau record !' : ''}</p><span class="lv" style="--lc:${LV[G.L].c}"><i>${LV[G.L].s}</i> ${esc(nameOf(G.ci, G.pi, G.qi, G.L))}</span>` +
+        `<p class="sub" style="margin-top:14px">${pc >= 0.8 ? (G.L < 3 ? 'Très solide : passe au niveau supérieur, les pièges seront plus proches.' : 'Niveau expert maîtrisé, bravo !') : pc >= 0.5 ? 'Pas mal : lis la reprise de tes erreurs, puis refais-les.' : 'Lis la reprise de tes erreurs, refais-les, puis retente ce niveau : les questions restent les mêmes.'}</p>` +
+        `<div class="acts">${redo}${nxt && pc >= 0.6 ? `<button class="btn${G.bad.length ? '' : ' primary'} big" type="button" data-go="${G.ci},${nxt.join(',')}">${nxt[2] > G.L ? `Passer au ${LV[nxt[2]].n} →` : `Quiz ${nxt[1] + 1} →`}</button>` : ''}<button class="btn big" type="button" data-go="${G.ci},${G.pi},${G.qi},${G.L}">↻ Recommencer</button><button class="btn big" type="button" id="back">Tous les quiz</button></div>` +
+        (G.bad.length ? `<p class="sub" style="margin-top:16px">Tes erreurs sont aussi rangées dans « Mes erreurs ».</p><div id="rp-host"></div>` : '') + '</div>';
+    }
     G.done = true;
-    // reprise rédigée : un petit cours sur les notions ratées
-    if (G.bad.length && window.HGG_REPRISE) HGG_REPRISE.render(document.getElementById('rp-host'), G.bad.map((i) => {
+    // reprise rédigée : chaque erreur remise dans son contexte
+    if (G.bad.length && RP()) RP().render(document.getElementById('rp-host'), G.bad.map((i) => {
       const q = G.Q[i], pick = G.pk[i], it = { f: q.f, a: q.a, at: q.at, label: q.ty, q: plainQ(q), ans: q.ans, pick, fam: q.fam || '' };
       if (q.opts.length === 2) it.vf = { said: pick || (q.ans === 'Vrai' ? 'Faux' : 'Vrai'), fake: q.fv, real: q.rv, li: q.li };
-      else { const c = pick && (DEFS.find((d) => d.v === pick) || FLR.find((d) => d.v === pick)); if (c && c.a !== q.a) it.conf = { q: c.q, f: c.f, a: c.a, fam: c.fam || '' }; }
+      else it.ex = origin(q, pick) || {};
       return it;
     }), { src: 'quiz' });
   }
   play.addEventListener('click', (e) => {
     const o = e.target.closest('.opt'); if (o && !o.disabled) return answer(+o.dataset.i);
+    if (e.target.closest('#hb')) return showHint();
     if (e.target.closest('#nx')) return next();
+    if (e.target.closest('[data-retry]')) return retry();
     const g = e.target.closest('[data-go]'); if (g) { const [ci, pi, qi, L] = g.dataset.go.split(',').map(Number); return start(ci, pi, qi, L); }
     if (e.target.closest('#back')) return quit();
   });
   addEventListener('keydown', (e) => {
     if (!G || G.done || play.hidden || e.metaKey || e.ctrlKey || e.altKey) return;
     if (!G.answered && /^[1-4]$/.test(e.key)) { e.preventDefault(); answer(+e.key - 1); }
+    else if (!G.answered && /^[iI]$/.test(e.key)) { e.preventDefault(); showHint(); }
     else if (G.answered && e.key === 'Enter' && document.activeElement && document.activeElement.id !== 'nx') { e.preventDefault(); next(); }
   });
   window.HGG_QUIZ_META = META; window.HGG_QUIZ_BUILD = build;

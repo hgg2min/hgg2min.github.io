@@ -468,9 +468,9 @@ fs.writeFileSync(path.join(OUT, 'revision.html'), tpl('revision.html', {
       .replace(/<span class="(date|person|place|chiffre|term)">([\s\S]*?)<\/span>/g, (_, c, v) => `⟦${c[0]}|${text(v)}⟧`)
       .replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim()).filter((x) => x.length > 12 && x.length < 420);
     // notions.json : de quoi rédiger la reprise des erreurs (partie, couleur de la partie, puces de chaque article)
-    const pOf = {}; f.plan.forEach((p, pi) => p.subs.forEach((x) => x.ids.forEach((id) => { if (!(id in pOf)) pOf[id] = pi; })));
+    const pOf = {}, sOf = {}; f.plan.forEach((p, pi) => p.subs.forEach((x) => x.ids.forEach((id) => { if (!(id in pOf)) { pOf[id] = pi; sOf[id] = x.t.replace(/\s+/g, ' ').trim(); } })));
     const arts = {}; let o = 0;
-    for (const id of Object.keys(bodies)) if (f.entries[id]) arts[id] = { t: f.entries[id].titre, p: pOf[id] ?? -1, o: o++, b: bul(id).slice(0, 8) };
+    for (const id of Object.keys(bodies)) if (f.entries[id]) arts[id] = { t: f.entries[id].titre, p: pOf[id] ?? -1, s: sOf[id] || '', o: o++, b: bul(id).slice(0, 8) };
     NOTIONS[f.file] = { n: f.ch, t: f.court, parts: f.plan.map((p) => ({ r: (p.t.match(/^([IVX]+)\./) || [])[1] || '', t: p.t.replace(/^[IVX]+\.\s*/, ''), c: p.c || '' })), arts };
     const parts = f.plan.map((p) => {
       const ids = [...new Set(p.subs.flatMap((x) => x.ids))].filter((id) => f.entries[id] && bodies[id]);
