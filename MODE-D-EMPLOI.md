@@ -532,3 +532,9 @@ On peut importer plusieurs fichiers .ics (Pronote, colloscope, Apple…) ; chacu
 - **Accueil** : bandeau « 📝 Prochain DS d'HGG : … · demain / dans N jours » et semaines de DS cerclées d'or dans le calendrier.
 - Le **colloscope** reste personnel : chacun importe son .ics.
 - Pour l'année suivante : remplacer les dates dans `ds.js`.
+
+## Barre de recherche intelligente
+- `HGG_FUZZY` (dans `assets/recherche.js`) : recherche tolérante aux fautes de frappe (distance d'édition : 1 faute tolérée pour 4-5 lettres, 2 au-delà, inversions de lettres, mot en cours de frappe).
+- **Accueil** : suggestions pendant la frappe (termes du lexique → lien direct vers le passage du cours), « Tu voulais dire… » si seulement des termes approchés, dernière ligne « Chercher sur Google ». Flèches ↑↓ + Entrée pour choisir. Entrée sans aucun résultat → Google s'ouvre directement dans un nouvel onglet.
+- **Lexique** : aucune entrée exacte → « Tu voulais dire… » avec les termes proches ; vraiment rien → lien Google, et Entrée lance Google.
+- Les termes sont injectés à la compilation (`{{TERMES}}` dans accueil.html).

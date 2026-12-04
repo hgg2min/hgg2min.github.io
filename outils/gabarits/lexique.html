@@ -34,6 +34,7 @@
 .it .o a:hover{border-color:var(--ink)}
 .it .o a span{font-weight:500;color:var(--sub);white-space:nowrap}
 .empty{padding:40px 0;color:var(--sub)}
+.ggl{font-weight:700;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -110,7 +111,17 @@
     const words = phrase.split(' ').filter(Boolean);
     const shown = items.filter((e) => (cat === 'tout' || e.c === cat || (cat === 'ess' && e.s)) && words.every((w) => e.k.includes(w)));
     document.getElementById('count').textContent = shown.length + (shown.length > 1 ? ' entrées' : ' entrée');
-    if (!shown.length) { list.innerHTML = '<p class="empty">Aucun résultat. Essaie un autre mot ou une autre catégorie.</p>'; document.getElementById('letters').innerHTML = ''; return; }
+    if (!shown.length) {
+      document.getElementById('letters').innerHTML = '';
+      // faute de frappe ? on propose les termes les plus proches ; vraiment rien → Google
+      const pool = items.filter((e) => cat === 'tout' || e.c === cat || (cat === 'ess' && e.s));
+      const fz = window.HGG_FUZZY && phrase.length >= 2 ? HGG_FUZZY.find(q.value, pool, 12) : [];
+      const gg = window.HGG_FUZZY ? `<a class="ggl" href="${HGG_FUZZY.google(q.value.trim())}" target="_blank" rel="noopener">Chercher « ${esc(q.value.trim())} » sur Google ↗</a>` : '';
+      document.getElementById('count').textContent = fz.length ? 'Aucune entrée exacte' : '0 entrée';
+      list.innerHTML = fz.length ? `<h2 class="letter">Tu voulais dire…</h2><div class="items">${fz.map(card).join('')}</div><p class="empty">${gg}</p>`
+        : `<p class="empty">Rien dans le lexique. ${gg}<br><small>Appuie sur Entrée pour lancer la recherche Google.</small></p>`;
+      return;
+    }
     if (words.length) {
       document.getElementById('letters').innerHTML = '';
       shown.forEach((e) => { e.sc = score(e, phrase, words); });
@@ -130,6 +141,14 @@
       '</div>').join('');
   }
   q.addEventListener('input', render);
+  // Entrée sans aucun résultat (même approché) → recherche Google
+  q.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || !window.HGG_FUZZY) return;
+    const v = q.value.trim(); if (v.length < 2) return;
+    const words = norm(v).split(/\s+/).filter(Boolean);
+    if (items.some((x) => words.every((w) => x.k.includes(w))) || HGG_FUZZY.find(v, items, 1).length) return;
+    e.preventDefault(); window.open(HGG_FUZZY.google(v), '_blank', 'noopener');
+  });
   render();
 }
 </script>

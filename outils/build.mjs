@@ -333,6 +333,8 @@ fs.writeFileSync(path.join(OUT, 'index.html'), tpl('accueil.html', {
   TITRE: esc(site.titre), SOUSTITRE: esc(site.sousTitre), NAV: navHtml, MODULES: modulesHtml, PROGRESS: progress, COURS: coursHtml,
   NBFICHES: fiches.length, NBTERMES: nbTermes, NBCHIFFRES: lexique.length - nbTermes,
   DEBUT: esc(site.debutPrepa || ''), CONCOURS: esc(site.concours || ''),
+  // termes du lexique pour les suggestions de la barre de recherche (tolérantes aux fautes)
+  TERMES: JSON.stringify(lexique.filter((e) => e.o && e.o.length).map((e) => [e.t, `cours/${e.o[0].f}#${e.o[0].a}`, e.c])).replace(/</g, '\\u003c'),
 }));
 
 // Lexique

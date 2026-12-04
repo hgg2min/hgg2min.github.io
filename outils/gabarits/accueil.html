@@ -35,6 +35,13 @@ body .hero>.wrap,body main.wrap,body footer.wrap{max-width:min(1880px,100%);padd
 .mast .search{max-width:560px;margin:0}
 .mast .search input{font-size:16px;padding:12px 18px;border-radius:999px}
 .mast .search .btn{border-radius:999px;padding-inline:20px}
+.search .sw{position:relative;flex:1;display:flex;min-width:0}.search .sw input{flex:1;min-width:0}
+.sugg{position:absolute;z-index:40;top:calc(100% + 6px);left:0;right:0;display:flex;flex-direction:column;padding:6px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 18px 40px rgba(0,0,0,.28);text-align:left}
+.sugg[hidden]{display:none}
+.sugg .sh{padding:4px 12px 2px;font:700 11px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--sub)}
+.sugg a{padding:9px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sugg a:hover,.sugg a[aria-selected=true]{background:var(--bg2)}
+.sugg a.gg{margin-top:2px;border-top:1px solid var(--line);border-radius:0 0 10px 10px;color:var(--sub);font-size:14px}
 .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;grid-auto-flow:row dense}
 .bento>*{margin:0!important;min-width:0}
 .bento .rev-btn{grid-column:span 8;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 22px}
@@ -132,6 +139,7 @@ main .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important}
   .bento .defi-btn{order:1;padding:14px 16px 14px 18px}.bento .defi-btn b{font-size:21px}
   .pocket{order:2;display:block;margin:6px 0 -6px;text-align:left;font:700 13px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.7px;color:var(--sub)}
   .mast .search{order:3;max-width:none;margin:0}
+  .search .sw{flex:1 1 100%}
   .bento .rev-btn{order:4;padding:18px 20px}.bento .rev-btn p{display:none}
   .bento .resume{order:5}.bento .short{order:6}.bento .me-card{order:7}
   .duo .cal{order:8}.duo .map:not(.cal){order:9}
@@ -429,7 +437,7 @@ main .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important}
         <p class="pocket">Dictionnaire de poche</p>
         <form class="search" action="lexique.html" method="get" role="search">
         <label for="q" hidden>Chercher dans le lexique</label>
-        <input id="q" name="q" type="search" placeholder="Une notion, un acteur, un lieu…" autocomplete="off">
+        <span class="sw"><input id="q" name="q" type="search" placeholder="Une notion, un acteur, un lieu…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="sugg" aria-expanded="false"><span class="sugg" id="sugg" role="listbox" hidden></span></span>
         <button class="btn primary" type="submit">Chercher</button>
       </form>
       </div>
@@ -468,6 +476,42 @@ main .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important}
     </div>
     </div>
   </div>
+<script id="termes" type="application/json">{{TERMES}}</script>
+<script>
+// barre de recherche : suggestions pendant la frappe (même avec des fautes) ; rien dans le lexique → Google
+(function () {
+  var form = document.querySelector('.mast .search'), q = document.getElementById('q'), box = document.getElementById('sugg');
+  if (!form || !q || !box || !window.HGG_FUZZY) return;
+  var T = []; try { T = JSON.parse(document.getElementById('termes').textContent).map(function (x) { return { t: x[0], h: x[1], c: x[2] }; }); } catch (e) {}
+  var res = [], sel = -1;
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  function close() { box.hidden = true; q.setAttribute('aria-expanded', 'false'); sel = -1; }
+  function draw() {
+    var v = q.value.trim();
+    if (v.length < 2) { res = []; close(); return; }
+    res = HGG_FUZZY.find(v, T, 6);
+    var fz = res.length && res.every(function (e) { return e.fuzzy; });
+    box.innerHTML = (fz ? '<span class="sh">Tu voulais dire…</span>' : '') +
+      res.map(function (e, i) { return '<a role="option" href="' + esc(e.h) + '" data-i="' + i + '"' + (i === sel ? ' aria-selected="true"' : '') + '>' + esc(e.t) + '</a>'; }).join('') +
+      '<a class="gg" role="option" href="' + HGG_FUZZY.google(v) + '" target="_blank" rel="noopener" data-i="' + res.length + '"' + (sel === res.length ? ' aria-selected="true"' : '') + '>' + (res.length ? 'Chercher « ' + esc(v) + ' » sur Google ↗' : 'Rien dans le lexique · chercher « ' + esc(v) + ' » sur Google ↗') + '</a>';
+    box.hidden = false; q.setAttribute('aria-expanded', 'true');
+  }
+  q.addEventListener('input', function () { sel = -1; draw(); });
+  q.addEventListener('focus', draw);
+  q.addEventListener('keydown', function (e) {
+    if (box.hidden) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); var n = res.length + 1; sel = (sel + (e.key === 'ArrowDown' ? 1 : n - 1) + (sel < 0 && e.key === 'ArrowUp' ? 1 : 0)) % n; draw(); }
+    else if (e.key === 'Escape') close();
+    else if (e.key === 'Enter' && sel >= 0) { e.preventDefault(); var a = box.querySelector('[data-i="' + sel + '"]'); if (a) a.click(); }
+  });
+  document.addEventListener('pointerdown', function (e) { if (!form.contains(e.target)) close(); });
+  // Entrée : s'il y a des résultats → le lexique ; s'il n'y a vraiment rien → Google directement
+  form.addEventListener('submit', function (e) {
+    var v = q.value.trim(); if (!v) { e.preventDefault(); return; }
+    if (!HGG_FUZZY.find(v, T, 1).length) { e.preventDefault(); window.open(HGG_FUZZY.google(v), '_blank', 'noopener'); close(); }
+  });
+})();
+</script>
 <div class="scroll-hint" id="scroll-hint"><a href="#m1" aria-label="Descendre vers le programme"><span>Le programme</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a></div>
 <script>addEventListener('scroll', function () { var h = document.getElementById('scroll-hint'); if (h) h.classList.toggle('gone', scrollY > 120); }, { passive: true });</script>
 </section>
