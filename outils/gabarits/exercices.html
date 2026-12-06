@@ -908,7 +908,8 @@ html.hgg-exo{--exo-w:1220px}
       `<div class="lf"><span class="lt">Chapitres qui peuvent intervenir</span><div class="ds-chs" id="dschs"></div><small class="ds-hint">Seuls les sujets qui ne mobilisent que ces chapitres sont proposés.</small></div>` +
       `<div class="lf"><span class="lt">Origine</span><div class="ds-kinds" id="dsk">${Object.entries(DS_KIND).map(([k, t]) => `<button type="button" data-k="${k}">${t}</button>`).join('')}</div></div>` +
       `<div class="lf"><span class="lt" id="dsn"></span><div class="ds-list" id="dslist"></div></div>` +
-      `<button class="go" type="button" id="dsgo">Sujet au hasard</button></div>`;
+      `<button class="go" type="button" id="dsgo">Sujet au hasard</button>` +
+      `<p style="text-align:center;margin:0;font-size:14px"><a href="methode.html" style="color:var(--sub)">Méthode de la dissertation et phrases types →</a></p></div>`;
     if (R) { dsEl.querySelector('.hgg-launch > p').insertAdjacentHTML('afterend', HGG_RUN.bar(`Plan en cours : « ${esc(DSALL[R.pi].t)} » · ${R.step < 2 ? 'étape 1, remettre les parties dans l\'ordre' : `étape 2, ranger les exemples (${Object.keys(R.ans || {}).length}/${R.ex.length})`}`)); HGG_RUN.hook(dsEl, () => dsResume(R), () => { HGG_RUN.del('ds'); dsLaunch(); }); }
     const chs = document.getElementById('dschs'), list = document.getElementById('dslist');
     const pool = () => DSALL.filter((x) => (kind === 'tout' || x.kind === kind) && (!sel.size || x.ch.every((n) => sel.has(n))));

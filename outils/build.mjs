@@ -212,6 +212,7 @@ const NAV_DATA = {
     { href: 'exercices.html#questions-de-cours', t: 'Questions de cours', i: 'pen' },
     { href: 'exercices.html#deux-minutes', t: 'Mode 2 minutes', i: 'cal' },
     { href: 'exercices.html#plan-dissertation', t: 'Plan de dissertation', i: 'pen' },
+    { href: 'methode.html', t: 'Méthode de la dissertation', i: 'pen' },
     { href: 'exercices.html#ordres-de-grandeur', t: 'Ordre de grandeur', i: 'chart' },
     { href: 'kholles.html', t: 'Khôlles & annales', i: 'mic' },
     { href: 'frises.html', t: 'Frises chronologiques', i: 'timeline' },
@@ -747,6 +748,12 @@ fs.writeFileSync(path.join(OUT, 'reviser.html'), tpl('reviser.html', { TITRE: es
     }).replace(/</g, '\\u003c'),
   }));
 }
+
+// Méthode de la dissertation : étapes, phrases types et exercices (methode.json)
+fs.writeFileSync(path.join(OUT, 'methode.html'), tpl('methode.html', {
+  TITRE: esc(site.titre),
+  DATA: JSON.stringify(JSON.parse(fs.readFileSync(path.join(ROOT, 'methode.json'), 'utf8'))).replace(/</g, '\\u003c'),
+}));
 
 // Progression : pour chaque article des fiches, lu / travaillé / maîtrisé (calculé dans le navigateur à partir des outils)
 {

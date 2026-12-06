@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Méthode de la dissertation — {{TITRE}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Stardos+Stencil:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tabs a{flex:none;font-weight:600;font-size:15px;text-decoration:none;padding:10px 14px;border-bottom:3px solid transparent;color:var(--sub);white-space:nowrap}
+.tabs .y{display:none}
+@media(max-width:600px){.tabs a{padding:10px 9px}.tabs .x{display:none}.tabs .y{display:inline}#fcats{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}#fcats button{flex:none}}
+.tabs a[aria-current=true]{color:var(--ink);border-bottom-color:#5B2A86}
+main{padding-block:22px 56px}
+.pane[hidden]{display:none}
+.cap{font-size:14.5px;color:var(--sub);margin:0 0 14px;max-width:760px}
+h2.sec{font-size:22px;margin:30px 0 6px}
+/* étapes de la méthode */
+ol.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.step{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px 16px 10px}
+.step .sh{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.step .sh>b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:700 16px "Source Serif 4",Georgia,serif}
+.step h3{font-size:17px;margin:0;line-height:1.2}
+.step small{font-size:12.5px;color:var(--sub);font-weight:600}
+.step ul{margin:0;padding-left:18px;font-size:14.5px;line-height:1.45}
+.step li{margin-bottom:6px}
+/* filtres par catégorie */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.chips button{font:600 13px Inter,system-ui,sans-serif;padding:6px 11px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button i{font-style:normal;font-weight:500;color:var(--sub);margin-left:4px}
+.chips button[aria-pressed=true]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}
+.chips button[aria-pressed=true] i{color:#fff;opacity:.8}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#fff;background:var(--c);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.blank{font-style:italic;font-weight:500;border-bottom:1.5px dashed var(--c,var(--sub));background:color-mix(in srgb,var(--c,#888) 12%,transparent);padding:0 3px;border-radius:3px}
+/* banque de phrases */
+.bank{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px}
+@media(max-width:420px){.bank{grid-template-columns:minmax(0,1fr)}}
+.ph{border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;background:var(--card);padding:12px 15px}
+.ph header{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:8px}
+.ph header .fn{font-size:13.5px;font-weight:600;color:var(--sub)}
+.ph header .ok{margin-left:auto;font-size:12px;font-weight:700;color:#1E7A4C}
+[data-theme=dark] .ph header .ok{color:#5CC58F}
+.tp{font:600 17px/1.45 "Source Serif 4",Georgia,serif;margin:0 0 8px}
+.ex{font-size:14.5px;line-height:1.5;margin:0 0 8px;padding:8px 10px;border-radius:8px;background:var(--bg2)}
+.ex small,.pk small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--sub);margin-bottom:2px}
+.pk{font-size:13.5px;color:var(--sub);margin:0;line-height:1.45}
+/* flashcards */
+.sbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;font-size:13.5px;font-weight:600;color:var(--sub)}
+.flash{border:1px solid var(--line);border-top:5px solid var(--c);border-radius:16px;background:var(--card);padding:clamp(20px,4vw,40px);min-height:min(380px,60vh);display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.flash>.tag{align-self:flex-start}
+.flash .lead{margin:0;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--sub)}
+.flash .q{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(23px,3.2vw,32px);line-height:1.3;margin:0}
+.flash .tip{font-size:14px;color:var(--sub);margin:auto 0 0}
+.flash .r{border-top:2px dashed var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.flash .r .tp{font-size:clamp(18px,2vw,22px);margin:0}
+.flash .r .ex{font-size:15.5px;margin:0}
+.study{max-width:900px;margin:0 auto}
+.show,.ans button{font:600 15px Inter,system-ui,sans-serif;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:12px 6px;cursor:pointer}
+.show{width:100%;margin-top:14px;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.ans .again{border-color:#B3372C}.ans .good{border-color:#1E7A4C}
+.ans button:hover{background:var(--bg2)}
+kbd{display:block;margin-top:3px;font:600 11px Inter,system-ui,sans-serif;opacity:.55}
+.show kbd{display:inline;margin-left:8px}
+@media(hover:none){kbd{display:none!important}}
+.done{text-align:center;padding:30px 10px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.done h2{font-size:26px;margin:0 0 8px}
+.done p{color:var(--sub);margin:0 0 16px}
+.done .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.meter{height:6px;border-radius:3px;background:var(--empty);overflow:hidden;margin:-4px 0 14px}
+.meter i{display:block;height:100%;background:#1E7A4C}
+/* meilleure formulation */
+.qbox{border-radius:16px;background:#1C1C1A;color:#fff;padding:18px 22px;margin-bottom:14px}
+.qbox small{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#F2C94C;margin-bottom:6px}
+.qbox h2{color:#fff;font-size:clamp(20px,2.6vw,27px);margin:0;line-height:1.25}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;flex-direction:column;gap:6px;text-align:left;font:15.5px/1.5 Inter,system-ui,sans-serif;padding:14px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default;opacity:1}
+.opt .why{font-size:13.5px;color:var(--sub);border-top:1px solid var(--line);padding-top:6px}
+.opt .why b{color:var(--ink)}
+.opt.ok{border-color:#1E7A4C;background:color-mix(in srgb,#1E7A4C 9%,var(--card))}
+.opt.ko{border-color:#B3372C;background:color-mix(in srgb,#B3372C 8%,var(--card))}
+.opt.dim{opacity:.72}
+.nx{margin-top:14px;display:flex;justify-content:flex-end}
+ul.miss{list-style:none;margin:0 auto 16px;padding:0;text-align:left;max-width:720px}
+ul.miss li{border-top:1px solid var(--line);padding:10px 0;font-size:14.5px}
+ul.miss li small{display:block;color:var(--sub);font-size:12.5px;font-weight:600}
+/* remettre l'introduction dans l'ordre */
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.row label{font-size:13px;color:var(--sub);font-weight:600}
+select{font:15px Inter,system-ui,sans-serif;padding:9px 11px;border:1.5px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);max-width:100%}
+.subj{border-radius:16px;background:#1C1C1A;color:#fff;padding:18px 22px;margin-bottom:14px}
+.subj small{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#F2C94C;margin-bottom:6px}
+.subj h2{color:#fff;font-size:clamp(22px,3vw,30px);margin:0;line-height:1.2}
+.od{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:860px){.od{grid-template-columns:minmax(0,1fr)}}
+.od.one{grid-template-columns:minmax(0,1fr);max-width:760px}
+.od h3{font-size:15px;margin:0 0 8px;color:var(--sub);text-transform:uppercase;letter-spacing:.5px}
+.pool,.placed{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;min-height:60px}
+.placed{counter-reset:n;border:1.5px dashed var(--line);border-radius:12px;padding:8px}
+.placed:empty::before{content:"Touche les blocs de gauche dans l'ordre de l'introduction.";color:var(--sub);font-size:14px;padding:10px}
+@media(max-width:860px){.placed:empty::before{content:"Touche les blocs ci-dessus dans l'ordre de l'introduction."}}
+.blk{display:block;width:100%;text-align:left;font:15px/1.5 Inter,system-ui,sans-serif;padding:11px 13px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.blk:hover:not(:disabled){border-color:var(--ink)}
+.placed .blk{counter-increment:n}
+.placed .blk::before{content:counter(n);display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 12px Inter,system-ui,sans-serif;margin-right:8px;vertical-align:1px}
+.blk .rl{display:block;font-size:12.5px;font-weight:700;margin-top:6px}
+.blk.ok{border-color:#1E7A4C;background:color-mix(in srgb,#1E7A4C 9%,var(--card))}.blk.ok .rl{color:#1E7A4C}
+.blk.ko{border-color:#B3372C;background:color-mix(in srgb,#B3372C 8%,var(--card))}.blk.ko .rl{color:#B3372C}
+[data-theme=dark] .blk.ok .rl{color:#5CC58F}[data-theme=dark] .blk.ko .rl{color:#F0857A}
+.blk:disabled{cursor:default}
+.res{margin-top:16px}
+.final{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px 18px;margin-top:12px}
+.final h3{font-size:17px;margin:0 0 10px}
+.final p{margin:0 0 10px;font-size:15.5px;line-height:1.55}
+.final p .tag{margin-right:6px;vertical-align:1px}
+.score{font:700 28px "Source Serif 4",Georgia,serif;margin:0 0 4px}
+details.hint{margin:0 0 14px;font-size:14px}
+details.hint summary{cursor:pointer;color:var(--sub);font-weight:600}
+details.hint ol{margin:6px 0 0;padding-left:20px}
+@media print{.top,.tabs,.chips,.lhead p{display:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html">L'HGG <span>en un peu plus de 2 min</span></a>
+  </div>
+</header>
+
+<div class="lhead"><div class="wrap">
+  <h1>Méthode de la dissertation</h1>
+  <p>La méthode pas à pas, une banque de phrases types qui donnent de la tenue à une copie, et trois exercices pour les retenir.</p>
+  <nav class="tabs"><a href="#fiche" data-t="fiche"><span class="x">Fiche méthode</span><span class="y">Méthode</span></a><a href="#flashcards" data-t="cartes">Flashcards</a><a href="#formulation" data-t="choix"><span class="x">Meilleure formulation</span><span class="y">Formulation</span></a><a href="#introduction" data-t="ordre"><span class="x">Remettre l'intro</span><span class="y">Intro</span></a></nav>
+</div></div>
+
+<main class="wrap">
+  <section class="pane" id="p-fiche">
+    <p class="cap">Les étapes de la dissertation, du brouillon à la relecture. Les phrases types en dessous sont à adapter : les mots entre crochets se remplacent par ceux de ton sujet.</p>
+    <ol class="steps" id="steps"></ol>
+    <h2 class="sec">Banque de phrases types</h2>
+    <p class="cap">Chaque phrase est donnée avec un exemple rédigé sur un vrai sujet du programme et ce qui la rend efficace. À apprendre avec les flashcards.</p>
+    <div class="chips" id="cats"></div>
+    <div class="bank" id="bank"></div>
+  </section>
+
+  <section class="pane" id="p-cartes" hidden>
+    <div class="study">
+      <p class="cap">La carte donne le rôle de la phrase ; retrouve la formule, si possible à voix haute avec un exemple de ton cours, puis retourne la carte. Les phrases que tu ne savais pas reviennent dans la série.</p>
+      <div class="chips" id="fcats"></div>
+      <div id="fc"></div>
+    </div>
+  </section>
+
+  <section class="pane" id="p-choix" hidden>
+    <div class="study">
+      <p class="cap">Pour chaque étape de la copie, trois formulations : une seule est digne d'une bonne copie. Les autres sont banales, familières ou fausses ; l'explication de chacune s'affiche après ta réponse.</p>
+      <div id="ch"></div>
+    </div>
+  </section>
+
+  <section class="pane" id="p-ordre" hidden>
+    <div class="study">
+      <div class="row"><label for="od-s">Sujet</label><select id="od-s"></select></div>
+      <div id="od"></div>
+    </div>
+  </section>
+</main>
+
+<script id="data" type="application/json">{{DATA}}</script>
+<script>
+{
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmt = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const CAT = Object.fromEntries(D.cats.map((c) => [c.k, c]));
+  const tag = (k) => `<span class="tag" style="--c:${CAT[k].c}">${esc(CAT[k].t)}</span>`;
+  const blanks = (t) => esc(t).replace(/\[([^\]]+)\]/g, '<span class="blank">$1</span>');
+  // boîtes de Leitner des flashcards : 0 = à revoir … 3 ; « maîtrisée » à partir de 2
+  const box = (p) => (load('hgg-methode', {}).b || {})[p.t] || 0;
+  const setBox = (p, n) => { const s = load('hgg-methode', {}); s.b = s.b || {}; s.b[p.t] = n; s.at = Date.now(); save('hgg-methode', s); };
+  const mastered = (k, n = 2) => D.phrases.filter((p) => (!k || p.k === k) && box(p) >= n).length;
+  const chips = (el, cur, onPick) => {
+    const count = (k) => D.phrases.filter((p) => !k || p.k === k).length;
+    el.innerHTML = `<button type="button" data-k="" aria-pressed="${!cur}">Toutes<i>${count('')}</i></button>` +
+      D.cats.map((c) => `<button type="button" data-k="${c.k}" style="--c:${c.c}" aria-pressed="${cur === c.k}">${esc(c.t)}<i>${count(c.k)}</i></button>`).join('');
+    el.onclick = (e) => { const b = e.target.closest('button'); if (b) onPick(b.dataset.k); };
+  };
+
+  // ---------- onglets ----------
+  const HASH = { fiche: 'fiche', cartes: 'flashcards', choix: 'formulation', ordre: 'introduction' };
+  let cur = '';
+  function tab() {
+    const h = location.hash.slice(1);
+    const t = Object.keys(HASH).find((k) => HASH[k] === h) || 'fiche';
+    cur = t;
+    document.querySelectorAll('.tabs a').forEach((a) => a.setAttribute('aria-current', a.dataset.t === t));
+    for (const k of Object.keys(HASH)) $('p-' + k).hidden = k !== t;
+    if (t === 'fiche') drawBank();
+    if (t === 'cartes' && !fc) fcStart('');
+    if (t === 'choix' && !ch) chStart();
+    if (t === 'ordre' && !od) odStart(Math.floor(Math.random() * D.ordre.length));
+  }
+  addEventListener('hashchange', tab);
+
+  // ---------- fiche méthode + banque de phrases ----------
+  $('steps').innerHTML = D.fiche.map((s, i) => `<li class="step"><div class="sh"><b>${i + 1}</b><div><h3>${esc(s.t)}</h3><small>${esc(s.d)}</small></div></div><ul>${s.p.map((p) => `<li>${fmt(p)}</li>`).join('')}</ul></li>`).join('');
+  let bankCat = '';
+  function drawBank() {
+    chips($('cats'), bankCat, (k) => { bankCat = k; drawBank(); });
+    $('bank').innerHTML = D.phrases.filter((p) => !bankCat || p.k === bankCat).map((p) => `<article class="ph" style="--c:${CAT[p.k].c}">
+      <header>${tag(p.k)}<span class="fn">${esc(p.q)}</span>${box(p) >= 2 ? '<span class="ok">✓ maîtrisée</span>' : ''}</header>
+      <p class="tp">${blanks(p.t)}</p>
+      <p class="ex"><small>Exemple</small>${esc(p.ex)}</p>
+      <p class="pk">${esc(p.pk)}</p></article>`).join('');
+  }
+
+  // ---------- flashcards ----------
+  const SERIE = 12;
+  let fc = null, fcCat = '';
+  function fcStart(k) {
+    fcCat = k;
+    chips($('fcats'), k, (x) => fcStart(x));
+    const pool = D.phrases.filter((p) => !k || p.k === k);
+    // les moins sues d'abord, au hasard à niveau égal
+    const q = shuffle(pool).sort((a, b) => box(a) - box(b)).slice(0, SERIE);
+    fc = { q, n: q.length, sues: 0, rates: new Set(), shown: false };
+    fcDraw();
+  }
+  function fcDraw() {
+    const el = $('fc');
+    const m = mastered(fcCat), tot = D.phrases.filter((p) => !fcCat || p.k === fcCat).length;
+    const su = mastered(fcCat, 1);
+    const meter = `<div class="sbar"><span>${su} / ${tot} phrases sues${m ? `, dont ${m} maîtrisée${m > 1 ? 's' : ''}` : ''}${fcCat ? ' dans cette catégorie' : ''}</span><span>${fc.q.length ? `Encore ${fc.q.length} carte${fc.q.length > 1 ? 's' : ''}` : ''}</span></div><div class="meter"><i style="width:${tot ? Math.round(100 * su / tot) : 0}%"></i></div>`;
+    if (!fc.q.length) {
+      const first = fc.n - fc.rates.size;
+      el.innerHTML = meter + `<div class="done"><h2>Série terminée</h2><p>${first} / ${fc.n} du premier coup${fc.rates.size ? ` · ${fc.rates.size} revue${fc.rates.size > 1 ? 's' : ''} jusqu'à la retenir` : ''}.</p><div class="acts"><button class="btn primary" type="button" id="fc-again">Nouvelle série</button><a class="btn" href="#formulation">S'exercer : meilleure formulation</a></div></div>`;
+      $('fc-again').onclick = () => fcStart(fcCat);
+      return;
+    }
+    const p = fc.q[0];
+    el.innerHTML = meter + `<div class="flash" style="--c:${CAT[p.k].c}">
+      ${tag(p.k)}
+      <p class="lead">Quelle phrase type pour…</p>
+      <p class="q">${esc(p.q)}</p>
+      ${fc.shown ? `<div class="r"><p class="tp">${blanks(p.t)}</p><p class="ex"><small>Exemple</small>${esc(p.ex)}</p><p class="pk"><small>Pourquoi ça marche</small>${esc(p.pk)}</p></div>`
+        : '<p class="tip">Dis-la ou écris-la avec un exemple tiré de ton cours avant de retourner la carte.</p>'}
+    </div>` + (fc.shown
+      ? '<div class="ans"><button class="again" type="button" data-a="0">À revoir<kbd>1</kbd></button><button class="good" type="button" data-a="1">Je savais<kbd>2</kbd></button></div>'
+      : '<button class="show" type="button" id="fc-show">Voir la phrase type<kbd>Espace</kbd></button>');
+    if (!fc.shown) $('fc-show').onclick = () => { fc.shown = true; fcDraw(); };
+    else el.querySelector('.ans').onclick = (e) => { const b = e.target.closest('button'); if (b) fcAnswer(b.dataset.a === '1'); };
+  }
+  function fcAnswer(ok) {
+    const p = fc.q.shift();
+    if (ok) setBox(p, Math.min(3, box(p) + 1));
+    else { setBox(p, 0); fc.rates.add(p.t); fc.q.splice(Math.min(3, fc.q.length), 0, p); }
+    fc.shown = false; fcDraw();
+  }
+  addEventListener('keydown', (e) => {
+    if (cur !== 'cartes' || !fc || !fc.q.length || e.target.closest('input,textarea,select') || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!fc.shown && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); fc.shown = true; fcDraw(); }
+    else if (fc.shown && (e.key === '1' || e.key === '2')) { e.preventDefault(); fcAnswer(e.key === '2'); }
+  });
+
+  // ---------- meilleure formulation ----------
+  const NQ = 8;
+  let ch = null;
+  function chStart() {
+    ch = { q: shuffle(D.choix).slice(0, NQ).map((c) => ({ ...c, o: shuffle(c.o) })), i: 0, ok: 0, miss: [], done: false };
+    chDraw();
+  }
+  function chDraw() {
+    const el = $('ch');
+    if (ch.i >= ch.q.length) {
+      const n = ch.q.length, s = ch.ok;
+      const mot = s === n ? 'Sans faute : ces formulations sont acquises.' : s >= n * 0.75 ? 'Très bien : relis les explications des erreurs ci-dessous.' : 'Relis les formulations justes ci-dessous, puis refais une série.';
+      el.innerHTML = `<div class="done"><p class="score">${s} / ${n}</p><p>${mot}</p>` +
+        (ch.miss.length ? `<ul class="miss">${ch.miss.map((c) => `<li><small>${esc(c.ctx)}</small>${esc(c.o.find((o) => o[1])[0])}</li>`).join('')}</ul>` : '') +
+        `<div class="acts"><button class="btn primary" type="button" id="ch-again">Nouvelle série</button><a class="btn" href="#flashcards">Apprendre les phrases types</a></div></div>`;
+      $('ch-again').onclick = chStart;
+      return;
+    }
+    const c = ch.q[ch.i];
+    el.innerHTML = `<div class="sbar"><span>${tag(c.k)}</span><span>Question ${ch.i + 1} / ${ch.q.length} · ${ch.ok} juste${ch.ok > 1 ? 's' : ''}</span></div>
+      <div class="qbox"><small>Quelle est la meilleure formulation ?</small><h2>${esc(c.ctx)}</h2></div>
+      <div class="opts">${c.o.map((o, j) => `<button class="opt" type="button" data-j="${j}"><span>${esc(o[0])}</span><span class="why" hidden>${o[1] ? '<b>✓ La formulation à retenir.</b> ' : '<b>✗</b> '}${esc(o[2])}</span></button>`).join('')}</div>
+      <div class="nx" hidden><button class="btn primary" type="button" id="ch-next">${ch.i + 1 < ch.q.length ? 'Question suivante →' : 'Voir mon score'}</button></div>`;
+    el.querySelector('.opts').onclick = (e) => {
+      const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+      const pick = c.o[+b.dataset.j];
+      if (pick[1]) ch.ok++; else ch.miss.push(c);
+      el.querySelectorAll('.opt').forEach((x) => {
+        const o = c.o[+x.dataset.j];
+        x.disabled = true;
+        x.classList.add(o[1] ? 'ok' : x === b ? 'ko' : 'dim');
+        x.querySelector('.why').hidden = false;
+      });
+      el.querySelector('.nx').hidden = false;
+      $('ch-next').focus({ preventScroll: true });
+    };
+    el.querySelector('.nx').onclick = () => { ch.i++; chDraw(); el.scrollIntoView({ block: 'nearest' }); };
+  }
+
+  // ---------- remettre l'introduction dans l'ordre ----------
+  const ROLE_C = { accroche: CAT.accroche.c, termes: CAT.termes.c, bornes: CAT.bornes.c, tension: CAT.transition.c, problematique: CAT.problematique.c, annonce: CAT.annonce.c };
+  const ROLE_ORDER = D.ordre[0].b.map((b) => b[0]);
+  const roleTag = (r) => `<span class="tag" style="--c:${ROLE_C[r]}">${esc(D.roles[r])}</span>`;
+  $('od-s').innerHTML = D.ordre.map((x, i) => `<option value="${i}">${esc(x.s)}</option>`).join('');
+  $('od-s').onchange = () => odStart(+$('od-s').value);
+  let od = null;
+  function odStart(i) {
+    $('od-s').value = i;
+    const x = D.ordre[i];
+    od = { i, x, pool: shuffle(x.b.map((_, j) => j)), placed: [], checked: false };
+    odDraw();
+  }
+  function odDraw() {
+    const { x } = od;
+    const blk = (j, where, k) => {
+      let cls = 'blk', rl = '';
+      if (od.checked && where === 'placed') {
+        const good = j === k;
+        cls += good ? ' ok' : ' ko';
+        rl = `<span class="rl">${good ? '✓ ' + esc(D.roles[x.b[j][0]]) : `✗ C'est : ${esc(D.roles[x.b[j][0]])} · ici, il fallait : ${esc(D.roles[ROLE_ORDER[k]])}`}</span>`;
+      }
+      return `<li><button class="${cls}" type="button" data-w="${where}" data-j="${j}"${od.checked ? ' disabled' : ''}>${esc(x.b[j][1])}${rl}</button></li>`;
+    };
+    const good = od.placed.filter((j, k) => j === k).length;
+    $('od').innerHTML = `<div class="subj"><small>Introduction à reconstituer</small><h2>${esc(x.s)}</h2></div>
+      <details class="hint"><summary>Rappel : les étapes d'une introduction</summary><ol>${ROLE_ORDER.map((r) => `<li>${esc(D.roles[r])}</li>`).join('')}</ol></details>
+      <div class="od${od.checked ? ' one' : ''}">
+        ${od.checked ? '' : `<div><h3>Blocs à placer</h3>${od.pool.length ? `<ul class="pool">${od.pool.map((j) => blk(j, 'pool')).join('')}</ul>` : '<p class="cap">Tous les blocs sont placés : vérifie ton ordre, ou touche un bloc pour le retirer.</p>'}</div>`}
+        <div><h3>Ton introduction</h3><ol class="placed">${od.placed.map((j, k) => blk(j, 'placed', k)).join('')}</ol></div>
+      </div>
+      <div class="row" style="margin-top:14px">
+        ${od.checked ? '' : `<button class="btn primary" type="button" id="od-check"${od.pool.length ? ' disabled' : ''}>Vérifier</button>`}
+        <button class="btn" type="button" id="od-reset">Recommencer</button>
+        <button class="btn" type="button" id="od-next">Autre sujet</button>
+      </div>
+      ${od.checked ? `<div class="res"><p class="score">${good} / ${x.b.length}</p><p class="cap">${good === x.b.length ? 'Parfait : chaque bloc est à sa place.' : 'Compare avec l\'introduction dans le bon ordre ci-dessous.'}</p>
+        <div class="final"><h3>L'introduction dans le bon ordre</h3>${x.b.map((b) => `<p>${roleTag(b[0])}${esc(b[1])}</p>`).join('')}</div></div>` : ''}`;
+    $('od').onclick = (e) => {
+      const b = e.target.closest('.blk');
+      if (b && !od.checked) {
+        const j = +b.dataset.j;
+        if (b.dataset.w === 'pool') { od.pool = od.pool.filter((v) => v !== j); od.placed.push(j); }
+        else { od.placed = od.placed.filter((v) => v !== j); od.pool.push(j); }
+        odDraw(); return;
+      }
+      if (e.target.id === 'od-check') { od.checked = true; odDraw(); $('od').querySelector('.res').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+      if (e.target.id === 'od-reset') odStart(od.i);
+      if (e.target.id === 'od-next') odStart((od.i + 1) % D.ordre.length);
+    };
+  }
+
+  addEventListener('hgg-sync', () => { if (cur === 'fiche') drawBank(); else if (cur === 'cartes' && fc && !fc.shown) fcDraw(); });
+  tab();
+}
+</script>
+</body>
+</html>
