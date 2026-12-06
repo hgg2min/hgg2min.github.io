@@ -139,26 +139,17 @@ html[data-theme=dark] #hgg-pop .x:hover{background:#2A2825}
 /* contraste lisible (WCAG AA) pour les petites indications grises du lexique */
 html:not([data-theme=dark]) .lexitem .loc{color:#6F685C}
 
-/* ---- montre à gousset : déplie le complément (contexte + explication) de l'article ---- */
-.hgg-watch{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:30px;height:30px;margin-left:8px;padding:0;border:0;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#FFF6D6,#F1DFA4 70%,#E2C674);color:#7A5A12;cursor:pointer;box-shadow:0 1px 3px rgba(80,55,0,.35),inset 0 0 0 1.5px #B88A1E;transition:transform .15s,box-shadow .15s}
-.hgg-watch:hover{transform:translateY(-1px) rotate(-8deg);box-shadow:0 3px 8px rgba(80,55,0,.35),inset 0 0 0 1.5px #9A7214}
-.hgg-watch:focus-visible{outline:3px solid #E0B21F;outline-offset:2px}
-.hgg-watch svg{width:22px;height:22px;overflow:visible}
-.hgg-watch .bow{fill:none;stroke:currentColor;stroke-width:1.4}
-.hgg-watch .crown,.hgg-watch .pin{fill:currentColor}
-.hgg-watch .case{fill:#FFFBEF;stroke:currentColor;stroke-width:1.7}
-.hgg-watch .tk{stroke:currentColor;stroke-width:1.2;stroke-linecap:round}
-.hgg-watch .hh,.hgg-watch .mh{stroke:currentColor;stroke-linecap:round;transform-box:view-box;transform-origin:12px 14.6px}
-.hgg-watch .hh{stroke-width:1.9}.hgg-watch .mh{stroke-width:1.4}
-.hgg-watch[aria-expanded=true]{background:radial-gradient(circle at 35% 30%,#C99A2E,#8A6414);color:#FFF3CF;box-shadow:0 0 0 3px rgba(224,178,31,.28),inset 0 0 0 1.5px #6E4F0E}
-.hgg-watch[aria-expanded=true] .case{fill:#5E440C}
-/* on remonte le temps : les aiguilles tournent à l'envers */
-.hgg-watch.rew .mh{animation:hggRewM .75s cubic-bezier(.3,.6,.3,1)}.hgg-watch.rew .hh{animation:hggRewH .75s cubic-bezier(.3,.6,.3,1)}
-.hgg-watch.fwd .mh{animation:hggFwdM .5s ease-out}.hgg-watch.fwd .hh{animation:hggFwdH .5s ease-out}
-@keyframes hggRewM{from{transform:rotate(0)}to{transform:rotate(-720deg)}}@keyframes hggRewH{from{transform:rotate(0)}to{transform:rotate(-60deg)}}
-@keyframes hggFwdM{from{transform:rotate(-360deg)}to{transform:rotate(0)}}@keyframes hggFwdH{from{transform:rotate(-30deg)}to{transform:rotate(0)}}
-@media (prefers-reduced-motion:reduce){.hgg-watch .mh,.hgg-watch .hh{animation:none!important}}
+/* ---- chevron sobre : déplie le complément (contexte + explication) de l'article ---- */
+.hgg-watch{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:28px;height:28px;margin-left:6px;padding:0;border:0;border-radius:50%;
+  background:none;color:#8C857A;cursor:pointer;transition:color .15s,background-color .15s}
+.hgg-watch:hover{color:#4F4A41;background:rgba(0,0,0,.04)}
+.hgg-watch:focus-visible{outline:2px solid #8C857A;outline-offset:2px}
+.hgg-watch svg{width:22px;height:22px}
+.hgg-watch .ring,.hgg-watch .chev{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.hgg-watch .chev{transform-box:view-box;transform-origin:12px 12px;transition:transform .25s ease}
+.hgg-watch[aria-expanded=true]{color:#4F4A41}
+.hgg-watch[aria-expanded=true] .chev{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.hgg-watch .chev{transition:none}}
 .hgg-ex{display:grid;grid-template-rows:0fr;max-width:880px;margin:0;visibility:hidden;transition:grid-template-rows .32s ease,margin .32s ease,visibility 0s .32s}
 .hgg-ex.open{grid-template-rows:1fr;margin:10px 0 12px;visibility:visible;transition:grid-template-rows .32s ease,margin .32s ease}
 .hgg-ex>.b{min-height:0;overflow:hidden;border-radius:12px;background:#F6F0E0;border-left:4px solid #C9A227;font:16.5px/1.62 Inter,system-ui,sans-serif;color:#2E2B26;padding:0 16px}
@@ -168,10 +159,10 @@ html:not([data-theme=dark]) .lexitem .loc{color:#6F685C}
 .hgg-ex p{margin:0 0 8px}
 .hgg-ex p:last-child{margin-bottom:0}
 html.hgg-quiz .hgg-ex,html.hgg-quiz .hgg-watch{display:none}
-html[data-theme=dark] .hgg-watch{background:radial-gradient(circle at 35% 30%,#5A4A22,#3A2F14);color:#F0D27A;box-shadow:inset 0 0 0 1.5px #8A6D1E}
-html[data-theme=dark] .hgg-watch .case{fill:#2A2414}
+html[data-theme=dark] .hgg-watch{color:#A39C8F}
+html[data-theme=dark] .hgg-watch:hover,html[data-theme=dark] .hgg-watch[aria-expanded=true]{color:#E4DED2;background:rgba(255,255,255,.06)}
 html[data-theme=dark] .hgg-ex>.b{background:#24211A;color:#D6D1C6}
 html[data-theme=dark] .hgg-ex.open>.b{box-shadow:inset 0 0 0 1px #3A3424}
 html[data-theme=dark] .hgg-ex h5{color:#E0BE5A}
-@media (max-width:640px){.hgg-watch{width:28px;height:28px;margin-left:6px}.hgg-ex>.b{font-size:15.5px}.hgg-ex.open>.b{padding:11px 13px}}
+@media (max-width:640px){.hgg-watch{width:30px;height:30px;margin-left:4px}.hgg-ex>.b{font-size:15.5px}.hgg-ex.open>.b{padding:11px 13px}}
 @media print{.hgg-watch{display:none!important}.hgg-ex:not(.open){display:none}.hgg-ex>.b{background:none;box-shadow:none}}

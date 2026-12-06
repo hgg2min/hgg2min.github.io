@@ -319,14 +319,12 @@
   })();
 
   // ---------- contexte et explication sous chaque article (explications/<fiche>.json) ; menu dépliant si l'article devient long ----------
-  // ---------- montre à gousset : on « remonte le temps » pour déplier le complément (contexte + explication) d'un article ----------
+  // ---------- chevron sobre : déplie le complément (contexte + explication) d'un article ----------
   (function () {
     var X = window.HGG_EXPL;
     if (!X) return;
     var LAB = { notion: 'Comment ça fonctionne', evenement: 'Ce qui se joue', auteur: 'Le raisonnement' };
-    var WATCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle class="bow" cx="12" cy="2.9" r="1.8"/><rect class="crown" x="10.5" y="4.4" width="3" height="2.3" rx=".7"/>' +
-      '<circle class="case" cx="12" cy="14.6" r="7.9"/><path class="tk" d="M12 7.9v1.5M18.7 14.6h-1.5M12 21.3v-1.5M5.3 14.6h1.5"/>' +
-      '<path class="hh" d="M12 14.6V11"/><path class="mh" d="M12 14.6h4.3"/><circle class="pin" cx="12" cy="14.6" r="1.1"/></svg>';
+    var WATCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ring" cx="12" cy="12" r="9.5"/><path class="chev" d="M8 10.5l4 4 4-4"/></svg>';
     function fmt(p) { return esc(p.trim()).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>'); }
     function paras(s) { return s.split(/\n\s*\n/).filter(function (p) { return p.trim(); }).map(function (p) { return '<p>' + fmt(p) + '</p>'; }).join(''); }
     var n = 0;
@@ -337,21 +335,20 @@
       var btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'hgg-watch';
       btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', id);
-      btn.title = 'Remonter le temps : contexte et explication';
+      btn.title = 'Approfondir : contexte et explication';
       btn.setAttribute('aria-label', 'Contexte et explication' + (title ? ' : ' + txt(title) : ''));
       btn.innerHTML = WATCH;
       var box = document.createElement('div');
       box.className = 'hgg-ex'; box.id = id; box.setAttribute('role', 'region'); box.setAttribute('aria-label', 'Contexte et explication');
       box.innerHTML = '<div class="b">' + (x.c ? '<h5>Contexte</h5>' + paras(x.c) : '') + (x.f ? '<h5>' + (LAB[x.k] || LAB.notion) + '</h5>' + paras(x.f) : '') + '</div>';
       box.inert = true;
-      // la montre se place au bout de la ligne de titre ; le complément s'ouvre juste dessous, avant les points clés
+      // le chevron se place au bout de la ligne de titre ; le complément s'ouvre juste dessous, avant les points clés
       var at = en.querySelector(':scope > .pts, :scope > .sub');
       en.insertBefore(btn, at); en.insertBefore(box, at);
       btn.addEventListener('click', function (e) {
         e.preventDefault(); e.stopPropagation();
         var open = btn.getAttribute('aria-expanded') !== 'true';
         btn.setAttribute('aria-expanded', open); box.classList.toggle('open', open); box.inert = !open;
-        btn.classList.remove('rew', 'fwd'); void btn.offsetWidth; btn.classList.add(open ? 'rew' : 'fwd');
         if (navigator.vibrate) try { navigator.vibrate(8); } catch (er) {}
       });
     });

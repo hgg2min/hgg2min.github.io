@@ -240,7 +240,7 @@ const withPrint = (h) => {
   if (!/name="viewport"/i.test(h)) h = h.replace(/<meta charset="utf-8">/i, '$&\n<meta name="viewport" content="width=device-width, initial-scale=1">');
   return h.replace('</head>', PRINT_CSS + '</head>').replace('</body>', PRINT_JS + '</body>');
 };
-// complément de chaque article (montre à gousset dans la fiche en ligne) : seulement la version « long », rédigée pour compléter l'article sans le répéter
+// complément de chaque article (chevron dans la fiche en ligne) : seulement la version « long », rédigée pour compléter l'article sans le répéter
 const STOP = new Set('alors aussi autre autres avec avoir bien cela celle celles celui ceux cette ces dans depuis deux donc dont elle elles encore entre est etre fait faire font leur leurs lors mais meme moins tous tout toute toutes plus pour quand que qui sans selon sont sous suite tres une avant apres comme ainsi enfin elle ils son ses sur par pas peu ont'.split(' '));
 const words = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/<[^>]+>/g, ' ').match(/[a-z0-9]{4,}/g) || [];
 const explFiche = (f) => {
