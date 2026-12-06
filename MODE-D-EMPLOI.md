@@ -101,7 +101,10 @@ Pour corriger ou compléter l'une de ces fiches (par exemple avec tes notes manu
 
 ## Exercices
 Page **Exercices** (icône crayon dans la barre du haut) :
-- **Page blanche** : choisis un chapitre et un sujet (ou 🎲 Au hasard), lance le chrono, écris tout ce que tu sais puis clique sur **Corriger**. Chaque carte du cours devient un sujet. La correction automatique cherche dans ta réponse les dates, acteurs, lieux, chiffres et notions de la carte. Elle comprend les synonymes (USA = États-Unis = Américains, URSS = Soviétiques, OTAN = Alliance atlantique…), les mots de la même famille (communisme / communiste) et pardonne les fautes de frappe (Kenan → Kennan). Elle donne un crédit partiel (orange, « à préciser ») pour une date sans le jour, une année à un an près ou un chiffre approximatif, signale les dates qui ne collent pas au sujet, mesure la cohérence de ton vocabulaire et l'argumentation (connecteurs logiques). Note sur 20, **éléments manquants en rouge**. Elle ne juge pas la justesse du raisonnement.
+- **Page blanche** : le panneau propose directement **un sujet tiré au hasard** (de préférence un sujet jamais traité ou mal réussi ; la ligne sous le titre donne ta dernière note). **🎲 Un autre sujet** en tire un nouveau ; **☰ Choisir dans la liste** ouvre le carrousel de tous les sujets du chapitre, pour qui veut choisir. Chaque carte du cours devient un sujet. Lance le chrono, écris tout ce que tu sais, puis **Corriger**.
+  - **La correction suit le même algorithme que les questions de cours**, avec un barème tiré de l'article : **une idée attendue par puce** de la carte (en question courte, s'y ajoute le repère que le titre ne donne plus : auteur, date). Chaque idée se reconnaît à ses mots-clés : les éléments en couleur de la puce (dates, acteurs, lieux, chiffres, notions) et, à défaut, ses mots les plus rares (le barème est fabriqué par `outils/build.mjs`, objet `BM`). Idée acquise avec 2 mots-clés sur 3 (tous s'il n'y en a que 1 ou 2), à moitié avec un seul.
+  - Note = moyenne des idées (en question courte, les 4 meilleures), **+ 0,5 par élément « bien vu en plus »** (une année ou un nom propre juste tiré de l'explication de l'article, 2 points au plus), plafonnée à 10 si la réponse fait moins de 25 mots (10 en question courte).
+  - Affichage : chaque idée ✓ / ≈ / ✗ avec, dans son texte, **en vert** les mots que tu as dits, **en jaune** ceux à moitié là, **soulignés en rouge** ceux qui manquaient ; « À corriger » pour une année à un an près ; « Dates à vérifier » pour une année loin de toutes celles du cours sur ce sujet ; un ou deux conseils ; **ta réponse corrigée** surlignée. **Touche le rond d'une idée** pour la rectifier (✗ → ✓ → ≈) : la note, ta progression et « Mes erreurs » suivent. Les idées manquantes vont dans « Mes erreurs » si la note est sous 14.
 - **Défi du jour** : 10 questions à choix multiple tirées des flashcards, les mêmes pour tout le monde le même jour. Les 4 propositions sont volontairement proches (mêmes phrases avec des dates ou des chiffres légèrement changés, ou réponses de même forme). Tant que le défi du jour n'est pas fait, un bouton rouge **Défi du jour** s'affiche en haut de l'accueil ; il disparaît une fois le défi réalisé. Le score du premier essai est gardé, avec la série de jours d'affilée (synchronisée si tu es connecté).
 - **Mode question** (bouton en haut de la page blanche) : au lieu de « écris tout ce que tu sais », une question précise sur un élément du cours (« Plan Marshall : quel en était le but, et que prévoyait-il ? »), corrigée de la même façon mais en attendant une réponse plus courte.
 Les sujets se mettent à jour tout seuls quand tu ajoutes ou modifies une fiche.
@@ -365,7 +368,7 @@ Il faut republier `firestore.rules` dans la console Firebase pour que les noms s
 
 Page blanche, défi du jour, khôlles et Placer commencent par un panneau de réglages au milieu de l'écran (roulettes + gros bouton « Commencer »).
 - Au clic, un tampon « C'est parti ! » (ou « Tirage ! ») s'affiche, le panneau s'efface et le sujet tombe comme un coup de tampon.
-- Khôlles et « sujet au hasard » : les titres défilent façon machine à sous avant que le vrai sujet s'arrête.
+- Khôlles et « 🎲 Un autre sujet » de la page blanche : les titres défilent façon machine à sous avant que le vrai sujet s’arrête.
 - Flashcards et entraînement des frises : même tampon au démarrage.
 - « ✕ Quitter » ou « ← Réglages » ramène au panneau. Dans Placer, une série commencée se reprend (« Reprendre la série »).
 
@@ -466,7 +469,7 @@ Après chaque réponse, la fiche de l'événement s'affiche en grand, en haut de
 - **Mode 2 minutes** : sprint de rappel chronométré, combo et record.
 - **Plan de dissertation** : remettre dans l'ordre les parties d'un sujet, puis ranger des exemples dans la bonne partie.
 - **Ordre de grandeur** : estimer un chiffre clé du cours sur une règle (10 points si pile dessus).
-- **Page blanche** : la correction surligne ce que tu as trouvé avec le code couleur du site (dates, personnes, lieux, chiffres, notions).
+- **Page blanche** : la correction surligne ta réponse : en vert ce qui rapporte des points, en jaune ce qui est à moitié juste, en orange les dates à vérifier, en bleu le contexte « bien vu en plus ».
 
 ## Dans les fiches (téléphone)
 - **🧠 Me tester** (en bas) : dates, noms, lieux, chiffres et notions sont masqués ; touche pour révéler, puis « Je savais / À revoir ».
@@ -698,8 +701,14 @@ Outils de révision → **Questions de cours** (ou `exercices.html#questions-de-
 - Choisis tes chapitres et 3, 5 ou 10 questions. Réponds en quelques phrases (Ctrl+Entrée pour corriger), ou « Je sèche » pour voir directement ce qu'il fallait dire.
 - **La correction** : une note sur 20 et une mention, puis chaque élément du barème marqué ✓ (acquis), ≈ (en partie) ou ✗ (manquant), ta réponse, et les liens « Relire dans le cours ». Si tu pars relire un article, la série reprend où tu en étais.
 - **Correction par l'IA** (quand elle est branchée) : Gemini lit ta réponse comme un prof, d'après le barème et les articles du cours. Il comprend une idée formulée autrement, commente chaque élément, relève les erreurs (« Bandung, c'est 1955, pas 1956 »), signale ce qui est bien vu en plus, et donne un conseil. Ta réponse et la question sont alors envoyées à Gemini (Google), par le projet Firebase du site.
-- **Sans IA** (pas encore branchée, hors ligne, ou quota du jour épuisé) : le site corrige seul d'après les mots-clés du barème. Les mots déjà dans la question ne rapportent rien (recopier la question = 0), une faute de frappe est tolérée, les dates et chiffres doivent être exacts. Touche un élément pour le valider si tu l'avais dit autrement : la note se recalcule.
-- **Les questions reviennent** : la dernière note de chaque question est gardée (et synchronisée avec ton compte). Les jamais faites et les moins bien réussies passent en premier, et une question réussie il y a moins d'un jour attend son tour.
+- **Sans IA** (pas encore branchée, hors ligne, ou quota du jour épuisé) : le site corrige seul d'après les mots-clés du barème, avec le correcteur commun à la page blanche (`CORR` dans `outils/gabarits/exercices.html`) :
+  - il comprend les **synonymes et les pays avec leurs adjectifs** (USA = États-Unis = Américains, Pologne = polonais, URSS = Union soviétique…), une faute de frappe dans les mots longs ;
+  - les mots déjà dans la question ne rapportent rien (recopier la question = 0) ; un élément dont tout est dans la question ne compte pas (rond gris « ? ») ;
+  - une **année à un an près** compte à moitié et s'affiche dans « À corriger » (« Tu as écrit 1898 : le cours dit 1899 ») ; une année loin de toutes celles du sujet s'affiche dans « Dates à vérifier », sans retirer de points ;
+  - dans chaque élément attendu, **en vert** les mots-clés que tu as dits, **en jaune** à moitié, **soulignés en rouge** ceux qui manquaient ; ta réponse s'affiche **corrigée et surlignée** ; un ou deux **conseils** (dates à retenir, développer, relier les idées) ;
+  - touche le rond d'un élément pour le rectifier (✗ → ✓ → ≈ → ✗) : la note se recalcule.
+- **Les questions reviennent (répétition espacée)** : la dernière note de chaque question est gardée (et synchronisée avec ton compte), avec le nombre de réussites d'affilée (12/20 et plus). Une question ratée revient dès le lendemain ; une question réussie revient au bout de 3 jours, puis 7, 15 et 30 jours à chaque nouvelle réussite. Les jamais faites passent en premier.
+- **Refaire les questions ratées** : en fin de série, un bouton relance tout de suite les questions notées sous 12/20, après avoir lu leur correction.
 
 ### Brancher l'IA (une fois, dans la console Firebase du projet hgg-cb0c6)
 

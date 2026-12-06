@@ -262,6 +262,25 @@ html.hgg-exo{--exo-w:1220px}
 .qc-box{margin:12px 0;padding:10px 14px;border-radius:10px;border-left:4px solid}
 .qc-box.ko{border-color:#B3372C;background:color-mix(in srgb,#B3372C 8%,var(--card))}.qc-box.ok{border-color:#1E7A4C;background:color-mix(in srgb,#1E7A4C 8%,var(--card))}
 .qc-box ul{margin:6px 0 0;padding-left:18px}
+.qc-box p{margin:4px 0 0}
+.qc-box.warn{border-color:#C2410C;background:color-mix(in srgb,#C2410C 8%,var(--card))}
+.qc-pts li.na>:first-child{background:#7B8794}
+/* correction surlignée : retrouvé (vert), à moitié (jaune), manquant (souligné rouge), à vérifier (orange), en plus (bleu) */
+mark.cw{color:inherit;border-radius:3px;padding:0 2px;background:none}
+mark.cw.hit{background:color-mix(in srgb,#1E7A4C 20%,transparent)}
+mark.cw.part{background:color-mix(in srgb,#C9A227 32%,transparent)}
+mark.cw.gap{padding:0;text-decoration:underline wavy light-dark(#B3372C,#F08A7E);text-decoration-thickness:1.5px;text-underline-offset:3px}
+mark.cw.warn{background:color-mix(in srgb,#C2410C 24%,transparent)}
+mark.cw.plus{background:color-mix(in srgb,#1C5FA8 18%,transparent)}
+.qc-mine p{color:var(--ink)!important;line-height:1.6}
+/* page blanche : le sujet tiré au hasard */
+.pb-pick{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg2);text-align:center}
+.pb-pick b{display:block;font:600 clamp(18px,2.6vw,22px)/1.3 Georgia,serif;overflow-wrap:anywhere}
+.pb-pick small{display:block;margin-top:5px;color:var(--sub);font-size:13px}
+.pb-acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:2px}
+.pb-a{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font:600 13.5px Inter,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.pb-a:hover{background:var(--bg2)}
+.pb-a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .qc-tip{margin:12px 0 0}
 .qc-mine{margin:12px 0 0}.qc-mine summary{cursor:pointer;font-weight:600;font-size:14px}.qc-mine p{color:var(--sub);margin:6px 0 0}
 .qc-rel{font-size:14px;margin:12px 0 0;line-height:1.6}
@@ -339,9 +358,12 @@ html.hgg-exo{--exo-w:1220px}
         <div class="lf"><label class="lt" for="ch">Chapitre</label><select id="ch"></select></div>
         <div class="lf"><label class="lt" for="dur">Chrono</label><select id="dur"><option value="120">2 minutes</option><option value="180" selected>3 minutes</option><option value="300">5 minutes</option><option value="0">Sans chrono</option></select></div>
       </div>
-      <div class="lf"><label class="lt" for="su">Sujet</label><select id="su"></select></div>
+      <div class="lf"><span class="lt">Ton sujet, tiré au hasard</span>
+        <div class="pb-pick" data-reveal><b id="pb-t"></b><small id="pb-m"></small></div>
+        <div class="pb-acts"><button class="pb-a" type="button" id="rand">🎲 Un autre sujet</button><button class="pb-a" type="button" id="pb-choose" aria-expanded="false" aria-controls="pb-list">☰ Choisir dans la liste</button></div>
+      </div>
+      <div class="lf" id="pb-list" hidden><label class="lt" for="su">Tous les sujets</label><select id="su"></select></div>
       <button class="go" type="button" id="go">Commencer</button>
-      <button class="alt" type="button" id="rand">🎲 Ou tire un sujet au hasard</button>
     </div>
     <div class="hgg-work box">
       <button class="hgg-back-set" type="button" id="back">← Changer de sujet</button>
@@ -381,7 +403,17 @@ html.hgg-exo{--exo-w:1220px}
   function fillSujets() {
     const list = DATA.sujets.filter((s) => !ch.value || s.f === ch.value);
     su.innerHTML = list.map((s) => `<option value="${DATA.sujets.indexOf(s)}">${esc(s.t)}</option>`).join('');
-    pick(DATA.sujets[+su.value]);
+    pick(draw());
+  }
+  // tirage au hasard, en favorisant les sujets jamais traités ou mal réussis (un sujet réussi récemment sort rarement)
+  function draw(not) {
+    const list = DATA.sujets.filter((s) => !ch.value || s.f === ch.value), H = load('hgg-pb', {}), now = Date.now();
+    const w = (s) => { const h = H[s.f + '#' + s.a]; if (!h) return 3; const d = (now - (h.at || 0)) / 864e5; return h.last < 10 ? 3 : h.last < 14 ? 2 : d > 7 ? 1.5 : 0.4; };
+    const L = list.filter((s) => s !== not);
+    if (!L.length) return list[0];
+    let r = Math.random() * L.reduce((a, s) => a + w(s), 0);
+    for (const s of L) { r -= w(s); if (r <= 0) return s; }
+    return L[L.length - 1];
   }
   // mode « question courte » : une question précise sur la carte, formulée selon sa nature
   let qmode = load('hgg-pb-mode', 'pb') === 'q';
@@ -404,7 +436,9 @@ html.hgg-exo{--exo-w:1220px}
   function pick(s) {
     sujet = s;
     su.value = DATA.sujets.indexOf(s);
-    const f = fiche[s.f];
+    const f = fiche[s.f], h = load('hgg-pb', {})[s.f + '#' + s.a];
+    document.getElementById('pb-t').textContent = qmode ? question(s) : s.t;
+    document.getElementById('pb-m').textContent = `${f.n}. ${f.t}${h ? ` · dernière note : ${String(h.last).replace('.', ',')}/20` : ' · jamais traité'}`;
     document.getElementById('subject').innerHTML = qmode
       ? `<small>${f.n}. ${esc(f.t)}${s.loc ? ' · ' + esc(s.loc) : ''} · question courte</small><b>${esc(question(s))}</b>`
       : `<small>${f.n}. ${esc(f.t)}${s.loc ? ' · ' + esc(s.loc) : ''}</small><b>${esc(s.t)}</b><span class="cons">Écris tout ce que tu sais : définition, dates, acteurs, lieux, chiffres, causes et conséquences.</span>`;
@@ -413,12 +447,18 @@ html.hgg-exo{--exo-w:1220px}
   }
   ch.addEventListener('change', fillSujets);
   su.addEventListener('change', () => pick(DATA.sujets[+su.value]));
-  // au hasard : on lance directement, les titres défilent façon machine à sous avant que le sujet tombe
+  // un autre sujet au hasard : les titres défilent façon machine à sous avant que le nouveau sujet tombe
   document.getElementById('rand').addEventListener('click', () => {
-    const list = DATA.sujets.filter((s) => !ch.value || s.f === ch.value);
-    pick(list[Math.floor(Math.random() * list.length)]);
-    const b = document.querySelector('#subject b'), last = b.textContent;
-    HGG_LAUNCH(pbSec, () => { begin(); HGG_SHUFFLE(b, list.map((s) => s.t), last); }, 'Tirage !');
+    const list = DATA.sujets.filter((s) => !ch.value || s.f === ch.value), b = document.getElementById('pb-t');
+    pick(draw(sujet));
+    HGG_SHUFFLE(b, list.map((s) => s.t), b.textContent);
+  });
+  // la liste de tous les sujets (carrousel), seulement si on la demande
+  const pbChoose = document.getElementById('pb-choose'), pbList = document.getElementById('pb-list');
+  pbChoose.addEventListener('click', () => {
+    const on = pbList.hidden;
+    pbList.hidden = !on; pbChoose.setAttribute('aria-expanded', String(on));
+    pbChoose.textContent = on ? '✕ Fermer la liste' : '☰ Choisir dans la liste';
   });
 
   // chronomètre
@@ -463,7 +503,7 @@ html.hgg-exo{--exo-w:1220px}
   }
   answer.addEventListener('input', () => { clearTimeout(pbT); pbT = setTimeout(pbKeep, 400); });
   document.getElementById('go').addEventListener('click', () => { if (sujet) HGG_LAUNCH(pbSec, begin); });
-  document.getElementById('back').addEventListener('click', () => { if (window.HGG_EXO) HGG_EXO.off(); pbLeave(); });
+  document.getElementById('back').addEventListener('click', () => { const done = pbDone; if (window.HGG_EXO) HGG_EXO.off(); pbLeave(); if (done) pick(draw(sujet)); });
   document.getElementById('again').addEventListener('click', () => { stop(); pbDone = false; answer.value = ''; count(); document.getElementById('grade').innerHTML = ''; pbKeep(); answer.focus(); });
   const count = () => { const n = norm(answer.value).split(' ').filter(Boolean).length; document.getElementById('cnt').textContent = n ? n + ' mot' + (n > 1 ? 's' : '') : ''; };
   answer.addEventListener('input', count);
@@ -503,6 +543,13 @@ html.hgg-exo{--exo-w:1220px}
     ['kkguerrefroide', 'guerre froide'],
     ['kkpremiereguerre', 'premiere guerre mondiale', '1re guerre mondiale', 'grande guerre', '1gm', 'pgm'],
     ['kksecondeguerre', 'seconde guerre mondiale', 'deuxieme guerre mondiale', '2e guerre mondiale', '2gm', 'sgm'],
+    // pays et leurs adjectifs : « la Pologne » = « polonais(e)(s) »
+    ...'pologne:polonais russie:russe ukraine:ukrainien espagne:espagnol turquie:turc iran:iranien irak:irakien syrie:syrien liban:libanais cuba:cubain mexique:mexicain bresil:bresilien argentine:argentin belgique:belge autriche:autrichien hongrie:hongrois grece:grec portugal:portugais suede:suedois norvege:norvegien finlande:finlandais danemark:danois roumanie:roumain bulgarie:bulgare serbie:serbe croatie:croate maroc:marocain tunisie:tunisien senegal:senegalais congo:congolais nigeria:nigerian kenya:kenyan indonesie:indonesien pakistan:pakistanais afghanistan:afghan palestine:palestinien jordanie:jordanien europe:europeen afrique:africain asie:asiatique tchecoslovaquie:tchecoslovaque yougoslavie:yougoslave ethiopie:ethiopien hollande:hollandais irlande:irlandais ecosse:ecossais canada:canadien australie:australien chili:chilien venezuela:venezuelien angola:angolais mozambique:mozambicain cambodge:cambodgien laos:laotien birmanie:birman taiwan:taiwanais'.split(' ').map((x) => {
+      const [c, a] = x.split(':');
+      const f = a === 'turc' ? ['turc', 'turque', 'turcs', 'turques'] : a === 'grec' ? ['grec', 'grecque', 'grecs', 'grecques'] : /e$/.test(a) ? [a, a + 's']
+        : /ien$/.test(a) ? [a, a + 'ne', a + 's', a + 'nes'] : [a, a + 'e', a + 's', a + 'es'].filter((v, i, L) => L.indexOf(v) === i);
+      return ['kk' + c, c, ...f.filter((v) => v !== c)];
+    }),
   ].map(([k, ...ph]) => [k, ph.sort((x, y) => y.length - x.length)]);
   const ALIAS_RE = ALIAS.map(([k, ph]) => [k, new RegExp('(^| )(' + ph.map((x) => x.replace(/ /g, ' ')).join('|') + ')(?= |$)', 'g')]);
   const alias = (t) => { let x = ' ' + t + ' '; for (const [k, re] of ALIAS_RE) x = x.replace(re, '$1' + k); return x.replace(/\s+/g, ' ').trim(); };
@@ -568,6 +615,18 @@ html.hgg-exo{--exo-w:1220px}
   const CONNECT = ['car', 'donc', 'ainsi', 'en effet', 'alors que', 'cependant', 'pourtant', 'puisque', 'c est pourquoi', 'consequence', 'consequences', 'cause', 'causes', 'afin', 'grace a', 'malgre', 'par consequent', 'tandis que', 'mais', 'd abord', 'ensuite', 'enfin', 'en outre', 'notamment', 'a l inverse', 'face a', 'en reaction', 'ce qui'];
   const LABELS = { date: 'Dates', person: 'Acteurs', place: 'Lieux', chiffre: 'Chiffres', term: 'Notions' };
   const WEIGHT = { date: 1.3, chiffre: 1.2, person: 1, place: 0.8, term: 1 };
+  // ---------- correction : le même correcteur que les questions de cours (voir CORR plus bas) ----------
+  // Le barème vient de l'article du cours : une idée attendue par puce ; en question courte s'y ajoute le repère que le titre
+  // ne donne plus (auteur, date). Note = moyenne des idées (question courte : les 4 meilleures), + 0,5 par élément juste
+  // « en plus » tiré de l'explication de l'article (2 points au plus) ; plafonnée à 10 si la réponse est trop courte.
+  let PB = null;   // la dernière correction : { s : sujet, q : question courte, ans, en : énoncé, R : résultat, more : « en plus » }
+  const pbPoints = (s, q) => (q && s.hp ? [s.hp, ...s.bm] : s.bm);
+  const pbShort = (P) => P.R.words < (P.q ? 10 : 25);
+  function pbNote(P) {
+    let n = CORR.noteOf(P.R.pts, P.q ? 4 : 0) + Math.min(2, P.more.length * 0.5);
+    if (pbShort(P)) n = Math.min(n, 10);
+    return Math.max(0, Math.min(20, Math.round(n * 2) / 2));
+  }
   function correct() {
     if (!sujet) return;
     if (window.HGG_EXO) HGG_EXO.off();
@@ -575,84 +634,50 @@ html.hgg-exo{--exo-w:1220px}
     const box = document.getElementById('grade');
     if (norm(raw).split(' ').filter(Boolean).length < 5) { box.innerHTML = '<div class="grade"><p class="red">Écris au moins quelques phrases avant de demander la correction.</p></div>'; return; }
     stop(); pbDone = true; if (window.HGG_RUN) HGG_RUN.del('pb');
-    const A = { text: ' ' + norm(raw) + ' ', toks: new Set(toks(raw)), years: yearsOf(raw), nums: numsOf(raw) };
-    A.text = ' ' + alias(A.text.trim()) + ' ' + norm(raw) + ' ';
-    const res = {}, missing = {}, partial = [], hits = [], hitK = [];
-    let got = 0, total = 0;
-    for (const [kind, list] of Object.entries(sujet.k)) {
-      const uniq = [...new Set(list)];
-      res[kind] = [0, uniq.length];
-      for (const el of uniq) {
-        total += WEIGHT[kind];
-        const { c, why } = credit(kind, el, A);
-        got += WEIGHT[kind] * c;
-        res[kind][0] += c;
-        if (c >= 1) { hits.push(el); hitK.push([kind, el]); }
-        else if (c > 0) partial.push([kind, el, why]);
-        else (missing[kind] = missing[kind] || []).push(el);
-      }
-    }
-    // question courte : on n'attend que l'essentiel (5 éléments pondérés suffisent pour tout avoir)
-    const coverage = total ? (qmode ? Math.min(1, got / Math.min(total, 5)) : got / total) : 0;
-    // cohérence : vocabulaire du sujet retrouvé dans la réponse, et part de la réponse qui parle du sujet
-    const ref = new Set(toks(sujet.t + ' ' + sujet.txt));
-    const common = [...A.toks].filter((w) => near(w, ref));
-    const recall = Math.min(1, common.length / Math.min(ref.size, 28));
-    const precision = A.toks.size ? common.length / A.toks.size : 0;
-    const coherence = Math.min(1, 0.65 * recall + 0.35 * precision * 1.5);
-    // argumentation : connecteurs logiques variés
-    const nConn = CONNECT.filter((c) => A.text.includes(' ' + c + ' ')).length;
-    const argu = Math.min(1, nConn / 4);
-    // dates douteuses : années éloignées de toutes celles du cours sur ce sujet
-    const refYears = yearsOf(sujet.t + ' ' + sujet.txt);
-    const doubtful = refYears.length ? [...new Set(A.years)].filter((y) => refYears.every((r) => Math.abs(r - y) > 12)) : [];
-    const nWords = norm(raw).split(' ').length;
-    let note = 20 * (0.62 * coverage + 0.25 * coherence + 0.13 * argu) - Math.min(2, doubtful.length * 0.5);
-    if (nWords < (qmode ? 10 : 25)) note = Math.min(note, 10);   // réponse trop courte
-    const offTopic = coherence < 0.12 && coverage < 0.15;
-    if (offTopic) note = Math.min(note, 4);
-    note = Math.max(0, Math.min(20, Math.round(note * 2) / 2));
-    if (window.HGG_ERR) {
-      const miss = Object.entries(missing).map(([k, l]) => `${LABELS[k]} : ${l.join(', ')}`).join(' · ');
-      if (miss && note < 14) HGG_ERR.add({ id: 'pb:' + sujet.f + '#' + sujet.a, q: `Page blanche : « ${sujet.t} » — que te manquait-il ?`, r: miss, src: 'Page blanche', u: `cours/${sujet.f}#${sujet.a}` });
-      else HGG_ERR.ok('pb:' + sujet.f + '#' + sujet.a);
-    }
-    // mémorise le résultat de cette carte (page Progression)
-    const res_ = load('hgg-pb', {}), key = sujet.f + '#' + sujet.a, prev = res_[key] || { n: 0, best: 0 };
-    res_[key] = { n: prev.n + 1, best: Math.max(prev.best, note), last: note, at: Date.now() };
-    save('hgg-pb', res_);
+    const en = qmode ? question(sujet) : sujet.t;
+    PB = { s: sujet, q: qmode, ans: raw, en, R: CORR.grade(pbPoints(sujet, qmode), raw, en, sujet.y), more: CORR.extra(sujet.x, raw, en) };
+    pbRecord(true);
     if (window.HGG_PLAN_DONE) HGG_PLAN_DONE('pb');   // page blanche corrigée → cochée dans le programme du jour
-    const verdict = offTopic ? 'Hors sujet : ta réponse ne parle presque pas de ce sujet.' : note >= 16 ? 'Excellent : l\'essentiel y est.' : note >= 12 ? 'Bien : il manque encore quelques éléments.' : note >= 8 ? 'Moyen : relis la carte et complète les éléments en rouge.' : 'Insuffisant : la plupart des éléments attendus manquent.';
-    // ta réponse : mots reconnus surlignés en vert, dates douteuses en orange
-    const okToks = new Set([...common, ...hits.flatMap((h) => toks(h))]);
-    // couleur du code du site selon le type de l'élément retrouvé (date rouge, acteur vert, lieu rose, chiffre jaune, notion bleue)
-    const tokKind = {}; for (const [k, el] of hitK) for (const w of toks(el)) tokKind[w] = k;
-    const okNums = new Set(A.nums.filter((n) => [...hits, ...partial.map((p) => p[1])].some((h) => numsOf(h).includes(n))));
-    const shown = raw.split(/([\p{L}\d][\p{L}\d’'-]*)/u).map((part, i) => {
-      if (i % 2 === 0) return esc(part);
-      if (/^\d/.test(part)) { const n = parseFloat(part.replace(',', '.')); return doubtful.includes(n) ? `<span class="mark warn">${esc(part)}</span>` : okNums.has(n) ? `<span class="mark">${esc(part)}</span>` : esc(part); }
-      const t = toks(part)[0];
-      return t && okToks.has(t) ? `<span class="mark${tokKind[t] ? ' k-' + tokKind[t] : ''}">${esc(part)}</span>` : esc(part);
-    }).join('');
-    const color = note >= 12 ? '#1E7A4C' : note >= 8 ? '#C2410C' : '#C62828';
-    const bar = (label, v) => `<span>${label}</span><span class="bar"><i style="width:${Math.round(v * 100)}%;background:${v >= 0.6 ? '#1E7A4C' : v >= 0.3 ? '#C2410C' : '#C62828'}"></i></span>`;
-    box.innerHTML = `<div class="grade">
-      <div class="note"><b style="color:${color}">${String(note).replace('.', ',')}<small> / 20</small></b><p>${verdict}</p></div>
-      <div class="bars">${Object.entries(res).filter(([, v]) => v[1]).map(([k, [a, b]]) => bar(LABELS[k], a / b) + `<span>${String(Math.round(a * 10) / 10).replace('.', ',')} / ${b}</span>`).join('')}
-        ${bar('Cohérence', coherence)}<span>${Math.round(coherence * 100)} %</span>
-        ${bar('Argumentation', argu)}<span>${nConn} connecteur${nConn > 1 ? 's' : ''}</span></div>
-      ${Object.keys(missing).length ? `<div class="miss"><h3 class="red">Éléments manquants</h3><ul>${Object.entries(missing).map(([k, l]) => `<li><b>${LABELS[k]} :</b> <span class="red">${l.map(esc).join(' · ')}</span></li>`).join('')}</ul></div>` : '<p class="green" style="margin-top:12px">Aucun élément important ne manque !</p>'}
-      ${partial.length ? `<div class="miss"><h3 class="orange">À préciser</h3><ul>${partial.map(([k, el, why]) => `<li><span class="orange">${esc(el)}</span> <small>(${esc(why)})</small></li>`).join('')}</ul></div>` : ''}
-      ${doubtful.length ? `<p class="orange" style="margin:10px 0 0">Dates à vérifier : ${doubtful.join(', ')}, elles ne correspondent à aucune date du cours sur ce sujet.</p>` : ''}
-      <p style="margin:12px 0 0"><a class="btn" href="cours/${encodeURIComponent(sujet.f)}#${encodeURIComponent(sujet.a)}">📖 Relire la carte du cours</a>${Object.keys(missing).length && note < 14 ? ' <small class="disc">Les éléments manquants sont ajoutés à « Mes erreurs » pour demain.</small>' : ''}</p>
-      ${hits.length ? `<p class="green" style="margin:10px 0 0">Bien retrouvé : ${[...new Set(hits)].map(esc).join(' · ')}</p>` : ''}
-      ${nConn < 2 ? '<p class="disc" style="margin-top:8px">Conseil : relie tes idées avec des connecteurs (car, donc, en effet, alors que, par conséquent…) pour montrer les causes et les conséquences.</p>' : ''}
-      <div class="yours">${shown}</div>
-      <details class="ref"><summary>Voir la carte du cours</summary><p>${esc(sujet.txt)}</p><p><a href="cours/${encodeURIComponent(sujet.f)}#${encodeURIComponent(sujet.a)}">Ouvrir la carte dans la fiche →</a></p></details>
-      <p class="disc" data-bulb="Comment c'est noté">Correction automatique : elle repère les éléments attendus (avec synonymes et fautes de frappe), le vocabulaire du sujet et les connecteurs logiques, mais ne juge pas la justesse du raisonnement.</p>
-    </div>`;
+    pbShow();
     box.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+  // note, historique (page Progression, tirage des sujets) et « Mes erreurs » ; first : nouvelle tentative (sinon, une idée rectifiée)
+  function pbRecord(first) {
+    const P = PB, s = P.s, key = s.f + '#' + s.a, H = load('hgg-pb', {}), prev = H[key] || { n: 0, best: 0 };
+    P.note = pbNote(P);
+    if (first) P.best0 = prev.best || 0;
+    H[key] = { n: (prev.n || 0) + (first ? 1 : 0), best: Math.max(P.best0 || 0, P.note), last: P.note, at: Date.now() };
+    save('hgg-pb', H);
+    if (window.HGG_ERR) {
+      const miss = pbPoints(s, P.q).filter((p, i) => (P.R.pts[i] || {}).s === 0).map((p) => p.t);
+      if (miss.length && P.note < 14) HGG_ERR.add({ id: 'pb:' + key, q: `Page blanche : « ${s.t} » — que te manquait-il ?`, r: miss.join(' · '), src: 'Page blanche', u: `cours/${s.f}#${s.a}` });
+      else HGG_ERR.ok('pb:' + key);
+    }
+  }
+  function pbShow() {
+    const P = PB, s = P.s, n = P.note, R = P.R, pts = pbPoints(s, P.q);
+    const off = R.pts.every((p) => !p.s) && !P.more.length;
+    const href = `cours/${encodeURIComponent(s.f)}#${encodeURIComponent(s.a)}`, bon = Math.min(2, P.more.length * 0.5);
+    document.getElementById('grade').innerHTML = `<div class="grade">
+      <div class="qc-note ${n >= 14 ? 'ok' : n >= 10 ? 'mid' : 'ko'}"><b>${QC.fmt(n)}</b><small>/20</small><span>${off ? 'Hors sujet ?' : QC.word(n)}</span></div>
+      <p class="qc-via">${off ? 'Ta réponse ne reprend aucune des idées de l\'article : relis la carte du cours, puis recommence.' : 'Une idée attendue par ligne, tirée de l\'article du cours : en vert ce que tu as dit, en jaune ce qui est à moitié là, souligné en rouge ce qui manquait. <b>Touche le rond d\'une idée</b> pour la rectifier si tu l\'avais dite autrement.'}</p>
+      <h4 class="qc-h">Ce qui était attendu${P.q && pts.length > 4 ? ' · tes 4 meilleures idées comptent' : ''}</h4>${CORR.list(pts, R, 'data-pbt')}
+      ${P.more.length ? `<div class="qc-box ok"><b>Bien vu en plus · +${QC.fmt(bon)} pt${bon > 1 ? 's' : ''}</b><p>${P.more.map(([l]) => esc(l)).join(' · ')} : du contexte juste, au-delà de la carte du cours.</p></div>` : ''}
+      ${CORR.errs(R)}
+      ${pbShort(P) ? '<p class="orange" style="margin:10px 0 0">Réponse trop courte : la note est plafonnée à 10.</p>' : ''}
+      ${CORR.tips(pts, R, { short: P.q ? 10 : 25, note: n }).map((t) => `<p class="qc-tip">💡 ${esc(t)}</p>`).join('')}
+      <h4 class="qc-h">Ta réponse corrigée</h4><div class="yours">${CORR.answer(P.ans, R, P.more)}</div>
+      <p style="margin:12px 0 0"><a class="btn" href="${href}">📖 Relire la carte du cours</a>${n < 14 && R.pts.some((p) => p.s === 0) ? ' <small class="disc">Les idées manquantes sont ajoutées à « Mes erreurs » pour demain.</small>' : ''}</p>
+      <p class="disc" data-bulb="Comment c'est noté">Chaque idée se reconnaît à ses mots-clés (dates, acteurs, lieux, chiffres, notions), avec les synonymes et les fautes de frappe : acquise avec 2 mots-clés sur 3, à moitié avec un seul. Une année à un an près compte à moitié et elle est signalée. La note est la moyenne des idées, plus 0,5 par élément de contexte juste (2 points au plus).</p>
+    </div>`;
+  }
+  // une idée touchée : manquante → acquise → à moitié → manquante ; la note et l'historique suivent
+  document.getElementById('grade').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-pbt]'); if (!b || !PB) return;
+    const p = PB.R.pts[+b.dataset.pbt]; if (!p) return;
+    CORR.cycle(p); pbRecord(false);
+    const y = scrollY; pbShow(); window.scrollTo(0, y);
+  });
   document.getElementById('check').addEventListener('click', correct);
 
   // ================= DÉFI DU JOUR =================
@@ -1055,9 +1080,16 @@ html.hgg-exo{--exo-w:1220px}
   // Correction par l'IA (Gemini, voir sync.js) quand elle est branchée : elle lit ta réponse comme un prof,
   // d'après le barème et les articles du cours. Sinon, le site corrige seul d'après les mots-clés du barème
   // (sans compter les mots déjà dans la question) et tu peux rectifier en touchant un élément.
-  const QC = (() => {
+  // ================= correcteur commun : questions de cours et page blanche =================
+  // Un barème = des points (les idées attendues) ; chaque point = des groupes de mots-clés ; chaque groupe = des variantes.
+  // Une variante est reconnue en début de mot (accents, majuscules et pluriels ignorés), avec les synonymes (USA = États-Unis =
+  // Américains), une faute de frappe dans les mots longs, et les années exactes (à un an près : moitié du groupe, et c'est signalé).
+  // Un point est acquis quand 2 groupes sur 3 sont retrouvés (tous s'il n'y en a que 1 ou 2), à moitié dès qu'un groupe l'est.
+  // Ce que l'énoncé donne déjà ne rapporte rien ; un point dont tout est dans l'énoncé ne compte pas dans la note.
+  const CORR = (() => {
     const nz = (s) => String(s || '').toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
-    const BY = new Map(DATA.qdc.map((q) => [q.id, q]));
+    const isY = (w) => /^(1[5-9]\d\d|20\d\d)$/.test(w);
+    const YRS = (t) => (String(t).match(/\b(1[5-9]\d\d|20\d\d)\b/g) || []).map(Number);
     // une faute de frappe au plus
     const lev1 = (a, b) => {
       if (a === b) return true;
@@ -1070,25 +1102,148 @@ html.hgg-exo{--exo-w:1220px}
       }
       return d + (a.length - i) + (b.length - j) <= 1;
     };
+    const typo = (t, w) => w.length >= 6 && !w.includes(' ') && [w.length - 1, w.length, w.length + 1].some((k) => lev1(t.slice(0, k), w));
     const has = (T, w) => (' ' + T).includes(' ' + w);
-    function hit(T, toks, w) {
-      if (/^\d+$/.test(w)) return toks.includes(w);            // dates et chiffres : exacts
-      if (has(T, w)) return true;                               // début de mot, accents et majuscules ignorés
-      if (w.includes(' ') || w.length < 6) return false;
-      return toks.some((t) => [w.length - 1, w.length, w.length + 1].some((k) => lev1(t.slice(0, k), w)));
+    // un texte prêt à comparer : normalisé, suivi de sa version « synonymes » (États-Unis → kkusa)
+    const prepT = (s) => { const n = nz(s), a = alias(n); return n + (a !== n ? ' ' + a : ''); };
+    const prep = (ans) => { const n = nz(ans), T = prepT(ans); return { n, T, toks: T.split(' '), years: YRS(n) }; };
+    function hit(A, w) {
+      if (/^\d+$/.test(w)) return A.toks.includes(w);              // dates et chiffres : exacts
+      if (has(A.T, w)) return true;
+      const aw = alias(w);
+      if (aw !== w && has(A.T, aw)) return true;                    // synonyme
+      return !w.includes(' ') && A.toks.some((t) => typo(t, w));    // faute de frappe
     }
-    const noteOf = (pts) => Math.round(pts.reduce((x, p) => x + p.s, 0) / Math.max(1, pts.length) * 40) / 2;
+    const given = (G, w) => has(G, w) || (alias(w) !== w && has(G, alias(w)));
+    // un groupe : trouvé (1), à un an près (½, signalé), manquant (0) ; null si l'énoncé le donne déjà
+    function group(A, g, G) {
+      const V = g.map(nz).filter((w) => w && !given(G, w));
+      if (!V.length) return null;
+      for (const w of V) if (hit(A, w)) return { c: 1, w };
+      for (const w of V) if (isY(w)) { const z = A.years.find((x) => Math.abs(x - w) === 1); if (z) return { c: 0.5, w: String(z), near: [z, +w] }; }
+      return { c: 0, w: V[0] };
+    }
+    function point(A, p, G) {
+      const gs = p.k.map((g) => group(A, g, G)), L = gs.filter(Boolean);
+      if (!L.length) return { s: null, gs };
+      const r = L.reduce((x, g) => x + g.c, 0) / L.length;
+      return { s: r >= 0.66 ? 1 : r > 0 ? 0.5 : 0, gs };
+    }
+    // la correction d'une réponse : un résultat par point, les dates à un an près, les dates douteuses, la longueur, les connecteurs
+    function grade(points, ans, enonce, yrs) {
+      const A = prep(ans), G = prepT(enonce);
+      const pts = points.map((p) => point(A, p, G));
+      const near = [];
+      pts.forEach((p) => p.gs.forEach((g) => { if (g && g.near && !near.some((x) => x[0] === g.near[0])) near.push(g.near); }));
+      const ref = (yrs || []).concat(YRS(enonce), points.flatMap((p) => p.k.flat().filter(isY).map(Number)));
+      const doubt = ref.length ? [...new Set(A.years)].filter((y) => ref.every((r) => Math.abs(r - y) > 12) && !near.some((x) => x[0] === y)) : [];
+      const pad = ' ' + A.n + ' ';
+      return { pts, near, doubt, words: A.n ? A.n.split(' ').length : 0, conn: CONNECT.filter((c) => pad.includes(' ' + c + ' ')).length };
+    }
+    // note sur 20 : moyenne des points qui comptent (top : seulement les meilleurs, pour une question courte)
+    function noteOf(pts, top) {
+      let L = pts.filter((p) => p && p.s != null).map((p) => p.s);
+      if (top && L.length > top) L = L.sort((a, b) => b - a).slice(0, top);
+      return Math.round(L.reduce((x, s) => x + s, 0) / Math.max(1, L.length) * 40) / 2;
+    }
+    // éléments « bien vus en plus » (page blanche) : [[libellé, variantes]…] retrouvés dans la réponse
+    const extra = (list, ans, enonce) => { const A = prep(ans), G = prepT(enonce); return (list || []).filter(([, v]) => v.some((w) => !given(G, nz(w)) && hit(A, nz(w)))); };
+    // toucher un point : manquant → acquis → en partie → manquant
+    const cycle = (p) => { p.s = p.s === 1 ? 0.5 : p.s === 0.5 ? 0 : 1; p.hand = 1; };
+
+    // ---- affichage : surligner dans un texte les mots-clés retrouvés (vert), à moitié (jaune) ou manquants (soulignés en rouge) ----
+    const wordsOf = (t) => [...String(t).matchAll(/[\p{L}\d]+(?:-[\p{L}\d]+)*/gu)].map((m) => ({ i: m.index, j: m.index + m[0].length, n: nz(m[0]) }));
+    function find(W, s, V) {
+      for (const v of V) {
+        const av = alias(v), num = /^\d+$/.test(v);
+        let acc = '';
+        for (let e = s; e < Math.min(W.length, s + 6); e++) {
+          acc = acc ? acc + ' ' + W[e].n : W[e].n;
+          if (num) { if (acc === v) return e; break; }
+          if (acc.startsWith(v) || (av !== v && alias(acc) === av) || (e === s && typo(acc, v))) return e;
+          if (acc.length > v.length + 24) break;
+        }
+      }
+      return -1;
+    }
+    // rules : [[variantes, classe]…] ; once : seulement la 1re occurrence de chaque règle
+    function marked(t, rules, once) {
+      t = String(t || '');
+      const W = wordsOf(t), cls = new Array(W.length).fill('');
+      for (const [V0, c] of rules) {
+        const V = V0.map(nz).filter(Boolean);
+        if (!V.length || !c) continue;
+        for (let s = 0; s < W.length; s++) {
+          if (cls[s]) continue;
+          const e = find(W, s, V);
+          if (e < 0) continue;
+          for (let k = s; k <= e; k++) cls[k] = cls[k] || c;
+          if (once) break;
+          s = e;
+        }
+      }
+      let out = '', at = 0, k = 0;
+      while (k < W.length) {
+        if (!cls[k]) { k++; continue; }
+        let e = k;
+        while (e + 1 < W.length && cls[e + 1] === cls[k] && /^[\s'’-]*$/.test(t.slice(W[e].j, W[e + 1].i))) e++;
+        out += esc(t.slice(at, W[k].i)) + `<mark class="cw ${cls[k]}">${esc(t.slice(W[k].i, W[e].j))}</mark>`;
+        at = W[e].j; k = e + 1;
+      }
+      return out + esc(t.slice(at));
+    }
+    const ic = (s) => (s === 1 ? '✓' : s ? '≈' : s === 0 ? '✗' : '?');
+    const gcls = (g) => (!g ? '' : g.c >= 1 ? 'hit' : g.c > 0 ? 'part' : 'gap');
+    // la liste « Ce qui était attendu » ; attr : l'attribut des boutons quand on peut rectifier
+    function list(points, R, attr) {
+      return `<ol class="qc-pts">${points.map((p, i) => {
+        const r = (R.pts || [])[i] || { s: 0 }, cl = r.s === 1 ? 'ok' : r.s ? 'mid' : r.s === 0 ? 'ko' : 'na';
+        const lbl = r.s === 1 ? 'Acquis' : r.s ? 'En partie' : r.s === 0 ? 'Manquant' : 'À vérifier toi-même';
+        const t = r.gs ? marked(p.t, p.k.map((g, gi) => [g, gcls(r.gs[gi])]), true) : esc(p.t);
+        const note = r.c ? r.c : r.s == null && !r.hand ? 'Tout était dans l\'énoncé : à toi de juger si tu l\'as développé.' : '';
+        return `<li class="${cl}">${attr ? `<button type="button" ${attr}="${i}" aria-label="${lbl} : toucher pour changer" title="Toucher pour changer">${ic(r.s)}</button>` : `<i aria-hidden="true">${ic(r.s)}</i>`}<div>${t}${note ? `<small>${esc(note)}</small>` : ''}</div></li>`;
+      }).join('')}</ol>`;
+    }
+    // ta réponse, avec ce qui a rapporté des points (vert), à moitié (jaune), les dates à vérifier (orange), les « en plus » (bleu)
+    function answer(ans, R, more) {
+      const rules = [];
+      (R.near || []).forEach(([z]) => rules.push([[String(z)], 'warn']));
+      (R.doubt || []).forEach((y) => rules.push([[String(y)], 'warn']));
+      (R.pts || []).forEach((r) => (r.gs || []).forEach((g) => { if (g && g.c > 0) rules.push([[g.w], gcls(g)]); }));
+      (more || []).forEach(([, v]) => rules.push([v, 'plus']));
+      return marked(String(ans || '').trim(), rules, false).replace(/\n/g, '<br>');
+    }
+    // erreurs repérées sans IA : une année à un an près, des années loin de tout le cours sur ce sujet
+    function errs(R) {
+      return ((R.near || []).length ? `<div class="qc-box ko"><b>À corriger</b><ul>${R.near.map(([z, y]) => `<li>Tu as écrit <b>${z}</b> : le cours dit <b>${y}</b>.</li>`).join('')}</ul></div>` : '') +
+        ((R.doubt || []).length ? `<div class="qc-box warn"><b>Dates à vérifier</b><p>${R.doubt.join(', ')} : aucune date du cours sur ce sujet n'en est proche. Si c'est du contexte juste, tant mieux ; sinon, corrige-la.</p></div>` : '');
+    }
+    // conseils sans IA, d'après ce qui manque
+    function tips(points, R, o) {
+      const T = [], miss = [];
+      points.forEach((p, i) => { const r = (R.pts || [])[i]; if (!r || !r.gs || r.s === 1) return; p.k.forEach((g, gi) => { const x = r.gs[gi]; if (x && x.c < 1) { const y = g.find(isY); if (y) miss.push(y); } }); });
+      const ys = [...new Set(miss)];
+      if (ys.length) T.push(`Retiens les dates qui manquaient : ${ys.slice(0, 4).join(', ')}. Une date exacte vaut mieux qu'une période vague.`);
+      if (R.words < o.short) T.push(`Développe : ta réponse fait ${R.words} mot${R.words > 1 ? 's' : ''}. Vise au moins ${o.short * 2} mots, une phrase par idée.`);
+      else if (R.conn < 2) T.push('Relie tes idées avec des connecteurs (car, donc, alors que, c\'est pourquoi…) pour montrer les causes et les conséquences.');
+      if (!T.length) {
+        const m = points.find((p, i) => ((R.pts || [])[i] || {}).s === 0);
+        if (m) T.push(`À retenir pour la prochaine fois : ${m.t}`);
+        else if (o.note < 20) T.push('Pour viser 20 : ajoute un exemple précis, un chiffre ou un acteur de plus.');
+      }
+      return T.slice(0, 2);
+    }
+    return { nz, grade, noteOf, extra, cycle, list, answer, errs, tips, marked };
+  })();
+
+  const QC = (() => {
+    const nz = CORR.nz;
+    const BY = new Map(DATA.qdc.map((q) => [q.id, q]));
+    const noteOf = (pts) => CORR.noteOf(pts);
     const fmt = (n) => String(n).replace('.', ',');
     function local(q, ans) {
-      const T = nz(ans), toks = T.split(' '), Q = nz(q.q);
-      const pts = q.a.map((a) => {
-        // les mots déjà dans la question ne rapportent rien
-        const G = a.k.map((g) => g.map(nz).filter((w) => w && !has(Q, w))).filter((g) => g.length);
-        if (!G.length) return { s: 0 };
-        const r = G.filter((g) => g.some((w) => hit(T, toks, w))).length / G.length;
-        return { s: r >= 0.66 ? 1 : r > 0 ? 0.5 : 0 };
-      });
-      return { via: 'local', pts, note: noteOf(pts) };
+      const R = CORR.grade(q.a, ans, q.q, q.y);
+      return { via: 'local', pts: R.pts, near: R.near, doubt: R.doubt, words: R.words, conn: R.conn, note: noteOf(R.pts) };
     }
     const empty = (q) => ({ via: 'vide', pts: q.a.map(() => ({ s: 0 })), note: 0 });
 
@@ -1139,14 +1294,27 @@ html.hgg-exo{--exo-w:1220px}
       } else st.res = local(q, st.ans);
     }
     // historique : la dernière note de chaque question (les moins réussies reviennent plus vite)
-    function record(q, note) { const H = load('hgg-qdc', {}); const h = H[q.id] || { n: 0 }; H[q.id] = { n: h.n + (h.at && Date.now() - h.at < 6e4 ? 0 : 1), last: note, best: Math.max(h.best || 0, note), at: Date.now() }; save('hgg-qdc', H); }
-    // choix des questions : jamais posées, mal réussies, anciennes, et celles qui portent sur ce que tu viens de rater
+    // historique : la dernière note de chaque question et la série de réussites (12/20 et plus) qui espace les révisions
+    function record(q, note) {
+      const H = load('hgg-qdc', {}), h = H[q.id] || { n: 0 };
+      const again = h.at && Date.now() - h.at < 6e4;   // la même réponse, recorrigée à la main : ce n'est pas une nouvelle tentative
+      const base = again ? h.ok0 || 0 : h.ok != null ? h.ok : (h.last >= 12 ? 1 : 0);
+      H[q.id] = { n: h.n + (again ? 0 : 1), last: note, best: Math.max(h.best || 0, note), at: Date.now(), ok0: base, ok: note >= 12 ? base + 1 : 0 };
+      save('hgg-qdc', H);
+    }
+    // choix des questions (répétition espacée) : jamais posées, ratées, celles dont l'intervalle est passé (1, 3, 7, 15 puis 30 jours
+    // après chaque réussite), et celles qui portent sur ce que tu viens de rater ; une question réussie récemment attend son tour
     function pick(chs, n, focus, skip) {
       const H = load('hgg-qdc', {}), now = Date.now();
       const sc = (q) => {
         const h = H[q.id]; let s = Math.random() * 2;
         if (!h) s += 6;
-        else { const d = (now - h.at) / 864e5; s += (20 - h.last) / 4 + Math.min(4, d / 2); if (d < 1 && h.last >= 12) s -= 8; }
+        else {
+          const d = (now - h.at) / 864e5, ok = h.ok != null ? h.ok : (h.last >= 12 ? 1 : 0);
+          const ivl = h.last < 12 ? 1 : [1, 3, 7, 15, 30][Math.min(4, ok)];
+          s += (20 - h.last) / 5 + Math.min(5, 3 * d / ivl);
+          if (h.last >= 12 && d < ivl / 2) s -= 8;
+        }
         if (focus && focus.size) s += q.refs.filter(([id]) => focus.has(q.f + '#' + id)).length * 3;
         return s;
       };
@@ -1158,22 +1326,21 @@ html.hgg-exo{--exo-w:1220px}
       return out;
     }
     const word = (n) => n >= 16 ? 'Très bien' : n >= 14 ? 'Bien' : n >= 12 ? 'Assez bien' : n >= 10 ? 'Passable' : n >= 6 ? 'Insuffisant' : 'À retravailler';
-    const ic = (s) => (s === 1 ? '✓' : s ? '≈' : '✗');
     function resHTML(q, st) {
-      const R = st.res, n = R.note;
+      const R = st.res, n = R.note, loc = R.via === 'local';
+      const tips = loc ? CORR.tips(q.a, R, { short: 25, note: n }) : [];
       return `<div class="qc-res"><div class="qc-note ${n >= 14 ? 'ok' : n >= 10 ? 'mid' : 'ko'}"><b>${fmt(n)}</b><small>/20</small><span>${word(n)}</span>${st.p ? `<em class="se-gain">+${st.p} pts</em>` : ''}</div>` +
         (R.via === 'ia' ? '<p class="qc-via">✨ Corrigé par l\'IA, d\'après le barème et ton cours.</p>'
           : R.via === 'vide' ? '<p class="qc-via">Pas de réponse : voici ce qu\'il fallait dire.</p>'
-            : `<p class="qc-via">Correction automatique d'après le barème${R.why ? ` (${esc(R.why)})` : ''} : elle repère les idées par leurs mots-clés. <b>Touche un élément</b> pour le valider si tu l'avais dit autrement.</p>`) +
+            : `<p class="qc-via">Correction d'après le barème${R.why ? ` (${esc(R.why)})` : ''} : en vert ce que tu as dit, en jaune ce qui est à moitié là, souligné en rouge ce qui manquait. <b>Touche le rond d'un élément</b> pour le rectifier si tu l'avais dit autrement.</p>`) +
         (R.app ? `<p class="qc-app">${esc(R.app)}</p>` : '') +
-        `<h4 class="qc-h">Ce qui était attendu</h4><ol class="qc-pts">${q.a.map((a, i) => {
-          const p = R.pts[i] || { s: 0 }, cl = p.s === 1 ? 'ok' : p.s ? 'mid' : 'ko';
-          return `<li class="${cl}">${R.via === 'local' ? `<button type="button" data-qct="${i}" title="Toucher pour changer" aria-label="${p.s === 1 ? 'Acquis' : p.s ? 'En partie' : 'Manquant'} : toucher pour changer">${ic(p.s)}</button>` : `<i aria-hidden="true">${ic(p.s)}</i>`}<div>${esc(a.t)}${p.c ? `<small>${esc(p.c)}</small>` : ''}</div></li>`;
-        }).join('')}</ol>` +
+        `<h4 class="qc-h">Ce qui était attendu</h4>${CORR.list(q.a, R, loc ? 'data-qct' : '')}` +
+        (loc ? CORR.errs(R) : '') +
         (R.err && R.err.length ? `<div class="qc-box ko"><b>Erreurs à corriger</b><ul>${R.err.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '') +
         (R.bonus && R.bonus.length ? `<div class="qc-box ok"><b>Bien vu en plus</b><ul>${R.bonus.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '') +
         (R.tip ? `<p class="qc-tip">💡 ${esc(R.tip)}</p>` : '') +
-        (st.ans && st.ans.trim() ? `<details class="qc-mine"><summary>Ta réponse</summary><p>${esc(st.ans.trim()).replace(/\n/g, '<br>')}</p></details>` : '') +
+        tips.map((t) => `<p class="qc-tip">💡 ${esc(t)}</p>`).join('') +
+        (st.ans && st.ans.trim() ? `<details class="qc-mine"${loc ? ' open' : ''}><summary>Ta réponse${loc ? ' corrigée' : ''}</summary><p>${loc ? CORR.answer(st.ans, R) : esc(st.ans.trim()).replace(/\n/g, '<br>')}</p></details>` : '') +
         `<p class="qc-rel">📖 Relire dans le cours : ${q.refs.map(([id, t]) => `<a href="cours/${encodeURIComponent(q.f)}#${encodeURIComponent(id)}">${esc(t)}</a>`).join(' · ')}</p></div>`;
     }
     // la carte de la question : à remplir, en correction, puis corrigée (foot : boutons de la suite)
@@ -1194,7 +1361,7 @@ html.hgg-exo{--exo-w:1220px}
       if (matchMedia('(pointer:fine)').matches) ta.focus({ preventScroll: true });
     }
     // un élément touché dans la correction automatique : acquis ↔ manquant
-    function toggle(st, i) { const p = st.res && st.res.via === 'local' && st.res.pts[i]; if (!p) return false; p.s = p.s === 1 ? 0 : 1; st.res.note = noteOf(st.res.pts); return true; }
+    function toggle(st, i) { const p = st.res && st.res.via === 'local' && st.res.pts[i]; if (!p) return false; CORR.cycle(p); st.res.note = noteOf(st.res.pts); return true; }
     const missing = (q, st) => q.a.filter((a, i) => !st.res || (st.res.pts[i] || {}).s !== 1).map((a) => a.t);
     return { byId: (id) => BY.get(id), check, record, pick, html, wire, toggle, empty, missing, noteOf, fmt, word, local };
   })();
@@ -1247,15 +1414,18 @@ html.hgg-exo{--exo-w:1220px}
     QC.wire(qcEl, st);
   }
   function qcEnd() {
-    const L = QR.ids.map((id, k) => [QC.byId(id), QR.st[k]]).filter(([q, st]) => q && st.res), moy = L.length ? L.reduce((a, [, st]) => a + st.res.note, 0) / L.length : 0, m = Math.round(moy * 2) / 2;
+    const L = QR.ids.map((id, k) => [QC.byId(id), QR.st[k]]).filter(([q, st]) => q && st.res), low = L.filter(([, st]) => st.res.note < 12).map(([q]) => q.id), moy = L.length ? L.reduce((a, [, st]) => a + st.res.note, 0) / L.length : 0, m = Math.round(moy * 2) / 2;
     qcEl.innerHTML = `<div class="qcard end qc-end"><p class="se-l">Série terminée · ${plural(L.length, 'question')}</p><div class="qc-note ${m >= 14 ? 'ok' : m >= 10 ? 'mid' : 'ko'}" style="justify-content:center"><b>${QC.fmt(m)}</b><small>/20 de moyenne</small><span>${QC.word(m)}</span></div>` +
       `<ol class="qc-sum">${L.map(([q, st]) => `<li><span>${esc(q.q)}</span><b class="${st.res.note >= 14 ? 'okc' : st.res.note >= 10 ? 'midc' : 'koc'}">${QC.fmt(st.res.note)}/20</b></li>`).join('')}</ol>` +
-      `<p class="disc">Les questions les moins réussies reviendront en priorité dans tes prochaines séries et dans les contrôles de la séance d'apprentissage.</p>` +
-      `<div class="se-two" style="justify-content:center"><button class="btn primary" type="button" data-qr="new">Nouvelle série</button></div></div>`;
+      `<p class="disc">Les questions les moins réussies reviendront en priorité dans tes prochaines séries et dans les contrôles de la séance d'apprentissage ; une question réussie revient de plus en plus tard (3 jours, puis 7, 15, 30).</p>` +
+      `<div class="se-two" style="justify-content:center">${low.length ? `<button class="btn primary" type="button" data-qr="redo">Refaire ${low.length > 1 ? `les ${low.length} questions` : 'la question'} sous 12/20</button>` : ''}<button class="btn${low.length ? '' : ' primary'}" type="button" data-qr="new">Nouvelle série</button></div></div>`;
+    QR.low = low;
   }
   qcEl.addEventListener('click', async (e) => {
     const b = e.target.closest('[data-qr],[data-qc],[data-qct]'); if (!b || !QR) return;
     if (b.dataset.qr === 'new') { QR = null; if (window.HGG_RUN) HGG_RUN.del('qc'); qcLaunch(); window.scrollTo(0, 0); return; }
+    // refaire tout de suite les questions ratées, après avoir lu leur correction : c'est là qu'on retient le mieux
+    if (b.dataset.qr === 'redo' && QR.low && QR.low.length) { QR = { ids: QR.low.slice(), st: QR.low.map(() => ({ ans: '' })), k: 0, at: Date.now() }; qcSave(); qcDraw(); window.scrollTo(0, 0); return; }
     if (b.dataset.qr === 'stop') { qcSave(); QR = null; if (window.HGG_RUN) HGG_RUN.pause('qc'); qcLaunch(); window.scrollTo(0, 0); return; }
     if (b.dataset.qr === 'next') { QR.k++; qcSave(); qcDraw(); window.scrollTo(0, 0); return; }
     const q = QC.byId(QR.ids[QR.k]), st = QR.st[QR.k]; if (!q) return;

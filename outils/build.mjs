@@ -778,10 +778,90 @@ fs.writeFileSync(path.join(OUT, 'methode.html'), tpl('methode.html', {
 // Exercices : page blanche (une carte du cours = un sujet) et défi du jour (QCM tirés des flashcards)
 // Pour chaque carte : son titre, sa partie, tout son texte et ses éléments repérés dans la fiche (dates, acteurs, lieux, chiffres, notions).
 const sujets = [];
+// Barème de la page blanche, tiré de l'article : une idée attendue par puce. Chaque idée se reconnaît à des groupes de mots-clés
+// (ses dates, acteurs, lieux, chiffres et notions repérés en couleur ; à défaut, ses mots les plus rares), comme les questions de cours.
+const BM = (() => {
+  const nz = (s) => String(s || '').toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  const STOP = new Set('alors aussi autre autres avant avec avoir bien cette celle celui ceux chez comme dans depuis donc elle elles entre fait faire leur leurs mais meme moins notamment nous pour plus quand quel quelle quels quelles sans selon sont sous tout tous toute toutes tres vers etre premier premiere premiers deux trois apres pendant contre ainsi encore lors dont fois tant peut part ensuite grace face sein lieu cela celles parce puis avait etait sera seront entre leurs autour moment plusieurs chaque certains certaines devient deviennent veut veulent doit doivent toujours jamais souvent surtout seulement egalement beaucoup vraiment desormais aujourd longtemps partout presque plutot tandis lorsque comment pourquoi quelque quelques chacun autant assez bientot ailleurs cependant pourtant neanmoins certes notamment'.split(' '));
+  const NUMW = { 2: 'deux', 3: 'trois', 4: 'quatre', 5: 'cinq', 6: 'six', 7: 'sept', 8: 'huit', 9: 'neuf', 10: 'dix', 12: 'douze', 15: 'quinze', 20: 'vingt' };
+  const YR = /\b(1[5-9]\d\d|20\d\d)\b/g;
+  const SPAN = /<span class="(date|person|place|chiffre|term)">([\s\S]*?)<\/span>/g;
+  const LOOSE = new Set('unis ouest centre centrale orientale occidentale nations unies arabe arabes populaire democratique federale socialiste'.split(' '));
+  const pre = (w) => (w.length <= 6 ? w : w.slice(0, Math.max(6, w.length - 3)));
+  // fréquence des mots dans toutes les puces du cours : les mots trop courants ne prouvent rien
+  const DF = new Map();
+  for (const f of ordered) for (const m of f.html.matchAll(/<li>([\s\S]*?)<\/li>/g)) for (const w of new Set(nz(text(m[1])).split(' '))) DF.set(w, (DF.get(w) || 0) + 1);
+  const words = (s, title) => [...new Set(nz(s).split(' '))].filter((w) => w.length >= 5 && !STOP.has(w) && !/^\d/.test(w) && !title.has(w));
+  function group(kind, raw) {
+    const n = nz(text(raw));
+    if (!n) return null;
+    if (kind === 'date') { const ys = n.match(YR); return ys ? [...new Set(ys)] : [n]; }
+    const v = [n];
+    if (kind === 'chiffre') {
+      const m = n.match(/^(\d+)(?: (.*))?$/);
+      if (m && NUMW[m[1]]) v.push((NUMW[m[1]] + ' ' + (m[2] || '')).trim());
+      const num = n.match(/\d+(?: \d+)*/);
+      if (num) v.push(num[0]);
+      return [...new Set(v)];
+    }
+    const ws = n.split(' ');
+    // le nom de famille suffit : « Hubert Védrine » → « vedrine »
+    const last = ws[ws.length - 1];
+    if (kind !== 'term' && ws.length > 1 && last.length >= 5 && (DF.get(last) || 0) < 25 && !LOOSE.has(last)) v.push(last);
+    if (kind === 'term' && ws.length > 1) { const l = ws.filter((w) => w.length >= 7 && !STOP.has(w) && (DF.get(w) || 0) < 25).sort((a, b) => b.length - a.length)[0]; if (l) v.push(pre(l)); }
+    return [...new Set(v)];
+  }
+  // une puce → un point du barème { t : le texte, k : les groupes de variantes }
+  function point(li, title) {
+    const t = text(li), k = [], seen = new Set();
+    for (const m of li.matchAll(SPAN)) { const g = group(m[1], m[2]); if (g && !seen.has(g[0])) { seen.add(g[0]); k.push(g); } }
+    if (k.length < 2) {
+      // les mots qui portent l'idée : noms propres et mots entre guillemets d'abord, puis les mots longs et rares
+      const plain = text(li.replace(SPAN, ' ')), key = new Set(), quo = new Set();
+      for (const m of plain.matchAll(/«([^»]*)»/g)) nz(m[1]).split(' ').forEach((w) => quo.add(w));
+      for (const m of plain.matchAll(/(?<=\S[\s'’]+)([A-ZÉÈÀÂ][\p{L}-]+)/gu)) nz(m[1]).split(' ').forEach((w) => key.add(w));
+      quo.forEach((w) => key.add(w));
+      const rank = (w) => (key.has(w) && !quo.has(w) ? 0 : quo.has(w) ? 1 : w.length >= 7 ? 2 : 3);
+      const rest = words(plain, title).filter((w) => ![...seen].some((s) => s.includes(w)));
+      const rare = rest.filter((w) => (DF.get(w) || 0) < 25 || key.has(w)).sort((a, b) => rank(a) - rank(b) || (DF.get(a) || 0) - (DF.get(b) || 0) || b.length - a.length);
+      const got = [];
+      for (const w of rare.length ? rare : rest) { if (got.length >= 3 - k.length) break; if (!got.some((x) => x.slice(0, 4) === w.slice(0, 4))) got.push(w); }
+      for (const w of got) k.push(pre(w) === w ? [w] : [pre(w), w]);   // le mot entier aussi : il porte les synonymes (polonaise = Pologne)
+    }
+    return k.length ? { t, k } : null;
+  }
+  // l'en-tête « (Auteur, 1944) » : attendu seulement en question courte, où le titre est donné sans sa parenthèse
+  function head(h) {
+    const sp = [...h.matchAll(SPAN)].slice(1).filter((m) => m[1] !== 'term');
+    if (!sp.length) return null;
+    const k = sp.map((m) => group(m[1], m[2])).filter(Boolean);
+    return k.length ? { t: 'Le repère : ' + sp.map((m) => text(m[2])).join(', '), k } : null;
+  }
+  // « bien vu en plus » : les années et les noms propres de l'explication de l'article (contexte, fonctionnement)
+  function bonus(E, taken) {
+    if (!E) return [];
+    const src = [E.contexte, E.fonctionnement, E.long && E.long.contexte, E.long && E.long.fonctionnement].filter(Boolean).join(' ');
+    const out = [], seen = new Set(taken);
+    for (const y of src.match(YR) || []) if (!seen.has(y)) { seen.add(y); out.push([y, [y]]); }
+    for (const m of src.matchAll(/(?<=[^.!?«:]\s)([A-ZÉÈÀÂ][\p{Ll}-]{3,}(?:[ -](?:(?:de|du|des|la|le) )*[A-ZÉÈ][\p{Ll}-]{2,})*)/gu)) {
+      const n = nz(m[1]);
+      if (n.length < 5 || COMMON.has(n) || (!n.includes(' ') && (DF.get(n) || 0) >= 12) || seen.has(n) || [...seen].some((s) => s.length > 3 && (n.includes(s) || s.includes(n)))) continue;
+      seen.add(n); out.push([m[1], [n]]);
+    }
+    return out.slice(0, 6);
+  }
+  const COMMON = new Set('etats etat moyen crise origines guerre premiere seconde grande grand nord ouest europe europeens occident occidentaux allies nations empire empires republique monde histoire'.split(' '));
+  const years = (s) => [...new Set((String(s).match(YR) || []).map(Number))];
+  return { nz, point, head, bonus, years };
+})();
+const EXPL = Object.fromEntries(ordered.map((f) => { try { return [f.file, JSON.parse(fs.readFileSync(path.join(ROOT, 'explications', f.file.replace(/\.html$/, '.json')), 'utf8'))]; } catch { return [f.file, {}]; } }));
+const explTxt = (E) => (E ? [E.contexte, E.fonctionnement, E.long && E.long.contexte, E.long && E.long.fonctionnement].filter(Boolean).join(' ') : '');
+const BODY = {};   // texte de chaque article, par fiche (années de référence des questions de cours)
 for (const f of ordered) {
   for (const block of f.html.split('<div class="entry" id="').slice(1)) {
     const id = block.slice(0, block.indexOf('"'));
     const body = block.slice(0, block.search(/<div class="divider">|<\/section>|<div class="entry"/) >>> 0 || undefined);
+    BODY[f.file + '#' + id] = text(body.replace(/^[^>]*>/, ''));
     const grab = (cls) => [...new Set([...body.matchAll(new RegExp(`<span class="${cls}">([\\s\\S]*?)<\\/span>`, 'g'))].map((m) => text(m[1])).filter((t) => t.length > 1))];
     const en = f.entries[id];
     if (!en) continue;
@@ -789,7 +869,16 @@ for (const f of ordered) {
     const nb = Object.values(k).reduce((n, v) => n + v.length, 0);
     if (nb < 3) continue;   // trop peu d'éléments pour être un bon sujet
     const lx = f.lex.find((l) => l.ancre === id);
-    sujets.push({ f: f.file, a: id, t: en.titre, loc: lx ? lx.loc : '', txt: text(body.replace(/^[^>]*>/, '')).slice(0, 1600), k });
+    const title = new Set(BM.nz(en.titre).split(' ')), ul = body.indexOf('<ul');
+    const bm = [...body.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => BM.point(m[1], title)).filter(Boolean).slice(0, 8);
+    if (!bm.length) continue;
+    const hp = BM.head(ul > 0 ? body.slice(0, ul) : ''), E = EXPL[f.file][id];
+    const taken = [...bm, ...(hp ? [hp] : [])].flatMap((p) => p.k.flat()).concat([...title]);
+    const s = { f: f.file, a: id, t: en.titre, loc: lx ? lx.loc : '', k, bm };
+    if (hp) s.hp = hp;
+    const x = BM.bonus(E, taken); if (x.length) s.x = x;
+    s.y = BM.years(BODY[f.file + '#' + id] + ' ' + explTxt(E));
+    sujets.push(s);
   }
 }
 // Questions de cours (questions-de-cours.txt) : questions de synthèse + barème, pour l'exercice du même nom et les contrôles de la séance
@@ -815,7 +904,10 @@ const qdc = (() => {
       q.a.push({ t: mm[1].trim(), k: mm[2].split(';').map((g) => g.split('|').map((w) => w.trim()).filter(Boolean)).filter((g) => g.length) });
     }
   });
-  out.forEach((x) => { let id = x.n + ':' + slugQ(x.q).slice(0, 48); while (ids.has(id)) id += '-'; ids.add(id); x.id = id; if (!x.refs.length || x.a.length < 2) console.warn(`⚠ questions-de-cours.txt : question incomplète (${x.q})`); });
+  out.forEach((x) => {
+    // années du sujet (question, barème, articles du cours et leurs explications) : une année loin de toutes est signalée « à vérifier »
+    x.y = BM.years([x.q, ...x.a.map((a) => a.t), ...x.refs.map(([id]) => (BODY[x.f + '#' + id] || '') + ' ' + explTxt(EXPL[x.f][id]))].join(' '));
+    let id = x.n + ':' + slugQ(x.q).slice(0, 48); while (ids.has(id)) id += '-'; ids.add(id); x.id = id; if (!x.refs.length || x.a.length < 2) console.warn(`⚠ questions-de-cours.txt : question incomplète (${x.q})`); });
   return out.filter((x) => x.a.length >= 2);
 })();
 fs.writeFileSync(path.join(OUT, 'exercices.html'), tpl('exercices.html', {
