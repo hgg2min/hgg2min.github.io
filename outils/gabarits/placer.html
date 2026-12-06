@@ -138,6 +138,76 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
 @media (prefers-reduced-motion:reduce){.art,.art figure img,.art-veil{animation:none}}
 @media (hover:none){.keys{display:none}}
 @media(max-width:600px){.frise{height:140px}.frise .lab{font-size:10.5px}}
+/* géographie : pays, capitales, fleuves, drapeaux */
+.hgg-launch [hidden]{display:none!important}
+.gjeux{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.gjeux button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 6px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:600 14px Inter,system-ui,sans-serif;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.gjeux button i{font-style:normal;font-size:25px;line-height:1}
+.gjeux button[aria-pressed=true]{border-color:#2E5A57;box-shadow:0 0 0 3px color-mix(in srgb,#2E5A57 25%,transparent);background:color-mix(in srgb,#2E5A57 9%,var(--card))}
+@media(max-width:520px){.gjeux{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gopt{display:flex;align-items:center;gap:10px;font:600 15px Inter,system-ui,sans-serif;cursor:pointer;line-height:1.3}
+.gopt input{flex:none;width:20px;height:20px;accent-color:#2E5A57}
+.gopt small{display:block;font-weight:500;font-size:13px;color:var(--sub)}
+.gask{display:flex;align-items:center;gap:16px}
+.gask>div{min-width:0;flex:1}
+.gask .gflag{flex:none;height:clamp(54px,9vw,78px);width:auto;max-width:40vw;border-radius:5px;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 6px 16px rgba(0,0,0,.35);background:#fff}
+.gbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:-4px 0 10px}
+.gpill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);font:700 13.5px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.gpill.okp{color:#1E7A4C}.gpill.kop{color:#C62828}
+.gtries{letter-spacing:2px;color:#C2410C}
+.gfb{flex:1 1 220px;min-width:0;font:600 14.5px Inter,system-ui,sans-serif}
+.gqcm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.gqcm button{display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:600 16px Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
+.gqcm button kbd{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:var(--bg2);font:700 12px Inter,system-ui,sans-serif;color:var(--sub)}
+.gqcm button:hover:not(:disabled){border-color:var(--ink)}
+.gqcm button.okb{border-color:#1E7A4C;background:color-mix(in srgb,#1E7A4C 14%,var(--card))}
+.gqcm button.kob{border-color:#C62828;background:color-mix(in srgb,#C62828 12%,var(--card))}
+.gqcm button:disabled{cursor:default}
+@media(max-width:520px){.gqcm{grid-template-columns:minmax(0,1fr)}.gqcm button{min-height:46px;font-size:15px}}
+.geobox{background:#CFE3EE}
+.geobox svg{aspect-ratio:auto}
+.geobox .c.o{fill:#E4E0D6;stroke:#B9B2A2}
+.geobox .c.x{fill:#E9E5DA}
+.geobox.pick .c.q{cursor:pointer}
+.geobox.pick:not(.nob) .c.q:not(.f0):not(.f1):not(.f2):not(.f3):not(.show):hover{fill:#DCD3BE}
+.geobox.nob .c.q,.geobox.nob .c.x,.geobox.nob .c.o{stroke:none}
+.geobox.nob .c.o,.geobox.nob .c.x{fill:#EDE8DC;opacity:.7}
+.geobox.nob circle.dot.c{stroke:#9A927F;stroke-width:1.2}
+.geobox .c.f1{fill:#2E9D63}.geobox .c.f2{fill:#E3B341}.geobox .c.f3{fill:#E8873A}.geobox .c.f0{fill:#C62828}
+.geobox .c.hi{fill:#0F7A82}
+.geobox .c.nope{animation:gnope .75s ease}
+.geobox .c.show{animation:gshow .9s ease-in-out infinite}
+@keyframes gnope{0%,35%{fill:#C62828}100%{}}
+@keyframes gshow{0%,100%{fill:#C62828}50%{fill:#F2A39C}}
+.geobox .land{fill:#EDE8DC;stroke:#9A927F;stroke-width:.6;vector-effect:non-scaling-stroke}
+.geobox .land.fr{fill:#F6F2E8;stroke:#6E6757;stroke-width:1.1}
+.geobox .rv{fill:none;stroke:#2B7BB9;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.geobox.pick .rv{cursor:pointer}
+.geobox .rv.f1{stroke:#1E7A4C;stroke-width:3.6}.geobox .rv.f2{stroke:#C99A1E;stroke-width:3.6}.geobox .rv.f3{stroke:#D9772B;stroke-width:3.6}.geobox .rv.f0{stroke:#C62828;stroke-width:3.6}
+.geobox .rv.nope{animation:grnope .9s ease}
+.geobox .rv.show{stroke-width:4.5;animation:grshow .9s ease-in-out infinite}
+@keyframes grnope{0%,60%{stroke:#C62828;stroke-width:4}100%{}}
+@keyframes grshow{0%,100%{stroke:#C62828}50%{stroke:#F2A39C}}
+.geobox .glab{fill:#1C1C1A;stroke:#fff;paint-order:stroke;stroke-linejoin:round;font-family:Inter,system-ui,sans-serif;font-weight:700;pointer-events:none}
+.geobox .gcity{fill:#4A463D;stroke:#fff}
+.geobox .glab.city{fill:#4A463D;font-weight:600}
+.geobox .gcap{fill:#1C1C1A;stroke:#fff}
+[data-theme=dark] .geobox{background:#1B2A36}
+[data-theme=dark] .geobox .c.o,[data-theme=dark] .geobox .c.x{fill:#2E2D29;stroke:#4A463D}
+[data-theme=dark] .geobox.nob .c.o,[data-theme=dark] .geobox.nob .c.x{fill:#3A3832}
+[data-theme=dark] .geobox.pick:not(.nob) .c.q:not(.f0):not(.f1):not(.f2):not(.f3):not(.show):hover{fill:#4A4740}
+[data-theme=dark] .geobox .land{fill:#3A3832;stroke:#6B6456}
+[data-theme=dark] .geobox .land.fr{fill:#46433B;stroke:#9A927F}
+[data-theme=dark] .geobox .rv{stroke:#5AA6DE}
+[data-theme=dark] .geobox .glab{fill:#F4F1EA;stroke:#1B2A36}
+[data-theme=dark] .geobox .gcity,[data-theme=dark] .geobox .gcap{fill:#F4F1EA;stroke:#1B2A36}
+.gend .gmiss{list-style:none;padding:0;margin:14px auto 0;max-width:640px;text-align:left}
+.gend .gmiss li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.gend .gmiss img{height:22px;border-radius:3px;box-shadow:0 0 0 1px var(--line)}
+.gend .gmiss span{flex:1;min-width:0}
+.gend .gmiss small{color:var(--sub)}
+.gend .gmiss b{font:inherit;font-weight:700}
+.grec{font-weight:700;color:#9C7A1E}
 </style>
 </head>
 <body>
@@ -150,23 +220,29 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
 
 <div class="lhead"><div class="wrap">
   <h1>Placer</h1>
-  <p>Se repérer dans le temps et dans l'espace : <b>dater</b> un événement sur une frise chronologique, <b>situer</b> un conflit ou une conférence d'un point sur la carte, et <b>colorier</b> les pays membres d'une organisation. Séries de 10, notées sur 20, seul ou à plusieurs sur le même écran.</p>
-  <nav class="tabs"><a href="#frise" data-t="frise">Frise chronologique</a><a href="#carte" data-t="carte">Carte</a><a href="#classement" data-t="classement">Classement</a></nav>
+  <p>Se repérer dans le temps et dans l'espace : <b>dater</b> un événement sur une frise chronologique, <b>situer</b> un conflit ou une conférence d'un point sur la carte, et <b>colorier</b> les pays membres d'une organisation. Séries de 10, notées sur 20, seul ou à plusieurs sur le même écran. Onglet <b>Géographie</b> : retrouver les pays, les capitales, les fleuves et les drapeaux.</p>
+  <nav class="tabs"><a href="#frise" data-t="frise">Frise chronologique</a><a href="#carte" data-t="carte">Carte</a><a href="#geo" data-t="geo">Géographie</a><a href="#classement" data-t="classement">Classement</a></nav>
 </div></div>
 
 <main class="wrap" id="pmain">
   <div class="hgg-launch" id="launch" data-ic="boussole" style="--c:#2E5A57">
     <h2 id="ltitle">Placer</h2>
     <p id="lsub"></p>
-    <div class="lf"><label class="lt" for="ch">Chapitre</label><select id="ch"></select></div>
+    <div class="lf" id="chf"><label class="lt" for="ch">Chapitre</label><select id="ch"></select></div>
+    <div class="lf" id="gjeuf" hidden><span class="lt">Jeu</span><div class="gjeux" id="gjeu" role="group" aria-label="Jeu de géographie"><button type="button" data-g="pays"><i>🗺️</i>Pays</button><button type="button" data-g="capitales"><i>🏛️</i>Capitales</button><button type="button" data-g="fleuves"><i>〰️</i>Fleuves</button><button type="button" data-g="drapeaux"><i>🏳️</i>Drapeaux</button></div></div>
+    <div class="lf" id="gzonef" hidden><label class="lt" for="gzone">Zone</label><select id="gzone"></select></div>
+    <div class="lf" id="gmodef" hidden><label class="lt" for="gmode">Réponse</label><select id="gmode"><option value="carte">Cliquer sur la carte</option><option value="qcm">Choisir parmi 4 propositions</option></select></div>
+    <div class="lf" id="glenf" hidden><label class="lt" for="glen">Longueur</label><select id="glen"><option value="10">10 questions</option><option value="20">20 questions</option><option value="all">Toute la zone</option></select></div>
+    <label class="gopt" id="gnobf" hidden><input type="checkbox" id="gnob"><span>Sans frontières<small>Le fond de carte ne montre plus les frontières : plus difficile.</small></span></label>
     <div class="lf" id="thmf"><label class="lt" for="thm">Thème de la série</label><select id="thm"></select></div>
     <div class="lf" id="kindf"><label class="lt" for="kind">Type de questions</label><select id="kind"><option value="all">Points et organisations</option><option value="points">Conflits et lieux (un point)</option><option value="orgs">Organisations (sélectionner des pays)</option></select></div>
-    <div class="lf"><span class="lt">Joueurs</span><div class="players" id="players"></div></div>
+    <div class="lf" id="plf"><span class="lt">Joueurs</span><div class="players" id="players"></div></div>
     <button class="go" type="button" id="lgo">Commencer</button>
   </div>
   <div class="row hgg-work" id="opts"><button class="hgg-back-set" type="button" id="pback">← Réglages</button><span class="prog" id="prog"></span></div>
   <section class="pane hgg-work" id="p-frise"></section>
   <section class="pane hgg-work" id="p-carte"></section>
+  <section class="pane hgg-work" id="p-geo"></section>
   <section class="pane" id="p-classement"></section>
 </main>
 
@@ -692,6 +768,423 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
     return { per, max: 10 };
   }
 
+  // ======================= GÉOGRAPHIE : pays, capitales, fleuves, drapeaux =======================
+  // Données chargées à la première ouverture de l'onglet (geo.json : carte plus fine, zones, capitales, fleuves, carte de France).
+  // Carte : 3 essais par question (1 point du premier coup, 0,5 au deuxième, 0,25 au troisième) ; au 3e raté, la bonne réponse
+  // clignote en rouge et il faut cliquer dessus pour continuer. 4 propositions : 1 point si c'est juste du premier coup.
+  const gp = document.getElementById('p-geo');
+  const GJ = { pays: 'Pays', capitales: 'Capitales', fleuves: 'Fleuves', drapeaux: 'Drapeaux' };
+  const GZP = [['monde', 'Monde'], ['eu', 'Europe'], ['ue', 'Union européenne'], ['af', 'Afrique'], ['mo', 'Moyen-Orient'], ['as', 'Asie'], ['am', 'Amériques'], ['oc', 'Océanie']];
+  const GZF = [['fr', 'France'], ['eu', 'Europe'], ['monde', 'Monde']];
+  const GSET = 'hgg-geo-set', GST = 'hgg-geo', GREC = 'hgg-geo-rec';
+  const gset = Object.assign({ jeu: 'pays', zp: 'eu', zf: 'fr', mode: 'carte', len: '20', nob: false }, load(GSET, {}));
+  const gzone = document.getElementById('gzone'), gmode = document.getElementById('gmode'), glen = document.getElementById('glen'), gnob = document.getElementById('gnob');
+  let GD = null, GLOAD = null, GG = null;
+  // tracé compact (M x y l dx dy …) → lignes de points, pour trouver le fleuve le plus proche d'un clic
+  const parsePath = (d) => {
+    const out = []; let cur = null, x = 0, y = 0, rel = false, buf = [];
+    for (const t of (d || '').match(/[MLlz]|-?(?:\d+\.?\d*|\.\d+)/g) || []) {
+      if (t === 'M') { rel = false; cur = []; out.push(cur); continue; }
+      if (t === 'l' || t === 'L') { rel = t === 'l'; continue; }
+      if (t === 'z') continue;
+      buf.push(+t);
+      if (buf.length === 2) { if (rel) { x += buf[0]; y += buf[1]; } else { x = buf[0]; y = buf[1]; } cur.push([x, y]); buf = []; }
+    }
+    return out;
+  };
+  const geoData = () => GLOAD || (GLOAD = fetch('geo.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
+    d.byId = Object.fromEntries(d.pays.map((p) => [p.id, p]));
+    d.q = d.pays.filter((p) => p.a2);
+    d.fleuves.forEach((f) => { f.pts = parsePath(f.d); f.ptsF = parsePath(f.df); });
+    GD = d;
+    return d;
+  }).catch((e) => { GLOAD = null; throw e; }));
+  const bare = (n) => n.replace(/^(le |la |les |l')/, '').replace(/^./, (c) => c.toUpperCase());
+  const inZ = (p, z) => z === 'monde' || (p.z || []).includes(z);
+  const zoneOf = () => (gset.jeu === 'fleuves' ? gset.zf : gset.zp);
+  const modeOf = () => (gset.jeu === 'capitales' || gset.jeu === 'drapeaux' ? gset.mode : 'carte');
+  const cfg = () => [gset.jeu, zoneOf(), modeOf(), modeOf() === 'carte' && gset.jeu !== 'fleuves' && gset.nob ? 'nob' : '', gset.len].join('|');
+  function geoItems(jeu, z) {
+    if (jeu === 'fleuves') return GD.fleuves.filter((f) => f.z.includes(z)).map((f) => ({ k: 'f:' + f.k, f, n: f.n }));
+    const pre = { pays: 'p:', capitales: 'c:', drapeaux: 'd:' }[jeu];
+    return GD.q.filter((p) => inZ(p, z) && (jeu !== 'capitales' || p.cap)).map((p) => ({ k: pre + p.id, p, n: jeu === 'capitales' ? p.cap[0] : p.n }));
+  }
+  // réglages du panneau de lancement
+  function geoFields(on) {
+    ['gjeuf', 'gzonef', 'gmodef', 'glenf', 'gnobf'].forEach((id) => { document.getElementById(id).hidden = !on; });
+    if (!on) return;
+    document.querySelectorAll('#gjeu [data-g]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.g === gset.jeu));
+    const Z = gset.jeu === 'fleuves' ? GZF : GZP, cur = zoneOf();
+    const count = (z) => (GD ? ` (${geoItems(gset.jeu, z).length})` : '');
+    gzone.innerHTML = Z.map(([k, t]) => `<option value="${k}">${t}${count(k)}</option>`).join('');
+    gzone.value = Z.some(([k]) => k === cur) ? cur : Z[0][0];
+    gmode.value = gset.mode; glen.value = gset.len; gnob.checked = !!gset.nob;
+    document.getElementById('gmodef').hidden = !(gset.jeu === 'capitales' || gset.jeu === 'drapeaux');
+    document.getElementById('gnobf').hidden = gset.jeu === 'fleuves' || modeOf() !== 'carte';
+    geoInfo();
+  }
+  function geoSet() {
+    if (gset.jeu === 'fleuves') gset.zf = gzone.value; else gset.zp = gzone.value;
+    gset.mode = gmode.value; gset.len = glen.value; gset.nob = gnob.checked;
+    save(GSET, gset);
+  }
+  document.getElementById('gjeu').addEventListener('click', (e) => { const b = e.target.closest('[data-g]'); if (!b) return; gset.jeu = b.dataset.g; save(GSET, gset); route(); });
+  [gzone, gmode, glen, gnob].forEach((el) => el.addEventListener('change', () => { geoSet(); route(); }));
+  const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  function geoInfo() {
+    if (tab !== 'geo') return;
+    const rec = load(GREC, {})[cfg()];
+    let h = rec ? `🏆 Ton record ici : <b>${fmt(rec.note)}/20</b> en ${mmss(rec.time)}.` : '';
+    if (GD) {
+      const st = load(GST, {}), miss = geoItems(gset.jeu, zoneOf()).filter((it) => st[it.k] && st[it.k].s === 0).length;
+      if (miss) h += `${h ? '<br>' : ''}🔁 <b>${miss}</b> élément${miss > 1 ? 's' : ''} raté${miss > 1 ? 's' : ''} la dernière fois : ${miss > 1 ? 'ils passent' : 'il passe'} en premier.`;
+    }
+    dueBox.innerHTML = h;
+    document.getElementById('lgo').before(dueBox);
+  }
+  // tirage : d'abord ce qui a été raté la dernière fois, puis ce qui n'a jamais été vu, puis le reste (le moins récent d'abord)
+  function geoPick(items, n) {
+    const st = load(GST, {}), r = new Map(items.map((it) => [it, Math.random()]));
+    const rank = (it) => { const s = st[it.k]; return !s ? 1 : s.s === 0 ? 0 : 2; };
+    const sorted = items.slice().sort((a, b) => rank(a) - rank(b) || (rank(a) === 2 ? (st[a.k].at || 0) - (st[b.k].at || 0) + (r.get(a) - r.get(b)) * 864e5 * 3 : r.get(a) - r.get(b)));
+    return shuffle(sorted.slice(0, n));
+  }
+  function geoStart(Q) {
+    if (GG) clearInterval(GG.tm);
+    const z = zoneOf(), items = geoItems(gset.jeu, z);
+    const n = gset.len === 'all' ? items.length : Math.min(items.length, +gset.len);
+    GG = { jeu: gset.jeu, zone: z, mode: modeOf(), nob: modeOf() === 'carte' && gset.jeu !== 'fleuves' && gset.nob, sig: cfg(), Q: Q || geoPick(items, n), i: 0, score: 0, ok1: 0, res: [], t0: Date.now(), time: 0, done: false };
+    GG.fr = GG.jeu === 'fleuves' && z === 'fr';
+    GG.redo = !!Q;
+    GG.pool = items;
+    geoBoard();
+    geoAsk();
+  }
+  // ---------- la carte ----------
+  function geoBoard() {
+    const G = GG, Z = G.fr ? null : GD.zones[G.zone];
+    G.W = G.fr ? GD.fr.w : GD.w; G.H = G.fr ? GD.fr.h : GD.h;
+    G.vb0 = G.fr ? [0, 0, G.W, G.H] : Z.vb.slice();
+    G.B = G.fr ? [0, 0, G.W, G.H] : [-G.W * 0.02, -G.H * 0.03, G.W * (Z.wrap ? 1.12 : 1.04), G.H * 1.06];
+    let inner = '';
+    if (G.fr) {
+      inner += GD.fr.terre.map((t) => `<path class="land${t.id === '250' ? ' fr' : ''}" d="${t.d}"/>`).join('');
+    } else {
+      const cls = (p) => {
+        if (G.jeu === 'fleuves') return 'land';
+        const q = p.part ? GD.byId[p.part] : p;
+        return 'c ' + (!q || !q.a2 ? 'x' : inZ(q, G.zone) && (G.jeu !== 'capitales' || q.cap) ? 'q' : 'o');
+      };
+      const draw = (list) => list.map((p) => `<path class="${cls(p)}" data-id="${esc(p.id)}" d="${p.d}"/>`).join('');
+      const dots = (list) => G.jeu === 'fleuves' ? '' : list.filter((p) => p.dot).map((p) => `<circle class="${cls(p)} dot" data-id="${esc(p.id)}" data-r="4.5" cx="${p.dot[0]}" cy="${p.dot[1]}" r="2"/>`).join('');
+      inner += draw(GD.pays);
+      const wrap = Z.wrap ? GD.pays.filter((p) => p.b[2] < 90) : [];
+      if (wrap.length) inner += `<g transform="translate(${G.W} 0)">${draw(wrap)}</g>`;
+      inner += dots(GD.pays) + (wrap.length ? `<g transform="translate(${G.W} 0)">${dots(wrap)}</g>` : '');
+    }
+    if (G.jeu === 'fleuves') {
+      G.rivers = GD.fleuves.filter((f) => f.z.includes(G.zone));
+      inner += G.rivers.map((f) => `<path class="rv" data-k="${f.k}" d="${G.fr ? f.df : f.d}"/>`).join('');
+      if (G.fr) inner += GD.fr.villes.map(([n, x, y]) => `<circle class="gcity" data-r="3" data-sw="1.2" cx="${x}" cy="${y}" r="3"/><text class="glab city" data-fs="11" data-sw="3" data-x="${x}" data-y="${y}" data-dx="5" data-dy="-4" x="${x}" y="${y}">${esc(n)}</text>`).join('');
+    }
+    const asp = G.vb0[2] / G.vb0[3];
+    gp.innerHTML = '<div class="ask gask" id="gask"></div><div class="gbar" id="gbar"></div><div class="gqcm" id="gqcm" hidden></div>' +
+      `<div class="mapbox geobox${G.nob ? ' nob' : ''}" id="gmb" style="max-width:calc((100vh - 320px) * ${asp.toFixed(3)})">` +
+      `<svg id="gmap" viewBox="${G.vb0.join(' ')}" style="aspect-ratio:${asp.toFixed(4)}" role="img" aria-label="Carte"><rect x="-3000" y="-3000" width="8000" height="8000" fill="transparent"/>${inner}<g id="gover"></g></svg>` +
+      '<div class="zoom"><button type="button" data-z="1.6" aria-label="Zoomer">+</button><button type="button" data-z="0.625" aria-label="Dézoomer">−</button><button type="button" data-z="0" aria-label="Vue de départ">⟲</button></div><div class="tip" id="gtip"></div></div>' +
+      `<p class="credit">Fond de carte et fleuves : Natural Earth (frontières actuelles, simplifiées)${G.jeu === 'drapeaux' ? ' · drapeaux : flag-icons (licence MIT)' : ''}.</p>`;
+    G.vb = G.vb0.slice();
+    geoEvents();
+    requestAnimationFrame(() => geoVB(true));
+    clearInterval(G.tm);
+    G.tm = setInterval(() => { const t = gp.querySelector('#gt'); if (t && !G.done && !document.hidden) t.textContent = mmss((Date.now() - G.t0) / 1000); }, 1000);
+  }
+  // pendant un geste : simple transformation (fluide) ; le vrai viewBox est posé une fois le geste fini (comme l'onglet Carte)
+  let gvbT = 0;
+  function geoVB(now) {
+    const G = GG, svg = gp.querySelector('#gmap'); if (!svg || !G) return;
+    const c = svg.__vb;
+    if (!c || now === true) {
+      svg.setAttribute('viewBox', G.vb.map((v) => v.toFixed(2)).join(' ')); svg.style.transform = ''; svg.__vb = G.vb.slice();
+      // ronds, noms et villes gardent la même taille à l'écran, quel que soit le zoom
+      const k = G.vb[2] / (svg.clientWidth || 800);
+      svg.querySelectorAll('[data-r]').forEach((el) => el.setAttribute('r', (+el.dataset.r * k).toFixed(3)));
+      svg.querySelectorAll('[data-fs]').forEach((el) => el.setAttribute('font-size', (+el.dataset.fs * k).toFixed(3)));
+      svg.querySelectorAll('[data-sw]').forEach((el) => el.setAttribute('stroke-width', (+el.dataset.sw * k).toFixed(3)));
+      svg.querySelectorAll('[data-dx]').forEach((el) => { el.setAttribute('x', (+el.dataset.x + +el.dataset.dx * k).toFixed(2)); el.setAttribute('y', (+el.dataset.y + +el.dataset.dy * k).toFixed(2)); });
+      return;
+    }
+    const r = svg.getBoundingClientRect();
+    svg.style.transform = `translate3d(${((c[0] - G.vb[0]) / G.vb[2] * r.width).toFixed(1)}px,${((c[1] - G.vb[1]) / G.vb[3] * r.height).toFixed(1)}px,0) scale(${(c[2] / G.vb[2]).toFixed(4)})`;
+    clearTimeout(gvbT); gvbT = setTimeout(() => geoVB(true), 140);
+  }
+  function geoClamp() {
+    const G = GG, B = G.B;
+    G.vb[0] = Math.max(B[0], Math.min(B[0] + B[2] - G.vb[2], G.vb[0])); G.vb[1] = Math.max(B[1], Math.min(B[1] + B[3] - G.vb[3], G.vb[1]));
+  }
+  function geoZoom(f, cx, cy) {
+    const G = GG, w0 = G.vb0[2];
+    const nw = Math.max(w0 / (G.zone === 'monde' ? 18 : 10), Math.min(w0, G.vb[2] / f)), nh = nw * G.vb0[3] / w0, k = nw / G.vb[2];
+    G.vb = [cx - (cx - G.vb[0]) * k, cy - (cy - G.vb[1]) * k, nw, nh];
+    if (nw >= w0) G.vb = G.vb0.slice(); else geoClamp();
+    geoVB();
+  }
+  function geoEvents() {
+    const G = GG, box = gp.querySelector('#gmb'), svg = box.querySelector('svg'), tip = box.querySelector('#gtip');
+    const pt = (e) => { const r = svg.getBoundingClientRect(); return [G.vb[0] + (e.clientX - r.left) / r.width * G.vb[2], G.vb[1] + (e.clientY - r.top) / r.height * G.vb[3]]; };
+    const ptrs = new Map(); let start = null, moved = false, pinch = 0, downOn = null;
+    svg.addEventListener('pointerdown', (e) => {
+      downOn = e.target.closest && e.target.closest('[data-id],[data-k]');
+      svg.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]); start = { x: e.clientX, y: e.clientY, vb: G.vb.slice() }; moved = false;
+      if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); }
+    });
+    svg.addEventListener('pointermove', (e) => {
+      if (!ptrs.size) {   // survol : nom des pays déjà trouvés
+        const c = e.target.closest && e.target.closest('[data-id]');
+        const p = c && GD.byId[c.dataset.id];
+        tip.textContent = p && (c.classList.contains('f1') || c.classList.contains('f2') || c.classList.contains('f3') || c.classList.contains('f0') || G.done) ? p.n : (tip.dataset.keep || '');
+      }
+      if (!ptrs.has(e.pointerId)) return;
+      ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+      if (ptrs.size === 2) {
+        const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+        if (pinch) { const m = pt({ clientX: (a[0] + b[0]) / 2, clientY: (a[1] + b[1]) / 2 }); geoZoom(d / pinch, m[0], m[1]); }
+        pinch = d; moved = true; return;
+      }
+      if (!start) return;
+      const dx = e.clientX - start.x, dy = e.clientY - start.y;
+      if (!moved && Math.hypot(dx, dy) < 8) return;
+      moved = true;
+      if (G.vb[2] >= G.vb0[2] * 0.999) return;   // vue de départ : rien à déplacer
+      const r = svg.getBoundingClientRect();
+      G.vb[0] = start.vb[0] - dx / r.width * G.vb[2]; G.vb[1] = start.vb[1] - dy / r.height * G.vb[3];
+      geoClamp(); geoVB();
+    });
+    const up = (e) => {
+      const was = ptrs.has(e.pointerId); ptrs.delete(e.pointerId);
+      if (ptrs.size) return;
+      pinch = 0;
+      const target = downOn; downOn = null;
+      if (!was || moved || e.type === 'pointercancel') { start = null; return; }
+      start = null;
+      geoClick(target, pt(e), e);
+    };
+    svg.addEventListener('pointerup', up);
+    svg.addEventListener('pointercancel', up);
+    if (window.HGG_GESTES) HGG_GESTES(svg, {
+      axis: 'xy', touch: false,
+      pan: (dx, dy) => {
+        if (G.vb[2] >= G.vb0[2] * 0.999) return false;
+        const r = svg.getBoundingClientRect(), o = G.vb.slice();
+        G.vb[0] += dx / r.width * G.vb[2]; G.vb[1] += dy / r.height * G.vb[3]; geoClamp();
+        if (o[0] === G.vb[0] && o[1] === G.vb[1]) return false;
+        geoVB(); return true;
+      },
+      zoom: (f, cx, cy) => { const m = pt({ clientX: cx, clientY: cy }); geoZoom(f, m[0], m[1]); },
+    });
+    box.querySelectorAll('[data-z]').forEach((b) => b.addEventListener('click', () => { const z = +b.dataset.z; if (!z) { G.vb = G.vb0.slice(); geoVB(true); } else geoZoom(z, G.vb[0] + G.vb[2] / 2, G.vb[1] + G.vb[3] / 2); }));
+  }
+  // fleuve le plus proche du clic (à moins de 14 px à l'écran)
+  function nearRiver(p) {
+    const G = GG, svg = gp.querySelector('#gmap'), lim = 14 * G.vb[2] / (svg.clientWidth || 800);
+    let best = null, bd = lim;
+    const seg = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy; let t = L ? ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L : 0; t = Math.max(0, Math.min(1, t)); return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy); };
+    for (const f of G.rivers) for (const l of (G.fr ? f.ptsF : f.pts)) for (let i = 1; i < l.length; i++) { const d = seg(l[i - 1], l[i]); if (d < bd) { bd = d; best = f; } }
+    return best;
+  }
+  const els = (sel) => gp.querySelectorAll(sel);
+  const mark = (q, cls) => {
+    if (GG.jeu === 'fleuves') els(`.rv[data-k="${q.f.k}"]`).forEach((el) => { el.classList.remove('show', 'f0', 'f1', 'f2', 'f3'); el.classList.add(cls); });
+    else els(`[data-id="${q.p.id}"]`).forEach((el) => { el.classList.remove('show', 'hi', 'f0', 'f1', 'f2', 'f3'); if (cls) el.classList.add(cls); });
+  };
+  const flash = (sel) => els(sel).forEach((el) => { el.classList.remove('nope'); void el.getBBox(); el.classList.add('nope'); setTimeout(() => el.classList.remove('nope'), 950); });
+  function glabel(x, y, txt, cls = '') {
+    const g = gp.querySelector('#gover');
+    g.insertAdjacentHTML('beforeend', `<text class="glab ${cls}" data-fs="12" data-sw="3.2" data-x="${x}" data-y="${y}" data-dx="6" data-dy="-5" x="${x}" y="${y}">${esc(txt)}</text>`);
+    geoVB(true);
+    return g.lastElementChild;
+  }
+  // ---------- une question ----------
+  function geoAsk() {
+    const G = GG, q = G.Q[G.i];
+    G.tries = 0; G.forced = false; G.lock = false; G.wrong = [];
+    prog.textContent = `${G.i + 1} / ${G.Q.length}`;
+    const zt = (G.jeu === 'fleuves' ? GZF : GZP).find(([k]) => k === G.zone)[1];
+    const flag = (p) => `<img class="gflag" src="assets/drapeaux/${p.a2}.svg" alt="Drapeau à reconnaître" draggable="false">`;
+    let big, how;
+    if (G.jeu === 'pays') { big = esc(q.n); how = 'Clique sur ce pays.'; }
+    else if (G.jeu === 'fleuves') { big = esc(bare(q.n)); how = `Clique sur ${esc(q.n)} (trait bleu).`; }
+    else if (G.jeu === 'capitales') { big = G.mode === 'qcm' ? esc(q.p.n) : esc(q.n); how = G.mode === 'qcm' ? 'Quelle est la capitale de ce pays ?' : 'Clique sur le pays dont c\'est la capitale.'; }
+    else { big = ''; how = G.mode === 'qcm' ? 'À quel pays est ce drapeau ?' : 'Clique sur le pays de ce drapeau.'; }
+    gp.querySelector('#gask').innerHTML = (G.jeu === 'drapeaux' ? flag(q.p) : '') + `<div><small>${GJ[G.jeu]} · ${esc(zt)}${G.nob ? ' · sans frontières' : ''}</small>${big ? `<b>${big}</b>` : ''}<span class="how">${how}${G.mode === 'carte' ? ' 3 essais.' : ''}</span></div>`;
+    gp.querySelector('#gbar').innerHTML = `<span class="gpill okp">✓ <b id="gok">${G.res.filter((r) => r.pts > 0).length}</b></span><span class="gpill kop">✗ <b id="gko">${G.res.filter((r) => !r.first).length}</b></span><span class="gpill">⏱ <b id="gt">${mmss((Date.now() - G.t0) / 1000)}</b></span>` +
+      (G.mode === 'carte' ? '<span class="gpill gtries" id="gtr" title="Essais restants">●●●</span>' : '') + '<span class="gfb" id="gfb"></span>';
+    const box = gp.querySelector('#gmb'), qc = gp.querySelector('#gqcm');
+    box.classList.toggle('pick', G.mode === 'carte');
+    gp.querySelector('#gtip').dataset.keep = '';
+    els('.c.hi').forEach((el) => el.classList.remove('hi'));
+    els('#gover .glab:not(.keep)').forEach((el) => el.remove());
+    qc.hidden = G.mode !== 'qcm';
+    if (G.mode === 'qcm') {
+      if (G.vb.some((v, k) => v !== G.vb0[k])) { G.vb = G.vb0.slice(); geoVB(true); }
+      // 3 leurres pris de préférence dans la même région que la bonne réponse
+      const reg = (q.p.z || [])[0] || 'monde';
+      const others = G.pool.filter((it) => it.k !== q.k);
+      const near = others.filter((it) => (it.p.z || []).includes(reg));
+      const pick = shuffle(near.length >= 3 ? near : others).slice(0, 3);
+      G.opts = shuffle([q, ...pick]);
+      const txt = (it) => (G.jeu === 'capitales' ? it.p.cap[0] : it.p.n);
+      qc.innerHTML = G.opts.map((it, k) => `<button type="button" data-o="${k}"><kbd>${k + 1}</kbd><span>${esc(txt(it))}</span></button>`).join('');
+      qc.querySelectorAll('[data-o]').forEach((b) => b.addEventListener('click', () => geoQcm(+b.dataset.o)));
+      if (G.jeu === 'capitales') { els(`[data-id="${q.p.id}"]`).forEach((el) => el.classList.add('hi')); }
+    }
+    const a = gp.querySelector('#gask'); if (a && G.i) window.HGG_REVEAL && HGG_REVEAL(a);
+  }
+  function geoFb(html) { const f = gp.querySelector('#gfb'); if (f) f.innerHTML = html; }
+  function geoClick(target, p) {
+    const G = GG; if (!G || G.done || G.lock || G.mode !== 'carte') return;
+    const q = G.Q[G.i];
+    let hit = null, name = '';
+    if (G.jeu === 'fleuves') { const f = nearRiver(p); if (!f) return; hit = f.k; name = f.n; }
+    else {
+      if (!target || !target.dataset.id) return;
+      const c = GD.byId[target.dataset.id]; if (!c) return;
+      const par = c.part ? GD.byId[c.part] : c;
+      hit = par.id; name = c.part ? `${c.n} (${par.n})` : c.n;
+    }
+    const good = G.jeu === 'fleuves' ? hit === q.f.k : hit === q.p.id;
+    if (good) {
+      if (G.forced) return geoNext(0, 'f0');
+      const pts = [1, 0.5, 0.25][G.tries];
+      return geoNext(pts, 'f' + (G.tries + 1));
+    }
+    if (G.forced) { geoFb('<span class="ko">Clique sur la réponse qui clignote en rouge.</span>'); return; }
+    G.tries++; G.wrong.push(name);
+    flash(G.jeu === 'fleuves' ? `.rv[data-k="${hit}"]` : `[data-id="${hit}"]`);
+    try { if (navigator.vibrate) navigator.vibrate([8, 40, 8]); } catch (e) {}
+    const tr = gp.querySelector('#gtr'); if (tr) tr.textContent = '●'.repeat(3 - G.tries) + '○'.repeat(G.tries);
+    gp.querySelector('#gko').textContent = G.res.filter((r) => !r.first).length + 1;
+    if (G.tries >= 3) {
+      G.forced = true;
+      mark(q, 'show');
+      geoFb(`<span class="ko">✗ Tu as cliqué sur : ${esc(name)}.</span> La bonne réponse clignote en rouge : clique dessus pour continuer.`);
+      geoFocus(q);
+    } else geoFb(`<span class="ko">✗ Tu as cliqué sur : ${esc(name)}.</span> Encore ${3 - G.tries} essai${3 - G.tries > 1 ? 's' : ''}.`);
+  }
+  // au 3e raté, la carte se recentre (si besoin) sur la bonne réponse
+  function geoFocus(q, close) {
+    const G = GG;
+    let bb;
+    if (G.jeu === 'fleuves') { const L = (G.fr ? q.f.ptsF : q.f.pts).flat(); bb = [Math.min(...L.map((a) => a[0])), Math.min(...L.map((a) => a[1])), Math.max(...L.map((a) => a[0])), Math.max(...L.map((a) => a[1]))]; }
+    else bb = q.p.dot ? [q.p.dot[0] - 3, q.p.dot[1] - 3, q.p.dot[0] + 3, q.p.dot[1] + 3] : q.p.b;
+    const vis = bb[0] >= G.vb[0] && bb[2] <= G.vb[0] + G.vb[2] && bb[1] >= G.vb[1] && bb[3] <= G.vb[1] + G.vb[3];
+    // petit pays (après une réponse à 4 propositions) : on s'en approche pour bien le voir
+    if (close && !G.fr && Math.max(bb[2] - bb[0], (bb[3] - bb[1]) * G.vb0[2] / G.vb0[3]) < G.vb0[2] / 14) {
+      const w = Math.max(G.vb0[2] / 6, (bb[2] - bb[0]) * 5), h = w * G.vb0[3] / G.vb0[2];
+      G.vb = [(bb[0] + bb[2]) / 2 - w / 2, (bb[1] + bb[3]) / 2 - h / 2, w, h]; geoClamp(); geoVB(true); return;
+    }
+    if (vis) return;
+    const cx = (bb[0] + bb[2]) / 2, cy = (bb[1] + bb[3]) / 2;
+    G.vb = G.vb0.slice();
+    if (!(cx >= G.vb[0] && cx <= G.vb[0] + G.vb[2] && cy >= G.vb[1] && cy <= G.vb[1] + G.vb[3])) { G.vb[0] = cx - G.vb[2] / 2; G.vb[1] = cy - G.vb[3] / 2; geoClamp(); }
+    geoVB(true);
+  }
+  function geoQcm(k) {
+    const G = GG; if (!G || G.done || G.lock) return;
+    const q = G.Q[G.i], it = G.opts[k], good = it === q;
+    G.lock = true;
+    const bs = gp.querySelectorAll('#gqcm [data-o]');
+    bs.forEach((b) => { b.disabled = true; });
+    bs[k].classList.add(good ? 'okb' : 'kob');
+    bs[G.opts.indexOf(q)].classList.add('okb');
+    if (!good) G.wrong.push(G.jeu === 'capitales' ? it.p.cap[0] : it.p.n);
+    els(`[data-id="${q.p.id}"]`).forEach((el) => el.classList.add('hi'));
+    geoFocus(q, true);
+    if (G.jeu === 'capitales') capDot(q);
+    if (good) { geoFb(`<span class="ok">✓ ${esc(G.jeu === 'capitales' ? `${q.p.cap[0]}, capitale de ${q.p.n}` : q.p.n)}</span>`); setTimeout(() => geoNext(1, 'f1'), 850); return; }
+    geoFb(`<span class="ko">✗ C'était ${esc(G.jeu === 'capitales' ? q.p.cap[0] : q.p.n)}.</span> <button class="btn primary" type="button" id="gnext">Suivant →</button>`);
+    gp.querySelector('#gnext').addEventListener('click', () => geoNext(0, 'f0'));
+    gp.querySelector('#gnext').focus({ preventScroll: true });
+  }
+  function capDot(q) {
+    const [n, x, y] = q.p.cap;
+    gp.querySelector('#gover').insertAdjacentHTML('beforeend', `<circle class="gcap" data-r="3.6" data-sw="1.4" cx="${x}" cy="${y}" r="3"/>`);
+    glabel(x, y, n);
+  }
+  function geoNext(pts, cls) {
+    const G = GG, q = G.Q[G.i];
+    G.lock = true;
+    const first = pts === 1;
+    G.score += pts; if (first) G.ok1++;
+    G.res.push({ q, pts, first, wrong: G.wrong.slice() });
+    // suivi par élément : ce qui a été raté revient en premier la prochaine fois
+    const st = load(GST, {}), s = st[q.k] || { ok: 0, ko: 0, s: 0 };
+    if (first) { s.ok++; s.s++; } else { s.ko++; s.s = 0; }
+    s.at = Date.now(); st[q.k] = s; save(GST, st);
+    if (window.HGG_ERR && G.jeu === 'capitales') {
+      const id = 'geo:cap:' + q.p.id;
+      if (first) HGG_ERR.ok(id); else HGG_ERR.add({ id, q: `Quelle est la capitale : ${q.p.n} ?`, r: q.p.cap[0], src: 'Placer · Géographie', u: 'placer.html#geo' });
+    }
+    if (G.mode === 'carte') {
+      mark(q, cls);
+      if (G.jeu === 'capitales') capDot(q);
+      if (G.jeu === 'fleuves') { const a = G.fr ? q.f.af : q.f.at; const t = glabel(a[0], a[1], bare(q.f.n)); t.classList.add('keep'); }
+      geoFb(pts ? `<span class="ok">✓ ${esc(G.jeu === 'capitales' ? `${q.n} est la capitale : ${q.p.n}` : G.jeu === 'fleuves' ? bare(q.n) : q.n)}${pts < 1 ? ` (+${fmt(pts, 2)})` : ''}</span>` : `<span class="mid">${esc(G.jeu === 'fleuves' ? bare(q.n) : G.jeu === 'capitales' ? `${q.n} (${q.p.n})` : q.n)} : à revoir.</span>`);
+    } else if (q.p) mark(q, cls);
+    const okEl = gp.querySelector('#gok'); if (okEl) okEl.textContent = G.res.filter((r) => r.pts > 0).length;
+    const wait = G.mode === 'carte' ? (G.jeu === 'capitales' ? 1100 : 650) : 0;
+    setTimeout(() => {
+      if (GG !== G) return;
+      G.i++;
+      if (G.i >= G.Q.length) geoEnd(); else geoAsk();
+    }, wait);
+  }
+  function geoEnd() {
+    const G = GG;
+    G.done = true; clearInterval(G.tm); prog.textContent = '';
+    if (window.HGG_EXO) HGG_EXO.off();
+    G.time = Math.round((Date.now() - G.t0) / 1000);
+    const n = G.Q.length, note = Math.round(G.score / n * 40) / 2;
+    const recs = load(GREC, {}), old = recs[G.sig], full = n >= Math.min(10, G.pool.length);
+    const best = full && !G.redo && (!old || note > old.note || (note === old.note && G.time < old.time));
+    if (best) { recs[G.sig] = { note, time: G.time, at: Date.now() }; save(GREC, recs); }
+    if (window.HGG_PLAN_DONE) HGG_PLAN_DONE('placer');
+    const miss = G.res.filter((r) => !r.first);
+    const zt = (G.jeu === 'fleuves' ? GZF : GZP).find(([k]) => k === G.zone)[1];
+    const what = (r) => G.jeu === 'capitales' ? `<b>${esc(r.q.p.cap[0])}</b> <small>(${esc(r.q.p.n)})</small>` : G.jeu === 'drapeaux' ? `<b>${esc(r.q.p.n)}</b>` : `<b>${esc(G.jeu === 'fleuves' ? bare(r.q.n) : r.q.n)}</b>`;
+    gp.querySelector('#gask').innerHTML = `<div><small>${GJ[G.jeu]} · ${esc(zt)}${G.nob ? ' · sans frontières' : ''}</small><b>Partie terminée</b><span class="how">Survole la carte pour revoir les noms.</span></div>`;
+    gp.querySelector('#gbar').innerHTML = '';
+    const qc = gp.querySelector('#gqcm'); qc.hidden = true;
+    gp.querySelector('#gmb').classList.remove('pick');
+    gp.querySelector('#gask').insertAdjacentHTML('afterend', `<div class="end gend"><b>${fmt(note)}<small style="font-size:24px;color:var(--sub)"> / 20</small></b>` +
+      `<p>${G.ok1} / ${n} du premier coup · ${mmss(G.time)}${n > 1 ? ` (${fmt(G.time / n, 1)} s par question)` : ''}.<br>` +
+      (best ? '<span class="grec">🏆 Nouveau record pour ces réglages !</span>' : old ? `<span class="lvl">Ton record : ${fmt(old.note)}/20 en ${mmss(old.time)}.</span>` : '') + '</p>' +
+      (miss.length ? `<ul class="gmiss">${miss.map((r) => `<li>${G.jeu === 'drapeaux' ? `<img src="assets/drapeaux/${r.q.p.a2}.svg" alt="">` : ''}<span>${what(r)}${r.wrong.length ? ` <small>· ${G.mode === 'qcm' ? 'tu avais choisi' : 'tu avais cliqué sur'} : ${r.wrong.map(esc).join(', ')}</small>` : ''}</span><b class="${r.pts ? 'mid' : 'ko'}">${r.pts ? '+' + fmt(r.pts, 2) : '0'}</b></li>`).join('')}</ul>` : '<p class="ok" style="font-weight:700;font-size:18px">Sans faute !</p>') +
+      `<div class="act" style="justify-content:center">${miss.length ? `<button class="btn primary" type="button" id="gredo">Rejouer mes ${miss.length} erreur${miss.length > 1 ? 's' : ''}</button>` : ''}<button class="btn${miss.length ? '' : ' primary'}" type="button" id="gagain">Nouvelle partie</button><button class="btn" type="button" id="gset2">Réglages</button></div></div>`);
+    const redo = gp.querySelector('#gredo');
+    if (redo) redo.addEventListener('click', () => { if (window.HGG_EXO) HGG_EXO.on(route); geoStart(shuffle(miss.map((r) => r.q))); });
+    gp.querySelector('#gagain').addEventListener('click', () => { if (window.HGG_EXO) HGG_EXO.on(route); geoStart(); });
+    gp.querySelector('#gset2').addEventListener('click', route);
+    gp.querySelector('.gend').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function geoLaunch() {
+    if (GG && !GG.done && GG.sig === cfg()) {   // partie en cours avec les mêmes réglages : on la reprend
+      prog.textContent = `${GG.i + 1} / ${GG.Q.length}`;
+      clearInterval(GG.tm);
+      GG.t0 = Date.now() - GG.time * 1000;
+      GG.tm = setInterval(() => { const t = gp.querySelector('#gt'); if (t && !GG.done && !document.hidden) t.textContent = mmss((Date.now() - GG.t0) / 1000); }, 1000);
+      return;
+    }
+    if (GD) { geoStart(); return; }
+    gp.innerHTML = '<p class="lvl">Chargement de la carte…</p>';
+    geoData().then(() => { if (tab === 'geo') geoStart(); }).catch(() => { gp.innerHTML = '<p>Impossible de charger la carte (connexion ?). Réessaie dans un instant.</p>'; });
+  }
+  addEventListener('keydown', (e) => {
+    if (tab !== 'geo' || !GG || GG.done || e.target.closest('select, input, textarea')) return;
+    if (GG.mode === 'qcm' && /^[1-4]$/.test(e.key) && !GG.lock) { e.preventDefault(); geoQcm(+e.key - 1); }
+    if (e.key === 'Enter') { const b = gp.querySelector('#gnext'); if (b) { e.preventDefault(); b.click(); } }
+  });
+
   // ======================= CLASSEMENT =======================
   const bp = document.getElementById('p-classement');
   async function board() {
@@ -702,7 +1195,7 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
     bp.innerHTML = `<div class="boards"><div class="board" id="b-frise"><h2>Frise chronologique</h2><p data-bulb="" data-bulb-at="prev">Classés par moyenne de réussite (au moins 3 séries jouées seul).</p><div class="tb">Chargement…</div></div>` +
       `<div class="board" id="b-carte"><h2>Carte</h2><p data-bulb="" data-bulb-at="prev">Classés par moyenne de réussite (au moins 3 séries jouées seul).</p><div class="tb">Chargement…</div></div></div>` +
       `<div class="mine"><b>Tes statistiques</b> (sur cet appareil${me ? ' et ton compte' : ''})<br>Frise : ${mine('frise')}<br>Carte : ${mine('carte')}` +
-      (me ? `<br>Ton pseudo au classement : <b>${esc(me.nom)}</b> · <button class="linkbtn" type="button" id="rename">changer</button>` : '<br>Connecte-toi (menu ☰ → Se connecter avec Google) pour apparaître au classement.') + '</div>';
+      (me ? `<br>Ton pseudo au classement : <b>${esc(me.nom)}</b> · <button class="linkbtn" type="button" id="rename">changer</button>` : '<br>Connecte-toi (menu ☰ → Se connecter avec Google) pour apparaître au classement.') + '</div>' + geoRecs();
     const rn = bp.querySelector('#rename');
     if (rn) rn.addEventListener('click', async () => { const v = prompt('Ton pseudo au classement (24 caractères max) :', me.nom); if (v && v.trim()) { save('hgg-pseudo', v.trim().slice(0, 24)); await window.HGG_CLOUD.rename().catch(() => {}); board(); } });
     for (const k of ['frise', 'carte']) {
@@ -717,8 +1210,19 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
     }
   }
 
+  // records des jeux de géographie (sur cet appareil)
+  function geoRecs() {
+    const R = load(GREC, {}), ks = Object.keys(R);
+    if (!ks.length) return '';
+    const zt = (j, z) => ((j === 'fleuves' ? GZF : GZP).find(([k]) => k === z) || [, z])[1];
+    const lab = (k) => { const [j, z, m, nb, len] = k.split('|'); return `${GJ[j] || j} · ${zt(j, z)}${m === 'qcm' ? ' · 4 propositions' : ''}${nb ? ' · sans frontières' : ''} · ${len === 'all' ? 'toute la zone' : len + ' questions'}`; };
+    return '<div class="board" style="margin-top:16px"><h2>Géographie : tes records</h2><p>Meilleure note (puis meilleur temps) pour chaque réglage, sur cet appareil.</p><table><thead><tr><th>Jeu</th><th class="r">Note</th><th class="r">Temps</th></tr></thead><tbody>' +
+      ks.sort((a, b) => a.localeCompare(b)).map((k) => `<tr><td>${esc(lab(k))}</td><td class="r">${fmt(R[k].note)}/20</td><td class="r">${mmss(R[k].time)}</td></tr>`).join('') + '</tbody></table></div>';
+  }
+
   function showDue() {
     if (tab === 'classement') { dueBox.remove(); return; }
+    if (tab === 'geo') { geoInfo(); return; }
     const pool = tab === 'frise' ? (THEMES.find((x) => x.id === thm.value && inCh(x)) || { ev: THEMES.filter(inCh).flatMap((x) => x.ev) }).ev
       : DATA.points.filter(inCh).map((x) => ({ ...x, type: 'point' })).concat(DATA.orgs.filter(inCh).map((x) => ({ ...x, type: 'org' })));
     const n = dueCount(pool), pre = tab === 'frise' ? ['f'] : ['p', 'o'], all = Object.keys(srs()).filter((k) => pre.includes(k[0])).length;
@@ -732,16 +1236,27 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
   const live = (g, k) => g && !g.finished && g.sig === sig(k);
   // le panneau de réglages au milieu ; « Commencer » lance (ou reprend) la série
   function route() {
-    tab = location.hash === '#carte' ? 'carte' : location.hash === '#classement' ? 'classement' : 'frise';
+    tab = location.hash === '#carte' ? 'carte' : location.hash === '#geo' ? 'geo' : location.hash === '#classement' ? 'classement' : 'frise';
+    if (GG && !GG.done && GG.tm) { GG.time = (Date.now() - GG.t0) / 1000; clearInterval(GG.tm); GG.tm = 0; }
     if (window.HGG_EXO) HGG_EXO.off();
     PM.classList.remove('is-on');
     document.querySelectorAll('.tabs a').forEach((a) => a.setAttribute('aria-current', a.dataset.t === tab));
-    fp.hidden = tab !== 'frise'; cp.hidden = tab !== 'carte'; bp.hidden = tab !== 'classement';
+    fp.hidden = tab !== 'frise'; cp.hidden = tab !== 'carte'; gp.hidden = tab !== 'geo'; bp.hidden = tab !== 'classement';
     document.getElementById('kindf').hidden = tab !== 'carte';
     document.getElementById('thmf').hidden = tab !== 'frise';
+    document.getElementById('chf').hidden = tab === 'geo';
+    document.getElementById('plf').hidden = tab === 'geo';
+    geoFields(tab === 'geo');
     thOpts();
     document.getElementById('launch').hidden = tab === 'classement';
     if (tab === 'classement') { board(); showDue(); return; }
+    if (tab === 'geo') {
+      document.getElementById('ltitle').textContent = 'Jeux de géographie';
+      document.getElementById('lsub').textContent = 'Retrouver les pays, les capitales, les fleuves et les drapeaux, zone par zone : 3 essais par question, une note sur 20 et ton record à battre.';
+      document.getElementById('lgo').textContent = GG && !GG.done && GG.sig === cfg() ? `Reprendre la partie (${GG.i + 1}/${GG.Q.length})` : 'Commencer';
+      if (!GD) geoData().then(() => { if (tab === 'geo') geoFields(true); }).catch(() => {});
+      return;
+    }
     document.getElementById('ltitle').textContent = tab === 'frise' ? 'Placer sur la frise' : 'Placer sur la carte';
     document.getElementById('lsub').textContent = tab === 'frise' ? `Dater 10 événements d'un même thème sur une frise chronologique, pour les relier entre eux : une note sur 20. ${ALLF.length} dates en ${THEMES.length} thèmes.` : 'Situer un conflit ou une conférence d\'un point, colorier les pays d\'une organisation : 10 questions, une note sur 20.';
     const g = tab === 'frise' ? FG : CG, sv = load(SAVE(tab), null);
@@ -752,9 +1267,10 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
   document.getElementById('lgo').addEventListener('click', () => {
     HGG_LAUNCH(PM, () => {
       if (tab === 'frise') { if (!live(FG, 'frise')) friseStart(); else prog.textContent = `${FG.i + 1} / ${FG.Q.length}`; }
+      else if (tab === 'geo') geoLaunch();
       else { if (!live(CG, 'carte')) carteStart(); else prog.textContent = `${CG.i + 1} / ${CG.Q.length}`; }
       if (window.HGG_EXO) HGG_EXO.on(route);
-      const q = (tab === 'frise' ? fp : cp).querySelector('.ask'); if (q) q.setAttribute('data-reveal', '');
+      const q = (tab === 'frise' ? fp : tab === 'geo' ? gp : cp).querySelector('.ask'); if (q) q.setAttribute('data-reveal', '');
     });
   });
   document.getElementById('pback').addEventListener('click', route);

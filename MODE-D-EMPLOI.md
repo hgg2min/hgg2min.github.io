@@ -264,6 +264,21 @@ Page **Placer** (dans Outils de révision), séries de 10 notées sur 20, filtra
 - **Classement** (onglet) : les joueurs connectés avec Google qui ont fait au moins 3 séries seuls sont classés par moyenne de réussite, avec leur écart moyen (en années pour la frise, en km pour la carte). Tu peux changer ton pseudo. Pour qu'il fonctionne, il faut publier une fois les nouvelles règles : copie le contenu de **`firestore.rules`** dans la console Firebase (Firestore Database → Règles → Publier).
 Les événements (avec mois et jour quand ils sont connus), lieux et organisations sont dans **`placer.json`** (un par ligne, rattachés à un chapitre). Le fond de carte (frontières actuelles, Natural Earth) est dans `outils/carte/monde.json`.
 
+## Placer : jeux de géographie (onglet « Géographie »)
+Quatre jeux, seul, choisis en gros boutons dans le panneau de lancement :
+- **Pays** : le nom d'un pays s'affiche, clique dessus sur la carte.
+- **Capitales** : une capitale s'affiche, clique sur son pays (son point et son nom apparaissent ensuite sur la carte). Variante « 4 propositions » : le pays est colorié sur la carte, choisis sa capitale.
+- **Fleuves** : clique sur le fleuve demandé (trait bleu ; un clic à côté du trait suffit). Zones : **France** (carte détaillée avec les grandes villes : Seine, Loire, Rhône, Rhin, Garonne, Dordogne, Meuse, Moselle, Saône, Marne, Allier, Durance, Lot, Tarn, Vienne, Charente, Somme, Escaut, Vilaine, Adour), **Europe** (Danube, Volga, Elbe, Oder, Vistule, Dniepr, Don, Pô, Tage, Èbre, Douro, Tamise…) et **Monde** (Nil, Amazone, Mississippi, Yangzi Jiang, Mékong, Gange, Niger, Congo, Ob, Ienisseï…). Le nom de chaque fleuve trouvé reste écrit sur la carte.
+- **Drapeaux** : un drapeau s'affiche, choisis le pays parmi 4 propositions (de la même région), ou, variante « Cliquer sur la carte », clique sur le pays.
+- **Zones** (pays, capitales, drapeaux) : Monde (195 États), Europe, Union européenne, Afrique, Moyen-Orient, Asie, Amériques, Océanie. La carte démarre centrée sur la zone ; les pays hors zone sont grisés. Les petits États (Luxembourg, Malte, îles…) ont un rond cliquable.
+- **Sans frontières** (case à cocher, jeux sur la carte) : le fond ne montre plus que les côtes, plus aucune frontière. Seuls les pays trouvés se colorient.
+- **Longueur** : 10 questions, 20 questions ou toute la zone.
+- **Barème sur la carte** : 3 essais. 1 point du premier coup, 0,5 au deuxième, 0,25 au troisième. Un mauvais clic flashe en rouge avec le nom de ce que tu as touché. Au 3e raté, la bonne réponse clignote en rouge (la carte s'y recentre) : clique dessus pour continuer (0 point). Les pays trouvés se colorient : vert (1er coup), jaune (2e), orange (3e), rouge (raté). Avec 4 propositions : 1 point si c'est juste, sinon la bonne réponse s'affiche et la carte se rapproche du pays (« Suivant → » ou Entrée ; touches 1 à 4 pour répondre).
+- **Fin de partie** : note sur 20, nombre de réponses du premier coup, chrono, **record** pour ces réglages (meilleure note, puis meilleur temps), liste des erreurs avec ce que tu avais cliqué. « Rejouer mes erreurs » relance une partie avec seulement celles-ci. Les records sont dans l'onglet Classement (« Géographie : tes records », sur cet appareil).
+- Ce qui a été raté la dernière fois passe **en premier** à la partie suivante (puis ce qui n'a jamais été vu). Les capitales ratées vont aussi dans **Mes erreurs**.
+- Une partie commencée se reprend si tu reviens aux réglages sans les changer (« Reprendre la partie »).
+- Données : `outils/carte/geo.json` (carte du monde plus fine, zones, capitales, fleuves, carte de France), produit par `outils/carte/generer-geo.py` à partir de Natural Earth (domaine public), world-atlas (ISC) et des drapeaux de flag-icons (MIT, copiés dans `outils/assets/drapeaux/`, avec leur licence). Les capitales retenues sont les capitales officielles (ex. Dodoma, Yamoussoukro, Pretoria, Sucre, Astana). Israël et la Palestine n'ont pas de question « capitale » (statut de Jérusalem contesté) ; le Vatican et Tuvalu n'existent pas sur ce fond de carte. Pour ajouter un fleuve : une ligne dans la liste `FLEUVES` du script, puis relancer le script (les fichiers Natural Earth sont à télécharger, voir l'en-tête du script).
+
 ## Tableau de bord des flashcards
 
 Onglet « Statistiques » des flashcards : tout tient sur un seul écran, sans défiler.
@@ -394,7 +409,7 @@ Ce qui est gardé, exercice par exercice :
 | Flashcards | le paquet en cours et les cartes « À revoir » (« Faire le point ») ; le planning de chaque carte est de toute façon enregistré à chaque réponse | 1 jour (6 h pour « Faire le point ») |
 | Frises (s'entraîner) | la frise, le mode, les cartes déjà posées ; revenir sur « S'entraîner » pour la même frise retrouve aussi les cartes | 3 jours |
 | Khôlles | le sujet, ton plan, la méthode cochée, l'étape et le chrono (arrêté pendant l'interruption), le bilan pas encore enregistré | 2 jours |
-| Placer | la série (« Reprendre la série ») | jusqu'à la fin de la série |
+| Placer | la série (« Reprendre la série ») ; géographie : la partie, tant que la page reste ouverte | jusqu'à la fin de la série |
 
 Fermer exprès un paquet de flashcards (« ← Paquets », « ✕ Quitter ») ne laisse pas de bandeau : il n'y a rien à reprendre, les cartes déjà vues sont enregistrées.
 

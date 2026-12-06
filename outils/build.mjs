@@ -477,6 +477,11 @@ fs.writeFileSync(path.join(OUT, 'revision.html'), tpl('revision.html', {
     }).replace(/</g, '\\u003c'),
   }));
 }
+// Placer, onglet « Géographie » (pays, capitales, fleuves, drapeaux) : données chargées seulement à l'ouverture de l'onglet
+// (outils/carte/geo.json, produit par outils/carte/generer-geo.py) et drapeaux SVG affichés un par un
+fs.copyFileSync(path.join(TPL, '..', 'carte', 'geo.json'), path.join(OUT, 'geo.json'));
+fs.mkdirSync(path.join(OUT, 'assets', 'drapeaux'), { recursive: true });
+for (const n of fs.readdirSync(path.join(ASSETS, 'drapeaux'))) fs.copyFileSync(path.join(ASSETS, 'drapeaux', n), path.join(OUT, 'assets', 'drapeaux', n));
 
 // Quiz : pour chaque chapitre et chaque grande partie du plan, les puces du cours avec leurs éléments repérés
 // (dates, acteurs, lieux, chiffres, notions) ; la page fabrique les questions (texte à trous, article à retrouver, flashcards)
