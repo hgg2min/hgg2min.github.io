@@ -14,13 +14,16 @@
 .tabs .y{display:none}
 @media(max-width:600px){.tabs a{padding:10px 9px}.tabs .x{display:none}.tabs .y{display:inline}#fcats{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}#fcats button{flex:none}}
 .tabs a[aria-current=true]{color:var(--ink);border-bottom-color:#5B2A86}
+@media(max-width:420px){.tabs a{font-size:14px;padding:10px 7px}}
 main{padding-block:22px 56px}
 .pane[hidden]{display:none}
 .cap{font-size:14.5px;color:var(--sub);margin:0 0 14px;max-width:760px}
 h2.sec{font-size:22px;margin:30px 0 6px}
 /* étapes de la méthode */
-ol.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
-.step{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px 16px 10px}
+ol.steps{list-style:none;margin:0;padding:0;columns:3 300px;column-gap:12px}
+.step{break-inside:avoid;margin:0 0 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px 16px 10px;scroll-margin-top:80px;transition:box-shadow .3s}
+.step.hl{box-shadow:0 0 0 3px #5B2A86}
+.src{font-size:12.5px;color:var(--sub);margin:-6px 0 14px}
 .step .sh{display:flex;gap:12px;align-items:center;margin-bottom:8px}
 .step .sh>b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:700 16px "Source Serif 4",Georgia,serif}
 .step h3{font-size:17px;margin:0;line-height:1.2}
@@ -29,6 +32,7 @@ ol.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:r
 .step li{margin-bottom:6px}
 /* filtres par catégorie */
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.chips[hidden]{display:none}
 .chips button{font:600 13px Inter,system-ui,sans-serif;padding:6px 11px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .chips button i{font-style:normal;font-weight:500;color:var(--sub);margin-left:4px}
 .chips button[aria-pressed=true]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}
@@ -122,6 +126,46 @@ select{font:15px Inter,system-ui,sans-serif;padding:9px 11px;border:1.5px solid 
 details.hint{margin:0 0 14px;font-size:14px}
 details.hint summary{cursor:pointer;color:var(--sub);font-weight:600}
 details.hint ol{margin:6px 0 0;padding-left:20px}
+/* choix du paquet de flashcards */
+.deck{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:3px;margin:0 0 12px;background:var(--card)}
+.deck button{font:600 14px Inter,system-ui,sans-serif;padding:7px 14px;border:0;border-radius:999px;background:none;color:var(--sub);cursor:pointer}
+.deck button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.deck button i{font-style:normal;font-weight:500;opacity:.7;margin-left:4px}
+/* grille d'autoévaluation */
+.gbox{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:16px 18px}
+.gform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:8px;margin-bottom:6px}
+@media(max-width:700px){.gform{grid-template-columns:minmax(0,1fr)}}
+.gbox input{font:15px Inter,system-ui,sans-serif;padding:9px 11px;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);min-width:0;width:100%}
+.gbox input:focus{outline:none;border-color:var(--ink)}
+.gnote{display:flex;align-items:center;gap:6px;font:600 14px Inter,system-ui,sans-serif;color:var(--sub);white-space:nowrap}
+.gnote input{width:4.2em;text-align:center}
+.gg{border:0;margin:14px 0 0;padding:0}
+.gg legend{font:700 13px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);margin-bottom:4px}
+.gc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+@media(max-width:640px){.gc{grid-template-columns:minmax(0,1fr)}}
+.gc .gt{font-size:14.5px}
+.gc .gl{font-size:12.5px;color:var(--sub);margin-left:6px;white-space:nowrap}
+.seg3{display:inline-flex;gap:4px}
+.seg3 button{font:600 12.5px Inter,system-ui,sans-serif;padding:6px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--sub);cursor:pointer;white-space:nowrap}
+.seg3 button[aria-pressed=true]{color:#fff;border-color:var(--v);background:var(--v)}
+.seg3 .a{--v:#1E7A4C}.seg3 .m{--v:#B8860B}.seg3 .w{--v:#B3372C}
+.gbox h3{font-size:15px;margin:16px 0 6px}
+.gcons{display:grid;gap:6px}
+.btn.sm{padding:6px 10px;font-size:13px}
+.gmsg{font-size:13.5px;color:#1E7A4C;font-weight:600}
+.glist{display:grid;gap:8px}
+.gi{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 14px}
+.gi b{font-size:15px}
+.gi .m{font-size:13px;color:var(--sub);flex:1 1 220px}
+.gi .n{font:700 18px "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums}
+.cnt3{display:inline-flex;gap:6px;font:700 12.5px Inter,system-ui,sans-serif}
+.cnt3 span{padding:2px 8px;border-radius:999px;color:#fff}
+.cnt3 .a{background:#1E7A4C}.cnt3 .m{background:#B8860B}.cnt3 .w{background:#B3372C}
+.focus{border-left:4px solid #B3372C;background:color-mix(in srgb,#B3372C 7%,var(--card));border-radius:12px;padding:12px 16px;margin:0 0 16px}
+.focus h3{font-size:16px;margin:0 0 6px}
+.focus ol{margin:0;padding-left:20px;font-size:14.5px}
+.focus li{margin:3px 0}
+.focus small{color:var(--sub)}
 @media print{.top,.tabs,.chips,.lhead p{display:none!important}}
 </style>
 </head>
@@ -135,13 +179,14 @@ details.hint ol{margin:6px 0 0;padding-left:20px}
 
 <div class="lhead"><div class="wrap">
   <h1>Méthode de la dissertation</h1>
-  <p>La méthode pas à pas, une banque de phrases types qui donnent de la tenue à une copie, et trois exercices pour les retenir.</p>
-  <nav class="tabs"><a href="#fiche" data-t="fiche"><span class="x">Fiche méthode</span><span class="y">Méthode</span></a><a href="#flashcards" data-t="cartes">Flashcards</a><a href="#formulation" data-t="choix"><span class="x">Meilleure formulation</span><span class="y">Formulation</span></a><a href="#introduction" data-t="ordre"><span class="x">Remettre l'intro</span><span class="y">Intro</span></a></nav>
+  <p>La méthode de la dissertation vue en classe, pas à pas, des phrases types qui donnent de la tenue à une copie, des exercices pour les retenir et la grille d'autoévaluation.</p>
+  <nav class="tabs"><a href="#fiche" data-t="fiche"><span class="x">Fiche méthode</span><span class="y">Méthode</span></a><a href="#flashcards" data-t="cartes">Flashcards</a><a href="#formulation" data-t="choix"><span class="x">Meilleure formulation</span><span class="y">Formulation</span></a><a href="#introduction" data-t="ordre"><span class="x">Remettre l'intro</span><span class="y">Intro</span></a><a href="#grille" data-t="grille"><span class="x">Grille d'autoévaluation</span><span class="y">Grille</span></a></nav>
 </div></div>
 
 <main class="wrap">
   <section class="pane" id="p-fiche">
     <p class="cap">Les étapes de la dissertation, du brouillon à la relecture. Les phrases types en dessous sont à adapter : les mots entre crochets se remplacent par ceux de ton sujet.</p>
+    <p class="src">D'après la méthode de la dissertation distribuée en classe, reformulée ; les exemples de sujets sont ceux des concours 2024.</p>
     <ol class="steps" id="steps"></ol>
     <h2 class="sec">Banque de phrases types</h2>
     <p class="cap">Chaque phrase est donnée avec un exemple rédigé sur un vrai sujet du programme et ce qui la rend efficace. À apprendre avec les flashcards.</p>
@@ -151,7 +196,8 @@ details.hint ol{margin:6px 0 0;padding-left:20px}
 
   <section class="pane" id="p-cartes" hidden>
     <div class="study">
-      <p class="cap">La carte donne le rôle de la phrase ; retrouve la formule, si possible à voix haute avec un exemple de ton cours, puis retourne la carte. Les phrases que tu ne savais pas reviennent dans la série.</p>
+      <div class="deck" id="fdeck" role="group" aria-label="Paquet"><button type="button" data-d="phrases">Phrases types<i></i></button><button type="button" data-d="regles">Règles de la méthode<i></i></button></div>
+      <p class="cap" id="fcap"></p>
       <div class="chips" id="fcats"></div>
       <div id="fc"></div>
     </div>
@@ -161,6 +207,26 @@ details.hint ol{margin:6px 0 0;padding-left:20px}
     <div class="study">
       <p class="cap">Pour chaque étape de la copie, trois formulations : une seule est digne d'une bonne copie. Les autres sont banales, familières ou fausses ; l'explication de chacune s'affiche après ta réponse.</p>
       <div id="ch"></div>
+    </div>
+  </section>
+
+  <section class="pane" id="p-grille" hidden>
+    <div class="study">
+      <p class="cap">La grille de la méthode, à remplir le plus vite possible après chaque devoir ou chaque colle, avec les remarques du correcteur sous les yeux : pour chaque critère, acquis, à améliorer ou à travailler. Le site garde tes grilles et fait ressortir ce qui revient le plus souvent.</p>
+      <div id="g-focus"></div>
+      <div class="gbox">
+        <div class="gform">
+          <input id="g-dev" type="text" placeholder="Devoir : DS de décembre, colle n° 4…" aria-label="Devoir">
+          <input id="g-suj" type="text" placeholder="Sujet" aria-label="Sujet">
+          <label class="gnote">Note <input id="g-note" type="text" inputmode="decimal" placeholder="—" aria-label="Note sur 20"> / 20</label>
+        </div>
+        <div id="g-crit"></div>
+        <h3>Trois conseils pour la prochaine fois</h3>
+        <div class="gcons"><input id="g-c0" type="text" placeholder="Conseil 1" aria-label="Conseil 1"><input id="g-c1" type="text" placeholder="Conseil 2" aria-label="Conseil 2"><input id="g-c2" type="text" placeholder="Conseil 3" aria-label="Conseil 3"></div>
+        <div class="row" style="margin:14px 0 0"><button class="btn primary" type="button" id="g-save">Enregistrer la grille</button><button class="btn" type="button" id="g-new">Nouvelle grille</button><span class="gmsg" id="g-msg"></span></div>
+      </div>
+      <h2 class="sec">Mes grilles</h2>
+      <div class="glist" id="g-list"></div>
     </div>
   </section>
 
@@ -183,12 +249,15 @@ details.hint ol{margin:6px 0 0;padding-left:20px}
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const CAT = Object.fromEntries(D.cats.map((c) => [c.k, c]));
+  CAT.regles = { k: 'regles', t: 'Règle de méthode', c: '#1F3A5F' };
+  const RG = D.regles.map((r) => ({ k: 'regles', q: r.q, a: r.a, t: 'R:' + r.q }));
   const tag = (k) => `<span class="tag" style="--c:${CAT[k].c}">${esc(CAT[k].t)}</span>`;
   const blanks = (t) => esc(t).replace(/\[([^\]]+)\]/g, '<span class="blank">$1</span>');
   // boîtes de Leitner des flashcards : 0 = à revoir … 3 ; « maîtrisée » à partir de 2
   const box = (p) => (load('hgg-methode', {}).b || {})[p.t] || 0;
   const setBox = (p, n) => { const s = load('hgg-methode', {}); s.b = s.b || {}; s.b[p.t] = n; s.at = Date.now(); save('hgg-methode', s); };
-  const mastered = (k, n = 2) => D.phrases.filter((p) => (!k || p.k === k) && box(p) >= n).length;
+  const deckOf = (d, k) => d === 'regles' ? RG : D.phrases.filter((p) => !k || p.k === k);
+  const mastered = (list, n = 2) => list.filter((p) => box(p) >= n).length;
   const chips = (el, cur, onPick) => {
     const count = (k) => D.phrases.filter((p) => !k || p.k === k).length;
     el.innerHTML = `<button type="button" data-k="" aria-pressed="${!cur}">Toutes<i>${count('')}</i></button>` +
@@ -197,7 +266,7 @@ details.hint ol{margin:6px 0 0;padding-left:20px}
   };
 
   // ---------- onglets ----------
-  const HASH = { fiche: 'fiche', cartes: 'flashcards', choix: 'formulation', ordre: 'introduction' };
+  const HASH = { fiche: 'fiche', cartes: 'flashcards', choix: 'formulation', ordre: 'introduction', grille: 'grille' };
   let cur = '';
   function tab() {
     const h = location.hash.slice(1);
@@ -207,13 +276,14 @@ details.hint ol{margin:6px 0 0;padding-left:20px}
     for (const k of Object.keys(HASH)) $('p-' + k).hidden = k !== t;
     if (t === 'fiche') drawBank();
     if (t === 'cartes' && !fc) fcStart('');
+    if (t === 'grille') gDraw();
     if (t === 'choix' && !ch) chStart();
     if (t === 'ordre' && !od) odStart(Math.floor(Math.random() * D.ordre.length));
   }
   addEventListener('hashchange', tab);
 
   // ---------- fiche méthode + banque de phrases ----------
-  $('steps').innerHTML = D.fiche.map((s, i) => `<li class="step"><div class="sh"><b>${i + 1}</b><div><h3>${esc(s.t)}</h3><small>${esc(s.d)}</small></div></div><ul>${s.p.map((p) => `<li>${fmt(p)}</li>`).join('')}</ul></li>`).join('');
+  $('steps').innerHTML = D.fiche.map((s, i) => `<li class="step" id="step-${i}"><div class="sh"><b>${i + 1}</b><div><h3>${esc(s.t)}</h3><small>${esc(s.d)}</small></div></div><ul>${s.p.map((p) => `<li>${fmt(p)}</li>`).join('')}</ul></li>`).join('');
   let bankCat = '';
   function drawBank() {
     chips($('cats'), bankCat, (k) => { bankCat = k; drawBank(); });
@@ -226,11 +296,17 @@ details.hint ol{margin:6px 0 0;padding-left:20px}
 
   // ---------- flashcards ----------
   const SERIE = 12;
-  let fc = null, fcCat = '';
+  let fc = null, fcCat = '', fcDeck = 'phrases';
+  $('fdeck').onclick = (e) => { const b = e.target.closest('button'); if (b && b.dataset.d !== fcDeck) { fcDeck = b.dataset.d; fcStart(''); } };
   function fcStart(k) {
     fcCat = k;
-    chips($('fcats'), k, (x) => fcStart(x));
-    const pool = D.phrases.filter((p) => !k || p.k === k);
+    document.querySelectorAll('#fdeck button').forEach((b) => { b.setAttribute('aria-pressed', b.dataset.d === fcDeck); b.querySelector('i').textContent = deckOf(b.dataset.d, '').length; });
+    $('fcap').textContent = fcDeck === 'regles'
+      ? "Les règles de la méthode à connaître par cœur : les étapes, le carré CANE, les types de plan, le style. Réponds de mémoire, puis retourne la carte."
+      : "La carte donne le rôle de la phrase ; retrouve la formule, si possible à voix haute avec un exemple de ton cours, puis retourne la carte. Les phrases que tu ne savais pas reviennent dans la série.";
+    $('fcats').hidden = fcDeck === 'regles';
+    if (fcDeck === 'phrases') chips($('fcats'), k, (x) => fcStart(x));
+    const pool = deckOf(fcDeck, k);
     // les moins sues d'abord, au hasard à niveau égal
     const q = shuffle(pool).sort((a, b) => box(a) - box(b)).slice(0, SERIE);
     fc = { q, n: q.length, sues: 0, rates: new Set(), shown: false };
@@ -238,9 +314,8 @@ details.hint ol{margin:6px 0 0;padding-left:20px}
   }
   function fcDraw() {
     const el = $('fc');
-    const m = mastered(fcCat), tot = D.phrases.filter((p) => !fcCat || p.k === fcCat).length;
-    const su = mastered(fcCat, 1);
-    const meter = `<div class="sbar"><span>${su} / ${tot} phrases sues${m ? `, dont ${m} maîtrisée${m > 1 ? 's' : ''}` : ''}${fcCat ? ' dans cette catégorie' : ''}</span><span>${fc.q.length ? `Encore ${fc.q.length} carte${fc.q.length > 1 ? 's' : ''}` : ''}</span></div><div class="meter"><i style="width:${tot ? Math.round(100 * su / tot) : 0}%"></i></div>`;
+    const list = deckOf(fcDeck, fcCat), m = mastered(list), tot = list.length, su = mastered(list, 1), what = fcDeck === 'regles' ? 'règles' : 'phrases';
+    const meter = `<div class="sbar"><span>${su} / ${tot} ${what} sues${m ? `, dont ${m} maîtrisée${m > 1 ? 's' : ''}` : ''}${fcCat ? ' dans cette catégorie' : ''}</span><span>${fc.q.length ? `Encore ${fc.q.length} carte${fc.q.length > 1 ? 's' : ''}` : ''}</span></div><div class="meter"><i style="width:${tot ? Math.round(100 * su / tot) : 0}%"></i></div>`;
     if (!fc.q.length) {
       const first = fc.n - fc.rates.size;
       el.innerHTML = meter + `<div class="done"><h2>Série terminée</h2><p>${first} / ${fc.n} du premier coup${fc.rates.size ? ` · ${fc.rates.size} revue${fc.rates.size > 1 ? 's' : ''} jusqu'à la retenir` : ''}.</p><div class="acts"><button class="btn primary" type="button" id="fc-again">Nouvelle série</button><a class="btn" href="#formulation">S'exercer : meilleure formulation</a></div></div>`;
@@ -250,13 +325,14 @@ details.hint ol{margin:6px 0 0;padding-left:20px}
     const p = fc.q[0];
     el.innerHTML = meter + `<div class="flash" style="--c:${CAT[p.k].c}">
       ${tag(p.k)}
-      <p class="lead">Quelle phrase type pour…</p>
+      <p class="lead">${p.a ? 'Question de méthode' : 'Quelle phrase type pour…'}</p>
       <p class="q">${esc(p.q)}</p>
-      ${fc.shown ? `<div class="r"><p class="tp">${blanks(p.t)}</p><p class="ex"><small>Exemple</small>${esc(p.ex)}</p><p class="pk"><small>Pourquoi ça marche</small>${esc(p.pk)}</p></div>`
-        : '<p class="tip">Dis-la ou écris-la avec un exemple tiré de ton cours avant de retourner la carte.</p>'}
+      ${!fc.shown ? `<p class="tip">${p.a ? 'Réponds de mémoire avant de retourner la carte.' : 'Dis-la ou écris-la avec un exemple tiré de ton cours avant de retourner la carte.'}</p>`
+        : p.a ? `<div class="r"><p class="tp">${esc(p.a)}</p></div>`
+        : `<div class="r"><p class="tp">${blanks(p.t)}</p><p class="ex"><small>Exemple</small>${esc(p.ex)}</p><p class="pk"><small>Pourquoi ça marche</small>${esc(p.pk)}</p></div>`}
     </div>` + (fc.shown
       ? '<div class="ans"><button class="again" type="button" data-a="0">À revoir<kbd>1</kbd></button><button class="good" type="button" data-a="1">Je savais<kbd>2</kbd></button></div>'
-      : '<button class="show" type="button" id="fc-show">Voir la phrase type<kbd>Espace</kbd></button>');
+      : `<button class="show" type="button" id="fc-show">${p.a ? 'Voir la réponse' : 'Voir la phrase type'}<kbd>Espace</kbd></button>`);
     if (!fc.shown) $('fc-show').onclick = () => { fc.shown = true; fcDraw(); };
     else el.querySelector('.ans').onclick = (e) => { const b = e.target.closest('button'); if (b) fcAnswer(b.dataset.a === '1'); };
   }
@@ -312,7 +388,7 @@ details.hint ol{margin:6px 0 0;padding-left:20px}
   }
 
   // ---------- remettre l'introduction dans l'ordre ----------
-  const ROLE_C = { accroche: CAT.accroche.c, termes: CAT.termes.c, bornes: CAT.bornes.c, tension: CAT.transition.c, problematique: CAT.problematique.c, annonce: CAT.annonce.c };
+  const ROLE_C = { amorce: CAT.amorce.c, termes: CAT.definir.c, bornes: '#8A6A14', tension: CAT.transition.c, problematique: CAT.problematique.c, annonce: CAT.annonce.c };
   const ROLE_ORDER = D.ordre[0].b.map((b) => b[0]);
   const roleTag = (r) => `<span class="tag" style="--c:${ROLE_C[r]}">${esc(D.roles[r])}</span>`;
   $('od-s').innerHTML = D.ordre.map((x, i) => `<option value="${i}">${esc(x.s)}</option>`).join('');
@@ -363,7 +439,73 @@ details.hint ol{margin:6px 0 0;padding-left:20px}
     };
   }
 
-  addEventListener('hgg-sync', () => { if (cur === 'fiche') drawBank(); else if (cur === 'cartes' && fc && !fc.shown) fcDraw(); });
+  // ---------- grille d'autoévaluation ----------
+  const CRIT = D.grille.flatMap((g) => g.c.map((c) => ({ ...c, g: g.g })));
+  const LV = { 1: ['a', 'Acquis'], 2: ['m', 'À améliorer'], 3: ['w', 'À travailler'] };
+  const blank = () => ({ id: 0, dev: '', suj: '', note: '', v: {}, c: ['', '', ''] });
+  let G = load('hgg-grille-draft', null) || blank();
+  const keep = () => save('hgg-grille-draft', G);
+  // aller relire l'étape de la méthode liée à un critère
+  function goStep(s) {
+    location.hash = 'fiche';
+    setTimeout(() => { const el = $('step-' + s); if (!el) return; el.scrollIntoView({ behavior: 'smooth', block: 'start' }); el.classList.add('hl'); setTimeout(() => el.classList.remove('hl'), 1800); }, 60);
+  }
+  function gDraw() {
+    $('g-dev').value = G.dev; $('g-suj').value = G.suj; $('g-note').value = G.note;
+    G.c.forEach((x, i) => { $('g-c' + i).value = x; });
+    let i = 0;
+    $('g-crit').innerHTML = D.grille.map((g) => `<fieldset class="gg"><legend>${esc(g.g)}</legend>` + g.c.map((c) => {
+      const n = i++, v = G.v[n] || 0;
+      return `<div class="gc"><span class="gt">${esc(c.t)}<a class="gl" href="#fiche" data-s="${c.s}">relire la méthode</a></span><span class="seg3" data-n="${n}">` +
+        [1, 2, 3].map((k) => `<button type="button" class="${LV[k][0]}" data-v="${k}" aria-pressed="${v === k}">${LV[k][1]}</button>`).join('') + '</span></div>';
+    }).join('') + '</fieldset>').join('');
+    gList();
+  }
+  $('g-crit').onclick = (e) => {
+    const l = e.target.closest('.gl'); if (l) { e.preventDefault(); goStep(+l.dataset.s); return; }
+    const b = e.target.closest('.seg3 button'); if (!b) return;
+    const n = b.parentNode.dataset.n, v = +b.dataset.v;
+    G.v[n] = G.v[n] === v ? 0 : v; if (!G.v[n]) delete G.v[n];
+    b.parentNode.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', G.v[n] === +x.dataset.v));
+    keep(); $('g-msg').textContent = '';
+  };
+  for (const [id, k] of [['g-dev', 'dev'], ['g-suj', 'suj'], ['g-note', 'note']]) $(id).oninput = () => { G[k] = $(id).value; keep(); $('g-msg').textContent = ''; };
+  [0, 1, 2].forEach((i) => { $('g-c' + i).oninput = () => { G.c[i] = $('g-c' + i).value; keep(); }; });
+  $('g-save').onclick = () => {
+    if (!Object.keys(G.v).length && !G.dev && !G.note) { $('g-msg').textContent = 'Remplis au moins quelques critères.'; return; }
+    const all = load('hgg-grilles', []);
+    if (!G.id) { G.id = Date.now(); all.unshift({ ...G }); } else { const j = all.findIndex((x) => x.id === G.id); if (j >= 0) all[j] = { ...G }; else all.unshift({ ...G }); }
+    save('hgg-grilles', all); keep();
+    $('g-msg').textContent = '✓ Grille enregistrée'; gList();
+  };
+  $('g-new').onclick = () => { G = blank(); keep(); gDraw(); $('g-msg').textContent = ''; $('g-dev').focus(); };
+  function gList() {
+    const all = load('hgg-grilles', []);
+    const fr = (x) => { const n = parseFloat(String(x).replace(',', '.')); return isNaN(n) ? '' : (Math.round(n * 10) / 10).toLocaleString('fr-FR'); };
+    // ce qui revient le plus souvent : « à travailler » compte double
+    const score = CRIT.map((c, n) => {
+      let w = 0, m = 0; all.forEach((g) => { if (g.v[n] === 3) w++; else if (g.v[n] === 2) m++; });
+      return { c, w, m, s: 2 * w + m };
+    }).filter((x) => x.s).sort((a, b) => b.s - a.s).slice(0, 5);
+    $('g-focus').innerHTML = !score.length ? '' : `<div class="focus"><h3>Mes priorités, d'après ${all.length} grille${all.length > 1 ? 's' : ''}</h3><ol>` +
+      score.map((x) => `<li><b>${esc(x.c.t)}</b> <small>· ${[x.w ? `à travailler ${x.w} fois` : '', x.m ? `à améliorer ${x.m} fois` : ''].filter(Boolean).join(', ')} · <a href="#fiche" data-s="${x.c.s}" class="gl">relire : ${esc(D.fiche[x.c.s].t)}</a></small></li>`).join('') + '</ol></div>';
+    $('g-list').innerHTML = !all.length ? '<p class="cap">Aucune grille enregistrée. Remplis la grille ci-dessus après ton prochain devoir et clique sur « Enregistrer la grille ».</p>'
+      : all.map((g) => {
+        const c = { 1: 0, 2: 0, 3: 0 }; Object.values(g.v).forEach((v) => { c[v]++; });
+        return `<div class="gi"><div class="m"><b>${esc(g.dev || 'Devoir')}</b>${g.suj ? ' · ' + esc(g.suj) : ''}<br>${new Date(g.id).toLocaleDateString('fr-FR')}</div>` +
+          `<span class="cnt3">${c[1] ? `<span class="a" title="Acquis">${c[1]}</span>` : ''}${c[2] ? `<span class="m" title="À améliorer">${c[2]}</span>` : ''}${c[3] ? `<span class="w" title="À travailler">${c[3]}</span>` : ''}</span>` +
+          `${fr(g.note) ? `<span class="n">${fr(g.note)}/20</span>` : ''}<button class="btn sm" type="button" data-open="${g.id}">Ouvrir</button><button class="btn sm" type="button" data-del="${g.id}">Supprimer</button></div>`;
+      }).join('');
+  }
+  $('g-focus').onclick = (e) => { const l = e.target.closest('.gl'); if (l) { e.preventDefault(); goStep(+l.dataset.s); } };
+  $('g-list').onclick = (e) => {
+    const o = e.target.closest('[data-open]'), d = e.target.closest('[data-del]');
+    const all = load('hgg-grilles', []);
+    if (o) { const g = all.find((x) => x.id === +o.dataset.open); if (g) { G = JSON.parse(JSON.stringify(g)); keep(); gDraw(); $('g-msg').textContent = ''; $('p-grille').scrollIntoView({ behavior: 'smooth' }); } }
+    if (d && confirm('Supprimer cette grille ?')) { save('hgg-grilles', all.filter((x) => x.id !== +d.dataset.del)); if (G.id === +d.dataset.del) { G.id = 0; keep(); } gList(); }
+  };
+
+  addEventListener('hgg-sync', () => { if (cur === 'fiche') drawBank(); else if (cur === 'cartes' && fc && !fc.shown) fcDraw(); else if (cur === 'grille') gList(); });
   tab();
 }
 </script>

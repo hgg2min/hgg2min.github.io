@@ -1,19 +1,14 @@
 {
  "cats": [
   {
-   "k": "accroche",
-   "t": "Accroche",
+   "k": "amorce",
+   "t": "Amorce",
    "c": "#B3372C"
   },
   {
-   "k": "termes",
-   "t": "Définir les termes",
+   "k": "definir",
+   "t": "Définir le sujet",
    "c": "#1C5FA8"
-  },
-  {
-   "k": "bornes",
-   "t": "Bornes et contexte",
-   "c": "#8A6A14"
   },
   {
    "k": "problematique",
@@ -26,8 +21,18 @@
    "c": "#2E5A57"
   },
   {
+   "k": "partie",
+   "t": "Ouvrir une partie",
+   "c": "#24506B"
+  },
+  {
+   "k": "paragraphe",
+   "t": "Bâtir un paragraphe",
+   "c": "#5A3A12"
+  },
+  {
    "k": "argument",
-   "t": "Argumenter",
+   "t": "Prouver par l'exemple",
    "c": "#1E7A4C"
   },
   {
@@ -36,13 +41,18 @@
    "c": "#7A4C9C"
   },
   {
+   "k": "acteurs",
+   "t": "Acteurs et points de vue",
+   "c": "#8B4A1C"
+  },
+  {
    "k": "auteurs",
    "t": "Citer un auteur",
    "c": "#0E6E6A"
   },
   {
    "k": "echelles",
-   "t": "Changer d'échelle",
+   "t": "Jouer sur les échelles",
    "c": "#4B5320"
   },
   {
@@ -67,161 +77,231 @@
   },
   {
    "k": "style",
-   "t": "Formules qui élèvent la copie",
+   "t": "Style et forme",
    "c": "#4A2E4F"
   }
  ],
  "fiche": [
   {
-   "t": "Analyser le sujet",
-   "d": "15 à 20 min",
+   "t": "Les trois épreuves écrites",
+   "d": "4 heures",
    "p": [
-    "Recopier le sujet en haut du brouillon et souligner **chaque mot** : un terme oublié, c'est une partie du sujet qui manque.",
-    "Définir chaque terme (avec un auteur si possible) et repérer ses **différents sens** : l'ambiguïté d'un mot est souvent la clé.",
-    "Fixer les **bornes** : pourquoi ces dates ? quels espaces ? ce qui est inclus, ce qui est hors sujet.",
-    "Lire la **forme** du sujet : une question appelle une réponse discutée, un « et » une relation à analyser, des guillemets une formule à discuter.",
-    "Chercher la **tension** : deux faits qui semblent se contredire, une idée reçue à vérifier, une évolution à expliquer."
+    "**Essec** : une dissertation « sèche ». Environ 5 documents accompagnent le sujet, mais ils ne sont pas à commenter.",
+    "**ESCP** : une dissertation « sèche » avec 3 documents au plus, une carte géopolitique et un ou deux documents statistiques. Glisser 2 ou 3 petits schémas ou modèles explicatifs est encouragé.",
+    "**Ecricome** : deux sujets au choix, l'un avec une carte, l'autre avec environ 3 documents. On répond d'abord à trois questions sur la carte ou les documents, puis on rédige la dissertation. Le jury demande d'éviter tout verbiage et de ne pas dépasser **8 pages**.",
+    "À l'oral, en colle comme aux concours, l'exposé dure **10 minutes**, avec introduction, développement et conclusion, puis viennent les questions."
    ]
   },
   {
-   "t": "Construire la problématique",
-   "d": "5 à 10 min",
+   "t": "Ce que la copie doit faire",
+   "d": "argumenter, pas raconter",
    "p": [
-    "Une problématique est **une** question qui porte une tension, pas une liste de questions ni une question descriptive (« Qu'est-ce que… ? »).",
-    "Trois formes sûres : « dans quelle mesure… moins… que… ? », « comment expliquer que… alors que… ? », « si… ne faut-il pas plutôt… ? ».",
-    "Elle doit pouvoir recevoir une réponse **nuancée**, que la conclusion donnera en une phrase."
+    "Argumenter sur une question pour faire comprendre ce qui s'est passé ou se passe, **à quelles échelles et avec quels acteurs**.",
+    "Ni récit des événements, ni leçon récitée : les connaissances sont **mises au service d'une démonstration** bâtie autour de quelques idées.",
+    "Soutenir un point de vue jusqu'à une **conclusion motivée**.",
+    "Des connaissances **précises** : des acteurs précis, sur des espaces précis, à des moments précis. Sans elles, aucune réflexion solide.",
+    "Penser la période **comme un tout** : on ne choisit pas ce qui plaît, on hiérarchise ce que le sujet impose."
    ]
   },
   {
-   "t": "Bâtir le plan",
-   "d": "30 à 40 min",
+   "t": "Le brouillon : analyser le sujet",
+   "d": "la phase fondamentale",
    "p": [
-    "**Deux ou trois parties**, chacune une étape de la réponse à la problématique : le titre d'une partie est une idée, pas un thème.",
-    "Plan **chronologique** si les ruptures sont le cœur du sujet (justifier les dates de césure) ; **thématique** pour un état des lieux ; **dialectique** (constat, limites, dépassement) pour un sujet en question.",
-    "Dans chaque partie, deux ou trois sous-parties ; dans chaque sous-partie, **deux exemples précis** (date, lieu, acteur, chiffre).",
-    "Varier les **échelles** (mondiale, régionale, locale) et mobiliser au moins un **auteur** par partie.",
-    "Rédiger au brouillon l'introduction et la conclusion en entier ; le reste en plan détaillé."
+    "Recopier le sujet. Des feuilles **numérotées**, écrites au **recto seulement**, pour les garder toutes sous les yeux.",
+    "Pour chaque terme : une **définition** simple et précise, son **champ sémantique**, son **origine ou son histoire**, puis la façon dont les termes **interagissent**. Les **bornes chronologiques** font partie du sujet, comme les mots.",
+    "Le **carré magique « CANE »** : **C**hronologie, **A**cteurs, **N**otions, **E**spaces et échelles. Ces quatre éléments doivent se retrouver **dans chaque partie** du développement.",
+    "Les **7 types d'acteurs** : États, organisations internationales, ONG, firmes, individus, opinions publiques, acteurs gris, c'est-à-dire réseaux clandestins ou criminels.",
+    "Les **7 questions** : qui, quoi, quand, où, comment, pourquoi, quelles conséquences. Les poser en dernier permet de vérifier que rien n'est oublié.",
+    "Toutes les **dimensions** du sujet : politique, économique, sociale, culturelle, diplomatique, militaire.",
+    "Astuce : deux tiers de la feuille pour l'analyse, un tiers pour noter les idées au fil de l'eau."
    ]
   },
   {
-   "t": "Rédiger l'introduction",
-   "d": "une page environ",
+   "t": "La problématique",
+   "d": "la colonne vertébrale",
    "p": [
-    "**Accroche** : une citation, un événement ou un paradoxe, daté et relié au sujet.",
-    "**Définitions** des termes et **bornes** justifiées.",
-    "**Contexte** et **intérêt** du sujet : ce qui rend la question légitime.",
-    "**Problématique**, puis **annonce du plan** en une ou deux phrases articulées."
+    "Elle vient une fois toutes les pistes explorées : c'est ce qui **continue de poser question** quand on regarde à nouveau le sujet comme un tout.",
+    "Jamais une reformulation du sujet : c'est la question à laquelle on **ne peut pas répondre immédiatement**.",
+    "**Une question, deux au maximum**, qui font bloc et marquent une **tension, un paradoxe, un tiraillement**. Deux questions ne deviennent pas deux titres de parties.",
+    "Pas de question passe-partout : « comment », « pourquoi », « en quoi », « jusqu'où » aident à la formuler, mais chaque sujet est spécifique.",
+    "Le test : une personne qui ne connaît pas le sujet doit pouvoir le **retrouver** à partir de la problématique.",
+    "Ne **jamais** commencer le plan avant d'avoir la problématique : c'est elle qui le détermine."
    ]
   },
   {
-   "t": "Rédiger le développement",
-   "d": "le cœur de la note",
+   "t": "Le plan détaillé",
+   "d": "au brouillon",
    "p": [
-    "Un paragraphe = **une idée** (phrase d'ouverture), **un exemple précis**, **une explication** du lien entre les deux, puis un court bilan.",
-    "Pas de récit : chaque fait raconté doit **prouver** quelque chose. Après un exemple, se demander « et donc ? ».",
-    "Le **code couleur** du cours sert de vérification : chaque paragraphe contient-il une date, un acteur, un lieu, un chiffre, une notion ?",
-    "Une **transition** entre les parties : bilan de la partie, puis le problème que la suivante va résoudre."
+    "Au minimum I, A, 1, 2, puis B, 1, 2, avec des **titres en phrases complètes** qui portent une idée. La forme interrogative peut aider. Jamais un simple mot, un nom ou une date.",
+    "Les sous-parties sont des **hypothèses** qui explorent le sujet, pas des faits empilés.",
+    "Des **transitions** préparées au brouillon : chacune apporte une **réponse partielle** à la problématique.",
+    "**Deux à quatre parties**, le plus souvent trois. C'est le sujet qui décide.",
+    "Ni catalogue ni « tiroirs » superposés : causes et conséquences, forces et faiblesses sont à proscrire.",
+    "La numérotation I, A, 1 **reste au brouillon** : elle n'apparaît pas sur la copie.",
+    "Ensuite seulement : rédiger l'introduction au brouillon et les grandes lignes de la conclusion. Comme le disait Racine : « ma pièce est faite, il ne reste plus qu'à l'écrire »."
    ]
   },
   {
-   "t": "Conclure",
-   "d": "une demi-page",
+   "t": "Choisir le type de plan",
+   "d": "c'est le sujet qui décide",
    "p": [
-    "**Répondre** d'abord à la problématique, en une phrase nette et nuancée.",
-    "Rappeler le **cheminement** sans recopier les titres des parties.",
-    "**Ouvrir** vers une période voisine ou un enjeu actuel, avec une question précise (jamais « Et demain ? »)."
+    "**Chronologique** : repérer les coupures et les moments charnières, qui ne sont pas forcément politiques ou militaires. Le risque est d'aligner des faits. Surtout utile quand le sujet donne des dates, comme à l'Essec 2024 : « Globalisation et multiplication des frontières depuis 1990 : un paradoxe ? ».",
+    "**Thématique** : pour les sujets « tableaux », comme « Le monde en 1945 », et pour les notions, à condition de bâtir des idées et non des tiroirs. Exemple, ESCP 2024 : « Le changement climatique, un facteur de recomposition de la mondialisation ».",
+    "**Dialectique** : pour une question ou une citation, sans tomber dans le « oui, non, peut-être » ni présenter en II l'inverse exact du I. Exemple, Ecricome 2024 : « Sommes-nous entrés dans l'ère de la démondialisation ? ».",
+    "**Chrono-thématique** : presque systématique sur une longue période ; il articule thèmes et contexte pour suivre une évolution et confronter les points de vue.",
+    "**Géopolitique** : d'abord les enjeux et la situation, avec chiffres, acteurs et échelles ; puis les mécanismes et facteurs qui y ont mené ; enfin les outils d'action des acteurs, les recompositions territoriales, les rivalités, voire une typologie."
+   ]
+  },
+  {
+   "t": "L'introduction",
+   "d": "20 à 30 lignes",
+   "p": [
+    "Quatre temps qui s'enchaînent sans heurt : **amorce**, **définition du sujet**, **problématique**, **annonce du plan**.",
+    "**Amorce** : une citation, sauf si le sujet en est une, un événement ou un fait d'actualité, un auteur de géopolitique, une statistique, une œuvre littéraire, un film, un tableau. Elle place d'emblée le lecteur **au cœur du questionnement**, jamais dans une banalité.",
+    "**Définition du sujet** : les termes et les bornes, glissés « sans avoir l'air d'y toucher », pour faire apparaître **l'intérêt et l'enjeu** du sujet. Si le sujet est une citation, la reproduire avec le nom de son auteur et quelques mots sur lui.",
+    "**Problématique** : une question, deux au maximum, sans les morceler.",
+    "**Annonce du plan** : précise, en phrases courtes ; la forme interrogative peut aider. Ce n'est pas une reprise des définitions ou de la problématique.",
+    "Un seul paragraphe, ou trois au plus : amorce, puis définitions et problématique, puis annonce."
+   ]
+  },
+  {
+   "t": "Le développement",
+   "d": "une idée = un paragraphe = un exemple minimum",
+   "p": [
+    "Chaque partie s'ouvre sur un **paragraphe introductif** qui annonce ses sous-parties ; ensuite, **2 ou 3 paragraphes par sous-partie**.",
+    "Un paragraphe : l'**idée** d'abord, puis les **arguments et exemples** qui la vérifient, enfin une **courte phrase de transition** vers le paragraphe suivant.",
+    "L'exemple valide, infirme ou nuance l'idée : un fait, une confrontation de faits, une citation, un chiffre, l'étude d'un espace. C'est la chair de la copie ; le plan en est le squelette, la problématique la colonne vertébrale.",
+    "Respecter l'**ordre chronologique** à l'intérieur d'un paragraphe : pas d'aller-retour entre le début et la fin de la période.",
+    "**Confronter les discours et la réalité** fait souvent avancer la démonstration.",
+    "Se demander toujours **qui parle, et d'où** : du local au global, les points de vue varient, s'articulent ou s'opposent.",
+    "Faire interagir histoire, géographie, géopolitique et économie ; montrer les **permanences** comme les **évolutions**."
+   ]
+  },
+  {
+   "t": "La conclusion",
+   "d": "aussi longue que l'introduction",
+   "p": [
+    "Un ou deux paragraphes, de la taille de l'introduction.",
+    "Elle donne **l'aboutissement de la réflexion**, c'est-à-dire la réponse à la problématique. Jamais un résumé, encore moins une redite.",
+    "Elle peut signaler les **questions qui restent ouvertes** ou les interprétations qui s'opposent encore.",
+    "L'**ouverture** est souhaitable si elle n'est ni une banalité ni un nouvel exemple : ce sont les derniers mots que lit le correcteur."
+   ]
+  },
+  {
+   "t": "Style et forme",
+   "d": "être lu jusqu'au bout",
+   "p": [
+    "Un style ni emphatique ni parlé, rigoureux et élégant, en **phrases courtes**.",
+    "Bannir la subjectivité, les évidences, la familiarité, les clins d'œil et les jugements de valeur comme « hélas » ou « heureusement ».",
+    "Ni « **je** » ni « **on** » : le « **nous** » d'humilité.",
+    "**Jamais de futur pour un fait passé** : « il faudra attendre 1962 » est à proscrire.",
+    "Aucune abréviation ; chaque **sigle** est développé la première fois qu'il apparaît.",
+    "Les siècles en **chiffres romains** : le XXe siècle. Attention aux majuscules, État et état, Église et église, Français et français, et à l'orthographe des noms propres : Clemenceau, Poincaré, Xi Jinping.",
+    "Éviter les **parenthèses**. Citations entre guillemets ; sur une copie manuscrite, titres d'ouvrages et de journaux **soulignés**.",
+    "Un retrait à chaque nouveau paragraphe, des pages numérotées 1/8, 2/8…, une écriture lisible, de préférence au stylo plume et à l'encre noire."
    ]
   },
   {
    "t": "Gérer les quatre heures",
    "d": "le jour J",
    "p": [
-    "Environ **1 h 15 de brouillon** (analyse, problématique, plan détaillé, introduction et conclusion rédigées).",
-    "Environ **2 h 30 de rédaction**, en gardant de l'avance sur la dernière partie.",
-    "**15 minutes de relecture** : orthographe, dates, noms propres, accords."
-   ]
-  },
-  {
-   "t": "Les pièges qui coûtent cher",
-   "d": "à éviter",
-   "p": [
-    "Les généralités (« de tout temps », « depuis toujours ») et les jugements de valeur (« heureusement », « malheureusement »).",
-    "Le « je » et le « nous allons voir » répétitif ; le ton oral (« bon », « du coup », « énormément »).",
-    "Les anachronismes : citer un auteur postérieur comme s'il était témoin, appliquer un mot récent sans précaution.",
-    "Le plan « causes, faits, conséquences », qui raconte au lieu de démontrer.",
-    "La conclusion qui résume sans répondre, l'ouverture sans rapport avec le sujet."
+    "**1 h à 1 h 15 au maximum** pour le brouillon, plan détaillé et introduction compris, surtout si une carte de synthèse est à réaliser, ce qui prend 45 min à 1 h.",
+    "**10 à 15 minutes de relecture**, à la fin ou, mieux, au fil de la rédaction : orthographe, syntaxe, majuscules, noms propres.",
+    "Plus le plan détaillé est précis, plus la rédaction est rapide, et plus on peut soigner la langue.",
+    "Après chaque devoir, faire le point avec la **grille d'autoévaluation** (onglet Grille) : ce qui a marché, ce qui reste à travailler."
    ]
   }
  ],
  "phrases": [
   {
-   "k": "accroche",
+   "k": "amorce",
    "q": "Ouvrir sur une citation datée, aussitôt reliée au sujet",
    "t": "« [citation] » : par ces mots, [auteur] saisit dès [date] [l'enjeu du sujet].",
    "ex": "« Nous autres, civilisations, nous savons maintenant que nous sommes mortelles » : par ces mots, Paul Valéry saisit dès 1919 le doute qui ronge une Europe pourtant à son apogée six ans plus tôt.",
    "pk": "La citation est attribuée, datée et mise tout de suite au service du sujet : elle n'est pas décorative."
   },
   {
-   "k": "accroche",
+   "k": "amorce",
    "q": "Ouvrir sur un événement précis qui sert de révélateur",
    "t": "Le [date], [événement] : cet épisode, en apparence [limité], cristallise pourtant [l'enjeu du sujet].",
    "ex": "Le 5 mars 1946, à Fulton, Churchill dénonce le « rideau de fer » tombé sur l'Europe : ce discours d'un homme qui n'est plus Premier ministre cristallise pourtant la rupture de la Grande Alliance.",
    "pk": "Un fait daté et localisé montre d'emblée la maîtrise du cours ; « cristallise » transforme l'anecdote en problème."
   },
   {
-   "k": "accroche",
+   "k": "amorce",
    "q": "Ouvrir sur un paradoxe",
    "t": "Paradoxe saisissant : au moment même où [constat A], [constat B].",
    "ex": "Paradoxe saisissant : au moment même où l'Europe domine le monde, en 1913, les États-Unis produisent déjà plus d'acier que l'Allemagne et le Royaume-Uni réunis.",
-   "pk": "Le paradoxe installe une tension dès la première ligne : la problématique en découlera naturellement."
+   "pk": "Le paradoxe installe une tension dès la première ligne : la problématique en découle naturellement."
   },
   {
-   "k": "termes",
-   "q": "Définir un terme en s'appuyant sur un auteur",
-   "t": "Il convient d'abord de s'entendre sur les termes : [notion] désigne, selon [auteur], [définition], ce qui suppose [conséquence pour le sujet].",
-   "ex": "Il convient d'abord de s'entendre sur les termes : la puissance désigne, selon Raymond Aron, la capacité d'imposer sa volonté aux autres, ce qui suppose de la penser comme une relation et non comme un stock.",
-   "pk": "La définition est sourcée et aussitôt exploitée : « ce qui suppose » montre qu'elle sert la réflexion."
+   "k": "amorce",
+   "q": "Ouvrir sur une statistique qui frappe",
+   "t": "En [date], [chiffre] : jamais [phénomène] n'avait atteint une telle ampleur.",
+   "ex": "En 1945, les États-Unis assurent à eux seuls près de la moitié de la production industrielle mondiale : jamais une puissance n'avait autant dominé l'économie du monde.",
+   "pk": "Un ordre de grandeur juste, daté, puis interprété : le chiffre ouvre déjà la réflexion sur la puissance."
   },
   {
-   "k": "termes",
+   "k": "amorce",
+   "q": "Ouvrir sur un film ou une œuvre littéraire",
+   "t": "Dans [œuvre], sorti(e) en [date], [auteur] [ce que montre l'œuvre] : [lien avec l'enjeu du sujet].",
+   "ex": "Dans Docteur Folamour, sorti en 1964, Stanley Kubrick tourne en dérision la logique de la dissuasion nucléaire : deux ans après la crise de Cuba, la satire dit l'angoisse d'un monde suspendu à l'équilibre de la terreur.",
+   "pk": "Une œuvre bien choisie montre une culture au-delà du cours ; elle doit toujours être datée et reliée au sujet."
+  },
+  {
+   "k": "amorce",
+   "q": "Ouvrir sur un tableau",
+   "t": "Avec [œuvre], [artiste] fait de [événement] le symbole de [enjeu du sujet].",
+   "ex": "Exposé à Paris en 1937, au pavillon de la République espagnole, Guernica fait du bombardement d'une petite ville basque par les aviations allemande et italienne le symbole des violences qui ravagent l'Europe des années 1930.",
+   "pk": "L'œuvre incarne le sujet dans une image forte ; le contexte précis prouve qu'elle n'est pas plaquée."
+  },
+  {
+   "k": "definir",
+   "q": "Glisser une définition d'auteur au service de la réflexion",
+   "t": "Si [notion] désigne, selon [auteur], [définition], [conséquence pour le sujet].",
+   "ex": "Si la puissance désigne, selon Raymond Aron, la capacité d'imposer sa volonté aux autres, elle ne se mesure jamais dans l'absolu : la question est moins de savoir qui est puissant que face à qui.",
+   "pk": "La définition est glissée « sans avoir l'air d'y toucher » : elle sert aussitôt à faire avancer la réflexion."
+  },
+  {
+   "k": "definir",
    "q": "Montrer qu'un terme a plusieurs sens",
    "t": "Le terme de [notion] est polysémique : il renvoie à la fois à [sens 1] et à [sens 2], et c'est précisément cette ambivalence que le sujet invite à interroger.",
    "ex": "Le terme de décolonisation est polysémique : il désigne à la fois un transfert juridique de souveraineté et un processus plus long d'émancipation économique et culturelle, et c'est précisément cette ambivalence que le sujet invite à interroger.",
    "pk": "Exploiter l'ambiguïté d'un mot du sujet, c'est déjà amorcer la problématique."
   },
   {
-   "k": "termes",
+   "k": "definir",
    "q": "Analyser la forme même du sujet",
    "t": "La forme [interrogative / le « et » / les guillemets] du sujet invite à [ne pas tenir pour acquis / mettre en relation / discuter] [l'idée du sujet].",
    "ex": "La forme interrogative du sujet invite à ne pas tenir pour acquis le caractère « mondial » de la Guerre froide : fut-elle vraiment présente partout, et partout de la même manière ?",
-   "pk": "Le jury attend qu'on lise le sujet mot à mot, ponctuation comprise."
+   "pk": "Chaque terme de l'intitulé compte, ponctuation comprise."
   },
   {
-   "k": "bornes",
+   "k": "definir",
    "q": "Justifier les bornes chronologiques",
    "t": "Les bornes retenues, [date 1] et [date 2], ne sont pas neutres : la première marque [x], la seconde [y].",
    "ex": "Les bornes retenues, 1913 et 1945, ne sont pas neutres : la première saisit l'Europe à son apogée, la seconde la montre ruinée et dominée par deux puissances extérieures.",
-   "pk": "Expliquer les dates du sujet, c'est montrer qu'on comprend pourquoi il commence et finit là."
+   "pk": "Les bornes font partie du sujet : les expliquer, c'est montrer pourquoi il commence et finit là."
   },
   {
-   "k": "bornes",
+   "k": "definir",
    "q": "Délimiter l'espace du sujet",
    "t": "Si le sujet porte sur [espace], il impose de ne pas négliger [espaces liés], sans lesquels [phénomène] reste incompréhensible.",
    "ex": "Si le sujet porte sur l'Europe, il impose de ne pas négliger les empires coloniaux et les États-Unis, sans lesquels la puissance européenne reste incompréhensible.",
    "pk": "Délimiter n'est pas réduire : on justifie ce qu'on inclut et ce qu'on laisse de côté."
   },
   {
-   "k": "bornes",
-   "q": "Poser le contexte en une phrase dense",
-   "t": "Le sujet s'inscrit dans [contexte général], marqué à la fois par [trait 1] et par [trait 2].",
-   "ex": "Le sujet s'inscrit dans un monde bipolaire, marqué à la fois par la course aux armements nucléaires et par l'émergence du tiers-monde.",
-   "pk": "Deux traits suffisent : le contexte éclaire le sujet, il ne résume pas le cours."
+   "k": "definir",
+   "q": "Présenter un sujet qui est une citation",
+   "t": "Le sujet reprend une formule de [auteur], [qui il est], qui [écrit / déclare] en [date] que « [citation] ».",
+   "ex": "Le sujet reprend une formule de Raymond Aron, philosophe et éditorialiste au Figaro, qui qualifie en 1948 la situation internationale de « paix impossible, guerre improbable ».",
+   "pk": "Un sujet-citation se reproduit toujours avec le nom de son auteur et quelques indications sur lui."
   },
   {
    "k": "problematique",
    "q": "Problématique « dans quelle mesure » qui oppose deux lectures",
-   "t": "Dès lors, il s'agira de se demander dans quelle mesure [sujet] traduit moins [lecture attendue] que [lecture plus fine].",
-   "ex": "Dès lors, il s'agira de se demander dans quelle mesure la Guerre froide traduit moins un affrontement idéologique global qu'une succession de crises régionales instrumentalisées par les deux Grands.",
+   "t": "Dès lors, il s'agit de se demander dans quelle mesure [sujet] traduit moins [lecture attendue] que [lecture plus fine].",
+   "ex": "Dès lors, il s'agit de se demander dans quelle mesure la Guerre froide traduit moins un affrontement idéologique global qu'une succession de crises régionales instrumentalisées par les deux Grands.",
    "pk": "La structure « moins… que… » impose une thèse et évite la question purement descriptive."
   },
   {
@@ -239,25 +319,67 @@
    "pk": "On montre qu'on connaît la lecture classique avant de la mettre en débat."
   },
   {
-   "k": "annonce",
-   "q": "Annoncer le plan en une seule phrase articulée",
-   "t": "Si [idée I] (I), [idée II] (II), au point que [idée III] (III).",
-   "ex": "Si l'ordre de 1945 repose sur une coopération inédite (I), il se fissure dès 1947 sous l'effet de la rivalité des vainqueurs (II), au point de figer le monde en deux blocs pour près d'un demi-siècle (III).",
-   "pk": "Une phrase avec des connecteurs logiques : le plan apparaît comme une démonstration, pas comme une liste."
+   "k": "problematique",
+   "q": "Deux questions qui font bloc",
+   "t": "Comment [première question], et jusqu'où [seconde question qui prolonge la tension] ?",
+   "ex": "Comment l'ordre de 1945, conçu pour garantir la paix, a-t-il pu engendrer un affrontement de près d'un demi-siècle, et jusqu'où ce dernier a-t-il réellement structuré le monde ?",
+   "pk": "Deux questions au plus, sans les morceler : la seconde prolonge la première, elle ne devient pas un titre de partie."
   },
   {
    "k": "annonce",
-   "q": "Annoncer le plan en trois temps",
+   "q": "Annoncer le plan en une phrase articulée",
+   "t": "Si [idée de la première partie], [idée de la deuxième], au point que [idée de la troisième].",
+   "ex": "Si l'ordre de 1945 repose sur une coopération inédite, il se fissure dès 1947 sous l'effet de la rivalité des vainqueurs, au point de figer le monde en deux blocs pour près d'un demi-siècle.",
+   "pk": "Les connecteurs font du plan une démonstration. La numérotation I, II, III reste au brouillon."
+  },
+  {
+   "k": "annonce",
+   "q": "Annoncer le plan par des questions",
+   "t": "Il s'agit d'abord de comprendre [question 1], puis de se demander [question 2] ; reste alors à mesurer [question 3].",
+   "ex": "Il s'agit d'abord de comprendre comment l'Europe parvient à dominer le monde en 1913, puis de se demander quelles puissances contestent déjà cette suprématie ; reste alors à mesurer les fragilités qui la minent de l'intérieur.",
+   "pk": "La forme interrogative garde la copie dans le questionnement, en phrases courtes et explicites."
+  },
+  {
+   "k": "annonce",
+   "q": "Annoncer le plan avec le « nous »",
    "t": "Nous montrerons d'abord que [I], avant d'analyser [II] ; il conviendra enfin de souligner [III].",
-   "ex": "Nous montrerons d'abord l'ampleur de la domination européenne en 1913, avant d'analyser les puissances qui la contestent déjà ; il conviendra enfin de souligner les fragilités que la guerre va révéler.",
-   "pk": "Trois verbes différents (montrer, analyser, souligner) donnent du rythme et évitent « dans une première partie »."
+   "ex": "Nous montrerons d'abord l'ampleur de la domination européenne en 1913, avant d'analyser les puissances qui la contestent déjà ; il conviendra enfin de souligner les fragilités que la Grande Guerre met à nu.",
+   "pk": "Trois verbes différents donnent du rythme et évitent « dans une première partie »."
+  },
+  {
+   "k": "partie",
+   "q": "Paragraphe introductif d'une partie",
+   "t": "[Idée de la partie] : c'est d'abord [sous-partie A] qu'il faut examiner, avant de mesurer [sous-partie B].",
+   "ex": "La domination européenne de 1913 repose sur une avance économique sans équivalent : c'est d'abord cette puissance financière et industrielle qu'il faut examiner, avant de mesurer comment les empires la prolongent à l'échelle du monde.",
+   "pk": "Chaque partie s'ouvre sur un court paragraphe qui annonce ses sous-parties : le correcteur sait où il va."
+  },
+  {
+   "k": "partie",
+   "q": "Ouvrir une partie qui déplace le regard",
+   "t": "[Limite de la partie précédente] : [acteur ou espace A], puis [acteur ou espace B], invitent à déplacer le regard vers [nouvel objet].",
+   "ex": "Cette domination n'est pourtant pas sans rivale : l'essor des États-Unis, puis celui du Japon, invitent à déplacer le regard hors d'Europe.",
+   "pk": "Le début de partie relance la démonstration au lieu de juxtaposer un nouveau thème."
+  },
+  {
+   "k": "paragraphe",
+   "q": "Commencer un paragraphe par l'idée",
+   "t": "[Idée du paragraphe, formulée comme une thèse]. [Exemple daté et localisé qui la prouve].",
+   "ex": "La puissance britannique repose d'abord sur la finance plus que sur l'industrie. En 1913, la livre sterling sert de monnaie aux échanges mondiaux et la City place ses capitaux sur tous les continents, des chemins de fer argentins aux mines sud-africaines.",
+   "pk": "Le paragraphe s'ouvre sur l'idée, jamais sur une date ou un récit : le correcteur comprend tout de suite ce qui va être prouvé."
+  },
+  {
+   "k": "paragraphe",
+   "q": "Clore un paragraphe et relier au suivant",
+   "t": "[Bilan du paragraphe] ; reste que [ce qui ouvre le paragraphe suivant].",
+   "ex": "La City fait donc de Londres le centre financier du monde ; reste que cette suprématie repose sur une industrie déjà dépassée par celles des États-Unis et de l'Allemagne.",
+   "pk": "Une courte phrase de transition à la fin de chaque paragraphe : les idées s'enchaînent au lieu de se juxtaposer."
   },
   {
    "k": "argument",
    "q": "Introduire un exemple qui prouve",
    "t": "En témoigne [exemple précis et daté], qui [lien avec l'idée].",
-   "ex": "En témoigne la crise de Suez (1956) : sous la double pression de Washington et de Moscou, Londres et Paris doivent retirer leurs troupes, aveu d'un déclassement.",
-   "pk": "« En témoigne » met l'exemple au service de l'idée ; la suite oblige à expliquer ce qu'il prouve."
+   "ex": "En témoigne la crise de Suez, en 1956 : sous la double pression de Washington et de Moscou, Londres et Paris doivent retirer leurs troupes, aveu d'un déclassement.",
+   "pk": "« En témoigne » met l'exemple au service de l'idée ; la date est intégrée à la phrase, sans parenthèses."
   },
   {
    "k": "argument",
@@ -291,15 +413,36 @@
    "k": "nuance",
    "q": "Tenir deux constats ensemble",
    "t": "Si [constat A] est indéniable, [constat B] ne l'est pas moins.",
-   "ex": "Si le poids militaire de l'URSS est indéniable, sa faiblesse économique ne l'est pas moins.",
+   "ex": "Si le poids militaire de l'Union soviétique est indéniable, sa faiblesse économique ne l'est pas moins.",
    "pk": "La concession suivie d'un contrepoids montre une pensée équilibrée."
+  },
+  {
+   "k": "acteurs",
+   "q": "Confronter le discours et la réalité",
+   "t": "Au discours de [acteur] sur [question] répond pourtant une réalité plus [ambiguë / brutale…] : [fait].",
+   "ex": "Au discours anticolonial des États-Unis répond pourtant une réalité plus ambiguë : dès 1950, Washington finance une part croissante de la guerre française en Indochine.",
+   "pk": "Confronter ce que disent les acteurs et ce qu'ils font fait souvent avancer la démonstration."
+  },
+  {
+   "k": "acteurs",
+   "q": "Se demander qui parle, et d'où",
+   "t": "Vu de [lieu], [phénomène] prend un tout autre sens : [explication].",
+   "ex": "Vue de New Delhi ou de Djakarta, la Guerre froide prend un tout autre sens : c'est d'abord l'heure de l'émancipation, que la conférence de Bandung affirme en 1955.",
+   "pk": "Changer de point d'observation montre que les analyses varient selon l'échelle et l'acteur."
+  },
+  {
+   "k": "acteurs",
+   "q": "Faire entrer d'autres acteurs que les États",
+   "t": "Au-delà des États, [type d'acteur] pèse(nt) aussi sur [phénomène] : [exemple].",
+   "ex": "Au-delà des États, les opinions publiques pèsent aussi sur la guerre du Vietnam : les manifestations qui gagnent les campus américains à partir de 1965 rendent le conflit de plus en plus difficile à soutenir.",
+   "pk": "Le sujet s'incarne dans plusieurs des 7 types d'acteurs : États, organisations internationales, ONG, firmes, individus, opinions publiques, acteurs gris."
   },
   {
    "k": "auteurs",
    "q": "Citer un auteur et son ouvrage avec précision",
-   "t": "Comme le souligne [auteur] dans [ouvrage] ([date]), « [citation] ».",
-   "ex": "Comme le souligne Raymond Aron dans Paix et guerre entre les nations (1962), les relations entre États se déroulent « à l'ombre de la guerre ».",
-   "pk": "Auteur, titre, date, citation exacte : une référence complète vaut bien plus qu'un nom lancé au hasard."
+   "t": "Comme le souligne [auteur] dans [ouvrage], paru en [date], « [citation] ».",
+   "ex": "Comme le souligne Raymond Aron dans Paix et guerre entre les nations, paru en 1962, les relations entre États se déroulent « à l'ombre de la guerre ».",
+   "pk": "Auteur, titre, date, citation exacte. Sur la copie manuscrite, le titre de l'ouvrage se souligne."
   },
   {
    "k": "auteurs",
@@ -327,7 +470,7 @@
    "q": "Descendre de l'échelle mondiale à l'échelle locale",
    "t": "Changer d'échelle permet de mesurer [enjeu] : derrière [phénomène global], ce sont [réalités locales] qui [effet].",
    "ex": "Changer d'échelle permet de mesurer l'emprise de la bipolarité : derrière la rivalité des deux Grands, ce sont des sociétés entières, à Berlin comme à Saigon, qui vivent au rythme de la Guerre froide.",
-   "pk": "On montre que les grandes logiques s'incarnent dans des lieux et des sociétés."
+   "pk": "Les grandes logiques s'incarnent dans des lieux et des sociétés précis."
   },
   {
    "k": "chiffres",
@@ -340,15 +483,15 @@
    "k": "chiffres",
    "q": "Comparer deux chiffres dans le temps",
    "t": "[Chiffre A] en [date 1], [chiffre B] en [date 2] : en [durée], [évolution].",
-   "ex": "Un quart de l'humanité en 1913, à peine un dixième aujourd'hui : en un siècle, le poids démographique de l'Europe a été divisé par plus de deux.",
+   "ex": "Un quart de l'humanité en 1913, moins d'un dixième aujourd'hui : en un siècle, le poids démographique de l'Europe a été divisé par plus de deux.",
    "pk": "Une évolution chiffrée est plus parlante qu'un état : elle montre le mouvement."
   },
   {
    "k": "transition",
-   "q": "Transition : bilan puis relance",
-   "t": "Si [bilan de la partie], [limite ou fait nouveau] invite cependant à [idée de la partie suivante].",
+   "q": "Transition : réponse partielle puis relance",
+   "t": "Si [réponse partielle à la problématique], [limite ou fait nouveau] invite cependant à [idée de la partie suivante].",
    "ex": "Si l'Europe paraît maîtresse du monde en 1913, l'essor des États-Unis et du Japon invite cependant à relativiser cette suprématie.",
-   "pk": "La transition fait le bilan et pose le problème que la partie suivante va résoudre."
+   "pk": "La transition donne une réponse partielle à la problématique et pose le problème que la partie suivante résout."
   },
   {
    "k": "transition",
@@ -362,55 +505,62 @@
    "q": "Répondre nettement à la problématique",
    "t": "Au terme de cette réflexion, il apparaît que [réponse nette et nuancée].",
    "ex": "Au terme de cette réflexion, il apparaît que la Guerre froide fut moins un conflit mondial au sens strict qu'une rivalité globale, d'intensité très inégale selon les régions et les époques.",
-   "pk": "La conclusion répond d'abord : le correcteur doit trouver la thèse en une phrase."
+   "pk": "La conclusion donne l'aboutissement de la réflexion : le correcteur doit trouver la réponse en une phrase."
   },
   {
    "k": "conclusion",
-   "q": "Formuler la thèse avec « moins… que… »",
+   "q": "Formuler la réponse avec « moins… que… »",
    "t": "En définitive, [sujet] relève moins de [x] que de [y].",
    "ex": "En définitive, la décolonisation relève moins d'une rupture brutale que d'un long processus, ouvert dès l'entre-deux-guerres et inachevé après les indépendances.",
    "pk": "La formule reprend la tension de l'introduction et montre que la copie l'a résolue."
   },
   {
+   "k": "conclusion",
+   "q": "Signaler une question encore débattue",
+   "t": "Reste que [question] demeure débattue : [interprétation 1], [interprétation 2].",
+   "ex": "Reste que la date de naissance de la Guerre froide demeure débattue : certains historiens la font remonter à la révolution de 1917, d'autres à la rupture de 1947.",
+   "pk": "Signaler une question pendante montre du recul, sans transformer la conclusion en résumé."
+  },
+  {
    "k": "ouverture",
-   "q": "Ouvrir vers la suite chronologique",
-   "t": "Reste une question que [événement postérieur] rendra brûlante : [question].",
-   "ex": "Reste une question que la chute du mur de Berlin rendra brûlante : un monde sans rival soviétique sera-t-il pour autant un monde pacifié ?",
-   "pk": "L'ouverture prolonge le raisonnement vers une période voisine, sans changer de sujet."
+   "q": "Ouvrir vers la période suivante",
+   "t": "Une question demeure, que [événement postérieur] rend brûlante : [question] ?",
+   "ex": "Une question demeure, que la chute du mur de Berlin, en 1989, rend brûlante : un monde sans rival soviétique est-il pour autant un monde pacifié ?",
+   "pk": "L'ouverture prolonge la réflexion vers une période voisine, au présent : jamais de futur pour un fait passé."
   },
   {
    "k": "ouverture",
    "q": "Ouvrir vers le présent avec prudence",
    "t": "Ce constat éclaire aujourd'hui encore [enjeu actuel], que certains analysent comme [lecture].",
    "ex": "Ce constat éclaire aujourd'hui encore la rivalité sino-américaine, que certains analysent comme une nouvelle guerre froide.",
-   "pk": "Le lien avec l'actualité est attribué (« certains analysent ») : on ouvre sans affirmer à la légère."
+   "pk": "Le lien avec l'actualité est attribué, « certains analysent » : on ouvre sans affirmer à la légère."
   },
   {
    "k": "ouverture",
-   "q": "Ouvrir sur une échéance précise",
-   "t": "Il faudra attendre [date] pour que [conséquence].",
-   "ex": "Il faudra attendre 1962 et la fin de la guerre d'Algérie pour que la France tourne vraiment la page de l'empire.",
-   "pk": "Une date précise donne à l'ouverture la rigueur du reste de la copie."
+   "q": "Ouvrir sur une échéance précise, sans futur",
+   "t": "Ce n'est qu'en [date] que [conséquence], ce qui invite à [prolongement].",
+   "ex": "Ce n'est qu'en 1962, avec les accords d'Évian, que la France tourne la page de l'empire, ce qui invite à interroger les liens qu'elle conserve ensuite avec l'Afrique.",
+   "pk": "« Il faudra attendre 1962 » est un futur à proscrire : « ce n'est qu'en 1962 » dit la même chose au présent."
   },
   {
    "k": "style",
    "q": "Imposer une évidence argumentée",
    "t": "Force est de constater que [constat appuyé par les faits].",
-   "ex": "Force est de constater que la SDN, privée des États-Unis et sans armée, ne parvient à arrêter aucune des agressions des années 1930.",
+   "ex": "Force est de constater que la Société des Nations, privée des États-Unis et sans armée, ne parvient à arrêter aucune des agressions des années 1930.",
    "pk": "Plus élégant que « on voit bien que » ; à réserver aux constats solides."
   },
   {
    "k": "style",
    "q": "Maintenir une idée malgré une objection",
    "t": "Il n'en demeure pas moins que [idée maintenue].",
-   "ex": "L'URSS sort exsangue de la guerre ; il n'en demeure pas moins qu'elle s'impose en 1945 comme l'une des deux puissances majeures, forte du prestige de Stalingrad.",
+   "ex": "L'Union soviétique sort exsangue de la guerre ; il n'en demeure pas moins qu'elle s'impose en 1945 comme l'une des deux puissances majeures, forte du prestige de Stalingrad.",
    "pk": "La formule concède puis tient bon : c'est la marque d'une argumentation maîtrisée."
   },
   {
    "k": "style",
    "q": "Faire apparaître ce qu'un fait révèle indirectement",
    "t": "[Fait] révèle en creux [réalité cachée].",
-   "ex": "Le plan Marshall (1947) révèle en creux la crainte américaine de voir une Europe ruinée basculer dans le communisme.",
+   "ex": "Le plan Marshall, lancé en 1947, révèle en creux la crainte américaine de voir une Europe ruinée basculer dans le communisme.",
    "pk": "« En creux » montre qu'on lit les faits au-delà de leur sens immédiat."
   },
   {
@@ -419,33 +569,169 @@
    "t": "Si [cause secondaire] a joué, c'est bien [cause principale] qui [effet décisif].",
    "ex": "Si l'usure des métropoles a joué, c'est bien la mobilisation des nationalistes colonisés qui a rendu les empires intenables.",
    "pk": "Hiérarchiser au lieu d'énumérer : c'est ce qui distingue une analyse d'une liste."
+  },
+  {
+   "k": "style",
+   "q": "Développer un sigle à sa première apparition",
+   "t": "[Nom complet], ou [sigle], [suite de la phrase].",
+   "ex": "L'Organisation du traité de l'Atlantique Nord, ou OTAN, créée en 1949, lie pour la première fois les États-Unis à l'Europe par une alliance militaire en temps de paix.",
+   "pk": "Aucune abréviation ; le sigle seul n'est permis qu'après avoir été développé une fois."
+  },
+  {
+   "k": "style",
+   "q": "Prendre position avec le « nous »",
+   "t": "Nous [privilégions / retenons] ici [choix d'analyse], sans [négliger ce qui reste à prendre en compte].",
+   "ex": "Nous privilégions ici une lecture d'abord géopolitique du conflit, sans négliger ses ressorts idéologiques.",
+   "pk": "Ni « je » ni « on » : le « nous » d'humilité assume un choix sans subjectivité."
+  }
+ ],
+ "regles": [
+  {
+   "q": "Les trois épreuves écrites : quels documents accompagnent le sujet ?",
+   "a": "Essec : environ 5 documents, à ne pas commenter. ESCP : 3 documents au plus, une carte et un ou deux documents statistiques. Ecricome : une carte ou environ 3 documents, avec trois questions avant la dissertation."
+  },
+  {
+   "q": "Quelle longueur maximale à l'Ecricome ?",
+   "a": "8 pages, sans aucun verbiage."
+  },
+  {
+   "q": "Combien de temps dure un exposé en colle ?",
+   "a": "10 minutes : introduction, développement, conclusion, puis des questions."
+  },
+  {
+   "q": "Que noter au brouillon pour chaque terme du sujet ?",
+   "a": "Une définition simple et précise, son champ sémantique, son origine ou son histoire, puis ses liens avec les autres termes et avec les bornes."
+  },
+  {
+   "q": "Que signifie le « carré magique » CANE ?",
+   "a": "Chronologie, Acteurs, Notions, Espaces et échelles : à repérer au brouillon, et à faire figurer dans chaque partie."
+  },
+  {
+   "q": "Quels sont les 7 types d'acteurs ?",
+   "a": "États, organisations internationales, ONG, firmes, individus, opinions publiques, acteurs gris."
+  },
+  {
+   "q": "Quelles sont les 7 questions de base ?",
+   "a": "Qui ? Quoi ? Quand ? Où ? Comment ? Pourquoi ? Quelles conséquences ?"
+  },
+  {
+   "q": "Combien de questions dans une problématique ?",
+   "a": "Une, deux au maximum, qui font bloc et marquent une tension. Jamais une reformulation du sujet."
+  },
+  {
+   "q": "Comment tester une problématique ?",
+   "a": "Une personne qui ne connaît pas le sujet doit pouvoir le retrouver à partir d'elle."
+  },
+  {
+   "q": "Peut-on commencer le plan avant la problématique ?",
+   "a": "Non : c'est la problématique qui détermine le plan."
+  },
+  {
+   "q": "Combien de parties dans le plan ?",
+   "a": "Jamais moins de deux ni plus de quatre, le plus souvent trois ; c'est le sujet qui décide."
+  },
+  {
+   "q": "Comment rédiger les titres du plan détaillé ?",
+   "a": "En phrases complètes qui portent une idée, éventuellement sous forme de question ; jamais un simple mot, nom ou date."
+  },
+  {
+   "q": "La numérotation I, A, 1 apparaît-elle sur la copie ?",
+   "a": "Non, elle reste au brouillon. Sur la copie : des paragraphes, des introductions de partie et des transitions."
+  },
+  {
+   "q": "Quels sont les cinq types de plan ?",
+   "a": "Chronologique, thématique, dialectique, chrono-thématique, géopolitique."
+  },
+  {
+   "q": "Les trois temps du plan géopolitique ?",
+   "a": "Les enjeux et la situation ; les mécanismes et facteurs qui y ont mené ; les outils d'action des acteurs, les recompositions et les rivalités."
+  },
+  {
+   "q": "Quels plans sont à proscrire ?",
+   "a": "Le catalogue et les « tiroirs » superposés : causes et conséquences, forces et faiblesses, aspects économiques, sociaux, politiques."
+  },
+  {
+   "q": "Quels sont les quatre temps de l'introduction ?",
+   "a": "Amorce, définition du sujet avec ses termes et ses bornes, problématique, annonce du plan. Entre 20 et 30 lignes, en un à trois paragraphes."
+  },
+  {
+   "q": "Que peut être l'amorce ?",
+   "a": "Une citation, sauf si le sujet en est une, un événement ou un fait d'actualité, un auteur de géopolitique, une statistique, une œuvre littéraire, un film, un tableau."
+  },
+  {
+   "q": "Le sujet est une citation : que faire dans l'introduction ?",
+   "a": "La reproduire avec le nom de son auteur et quelques indications sur lui."
+  },
+  {
+   "q": "Quelle est la règle d'or du développement ?",
+   "a": "Une idée = un paragraphe = un exemple minimum."
+  },
+  {
+   "q": "Comment se construit un paragraphe ?",
+   "a": "L'idée d'abord, puis les arguments et exemples qui la vérifient, enfin une courte phrase de transition vers le paragraphe suivant."
+  },
+  {
+   "q": "Comment s'ouvre chaque partie ?",
+   "a": "Par un paragraphe introductif qui annonce ses sous-parties ; ensuite deux ou trois paragraphes par sous-partie."
+  },
+  {
+   "q": "Que doit faire la conclusion ?",
+   "a": "Donner l'aboutissement de la réflexion, de la taille de l'introduction, en un ou deux paragraphes. Jamais un résumé ; une ouverture sans banalité ni nouvel exemple."
+  },
+  {
+   "q": "« Je », « on » ou « nous » ?",
+   "a": "« Nous », d'humilité. Ni « je » ni « on »."
+  },
+  {
+   "q": "Peut-on écrire « il faudra attendre 1962 » ?",
+   "a": "Non : jamais de futur pour un fait passé. On écrit « ce n'est qu'en 1962 que… »."
+  },
+  {
+   "q": "Comment écrire les siècles ?",
+   "a": "En chiffres romains : le XXe siècle."
+  },
+  {
+   "q": "Que faire d'un sigle ?",
+   "a": "Le développer à sa première apparition : l'Organisation du traité de l'Atlantique Nord, ou OTAN. Aucune abréviation."
+  },
+  {
+   "q": "Que faire des parenthèses ?",
+   "a": "Les éviter autant que possible : l'information s'intègre à la phrase."
+  },
+  {
+   "q": "Combien de temps pour le brouillon ?",
+   "a": "1 h à 1 h 15 au maximum, plan détaillé et introduction compris."
+  },
+  {
+   "q": "Combien de temps pour relire ?",
+   "a": "10 à 15 minutes, à la fin ou, mieux, au fil de la rédaction."
   }
  ],
  "choix": [
   {
-   "k": "accroche",
-   "ctx": "Accroche pour le sujet « L'Europe, centre du monde en 1913 ? »",
+   "k": "amorce",
+   "ctx": "Amorce pour le sujet « L'Europe, centre du monde en 1913 ? »",
    "o": [
     [
      "En 1913, la livre sterling règle les échanges du monde entier et la City de Londres finance aussi bien les chemins de fer argentins que les mines sud-africaines : jamais l'Europe n'a paru aussi centrale.",
      1,
-     "Des faits précis et datés, puis une phrase qui les relie au sujet : l'accroche annonce déjà la question."
+     "Des faits précis et datés, puis une phrase qui les relie au sujet : l'amorce place déjà le lecteur dans la réflexion."
     ],
     [
      "Depuis toujours, l'Europe a dominé le monde.",
      0,
-     "Généralisation fausse : la domination européenne date surtout du XIXe siècle. « Depuis toujours » est à bannir."
+     "Généralisation fausse : la domination européenne date surtout du XIXe siècle. Les banalités sont à bannir."
     ],
     [
      "Nous allons parler de l'Europe en 1913, un sujet très intéressant.",
      0,
-     "Aucune accroche : ton oral et jugement de valeur, rien n'est appris au correcteur."
+     "Aucune amorce : ton oral et jugement de valeur, rien n'est appris au correcteur."
     ]
    ]
   },
   {
-   "k": "accroche",
-   "ctx": "Accroche pour le sujet « La naissance de la Guerre froide »",
+   "k": "amorce",
+   "ctx": "Amorce pour le sujet « La naissance de la Guerre froide »",
    "o": [
     [
      "Le 5 mars 1946, à Fulton, Churchill dénonce le « rideau de fer » tombé sur l'Europe : ce discours d'un homme qui n'est plus Premier ministre cristallise la rupture de la Grande Alliance.",
@@ -465,28 +751,28 @@
    ]
   },
   {
-   "k": "termes",
+   "k": "definir",
    "ctx": "Définir le mot « puissance » dans l'introduction",
    "o": [
     [
-     "La puissance, que Raymond Aron définit comme la capacité d'imposer sa volonté aux autres, doit ici être comprise comme une relation, toujours relative à un rival.",
+     "Si la puissance désigne, selon Raymond Aron, la capacité d'imposer sa volonté aux autres, elle ne se mesure jamais dans l'absolu, mais toujours face à un rival.",
      1,
-     "Définition attribuée, puis exploitée pour le sujet : c'est exactement ce qu'on attend."
+     "Définition attribuée et glissée dans la réflexion, « sans avoir l'air d'y toucher »."
     ],
     [
      "La puissance, c'est quand un pays est fort.",
      0,
-     "Définition familière et circulaire (« puissant » = « fort ») : elle n'apporte rien."
+     "Définition familière et circulaire : elle n'apporte rien."
     ],
     [
-     "La puissance est un concept que tout le monde connaît.",
+     "Définition : puissance = force d'un pays.",
      0,
-     "Refus de définir : un terme du sujet doit toujours être défini."
+     "Style télégraphique : une copie se rédige en phrases, sans symbole ni abréviation."
     ]
    ]
   },
   {
-   "k": "bornes",
+   "k": "definir",
    "ctx": "Justifier les bornes du sujet « Le monde de 1913 à 1945 »",
    "o": [
     [
@@ -513,17 +799,38 @@
     [
      "Dans quelle mesure la rivalité des deux Grands, née en Europe, s'est-elle étendue à l'ensemble de la planète au point d'en structurer tous les conflits ?",
      1,
-     "Une seule question, qui reprend les mots du sujet (« mondial ») et appelle une réponse nuancée."
+     "Une seule question, qui reprend les mots du sujet et appelle une réponse nuancée."
     ],
     [
-     "Qu'est-ce que la Guerre froide ?",
+     "La Guerre froide est-elle un conflit mondial ?",
      0,
-     "Question descriptive : elle appelle un récit, pas une démonstration."
+     "Simple reprise du sujet sous forme de question : ce n'est pas une problématique."
     ],
     [
      "Quand la Guerre froide a-t-elle commencé, quelles en sont les causes, les conséquences, et comment s'est-elle terminée ?",
      0,
-     "Une série de questions sans fil directeur : une problématique porte une seule tension."
+     "Une série de questions morcelées : deux questions au maximum, qui font bloc."
+    ]
+   ]
+  },
+  {
+   "k": "problematique",
+   "ctx": "Problématique pour « Le monde en 1945 »",
+   "o": [
+    [
+     "Comment un monde dévasté par la guerre peut-il donner naissance à un ordre conçu pour garantir la paix, alors même que ses vainqueurs s'opposent déjà ?",
+     1,
+     "Une tension entre deux réalités de 1945 : la question ne peut pas recevoir de réponse immédiate."
+    ],
+    [
+     "Comment était le monde en 1945 ?",
+     0,
+     "Question descriptive qui appelle un tableau sans démonstration."
+    ],
+    [
+     "Quelles sont les conséquences politiques, économiques, sociales et culturelles de la guerre ?",
+     0,
+     "Annonce de tiroirs : un catalogue, pas une tension."
     ]
    ]
   },
@@ -553,19 +860,61 @@
    "ctx": "Annonce du plan pour « La Guerre froide, un conflit mondial ? »",
    "o": [
     [
-     "Si la bipolarité s'impose d'abord en Europe (I), elle gagne ensuite l'Asie et le tiers-monde (II), sans jamais toutefois tout absorber (III).",
+     "Si la bipolarité s'impose d'abord en Europe, elle gagne ensuite l'Asie et le tiers-monde, sans jamais toutefois tout absorber.",
      1,
      "Une phrase articulée par des connecteurs : chaque partie fait avancer la réponse."
     ],
     [
      "Dans une première partie nous parlerons des causes, dans une deuxième des conséquences et dans une troisième du bilan.",
      0,
-     "Plan « causes, conséquences, bilan » passe-partout, sans lien avec la problématique."
+     "Plan « causes, conséquences » superposé, sans lien avec la problématique."
     ],
     [
-     "Nous verrons plein de choses sur la Guerre froide.",
+     "I. L'Europe ; II. L'Asie et le tiers-monde ; III. Les limites.",
      0,
-     "Vague et familier : aucune partie n'est annoncée."
+     "La numérotation et les titres restent au brouillon : sur la copie, on rédige l'annonce."
+    ]
+   ]
+  },
+  {
+   "k": "annonce",
+   "ctx": "Plan pour le sujet « Le monde en 1945 »",
+   "o": [
+    [
+     "Un monde ruiné et bouleversé ; un nouvel ordre fondé sur la coopération ; un ordre déjà fissuré par la rivalité des vainqueurs.",
+     1,
+     "Plan thématique fait d'idées qui s'enchaînent et répondent à la problématique."
+    ],
+    [
+     "Aspects politiques ; aspects économiques ; aspects sociaux.",
+     0,
+     "Des « tiroirs » juxtaposés : le plan thématique ne doit pas être un catalogue."
+    ],
+    [
+     "Les causes de la guerre ; les conséquences de la guerre.",
+     0,
+     "Superposition causes et conséquences, à proscrire ; et le sujet porte sur 1945, pas sur la guerre."
+    ]
+   ]
+  },
+  {
+   "k": "paragraphe",
+   "ctx": "Première phrase d'un paragraphe sur la puissance britannique en 1913",
+   "o": [
+    [
+     "La puissance britannique repose d'abord sur la finance plus que sur l'industrie.",
+     1,
+     "Le paragraphe commence par l'énoncé de l'idée ; les exemples viennent ensuite la vérifier."
+    ],
+    [
+     "En 1913, la livre sterling est la monnaie des échanges mondiaux.",
+     0,
+     "Le paragraphe s'ouvre sur un fait : on ne sait pas encore ce qu'il doit prouver."
+    ],
+    [
+     "Nous allons maintenant parler du Royaume-Uni.",
+     0,
+     "Formule creuse et orale : aucune idée n'est énoncée."
     ]
    ]
   },
@@ -574,9 +923,9 @@
    "ctx": "Exemple pour prouver le déclassement des puissances européennes après 1945",
    "o": [
     [
-     "En témoigne la crise de Suez (1956) : sous la double pression de Washington et de Moscou, Londres et Paris doivent retirer leurs troupes, aveu d'un déclassement.",
+     "En témoigne la crise de Suez, en 1956 : sous la double pression de Washington et de Moscou, Londres et Paris doivent retirer leurs troupes, aveu d'un déclassement.",
      1,
-     "Exemple daté, acteurs nommés, et le sens de l'exemple est explicité."
+     "Exemple daté, acteurs nommés, sens explicité, et la date est intégrée sans parenthèses."
     ],
     [
      "Par exemple, il y a eu beaucoup de crises.",
@@ -586,7 +935,7 @@
     [
      "La crise de Suez, en 1962, montre la puissance de la France.",
      0,
-     "Erreur de date (1956) et contresens : Suez montre le déclin franco-britannique."
+     "Erreur de date, c'est 1956, et contresens : Suez montre le déclin franco-britannique."
     ]
    ]
   },
@@ -608,6 +957,27 @@
      "Toutes les décolonisations ont été violentes.",
      0,
      "Généralisation fausse : c'est précisément ce qu'il fallait nuancer."
+    ]
+   ]
+  },
+  {
+   "k": "acteurs",
+   "ctx": "Montrer l'ambiguïté des États-Unis face à la guerre d'Indochine",
+   "o": [
+    [
+     "Au discours anticolonial des États-Unis répond pourtant une réalité plus ambiguë : dès 1950, Washington finance une part croissante de la guerre française en Indochine.",
+     1,
+     "Confronter le discours et la réalité fait apparaître la logique de la Guerre froide."
+    ],
+    [
+     "Les États-Unis sont contre la colonisation, donc ils ne s'occupent pas de l'Indochine.",
+     0,
+     "Le discours est pris pour la réalité : c'est l'inverse de l'analyse attendue."
+    ],
+    [
+     "Les Américains, comme toujours, font ce qui les arrange.",
+     0,
+     "Jugement de valeur et généralisation, sans aucun fait."
     ]
    ]
   },
@@ -637,7 +1007,7 @@
    "ctx": "Changer d'échelle sur la Guerre froide",
    "o": [
     [
-     "Froide à l'échelle mondiale, puisque les deux Grands ne s'affrontent jamais directement, la guerre est brûlante à l'échelle régionale : Corée, Vietnam, Afghanistan.",
+     "Froide à l'échelle mondiale, puisque les deux Grands ne s'affrontent jamais directement, la guerre est brûlante à l'échelle régionale, de la Corée au Vietnam et à l'Afghanistan.",
      1,
      "Deux échelles opposées, chacune justifiée : c'est un vrai raisonnement géopolitique."
     ],
@@ -676,12 +1046,12 @@
   },
   {
    "k": "transition",
-   "ctx": "Transition entre la domination européenne (I) et ses rivaux (II)",
+   "ctx": "Transition entre la domination européenne et ses rivaux",
    "o": [
     [
-     "Si l'Europe paraît maîtresse du monde en 1913, l'essor des États-Unis et du Japon invite pourtant à relativiser cette suprématie.",
+     "Si l'Europe paraît maîtresse du monde en 1913, l'essor des États-Unis et du Japon invite cependant à relativiser cette suprématie.",
      1,
-     "Bilan de la partie, puis le problème que la suivante va traiter."
+     "Réponse partielle à la problématique, puis le problème que la partie suivante va traiter."
     ],
     [
      "Maintenant, passons à la deuxième partie.",
@@ -691,70 +1061,7 @@
     [
      "Donc l'Europe domine le monde, mais aussi elle ne le domine pas.",
      0,
-     "Contradiction brute, sans articulation."
-    ]
-   ]
-  },
-  {
-   "k": "style",
-   "ctx": "Constat sur la SDN dans les années 1930",
-   "o": [
-    [
-     "Force est de constater que la SDN, privée des États-Unis et sans armée, ne parvient à arrêter aucune des agressions des années 1930.",
-     1,
-     "Formule soutenue, constat justifié par deux raisons précises."
-    ],
-    [
-     "On voit bien que la SDN était nulle.",
-     0,
-     "Jugement familier, sans explication."
-    ],
-    [
-     "La SDN a empêché la Seconde Guerre mondiale.",
-     0,
-     "Contresens historique."
-    ]
-   ]
-  },
-  {
-   "k": "style",
-   "ctx": "Concession sur l'URSS en 1945",
-   "o": [
-    [
-     "Si l'URSS sort exsangue de la guerre, il n'en demeure pas moins qu'elle s'impose en 1945 comme l'une des deux puissances majeures, forte du prestige de Stalingrad.",
-     1,
-     "La concession est suivie d'un contrepoids argumenté : pensée équilibrée."
-    ],
-    [
-     "L'URSS est faible mais forte.",
-     0,
-     "Oppose deux mots sans rien expliquer."
-    ],
-    [
-     "L'URSS sort de la guerre presque sans pertes.",
-     0,
-     "Faux : plus de 20 millions de morts soviétiques."
-    ]
-   ]
-  },
-  {
-   "k": "style",
-   "ctx": "Ce que révèle le plan Marshall",
-   "o": [
-    [
-     "Le plan Marshall (1947) révèle en creux la crainte américaine de voir une Europe ruinée basculer dans le communisme.",
-     1,
-     "« En creux » fait apparaître l'intention cachée derrière l'aide."
-    ],
-    [
-     "Le plan Marshall était le plan de Marshall.",
-     0,
-     "Tautologie : la phrase n'apprend rien."
-    ],
-    [
-     "Le plan Marshall est accepté par l'URSS et toutes les démocraties populaires.",
-     0,
-     "Faux : Staline le refuse et l'interdit à ses satellites."
+     "Contradiction brute, sans articulation : un plan dialectique ne présente pas une réalité puis son inverse."
     ]
    ]
   },
@@ -775,7 +1082,28 @@
     [
      "En conclusion, nous avons vu dans le I…, dans le II…, dans le III…",
      0,
-     "Résumé mécanique : la conclusion doit d'abord répondre."
+     "Résumé mécanique : la conclusion donne l'aboutissement de la réflexion, ce n'est pas une redite."
+    ]
+   ]
+  },
+  {
+   "k": "conclusion",
+   "ctx": "Fin de conclusion d'un sujet sur la Guerre froide",
+   "o": [
+    [
+     "Reste que la date de naissance de la Guerre froide demeure débattue : certains historiens la font remonter à 1917, d'autres à la rupture de 1947.",
+     1,
+     "Signaler une question encore ouverte montre du recul."
+    ],
+    [
+     "Rappelons enfin la guerre de Corée, que nous n'avons pas évoquée, et qui montre elle aussi la violence du conflit.",
+     0,
+     "Un nouvel exemple n'a pas sa place en conclusion."
+    ],
+    [
+     "Heureusement, la Guerre froide s'est bien terminée.",
+     0,
+     "Jugement de valeur à bannir."
     ]
    ]
   },
@@ -784,19 +1112,145 @@
    "ctx": "Ouverture pour un sujet sur la Guerre froide",
    "o": [
     [
-     "Reste une question que la chute du mur de Berlin rendra brûlante : un monde sans rival soviétique sera-t-il pour autant un monde pacifié ?",
+     "Une question demeure, que la chute du mur de Berlin, en 1989, rend brûlante : un monde sans rival soviétique est-il pour autant un monde pacifié ?",
      1,
-     "Ouverture précise, qui prolonge le sujet vers la période suivante."
+     "Ouverture précise, qui prolonge le sujet vers la période suivante, au présent."
     ],
     [
      "Et vous, qu'en pensez-vous ?",
      0,
-     "Interpellation du lecteur : ton oral, à proscrire."
+     "Interpellation du lecteur : fausse complicité, à proscrire."
     ],
     [
-     "Aujourd'hui aussi il y a des guerres.",
+     "La chute du mur de Berlin mettra fin à tout cela en 1989.",
      0,
-     "Ouverture plate, sans lien précis avec le sujet."
+     "Futur pour un fait passé : à proscrire."
+    ]
+   ]
+  },
+  {
+   "k": "style",
+   "ctx": "Évoquer la fin de la guerre d'Algérie",
+   "o": [
+    [
+     "Ce n'est qu'en 1962, avec les accords d'Évian, que la guerre d'Algérie prend fin.",
+     1,
+     "Le fait passé est dit au présent, daté et précis."
+    ],
+    [
+     "Il faudra attendre 1962 pour que la guerre d'Algérie se termine.",
+     0,
+     "Futur pour un fait passé : à proscrire."
+    ],
+    [
+     "En 62, la guerre d'Alg. se termine grâce aux accords.",
+     0,
+     "Abréviations interdites, date tronquée, accords non nommés."
+    ]
+   ]
+  },
+  {
+   "k": "style",
+   "ctx": "Mentionner l'OTAN pour la première fois dans la copie",
+   "o": [
+    [
+     "L'Organisation du traité de l'Atlantique Nord, ou OTAN, créée en 1949, lie pour la première fois les États-Unis à l'Europe par une alliance militaire en temps de paix.",
+     1,
+     "Le sigle est développé à sa première apparition, la date est intégrée à la phrase."
+    ],
+    [
+     "L'OTAN (créée en 1949) protège l'Europe.",
+     0,
+     "Sigle non développé et parenthèses : deux règles de forme oubliées."
+    ],
+    [
+     "L'OTAN, comme chacun sait, protège l'Europe.",
+     0,
+     "Évidence et fausse complicité avec le lecteur."
+    ]
+   ]
+  },
+  {
+   "k": "style",
+   "ctx": "Situer un phénomène dans le temps",
+   "o": [
+    [
+     "Au XXe siècle, l'Europe perd la centralité qu'elle avait acquise au siècle précédent.",
+     1,
+     "Le siècle est écrit en chiffres romains."
+    ],
+    [
+     "Au 20ème siècle, l'Europe perd sa centralité.",
+     0,
+     "Les siècles s'écrivent en chiffres romains : le XXe siècle."
+    ],
+    [
+     "Au siècle dernier, l'Europe perd sa centralité.",
+     0,
+     "Imprécis : la copie doit nommer le siècle."
+    ]
+   ]
+  },
+  {
+   "k": "style",
+   "ctx": "Prendre position dans la copie",
+   "o": [
+    [
+     "Nous privilégions ici une lecture d'abord géopolitique du conflit, sans négliger ses ressorts idéologiques.",
+     1,
+     "Le « nous » d'humilité assume un choix d'analyse."
+    ],
+    [
+     "Je pense que la Guerre froide est surtout géopolitique.",
+     0,
+     "Le « je » est à bannir."
+    ],
+    [
+     "On peut dire que la Guerre froide, c'est surtout de la géopolitique.",
+     0,
+     "« On » est imprécis et le tour est oral."
+    ]
+   ]
+  },
+  {
+   "k": "style",
+   "ctx": "Constat sur la Société des Nations dans les années 1930",
+   "o": [
+    [
+     "Force est de constater que la Société des Nations, privée des États-Unis et sans armée, ne parvient à arrêter aucune des agressions des années 1930.",
+     1,
+     "Formule soutenue, constat justifié par deux raisons précises."
+    ],
+    [
+     "On voit bien que la SDN était nulle.",
+     0,
+     "Jugement familier, « on », sigle non développé."
+    ],
+    [
+     "La SDN a empêché la Seconde Guerre mondiale.",
+     0,
+     "Contresens historique."
+    ]
+   ]
+  },
+  {
+   "k": "style",
+   "ctx": "Ce que révèle le plan Marshall",
+   "o": [
+    [
+     "Le plan Marshall, lancé en 1947, révèle en creux la crainte américaine de voir une Europe ruinée basculer dans le communisme.",
+     1,
+     "« En creux » fait apparaître l'intention derrière l'aide."
+    ],
+    [
+     "Le plan Marshall était le plan de Marshall.",
+     0,
+     "Tautologie : la phrase n'apprend rien."
+    ],
+    [
+     "Le plan Marshall est accepté par l'Union soviétique et toutes les démocraties populaires.",
+     0,
+     "Faux : Staline le refuse et l'interdit à ses satellites."
     ]
    ]
   }
@@ -806,16 +1260,16 @@
    "s": "La Guerre froide, un conflit mondial ?",
    "b": [
     [
-     "accroche",
+     "amorce",
      "« Paix impossible, guerre improbable » : c'est ainsi que Raymond Aron décrit, dès 1948, la situation née de la rupture entre les vainqueurs de 1945."
     ],
     [
      "termes",
-     "La Guerre froide désigne l'affrontement indirect entre les États-Unis et l'URSS, deux superpuissances aux modèles opposés ; un conflit est dit « mondial » lorsqu'il touche l'ensemble des continents."
+     "La Guerre froide désigne l'affrontement indirect entre les États-Unis et l'Union soviétique, deux superpuissances aux modèles opposés ; un conflit est dit « mondial » lorsqu'il touche l'ensemble des continents."
     ],
     [
      "bornes",
-     "De 1947, année de la doctrine Truman, à 1991, qui voit disparaître l'URSS, cet affrontement structure les relations internationales pendant près d'un demi-siècle."
+     "De 1947, année de la doctrine Truman, à 1991, qui voit disparaître l'Union soviétique, cet affrontement structure les relations internationales pendant près d'un demi-siècle."
     ],
     [
      "tension",
@@ -827,7 +1281,7 @@
     ],
     [
      "annonce",
-     "Si la bipolarité s'enracine d'abord en Europe (I), elle gagne ensuite l'Asie et le tiers-monde (II), sans jamais toutefois tout absorber (III)."
+     "Si la bipolarité s'enracine d'abord en Europe, elle gagne ensuite l'Asie et le tiers-monde, sans jamais toutefois tout absorber."
     ]
    ]
   },
@@ -835,7 +1289,7 @@
    "s": "L'Europe, centre du monde en 1913 ?",
    "b": [
     [
-     "accroche",
+     "amorce",
      "En 1913, la livre sterling règle les échanges du monde entier et la City de Londres finance aussi bien les chemins de fer argentins que les mines sud-africaines."
     ],
     [
@@ -856,7 +1310,36 @@
     ],
     [
      "annonce",
-     "Nous montrerons d'abord l'ampleur de la domination européenne (I), avant d'en analyser les rivaux (II) ; il conviendra enfin de souligner les fragilités que la guerre va révéler (III)."
+     "Nous montrerons d'abord l'ampleur de la domination européenne, avant d'en analyser les rivaux ; il conviendra enfin de souligner les fragilités que la Grande Guerre met à nu."
+    ]
+   ]
+  },
+  {
+   "s": "Le monde en 1945",
+   "b": [
+    [
+     "amorce",
+     "Le 25 avril 1945, tandis que soldats américains et soviétiques se rejoignent sur l'Elbe, s'ouvre à San Francisco la conférence qui donne naissance à l'Organisation des Nations unies."
+    ],
+    [
+     "termes",
+     "Dresser le tableau du monde en 1945, c'est saisir un moment : celui où la guerre s'achève, mais où ses conséquences redessinent déjà les rapports de puissance."
+    ],
+    [
+     "bornes",
+     "L'année s'étend de la conférence de Yalta, en février, à la capitulation du Japon, en septembre, après les bombardements atomiques d'Hiroshima et de Nagasaki."
+    ],
+    [
+     "tension",
+     "Or le monde qui sort de la guerre est à la fois ruiné, avec plus de 60 millions de morts, et porté par un immense espoir de paix organisée."
+    ],
+    [
+     "problematique",
+     "Comment un monde dévasté par la guerre peut-il donner naissance à un ordre conçu pour garantir la paix, alors même que ses vainqueurs s'opposent déjà ?"
+    ],
+    [
+     "annonce",
+     "Si la guerre laisse un monde ruiné et bouleversé, elle fait aussi naître un ordre fondé sur la coopération, que la rivalité des vainqueurs fissure pourtant aussitôt."
     ]
    ]
   },
@@ -864,7 +1347,7 @@
    "s": "Les décolonisations : une rupture ?",
    "b": [
     [
-     "accroche",
+     "amorce",
      "En 1931, l'Exposition coloniale de Vincennes attire des millions de visiteurs venus admirer « la plus grande France » ; trente ans plus tard, l'empire a presque disparu."
     ],
     [
@@ -885,17 +1368,152 @@
     ],
     [
      "annonce",
-     "Si les indépendances marquent une rupture politique majeure (I), leurs modalités sont très diverses (II), et la domination survit souvent sous d'autres formes (III)."
+     "Si les indépendances marquent une rupture politique majeure, leurs modalités sont très diverses, et la domination survit souvent sous d'autres formes."
     ]
    ]
   }
  ],
  "roles": {
-  "accroche": "Accroche",
-  "termes": "Définitions",
+  "amorce": "Amorce",
+  "termes": "Définition des termes",
   "bornes": "Bornes et contexte",
-  "tension": "Intérêt, tension",
+  "tension": "Problématisation",
   "problematique": "Problématique",
   "annonce": "Annonce du plan"
- }
+ },
+ "grille": [
+  {
+   "g": "Introduction",
+   "c": [
+    {
+     "t": "Pertinence de l'amorce",
+     "s": 6
+    },
+    {
+     "t": "Définition et réflexion sur les termes du sujet",
+     "s": 2
+    },
+    {
+     "t": "Problématisation du sujet",
+     "s": 3
+    },
+    {
+     "t": "Annonce du plan",
+     "s": 6
+    },
+    {
+     "t": "Continuité de l'ensemble",
+     "s": 6
+    },
+    {
+     "t": "Fluidité de l'ensemble",
+     "s": 6
+    }
+   ]
+  },
+  {
+   "g": "Développement",
+   "c": [
+    {
+     "t": "Efficacité du plan",
+     "s": 4
+    },
+    {
+     "t": "Respect du plan annoncé",
+     "s": 4
+    },
+    {
+     "t": "Équilibre des parties",
+     "s": 4
+    },
+    {
+     "t": "Introductions de partie",
+     "s": 7
+    },
+    {
+     "t": "Transitions",
+     "s": 7
+    },
+    {
+     "t": "Connaissances précises",
+     "s": 1
+    },
+    {
+     "t": "Connaissances mises en perspective du sujet",
+     "s": 1
+    },
+    {
+     "t": "Construction logique des paragraphes",
+     "s": 7
+    },
+    {
+     "t": "Continuité de la réflexion d'une partie à l'autre",
+     "s": 7
+    },
+    {
+     "t": "Qualité des exemples",
+     "s": 7
+    },
+    {
+     "t": "Chaque paragraphe au service de l'analyse",
+     "s": 7
+    },
+    {
+     "t": "Qualité du vocabulaire",
+     "s": 9
+    },
+    {
+     "t": "Qualité de la réflexion géopolitique",
+     "s": 2
+    }
+   ]
+  },
+  {
+   "g": "Conclusion",
+   "c": [
+    {
+     "t": "Réponse à la problématique",
+     "s": 8
+    },
+    {
+     "t": "Ce n'est pas un résumé",
+     "s": 8
+    },
+    {
+     "t": "Qualité de l'ouverture",
+     "s": 8
+    }
+   ]
+  },
+  {
+   "g": "Forme",
+   "c": [
+    {
+     "t": "Qualité du français",
+     "s": 9
+    },
+    {
+     "t": "Soin de la copie",
+     "s": 9
+    },
+    {
+     "t": "Gestion du temps",
+     "s": 10
+    }
+   ]
+  },
+  {
+   "g": "Brouillon",
+   "c": [
+    {
+     "t": "Respect des étapes",
+     "s": 2
+    },
+    {
+     "t": "Qualité des titres et sous-titres",
+     "s": 4
+    }
+   ]
+  }
+ ]
 }

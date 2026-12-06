@@ -46,7 +46,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 .sec{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:30px 0 12px;font:400 clamp(20px,2.2vw,26px) "Stardos Stencil","Source Serif 4",Georgia,serif;text-transform:uppercase;letter-spacing:.04em}
 .sec small{font:500 14px Inter,system-ui,sans-serif;text-transform:none;letter-spacing:0;color:var(--muted,#6b6b66)}
 .kinds{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media(max-width:900px){.kinds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.kinds{grid-template-columns:repeat(2,minmax(0,1fr))}.kinds:not(:has(.hero)) .kind:last-child:nth-child(odd){grid-column:1/-1}}
 @media(max-width:560px){.kinds{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.kind{min-height:150px;padding:14px}.kind p{display:none}.kind svg{width:32px;height:32px}.kind .big{width:110px;height:110px}.kind.hero{grid-column:1/-1;grid-row:auto}.kinds:not(:has(.hero)) .kind:last-child:nth-child(odd),.kinds:has(.hero) .kind:last-child:nth-child(even){grid-column:1/-1}.kind.hero p{display:block}.kind h2{font-size:18px;overflow-wrap:anywhere}}
 .kind{min-height:190px}
 .kind.hero{grid-row:span 2;min-height:0;justify-content:flex-end}
@@ -103,17 +103,21 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
   </div>
   <h2 class="sec">Rédiger et passer l'oral<small>Comme le jour du concours.</small></h2>
   <div class="kinds">
+    <a class="kind hero" href="methode.html" style="--c:#5B2A86">
+      <svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></svg><svg class="big" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></svg>
+      <small>Méthode</small><h2>Méthode de la dissertation</h2><p>La méthode vue en classe, étape par étape, des phrases types et ta grille d'autoévaluation après chaque devoir.</p>
+    </a>
     <a class="kind" href="exercices.html#page-blanche" style="--c:#1F3A5F">
       <svg viewBox="0 0 24 24"><path d="M20 4C12 4 7 9 5.5 16L4 20l4-1.5C15 17 20 12 20 4zM5.5 16 13 9"/></svg><svg class="big" viewBox="0 0 24 24"><path d="M20 4C12 4 7 9 5.5 16L4 20l4-1.5C15 17 20 12 20 4zM5.5 16 13 9"/></svg>
       <small>Rédiger</small><h2>Page blanche</h2><p>Un sujet, un chrono : écris tout ce que tu sais, note sur 20.</p>
     </a>
+    <a class="kind" href="exercices.html#questions-de-cours" style="--c:#24506B">
+      <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4zM10 9a2 2 0 1 1 2.8 1.8c-.5.2-.8.6-.8 1.2M12 13.6v.1"/></svg><svg class="big" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4zM10 9a2 2 0 1 1 2.8 1.8c-.5.2-.8.6-.8 1.2M12 13.6v.1"/></svg>
+      <small>Synthèse</small><h2>Questions de cours</h2><p>Réponds en quelques phrases, la correction te note sur 20.</p>
+    </a>
     <a class="kind" href="exercices.html#plan-dissertation" style="--c:#5A3A12">
       <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M2 10h20L12 3z"/></svg><svg class="big" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M2 10h20L12 3z"/></svg>
       <small>Annales</small><h2>Dissertation</h2><p>Vrais sujets de concours et de colles, plan à construire.</p>
-    </a>
-    <a class="kind" href="methode.html" style="--c:#5B2A86">
-      <svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h10M4 15h16M4 20h8"/></svg><svg class="big" viewBox="0 0 24 24"><path d="M4 5h16M4 10h10M4 15h16M4 20h8"/></svg>
-      <small>Méthode</small><h2>Phrases types</h2><p>La méthode de la dissertation et des formulations qui font la différence.</p>
     </a>
     <a class="kind" href="kholles.html" style="--c:#4A2E4F">
       <svg viewBox="0 0 24 24"><path d="M9 3h6v11H9zM5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg><svg class="big" viewBox="0 0 24 24"><path d="M9 3h6v11H9zM5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>

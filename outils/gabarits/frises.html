@@ -287,16 +287,44 @@ html[data-theme=dark] .artp .m-d{color:#F0857A}html[data-theme=dark] .artp .m-p{
 .dsr .ex{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .dsr .ex button{font:600 13px Inter,system-ui,sans-serif;padding:5px 11px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--sub);cursor:pointer}
 .dsr .ex button:hover{color:var(--ink);border-color:var(--ink)}
-.dres{margin-top:12px;max-width:52em}
-.dres h3{margin:14px 0 6px;font:700 13px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--sub)}
+.dres{margin-top:14px}
 .dres .sum{margin:0;color:var(--sub);font-size:14px}
-.dr{display:grid;grid-template-columns:minmax(92px,auto) 1fr;gap:2px 12px;width:100%;text-align:left;padding:10px 12px;margin:0 0 6px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
-.dr:hover{border-color:var(--ink)}
-.dr b{font:800 14px Inter,system-ui,sans-serif;color:#B3372C;white-space:nowrap}
+.dtop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.dback{font:600 13.5px Inter,system-ui,sans-serif;padding:7px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+.dback:hover{border-color:var(--ink)}
+/* pendant une recherche, les résultats prennent la place des frises */
+body.dsr-on #p-themes,body.dsr-on #fr-run{display:none!important}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:22px;align-items:start}
+.dgrid.one{grid-template-columns:minmax(0,860px)}
+@media(max-width:900px){.dgrid,.dgrid.one{grid-template-columns:minmax(0,1fr)}}
+.dtl{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:10px 14px 6px}
+.yr{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 12px}
+.yr h4{margin:0;padding-top:7px;text-align:right;font:700 20px/1.1 "Source Serif 4",Georgia,serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.yr ul{list-style:none;margin:0;padding:0 0 8px 16px;border-left:2px solid var(--line)}
+.yr li{position:relative}
+.yr li::before{content:"";position:absolute;left:-22px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2.5px solid #B3372C}
+.yr li.per::before{border-radius:3px;border-color:#7A4C9C}
+.yr+.yr ul{padding-top:2px}
+.dr{display:grid;grid-template-columns:76px minmax(0,1fr);gap:1px 10px;width:100%;text-align:left;padding:7px 8px;border-radius:9px;border:0;background:none;color:var(--ink);cursor:pointer;font:inherit}
+.dr:hover,.dr:focus-visible{background:var(--bg2)}
+.dr time{font:700 13px/1.6 Inter,system-ui,sans-serif;color:#B3372C;white-space:nowrap;font-variant-numeric:tabular-nums}
+.per .dr time{color:#7A4C9C}
 .dr span{font:600 15px/1.35 Inter,system-ui,sans-serif}
 .dr small{grid-column:2;color:var(--sub);font-size:12.5px}
-html[data-theme=dark] .dr b{color:#F0857A}
-@media(max-width:520px){.dr{grid-template-columns:1fr}.dr small{grid-column:1}}
+html[data-theme=dark] .dr time,html[data-theme=dark] .yr li::before{color:#F0857A;border-color:#F0857A}
+html[data-theme=dark] .per .dr time{color:#C9A6E8}html[data-theme=dark] .yr li.per::before{border-color:#C9A6E8}
+@media(max-width:560px){.dtl{padding:8px 10px 4px}.yr{grid-template-columns:44px minmax(0,1fr);gap:0 8px}.yr h4{font-size:16px;padding-top:8px}.yr ul{padding-left:12px}.yr li::before{left:-18px}.dr{grid-template-columns:1fr;padding:6px}.dr small{grid-column:1}}
+.dper{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:12px 14px}
+@media(min-width:901px){.dper{position:sticky;top:66px;max-height:calc(100vh - 84px);overflow:auto}}
+.dper h3{margin:0 0 2px;font:700 13px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--sub)}
+.dper .pax{display:flex;justify-content:space-between;font:600 11.5px Inter,system-ui,sans-serif;color:var(--sub);margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.pr{display:block;width:100%;text-align:left;padding:7px 6px;border:0;border-radius:9px;background:none;color:var(--ink);cursor:pointer;font:inherit}
+.pr:hover,.pr:focus-visible{background:var(--bg2)}
+.pr span{display:block;font:600 14px/1.3 Inter,system-ui,sans-serif}
+.pr small{display:block;color:var(--sub);font-size:12px;margin-top:2px}
+.pb{position:relative;display:block;height:8px;margin-top:5px;border-radius:4px;background:var(--empty)}
+.pb i{position:absolute;top:0;bottom:0;border-radius:4px;background:#7A4C9C}
+.pb b{position:absolute;top:-3px;bottom:-3px;border-radius:2px;background:color-mix(in srgb,#B3372C 35%,transparent);outline:1.5px solid #B3372C;min-width:3px}
 </style>
 </head>
 <body>
@@ -1066,6 +1094,11 @@ html[data-theme=dark] .dr b{color:#F0857A}
       if (e.id) ks.push(e.y + '|' + (e.m || '') + '|' + (e.y2 || '') + '|' + e.f + '#' + e.id);   // même date, même article → une seule ligne
       if (ks.some((k) => seen.has(k))) return false; ks.forEach((k) => seen.add(k)); return true;
     })
+      .filter((e, _, all) => {
+        if (e.m || e.y2) return true;
+        const nt = norm(e.t).replace(/[^a-z0-9]/g, '');
+        return !all.some((o) => o !== e && o.y === e.y && ((e.id && o.m && !o.y2 && o.f === e.f && o.id === e.id) || (o.y2 && norm(o.t).replace(/[^a-z0-9]/g, '') === nt)));
+      })
       .map((e) => ({ ...e, k: norm(e.t + ' ' + e.x + ' ' + e.src), v: dec(e.y, e.m, e.d) }));
   })();
   const MOS = ['janvier', 'fevrier', 'mars', 'avril', 'mai', 'juin', 'juillet', 'aout', 'septembre', 'octobre', 'novembre', 'decembre'];
@@ -1084,6 +1117,7 @@ html[data-theme=dark] .dr b{color:#F0857A}
   let DR = [];
   function dSearch() {
     const raw = dq.value.trim();
+    document.body.classList.toggle('dsr-on', !!raw);
     if (!raw) { dres.hidden = true; dres.innerHTML = ''; return; }
     const Q = parseD(raw);
     let note = '';
@@ -1107,17 +1141,37 @@ html[data-theme=dark] .dr b{color:#F0857A}
     exact.sort(by); during.sort(by);
     DR = exact.concat(during);
     const lbl = !Q.lo ? '' : Q.mo ? `${Q.day ? Q.day + ' ' : ''}${MOIS[Q.mo - 1]} ${Q.lo}` : Q.lo === Q.hi ? String(Q.lo) : `${Q.lo} – ${Q.hi}`;
-    const row = (e) => { const i = DR.indexOf(e); return `<button type="button" class="dr" data-dr="${i}"><b>${esc(e.y2 ? e.y + ' – ' + e.y2 : dlabel(e))}</b><span>${esc(e.t)}</span><small>${esc(e.src)}${e.f ? '' : ' · pas d\'article'}</small></button>`; };
+    const src = (e) => `<small>${esc(e.src)}${e.f ? '' : ' · pas d\'article'}</small>`;
+    // frise verticale : une ligne par année, l'année n'est pas répétée devant chaque événement
+    const inYear = (e) => e.y2 ? `→ ${e.y2}` : e.m ? `${e.d ? e.d + ' ' : ''}${MOIS[e.m - 1]}` : '';
+    const tl = (list) => {
+      let h = '', cy = null;
+      for (const e of list) {
+        if (e.y !== cy) { if (cy !== null) h += '</ul></div>'; cy = e.y; h += `<div class="yr"><h4>${e.y}</h4><ul>`; }
+        h += `<li${e.y2 ? ' class="per"' : ''}><button type="button" class="dr" data-dr="${DR.indexOf(e)}"><time>${esc(inYear(e))}</time><span>${esc(e.t)}</span>${src(e)}</button></li>`;
+      }
+      return cy === null ? '' : h + '</ul></div>';
+    };
+    // périodes en cours : barres sur une échelle commune, la date cherchée surlignée
+    const per = (list) => {
+      const a0 = Math.min(Q.lo, ...list.map((e) => e.y)), b0 = Math.max(Q.hi, ...list.map((e) => e.y2));
+      const pc = (y) => ((y - a0) / (b0 - a0 + 1) * 100).toFixed(2);
+      const band = `<b style="left:${pc(Q.lo)}%;width:${(pc(Q.hi + 1) - pc(Q.lo)).toFixed(2)}%"></b>`;
+      return `<aside class="dper"><h3>Périodes en cours${lbl ? ' en ' + esc(lbl) : ''}</h3><div class="pax"><span>${a0}</span><span>${b0}</span></div>` +
+        list.map((e) => `<button type="button" class="pr" data-dr="${DR.indexOf(e)}"><span>${esc(e.t)}</span><span class="pb"><i style="left:${pc(e.y)}%;width:${(pc(e.y2 + 1) - pc(e.y)).toFixed(2)}%"></i>${band}</span><small>${e.y} – ${e.y2} · ${esc(e.src)}</small></button>`).join('') + '</aside>';
+    };
+    const ex = exact.slice(0, 150), du = during.slice(0, 40);
     dres.hidden = false;
-    dres.innerHTML = !DR.length ? `<p class="sum">Aucun événement${lbl ? ' en ' + esc(lbl) : ''}${Q.words.length ? ` pour « ${esc(Q.words.join(' '))} »` : ''} dans les frises et les fiches.</p>`
-      : (note ? `<p class="sum">${esc(note)}</p>` : '') + `<p class="sum">${exact.length ? `${exact.length} événement${exact.length > 1 ? 's' : ''}` : 'Aucun événement précis'}${lbl ? ' · ' + esc(lbl) : ''}${Q.words.length ? ` · « ${esc(Q.words.join(' '))} »` : ''} — touche une ligne pour lire l'article.</p>` +
-        (exact.length ? exact.slice(0, 120).map(row).join('') : '') +
-        (during.length ? `<h3>Périodes en cours${lbl ? ' en ' + esc(lbl) : ''}</h3>` + during.slice(0, 40).map(row).join('') : '');
+    dres.innerHTML = `<div class="dtop"><p class="sum">${!DR.length ? `Aucun événement${lbl ? ' en ' + esc(lbl) : ''}${Q.words.length ? ` pour « ${esc(Q.words.join(' '))} »` : ''} dans les frises et les fiches.`
+        : `${note ? esc(note) + ' ' : ''}${exact.length ? `${exact.length} événement${exact.length > 1 ? 's' : ''}` : 'Aucun événement précis'}${lbl ? ' · ' + esc(lbl) : ''}${Q.words.length ? ` · « ${esc(Q.words.join(' '))} »` : ''}${during.length ? ` · ${during.length} période${during.length > 1 ? 's' : ''} en cours` : ''}. Touche une ligne pour lire l'article.`}</p>` +
+      `<button type="button" class="dback" id="dback">← Revenir aux frises</button></div>` +
+      (DR.length ? `<div class="dgrid${du.length && ex.length ? '' : ' one'}">${ex.length ? `<div class="dtl">${tl(ex)}</div>` : ''}${du.length ? per(du) : ''}</div>` : '');
   }
   let dT = 0;
   dq.addEventListener('input', () => { clearTimeout(dT); dT = setTimeout(dSearch, 120); });
   document.getElementById('dex').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; dq.value = b.textContent; dSearch(); dq.focus({ preventScroll: true }); });
   dres.addEventListener('click', (e) => {
+    if (e.target.closest('#dback')) { dq.value = ''; dSearch(); return; }
     const b = e.target.closest('[data-dr]'); if (!b) return;
     const o = DR[+b.dataset.dr];
     openArt({ t: o.t, dl: o.y2 ? o.y + ' – ' + o.y2 : dlabel(o), x: o.x, f: o.f, id: o.id, th: o.th });
