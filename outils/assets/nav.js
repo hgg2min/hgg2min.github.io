@@ -447,7 +447,7 @@
       ret.className = 'hgg-return';
       ret.href = BASE + from.href;
       var head = from.t.split(' · ')[0], rest_ = from.t.slice(head.length);
-      var TO = { 'Accueil': "à l'accueil", 'Lexique général': 'au lexique', 'Flashcards': 'aux flashcards', 'Exercices': 'aux exercices', 'Cartes mentales': 'aux cartes mentales', 'Outils de révision': 'aux outils de révision' };
+      var TO = { 'Accueil': "à l'accueil", 'Lexique général': 'au lexique', 'Encyclopédie': "à l'encyclopédie", 'Flashcards': 'aux flashcards', 'Exercices': 'aux exercices', 'Cartes mentales': 'aux cartes mentales', 'Outils de révision': 'aux outils de révision' };
       ret.innerHTML = svg('back') + '<span>Revenir ' + esc((TO[head] || 'à ' + head) + rest_) + '</span>';
       ret.addEventListener('click', function () { store.set('hgg-restore', { page: from.href.split('#')[0], y: from.y, a: from.a, i: from.i, off: from.off }); store.set('hgg-from', null); });
       document.body.appendChild(ret);

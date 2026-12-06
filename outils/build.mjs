@@ -195,10 +195,10 @@ const THEME = `<script>\n${asset('theme.js')}</script>\n<script>\n${asset('rang.
 // Menu latéral : plan du site commun à toutes les pages
 const MOD_COLORS = ['#1E7A4C', '#1C5FA8', '#7A4C9C', '#B3372C'];
 const NAV_DATA = {
-  // barre du haut : accueil, lexique, outils de révision
+  // barre du haut : accueil, encyclopédie (lexique + dates), outils de révision
   pages: [
     { href: 'index.html', t: 'Accueil', i: 'home' },
-    { href: 'lexique.html', t: 'Lexique général', i: 'book' },
+    { href: 'lexique.html', t: 'Encyclopédie', i: 'book' },
     { href: 'reviser.html', t: 'Outils de révision', i: 'tools' },
   ],
   // pages rangées dans « Outils de révision » (menu ☰ et page de choix)
@@ -654,11 +654,79 @@ fs.writeFileSync(path.join(OUT, 'reviser.html'), tpl('reviser.html', { TITRE: es
       for (const p of th.phases) add({ y: p.a[0], m: p.a[1] || 0, y2: p.b[0], t: p.t, x: p.x || '', h: p.u || '', s: th.t });
     }
     for (const x of items) add({ y: x.y, m: x.m || 0, d: x.d || 0, ...(x.y2 ? { y2: x.y2 } : {}), t: x.t, x: '', h: x.a ? (x.af || x.f) + '#' + x.a : '', s: ch(x.f) });
+    const nRep = out.length;
+    // + toutes les dates écrites dans les articles (chaque <span class="date"> des puces) : la phrase du cours, reliée
+    // à son article (k = 1 : « dans les articles », par opposition aux repères des frises)
+    const MO = { janv: 1, janvier: 1, fev: 2, fevr: 2, fevrier: 2, mars: 3, avr: 4, avril: 4, mai: 5, juin: 6, juil: 7, juillet: 7, aout: 8, sept: 9, septembre: 9, oct: 10, octobre: 10, nov: 11, novembre: 11, dec: 12, decembre: 12 };
+    // « 12-13 août 1961 », « avril-juin 1945 », « 25 juin 1948–12 mai 1949 », « 1948-49 », « 1975, 1979 », « années 1970-80 »…
+    const datesOf = (raw) => {
+      const a = text(raw).replace(/[–—]/g, '-').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+      if (/11-septembre/.test(a)) return [{ y: 2001, m: 9, d: 11 }];
+      let m = a.match(/annees (\d{2}|\d{4})(?:-(\d{2}))?/);
+      if (m) { const y = m[1].length === 2 ? 1900 + +m[1] : +m[1]; return [{ y, y2: m[2] ? Math.floor(y / 100) * 100 + +m[2] + 9 : y + 9 }]; }
+      if (/siecle/.test(a)) return [];
+      const tk = a.match(/\d+|[a-z]+|-|\/|,/g) || [], P = [], link = [];
+      let cur = {}, skipNum = false, skipMo = false;
+      for (let i = 0; i < tk.length; i++) {
+        const t = tk[i], prev = tk[i - 1] || '', nx = tk[i + 1] || '';
+        if (/^\d+$/.test(t)) {
+          const n = +t;
+          if (t.length === 4 && n >= 1500 && n <= 2049) { cur.y = n; P.push(cur); cur = {}; }
+          else if (t.length === 2 && prev === '-' && /^\d{4}$/.test(tk[i - 2] || '')) { P.push({ y: Math.floor(+tk[i - 2] / 100) * 100 + n }); link[P.length - 2] = true; }
+          else if (skipNum) skipNum = false;
+          else if (n >= 1 && n <= 31 && cur.d == null && cur.m == null && cur.y == null) cur.d = n;
+        } else if (t in MO) { if (skipMo) skipMo = false; else if (cur.m == null) cur.m = MO[t]; }
+        else if (t === '-' || t === 'et') {
+          if (/^\d{1,2}$/.test(prev) && /^\d{1,2}$/.test(nx) && cur.d != null) skipNum = true;   // 12-13 août : on garde le 12
+          else if (prev in MO && nx in MO) skipMo = true;                                         // avril-juin : on garde avril
+          else if (t === '-' && !(/^\d{4}$/.test(prev) && /^\d{2}$/.test(nx))) {                    // début - fin
+            if (cur.d != null || cur.m != null) { P.push(cur); cur = {}; }
+            if (P.length) link[P.length - 1] = true;
+          }
+        }
+      }
+      if (cur.d != null || cur.m != null) P.push(cur);
+      for (let i = 0; i < P.length; i++) if (!P[i].y) { const n = P.slice(i + 1).find((p) => p.y) || P.slice(0, i).reverse().find((p) => p.y); if (n) P[i].y = n.y; }
+      const res = [];
+      for (let i = 0; i < P.length; i++) {
+        const p = P[i];
+        if (link[i] && P[i + 1]) { const q = P[++i]; if (p.y && q.y && q.y > p.y && q.y - p.y <= 100) res.push({ ...p, y2: q.y }); else if (p.y) res.push(p); continue; }
+        res.push(p);
+      }
+      return res;   // points sans année (« 23 juillet ») : année prise dans la puce ou le titre de l'article
+    };
+    let nArt = 0;
+    for (const f of ordered) {
+      for (const b of f.html.split('<div class="entry" id="').slice(1)) {
+        const id = b.slice(0, b.indexOf('"')), e = f.entries[id]; if (!e) continue;
+        const body = b.slice(0, b.search(/<div class="divider">|<\/section>/) >>> 0 || undefined);
+        const ty = (e.titre.match(/\b(1[5-9]\d\d|20[0-4]\d)\b/) || [])[1];
+        const titre = e.titre.replace(/\s*\([^)]*\)\s*$/, '').trim();
+        for (const li of body.matchAll(/<li>([\s\S]*?)<\/li>/g)) {
+          const sent = text(li[1]); if (sent.length < 8) continue;
+          let lastY = 0;
+          const spans = [...li[1].matchAll(/<span class="date">([\s\S]*?)<\/span>/g)];
+          spans.forEach((sp, si) => {
+            for (const p of datesOf(sp[1])) {
+              if (!p.y) {   // « 28 juin » : année de la puce (avant ou après), sinon du titre de l'article
+                const after = spans.slice(si + 1).flatMap((x) => datesOf(x[1])).find((x) => x.y);
+                p.y = lastY || (after && after.y) || +ty || 0;
+                if (!p.y) continue;
+              }
+              lastY = p.y2 || p.y;
+              const o = { y: p.y, m: p.m || 0, d: p.m ? p.d || 0 : 0, ...(p.y2 ? { y2: p.y2 } : {}), t: sent, h: f.file + '#' + id, s: `${ch(f.file)} · ${titre}`, k: 1 };
+              const key = 'A|' + o.y + '|' + o.m + '|' + o.d + '|' + (o.y2 || '') + '|' + o.h + '|' + nrm(sent);
+              if (seen.has(key)) continue; seen.add(key); out.push(o); nArt++;
+            }
+          });
+        }
+      }
+    }
     const v = (o) => o.y + (o.m ? (o.m - 1) / 12 + ((o.d || 15) - 1) / 365 : 0.5);
-    out.sort((a, b) => v(a) - v(b) || (a.y2 || a.y) - (b.y2 || b.y));
-    for (const o of out) { for (const k of ['m', 'd', 'x', 'h']) if (!o[k]) delete o[k]; }
+    out.sort((a, b) => v(a) - v(b) || (a.k || 0) - (b.k || 0) || (a.y2 || a.y) - (b.y2 || b.y));
+    for (const o of out) { for (const k of ['m', 'd', 'x', 'h', 'k']) if (!o[k]) delete o[k]; }
     fs.writeFileSync(path.join(OUT, 'dates.json'), JSON.stringify(out));
-    console.log(`✓ dates.json : ${out.length} dates répertoriées (partie « Dates » du lexique)`);
+    console.log(`✓ dates.json : ${out.length} dates répertoriées (${nRep} repères des frises + ${nArt} dates écrites dans les articles)`);
   }
   fs.writeFileSync(path.join(OUT, 'frises.html'), tpl('frises.html', {
     TITRE: esc(site.titre),

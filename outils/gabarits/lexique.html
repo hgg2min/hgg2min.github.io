@@ -4,39 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<title>Lexique — {{TITRE}}</title>
+<title>Encyclopédie — {{TITRE}}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Stardos+Stencil:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <style>
-.tools{display:flex;flex-direction:column;gap:12px}
-.qbar input{font:16px Inter,system-ui,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%;max-width:36em;min-width:0;flex:1 1 auto}
-.qbar input:focus{outline:none;border-color:var(--ink)}
-/* barre de recherche qui suit le défilement, juste sous l'en-tête */
+/* ===== Encyclopédie : une seule barre de recherche, deux volets (termes | dates) =====
+   ordinateur (≥ 1000 px) : les deux volets côte à côte sur toute la largeur, chacun défile pour lui-même ;
+   téléphone : la même barre, et deux onglets juste dessous qui mènent aux mêmes volets */
 .qbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--top-h,52px));z-index:15;background:var(--bg);padding:10px 0;transition:box-shadow .2s}
-.qbar>.wrap{display:flex;align-items:center;gap:12px}
+.qbar>.wrap{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
 .qbar.stuck{box-shadow:0 6px 14px -10px rgba(0,0,0,.35);border-bottom:1px solid var(--line)}
-.qbar .count{margin:0;white-space:nowrap;flex:none}
-.qdate{flex:none;font:700 13.5px Inter,system-ui,sans-serif;padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;white-space:nowrap}
-.qdate:hover{border-color:var(--ink)}
-.qdate[hidden]{display:none}
-@media(max-width:520px){.qbar>.wrap{flex-wrap:wrap;gap:8px}.qdate{order:3}}
-@media(max-width:520px){.qbar .count{display:none}}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{font:600 14px Inter,system-ui,sans-serif;padding:8px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+.qbar input{font:16px Inter,system-ui,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-width:0;flex:1 1 320px;max-width:46em}
+.qbar input:focus{outline:none;border-color:var(--ink)}
+.qsum{margin:0;color:var(--sub);font-size:14px;white-space:nowrap}
+.qsum b{color:var(--ink);font-weight:700}
+/* onglets du téléphone (dans la barre collante) */
+.vtabs{display:none}
+.vtabs button{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:7px;font:700 14.5px Inter,system-ui,sans-serif;padding:9px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--sub);cursor:pointer;min-width:0}
+.vtabs button span{white-space:nowrap}
+.vtabs button em{font-style:normal;font-weight:700;font-size:12.5px;min-width:22px;padding:1px 7px;border-radius:999px;background:var(--bg2);color:var(--sub)}
+.vtabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.vtabs button[aria-selected=true] em{background:rgba(255,255,255,.18);color:var(--bg)}
+html[data-theme=dark] .vtabs button[aria-selected=true] em{background:rgba(0,0,0,.18)}
+.vtabs button.ping:not([aria-selected=true]){border-color:#B3372C;color:var(--ink)}
+.vtabs button.ping:not([aria-selected=true]) em{background:#B3372C;color:#fff}
+
+/* volets */
+.pane{min-width:0}
+.ph h2{margin:0 0 8px;font:700 16px Inter,system-ui,sans-serif;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ph h2 small{font-weight:600;color:var(--sub);font-size:13px}
+.ph .hint{margin:0 0 8px;color:var(--sub);font-size:12.5px;line-height:1.45}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:600 13.5px Inter,system-ui,sans-serif;padding:6px 11px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip small{font-weight:500;opacity:.7;margin-left:4px}
-.letters{display:flex;flex-wrap:wrap;gap:2px;margin-top:4px}
-.letters a{font-weight:700;font-size:14px;text-decoration:none;padding:4px 7px;border-radius:5px;color:var(--sub)}
-.letters a:hover{background:var(--bg2);color:var(--ink)}
-.count{color:var(--sub);font-size:14px;margin:18px 0 0}
-.count-m{display:none}
-@media(max-width:520px){.count-m{display:block}}
-.letter{font-family:"Source Serif 4",Georgia,serif;font-size:30px;font-weight:700;margin:28px 0 6px;padding-bottom:4px;border-bottom:2px solid var(--ink);scroll-margin-top:calc(var(--top-h,52px) + var(--qbar-h,64px) + 10px)}
-.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:0 32px}
-.letter.small{font-size:20px;color:var(--sub);border-bottom-width:1px}
-.it{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;min-width:0}
-.it .t{font-weight:700;font-size:16.5px}
+.letters,.decs{display:flex;flex-wrap:wrap;gap:2px;margin-top:6px}
+.letters a,.decs a{font:700 13px Inter,system-ui,sans-serif;text-decoration:none;padding:3px 6px;border-radius:5px;color:var(--sub)}
+.letters a:hover,.decs a:hover{background:var(--card);color:var(--ink)}
+.letters:empty,.decs:empty{display:none}
+
+/* termes */
+.letter{font-family:"Source Serif 4",Georgia,serif;font-size:26px;font-weight:700;margin:22px 0 4px;padding-bottom:4px;border-bottom:2px solid var(--ink);scroll-margin-top:calc(var(--top-h,52px) + var(--qbar-h,64px) + 10px)}
+.letter.small{font-size:19px;color:var(--sub);border-bottom-width:1px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:0 28px}
+.it{padding:11px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;min-width:0}
+.it .t{font-weight:700;font-size:16px}
 .st{color:#B3372C;margin-right:5px}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;margin-left:8px;vertical-align:2px;color:#fff;white-space:nowrap}
 .c-notion{background:#1C5FA8}.c-auteur{background:#1E7A4C}.c-echelle{background:#7A4C9C}.c-chiffre{background:#8A6A14}
@@ -45,42 +58,49 @@
 .it .o a{font-size:13px;font-weight:600;text-decoration:none;padding:3px 9px;border-radius:6px;background:var(--bg2);border:1px solid var(--line);max-width:100%;overflow-wrap:anywhere}
 .it .o a:hover{border-color:var(--ink)}
 .it .o a span{font-weight:500;color:var(--sub);white-space:nowrap}
-.empty{padding:40px 0;color:var(--sub)}
-/* ---- seconde partie : toutes les dates (colonne discrète à droite sur ordinateur, onglet sur téléphone) ---- */
-.lxg{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:0 34px;align-items:start}
-.dcol{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--top-h,52px) + var(--qbar-h,64px) + 8px);max-height:calc(100vh - var(--top-h,52px) - var(--qbar-h,64px) - 20px);overflow:auto;overscroll-behavior:contain;margin-top:14px;padding:12px 12px 14px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);font-size:14px}
-.dcol h2{margin:0 0 2px;font:700 15px Inter,system-ui,sans-serif;display:flex;align-items:baseline;gap:8px}
-.dcol h2 small{font-weight:500;color:var(--sub);font-size:12.5px}
-.dcol .dsub{margin:0 0 8px;color:var(--sub);font-size:12.5px;line-height:1.4}
-.decs{display:flex;flex-wrap:wrap;gap:3px;margin:0 0 6px}
-.decs a{font:700 12px Inter,system-ui,sans-serif;text-decoration:none;color:var(--sub);padding:3px 6px;border-radius:5px}
-.decs a:hover{background:var(--card);color:var(--ink)}
-.dec{margin:12px 0 4px;font:800 11.5px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);scroll-margin-top:8px}
-.dli{display:grid;grid-template-columns:76px 1fr;gap:0 8px;padding:6px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);border-radius:6px}
-a.dli:hover{background:var(--card)}
-.dli b{font:800 12.5px/1.35 Inter,system-ui,sans-serif;color:#B3372C}
-.dli span{font:600 13.5px/1.35 Inter,system-ui,sans-serif}
-.dli small{grid-column:2;color:var(--sub);font-size:11.5px;line-height:1.3}
+.empty{padding:28px 0;color:var(--sub);line-height:1.5}
+.ggl{font-weight:700;color:var(--ink)}
+.go-d{font:700 14px Inter,system-ui,sans-serif;padding:7px 12px;border-radius:999px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;margin-top:8px}
+
+/* dates */
+.dec{margin:16px 0 4px;font:800 11.5px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);scroll-margin-top:calc(var(--top-h,52px) + var(--qbar-h,64px) + 10px)}
+.dli{display:grid;grid-template-columns:96px 1fr;gap:0 10px;padding:7px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);border-radius:6px}
+a.dli:hover{background:var(--bg2)}
+.dli b{font:800 12.5px/1.4 Inter,system-ui,sans-serif;color:#B3372C}
+.dli span{font:600 14px/1.4 Inter,system-ui,sans-serif}
+.dli small{grid-column:2;color:var(--sub);font-size:11.5px;line-height:1.35}
 .dli.per b{color:#8A6D1E}
-.dli em{grid-column:2;font-style:normal;color:var(--sub);font-size:12.5px;line-height:1.4;margin-top:2px}
+.dli.art span{font-weight:450}
+.dli em{grid-column:2;font-style:normal;color:var(--sub);font-size:12.5px;line-height:1.45;margin-top:2px}
+.dli mark{background:rgba(179,55,44,.12);color:inherit;border-radius:3px;padding:0 1px}
 html[data-theme=dark] .dli b{color:#F0857A}html[data-theme=dark] .dli.per b{color:#E0BE5A}
-.dfr{display:inline-block;margin:4px 0 2px;font:700 12.5px Inter,system-ui,sans-serif;color:var(--ink)}
-.lxtabs{display:none}
+html[data-theme=dark] .dli mark{background:rgba(240,133,122,.2)}
+.dfr{display:inline-block;margin:2px 0 0;font:700 12.5px Inter,system-ui,sans-serif;color:var(--ink)}
+
+/* ---- ordinateur : deux volets sur toute la largeur de l'écran ---- */
+@media(min-width:1000px){
+  .lhead>.wrap,.qbar>.wrap,#lxm{max-width:none;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+  .qbar{position:static}
+  .lxg{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:18px;padding-bottom:14px}
+  .pane{height:var(--lx-h,72vh);min-height:440px;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+  .ph{flex:none;padding:12px 16px 10px;background:var(--bg2);border-bottom:1px solid var(--line)}
+  .pb{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 16px 18px}
+  .letter,.dec{scroll-margin-top:8px}
+  .letter:first-child,.pb>.dec:first-child{margin-top:12px}
+  .go-d{display:none}
+  .dli{grid-template-columns:118px 1fr}
+}
+/* ---- téléphone et tablette : une barre, deux onglets ---- */
 @media(max-width:999px){
+  .qsum{display:none}
+  .vtabs{display:flex;gap:8px;flex-basis:100%}
   .lxg{display:block}
-  .lxtabs{display:flex;gap:6px;margin:10px 0 0}
-  .lxtabs button{font:700 14px Inter,system-ui,sans-serif;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--sub);cursor:pointer}
-  .lxtabs button small{font-weight:500;opacity:.75;margin-left:4px}
-  .lxtabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-  .lxtabs button.sec:not([aria-selected=true]){border-style:dashed}
-  .dcol{position:static;max-height:none;overflow:visible;background:none;border:0;padding:0;margin-top:8px}
-  .dcol h2{display:none}
-  main.v-d .tools,main.v-d #list,main.v-d .count-m{display:none}
-  main:not(.v-d) .dcol{display:none}
-  .dli{grid-template-columns:84px 1fr;padding:9px 4px}
+  #lxm.v-d #pt,#lxm:not(.v-d) #pd{display:none}
+  .ph{padding-top:8px}
+  .ph h2{display:none}
+  .dli{grid-template-columns:86px 1fr;padding:9px 4px}
   .dli span{font-size:15px}
 }
-.ggl{font-weight:700;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -92,34 +112,39 @@ html[data-theme=dark] .dli b{color:#F0857A}html[data-theme=dark] .dli.per b{colo
 </header>
 
 <div class="lhead"><div class="wrap">
-  <h1>Lexique général</h1>
-  <p>Tous les termes de toutes les fiches, au même endroit. Chaque terme renvoie à l'endroit exact où il est traité, dans chaque fiche où il apparaît.</p>
+  <h1>Encyclopédie</h1>
+  <p>Tous les termes et toutes les dates de toutes les fiches, au même endroit. Une seule recherche : les mots à gauche, les dates à droite (sur téléphone, les deux onglets sous la barre). Chaque résultat renvoie à l'endroit exact du cours.</p>
 </div></div>
 
 <div class="qbar" id="qbar"><div class="wrap">
-  <label for="q" hidden>Chercher</label>
-  <input id="q" type="search" placeholder="Chercher parmi les {{NBTERMES}} entrées…" autocomplete="off">
-  <button class="qdate" id="qdate" type="button" hidden>📅 Voir les dates →</button>
-  <p class="count" id="count"></p>
+  <label for="q" hidden>Chercher un mot ou une date</label>
+  <input id="q" type="search" placeholder="Un mot ou une date (1956, mai 1968, années 60…)" autocomplete="off">
+  <p class="qsum" id="qsum"></p>
+  <div class="vtabs" role="tablist" aria-label="Partie de l'encyclopédie">
+    <button type="button" role="tab" id="tab-t" data-v="t" aria-controls="pt" aria-selected="true"><span>📖 Termes</span><em id="tc">{{NBTERMES}}</em></button>
+    <button type="button" role="tab" id="tab-d" data-v="d" aria-controls="pd" aria-selected="false"><span>📅 Dates</span><em id="dc">…</em></button>
+  </div>
 </div></div>
 
 <main class="wrap" id="lxm">
-  <div class="lxtabs" role="tablist" aria-label="Partie du lexique"><button type="button" role="tab" data-v="t" aria-selected="true">📖 Termes<small>{{NBTERMES}}</small></button><button type="button" role="tab" class="sec" data-v="d" aria-selected="false">📅 Dates<small id="dn"></small></button></div>
-  <div class="lxg">
-    <div>
-      <div class="tools">
+  <div class="lxg" id="lxg">
+    <section class="pane" id="pt" aria-label="Termes">
+      <div class="ph">
+        <h2>📖 Termes <small id="tn"></small></h2>
         <div class="chips" id="cats"></div>
         <div class="letters" id="letters"></div>
       </div>
-      <p class="count count-m" id="count-m"></p>
-      <div id="list"></div>
-    </div>
-    <aside class="dcol" id="dcol" aria-label="Toutes les dates">
-      <h2>📅 Dates <small id="dn2"></small></h2>
-      <p class="dsub" id="dsub">Toutes les dates des frises et des fiches, dans l'ordre. Tape une année, « mai 1968 », « années 60 » ou un mot.</p>
-      <div class="decs" id="decs"></div>
-      <div id="dlist"><p class="dsub">Chargement…</p></div>
-    </aside>
+      <div class="pb" id="list"></div>
+    </section>
+    <section class="pane" id="pd" aria-label="Dates">
+      <div class="ph">
+        <h2>📅 Dates <small id="dn"></small></h2>
+        <p class="hint" id="dsub">Toutes les dates des frises et des fiches, dans l'ordre. Tape une année, « mai 1968 », « années 60 » ou un mot.</p>
+        <div class="chips" id="dcats"></div>
+        <div class="decs" id="decs"></div>
+      </div>
+      <div class="pb" id="dlist"><p class="empty">Chargement…</p></div>
+    </section>
   </div>
 </main>
 
@@ -133,23 +158,40 @@ html[data-theme=dark] .dli b{color:#F0857A}html[data-theme=dark] .dli.per b{colo
   const letterOf = (t) => { const c = norm(t.replace(/^[«"“\s~]+/, ''))[0] || '#'; return /[a-z]/.test(c) ? c.toUpperCase() : '#'; };
   const items = DATA.items.map((e) => ({ ...e, k: norm(e.t + ' ' + (e.d || '') + ' ' + (e.v || '')), L: letterOf(e.t) }));
   const q = document.getElementById('q');
-  const setCount = (t) => { document.getElementById('count').textContent = t; document.getElementById('count-m').textContent = t; };
-  // la barre de recherche reste sous l'en-tête pendant le défilement : hauteurs mesurées pour les ancres des lettres
-  const bar = document.getElementById('qbar'), hdr = document.querySelector('header.top');
-  const sizes = () => { const r = document.documentElement.style; if (hdr) r.setProperty('--top-h', hdr.offsetHeight + 'px'); r.setProperty('--qbar-h', bar.offsetHeight + 'px'); };
+  const $ = (id) => document.getElementById(id);
+  const lxm = $('lxm'), lxg = $('lxg'), list = $('list'), dlist = $('dlist'), dsub = $('dsub'), decs = $('decs');
+  const wide = matchMedia('(min-width:1000px)');
+  const plural = (n, w) => n + ' ' + w + (n > 1 ? 's' : '');
+
+  // la barre de recherche reste sous l'en-tête (téléphone) ; sur ordinateur, les volets remplissent l'écran
+  const bar = $('qbar'), hdr = document.querySelector('header.top');
+  const sizes = () => {
+    const r = document.documentElement.style;
+    if (hdr) r.setProperty('--top-h', hdr.offsetHeight + 'px');
+    r.setProperty('--qbar-h', bar.offsetHeight + 'px');
+    if (wide.matches) { const top = lxg.getBoundingClientRect().top + scrollY; lxg.style.setProperty('--lx-h', Math.max(440, innerHeight - top - 16) + 'px'); }
+  };
   sizes(); addEventListener('resize', sizes); if (window.ResizeObserver && hdr) new ResizeObserver(sizes).observe(hdr);
-  const stuck = () => bar.classList.toggle('stuck', bar.getBoundingClientRect().top <= (hdr ? hdr.getBoundingClientRect().bottom : 0) + 1 && scrollY > 4);
+  addEventListener('load', sizes);
+  const stuck = () => bar.classList.toggle('stuck', !wide.matches && bar.getBoundingClientRect().top <= (hdr ? hdr.getBoundingClientRect().bottom : 0) + 1 && scrollY > 4);
   addEventListener('scroll', stuck, { passive: true }); stuck();
-  // on tape plus bas dans la liste : on remonte au début des résultats (la barre reste en place)
-  const toResults = () => { const top = document.querySelector('main.wrap').getBoundingClientRect().top, lim = bar.getBoundingClientRect().bottom; if (top < lim - 2) scrollTo({ top: scrollY + top - lim - 4, behavior: 'instant' }); };
-  const list = document.getElementById('list');
-  let cat = 'tout';
+  // on tape : chaque volet revient au début de ses résultats
+  const toResults = () => {
+    if (wide.matches) { list.scrollTop = 0; dlist.scrollTop = 0; return; }
+    const top = lxm.getBoundingClientRect().top, lim = bar.getBoundingClientRect().bottom;
+    if (top < lim - 2) scrollTo({ top: scrollY + top - lim - 4, behavior: 'instant' });
+  };
 
   let params = null;
   try { params = new URLSearchParams(location.search); } catch (e) {}
   if (params && params.get('q')) q.value = params.get('q');
 
-  const catsEl = document.getElementById('cats');
+  // une date tapée (1956, mai 1968, années 60, XIXe siècle…)
+  const isDate = (v) => /(^|\D)(1[5-9]\d\d|20[0-4]\d)(\D|$)|\bann[ée]es?\s*\d0\b|\b(xvi|xvii|xviii|xix|xx|xxi|1[6-9]|2[01])\s?(e|ème|eme)\s*(siècle|s\.?)\b/i.test(v);
+
+  // ================= volet 1 : les termes =================
+  let cat = 'tout';
+  const catsEl = $('cats');
   const counts = { tout: items.length };
   items.forEach((e) => { counts[e.c] = (counts[e.c] || 0) + 1; });
   counts.ess = items.filter((e) => e.s).length;
@@ -159,7 +201,7 @@ html[data-theme=dark] .dli b{color:#F0857A}html[data-theme=dark] .dli.per b{colo
     const b = ev.target.closest('.chip'); if (!b) return;
     cat = b.dataset.c;
     catsEl.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', x === b));
-    render();
+    render(); list.scrollTop = 0;
   });
 
   const card = (e) => `<div class="it${e.s ? ' star' : ''}"><div class="t">${e.s ? '<span class="st" title="Fait partie de l\'essentiel du chapitre">◎</span>' : ''}${esc(e.t)}<span class="tag c-${e.c}">${esc(DATA.cats[e.c].label)}</span></div>` +
@@ -177,24 +219,31 @@ html[data-theme=dark] .dli b{color:#F0857A}html[data-theme=dark] .dli.per b{colo
     return 3;
   }
 
+  let nT = items.length, nD = 0;
   function render() {
-    const phrase = norm(q.value.trim()).replace(/\s+/g, ' ');
+    const raw = q.value.trim(), phrase = norm(raw).replace(/\s+/g, ' ');
     const words = phrase.split(' ').filter(Boolean);
     const shown = items.filter((e) => (cat === 'tout' || e.c === cat || (cat === 'ess' && e.s)) && words.every((w) => e.k.includes(w)));
-    setCount(shown.length + (shown.length > 1 ? ' entrées' : ' entrée'));
+    nT = shown.length;
+    $('tn').textContent = plural(nT, 'entrée');
     if (!shown.length) {
-      document.getElementById('letters').innerHTML = '';
+      $('letters').innerHTML = '';
+      // une date : elle est dans l'autre volet
+      if (isDate(raw)) {
+        list.innerHTML = `<p class="empty">Aucun terme ne contient « ${esc(raw)} ».<br>Les dates sont dans le volet <b>Dates</b>${wide.matches ? ', à droite' : ''}.<br><button type="button" class="go-d" data-go="d">📅 Voir les dates →</button></p>`;
+        return;
+      }
       // faute de frappe ? on propose les termes les plus proches ; vraiment rien → Google
       const pool = items.filter((e) => cat === 'tout' || e.c === cat || (cat === 'ess' && e.s));
-      const fz = window.HGG_FUZZY && phrase.length >= 2 ? HGG_FUZZY.find(q.value, pool, 12) : [];
-      const gg = window.HGG_FUZZY ? `<a class="ggl" href="${HGG_FUZZY.google(q.value.trim())}" target="_blank" rel="noopener">Chercher « ${esc(q.value.trim())} » sur Google ↗</a>` : '';
-      setCount(fz.length ? 'Aucune entrée exacte' : '0 entrée');
+      const fz = window.HGG_FUZZY && phrase.length >= 2 ? HGG_FUZZY.find(raw, pool, 12) : [];
+      const gg = window.HGG_FUZZY ? `<a class="ggl" href="${HGG_FUZZY.google(raw)}" target="_blank" rel="noopener">Chercher « ${esc(raw)} » sur Google ↗</a>` : '';
+      $('tn').textContent = fz.length ? 'aucune entrée exacte' : '0 entrée';
       list.innerHTML = fz.length ? `<h2 class="letter">Tu voulais dire…</h2><div class="items">${fz.map(card).join('')}</div><p class="empty">${gg}</p>`
         : `<p class="empty">Rien dans le lexique. ${gg}<br><small>Appuie sur Entrée pour lancer la recherche Google.</small></p>`;
       return;
     }
     if (words.length) {
-      document.getElementById('letters').innerHTML = '';
+      $('letters').innerHTML = '';
       shown.forEach((e) => { e.sc = score(e, phrase, words); });
       shown.sort((a, b) => a.sc - b.sc || norm(a.t).localeCompare(norm(b.t), 'fr'));
       const best = shown.filter((e) => e.sc < 3), other = shown.filter((e) => e.sc === 3);
@@ -206,13 +255,13 @@ html[data-theme=dark] .dli b{color:#F0857A}html[data-theme=dark] .dli.per b{colo
     const groups = {};
     shown.forEach((e) => { (groups[e.L] = groups[e.L] || []).push(e); });
     const Ls = Object.keys(groups).sort((a, b) => (a === '#') - (b === '#') || a.localeCompare(b));
-    document.getElementById('letters').innerHTML = Ls.map((L) => `<a href="#L-${L === '#' ? 'num' : L}">${L}</a>`).join('');
+    $('letters').innerHTML = Ls.map((L) => `<a href="#L-${L === '#' ? 'num' : L}">${L}</a>`).join('');
     list.innerHTML = Ls.map((L) => `<h2 class="letter" id="L-${L === '#' ? 'num' : L}">${L === '#' ? '0–9' : L}</h2><div class="items">` +
       groups[L].map(card).join('') +
       '</div>').join('');
   }
-  // ---------- seconde partie : toutes les dates répertoriées (dates.json), filtrées par la même barre de recherche ----------
-  const lxm = document.getElementById('lxm'), dlist = document.getElementById('dlist'), dsub = document.getElementById('dsub'), decs = document.getElementById('decs');
+
+  // ================= volet 2 : les dates (dates.json : repères des frises + dates écrites dans les articles) =================
   const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
   const MOS = ['janvier', 'fevrier', 'mars', 'avril', 'mai', 'juin', 'juillet', 'aout', 'septembre', 'octobre', 'novembre', 'decembre'];
   const YR = '(1[5-9]\\d\\d|20[0-4]\\d)';
@@ -228,75 +277,142 @@ html[data-theme=dark] .dli b{color:#F0857A}html[data-theme=dark] .dli.per b{colo
     const words = q.replace(m ? m[0] : '', ' ').split(/\s+/).filter((w) => w.length >= 3 && !/^(les|des|une|dans|pour|avec|annee|annees|siecle|entre|date|dates)$/.test(w) && !/^\d+$/.test(w));
     return { lo, hi, mo, day, words };
   }
-  let DATES = null, view = 't';
-  const row = (o, full) => {
-    const inner = `<b>${esc(dl(o))}</b><span>${esc(o.t)}</span><small>${esc(o.s || '')}</small>` + (full && o.x ? `<em>${esc(o.x)}</em>` : '');
-    return o.h ? `<a class="dli${o.y2 ? ' per' : ''}" href="cours/${o.h.split('#').map(encodeURIComponent).join('#')}" title="${esc(o.x || 'Lire l\'article')}">${inner}</a>` : `<div class="dli${o.y2 ? ' per' : ''}">${inner}</div>`;
+  let DATES = null, dcat = 'tout';
+  // la date cherchée, surlignée dans la phrase du cours
+  const hl = (t, Q) => {
+    let h = esc(t);
+    if (Q && Q.lo && Q.lo === Q.hi) h = h.replace(new RegExp('(^|[^\\d])(' + Q.lo + ')(?!\\d)', 'g'), '$1<mark>$2</mark>');
+    return h;
   };
+  const row = (o, full, Q) => {
+    const cls = 'dli' + (o.y2 ? ' per' : '') + (o.k ? ' art' : '');
+    const inner = `<b>${esc(dl(o))}</b><span>${o.k ? hl(o.t, Q) : esc(o.t)}</span><small>${esc(o.s || '')}</small>` + (full && o.x ? `<em>${esc(o.x)}</em>` : '');
+    return o.h ? `<a class="${cls}" href="cours/${o.h.split('#').map(encodeURIComponent).join('#')}" title="${esc(o.x || 'Lire l\'article')}">${inner}</a>` : `<div class="${cls}">${inner}</div>`;
+  };
+  // une même phrase du cours peut porter plusieurs dates (« 1928 → 1930 → 1932 ») : on ne l'affiche qu'une fois
+  const once = (arr) => { const s = new Set(); return arr.filter((o) => { if (!o.k) return true; const key = o.h + '|' + o.t; if (s.has(key)) return false; s.add(key); return true; }); };
+  const inCat = (o) => dcat === 'tout' || (dcat === 'rep' ? !o.k : !!o.k);
+  const dcatsEl = $('dcats');
+  dcatsEl.addEventListener('click', (ev) => {
+    const b = ev.target.closest('.chip'); if (!b) return;
+    dcat = b.dataset.c;
+    dcatsEl.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    renderDates(); dlist.scrollTop = 0;
+  });
   function renderDates() {
-    if (!DATES) return;
+    if (!DATES) return 0;
     const raw = q.value.trim(), Q = parseD(raw);
     const fr = raw ? `<a class="dfr" href="frises.html?d=${encodeURIComponent(raw)}">Voir sur les frises →</a>` : '';
     if (!raw || (!Q.lo && !Q.words.length)) {
       // tout, rangé par décennie
       const by = {};
-      DATES.forEach((o) => { const k = Math.floor(o.y / 10) * 10; (by[k] = by[k] || []).push(o); });
+      DATES.filter(inCat).forEach((o) => { const k = Math.floor(o.y / 10) * 10; (by[k] = by[k] || []).push(o); });
       const ks = Object.keys(by).map(Number).sort((a, b) => a - b);
+      let n = 0;
       decs.innerHTML = ks.map((k) => `<a href="#D-${k}">${k}</a>`).join('');
       dsub.textContent = "Toutes les dates des frises et des fiches, dans l'ordre. Tape une année, « mai 1968 », « années 60 » ou un mot.";
-      dlist.innerHTML = ks.map((k) => `<h3 class="dec" id="D-${k}">Années ${k}</h3>` + by[k].map(row).join('')).join('');
-      return;
+      dlist.innerHTML = ks.map((k) => { const r = once(by[k]); n += r.length; return `<h3 class="dec" id="D-${k}">Années ${k}</h3>` + r.map((o) => row(o)).join(''); }).join('');
+      $('dn').textContent = plural(n, 'date');
+      return n;
     }
     decs.innerHTML = '';
-    const txt = (o) => Q.words.every((w) => o.k.includes(w));
+    const txt = (o) => Q.words.every((w) => o.kk.includes(w));
     let ex = [], dur = [], note = '';
     const pass = () => {
       ex = []; dur = [];
       for (const o of DATES) {
-        if (!txt(o)) continue;
+        if (!inCat(o) || !txt(o)) continue;
         if (!Q.lo) { ex.push(o); continue; }
         const b = o.y2 || o.y;
         if (Q.mo) { if (!o.y2 && o.y === Q.lo && o.m === Q.mo && (!Q.day || o.d === Q.day)) ex.push(o); else if (o.y2 && o.y <= Q.lo && b >= Q.lo) dur.push(o); continue; }
         if (!o.y2 && o.y >= Q.lo && o.y <= Q.hi) ex.push(o);
         else if (o.y2 && o.y <= Q.hi && b >= Q.lo) (o.y >= Q.lo && b <= Q.hi && Q.hi > Q.lo ? ex : dur).push(o);
       }
+      ex = once(ex); dur = once(dur);
     };
     pass();
     if (Q.mo && !ex.length) { note = `Rien de daté en ${Q.day ? Q.day + ' ' : ''}${MOIS[Q.mo - 1]} ${Q.lo} : voici toute l'année. `; Q.mo = Q.day = 0; pass(); }
     const lbl = !Q.lo ? '' : Q.lo === Q.hi ? String(Q.lo) : `${Q.lo} – ${Q.hi}`;
-    dsub.innerHTML = esc(note) + (ex.length ? `${ex.length} date${ex.length > 1 ? 's' : ''}` : 'Aucune date précise') + (lbl ? ' · ' + esc(lbl) : '') + (Q.words.length ? ` · « ${esc(Q.words.join(' '))} »` : '') + '<br>' + fr;
-    dlist.innerHTML = ex.map((o) => row(o, ex.length <= 12)).join('') + (dur.length ? `<h3 class="dec">Périodes en cours${lbl ? ' en ' + esc(lbl) : ''}</h3>` + dur.map(row).join('') : '');
+    dsub.innerHTML = esc(note) + (ex.length ? plural(ex.length, 'date') : 'Aucune date précise') + (lbl ? (Q.lo === Q.hi ? ' en ' : ' entre ') + esc(Q.lo === Q.hi ? lbl : lbl.replace(' – ', ' et ')) : '') + (Q.words.length ? ` · « ${esc(Q.words.join(' '))} »` : '') +
+      (dur.length ? ` + ${plural(dur.length, 'période')} en cours` : '') + (fr ? ' · ' + fr : '');
+    dlist.innerHTML = (ex.length || dur.length ? '' : `<p class="empty">Aucune date ne correspond${dcat !== 'tout' ? ' dans ce filtre' : ''}.</p>`) +
+      ex.map((o) => row(o, ex.length <= 20, Q)).join('') + (dur.length ? `<h3 class="dec">Périodes en cours${lbl ? ' en ' + esc(lbl) : ''}</h3>` + dur.map((o) => row(o, false, Q)).join('') : '');
+    $('dn').textContent = plural(ex.length + dur.length, 'résultat');
     return ex.length + dur.length;
   }
-  const setView = (v) => {
+
+  // ================= les deux ensemble =================
+  // téléphone : quel onglet est ouvert ; une date tapée ouvre l'onglet Dates (si rien n'a été choisi à la main entre-temps)
+  let view = 't', auto = false;
+  const setView = (v, byHand) => {
     view = v; lxm.classList.toggle('v-d', v === 'd');
-    document.querySelectorAll('.lxtabs [data-v]').forEach((b) => b.setAttribute('aria-selected', b.dataset.v === v));
-    dateBtn();
+    document.querySelectorAll('.vtabs [data-v]').forEach((b) => b.setAttribute('aria-selected', b.dataset.v === v));
+    if (byHand) auto = false;
   };
-  document.querySelector('.lxtabs').addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (b) { setView(b.dataset.v); toResults(); } });
+  document.querySelector('.vtabs').addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (b) { setView(b.dataset.v, true); toResults(); } });
+  list.addEventListener('click', (e) => { if (e.target.closest('[data-go="d"]')) { setView('d', true); toResults(); } });
+  const counters = () => {
+    $('tc').textContent = nT; $('dc').textContent = DATES ? nD : '…';
+    const raw = q.value.trim();
+    $('qsum').innerHTML = raw ? `<b>${nT}</b> terme${nT > 1 ? 's' : ''} · <b>${DATES ? nD : '…'}</b> date${nD > 1 ? 's' : ''}` : '';
+    // l'autre onglet a des résultats alors que celui-ci est vide : on le signale
+    $('tab-d').classList.toggle('ping', !!raw && view === 't' && nD > 0 && (nT === 0 || isDate(raw)));
+    $('tab-t').classList.toggle('ping', !!raw && view === 'd' && nT > 0 && nD === 0);
+  };
+  let wasDate = isDate(q.value);
+  const update = (typed) => {
+    render(); nD = renderDates();
+    if (typed && !wide.matches) {
+      const d = isDate(q.value);
+      if (d && !wasDate && view === 't') { setView('d'); auto = true; }
+      else if (!d && wasDate && auto && view === 'd') { setView('t'); auto = false; }
+      wasDate = d;
+    }
+    counters();
+  };
   fetch('dates.json').then((r) => r.json()).then((D) => {
-    DATES = D.map((o) => ({ ...o, k: norm(o.t + ' ' + (o.x || '') + ' ' + (o.s || '')) }));
-    document.getElementById('dn').textContent = DATES.length; document.getElementById('dn2').textContent = DATES.length + ' dates';
-    renderDates(); dateBtn();
-  }).catch(() => { dlist.innerHTML = '<p class="dsub">Dates indisponibles hors connexion.</p>'; });
-  // une date tapée (1956, mai 1968, années 60, XIXe siècle…) dans les termes, sur téléphone → bouton vers la partie Dates
-  const qd = document.getElementById('qdate');
-  const isDate = (v) => /(^|\D)(1[5-9]\d\d|20[0-4]\d)(\D|$)|\bann[ée]es?\s*\d0\b|\b(xvi|xvii|xviii|xix|xx|xxi|1[6-9]|2[01])\s?(e|ème|eme)\s*(siècle|s\.?)\b/i.test(v);
-  const wide = matchMedia('(min-width:1000px)');
-  function dateBtn() { qd.hidden = wide.matches || view === 'd' || !isDate(q.value.trim()); }
-  qd.addEventListener('click', () => { setView('d'); toResults(); });
-  wide.addEventListener && wide.addEventListener('change', dateBtn);
-  if (location.hash === '#dates' || (params && params.get('v') === 'dates')) setView('d');
-  q.addEventListener('input', () => { render(); renderDates(); toResults(); dateBtn(); });
-  // Entrée sans aucun résultat (même approché) → recherche Google
+    DATES = D.map((o) => ({ ...o, kk: norm(o.t + ' ' + (o.x || '') + ' ' + (o.s || '')) }));
+    const nRep = DATES.filter((o) => !o.k).length;
+    dcatsEl.innerHTML = [['tout', 'Toutes', DATES.length], ['rep', '★ Repères des frises', nRep], ['art', 'Dans les articles', DATES.length - nRep]]
+      .map(([k, l, n]) => `<button class="chip" type="button" data-c="${k}" aria-pressed="${k === dcat}">${l}<small>${n}</small></button>`).join('');
+    nD = renderDates(); counters(); restore();
+  }).catch(() => { dlist.innerHTML = '<p class="empty">Dates indisponibles hors connexion.</p>'; });
+
+  if (location.hash === '#dates' || (params && params.get('v') === 'dates')) setView('d', true);
+  else if (!wide.matches && isDate(q.value) && q.value.trim()) { setView('d'); auto = true; }
+  q.addEventListener('input', () => { update(true); toResults(); });
+  wide.addEventListener && wide.addEventListener('change', () => { sizes(); stuck(); update(false); });
+  // Entrée sans aucun résultat (ni terme, ni date, même approché) → recherche Google
   q.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter' || !window.HGG_FUZZY) return;
     const v = q.value.trim(); if (v.length < 2) return;
     const words = norm(v).split(/\s+/).filter(Boolean);
-    if (items.some((x) => words.every((w) => x.k.includes(w))) || HGG_FUZZY.find(v, items, 1).length) return;
+    if (nD || items.some((x) => words.every((w) => x.k.includes(w))) || HGG_FUZZY.find(v, items, 1).length) return;
     e.preventDefault(); window.open(HGG_FUZZY.google(v), '_blank', 'noopener');
   });
-  render();
+
+  // retour depuis une fiche : on retrouve la recherche, l'onglet et la position dans chaque volet
+  const KEY = 'hgg-encyclo';
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="cours/"]'); if (!a) return;
+    try { sessionStorage.setItem(KEY, JSON.stringify({ q: q.value, v: view, c: cat, dc: dcat, st: list.scrollTop, sd: dlist.scrollTop, at: Date.now() })); } catch (err) {}
+  }, true);
+  let saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) {}
+  const back = saved && Date.now() - saved.at < 36e5 && /\/cours\//.test(document.referrer) && !(params && params.get('q'));
+  if (back) {
+    q.value = saved.q || '';
+    if (saved.c && saved.c !== cat && catsEl.querySelector(`[data-c="${saved.c}"]`)) { cat = saved.c; catsEl.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', x.dataset.c === cat)); }
+    dcat = saved.dc || 'tout';
+    setView(saved.v === 'd' ? 'd' : 't', true);
+    wasDate = isDate(q.value);
+  }
+  function restore() {
+    if (!back) return;
+    try { sessionStorage.removeItem(KEY); } catch (e) {}
+    if (wide.matches) requestAnimationFrame(() => { list.scrollTop = saved.st || 0; dlist.scrollTop = saved.sd || 0; });
+  }
+  render(); counters();
 }
 </script>
 </body>

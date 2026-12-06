@@ -40,9 +40,16 @@ Garde le même modèle de fiche que la Guerre froide :
 
 Si tu fais tes fiches avec Claude, demande-lui simplement de « garder exactement la même structure que la fiche Guerre froide ».
 
-**Barre de recherche fixe** : sur la page Lexique, le champ de recherche reste collé sous la barre du haut quand tu fais défiler la liste, pour lancer une autre recherche sans remonter.
+## L'encyclopédie (lexique + dates)
 
-**Seconde partie : 📅 Dates.** Le lexique contient aussi **toutes les dates répertoriées** (les 21 frises thématiques et les frises du cours, sans doublon, dans l'ordre chronologique, rangées par décennie). Sur ordinateur, elles sont dans une colonne plus discrète à droite, visible dès l'arrivée ; sur téléphone, dans l'onglet **📅 Dates** à côté de **📖 Termes**. La même barre de recherche filtre les deux : une année (`1956`), une période (`1947-1950`), un mois (`mai 1968`), une décennie (`années 60`), un siècle (`XIXe`) ou un mot (`Suez`). Touche une date pour lire son article dans la fiche ; « Voir sur les frises → » ouvre la même recherche sur la page Frises. Sur téléphone, taper une date dans les termes fait apparaître le bouton **📅 Voir les dates →**. Les dates viennent de `frises-themes.json` et des fiches (fichier `dates.json` créé à la publication) : compléter une frise complète donc aussi le lexique.
+La page **Encyclopédie** (ancien « Lexique général », icône livre en haut) réunit **tous les termes** et **toutes les dates** des fiches, avec **une seule barre de recherche** pour les deux.
+
+- **Sur ordinateur** : la page prend **toute la largeur de l'écran**, coupée en **deux volets** côte à côte : **📖 Termes** à gauche, **📅 Dates** à droite. Chaque volet défile pour lui-même et garde son en-tête (filtres, lettres ou décennies). À côté de la barre, le total : « 11 termes · 30 dates ».
+- **Sur téléphone** : la même barre, et juste dessous deux onglets **📖 Termes** et **📅 Dates** avec le nombre de résultats de chacun ; ils restent collés sous la barre du haut quand tu fais défiler. Taper une date (`1956`, `mai 1968`, `années 60`) ouvre tout seul l'onglet Dates ; revenir à un mot ramène aux Termes. Quand l'autre onglet a des résultats et pas celui-ci, son compteur passe en rouge.
+- **Ce qu'on peut taper** : un mot (`Suez`), une année (`1956`), une période (`1947-1950`), un mois (`mai 1968`), une décennie (`années 60`), un siècle (`XIXe`), ou une date et un mot (`1919 Versailles`).
+- **Les dates** (872) : les **repères des frises** (frises thématiques et frises du cours, avec leur explication) et **toutes les dates écrites dans les articles des fiches** (chaque date en rouge du cours, avec sa phrase, le chapitre et l'article). Filtres : **Toutes · ★ Repères des frises · Dans les articles**. L'année cherchée est surlignée dans la phrase. Touche une date pour lire son article ; « Voir sur les frises → » ouvre la même recherche sur la page Frises.
+- **Retour** : après avoir lu un article, « ← Revenir à l'encyclopédie » rouvre la même recherche, le même onglet et la même position dans chaque volet.
+- Les dates sont recalculées à chaque publication (fichier `dates.json`) à partir de `frises-themes.json` et des fiches : dater une phrase dans une fiche (en rouge) l'ajoute à l'encyclopédie.
 
 ## Changer un titre, le nombre de sous-chapitres d'un thème…
 
@@ -64,7 +71,7 @@ Pour corriger ou compléter l'une de ces fiches (par exemple avec tes notes manu
 ## Menu
 
 - **☰ en haut à gauche** : ouvre le menu du site. En haut, **⚙ Réglages** (jour / nuit / auto). Dans une fiche, il affiche ensuite le **plan de la fiche** (parties et sous-parties, lexique, index), puis les pages du site en détail (accueil, lexique, outils de révision et chacun de leurs outils). Les fiches se trouvent sur l'accueil.
-- À côté du ☰, trois raccourcis, identiques sur toutes les pages : accueil, lexique général, outils de révision. Sur toutes les pages sauf l'accueil, une **flèche ← ronde et un peu transparente**, sous la barre en haut à gauche, remonte d'un cran dans le fil d'Ariane : depuis un outil (L'essentiel, flashcards, exercices, cartes mentales) elle ramène aux Outils de révision ; depuis les autres pages, à l'accueil. Dans un sous-niveau (un chapitre de L'essentiel, un paquet de flashcards), elle remonte d'abord à la liste.
+- À côté du ☰, trois raccourcis, identiques sur toutes les pages : accueil, encyclopédie (lexique et dates), outils de révision. Sur toutes les pages sauf l'accueil, une **flèche ← ronde et un peu transparente**, sous la barre en haut à gauche, remonte d'un cran dans le fil d'Ariane : depuis un outil (L'essentiel, flashcards, exercices, cartes mentales) elle ramène aux Outils de révision ; depuis les autres pages, à l'accueil. Dans un sous-niveau (un chapitre de L'essentiel, un paquet de flashcards), elle remonte d'abord à la liste.
 - **Lire un article puis revenir** : quand tu ouvres une fiche depuis une autre page (L'essentiel, lexique, flashcards…), un bouton noir **« ← Revenir à … »** apparaît en bas à gauche de la fiche. Un clic te ramène exactement où tu étais (même chapitre, même élément à l'écran). La flèche ronde fait la même chose.
 - Après le titre, le **fil d'Ariane** indique où tu es (ex. « Outils de révision › Flashcards »). La roue crantée (jour / nuit) est en haut à droite.
 
@@ -653,7 +660,7 @@ On peut importer plusieurs fichiers .ics (Pronote, colloscope, Apple…) ; chacu
 ## Barre de recherche intelligente
 - `HGG_FUZZY` (dans `assets/recherche.js`) : recherche tolérante aux fautes de frappe (distance d'édition : 1 faute tolérée pour 4-5 lettres, 2 au-delà, inversions de lettres, mot en cours de frappe).
 - **Accueil** : suggestions pendant la frappe (termes du lexique → lien direct vers le passage du cours), « Tu voulais dire… » si seulement des termes approchés, dernière ligne « Chercher sur Google ». Flèches ↑↓ + Entrée pour choisir. Entrée sans aucun résultat → Google s'ouvre directement dans un nouvel onglet.
-- **Lexique** : aucune entrée exacte → « Tu voulais dire… » avec les termes proches ; vraiment rien → lien Google, et Entrée lance Google.
+- **Encyclopédie** : aucune entrée exacte → « Tu voulais dire… » avec les termes proches ; vraiment rien → lien Google, et Entrée lance Google.
 - Les termes sont injectés à la compilation (`{{TERMES}}` dans accueil.html).
 - **Haut de page plein écran (ordinateur)** : le bloc du haut fait au moins la hauteur de l'écran ; le Module 1 n'apparaît qu'en descendant (flèche « Le programme » collée en bas).
 
