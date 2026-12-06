@@ -66,6 +66,8 @@ On la retrouve sur la page **★ L'essentiel** (on choisit d'abord son chapitre,
 ## Les fiches générées (dossier `sources`)
 
 Les fiches n°1, 2, 3, 4 et 6 du thème 1 sont produites à partir d'un fichier texte simple, rangé dans le dossier **`sources`**. Le programme `outils/fiche.mjs` le transforme en fiche HTML dans la même présentation que la fiche Guerre froide : lexique et index sont créés automatiquement.
+
+**Boîte à outils (fiche 1, partie VII).** La fiche Géopolitique se termine par 43 définitions générales et grilles d'analyse, à réutiliser dans tous les chapitres : l'État, la nation et la souveraineté (État-nation, autodétermination, *uti possidetis*, responsabilité de protéger), les identités (nationalisme, irrédentisme, minorité, diaspora), la hiérarchie des puissances (superpuissance, puissance moyenne et émergente, hégémonie, empire, polarité, ordre international, équilibre des puissances, révisionnisme, piège de Thucydide), la sécurité (sécurité collective, alliance, dissuasion, dilemme de sécurité, neutralité, guerre asymétrique, terrorisme), les espaces (État tampon, État pivot, État failli, zone grise, interface, détroits, espaces maritimes, ressources) et la méthode (enjeu, rapport de force, temporalités, mondialisation, régionalisation, sanctions, puissance normative). Chaque article a son complément derrière le chevron ⌄ et apparaît dans l'encyclopédie, les quiz et les flashcards du chapitre 1.
 Pour corriger ou compléter l'une de ces fiches (par exemple avec tes notes manuscrites), le plus simple est de demander à Claude : « ajoute à la fiche 1939 telle notion dans telle partie ».
 
 ## Menu

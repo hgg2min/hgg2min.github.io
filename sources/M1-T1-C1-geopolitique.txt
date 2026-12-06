@@ -289,6 +289,232 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 - puissance : la Russie veut retrouver son rang face à l'élargissement de l'{t:OTAN}
 - géoéconomie : sanctions contre arme du gaz ({p:Luttwak})
 
+# VII. Boîte à outils : définitions et grilles d'analyse
+
+## A. L'État, la nation, la souveraineté | Les briques de base de toute copie : qui est souverain, sur quoi, au nom de qui ?
+
+@État || ({p:Max Weber}, {d:1919})
+- autorité qui détient sur un territoire « le monopole de la violence physique légitime »
+- en droit international, quatre critères : population permanente, territoire déterminé, gouvernement, capacité d'entrer en relation avec les autres États (convention de {l:Montevideo}, {d:1933})
+- acteur central des relations internationales, mais concurrencé par les organisations internationales, les firmes et les groupes armés
+
+@Nation || ({p:Ernest Renan}, {d:1882})
+- communauté humaine qui a conscience de former un peuple et veut un destin commun
+- conception élective, à la française : « un plébiscite de tous les jours » (*Qu'est-ce qu'une nation ?*, {d:1882})
+- conception ethnoculturelle, à l'allemande : la langue, la culture, l'ascendance ({p:Herder}, {p:Fichte}, *Discours à la nation allemande*, {d:1807-1808})
+- « communauté politique imaginée » ({p:Benedict Anderson}, *L'Imaginaire national*, {d:1983})
+
+@État-nation
+- État dont les frontières coïncident avec celles d'une nation : modèle né de la Révolution française, diffusé en Europe au XIX^{e} siècle puis dans le monde par la décolonisation
+- rarement parfait : États plurinationaux ({l:Belgique}, {l:Inde}, {l:Royaume-Uni}), nations sans État ({p:Kurdes}, {p:Palestiniens}), peuples partagés entre plusieurs États
+
+@Souveraineté || ({p:Jean Bodin}, {d:1576})
+- « puissance absolue et perpétuelle d'une République » (*Les Six Livres de la République*)
+- interne : autorité suprême sur son territoire ; externe : indépendance, aucun supérieur au-dessus de l'État
+- principe de l'{t:ONU} : égalité souveraine des États et non-ingérence dans leurs affaires intérieures (article 2 de la Charte, {d:1945})
+- souveraineté partagée (Union européenne) ou limitée (doctrine Brejnev, chapitre 5)
+
+@Intégrité territoriale et autodétermination
+- deux principes de la Charte de l'{t:ONU} qui peuvent se contredire : l'inviolabilité des frontières et le droit des peuples à disposer d'eux-mêmes
+- autodétermination reconnue aux peuples colonisés (résolution 1514, {d:1960}), refusée en principe aux sécessions : {l:Biafra} ({d:1967-1970}), {l:Catalogne} ({d:2017})
+- cas disputés : {l:Kosovo} (indépendance proclamée en {d:2008}, rejetée par la Serbie et la Russie), {l:Crimée} (référendum de {d:2014})
+
+@Uti possidetis juris
+- « comme vous possédiez, vous posséderez » : les anciennes limites administratives coloniales deviennent des frontières internationales
+- appliqué en Amérique latine au XIX^{e} siècle, puis par l'{p:OUA} (résolution du {l:Caire}, {d:1964})
+- évite une guerre générale des frontières, mais fige des tracés arbitraires (Afrique, ex-Yougoslavie)
+
+@Ingérence et responsabilité de protéger || (R2P, {d:2005})
+- « devoir d'ingérence » humanitaire défendu par {p:Bernard Kouchner} et le juriste {p:Mario Bettati} (années {d:1980})
+- responsabilité de protéger, adoptée au Sommet mondial de l'{t:ONU} ({d:2005}) : si un État ne protège pas sa population (génocide, crimes contre l'humanité), la communauté internationale doit le faire
+- invoquée en {l:Libye} ({d:2011}) : la Russie et la Chine y voient depuis un prétexte pour renverser des régimes
+
+## B. Peuples, identités et territoires | Les ressorts identitaires des rivalités.
+
+@Nationalisme
+- doctrine et sentiment qui placent la nation au-dessus de tout et réclament pour elle un État, l'unité ou la puissance
+- nationalisme d'émancipation (peuples dominés, décolonisation) ≠ nationalisme d'expansion (conquête, revanche)
+- « Le nationalisme, c'est la guerre » ({p:François Mitterrand}, {d:1995})
+
+@Irrédentisme
+- revendication d'un territoire peuplé par « les siens » mais placé sous une souveraineté étrangère
+- vient de l'*Italia irredenta* (« Italie non libérée ») : Trentin et Trieste, autrichiens jusqu'en {d:1918}
+- {p:Hitler} et les {l:Sudètes} ({d:1938}) ; la Russie et le « monde russe » en {l:Ukraine}
+
+@Minorité
+- groupe moins nombreux que le reste de la population, qui a une identité propre (langue, religion, origine) au sein d'un État
+- protégée par les traités des minorités après {d:1919}, sous le contrôle de la {t:SDN}
+- enjeu double : des droits à garantir, mais aussi un prétexte d'intervention pour un État voisin (Sudètes, russophones d'Ukraine)
+
+@Diaspora
+- population dispersée hors de son territoire d'origine, qui garde des liens avec lui et entre ses membres
+- diasporas juive, arménienne, chinoise, libanaise, indienne
+- acteur géopolitique : envois d'argent, lobbying, relais d'influence ou d'opposition au pouvoir du pays d'origine
+
+## C. Puissance et hiérarchie des États | Classer les puissances et décrire l'ordre du monde.
+
+@Superpuissance || ({p:William T. R. Fox}, {d:1944})
+- puissance capable d'agir partout et dans tous les domaines, d'abord militaire et nucléaire : les {p:États-Unis} et l'{p:URSS} pendant la Guerre froide
+- au-dessus, l'hyperpuissance ({p:Hubert Védrine}) ; en dessous, les grandes puissances, qui pèsent surtout dans certaines régions
+
+@Grande puissance et puissance moyenne
+- grande puissance : capable de peser sur l'ordre mondial (membres permanents du Conseil de sécurité ; « concert européen » après {d:1815})
+- puissance moyenne : influente dans sa région et par la diplomatie multilatérale ({p:Canada}, {p:Australie}, {p:Turquie}, {p:Brésil})
+- puissance régionale : domine son voisinage ({p:Inde} en Asie du Sud, {p:Iran} au Moyen-Orient, {p:Nigeria} en Afrique de l'Ouest)
+
+@Puissance émergente
+- État dont le poids économique, démographique et diplomatique augmente vite et qui réclame sa place dans la gouvernance mondiale
+- acronyme BRIC inventé par {p:Jim O'Neill} (banque Goldman Sachs, {d:2001}) ; sommets des {t:BRICS} depuis {d:2009}, avec l'Afrique du Sud depuis {d:2011}, élargis à partir de {d:2024}
+- ambivalence : partenaires du système mondial, mais contestataires de l'ordre occidental
+
+@Hégémonie || ({p:Antonio Gramsci}, {p:Charles Kindleberger})
+- domination qui repose autant sur le consentement que sur la contrainte : l'hégémon fixe les règles et les autres les acceptent
+- {p:Gramsci} pense l'hégémonie culturelle d'une classe ; l'idée est transposée aux États : Royaume-Uni au XIX^{e} siècle, États-Unis après {d:1945}
+- stabilité hégémonique : l'économie mondiale tient tant qu'une puissance en assume le coût ; sans elle, la crise s'aggrave : c'est l'explication de la crise de {d:1929} par {p:Kindleberger} ({d:1973})
+
+@Empire et impérialisme
+- empire : domination d'un centre sur des peuples et des territoires différents, réunis sous une même autorité
+- impérialisme : politique d'expansion, par la conquête (colonies) ou par l'influence (empire « informel » : capitaux, protectorats, bases)
+- lectures critiques : {p:John A. Hobson} (*Imperialism*, {d:1902}), {p:Lénine} (l'impérialisme, « stade suprême du capitalisme », {d:1916})
+
+@Polarité du système international
+- unipolarité : une seule superpuissance (« moment unipolaire » des États-Unis après {d:1991}, {p:Charles Krauthammer})
+- bipolarité : deux pôles rivaux, comme pendant la Guerre froide ; {p:Kenneth Waltz} la juge plus stable (*Theory of International Politics*, {d:1979})
+- multipolarité : plusieurs puissances comparables (Europe de {d:1815} à {d:1914}, monde actuel) ; certains parlent d'« apolarité » ({p:Richard Haass}, {d:2008})
+
+@Ordre international
+- ensemble des règles, des institutions et de la hiérarchie des puissances qui organise les relations entre États à une époque
+- moments fondateurs : {l:Westphalie} ({d:1648}), {l:Vienne} ({d:1815}), {l:Versailles} ({d:1919}), Bretton Woods et San Francisco ({d:1944-1945})
+- l'« ordre libéral » de {d:1945} est contesté aujourd'hui (Chine, Russie, « Sud global ») : on parle d'un ordre fragmenté
+
+@Équilibre des puissances || (*balance of power*)
+- empêcher qu'une puissance domine toutes les autres, en formant des coalitions contre la plus forte
+- règle de la politique britannique sur le continent ; coalitions contre {p:Louis XIV} puis {p:Napoléon} ; système de {l:Vienne} ({d:1815})
+- logique réaliste : la paix naît de l'équilibre des forces plutôt que du droit
+
+@Statu quo et révisionnisme
+- puissance de statu quo : veut conserver l'ordre qui l'avantage (France et Royaume-Uni après {d:1919})
+- puissance révisionniste : veut le changer, par la négociation ou par la force (Allemagne, Italie, Japon dans les années {d:1930})
+- grille réaliste ({p:Hans Morgenthau}) utile aujourd'hui : la Russie conteste l'ordre européen d'après {d:1991}, la Chine l'ordre dominé par les États-Unis
+
+@Piège de Thucydide || ({p:Graham Allison}, {d:2017})
+- quand une puissance montante menace de supplanter la puissance établie, la guerre devient probable
+- référence à {p:Thucydide} : « la montée en puissance d'Athènes et la peur qu'elle inspirait à Sparte rendirent la guerre inévitable »
+- {p:Allison} compte 12 guerres sur 16 cas en cinq siècles ; grille appliquée au duel Chine–États-Unis
+
+## D. Guerre, paix et sécurité | Les mots de la sécurité internationale.
+
+@Sécurité collective
+- une agression contre un membre est une agression contre tous, qui doivent réagir ensemble
+- {t:SDN} (article 16 du Pacte, {d:1919}), puis {t:ONU} (chapitre VII de la Charte, {d:1945}) : sanctions, puis usage de la force autorisé par le Conseil de sécurité
+- limites : pas d'armée propre, droit de veto des membres permanents ; ≠ alliance, tournée contre un ennemi désigné
+
+@Alliance
+- engagement d'États à se porter assistance face à une menace commune : défensive (OTAN, article 5, {d:1949}) ou offensive
+- deux risques : être entraîné dans la guerre d'un allié (engrenage de {d:1914}) ou être abandonné par lui
+- ≠ partenariat stratégique, plus souple (Chine et Russie, « amitié sans limites », {d:2022})
+
+@Dissuasion
+- empêcher l'adversaire d'agir en le menaçant d'un coût supérieur à ce qu'il pourrait gagner
+- dissuasion nucléaire : « destruction mutuelle assurée » entre les deux Grands (doctrine de {p:Robert McNamara}, années {d:1960})
+- dissuasion « du faible au fort » de la France ({p:Pierre-Marie Gallois}, première bombe en {d:1960}) : menacer de dommages inacceptables suffit
+
+@Dilemme de sécurité || ({p:John Herz}, {d:1950})
+- en s'armant pour se protéger, un État inquiète ses voisins, qui s'arment à leur tour : la sécurité de l'un fait l'insécurité de l'autre
+- moteur des courses aux armements (cuirassés avant {d:1914}, missiles pendant la Guerre froide)
+- issues : mesures de confiance, traités de désarmement, transparence
+
+@Neutralité
+- rester en dehors des guerres, statut reconnu en droit (conventions de {l:La Haye}, {d:1907}) : {p:Suisse} (depuis {d:1815}), {p:Autriche} ({d:1955})
+- la {p:Finlande} ({d:2023}) et la {p:Suède} ({d:2024}) l'abandonnent pour rejoindre l'{t:OTAN}
+- ≠ non-alignement : refus de choisir entre deux blocs, sans renoncer à agir (chapitres 5 et 6)
+
+@Guerre asymétrique
+- conflit entre adversaires de forces très inégales : le plus faible refuse le combat frontal (guérilla, attentats, harcèlement)
+- le fort gagne les batailles mais peut perdre la guerre : Vietnam, Afghanistan (soviétique puis américain)
+- « La guérilla gagne si elle ne perd pas ; l'armée conventionnelle perd si elle ne gagne pas » ({p:Henry Kissinger}, {d:1969})
+
+@Terrorisme
+- violence, souvent dirigée contre des civils, destinée à frapper les esprits pour atteindre un but politique ; pas de définition commune à l'{t:ONU}
+- arme du faible, à toutes les époques : anarchistes (fin du XIX^{e} siècle), luttes de libération, djihadisme ({p:Al-Qaïda}, attentats du {d:11 septembre 2001} ; {p:État islamique})
+- « le terroriste des uns est le combattant de la liberté des autres » : un enjeu de représentations
+
+## E. Espaces stratégiques | Les mots pour lire une carte de géopolitique.
+
+@État tampon et glacis
+- État tampon : petit État placé entre deux puissances rivales, qui évite leur contact direct ({l:Afghanistan} entre les empires russe et britannique au XIX^{e} siècle ; {l:Belgique} neutre en {d:1839})
+- glacis : zone de protection contrôlée par une puissance à ses frontières (les démocraties populaires pour l'{p:URSS} après {d:1945})
+
+@État pivot || ({p:Zbigniew Brzezinski}, {d:1997})
+- État qui compte moins par sa puissance que par sa position : son orientation peut faire basculer une région
+- exemples cités : {l:Ukraine}, {l:Azerbaïdjan}, {l:Turquie}, {l:Iran}, {l:Corée du Sud}
+
+@État failli || (*failed state*)
+- État qui n'assure plus ses fonctions régaliennes : sécurité, justice, contrôle du territoire et des frontières
+- {l:Somalie} (années {d:1990}), {l:Afghanistan}, {l:Libye} après {d:2011}, {l:Haïti}
+- foyer d'instabilité (guerres civiles, trafics, terrorisme, départs de migrants) ; mot critiqué, car il juge les États selon le modèle occidental
+
+@Zone grise
+- espace où l'État a perdu le contrôle au profit de groupes armés, de mafias ou de trafiquants
+- bande sahélo-saharienne, zones tribales du {l:Pakistan}, certaines favelas de {l:Rio de Janeiro}
+- se dit aussi des actions « sous le seuil de la guerre » (cyberattaques, désinformation, soldats sans insigne) : la {p:Russie} en {l:Crimée} ({d:2014})
+
+@Interface
+- zone de contact entre deux ensembles différents (niveau de développement, culture, système politique) : échanges et tensions à la fois
+- frontière {l:États-Unis}–{l:Mexique}, {l:Méditerranée}, détroit de {l:Gibraltar}
+
+@Détroits et points de passage stratégiques || (*chokepoints*)
+- passages maritimes étroits où transite une grande part du commerce mondial : {l:Ormuz}, {l:Malacca}, {l:Bab el-Mandeb}, canaux de {l:Suez} et de {l:Panama}, {l:Gibraltar}, {l:Bosphore}
+- environ un cinquième du pétrole consommé dans le monde passe par {l:Ormuz} ; attaques des Houthis en mer Rouge ({d:2023-2024})
+- statut négocié : convention de {l:Montreux} ({d:1936}) pour les détroits turcs
+
+@Espaces maritimes || (convention de {l:Montego Bay}, {d:1982})
+- mer territoriale (12 milles nautiques, souveraineté), zone économique exclusive ou ZEE (200 milles, droits sur les ressources), haute mer (libre)
+- grâce à ses outre-mer, la {p:France} possède l'une des deux plus grandes ZEE du monde (environ {c:10 millions de km²})
+- disputes : mer de {l:Chine méridionale} (îlots artificiels chinois), Méditerranée orientale (gaz)
+
+@Ressources stratégiques
+- ressources indispensables à l'économie et à la puissance, inégalement réparties : pétrole, gaz, eau, minerais, terres rares
+- sources de dépendance et de rivalités : la {p:Chine} assure environ {c:70 %} de l'extraction des terres rares et l'essentiel de leur raffinage ; partage des eaux du Nil, du Tigre et de l'Euphrate
+- rente : revenu tiré de la vente d'une ressource, qui peut enrichir un État sans le développer (malédiction des ressources, chapitre 6)
+
+## F. La méthode : analyser une situation | Les étapes et les mots du raisonnement dans une copie.
+
+@Enjeu
+- ce que les acteurs peuvent gagner ou perdre dans une rivalité : territoire, ressource, sécurité, prestige, valeurs
+- distinguer les enjeux affichés (discours) et les enjeux réels (intérêts) ; un même lieu porte souvent plusieurs enjeux
+- première question d'une analyse : « qu'est-ce qui est en jeu, et pour qui ? »
+
+@Rapport de force
+- comparaison, à un moment donné, des moyens et de la volonté de chaque acteur
+- ne se résume pas aux armes : économie, alliances, opinion publique, légitimité comptent aussi
+- il évolue : une bonne analyse montre comment il se déplace dans le temps
+
+@Temporalités || ({p:Fernand Braudel}, {d:1949})
+- trois temps emboîtés : temps long (milieu, structures), temps moyen (conjonctures, cycles), temps court (événement)
+- en géopolitique, un conflit actuel mobilise des représentations héritées du temps long (mémoires, frontières anciennes)
+- avec les échelles (raisonnement multiscalaire), c'est le second axe de toute analyse
+
+@Mondialisation
+- mise en relation croissante des territoires par les flux (marchandises, capitaux, personnes, informations), sous l'action des États et des firmes
+- deux grandes vagues : avant {d:1914} (chapitre 2) et depuis les années {d:1980}
+- effets géopolitiques : interdépendances, nouvelles rivalités (technologies, routes maritimes), et aujourd'hui fragmentation (protectionnisme, sanctions, « démondialisation »)
+
+@Régionalisation
+- regroupement d'États voisins pour coopérer ou intégrer leurs économies : {t:Union européenne}, ASEAN ({d:1967}), Mercosur ({d:1991}), Union africaine ({d:2002})
+- degrés d'intégration ({p:Béla Balassa}, {d:1961}) : zone de libre-échange, union douanière, marché commun, union économique et monétaire
+- à la fois relais de la mondialisation et protection contre elle
+
+@Sanctions et embargo
+- mesures de contrainte non militaires : embargo, gel des avoirs, interdictions de voyager, exclusion des circuits financiers (SWIFT)
+- décidées par l'{t:ONU} (chapitre VII) ou par un État seul ; les {p:États-Unis} les imposent au-delà de leurs frontières (extraterritorialité du droit américain, par le dollar)
+- efficacité discutée : réelle contre l'{l:Afrique du Sud} de l'apartheid (années {d:1980}), plus limitée contre l'{l:Iran} ou la {p:Russie} ({d:2022})
+
+@Puissance normative || ({p:Zaki Laïdi}, {d:2005})
+- puissance qui s'exerce en fixant les règles et les normes que les autres adoptent (droit, standards, régulation)
+- l'{t:Union européenne} : « effet Bruxelles » ({p:Anu Bradford}, {d:2020}), avec la protection des données (RGPD, {d:2018}) ou les normes environnementales
+- limite : sans force militaire, la norme ne suffit pas toujours face aux rapports de force (*La Norme sans la force*, {d:2005})
+
 % acteurs | Les géopolitologues et penseurs à citer dans une copie.
 %% Ancêtres et école allemande | Ancêtres
 ! Hérodote | historiens-grecs | historien grec (V^{e} s. av. J.-C.), auteur des *Histoires* (« enquêtes »).
@@ -319,6 +545,17 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 ! Zbigniew Brzezinski | grand-echiquier | conseiller de Carter ; *Le Grand Échiquier* ({d:1997}).
 ! Bertrand Badie | societes-civiles | politiste français, spécialiste des acteurs non étatiques.
 ! Alexander Wendt | constructivisme | politiste, figure du constructivisme.
+%% Les auteurs des définitions | Définitions
+! Max Weber | etat | sociologue allemand ; l'État, « monopole de la violence physique légitime » ({d:1919}).
+! Ernest Renan | nation | historien ; la nation, « plébiscite de tous les jours » ({d:1882}).
+! Jean Bodin | souverainete | juriste ; premier théoricien de la souveraineté ({d:1576}).
+! Antonio Gramsci | hegemonie | penseur marxiste italien ; l'hégémonie culturelle.
+! Charles Kindleberger | hegemonie | économiste américain ; la stabilité hégémonique ({d:1973}).
+! Kenneth Waltz | polarite-du-systeme-international | politiste néoréaliste ; la bipolarité, système le plus stable ({d:1979}).
+! John Herz | dilemme-de-securite | politiste ; le dilemme de sécurité ({d:1950}).
+! Graham Allison | piege-de-thucydide | politiste américain ; le « piège de Thucydide » ({d:2017}).
+! Fernand Braudel | temporalites | historien ; les trois temps de l'histoire ({d:1949}).
+! Zaki Laïdi | puissance-normative | politiste ; la puissance normative de l'Europe ({d:2005}).
 
 % chiffres | Les chiffres et dates à retenir.
 %% Dates | Dates
@@ -327,6 +564,12 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 ! 1904 | heartland | Mackinder présente la théorie du Heartland.
 ! 1976 | renouveau-de-la-geopolitique | Lacoste publie *La géographie, ça sert d'abord à faire la guerre* et fonde *Hérodote*.
 ! 24 février 2022 | invasion-de-l-ukraine | invasion russe de l'Ukraine.
+%% Ordres de grandeur | Chiffres
+! 12 milles | espaces-maritimes | largeur de la mer territoriale (convention de Montego Bay, {d:1982}).
+! 200 milles | espaces-maritimes | largeur maximale d'une zone économique exclusive.
+! 1/5 | detroits-et-points-de-passage-strategiques | part du pétrole consommé dans le monde qui passe par le détroit d'Ormuz.
+! 70 % | ressources-strategiques | part de la Chine dans l'extraction mondiale des terres rares.
+! 12 sur 16 | piege-de-thucydide | rivalités entre puissance montante et puissance établie finies en guerre, selon Allison.
 
 % espaces | Les espaces-clés des théories et des représentations géopolitiques.
 %% Théories | Théories
@@ -338,3 +581,10 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 ! Ukraine | quatre-grilles-de-lecture-de-la-guerre | exemple de raisonnement diachronique et de représentations concurrentes.
 ! Crimée | annexion-de-la-crimee | annexée par la Russie en {d:2014}, cartographiée différemment selon les pays.
 ! Sahara occidental | representations-geopolitiques | territoire disputé entre le Maroc et le Front Polisario.
+%% Points de passage et espaces disputés | Passages
+! Détroit d'Ormuz | detroits-et-points-de-passage-strategiques | sortie du golfe Persique, route du pétrole.
+! Détroit de Malacca | detroits-et-points-de-passage-strategiques | entre Malaisie et Indonésie, route de l'Asie orientale.
+! Bab el-Mandeb | detroits-et-points-de-passage-strategiques | entrée de la mer Rouge, cible des Houthis ({d:2023-2024}).
+! Bosphore et Dardanelles | detroits-et-points-de-passage-strategiques | détroits turcs, régis par la convention de Montreux ({d:1936}).
+! Mer de Chine méridionale | espaces-maritimes | revendiquée presque entière par la Chine, qui y construit des îlots artificiels.
+! Bande sahélo-saharienne | zone-grise | exemple de zone grise, aux mains de groupes armés et de trafiquants.
