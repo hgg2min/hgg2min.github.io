@@ -232,7 +232,7 @@ html.hgg-off [data-net-hide]{display:none!important}
 .hgg-offpill{position:fixed;left:12px;bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:10002;display:none;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;border:1px solid var(--line,#E4E0D8);background:var(--card,#fff);color:var(--ink,#1C1C1A);font:700 12.5px Inter,system-ui,sans-serif;box-shadow:0 6px 18px -8px rgba(0,0,0,.35);cursor:pointer}
 .hgg-offpill i{width:8px;height:8px;border-radius:50%;background:#C2771C}
 html.hgg-off .hgg-offpill{display:inline-flex}
-.hgg-offst{margin:8px 4px 0;font:600 12.5px Inter,system-ui,sans-serif;color:var(--sub,#6B6456)}
+.hgg-offst{white-space:pre-line;margin:8px 4px 0;font:600 12.5px Inter,system-ui,sans-serif;color:var(--sub,#6B6456)}
 .hgg-offst:empty{display:none}
 /* installer sur ce Mac */
 .hgg-instv{position:fixed;inset:0;z-index:10005;display:grid;place-items:center;padding:16px;background:rgba(20,20,18,.45);backdrop-filter:blur(3px)}

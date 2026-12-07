@@ -30,7 +30,7 @@ async function fillCache() {
     for (let it; (it = q.shift());) {
       const [u, h] = it;
       try { const r = await fetch(abs(u), { cache: 'reload' }); if (r.ok) { await c.put(key(abs(u)), r); now[u] = h; } } catch (e) {}
-      done++; if (done % 20 === 0) progress(done, FILES.length);
+      done++; if (done % 5 === 0) progress(done, FILES.length);
     }
   };
   await Promise.all([1, 2, 3, 4, 5, 6].map(worker));

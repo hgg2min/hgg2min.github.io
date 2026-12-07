@@ -541,7 +541,10 @@
     sets.appendChild(inst);
     // état du hors ligne : tout le site est-il déjà téléchargé ?
     var offl = document.createElement('p'); offl.className = 'hgg-offst'; sets.appendChild(offl);
-    function drawOff(st) { offl.textContent = !st ? '' : st.done >= st.total ? '✓ Tout le site est disponible hors ligne' : '⏳ Préparation du hors ligne… ' + Math.round(st.done / st.total * 100) + ' %'; }
+    function drawOff(st) {
+      offl.textContent = (window.HGG_APP.installed() ? '✓ Appli installée sur cet appareil\n' : '') +
+        (!st ? '' : st.done >= st.total ? '✓ Tout le site est disponible hors ligne' : '⏳ Préparation du hors ligne… ' + Math.round(st.done / st.total * 100) + ' % (garde le site ouvert)');
+    }
     window.HGG_APP.offline().then(drawOff); window.addEventListener('hgg-offline', function (e) { drawOff(e.detail); });
     window.addEventListener('hgg-installable', function () { inst.hidden = window.HGG_APP.installed(); });
     inst.addEventListener('click', function (e) { e.stopPropagation(); close(); window.HGG_APP.install(); });
