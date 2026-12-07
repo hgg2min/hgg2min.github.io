@@ -1084,6 +1084,9 @@ fs.writeFileSync(path.join(OUT, 'manifest.webmanifest'), JSON.stringify({
       if (f.endsWith('.pdf')) b = Buffer.from(b.toString('latin1').replace(/\/(CreationDate|ModDate) \([^)]*\)|\/ID \[[^\]]*\]/g, ''), 'latin1');
       return [f, createHash('sha1').update(b).digest('hex').slice(0, 10)];
     });
+  // ordre de téléchargement : les pages d'abord, puis données et styles, les drapeaux et les PDF en dernier
+  const rank = (f) => f === 'index.html' ? 0 : f.endsWith('.html') ? 1 : /\.(json|css|js|webmanifest)$/.test(f) ? 2 : f.startsWith('assets/drapeaux/') ? 4 : f.endsWith('.pdf') ? 5 : 3;
+  files.sort((a, b) => rank(a[0]) - rank(b[0]) || a[0].localeCompare(b[0]));
   files.unshift(['./', files.find((x) => x[0] === 'index.html')[1]]);
   const htmls = files.filter(([f]) => f.endsWith('.html')).map(([f]) => fs.readFileSync(path.join(OUT, f), 'utf8'));
   const fonts = [...new Set(htmls.flatMap((t) => t.match(/https:\/\/fonts\.googleapis\.com\/css2\?[^"']+/g) || []).map((u) => u.replace(/&amp;/g, '&')))];

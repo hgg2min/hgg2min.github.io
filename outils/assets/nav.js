@@ -656,7 +656,7 @@
     offline: function () {
       if (!window.caches) return Promise.resolve(null);
       return caches.open('hgg-files').then(function (c) { return c.match('/__hgg-ready'); }).then(function (m) { return m ? m.json() : null; })
-        .then(function (r) { return r ? { done: r.total, total: r.total } : (SW_OK ? { done: 0, total: 1 } : null); }).catch(function () { return null; });
+        .then(function (r) { return r ? { done: r.total, total: r.total } : null; }).catch(function () { return null; });
     },
     install: function () {
       var p = window.__hggInstall;
@@ -677,9 +677,26 @@
       document.body.appendChild(v);
     },
   };
-  if (SW_OK) navigator.serviceWorker.addEventListener('message', function (e) {
-    if (e.data && e.data.hgg === 'offline') window.dispatchEvent(new CustomEvent('hgg-offline', { detail: e.data }));
-  });
+  // tant que tout le site n'est pas téléchargé, chaque page ouverte relance la suite (toutes les 20 s, le
+  // navigateur arrêtant le service worker au bout d'un moment) ; il reprend là où il en était
+  var fillT = null, offDone = false;
+  if (SW_OK) {
+    navigator.serviceWorker.addEventListener('message', function (e) {
+      if (!e.data || e.data.hgg !== 'offline') return;
+      offDone = e.data.done >= e.data.total;
+      if (offDone && fillT) { clearInterval(fillT); fillT = null; }
+      window.dispatchEvent(new CustomEvent('hgg-offline', { detail: e.data }));
+    });
+    var kick = function () { if (!online() || offDone) return; navigator.serviceWorker.ready.then(function (reg) { if (reg.active) reg.active.postMessage('hgg-fill'); }); };
+    window.addEventListener('load', function () {
+      window.HGG_APP.offline().then(function (st) {
+        if (st) { offDone = true; return; }
+        navigator.serviceWorker.ready.then(function (reg) { if (reg.active) reg.active.postMessage('hgg-state'); });
+        setTimeout(kick, 1500); fillT = setInterval(kick, 20000);
+      });
+    });
+    window.addEventListener('online', function () { setTimeout(kick, 1000); });
+  }
 })();
 
 // ---------- accès réservé aux comptes : écran de connexion tant qu'on n'est pas connecté ----------

@@ -17,27 +17,39 @@ async function progress(done, total) {
   const ws = await self.clients.matchAll({ includeUncontrolled: true });
   ws.forEach((w) => w.postMessage({ hgg: 'offline', done, total, v: V }));
 }
-async function fillCache() {
+// Téléchargement par lots, l'essentiel d'abord (pages, données, polices), drapeaux et PDF ensuite.
+// L'avancement est enregistré au fur et à mesure : si le navigateur arrête le service worker en route,
+// la page le relance (message « hgg-fill ») et il reprend là où il en était.
+let running = null;
+function fillCache(onlyCore) {
+  if (running) return running;
+  running = doFill(onlyCore).finally(() => { running = null; });
+  return running;
+}
+const CORE = (u) => u === './' || /\.(html|json|css|js|webmanifest)$/.test(u) || /^assets\/[^/]+$/.test(u);
+async function doFill(onlyCore) {
   const c = await caches.open(CACHE);
   let old = {};
   try { const m = await c.match(HASHES); if (m) old = await m.json(); } catch (e) {}
-  const todo = FILES.filter(([u, h]) => old[u] !== h);
   const now = { ...old };
-  let done = FILES.length - todo.length;
-  // 6 téléchargements à la fois
-  const q = todo.slice();
+  const list = onlyCore ? FILES.filter(([u]) => CORE(u)) : FILES;
+  const q = list.filter(([u, h]) => old[u] !== h);
+  let done = FILES.filter(([u, h]) => old[u] === h).length, n = 0;
+  const save = () => c.put(HASHES, new Response(JSON.stringify(now)));
   const worker = async () => {
     for (let it; (it = q.shift());) {
       const [u, h] = it;
-      try { const r = await fetch(abs(u), { cache: 'reload' }); if (r.ok) { await c.put(key(abs(u)), r); now[u] = h; } } catch (e) {}
-      done++; if (done % 5 === 0) progress(done, FILES.length);
+      try { const r = await fetch(abs(u), { cache: 'reload' }); if (r.ok) { await c.put(key(abs(u)), r); now[u] = h; done++; } } catch (e) {}
+      if (++n % 8 === 0) { await save(); progress(done, FILES.length); }
     }
   };
   await Promise.all([1, 2, 3, 4, 5, 6].map(worker));
-  // fichiers qui n'existent plus
-  const keep = new Set(FILES.map(([u]) => u));
-  for (const u of Object.keys(now)) if (!keep.has(u)) { delete now[u]; c.delete(key(abs(u))); }
-  await c.put(HASHES, new Response(JSON.stringify(now)));
+  await save();
+  if (!onlyCore) {
+    const keep = new Set(FILES.map(([u]) => u));
+    for (const u of Object.keys(now)) if (!keep.has(u)) { delete now[u]; c.delete(key(abs(u))); }
+    await save();
+  }
   // polices et bibliothèque de connexion : la feuille des polices, puis chaque fichier de police qu'elle cite
   const x = await caches.open(XC);
   for (const css of FONT_CSS) {
@@ -49,19 +61,24 @@ async function fillCache() {
     } catch (e) {}
   }
   for (const u of EXT) { try { if (!(await x.match(u))) { const r = await fetch(u); if (r.ok) await x.put(u, r); } } catch (e) {} }
-  await c.put('/__hgg-ready', new Response(JSON.stringify({ v: V, n: Object.keys(now).length, total: FILES.length, at: Date.now() })));
-  progress(FILES.length, FILES.length);
+  const complete = FILES.every(([u, h]) => now[u] === h);
+  if (complete) await c.put('/__hgg-ready', new Response(JSON.stringify({ v: V, n: FILES.length, total: FILES.length, at: Date.now() })));
+  else await c.delete('/__hgg-ready');
+  progress(complete ? FILES.length : done, FILES.length);
+  return complete;
 }
 
-self.addEventListener('install', (e) => {
-  // l'appli reste utilisable pendant le téléchargement : on ne bloque pas plus de 25 s, la suite continue en fond
-  e.waitUntil(Promise.race([fillCache(), new Promise((r) => setTimeout(r, 25000))]).then(() => self.skipWaiting()));
-});
+// installation : seulement l'essentiel (les pages et leurs données), pour que l'appli s'ouvre vite hors ligne
+self.addEventListener('install', (e) => { e.waitUntil(fillCache(true).catch(() => {}).then(() => self.skipWaiting())); });
+// activation immédiate (aucune attente pour les pages) ; la suite du téléchargement est demandée par la page
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('hgg-') && ![CACHE, XC, 'hgg-meta'].includes(k)).map((k) => caches.delete(k))))
-    .then(() => self.clients.claim()).then(fillCache));
+    .then(() => self.clients.claim()));
 });
-self.addEventListener('message', (e) => { if (e.data === 'hgg-fill') e.waitUntil(fillCache()); });
+self.addEventListener('message', (e) => {
+  if (e.data === 'hgg-fill') e.waitUntil(fillCache(false));
+  else if (e.data === 'hgg-state') e.waitUntil(caches.open(CACHE).then((c) => c.match(HASHES)).then((m) => (m ? m.json() : {})).then((o) => progress(FILES.filter(([u, h]) => o[u] === h).length, FILES.length)));
+});
 
 const EXT_RE = /^https:\/\/(fonts\.(googleapis|gstatic)\.com|www\.gstatic\.com\/firebasejs)\//;
 self.addEventListener('fetch', (e) => {
