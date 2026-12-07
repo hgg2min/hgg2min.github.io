@@ -235,3 +235,24 @@ html:not([style*="--tool"]) .lhead::after{height:1px;background:var(--line);opac
   a{color:inherit}
   .box,.qcard,.card,.plan{break-inside:avoid;box-shadow:none!important}
 }
+/* points : compteur en direct (en haut à droite pendant un exercice), « +n » qui s'envole, promotion et bonus du jour */
+.hgg-chip,.hgg-promo{--pt:light-dark(#9A6B00,#E0B341)}
+.hgg-chip{position:fixed;top:calc(64px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));z-index:60;display:inline-flex;align-items:baseline;gap:5px;height:34px;padding:0 13px 0 11px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--pt) 35%,var(--line));background:var(--card);color:var(--pt);font:800 15px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;line-height:31px;box-shadow:0 6px 18px -10px rgba(0,0,0,.35);opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .25s,transform .25s;overflow:hidden}
+.hgg-chip.on{opacity:1;transform:none;pointer-events:auto}
+html.hgg-exo .hgg-chip{top:max(12px,env(safe-area-inset-top,0px))}
+.hgg-chip small{font:700 11px Inter,system-ui,sans-serif;color:var(--sub);letter-spacing:.02em}
+.hgg-chip-s{font-size:14px}
+.hgg-chip i{position:absolute;left:12px;right:12px;bottom:4px;height:2.5px;border-radius:2px;background:var(--line);overflow:hidden}
+.hgg-chip u{display:block;height:100%;width:0;background:var(--g,var(--pt));border-radius:2px;transition:width .5s}
+html.hgg-focus .hgg-chip{display:none}
+.hgg-ptpop{position:fixed;z-index:10060;transform:translateX(-50%);font:800 16px Inter,system-ui,sans-serif;color:var(--m1);pointer-events:none;text-shadow:0 1px 0 var(--card,#fff);animation:hgg-ptup 1.2s ease-out forwards}
+@keyframes hgg-ptup{0%{opacity:0;transform:translate(-50%,6px) scale(.8)}15%{opacity:1;transform:translate(-50%,0) scale(1.08)}100%{opacity:0;transform:translate(-50%,-34px) scale(1)}}
+.hgg-promo{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:10070;transform:translateX(-50%);display:flex;align-items:center;gap:14px;max-width:calc(100vw - 32px);padding:12px 22px 12px 12px;border-radius:999px;background:var(--card);color:var(--ink);border:2px solid var(--g,#9A6B00);box-shadow:0 18px 40px -12px rgba(0,0,0,.35);animation:hgg-pin .5s cubic-bezier(.2,1.4,.4,1)}
+.hgg-promo span{display:flex;flex-direction:column;min-width:0}.hgg-promo small{white-space:nowrap;font:800 11px Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--g,#9A6B00)}.hgg-promo b{font:700 18px "Source Serif 4",Georgia,serif}
+.hgg-promo .hgg-sun{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:color-mix(in srgb,var(--g) 14%,var(--card));color:var(--g);font-size:22px}
+.hgg-promo.out{opacity:0;transform:translate(-50%,20px);transition:.5s}
+@keyframes hgg-pin{from{opacity:0;transform:translate(-50%,16px) scale(.9)}to{opacity:1;transform:translateX(-50%)}}
+.hgg-med{flex:none;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 32% 28%,color-mix(in srgb,var(--g) 55%,#fff),var(--g) 62%,color-mix(in srgb,var(--g) 70%,#000));box-shadow:0 0 0 3px var(--card),0 0 0 5px color-mix(in srgb,var(--g) 45%,transparent),0 6px 14px -6px color-mix(in srgb,var(--g) 70%,transparent)}
+.hgg-med svg{width:54%;height:54%;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){.hgg-ptpop,.hgg-promo{animation:none}}
+@media print{.hgg-chip,.hgg-ptpop,.hgg-promo{display:none!important}}

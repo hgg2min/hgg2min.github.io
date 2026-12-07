@@ -146,7 +146,7 @@ Page **Quiz** (Outils de révision → Chaque jour) :
   - **↻ Refaire mes erreurs** : un mini-quiz avec seulement les questions ratées, propositions remélangées (ne compte pas pour le record). On peut recommencer tant qu'il en reste ;
   - **Réviser en flashcards** : ouvre directement le carnet « Mes erreurs » (les erreurs du quiz y sont rangées) ;
   - la **reprise** de tes erreurs, remises en contexte (voir plus bas).
-- Les points (combo ×1,5 dès 3 bonnes réponses d'affilée, ×2 dès 8) s'ajoutent à ceux des séances et font monter en grade.
+- Les points (combo ×1,5 dès 3 bonnes réponses d'affilée, ×2 dès 8) comptent dès chaque bonne réponse pour les grades et le classement (voir « Points, grades et classement »).
 - Le quiz est validé (✓) à partir de 80 % de bonnes réponses.
 - Les quiz se mettent à jour tout seuls quand une fiche change. Les anciens records sur 50 ne comptent plus depuis que les quiz sont plus courts.
 
@@ -545,20 +545,7 @@ Chaque bonne réponse rapporte des points :
 
 🔥 Une série de bonnes réponses multiplie les points : ×1,5 dès 3 d'affilée, ×2 dès 8.
 
-Les points s'additionnent d'une séance à l'autre et font monter en grade. Chaque grade a son médaillon :
-
-| Grade | À partir de |
-|---|---|
-| Apprenti géopolitologue | 0 pt |
-| Lecteur de cartes | 400 pts |
-| Analyste | 1 000 pts |
-| Attaché d'ambassade | 2 000 pts |
-| Conseiller diplomatique | 3 500 pts |
-| Consul | 5 500 pts |
-| Ambassadeur | 8 000 pts |
-| Négociateur de traités | 11 500 pts |
-| Ministre des Affaires étrangères | 16 000 pts |
-| Secrétaire général de l'ONU | 22 000 pts |
+Les points de la séance comptent avec ceux de tous les autres exercices du site pour les 13 grades et le classement : voir « Points, grades et classement (assets/rang.js) » plus bas.
 
 Le bilan de fin de séance montre :
 - les points gagnés et ton grade ;
@@ -635,13 +622,65 @@ Les mauvaises réponses sont d'abord choisies parmi des éléments qui apparaiss
 Les liens vers le cours s'ouvrent dans le même onglet ; au retour, le quiz (ou la séance) reprend tout seul.
 
 ## Tableau de bord : classement et grades
-Sous le plan (colonne de gauche qui suit le défilement) : ton grade, la barre vers le suivant, l'échelle des 10 grades et le classement aux points des comptes (collection Firestore `classement`, champ `xp`, publié automatiquement à chaque connexion).
+Sous le plan (colonne de gauche qui suit le défilement) : ton grade, les deux barres vers le suivant (points, maîtrise du programme), tes points **aujourd'hui / cette semaine / au total**, l'échelle des 13 grades et le **classement final** des comptes, avec deux onglets : **Depuis le début** (total des points) et **Cette semaine** (points gagnés depuis lundi, 4 h du matin). En dessous, trois volets : **D'où viennent tes points** (barre par exercice), **Barème** (ce que rapporte chaque exercice ; lien direct : `progression.html#points`) et **Les 13 grades**.
 
 ## Points, grades et classement (assets/rang.js)
-- Points = séances et quiz (hgg-xp) + 2 par flashcard révisée + 10 par carte mûre + jusqu'à 10 par série Placer + page blanche (note × 4 + 5 par essai, 5 max) + 40 par khôlle enregistrée.
-- Grades : chaque grade demande des points ET une part du programme des deux ans maîtrisée (33 chapitres ; un chapitre pas encore en ligne compte 60 articles non maîtrisés). Paliers : 0/0, 300/0, 1 000/2 %, 2 500/5 %, 5 000/10 %, 9 000/20 %, 15 000/35 %, 24 000/55 %, 36 000/75 %, 50 000/95 %. Le dernier grade n'est donc atteignable qu'en apprenant tous les chapitres des deux années.
-- La maîtrise par chapitre est enregistrée par le tableau de bord (hgg-maitrise).
-- Classement : chaque compte publie ses points (champ xp) et son grade (g) dans `classement`.
+**Tous les exercices du site rapportent des points**, qui comptent pour les grades et le classement.
+
+### Score en direct
+- Pendant un exercice, un compteur **★ +N pts** s'affiche en haut à droite : les points gagnés depuis le début de l'exercice ; la fine barre dessous avance vers le grade suivant. Chaque gain fait s'envoler un « +n » depuis la réponse.
+- Les exercices qui ont déjà leur propre compteur (séance, quiz, mode 2 minutes, ordre de grandeur, jeux de géographie) gardent le leur ; le « +n » s'envole de ce compteur.
+- **Bonus du jour** : au premier point de la journée, +20, et +5 par jour d'affilée avec des points (jusqu'à +50). Un bandeau l'annonce en bas de l'écran.
+- **Promotion** : quand le grade monte, un bandeau avec la médaille s'affiche (une fois par grade et par appareil, clé `hgg-grade-vu`).
+
+### Barème
+| Exercice | Points |
+|---|---|
+| Séance d'apprentissage | flashcard sue ou vrai/faux +5 · QCM, quiz +10 · question de cours 2 par point de la note · bloc +25 · séance +50 · contrôle parfait +30 · série ×1,5 dès 3, ×2 dès 8 |
+| Quiz | +10 par bonne réponse (niveau 2 ×1,5, niveau 3 ×2), série ×1,5 dès 3, ×2 dès 8, moitié avec l'indice ; compté à chaque réponse (même si on quitte avant la fin) |
+| Flashcards | +3 par carte révisée · +10 quand une carte devient mûre (21 jours ou plus) |
+| Mes erreurs | +8 par erreur corrigée · +2 par erreur revue |
+| Défi du jour | +15 par bonne réponse (+3 en le rejouant) · +30 pour un 10/10 |
+| Mode 2 minutes | +10 par bonne réponse, jusqu'à +20 en série (les points de la partie) |
+| Questions de cours | 2 points par point de la note sur 20 (jusqu'à +40) ; une idée rectifiée ensuite ajoute la différence |
+| Page blanche | 20 × ta meilleure note sur le sujet + 40 par tentative corrigée (5 au plus par sujet) |
+| Plan de dissertation | +10 par partie à sa place et par exemple bien rangé |
+| Ordre de grandeur | +10 pile · +7 très proche · +4 bon ordre de grandeur |
+| Placer : frise et carte (seul) | jusqu'à +10 par réponse · jusqu'à +10 par série terminée |
+| Jeux de géographie | +10 du premier coup · +5 au 2e essai · +3 au 3e (choix parmi 4 : +10 si juste) ; pastille ★ dans la barre de jeu, total sur l'écran de fin |
+| Frises | +5 par case juste (une fois par case) · +20 si tout est juste du premier coup ; « Voir la correction » ne rapporte rien |
+| Cartes mentales | +5 par élément retrouvé · +1 par élément revu (une fois par élément) |
+| Me tester (fiches) | +4 par article su · +1 par article à revoir (une fois par article tant que la page est ouverte) |
+| Méthode | +3 par phrase type révisée · +8 par bonne formulation · +5 par bloc d'introduction à sa place |
+| Khôlle | +150 par khôlle enregistrée |
+| Bonus du jour | +20, +5 par jour d'affilée (jusqu'à +50) |
+
+Pour changer un barème : les points calculés (flashcards, page blanche, khôlles) sont dans l'objet `B` de `assets/rang.js` ; les autres sont écrits à l'endroit où l'exercice corrige la réponse (chercher `HGG_PTS.add` dans les gabarits). Penser à mettre à jour le tableau `BAREME` de `gabarits/progression.html`.
+
+### Comment c'est compté
+- **Registre des points** (`hgg-pts`, synchronisé) : chaque exercice y inscrit ses points avec `HGG_PTS.add(source, n)`. Une ligne par appareil (`hgg-dev`, non synchronisé), avec le total par exercice et par jour ; à la synchronisation, on garde la version la plus récente de chaque appareil, donc les points du téléphone et de l'ordinateur s'additionnent sans se perdre.
+- **Points calculés** à partir de ce qui est déjà enregistré (ils suivent l'historique, `HGG_PTS.show` ne fait que les afficher) : flashcards (`hgg-srs-log`, `hgg-srs`), page blanche (`hgg-pb`), khôlles (`hgg-kholles`), séries Placer terminées (`hgg-placer`).
+- `hgg-xp` : les points des séances et des quiz d'avant le registre, toujours comptés (« Séances et quiz (avant le barème actuel) »).
+- Classement : chaque compte publie dans `classement` son total (`xp`), son grade (`g`), ses points de la semaine (`w`) et la semaine concernée (`wk`, le lundi) — à la connexion, 20 s après un gain, et à l'ouverture du tableau de bord.
+
+### Grades
+Chaque grade demande des points ET une part du programme des deux ans maîtrisée (33 chapitres ; un chapitre pas encore en ligne compte 60 articles non maîtrisés). Le dernier n'est atteignable qu'en apprenant tous les chapitres des deux années. La maîtrise par chapitre est enregistrée par le tableau de bord (`hgg-maitrise`).
+
+| Grade | Points | Programme maîtrisé |
+|---|---|---|
+| Apprenti géopolitologue | 0 | – |
+| Lecteur de cartes | 1 000 | – |
+| Stagiaire au Quai d'Orsay | 3 000 | 1 % |
+| Analyste | 6 000 | 3 % |
+| Attaché d'ambassade | 12 000 | 6 % |
+| Conseiller diplomatique | 20 000 | 10 % |
+| Consul | 32 000 | 15 % |
+| Premier conseiller | 50 000 | 22 % |
+| Ambassadeur | 75 000 | 30 % |
+| Négociateur de traités | 110 000 | 40 % |
+| Commissaire européen | 160 000 | 55 % |
+| Ministre des Affaires étrangères | 230 000 | 72 % |
+| Secrétaire général de l'ONU | 320 000 | 95 % |
 
 ## Agenda : plusieurs .ics
 On peut importer plusieurs fichiers .ics (Pronote, colloscope, Apple…) ; chacun est gardé à part (✕ pour le retirer) et les échéances sont fusionnées.

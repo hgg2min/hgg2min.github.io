@@ -334,6 +334,7 @@ details.plan pre{white-space:pre-wrap;font:13.5px/1.45 Inter,system-ui,sans-seri
       save('hgg-kholles', h.slice(0, 300));
       cur.saved = true; if (window.HGG_RUN) HGG_RUN.del('kholle');
       b.textContent = '✓ Enregistré'; b.disabled = true;
+      if (window.HGG_PTS && h.length <= 300) HGG_PTS.show(HGG_RANK.B.kholle, { at: b });   // khôlle enregistrée : +150 (calculés à partir de l'historique)
       return;
     }
     draw();

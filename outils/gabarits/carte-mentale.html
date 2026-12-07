@@ -363,6 +363,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
     if (e.target.closest('.x')) { closeDet(); return; }
     const q = e.target.closest('[data-q]'); if (!q || !cur) return;
     const ok = q.dataset.q === '1', n = cur, a = n.art, id = 'cm:' + M.file + '#' + a.a;
+    if (!qs[n.id] && window.HGG_PTS) HGG_PTS.add('carte', ok ? 5 : 1, { at: q });   // élément retrouvé +5, revu +1 (une fois par élément)
     qs[n.id] = ok ? 1 : -1;
     n.el.classList.toggle('ok', ok); n.el.classList.toggle('ko', !ok);
     if (window.HGG_ERR) {

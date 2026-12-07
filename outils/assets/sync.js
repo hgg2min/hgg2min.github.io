@@ -16,7 +16,7 @@ const app = initializeApp({
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-const KEYS = ['hgg-qdc', 'hgg-srs', 'hgg-pc-perso', 'hgg-pc-off', 'hgg-ess-perso', 'hgg-ess-off', 'hgg-theme', 'hgg-maps', 'hgg-defi', 'hgg-placer', 'hgg-placer-srs', 'hgg-pseudo', 'hgg-pb', 'hgg-srs-log', 'hgg-read', 'hgg-frises', 'hgg-kholles', 'hgg-annales', 'hgg-frises-ex', 'hgg-ambiance', 'hgg-texte', 'hgg-erreurs', 'hgg-last', 'hgg-plan', 'hgg-plan-done', 'hgg-sprint', 'hgg-ordres', 'hgg-rappel', 'hgg-seances', 'hgg-xp', 'hgg-quiz', 'hgg-echeances', 'hgg-methode', 'hgg-grilles'];
+const KEYS = ['hgg-pts', 'hgg-qdc', 'hgg-srs', 'hgg-pc-perso', 'hgg-pc-off', 'hgg-ess-perso', 'hgg-ess-off', 'hgg-theme', 'hgg-maps', 'hgg-defi', 'hgg-placer', 'hgg-placer-srs', 'hgg-pseudo', 'hgg-pb', 'hgg-srs-log', 'hgg-read', 'hgg-frises', 'hgg-kholles', 'hgg-annales', 'hgg-frises-ex', 'hgg-ambiance', 'hgg-texte', 'hgg-erreurs', 'hgg-last', 'hgg-plan', 'hgg-plan-done', 'hgg-sprint', 'hgg-ordres', 'hgg-rappel', 'hgg-seances', 'hgg-xp', 'hgg-quiz', 'hgg-echeances', 'hgg-methode', 'hgg-grilles'];
 const MOD = 'hgg-mod';   // date de dernière modification locale de chaque donnée
 const ls = {
   get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -55,6 +55,16 @@ function mergeSrs(a, b) {
   return JSON.stringify(out);
 }
 
+// Registre des points : une ligne par appareil, on garde de chaque appareil sa version la plus récente (rien ne se perd)
+function mergePts(a, b) {
+  let A = {}, B = {};
+  try { A = JSON.parse(a || '{}') || {}; } catch (e) {}
+  try { B = JSON.parse(b || '{}') || {}; } catch (e) {}
+  const out = { dev: { ...(A.dev || {}) } };
+  for (const [id, v] of Object.entries(B.dev || {})) if (v && (!out.dev[id] || (v.t || 0) > (out.dev[id].t || 0))) out.dev[id] = v;
+  return JSON.stringify(out);
+}
+
 let ref = null, unsub = null;
 async function upload() {
   if (!user) return;
@@ -76,6 +86,7 @@ function apply(remote) {
     if (rv == null || rv === lv) continue;
     let nv;
     if (k === 'hgg-srs') nv = mergeSrs(lv, rv);
+    else if (k === 'hgg-pts') nv = mergePts(lv, rv);
     else nv = (rm[k] || 0) > (m[k] || 0) ? rv : lv;
     if (nv !== lv) { setLocal(k, nv); changed = true; }
   }
@@ -102,20 +113,21 @@ window.HGG_CLOUD = {
     await setDoc(ref_, { nom: pseudo(), [kind]: k, at: Date.now() }, { merge: true });
     return true;
   },
-  // classement aux points : chacun publie son total (points des séances et des quiz) dans sa ligne du classement
+  // classement aux points : chacun publie son total (tous les exercices du site), ses points de la semaine et son grade
   async pushXp(force) {
     if (!user) return false;
     let xp = 0; try { xp = window.HGG_RANK ? window.HGG_RANK.score() : Math.round((JSON.parse(localStorage.getItem('hgg-xp')) || {}).xp || 0); } catch (e) {}
-    const k = 'hgg-xp-sent', last = localStorage.getItem(k);
-    if (last === user.uid + ':' + xp && !force) return true;
+    const P = window.HGG_PTS, w = P ? Math.round(P.week()) : 0, wk = P ? P.weekId() : '';
+    const k = 'hgg-xp-sent', last = localStorage.getItem(k), sig = user.uid + ':' + xp + ':' + w + ':' + wk;
+    if (last === sig && !force) return true;
     const g = window.HGG_RANK ? window.HGG_RANK.now().k : 0;
-    await setDoc(doc(db, 'classement', user.uid), { nom: pseudo(), xp, g, at: Date.now() }, { merge: true });
-    try { localStorage.setItem(k, user.uid + ':' + xp); } catch (e) {}
+    await setDoc(doc(db, 'classement', user.uid), { nom: pseudo(), xp, g, w, wk, at: Date.now() }, { merge: true });
+    try { localStorage.setItem(k, sig); } catch (e) {}
     return true;
   },
   async topXp() {
     const snap = await getDocs(query(collection(db, 'classement'), orderBy('xp', 'desc'), limit(100)));
-    return snap.docs.map((d) => ({ id: d.id, nom: d.data().nom, xp: d.data().xp || 0, g: d.data().g || 0 }));
+    return snap.docs.map((d) => ({ id: d.id, nom: d.data().nom, xp: d.data().xp || 0, g: d.data().g || 0, w: d.data().w || 0, wk: d.data().wk || '' }));
   },
   async rename() { if (user) await setDoc(doc(db, 'classement', user.uid), { nom: pseudo(), at: Date.now() }, { merge: true }); },
   async top(kind) {

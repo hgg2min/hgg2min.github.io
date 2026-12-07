@@ -643,7 +643,7 @@ main .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important}
     const R = HGG_RANK.now(), G = HGG_RANK.GRADES, g = G[R.k], nx = G[R.k + 1];
     const pc = nx ? Math.min(100, Math.round(Math.min((R.pts - g.xp) / (nx.xp - g.xp), nx.m > g.m ? (R.m.share - g.m) / (nx.m - g.m) : 1) * 100)) : 100;
     card.style.setProperty('--g', g.c);
-    card.innerHTML = `<span class="med"><svg viewBox="0 0 24 24"><path d="${g.d}"/></svg></span><span class="tx"><small>Mon grade · ${fmt(R.pts)} pts</small><b>${g.t}</b><span class="bar"><i style="width:${Math.max(3, pc)}%"></i></span></span>` +
+    card.innerHTML = `<span class="med"><svg viewBox="0 0 24 24"><path d="${g.d}"/></svg></span><span class="tx"><small>Mon grade · ${fmt(R.pts)} pts${window.HGG_PTS && HGG_PTS.onDay(HGG_PTS.day()) ? ` · +${fmt(HGG_PTS.onDay(HGG_PTS.day()))} aujourd'hui` : ''}</small><b>${g.t}</b><span class="bar"><i style="width:${Math.max(3, pc)}%"></i></span></span>` +
       `<span class="rk">${rank ? `${rank.i}<sup style="font-size:.5em">${rank.i > 1 ? 'e' : 'er'}</sup><small>sur ${rank.n}</small>` : '🏆<small>classement</small>'}</span>`;
   }
   async function loadRank() {

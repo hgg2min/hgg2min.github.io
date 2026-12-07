@@ -471,7 +471,8 @@ html.hgg-exo{--exo-w:1220px}
       else { if (j === i) b.classList.add('ko'); if (mcq) sp.insertAdjacentHTML('beforeend', whyLine(q, o)); }
     });
     const hb = play.querySelector('.hrow'); if (hb) hb.remove();
-    if (good) { G.ok++; G.combo++; const m = G.combo >= 8 ? 2 : G.combo >= 3 ? 1.5 : 1; G.pts += Math.round(10 * LV[G.L].x * m * (G.hinted ? 0.5 : 1)); if (navigator.vibrate) try { navigator.vibrate(8); } catch (e) {} }
+    let won = 0;
+    if (good) { G.ok++; G.combo++; const m = G.combo >= 8 ? 2 : G.combo >= 3 ? 1.5 : 1; won = Math.round(10 * LV[G.L].x * m * (G.hinted ? 0.5 : 1)); G.pts += won; if (navigator.vibrate) try { navigator.vibrate(8); } catch (e) {} }
     else {
       G.combo = 0; G.bad.push(G.i); G.pk[G.i] = q.opts[i];
       if (window.HGG_ERR) HGG_ERR.add({ id: 'qz:' + q.f + '#' + q.key, q: plainQ(q), r: rOf(q), src: 'Quiz', u: `cours/${q.f}#${q.a}` });
@@ -480,6 +481,8 @@ html.hgg-exo{--exo-w:1220px}
     if (good && window.HGG_ERR) HGG_ERR.ok('qz:' + q.f + '#' + q.key);
     const li = q.li ? esc(q.li).replace(/⟦(\w)\|([^⟧]*)⟧/g, (_, c, v) => (norm(v) === norm(q.ans) ? `<mark>${v}</mark>` : `<b>${v}</b>`)) : '';
     play.querySelector('.qtop').outerHTML = top().replace(/<div class="pbar"[\s\S]*$/, '');
+    // chaque bonne réponse compte tout de suite au classement (même si on quitte le quiz avant la fin)
+    if (won && window.HGG_PTS) { HGG_PTS.add('quiz', won, { quiet: true }); HGG_PTS.pop('+' + won, play.querySelector('.qtop .pts')); }
     play.querySelector('.pbar i').style.width = (G.i + 1) / G.Q.length * 100 + '%';
     const combo = G.combo >= 3 ? ` · combo ${G.combo} 🔥` : '';
     const head = !mcq ? (good ? '✓ Bien vu : c\'était ' : '✗ Non : c\'était ') + (q.fake ? 'faux, ' + esc(q.fake) : 'vrai') + (good ? combo : '') : good ? '✓ Bonne réponse' + combo : '✗ Raté : la bonne réponse est en vert, et chaque proposition est expliquée';
@@ -507,8 +510,7 @@ html.hgg-exo{--exo-w:1220px}
   function next() { G.i++; ask(); window.scrollTo(0, 0); }
   function end() {
     const n = G.Q.length;
-    // les points du quiz s'ajoutent à ceux des séances (grades)
-    const X = load('hgg-xp', { xp: 0 }); X.xp = (X.xp || 0) + G.pts; save('hgg-xp', X);
+    // (les points du quiz sont déjà comptés, réponse par réponse : registre des points, voir rang.js)
     if (window.HGG_EXO) HGG_EXO.off();
     G.rec = false;
     if (!G.retry) {

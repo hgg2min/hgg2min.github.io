@@ -519,7 +519,7 @@ html[data-theme=dark] .per .dr time{color:#C9A6E8}html[data-theme=dark] .yr li.p
   };
   function frKeep() {
     if (!window.HGG_RUN || !ex || thMode === 'learn') return;
-    HGG_RUN.set('frise', { th: curT().id, m: thMode, cards: ex.cards, slots: ex.slots, checked: ex.checked });
+    HGG_RUN.set('frise', { th: curT().id, m: thMode, cards: ex.cards, slots: ex.slots, checked: ex.checked, paid: ex.paid || [] });
   }
   function frBar() {
     const el = document.getElementById('fr-run'), R = frRun();
@@ -758,7 +758,7 @@ html[data-theme=dark] .per .dr time{color:#C9A6E8}html[data-theme=dark] .yr li.p
     else {
       // la même frise, dans le même mode, était commencée : on la retrouve telle quelle
       const R = frRun();
-      if (R && R.th === curT().id && R.m === m) { ex = { slots: R.slots || {}, cards: R.cards, sel: null, checked: !!R.checked }; HGG_RUN.mark('frise'); } else newEx();
+      if (R && R.th === curT().id && R.m === m) { ex = { slots: R.slots || {}, cards: R.cards, sel: null, checked: !!R.checked, paid: R.paid || [] }; HGG_RUN.mark('frise'); } else newEx();
       if (window.HGG_EXO) HGG_EXO.on(() => setThMode('learn'));
     }
     drawTheme();
@@ -775,6 +775,14 @@ html[data-theme=dark] .per .dr time{color:#C9A6E8}html[data-theme=dark] .yr li.p
       const all = load('hgg-frises-ex', {}), k = t.id + ':' + thMode;
       if (!(all[k] >= pct)) { all[k] = pct; save('hgg-frises-ex', all); }
       if (window.HGG_PLAN_DONE) HGG_PLAN_DONE('frise');   // frise terminée → cochée dans le programme du jour
+      // points : 5 par case juste (une seule fois par case), +20 si tout est juste du premier coup
+      if (window.HGG_PTS) {
+        const paid = ex.paid || (ex.paid = []), first = !paid.length && !ex.tried;
+        const fresh = Object.entries(ex.slots).filter(([s, c]) => cardOf(c).txt === expect(s) && !paid.includes(s)).map(([s]) => s);
+        paid.push(...fresh);
+        HGG_PTS.add('frise', 5 * fresh.length + (first && okN === ex.cards.length ? 20 : 0), { at: a });
+        ex.tried = true;
+      }
       if (window.HGG_RUN) { if (okN === ex.cards.length) HGG_RUN.del('frise'); else frKeep(); }
       // cases fausses → « Mes erreurs » ; cases justes → retirées de « Mes erreurs »
       if (window.HGG_ERR) for (const [sl, cid] of Object.entries(ex.slots)) {
@@ -791,7 +799,7 @@ html[data-theme=dark] .per .dr time{color:#C9A6E8}html[data-theme=dark] .yr li.p
     else {   // correction : chaque carte dans sa case
       ex.slots = {};
       for (const c of ex.cards) { const free = ex.cards.find((d) => d.txt === expect(c.ans) && !Object.values(ex.slots).includes(d.id)); if (free) ex.slots[c.ans] = free.id; }
-      ex.checked = true;
+      ex.checked = true; ex.paid = Object.keys(ex.slots);   // la correction affichée ne rapporte pas de points
       if (window.HGG_RUN) HGG_RUN.del('frise');   // correction affichée : l'exercice est fini
     }
     drawTheme();

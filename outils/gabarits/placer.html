@@ -153,7 +153,7 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
 .gask .gflag{flex:none;height:clamp(54px,9vw,78px);width:auto;max-width:40vw;border-radius:5px;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 6px 16px rgba(0,0,0,.35);background:#fff}
 .gbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:-4px 0 10px}
 .gpill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);font:700 13.5px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
-.gpill.okp{color:#1E7A4C}.gpill.kop{color:#C62828}
+.gpill.okp{color:#1E7A4C}.gpill.kop{color:#C62828}.gpill.gpts{color:light-dark(#9A6B00,#E0B341)}
 .gtries{letter-spacing:2px;color:#C2410C}
 .gfb{flex:1 1 220px;min-width:0;font:600 14.5px Inter,system-ui,sans-serif}
 .gqcm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}
@@ -201,6 +201,7 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
 [data-theme=dark] .geobox .rv{stroke:#5AA6DE}
 [data-theme=dark] .geobox .glab{fill:#F4F1EA;stroke:#1B2A36}
 [data-theme=dark] .geobox .gcity,[data-theme=dark] .geobox .gcap{fill:#F4F1EA;stroke:#1B2A36}
+.gend p b.gwon{font:inherit;font-weight:800;color:light-dark(#9A6B00,#E0B341)}
 .gend .gmiss{list-style:none;padding:0;margin:14px auto 0;max-width:640px;text-align:left}
 .gend .gmiss li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
 .gend .gmiss img{height:22px;border-radius:3px;box-shadow:0 0 0 1px var(--line)}
@@ -356,6 +357,7 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
       // seul : on programme la prochaine révision de cet élément
       if (G.P.length === 1) {
         const q0 = G.Q[G.i], r0 = res.per[0];
+        if (window.HGG_PTS) HGG_PTS.add('placer', Math.round(r0.pts / (res.max || 10) * 10), { at: pane.querySelector('#res') });   // jusqu'à 10 par réponse
         const grade = opts.kind === 'frise' ? (r0.err !== 0 ? 0 : !q0.m || r0.why.includes('mois') ? 2 : 1) : (r0.pts >= 10 ? 2 : r0.pts >= 8 ? 1 : 0);
         if (window.HGG_ERR && opts.kind === 'frise') {
           const id = 'p:' + q0.t;
@@ -380,6 +382,7 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
         // statistiques personnelles + classement
         const st = load('hgg-placer', {}), k = st[opts.kind] || { n: 0, sum: 0, err: 0, q: 0 };
         k.n++; k.sum += pct; k.err += G.err[0]; k.q += G.err[1]; st[opts.kind] = k; save('hgg-placer', st);
+        if (window.HGG_PTS) HGG_PTS.show(Math.round(pct / 10));   // série terminée : jusqu'à +10 (calculés à partir des statistiques)
         if (window.HGG_PLAN_DONE) HGG_PLAN_DONE('placer');   // série terminée → cochée dans le programme du jour
         let sent = '';
         if (window.HGG_CLOUD && window.HGG_CLOUD.user()) { window.HGG_CLOUD.addPlacer(opts.kind, pct, G.err[0], G.err[1]).catch(() => {}); sent = '<p class="lvl">Résultat ajouté au <a href="#classement">classement</a>.</p>'; }
@@ -1017,7 +1020,7 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
     else if (G.jeu === 'capitales') { big = G.mode === 'qcm' ? esc(q.p.n) : esc(q.n); how = G.mode === 'qcm' ? 'Quelle est la capitale de ce pays ?' : 'Clique sur le pays dont c\'est la capitale.'; }
     else { big = ''; how = G.mode === 'qcm' ? 'À quel pays est ce drapeau ?' : 'Clique sur le pays de ce drapeau.'; }
     gp.querySelector('#gask').innerHTML = (G.jeu === 'drapeaux' ? flag(q.p) : '') + `<div><small>${GJ[G.jeu]} · ${esc(zt)}${G.nob ? ' · sans frontières' : ''}</small>${big ? `<b>${big}</b>` : ''}<span class="how">${how}${G.mode === 'carte' ? ' 3 essais.' : ''}</span></div>`;
-    gp.querySelector('#gbar').innerHTML = `<span class="gpill okp">✓ <b id="gok">${G.res.filter((r) => r.pts > 0).length}</b></span><span class="gpill kop">✗ <b id="gko">${G.res.filter((r) => !r.first).length}</b></span><span class="gpill">⏱ <b id="gt">${mmss((Date.now() - G.t0) / 1000)}</b></span>` +
+    gp.querySelector('#gbar').innerHTML = `<span class="gpill okp">✓ <b id="gok">${G.res.filter((r) => r.pts > 0).length}</b></span><span class="gpill kop">✗ <b id="gko">${G.res.filter((r) => !r.first).length}</b></span><span class="gpill">⏱ <b id="gt">${mmss((Date.now() - G.t0) / 1000)}</b></span><span class="gpill gpts" title="Points gagnés pendant cette partie">★ <b id="gpt">${G.pts || 0}</b></span>` +
       (G.mode === 'carte' ? '<span class="gpill gtries" id="gtr" title="Essais restants">●●●</span>' : '') + '<span class="gfb" id="gfb"></span>';
     const box = gp.querySelector('#gmb'), qc = gp.querySelector('#gqcm');
     box.classList.toggle('pick', G.mode === 'carte');
@@ -1116,6 +1119,13 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
     G.lock = true;
     const first = pts === 1;
     G.score += pts; if (first) G.ok1++;
+    // points : 10 du premier coup, 5 au 2e essai, 3 au 3e (choix parmi 4 : 10 si juste)
+    const w = Math.round(10 * pts);
+    if (w) {
+      G.pts = (G.pts || 0) + w;
+      const pe = gp.querySelector('#gpt'); if (pe) pe.textContent = G.pts;
+      if (window.HGG_PTS) { HGG_PTS.add('geo', w, { quiet: true }); HGG_PTS.pop('+' + w, pe); }
+    }
     G.res.push({ q, pts, first, wrong: G.wrong.slice() });
     // suivi par élément : ce qui a été raté revient en premier la prochaine fois
     const st = load(GST, {}), s = st[q.k] || { ok: 0, ko: 0, s: 0 };
@@ -1157,7 +1167,7 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
     const qc = gp.querySelector('#gqcm'); qc.hidden = true;
     gp.querySelector('#gmb').classList.remove('pick');
     gp.querySelector('#gask').insertAdjacentHTML('afterend', `<div class="end gend"><b>${fmt(note)}<small style="font-size:24px;color:var(--sub)"> / 20</small></b>` +
-      `<p>${G.ok1} / ${n} du premier coup · ${mmss(G.time)}${n > 1 ? ` (${fmt(G.time / n, 1)} s par question)` : ''}.<br>` +
+      `<p>${G.ok1} / ${n} du premier coup · ${mmss(G.time)}${n > 1 ? ` (${fmt(G.time / n, 1)} s par question)` : ''} · <b class="gwon">★ +${G.pts || 0} points</b>.<br>` +
       (best ? '<span class="grec">🏆 Nouveau record pour ces réglages !</span>' : old ? `<span class="lvl">Ton record : ${fmt(old.note)}/20 en ${mmss(old.time)}.</span>` : '') + '</p>' +
       (miss.length ? `<ul class="gmiss">${miss.map((r) => `<li>${G.jeu === 'drapeaux' ? `<img src="assets/drapeaux/${r.q.p.a2}.svg" alt="">` : ''}<span>${what(r)}${r.wrong.length ? ` <small>· ${G.mode === 'qcm' ? 'tu avais choisi' : 'tu avais cliqué sur'} : ${r.wrong.map(esc).join(', ')}</small>` : ''}</span><b class="${r.pts ? 'mid' : 'ko'}">${r.pts ? '+' + fmt(r.pts, 2) : '0'}</b></li>`).join('')}</ul>` : '<p class="ok" style="font-weight:700;font-size:18px">Sans faute !</p>') +
       `<div class="act" style="justify-content:center">${miss.length ? `<button class="btn primary" type="button" id="gredo">Rejouer mes ${miss.length} erreur${miss.length > 1 ? 's' : ''}</button>` : ''}<button class="btn${miss.length ? '' : ' primary'}" type="button" id="gagain">Nouvelle partie</button><button class="btn" type="button" id="gset2">Réglages</button></div></div>`);

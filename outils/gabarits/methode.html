@@ -338,6 +338,7 @@ details.hint ol{margin:6px 0 0;padding-left:20px}
   }
   function fcAnswer(ok) {
     const p = fc.q.shift();
+    if (window.HGG_PTS) HGG_PTS.add('methode', 3);   // phrase type révisée : +3
     if (ok) setBox(p, Math.min(3, box(p) + 1));
     else { setBox(p, 0); fc.rates.add(p.t); fc.q.splice(Math.min(3, fc.q.length), 0, p); }
     fc.shown = false; fcDraw();
@@ -374,7 +375,7 @@ details.hint ol{margin:6px 0 0;padding-left:20px}
     el.querySelector('.opts').onclick = (e) => {
       const b = e.target.closest('.opt'); if (!b || b.disabled) return;
       const pick = c.o[+b.dataset.j];
-      if (pick[1]) ch.ok++; else ch.miss.push(c);
+      if (pick[1]) { ch.ok++; if (window.HGG_PTS) HGG_PTS.add('methode', 8, { at: b }); } else ch.miss.push(c);   // bonne formulation : +8
       el.querySelectorAll('.opt').forEach((x) => {
         const o = c.o[+x.dataset.j];
         x.disabled = true;
@@ -433,7 +434,10 @@ details.hint ol{margin:6px 0 0;padding-left:20px}
         else { od.placed = od.placed.filter((v) => v !== j); od.pool.push(j); }
         odDraw(); return;
       }
-      if (e.target.id === 'od-check') { od.checked = true; odDraw(); $('od').querySelector('.res').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+      if (e.target.id === 'od-check') {
+        od.checked = true;
+        if (window.HGG_PTS) HGG_PTS.add('methode', 5 * od.placed.filter((j, k) => j === k).length, { at: e.target });   // bloc à sa place : +5
+        odDraw(); $('od').querySelector('.res').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
       if (e.target.id === 'od-reset') odStart(od.i);
       if (e.target.id === 'od-next') odStart((od.i + 1) % D.ordre.length);
     };

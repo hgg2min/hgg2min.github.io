@@ -380,6 +380,7 @@
       try { if (navigator.vibrate) navigator.vibrate(10); } catch (e) {}
     }
     btn.addEventListener('click', function (e) { e.preventDefault(); setOn(!on); });
+    var tested = {};
     document.addEventListener('click', function (e) {
       if (!on) return;
       var m = e.target.closest(MASK);
@@ -393,6 +394,8 @@
         if (q.dataset.q === 'ko') window.HGG_ERR.add({ id: 'a:' + file + '#' + id, q: 'Que sais-tu sur « ' + title + ' » ?', r: pts, src: 'Me tester (fiche)', u: 'cours/' + file + '#' + id });
         else window.HGG_ERR.ok('a:' + file + '#' + id);
       }
+      // points : article su +4, à revoir +1 (une fois par article tant que la page est ouverte)
+      if (window.HGG_PTS && !tested[id]) { tested[id] = 1; window.HGG_PTS.add('test', q.dataset.q === 'ok' ? 4 : 1, { at: q }); }
       q.parentNode.innerHTML = q.dataset.q === 'ok' ? '<span class="ok">✓ Bien joué</span>' : '<span class="ko">Ajouté à « Mes erreurs », à revoir demain</span>';
       try { if (navigator.vibrate) navigator.vibrate(q.dataset.q === 'ok' ? 12 : [8, 40, 8]); } catch (err) {}
     }, true);

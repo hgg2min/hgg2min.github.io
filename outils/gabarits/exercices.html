@@ -325,12 +325,9 @@ mark.cw.plus{background:color-mix(in srgb,#1C5FA8 18%,transparent)}
 .se-det li b{font-weight:700}
 .se-det li.okc{border-left:3px solid #1E7A4C;padding-left:8px}.se-det li.midc{border-left:3px solid #C2410C;padding-left:8px}.se-det li.koc{border-left:3px solid #C62828;padding-left:8px}
 .se-end .disc{color:var(--sub);font-size:13.5px;margin:0}
-.se-promo{position:fixed;left:50%;top:84px;z-index:9999;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:12px 22px 12px 12px;border-radius:999px;background:var(--card);border:2px solid var(--g);box-shadow:0 18px 40px -12px rgba(0,0,0,.35);animation:se-in .5s cubic-bezier(.2,1.4,.4,1)}
-.se-promo span{display:flex;flex-direction:column}.se-promo small{font:800 11px Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--g)}.se-promo b{font:700 18px "Source Serif 4",Georgia,serif}
-.se-promo.out{opacity:0;transform:translate(-50%,-20px);transition:.5s}
 @keyframes se-in{from{opacity:0;transform:translate(-50%,-30px) scale(.8)}}
 @media(max-width:520px){.se-rank{padding:12px}.se-durs button{font-size:14px;padding:10px 2px}.se-bl{display:none}}
-@media (prefers-reduced-motion:reduce){.se-fire,.se-up,.se-pop,.se-promo{animation:none}}
+@media (prefers-reduced-motion:reduce){.se-fire,.se-up,.se-pop{animation:none}}
 </style>
 </head>
 <body>
@@ -648,6 +645,9 @@ mark.cw.plus{background:color-mix(in srgb,#1C5FA8 18%,transparent)}
     if (first) P.best0 = prev.best || 0;
     H[key] = { n: (prev.n || 0) + (first ? 1 : 0), best: Math.max(P.best0 || 0, P.note), last: P.note, at: Date.now() };
     save('hgg-pb', H);
+    // points (calculés à partir de l'historique, voir rang.js) : 20 × la meilleure note du sujet + 40 par tentative (5 au plus)
+    const B = HGG_RANK.B, pv = (x) => Math.round((x.best || 0) * B.pbNote) + B.pbTry * Math.min(5, x.n || 0);
+    if (window.HGG_PTS) HGG_PTS.show(pv(H[key]) - pv(prev), { at: document.getElementById('check') });
     if (window.HGG_ERR) {
       const miss = pbPoints(s, P.q).filter((p, i) => (P.R.pts[i] || {}).s === 0).map((p) => p.t);
       if (miss.length && P.note < 14) HGG_ERR.add({ id: 'pb:' + key, q: `Page blanche : « ${s.t} » — que te manquait-il ?`, r: miss.join(' · '), src: 'Page blanche', u: `cours/${s.f}#${s.a}` });
@@ -772,7 +772,7 @@ mark.cw.plus{background:color-mix(in srgb,#1C5FA8 18%,transparent)}
     if (idx >= Q.length) {
       if (window.HGG_EXO) HGG_EXO.off();
       if (window.HGG_RUN) HGG_RUN.del('defi');
-      if (hist[today()] == null) { hist[today()] = score; save('hgg-defi', hist); }
+      if (hist[today()] == null) { hist[today()] = score; save('hgg-defi', hist); if (score === Q.length && window.HGG_PTS) setTimeout(() => HGG_PTS.add('defi', 30, { at: pane.querySelector('.qcard.end b') }), 300); }   // défi parfait : +30
       pane.innerHTML = head(load('hgg-defi', {})) + `<div class="qcard end"><b>${score}/10</b><p>${score >= 8 ? 'Excellent !' : score >= 5 ? 'Pas mal, continue demain !' : 'Révise les flashcards et retente demain.'}</p><a class="btn" href="revision.html">Réviser les flashcards</a></div>`;
       return;
     }
@@ -786,7 +786,8 @@ mark.cw.plus{background:color-mix(in srgb,#1C5FA8 18%,transparent)}
     if (!b || b.disabled) return;
     const { c, opts } = Q[idx];
     pane.querySelectorAll('.opt').forEach((o) => { o.disabled = true; if (opts[+o.dataset.i] === c.r) o.classList.add('ok'); });
-    if (opts[+b.dataset.i] === c.r) score++; else { b.classList.add('ko'); if (window.HGG_ERR) HGG_ERR.add({ id: 'c:' + c.id, q: c.q, r: c.r, src: 'Défi du jour', u: `cours/${c.f}#${c.a}` }); }
+    // points : 15 par bonne réponse au premier défi du jour, 3 quand on le rejoue
+    if (opts[+b.dataset.i] === c.r) { score++; if (window.HGG_PTS) HGG_PTS.add('defi', startDefi.replay ? 3 : 15, { at: b }); } else { b.classList.add('ko'); if (window.HGG_ERR) HGG_ERR.add({ id: 'c:' + c.id, q: c.q, r: c.r, src: 'Défi du jour', u: `cours/${c.f}#${c.a}` }); }
     dfKeep(idx + 1);
     setTimeout(() => { idx++; show(); }, 1100);
   });
@@ -853,7 +854,12 @@ mark.cw.plus{background:color-mix(in srgb,#1C5FA8 18%,transparent)}
     S.cur.done = true;
     sp.querySelectorAll('.opt').forEach((o) => { o.disabled = true; if (opts[+o.dataset.s] === c.r) o.classList.add('ok'); });
     S.n++;
-    if (good) { S.ok++; S.combo++; S.pts += 10 + Math.min(5, S.combo - 1) * 2; if (navigator.vibrate) try { navigator.vibrate(10); } catch (err) {} }
+    if (good) {
+      S.ok++; S.combo++; const g = 10 + Math.min(5, S.combo - 1) * 2; S.pts += g;
+      // les points du chrono comptent aussi au classement ; « +n » s'envole du score de la partie
+      if (window.HGG_PTS) { HGG_PTS.add('sprint', g, { quiet: true }); HGG_PTS.pop('+' + g, sp.querySelector('.sp-score')); }
+      if (navigator.vibrate) try { navigator.vibrate(10); } catch (err) {}
+    }
     else { S.combo = 0; b.classList.add('ko'); if (!S.miss.some((m) => m.c.id === c.id)) S.miss.push({ c, pick: opts[+b.dataset.s] }); if (window.HGG_ERR) HGG_ERR.add({ id: 'c:' + c.id, q: c.q, r: c.r, src: 'Mode 2 minutes', u: `cours/${c.f}#${c.a}` }); if (navigator.vibrate) try { navigator.vibrate([8, 40, 8]); } catch (err) {} }
     spKeep();
     setTimeout(() => { if (S && S.left > 0) sprintAsk(); }, good ? 350 : 1000);
@@ -1003,7 +1009,11 @@ mark.cw.plus{background:color-mix(in srgb,#1C5FA8 18%,transparent)}
       DS.step = 3;
       DS.ex.forEach((x, i) => { if (window.HGG_ERR && DS.ans[i] !== x.k) HGG_ERR.add({ id: 'ds:' + x.f + '#' + x.id + '#' + DS.P.t.slice(0, 40), q: `Plan « ${DS.P.t} » : dans quelle partie ranger « ${x.t} » ?`, r: `Partie ${ROM[x.k]} : ${DS.P.parts[x.k].t}`, src: 'Plan de dissertation', u: `cours/${x.f}#${x.id}` }); });
       if (window.HGG_EXO) HGG_EXO.off();
-      dsDraw(); return;
+      dsDraw();
+      // points : 10 par partie à sa place, 10 par exemple bien rangé
+      const okP = DS.pick.filter((k, i) => k === i).length, okE = DS.ex.filter((x, i) => DS.ans[i] === x.k).length;
+      if (window.HGG_PTS) HGG_PTS.add('plan', 10 * (okP + okE), { at: dsEl.querySelector('.qcard.end b') });
+      return;
     }
     if (e.target.closest('#dsagain')) { DS = null; dsLaunch(); }
   });
@@ -1057,6 +1067,7 @@ mark.cw.plus{background:color-mix(in srgb,#1C5FA8 18%,transparent)}
       const T = cur.pct ? [3, 8, 15] : [0.06, 0.15, 0.3];
       const p = err <= T[0] ? 10 : err <= T[1] ? 7 : err <= T[2] ? 4 : 0;
       OG.pts += p; ogKeep();
+      if (window.HGG_PTS && p) { HGG_PTS.add('og', p, { quiet: true }); HGG_PTS.pop('+' + p, e.target.closest('#ogok')); }
       const msg = p === 10 ? '🎯 Pile !' : p === 7 ? 'Très proche' : p === 4 ? 'Bon ordre de grandeur' : 'Trop loin';
       document.getElementById('ogres').innerHTML = `<div class="res"><b>${msg}</b> · +${p} pts<br>La bonne réponse : <b>${esc(c.nom)}</b> (toi : ${fmtN(g)} ${esc(c.unit)})${c.a ? ` · <a href="cours/${encodeURIComponent(c.f)}#${encodeURIComponent(c.a)}">voir la carte</a>` : ''}</div>`;
       document.getElementById('ogr').disabled = true;
@@ -1429,15 +1440,22 @@ mark.cw.plus{background:color-mix(in srgb,#1C5FA8 18%,transparent)}
     if (b.dataset.qr === 'stop') { qcSave(); QR = null; if (window.HGG_RUN) HGG_RUN.pause('qc'); qcLaunch(); window.scrollTo(0, 0); return; }
     if (b.dataset.qr === 'next') { QR.k++; qcSave(); qcDraw(); window.scrollTo(0, 0); return; }
     const q = QC.byId(QR.ids[QR.k]), st = QR.st[QR.k]; if (!q) return;
-    if (b.dataset.qct != null) { if (QC.toggle(st, +b.dataset.qct)) { QC.record(q, st.res.note); qcSave(); const y = scrollY; qcDraw(); window.scrollTo({ top: y, behavior: 'instant' }); } return; }
+    if (b.dataset.qct != null) { if (QC.toggle(st, +b.dataset.qct)) { QC.record(q, st.res.note); qcPts(st, b); qcSave(); const y = scrollY; qcDraw(); window.scrollTo({ top: y, behavior: 'instant' }); } return; }
     if (st.res || st.busy) return;
     const ta = document.getElementById('qc-ta'); if (ta) st.ans = ta.value;
     if (b.dataset.qc === 'skip') st.res = QC.empty(q);
     else await QC.check(q, st, () => { if (QR && QR.st[QR.k] === st) qcDraw(); });
     QC.record(q, st.res.note);
+    qcPts(st, b);
     qcSave();
     if (QR && QR.st[QR.k] === st) { qcDraw(); const r = qcEl.querySelector('.qc-res'); if (r) r.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
   });
+  // points : 2 par point de la note sur 20 (jusqu'à 40) ; une idée rectifiée ensuite ajoute la différence
+  function qcPts(st, at) {
+    if (!st.res || !window.HGG_PTS) return;
+    const want = Math.round(st.res.note * 2), got = st.pts || 0;
+    if (want > got) { st.pts = want; HGG_PTS.add('qc', want - got, { at }); }
+  }
   qcEl.addEventListener('click', () => { if (QR) qcSave(); }, true);
   let qcT = 0;
   qcEl.addEventListener('input', () => { clearTimeout(qcT); qcT = setTimeout(() => { if (QR) qcSave(); }, 400); });
@@ -1475,7 +1493,6 @@ mark.cw.plus{background:color-mix(in srgb,#1C5FA8 18%,transparent)}
   // grades : petit médaillon dessiné à la main pour chacun
   // grades communs au site (nav.js) : points de tout le travail + maîtrise du programme des deux ans
   const GRADES = HGG_RANK.GRADES;
-  const gradeIx = (xp) => { const n = HGG_RANK.now(); if (xp == null) return n.k; let cur = 0; try { cur = (JSON.parse(localStorage.getItem('hgg-xp')) || {}).xp || 0; } catch (e) {} return HGG_RANK.ix(n.pts - cur + xp, n.m.share); };
   const medal = (k, sz = 46, locked = false) => { const g = GRADES[k]; return `<span class="se-med${locked ? ' lock' : ''}" style="--g:${g.c};width:${sz}px;height:${sz}px" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${g.d}"/></svg></span>`; };
   const fmtP = (n) => Math.round(n).toLocaleString('fr-FR');
   const plural = (n, w) => `${n} ${w}${n > 1 ? 's' : ''}`;
@@ -1557,7 +1574,7 @@ mark.cw.plus{background:color-mix(in srgb,#1C5FA8 18%,transparent)}
     return `<div class="se-rank" style="--g:${g.c}">${medal(k, 58)}<div class="se-rk"><span class="se-gl">Grade ${k + 1}/${GRADES.length}</span><b>${g.t}</b>` +
       `<div class="se-bar"><i style="width:${pc}%"></i></div><small>${fmtP(xp)} pts${nx ? ` · pour devenir <b>${nx.t}</b> : ${[xp < nx.xp ? `encore ${fmtP(nx.xp - xp)} pts` : '', sh < nx.m ? `${Math.round(nx.m * 100)} % du programme des 2 ans maîtrisé` : ''].filter(Boolean).join(' et ')}` : ' · grade maximal, chapeau !'}</small></div></div>` +
       `<details class="se-ladder"><summary>Voir tous les grades</summary><ol>${GRADES.map((G, i) => `<li class="${i <= k ? 'got' : ''}${i === k ? ' here' : ''}">${medal(i, 34, i > k)}<span><b>${G.t}</b><small>${i ? fmtP(G.xp) + ' pts' + (G.m ? ` · ${Math.round(G.m * 100)} % du programme maîtrisé` : '') : 'Départ'}</small></span></li>`).join('')}</ol>` +
-      `<p class="se-how" data-bulb="Comment gagner des points">Comment gagner des points : flashcard sue ou vrai/faux juste +5 · QCM ou question de quiz +10 · chiffre bien estimé jusqu'à +10 · date placée sur la frise jusqu'à +10 · événement bien classé +5 · question de cours : 2 pts par point de ta note sur 20 (jusqu'à +40). Bloc terminé +25, séance terminée +50, contrôle parfait +30. 🔥 Une série de bonnes réponses multiplie les points (×1,5 dès 3 d'affilée, ×2 dès 8).</p></details>`;
+      `<p class="se-how" data-bulb="Comment gagner des points">Comment gagner des points : flashcard sue ou vrai/faux juste +5 · QCM ou question de quiz +10 · chiffre bien estimé jusqu'à +10 · date placée sur la frise jusqu'à +10 · événement bien classé +5 · question de cours : 2 pts par point de ta note sur 20 (jusqu'à +40). Bloc terminé +25, séance terminée +50, contrôle parfait +30. 🔥 Une série de bonnes réponses multiplie les points (×1,5 dès 3 d'affilée, ×2 dès 8). Tous les autres exercices du site rapportent aussi des points : <a href="progression.html#points">voir le barème</a>.</p></details>`;
   }
 
   function seLaunch() {
@@ -1623,7 +1640,7 @@ mark.cw.plus{background:color-mix(in srgb,#1C5FA8 18%,transparent)}
       try { localStorage.removeItem(SEF); } catch (e) {}
       save('hgg-seance-pref', { d: dur, ch: [...sel] });
       const { steps, nb } = compose(dur, [...sel]);
-      begin({ d: dur, ch: [...sel], steps, nb, i: 0, j: 0, ph: 'intro', t0: Date.now(), miss: [], ratDone: [], asked: [], cAsked: [], res: {}, pts: 0, combo: 0, bestCombo: 0, x0: X.xp || 0, ctrls: [] });
+      begin({ d: dur, ch: [...sel], steps, nb, i: 0, j: 0, ph: 'intro', t0: Date.now(), miss: [], ratDone: [], asked: [], cAsked: [], res: {}, pts: 0, combo: 0, bestCombo: 0, k0: HGG_RANK.now().k, ctrls: [] });
       seSave();
     });
     if (sv) {
@@ -1669,19 +1686,11 @@ mark.cw.plus{background:color-mix(in srgb,#1C5FA8 18%,transparent)}
     const mult = ok === true ? (SE.combo >= 8 ? 2 : SE.combo >= 3 ? 1.5 : 1) : 1, p = Math.round(base * mult);
     if (!p) return 0;
     SE.pts += p;
-    const X = load('hgg-xp', { xp: 0 }), g0 = gradeIx(X.xp || 0); X.xp = (X.xp || 0) + p; save('hgg-xp', X);
-    const g1 = gradeIx(X.xp);
+    // registre commun des points (classement, grades) ; la séance affiche elle-même son compteur, la promotion est commune au site
+    if (window.HGG_PTS) HGG_PTS.add('seance', p, { quiet: true });
     const el = seEl.querySelector('.se-pts');
     if (el) { const pn = el.querySelector('.se-pn'); if (pn) pn.textContent = fmtP(SE.pts); const f = document.createElement('span'); f.className = 'se-pop'; f.textContent = '+' + p; el.appendChild(f); setTimeout(() => f.remove(), 1100); }
-    if (g1 > g0) promo(g1);
     return p;
-  }
-  function promo(k) {
-    const g = GRADES[k], d = document.createElement('div');
-    d.className = 'se-promo'; d.setAttribute('role', 'status'); d.style.setProperty('--g', g.c);
-    d.innerHTML = `${medal(k, 64)}<span><small>Promotion !</small><b>${g.t}</b></span>`;
-    document.body.appendChild(d); setTimeout(() => d.classList.add('out'), 3200); setTimeout(() => d.remove(), 3800);
-    try { if (navigator.vibrate) navigator.vibrate([15, 50, 15, 50, 30]); } catch (e) {}
   }
   const miss = (x) => { if (!SE.miss.some((m) => m.id === x.id)) SE.miss.push(x); };
   const tally = (k, ok) => { const r = SE.res[k] || (SE.res[k] = { ok: 0, n: 0 }); r.n++; r.ok += ok; };
@@ -2070,7 +2079,7 @@ mark.cw.plus{background:color-mix(in srgb,#1C5FA8 18%,transparent)}
     award(PTS.seance);
     const min = Math.max(1, Math.round((Date.now() - SE.t0) / 60000));
     const X = load('hgg-xp', { xp: 0 }); X.n = (X.n || 0) + 1; X.best = Math.max(X.best || 0, SE.pts); save('hgg-xp', X);
-    const g0 = gradeIx(SE.x0), g1 = gradeIx(X.xp);
+    const g1 = HGG_RANK.now().k, g0 = SE.k0 != null ? SE.k0 : g1;
     const ctrls = SE.ctrls.filter(Boolean), qs = SE.steps.filter((s) => s.k === 'ctrl' || s.k === 'fin').flatMap((s) => s.items);
     const right = qs.reduce((a, x) => a + (x.v || 0), 0);
     const kinds = ['err', 'rat', 'flash', 'vf', 'qcm', 'quiz', 'og', 'chrono', 'placer', 'plan', 'rap'].filter((k) => SE.res[k]);   // (questions de cours : dans « Contrôles »)

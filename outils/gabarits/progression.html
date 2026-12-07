@@ -219,7 +219,8 @@ main{padding-block:18px 48px}
 .rank .gr{display:flex;align-items:center;gap:12px}
 .rank .gr b{display:block;font-size:15.5px}.rank .gr small{color:var(--sub);font-size:12.5px}
 .rank .gbar{height:7px;border-radius:9px;background:var(--line);margin:10px 0 4px;overflow:hidden}.rank .gbar.m{margin-top:0}.rank .gbar.m i{background:linear-gradient(90deg,#1C5FA8,#5A8FD0)}.rank .gbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#B8860B,#F2C94C)}
-.rank .lad{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 2px}
+.rank .lad{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:4px;margin:12px 0 2px;justify-items:center}
+.rank .lad .med{width:100%;height:auto;max-width:30px;aspect-ratio:1}
 .rank .med{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 32% 28%,color-mix(in srgb,var(--g) 55%,#fff),var(--g) 62%,color-mix(in srgb,var(--g) 70%,#000))}
 .rank .med svg{width:54%;height:54%;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .rank .med.lock{filter:grayscale(1);opacity:.35}.rank .med.big{width:46px;height:46px}.rank .med.here{box-shadow:0 0 0 2px var(--card),0 0 0 4px #E0B21F}
@@ -230,6 +231,29 @@ main{padding-block:18px 48px}
 .rank li .p{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
 .rank li.you{background:color-mix(in srgb,#E0B21F 14%,transparent);border-radius:8px}
 .rank li.gap{justify-content:center;color:var(--sub);border:0;padding:2px}
+.rk-now{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 0}
+.rk-now div{padding:8px 10px;border-radius:12px;background:var(--bg2);text-align:center}
+.rk-now b{display:block;font:800 17px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:light-dark(#8A6410,#E0B341)}
+.rk-now small{font-size:11.5px;color:var(--sub)}
+.rk-seg{display:flex;gap:4px;margin:14px 0 0;padding:3px;border-radius:999px;background:var(--bg2);width:max-content;max-width:100%}
+.rk-seg button{border:0;background:transparent;color:var(--sub);font:700 12.5px Inter,system-ui,sans-serif;padding:6px 12px;border-radius:999px;cursor:pointer}
+.rk-seg button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.rank .rk-seg + ol{border-top:0;margin-top:8px}
+.rk-det{margin:12px 0 0;border-top:1px solid var(--line);padding-top:10px}
+.rk-det summary{cursor:pointer;font:700 13.5px Inter,system-ui,sans-serif;color:var(--ink)}
+.rk-src{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px}
+.rank .rk-src li{display:grid;grid-template-columns:minmax(0,11.5em) 1fr auto;align-items:center;gap:10px;padding:0;border:0;font-size:13px}
+.rk-src span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk-src i{height:8px;border-radius:4px;background:var(--bg2);overflow:hidden}
+.rk-src u{display:block;height:100%;border-radius:0 4px 4px 0;background:light-dark(#B8860B,#D9A928)}
+.rk-src b{font-variant-numeric:tabular-nums;font-size:13px;min-width:4.5em;text-align:right}
+.rk-bar{margin:10px 0 0;display:grid;grid-template-columns:minmax(0,10.5em) 1fr;gap:7px 12px;font-size:13px}
+.rk-bar dt{font-weight:700}.rk-bar dd{margin:0;color:var(--sub)}
+.rk-how{font-size:12.5px;color:var(--sub);margin:10px 0 0;line-height:1.5}
+.rk-lad{list-style:none;margin:10px 0 0;padding:0;border:0}
+.rank .rk-lad li{gap:10px;padding:5px 2px;border-bottom:1px solid var(--line)}
+.rk-lad li span{display:flex;flex-direction:column}.rk-lad li small{color:var(--sub);font-size:12px}.rk-lad li b{font-size:13.5px}
+@media(max-width:520px){.rk-bar{grid-template-columns:1fr;gap:2px}.rk-bar dd{margin-bottom:6px}.rank .rk-src li{grid-template-columns:minmax(0,8.5em) 1fr auto}}
 .rank .msg{color:var(--sub);font-size:13.5px;margin:10px 0 0}
 .plan .ph{padding:22px 24px}
 .plan .ph h2{font-size:clamp(24px,2.4vw,32px)}
@@ -518,27 +542,73 @@ main{padding-block:18px 48px}
   const med = (k, cls = '') => `<span class="med ${cls}" style="--g:${GRADES[k].c}" title="${esc(GRADES[k].t)} · ${GRADES[k].xp.toLocaleString('fr-FR')} pts${GRADES[k].m ? ` et ${Math.round(GRADES[k].m * 100)} % du programme des deux ans maîtrisé` : ''}"><svg viewBox="0 0 24 24"><path d="${GRADES[k].d}"/></svg></span>`;
   const fmt = (n) => Math.round(n).toLocaleString('fr-FR');
   const rankEl = document.getElementById('rank');
-  let board = null, boardErr = '';
+  let board = null, boardErr = '', boardMode = 'tout';
+  // d'où viennent les points : le registre (exercice par exercice) + ce qui est calculé à partir des données enregistrées
+  function sources() {
+    const D = HGG_RANK.derived(), by = window.HGG_PTS ? HGG_PTS.by() : {}, S = window.HGG_PTS ? HGG_PTS.SRC : {};
+    const o = {};
+    for (const k in by) o[k] = (o[k] || 0) + by[k];
+    o.flash = (o.flash || 0) + D.flash + D.mure;
+    o.pb = (o.pb || 0) + D.pb;
+    o.placer = (o.placer || 0) + D.placerS;
+    if (D.kholle) o.kholle = D.kholle;
+    if (D.xp) o.avant = D.xp;
+    const name = (k) => k === 'kholle' ? 'Khôlles' : k === 'avant' ? 'Séances et quiz (avant le barème actuel)' : k === 'flash' ? 'Flashcards (révisées et mûres)' : S[k] || k;
+    return Object.entries(o).filter(([, v]) => v > 0).map(([k, v]) => ({ k, t: name(k), v })).sort((x, y) => y.v - x.v);
+  }
+  // barème : ce que rapporte chaque exercice (le même que dans MODE-D-EMPLOI.md)
+  const BAREME = [
+    ['Séance d\'apprentissage', 'flashcard sue ou vrai/faux +5 · QCM, quiz +10 · question de cours 2 par point de la note · bloc +25 · séance +50 · contrôle parfait +30 · série ×1,5 dès 3, ×2 dès 8'],
+    ['Quiz', '+10 par bonne réponse (niveau 2 ×1,5, niveau 3 ×2) · série ×1,5 dès 3, ×2 dès 8 · moitié avec l\'indice'],
+    ['Flashcards', '+3 par carte révisée · +10 quand une carte devient mûre (revue à 21 jours ou plus)'],
+    ['Mes erreurs', '+8 par erreur corrigée · +2 par erreur revue'],
+    ['Défi du jour', '+15 par bonne réponse (+3 en le rejouant) · +30 pour un 10/10'],
+    ['Mode 2 minutes', '+10 par bonne réponse, jusqu\'à +20 en série'],
+    ['Questions de cours', '2 points par point de la note sur 20 (jusqu\'à +40)'],
+    ['Page blanche', '20 × ta meilleure note sur le sujet + 40 par tentative corrigée (5 au plus par sujet)'],
+    ['Plan de dissertation', '+10 par partie à sa place et par exemple bien rangé'],
+    ['Ordre de grandeur', '+10 pile · +7 très proche · +4 bon ordre de grandeur'],
+    ['Placer : frise et carte', 'jusqu\'à +10 par réponse · jusqu\'à +10 par série terminée'],
+    ['Jeux de géographie', '+10 du premier coup · +5 au 2e essai · +3 au 3e'],
+    ['Frises', '+5 par case juste · +20 si tout est juste du premier coup'],
+    ['Cartes mentales', '+5 par élément retrouvé · +1 par élément revu'],
+    ['Me tester (fiches)', '+4 par article su · +1 par article à revoir'],
+    ['Méthode', '+3 par phrase type révisée · +8 par bonne formulation · +5 par bloc d\'introduction à sa place'],
+    ['Khôlle', '+150 par khôlle enregistrée'],
+    ['Bonus du jour', 'au premier exercice de la journée : +20, et +5 par jour d\'affilée (jusqu\'à +50)'],
+  ];
   function drawRank() {
     storeMastery();
     const R = HGG_RANK.now(), xp = R.pts, k = R.k, nx = GRADES[k + 1], sh = R.m.share;
+    const P = window.HGG_PTS, td = P ? P.onDay(P.day()) : 0, wk = P ? P.week() : 0, wid = P ? P.weekId() : '';
     const me = window.HGG_CLOUD && HGG_CLOUD.user && HGG_CLOUD.user();
-    const pos = board && me ? board.findIndex((x) => x.id === me.uid) : -1;
+    // deux classements : depuis le début (total) et cette semaine (points gagnés depuis lundi)
+    let B = board;
+    if (B && boardMode === 'sem') B = B.map((x) => (me && x.id === me.uid ? { ...x, w: wk, wk: wid } : x)).filter((x) => x.wk === wid && x.w > 0).sort((x, y) => y.w - x.w);
+    const pos = B && me ? B.findIndex((x) => x.id === me.uid) : -1;
     let list = '';
-    if (board && board.length) {
-      const row = (x, i) => `<li class="${me && x.id === me.uid ? 'you' : ''}"><span class="n">${i + 1}</span>${med(me && x.id === me.uid ? k : Math.min(x.g || 0, GRADES.length - 1))}<span>${esc(x.nom || 'Anonyme')}${me && x.id === me.uid ? ' (toi)' : ''}</span><span class="p">${fmt(x.xp)} pts</span></li>`;
-      list = '<ol>' + board.slice(0, 10).map(row).join('') + (pos >= 10 ? `<li class="gap">…</li>${row(board[pos], pos)}` : '') + '</ol>';
+    if (B && B.length) {
+      const row = (x, i) => `<li class="${me && x.id === me.uid ? 'you' : ''}"><span class="n">${i + 1}</span>${med(me && x.id === me.uid ? k : Math.min(x.g || 0, GRADES.length - 1))}<span>${esc(x.nom || 'Anonyme')}${me && x.id === me.uid ? ' (toi)' : ''}</span><span class="p">${boardMode === 'sem' ? '+' + fmt(x.w) : fmt(x.xp)} pts</span></li>`;
+      list = '<ol>' + B.slice(0, 10).map(row).join('') + (pos >= 10 ? `<li class="gap">…</li>${row(B[pos], pos)}` : '') + '</ol>';
     }
     // ce qui manque pour le grade suivant : des points, de la maîtrise, ou les deux
     const need = nx ? [xp < nx.xp ? `${fmt(nx.xp - xp)} pts` : '', sh < nx.m ? `${Math.round(nx.m * 100)} % du programme des 2 ans maîtrisé (tu en es à ${(sh * 100).toFixed(1).replace('.', ',')} %)` : ''].filter(Boolean).join(' et ') : '';
     const pPts = nx ? Math.min(1, (xp - GRADES[k].xp) / (nx.xp - GRADES[k].xp)) : 1, pM = nx && nx.m > GRADES[k].m ? Math.min(1, Math.max(0, (sh - GRADES[k].m) / (nx.m - GRADES[k].m))) : 1;
-    rankEl.innerHTML = `<div class="rh"><h2>Classement</h2><div class="me">${pos >= 0 ? `${pos + 1}<sup style="font-size:.5em">${pos ? 'e' : 'er'}</sup>` : '–'}<small>${board ? `sur ${board.length} joueur${board.length > 1 ? 's' : ''}` : 'aux points'}</small></div></div>` +
+    const src = sources(), top = src.length ? src[0].v : 1;
+    const wasOpen = {}; rankEl.querySelectorAll('details[data-d]').forEach((d) => { wasOpen[d.dataset.d] = d.open; });   // un volet ouvert le reste quand le classement arrive
+    rankEl.innerHTML = `<div class="rh"><h2>Classement</h2><div class="me">${pos >= 0 ? `${pos + 1}<sup style="font-size:.5em">${pos ? 'e' : 'er'}</sup>` : '–'}<small>${B ? `sur ${B.length} joueur${B.length > 1 ? 's' : ''}${boardMode === 'sem' ? ' cette semaine' : ''}` : 'aux points'}</small></div></div>` +
       `<div class="rb"><div class="gr">${med(k, 'big here')}<div><b>${esc(GRADES[k].t)}</b><small>${fmt(xp)} pts · ${(sh * 100).toFixed(1).replace('.', ',')} % du programme des 2 ans maîtrisé${nx ? `<br>Pour devenir ${esc(nx.t)} : encore ${need}` : ' · grade maximal'}</small></div></div>` +
       `<div class="gbar" title="Points"><i style="width:${Math.round(pPts * 100)}%"></i></div><div class="gbar m" title="Maîtrise du programme"><i style="width:${Math.round(pM * 100)}%"></i></div>` +
+      `<div class="rk-now"><div><b>+${fmt(td)}</b><small>aujourd'hui</small></div><div><b>+${fmt(wk)}</b><small>cette semaine</small></div><div><b>${fmt(xp)}</b><small>au total</small></div></div>` +
       `<div class="lad" aria-label="Les grades">${GRADES.map((_, i) => med(i, i > k ? 'lock' : i === k ? 'here' : '')).join('')}</div>` +
-      (list || `<p class="msg">${boardErr || (!me ? 'Connecte-toi (menu ☰) pour apparaître au classement.' : board ? 'Personne au classement pour l\'instant.' : 'Chargement du classement…')}</p>`) +
-      `<span data-bulb="">Points : séances et quiz, flashcards révisées (+2) et mûres (+10), séries Placer, pages blanches, khôlles. Grades : il faut des points ET une part du programme des deux ans maîtrisée (33 chapitres) ; le dernier grade, Secrétaire général de l'ONU, demande d'avoir appris tous les chapitres des deux années. Barre dorée : points ; barre bleue : maîtrise.</span></div>`;
+      `<div class="rk-seg" role="tablist" aria-label="Classement">${[['tout', 'Depuis le début'], ['sem', 'Cette semaine']].map(([m, t]) => `<button type="button" role="tab" data-bm="${m}" aria-selected="${boardMode === m}">${t}</button>`).join('')}</div>` +
+      (list || `<p class="msg">${boardErr || (!me ? 'Connecte-toi (menu ☰) pour apparaître au classement.' : B ? (boardMode === 'sem' ? 'Personne n\'a encore gagné de points cette semaine.' : 'Personne au classement pour l\'instant.') : 'Chargement du classement…')}</p>`) +
+      (src.length ? `<details class="rk-det" data-d="src"${wasOpen.src ? ' open' : ''}><summary>D'où viennent tes points</summary><ul class="rk-src">${src.map((x) => `<li><span>${esc(x.t)}</span><i><u style="width:${Math.max(1.5, x.v / top * 100).toFixed(1)}%"></u></i><b>${fmt(x.v)}</b></li>`).join('')}</ul></details>` : '') +
+      `<details class="rk-det" id="points" data-d="bar"${wasOpen.bar || (wasOpen.bar == null && location.hash === '#points') ? ' open' : ''}><summary>Barème : ce que rapporte chaque exercice</summary><dl class="rk-bar">${BAREME.map(([t, d]) => `<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join('')}</dl>` +
+      `<p class="rk-how">Tous les exercices du site rapportent des points, qui s'affichent en direct (★ en haut à droite). Les grades demandent des points ET une part du programme des deux ans maîtrisée (33 chapitres) : le dernier grade, ${esc(GRADES[GRADES.length - 1].t)}, demande d'avoir appris tous les chapitres des deux années.</p></details>` +
+      `<details class="rk-det" data-d="lad"${wasOpen.lad ? ' open' : ''}><summary>Les ${GRADES.length} grades</summary><ol class="rk-lad">${GRADES.map((G, i) => `<li class="${i <= k ? 'got' : ''}">${med(i, i > k ? 'lock' : i === k ? 'here' : '')}<span><b>${esc(G.t)}</b><small>${i ? fmt(G.xp) + ' pts' + (G.m ? ` · ${Math.round(G.m * 100)} % du programme maîtrisé` : '') : 'dès le départ'}</small></span></li>`).join('')}</ol></details></div>`;
   }
+  rankEl.addEventListener('click', (e) => { const b = e.target.closest('[data-bm]'); if (b && b.dataset.bm !== boardMode) { boardMode = b.dataset.bm; drawRank(); } });
   // maîtrise par chapitre (articles maîtrisés / articles), gardée pour le calcul des grades sur tout le site
   function storeMastery() {
     try { const ch = {}; compute().forEach((c) => { ch[c.f.file] = [c.items.filter((x) => x.lv === 3).length, c.items.length]; }); localStorage.setItem('hgg-maitrise', JSON.stringify({ ch, at: Date.now() })); } catch (e) {}
@@ -560,6 +630,7 @@ main{padding-block:18px 48px}
   addEventListener('hgg-sync', drawRank);   // après la définition des fonctions de statistiques
   addEventListener('hgg-sync', () => { SRS = load('hgg-srs', {}); if (!planEdit) drawPlan(); });
   if (location.hash === '#plan') setTimeout(() => planEl.scrollIntoView({ block: 'start' }), 50);
+  if (location.hash === '#points') setTimeout(() => { const d = document.getElementById('points'); if (d) d.scrollIntoView({ block: 'start' }); }, 80);
 
   // ---------- statistiques ----------
   const sp = document.getElementById('fc');

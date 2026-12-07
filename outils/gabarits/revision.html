@@ -403,6 +403,7 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
     if (!card || !card.err || !shown) return;
     snap(card); flashDone();
     if (ok) HGG_ERR.ok(card.id); else HGG_ERR.again(card.id);
+    if (window.HGG_PTS) HGG_PTS.add('erreurs', ok ? 8 : 2, { at: pane.querySelector('.flash') });   // erreur corrigée +8, revue +2
     if (navigator.vibrate) try { navigator.vibrate(ok ? 12 : [8, 40, 8]); } catch (e) {}
     studyErr();
   }
@@ -479,6 +480,8 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
     r.t = Date.now();   // date de la révision : sert à fusionner la progression entre appareils
     SRS[card.id] = r;
     save('hgg-srs', SRS);
+    // points (calculés à partir du journal et du planning, voir rang.js) : +3 par carte révisée, +10 quand elle devient mûre (21 jours)
+    if (window.HGG_PTS) { const B = HGG_RANK.B, mure = (x) => x && x.s === 'review' && x.ivl >= 21; HGG_PTS.show(B.flash + (mure(r) && !mure(s) ? B.mure : 0), { at: pane.querySelector('.flash') }); }
     study();
   }
   pane.addEventListener('click', (e) => {
