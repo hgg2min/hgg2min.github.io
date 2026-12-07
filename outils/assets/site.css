@@ -225,6 +225,27 @@ html:not([style*="--tool"]) .lhead::after{height:1px;background:var(--line);opac
 /* hors ligne / en ligne */
 .hgg-net{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:10003;transform:translate(-50%,12px);max-width:90vw;padding:9px 16px;border-radius:999px;background:rgba(28,28,26,.9);color:#fff;font:600 13px Inter,system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 .hgg-net.on{opacity:1;transform:translate(-50%,0)}
+.hgg-net{max-width:min(560px,90vw);border-radius:16px;text-align:center;line-height:1.4}
+/* hors ligne : ce qui demande internet est grisé (et bloqué par nav.js) */
+html.hgg-off [data-net],html.hgg-off a[href^="http"]:not([href*="hgg2min.github.io"]){opacity:.42;filter:grayscale(1);cursor:not-allowed}
+html.hgg-off [data-net-hide]{display:none!important}
+.hgg-offpill{position:fixed;left:12px;bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:10002;display:none;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;border:1px solid var(--line,#E4E0D8);background:var(--card,#fff);color:var(--ink,#1C1C1A);font:700 12.5px Inter,system-ui,sans-serif;box-shadow:0 6px 18px -8px rgba(0,0,0,.35);cursor:pointer}
+.hgg-offpill i{width:8px;height:8px;border-radius:50%;background:#C2771C}
+html.hgg-off .hgg-offpill{display:inline-flex}
+.hgg-offst{margin:8px 4px 0;font:600 12.5px Inter,system-ui,sans-serif;color:var(--sub,#6B6456)}
+.hgg-offst:empty{display:none}
+/* installer sur ce Mac */
+.hgg-instv{position:fixed;inset:0;z-index:10005;display:grid;place-items:center;padding:16px;background:rgba(20,20,18,.45);backdrop-filter:blur(3px)}
+.hgg-inst-d{position:relative;width:min(480px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:26px 26px 20px;border-radius:20px;background:var(--card,#fff);color:var(--ink,#1C1C1A);box-shadow:0 30px 70px -30px rgba(0,0,0,.5);font:400 15px/1.5 Inter,system-ui,sans-serif}
+.hgg-inst-d img{width:64px;height:64px;border-radius:16px;display:block;margin:0 0 12px}
+.hgg-inst-d h2{margin:0 0 6px;font:700 23px/1.2 "Source Serif 4",Georgia,serif}
+.hgg-inst-d h3{margin:16px 0 4px;font:800 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--sub,#6B6456)}
+.hgg-inst-d p{margin:0 0 10px;color:var(--sub,#5B564C)}
+.hgg-inst-d ol{margin:6px 0 0;padding-left:22px}.hgg-inst-d li{margin:0 0 6px}
+.hgg-inst-d .nb{margin-top:14px;font-size:13.5px;padding:10px 12px;border-radius:10px;background:var(--bg2,#F1EEE7)}
+.hgg-inst-d .w{color:#B3372C}
+.hgg-inst-d .x{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:0;background:var(--bg2,#F1EEE7);color:var(--ink,#1C1C1A);font-size:15px;cursor:pointer}
+@media print{.hgg-offpill,.hgg-instv{display:none!important}}
 /* impression : uniquement le contenu, sans barres ni boutons */
 @media print{
   .top,.topbar,.hgg-drawer,.hgg-veil,.hgg-burger,.hgg-credit,.hgg-net,.hgg-back,.hgg-return,.hgg-gear,.hgg-menu,.rl-nav,.quick,footer{display:none!important}

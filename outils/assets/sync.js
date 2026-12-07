@@ -305,12 +305,12 @@ function render() {
   if (!box) return;
   box.innerHTML = user
     ? `<p class="lab">Compte</p><div class="acc"><b>${(user.displayName || user.email || '').replace(/[<>&]/g, '')}</b><span class="st">Synchronisé</span>` +
-      `<button type="button" class="out">Se déconnecter</button></div>` +
+      `<button type="button" class="out" data-net="Se déconnecter demande une connexion internet.">Se déconnecter</button></div>` +
       (DIAG ? `<p class="diag">UID : <code>${user.uid}</code><br>Compteur : ${diag.replace(/[<>&]/g, '')}</p>` : '') +
       (admin ? '<div class="live" title="Navigateurs ayant le site ouvert dans les 2 dernières minutes (visible seulement par toi)"></div><div class="who" hidden></div>' +
-        `<button type="button" class="accbtn" aria-expanded="${accOpen}">👥 Comptes et exclusions <em>${accOpen ? '▴' : '▾'}</em></button><div class="accl"${accOpen ? '' : ' hidden'}></div>` : '') +
+        `<button type="button" class="accbtn" data-net="La gestion des comptes demande une connexion internet." aria-expanded="${accOpen}">👥 Comptes et exclusions <em>${accOpen ? '▴' : '▾'}</em></button><div class="accl"${accOpen ? '' : ' hidden'}></div>` : '') +
       '<p class="why">Quand tu es connecté, ton nom apparaît dans la liste des personnes en ligne, visible seulement par l\'administrateur du site.</p>'
-    : '<p class="lab">Compte</p><button type="button" class="in">Se connecter avec Google</button>' +
+    : '<p class="lab">Compte</p><button type="button" class="in" data-net="La connexion au compte demande internet.">Se connecter avec Google</button>' +
       '<p class="why">Pour retrouver tes cibles « par cœur » et ta progression des flashcards sur tous tes appareils. Données de révision stockées dans Firebase (Google), supprimables sur demande.</p>';
   showLive(); showAccounts();
 }

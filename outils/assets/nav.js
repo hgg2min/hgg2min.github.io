@@ -534,10 +534,17 @@
     drawer.addEventListener('click', function (e) { if (e.target.closest('a[href^="#"]')) close(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
     // « Installer l'appli » : proposé dans le menu quand le navigateur le permet
-    var inst = document.createElement('button'); inst.type = 'button'; inst.className = 'focus hgg-inst'; inst.hidden = !window.__hggInstall; inst.textContent = "📲 Installer l'appli sur cet appareil";
+    var inst = document.createElement('button'); inst.type = 'button'; inst.className = 'focus hgg-inst';
+    var IS_MAC = /Macintosh/.test(navigator.userAgent) && !('ontouchend' in document);
+    inst.hidden = window.HGG_APP.installed() || !(window.__hggInstall || IS_MAC);
+    inst.textContent = IS_MAC ? "💻 Installer sur ce Mac (marche hors ligne)" : "📲 Installer l'appli sur cet appareil";
     sets.appendChild(inst);
-    window.addEventListener('hgg-installable', function () { inst.hidden = false; });
-    inst.addEventListener('click', function (e) { e.stopPropagation(); var p = window.__hggInstall; if (!p) return; p.prompt(); p.userChoice.then(function () { window.__hggInstall = null; inst.hidden = true; }); });
+    // état du hors ligne : tout le site est-il déjà téléchargé ?
+    var offl = document.createElement('p'); offl.className = 'hgg-offst'; sets.appendChild(offl);
+    function drawOff(st) { offl.textContent = !st ? '' : st.done >= st.total ? '✓ Tout le site est disponible hors ligne' : '⏳ Préparation du hors ligne… ' + Math.round(st.done / st.total * 100) + ' %'; }
+    window.HGG_APP.offline().then(drawOff); window.addEventListener('hgg-offline', function (e) { drawOff(e.detail); });
+    window.addEventListener('hgg-installable', function () { inst.hidden = window.HGG_APP.installed(); });
+    inst.addEventListener('click', function (e) { e.stopPropagation(); close(); window.HGG_APP.install(); });
   });
 
   // ---------- appli hors ligne (service worker) + rappel quotidien ----------
@@ -597,13 +604,79 @@
     }, ms);
   })();
   // hors ligne : on prévient une fois, discrètement
-  function netToast(on) {
+  // ---------- hors ligne : tout le site reste utilisable ; ce qui demande internet est grisé et bloqué ----------
+  var docEl = document.documentElement;
+  var online = function () { return navigator.onLine !== false; };
+  window.HGG_NET = { on: online };
+  function netToast(txt, ms) {
+    if (!document.body) return;
     var t = document.querySelector('.hgg-net'); if (!t) { t = document.createElement('div'); t.className = 'hgg-net'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
-    t.textContent = on ? '✓ De nouveau en ligne' : 'Hors ligne : les pages déjà ouvertes restent disponibles';
-    t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(function () { t.classList.remove('on'); }, on ? 2200 : 4500);
+    t.textContent = txt;
+    t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(function () { t.classList.remove('on'); }, ms || 3500);
   }
-  window.addEventListener('offline', function () { netToast(false); });
-  window.addEventListener('online', function () { netToast(true); });
+  var NEED = 'Il faut une connexion internet pour ça. Tout le reste du site marche hors ligne.';
+  function pill() {
+    if (!document.body || document.querySelector('.hgg-offpill')) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'hgg-offpill';
+    b.innerHTML = '<i></i>Hors ligne';
+    b.title = 'Pas de connexion : fiches, flashcards, exercices et progression marchent normalement. Connexion au compte, synchronisation, classement, recherche Google et liens vers d\'autres sites reviendront avec internet.';
+    b.addEventListener('click', function () { netToast(b.title, 7000); });
+    document.body.appendChild(b);
+  }
+  function setNet(changed) {
+    docEl.classList.toggle('hgg-off', !online());
+    if (!online()) pill();
+    window.dispatchEvent(new Event('hgg-net'));
+    if (changed) netToast(online() ? '✓ De nouveau en ligne : synchronisation et classement reprennent' : 'Hors ligne : tout le site reste disponible ; ce qui demande internet est grisé', online() ? 2600 : 4500);
+  }
+  setNet(false);
+  document.addEventListener('DOMContentLoaded', function () { setNet(false); });
+  window.addEventListener('offline', function () { setNet(true); });
+  window.addEventListener('online', function () { setNet(true); });
+  // un lien vers un autre site, ou un bouton marqué data-net : bloqué sans connexion, avec une explication
+  document.addEventListener('click', function (e) {
+    if (online() || !e.target.closest) return;
+    var el = e.target.closest('[data-net], a[href]'); if (!el) return;
+    if (el.tagName === 'A' && !el.hasAttribute('data-net') && (!/^https?:/.test(el.href) || el.origin === location.origin)) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    netToast(el.getAttribute('data-net') || NEED, 4000);
+  }, true);
+  var wopen = window.open;
+  window.open = function (u) {
+    try { if (!online() && u && new URL(u, location.href).origin !== location.origin) { netToast(NEED, 4000); return null; } } catch (e) {}
+    return wopen.apply(window, arguments);
+  };
+
+  // ---------- installer l'appli (Mac : Safari « Ajouter au Dock », Chrome / Edge « Installer ») ----------
+  window.HGG_APP = {
+    installed: function () { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; },
+    offline: function () {
+      if (!window.caches) return Promise.resolve(null);
+      return caches.open('hgg-files').then(function (c) { return c.match('/__hgg-ready'); }).then(function (m) { return m ? m.json() : null; })
+        .then(function (r) { return r ? { done: r.total, total: r.total } : (SW_OK ? { done: 0, total: 1 } : null); }).catch(function () { return null; });
+    },
+    install: function () {
+      var p = window.__hggInstall;
+      if (p) { p.prompt(); p.userChoice.then(function () { window.__hggInstall = null; }); return; }
+      var ua = navigator.userAgent, saf = /Safari/.test(ua) && !/Chrome|Chromium|Edg|Firefox|OPR/.test(ua), chr = /Chrome|Edg/.test(ua);
+      var v = document.createElement('div'); v.className = 'hgg-instv';
+      v.innerHTML = '<div class="hgg-inst-d" role="dialog" aria-modal="true" aria-label="Installer sur ce Mac"><button type="button" class="x" aria-label="Fermer">✕</button>' +
+        '<img src="' + BASE + 'assets/icone-192.png" alt=""><h2>Installer L\'HGG sur ce Mac</h2>' +
+        '<p>Une fois installée, l\'appli s\'ouvre dans sa propre fenêtre, depuis le Dock ou le bureau, <b>même sans connexion</b> : tout le site est déjà téléchargé.</p>' +
+        (saf ? '<ol><li>Dans la barre des menus de Safari : <b>Fichier ▸ Ajouter au Dock…</b></li><li>Clique sur <b>Ajouter</b>. L\'icône apparaît dans le Dock.</li></ol>'
+          : chr ? '<ol><li>Clique sur l\'icône <b>⊕ Installer</b> à droite de la barre d\'adresse<br><small>(ou menu ⋮ ▸ <b>Caster, enregistrer et partager ▸ Installer la page en tant qu\'appli</b>)</small></li><li>Confirme avec <b>Installer</b>.</li></ol>'
+          : '<p class="w">Ce navigateur ne sait pas installer d\'appli. Ouvre le site dans <b>Safari</b> (macOS Sonoma ou plus récent) ou <b>Google Chrome</b>, puis reviens ici.</p>') +
+        '<h3>Et sur le bureau ?</h3><ol><li>Ouvre le <b>Finder</b> ▸ menu <b>Aller ▸ Départ</b> ▸ dossier <b>Applications</b>' + (chr && !saf ? ' ▸ <b>Chrome Apps</b>' : '') + '.</li><li>Fais glisser <b>L\'HGG</b> sur le bureau en maintenant <b>⌥ Option + ⌘ Commande</b> : un raccourci est créé.</li></ol>' +
+        '<p class="nb">Ouvre l\'appli au moins une fois avec internet : elle télécharge alors tout le site. Ensuite, elle se met à jour toute seule dès que tu es en ligne.</p></div>';
+      function shut() { v.remove(); }
+      v.addEventListener('click', function (e) { if (e.target === v || e.target.closest('.x')) shut(); });
+      document.addEventListener('keydown', function k(e) { if (e.key === 'Escape') { shut(); document.removeEventListener('keydown', k); } });
+      document.body.appendChild(v);
+    },
+  };
+  if (SW_OK) navigator.serviceWorker.addEventListener('message', function (e) {
+    if (e.data && e.data.hgg === 'offline') window.dispatchEvent(new CustomEvent('hgg-offline', { detail: e.data }));
+  });
 })();
 
 // ---------- accès réservé aux comptes : écran de connexion tant qu'on n'est pas connecté ----------
@@ -635,7 +708,9 @@
     box.innerHTML = '<div class="gc"><img src="' + (window.HGG_BASE || '') + 'assets/icone-192.png" alt=""><h1>' + (banned ? 'Accès retiré' : 'Connecte-toi pour réviser') + '</h1>' +
       '<p>' + (banned ? 'L\'administrateur du site a retiré l\'accès à ce compte.' : 'Le site est réservé aux élèves inscrits. Connecte-toi avec ton compte Google : ta progression te suivra aussi sur tous tes appareils.') + '</p>' +
       '<button type="button" class="gb">' + G + (banned ? 'Utiliser un autre compte' : 'Se connecter avec Google') + '</button>' +
-      '<small class="gm">' + (msg && !banned ? '<span class="ge">' + msg + '</span>' : 'Ton nom est visible seulement par l\'administrateur du site.') + '</small></div>';
+      '<small class="gm">' + (navigator.onLine === false && !banned ? '<span class="ge">Pas de connexion internet. La première connexion en demande une ; ensuite, l\'appli marche aussi hors ligne.</span>' : msg && !banned ? '<span class="ge">' + msg + '</span>' : 'Ton nom est visible seulement par l\'administrateur du site.') + '</small></div>';
+    if (navigator.onLine === false && !banned) box.querySelector('.gb').disabled = true;
+    window.addEventListener('online', function () { if (box) draw(msg); }, { once: true });
     box.querySelector('.gb').addEventListener('click', function () {
       if (!window.HGG_CLOUD || !window.HGG_CLOUD.login) { box.querySelector('.gm').innerHTML = '<span class="ge">Connexion impossible pour le moment : vérifie ta connexion internet puis recharge la page.</span>'; return; }
       this.disabled = true; var b = this;
@@ -644,7 +719,11 @@
   }
   window.HGG_GATE = {
     open: function () { try { localStorage.setItem('hgg-auth', '1'); } catch (e) {} root.classList.remove('hgg-gate'); if (box) { box.remove(); box = null; } },
-    close: function (msg) { try { localStorage.removeItem('hgg-auth'); } catch (e) {} root.classList.add('hgg-gate'); draw(msg); },
+    close: function (msg) {
+      // hors ligne, un compte déjà connecté sur cet appareil garde l'accès (l'appli marche sans internet)
+      if (msg !== 'banni' && navigator.onLine === false && known) return;
+      try { localStorage.removeItem('hgg-auth'); } catch (e) {} root.classList.add('hgg-gate'); draw(msg);
+    },
   };
   if (!known) draw();
 })();

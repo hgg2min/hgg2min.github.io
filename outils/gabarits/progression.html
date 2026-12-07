@@ -456,7 +456,7 @@ main{padding-block:18px 48px}
   function agendaHtml() {
     const E = echs(), list = E.list.filter((e) => e.d >= today());
     const fmtD = (d) => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
-    return `<div class="agenda"><div class="ag-h"><b>📅 Mon agenda <span data-bulb="">Le site repère dans ton agenda les DS et colles de géopolitique (titre avec « DS » ou « colle » et « géopo », « HGG » ou « GG ») et la prochaine devient automatiquement ton échéance.</span></b><button class="g" type="button" id="ag-g">${E.srcs['Google Agenda'] ? 'Actualiser' : 'Connecter'} Google Agenda</button><label class="btn" for="ag-f">${Object.keys(E.srcs).some((n) => n !== 'Google Agenda') ? 'Ajouter un autre .ics' : 'Importer des .ics (Pronote, Apple…)'}</label><input type="file" id="ag-f" accept=".ics,text/calendar" multiple hidden></div>` +
+    return `<div class="agenda"><div class="ag-h"><b>📅 Mon agenda <span data-bulb="">Le site repère dans ton agenda les DS et colles de géopolitique (titre avec « DS » ou « colle » et « géopo », « HGG » ou « GG ») et la prochaine devient automatiquement ton échéance.</span></b><button class="g" type="button" id="ag-g" data-net="Google Agenda demande une connexion internet (l'import d'un fichier .ics, lui, marche hors ligne).">${E.srcs['Google Agenda'] ? 'Actualiser' : 'Connecter'} Google Agenda</button><label class="btn" for="ag-f">${Object.keys(E.srcs).some((n) => n !== 'Google Agenda') ? 'Ajouter un autre .ics' : 'Importer des .ics (Pronote, Apple…)'}</label><input type="file" id="ag-f" accept=".ics,text/calendar" multiple hidden></div>` +
       (Object.keys(E.srcs).length ? `<div class="ag-src">${Object.keys(E.srcs).map((n) => `<span>${esc(n.replace(/^fichier /, '📄 '))} · ${E.srcs[n].list.filter((e) => e.d >= today()).length}<button type="button" data-rm="${esc(n)}" aria-label="Retirer ${esc(n)}">✕</button></span>`).join('')}</div>` : '') +
       (list.length ? `<ul>${list.slice(0, 5).map((e, i) => `<li><span class="k${e.k === 'colle' ? ' c' : ''}">${e.k === 'colle' ? 'Colle' : 'DS'}</span><span>${esc(e.t || e.lab)}<small>${fmtD(e.d)} · J-${Math.max(0, Math.round((new Date(e.d + 'T12:00:00') - new Date(today() + 'T12:00:00')) / DAY))}</small></span>${i ? `<button type="button" data-use="${e.d}">Viser celle-ci</button>` : ''}</li>`).join('')}</ul>` : '') +
       `<p class="msg" id="ag-m">${E.at ? `Dernière lecture le ${new Date(E.at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}.` : ''}</p></div>`;
@@ -614,6 +614,7 @@ main{padding-block:18px 48px}
     try { const ch = {}; compute().forEach((c) => { ch[c.f.file] = [c.items.filter((x) => x.lv === 3).length, c.items.length]; }); localStorage.setItem('hgg-maitrise', JSON.stringify({ ch, at: Date.now() })); } catch (e) {}
   }
   async function loadBoard() {
+    if (navigator.onLine === false) { boardErr = 'Hors ligne : le classement se mettra à jour dès ton retour en ligne. Tes points, eux, continuent de compter.'; drawRank(); return; }
     if (!window.HGG_CLOUD || !HGG_CLOUD.user || !HGG_CLOUD.user()) { drawRank(); return; }
     boardErr = '';
     try { await HGG_CLOUD.pushXp(true); } catch (e) { boardErr = 'Ton score n\'a pas pu être envoyé (' + (e.code || e.message) + ').'; }
@@ -626,6 +627,7 @@ main{padding-block:18px 48px}
   const stick = () => { const z = (ckL.getBoundingClientRect().height / ckL.offsetHeight) || 1; ckL.style.setProperty('--stk', Math.min(64 / z, innerHeight / z - ckL.offsetHeight - 16) + 'px'); };
   if (window.ResizeObserver) new ResizeObserver(stick).observe(ckL); addEventListener('resize', stick); stick();
   addEventListener('hgg-cloud', () => setTimeout(loadBoard, 300));
+  addEventListener('online', () => setTimeout(loadBoard, 1500));
   setTimeout(loadBoard, 1200);
   addEventListener('hgg-sync', drawRank);   // après la définition des fonctions de statistiques
   addEventListener('hgg-sync', () => { SRS = load('hgg-srs', {}); if (!planEdit) drawPlan(); });

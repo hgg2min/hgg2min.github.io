@@ -1070,15 +1070,27 @@ if (HAS_PDF) {
 
 // Appli installable + hors ligne : manifeste et service worker (liste des pages à garder sous la main)
 fs.writeFileSync(path.join(OUT, 'manifest.webmanifest'), JSON.stringify({
-  name: site.titre || "L'HGG en un peu plus de 2 min", short_name: "L'HGG", lang: 'fr', start_url: './index.html', scope: './', display: 'standalone',
+  name: site.titre || "L'HGG en un peu plus de 2 min", short_name: "L'HGG", lang: 'fr', id: './index.html', start_url: './index.html', scope: './', display: 'standalone', display_override: ['standalone', 'minimal-ui'],
   background_color: '#F7F5F0', theme_color: '#1C1C1A', description: 'Fiches, flashcards et exercices pour réviser l\'HGG en prépa.',
   icons: [{ src: 'assets/icone-192.png?v=' + ICON_V, sizes: '192x192', type: 'image/png' }, { src: 'assets/icone-512.png?v=' + ICON_V, sizes: '512x512', type: 'image/png' }, { src: 'assets/icone-512.png?v=' + ICON_V, sizes: '512x512', type: 'image/png', purpose: 'maskable' }, { src: 'assets/icone.svg', sizes: 'any', type: 'image/svg+xml' }],
 }, null, 2));
 {
-  const files = ['./', ...fs.readdirSync(OUT).filter((n) => n.endsWith('.html')), ...fs.readdirSync(path.join(OUT, 'cours')).map((n) => 'cours/' + n), `assets/site.css?v=${CSS_V}`, 'notions.json', 'dates.json', 'assets/logo.svg', 'assets/logo-inverse.svg', 'assets/icone-192.png', 'assets/icone.svg', 'manifest.webmanifest'];
-  const h = createHash('sha1');
-  for (const f of files) { const fp = path.join(OUT, f.split('?')[0]); if (fs.existsSync(fp) && fs.statSync(fp).isFile()) h.update(fs.readFileSync(fp)); }
-  fs.writeFileSync(path.join(OUT, 'sw.js'), asset('sw.js').replace('__V__', h.digest('hex').slice(0, 10)).replace('__FILES__', JSON.stringify(files)));
+  // tous les fichiers du site, chacun avec l'empreinte de son contenu (le service worker ne retélécharge que ceux qui changent)
+  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
+  const files = walk(OUT).map((f) => path.relative(OUT, f).split(path.sep).join('/')).filter((f) => f !== 'sw.js' && !f.startsWith('.')).sort()
+    .map((f) => {
+      let b = fs.readFileSync(path.join(OUT, f));
+      // un PDF porte sa date de fabrication : on l'ignore, sinon il serait retéléchargé à chaque publication
+      if (f.endsWith('.pdf')) b = Buffer.from(b.toString('latin1').replace(/\/(CreationDate|ModDate) \([^)]*\)|\/ID \[[^\]]*\]/g, ''), 'latin1');
+      return [f, createHash('sha1').update(b).digest('hex').slice(0, 10)];
+    });
+  files.unshift(['./', files.find((x) => x[0] === 'index.html')[1]]);
+  const htmls = files.filter(([f]) => f.endsWith('.html')).map(([f]) => fs.readFileSync(path.join(OUT, f), 'utf8'));
+  const fonts = [...new Set(htmls.flatMap((t) => t.match(/https:\/\/fonts\.googleapis\.com\/css2\?[^"']+/g) || []).map((u) => u.replace(/&amp;/g, '&')))];
+  const ext = [...new Set((asset('sync.js').match(/https:\/\/www\.gstatic\.com\/firebasejs\/[^'"]+/g) || []))];
+  const V = createHash('sha1').update(JSON.stringify([files, fonts, ext, asset('sw.js')])).digest('hex').slice(0, 10);
+  fs.writeFileSync(path.join(OUT, 'sw.js'), asset('sw.js').replace('__V__', V).replace('__FILES__', JSON.stringify(files)).replace('__FONTS__', JSON.stringify(fonts)).replace('__EXT__', JSON.stringify(ext)));
+  console.log(`✓ hors ligne : ${files.length} fichiers, ${(files.reduce((n, [f]) => n + (f === './' ? 0 : fs.statSync(path.join(OUT, f)).size), 0) / 1048576).toFixed(1)} Mo, ${fonts.length} polices`);
 }
 
 console.log(`✓ ${fiches.length} fiche(s), ${lexique.length} entrées de lexique → _site/`);

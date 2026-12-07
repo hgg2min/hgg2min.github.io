@@ -648,7 +648,7 @@ main .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important}
   }
   async function loadRank() {
     try {
-      if (!window.HGG_CLOUD || !HGG_CLOUD.user || !HGG_CLOUD.user() || !HGG_CLOUD.topXp) return;
+      if (navigator.onLine === false || !window.HGG_CLOUD || !HGG_CLOUD.user || !HGG_CLOUD.user() || !HGG_CLOUD.topXp) return;
       await HGG_CLOUD.pushXp(); const B = await HGG_CLOUD.topXp(), me = HGG_CLOUD.user().uid, i = B.findIndex((x) => x.id === me);
       rank = i >= 0 ? { i: i + 1, n: B.length } : null; drawMe();
     } catch (e) {}
