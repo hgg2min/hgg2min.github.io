@@ -9,9 +9,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Stardos+Stencil:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <style>
-/* ===== Encyclopédie : une seule barre de recherche, deux volets (termes | dates) =====
-   ordinateur (≥ 1000 px) : les deux volets côte à côte sur toute la largeur, chacun défile pour lui-même ;
-   téléphone : la même barre, et deux onglets juste dessous qui mènent aux mêmes volets */
+/* ===== Encyclopédie : une barre de recherche, la frise des dates, puis trois volets (termes | fiche | dates) =====
+   ordinateur (≥ 1000 px) : liste des termes façon dictionnaire, fiche du terme choisi au centre, dates à droite ;
+   téléphone : la même barre, la frise des dates, deux onglets (termes | dates) ; un terme touché s'ouvre sur place */
 .qbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--top-h,52px));z-index:15;background:var(--bg);padding:10px 0;transition:box-shadow .2s}
 .qbar>.wrap{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
 .qbar.stuck{box-shadow:0 6px 14px -10px rgba(0,0,0,.35);border-bottom:1px solid var(--line)}
@@ -47,7 +47,65 @@ html[data-theme=dark] .vtabs button[aria-selected=true] em{background:rgba(0,0,0
 /* termes */
 .letter{font-family:"Source Serif 4",Georgia,serif;font-size:26px;font-weight:700;margin:22px 0 4px;padding-bottom:4px;border-bottom:2px solid var(--ink);scroll-margin-top:calc(var(--top-h,52px) + var(--qbar-h,64px) + 10px)}
 .letter.small{font-size:19px;color:var(--sub);border-bottom-width:1px}
-.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:0 28px}
+.items{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:10px minmax(0,1fr);gap:0 10px;align-items:baseline;width:100%;text-align:left;padding:8px 10px;margin:1px 0;border:0;border-radius:9px;background:none;color:var(--ink);font:inherit;cursor:pointer}
+.row:hover{background:var(--bg2)}
+.row.on{background:var(--card);box-shadow:0 1px 0 var(--line),0 2px 10px -4px rgba(0,0,0,.18)}
+.row .dot{width:9px;height:9px;border-radius:50%;align-self:center}
+.row .rt{font:600 15px/1.35 Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+.row .rd{grid-column:2;font-size:12.5px;line-height:1.4;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row[aria-expanded=true]{background:var(--bg2)}
+.dot.c-notion{background:#1C5FA8}.dot.c-auteur{background:#1E7A4C}.dot.c-echelle{background:#7A4C9C}.dot.c-chiffre{background:#8A6A14}
+/* fiche du terme (centre sur ordinateur, dépliée sous la ligne sur téléphone) */
+.fiche{padding:18px 4px 8px}
+.fiche .fk{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fiche .fk .tag{margin:0}
+.fiche .ess{font:700 12.5px Inter,system-ui,sans-serif;color:#B3372C}
+.fiche h2{font:700 clamp(26px,3vw,36px)/1.12 "Source Serif 4",Georgia,serif;margin:10px 0 8px;overflow-wrap:anywhere}
+.fiche .fd{font:400 18px/1.55 "Source Serif 4",Georgia,serif;margin:0 0 14px;color:var(--ink)}
+.fiche .fo{display:flex;flex-direction:column;gap:6px;margin:0 0 6px}
+.fiche .fo a{display:inline-flex;align-items:baseline;gap:6px;width:max-content;max-width:100%;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);text-decoration:none;font:600 14px/1.35 Inter,system-ui,sans-serif}
+.fiche .fo a:hover{border-color:var(--ink)}
+.fiche .fo a span{font-weight:500;color:var(--sub)}
+.fiche h3{font:800 11.5px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);margin:20px 0 10px}
+.kd{list-style:none;margin:0;padding:0 0 6px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(72px,1fr);overflow-x:auto;position:relative;scrollbar-width:thin}
+.kd li{position:relative;text-align:center;padding:0 4px}
+.kd li::before{content:"";position:absolute;left:0;right:0;top:31px;height:2px;background:var(--line)}
+.kd li:first-child::before{left:50%}.kd li:last-child::before{right:50%}.kd li:only-child::before{display:none}
+.kd a,.kd div{display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--ink);text-decoration:none;border-radius:8px;padding:2px 2px 6px}
+.kd a:hover{background:var(--bg2)}
+.kd b{font:700 15px "Source Serif 4",Georgia,serif;color:var(--ha)}
+.kd i{position:relative;width:14px;height:14px;border-radius:50%;background:var(--ha);box-shadow:0 0 0 3px var(--card),0 0 0 5px color-mix(in srgb,var(--ha) 35%,transparent)}
+.kd span{font-size:12.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.kd .per b{color:var(--hp)}.kd .per i{background:var(--hp);box-shadow:0 0 0 3px var(--card),0 0 0 5px color-mix(in srgb,var(--hp) 35%,transparent)}
+.see{display:flex;flex-wrap:wrap;gap:6px}
+.see button{font:600 13.5px Inter,system-ui,sans-serif;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.see button:hover{border-color:var(--ink)}
+.fnone{padding:40px 10px;color:var(--sub);text-align:center;line-height:1.55}
+/* frise des dates : où tombent les dates (toutes, ou celles de la recherche) ; une barre touchée filtre */
+:root{--ha:light-dark(#B3372C,#F0857A);--hp:light-dark(#8A6D1E,#E0BE5A);--hb:light-dark(#D9D3C7,#3A3732)}
+.hist{position:relative;margin:2px 0 14px;padding:10px 14px 6px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.hh{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;margin:0 0 4px}
+.hh b{font:800 11.5px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--sub)}
+.hh span{font-size:12.5px;color:var(--sub)}
+.hh .hx{margin-left:auto}
+.hh button{font:700 12.5px Inter,system-ui,sans-serif;border:0;background:none;color:var(--ink);text-decoration:underline;cursor:pointer;padding:0}
+.hbars{display:grid;grid-template-columns:var(--hcols);column-gap:2px;align-items:end;height:84px;padding-top:16px}
+.hbars button{position:relative;height:100%;border:0;padding:0;background:none;cursor:pointer;display:flex;align-items:flex-end;min-width:0}
+.hbars button i{display:block;width:100%;height:var(--h);min-height:2px;border-radius:2px 2px 0 0;background:var(--hb);transition:height .25s,background .2s}
+.hbars button.on i{background:var(--ha)}
+.hbars button.sel i{background:var(--ha);box-shadow:0 0 0 1.5px var(--card),0 0 0 3px var(--ink)}
+.hbars button:hover i,.hbars button:focus-visible i{filter:brightness(.82)}
+.hbars button:focus-visible{outline:none}
+.hbars em{position:absolute;left:50%;bottom:calc(var(--h) + 3px);transform:translateX(-50%);font:800 10.5px Inter,system-ui,sans-serif;font-style:normal;color:var(--ink);white-space:nowrap;pointer-events:none}
+.hbars .av{margin-right:6px}
+.hax{display:grid;grid-template-columns:var(--hcols);column-gap:2px;height:16px;margin-top:3px;border-top:1px solid var(--line)}
+.hax span{position:relative;font:600 10.5px Inter,system-ui,sans-serif;color:var(--sub);white-space:nowrap}
+.hax span s{position:absolute;left:0;top:2px;text-decoration:none}
+.hax .av{margin-right:6px}
+.htip{position:absolute;z-index:5;bottom:calc(100% - 6px);transform:translateX(-50%);min-width:150px;max-width:260px;padding:8px 10px;border-radius:10px;background:var(--ink);color:var(--bg);font:500 12.5px/1.4 Inter,system-ui,sans-serif;pointer-events:none;box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
+.htip b{display:block;font-weight:800}
+.htip[hidden]{display:none}
 .it{padding:11px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;min-width:0}
 .it .t{font-weight:700;font-size:16px}
 .st{color:#B3372C;margin-right:5px}
@@ -81,12 +139,16 @@ html[data-theme=dark] .dli mark{background:rgba(240,133,122,.2)}
 @media(min-width:1000px){
   .lhead>.wrap,.qbar>.wrap,#lxm{max-width:none;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
   .qbar{position:static}
-  .lxg{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:18px;padding-bottom:14px}
+  .lxg{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(340px,1.35fr) minmax(280px,1fr);gap:18px;padding-bottom:14px}
+  #pf .pb{padding:0 26px 22px}
+  .row .rd{display:block}
+  .inl{display:none}
   .pane{height:var(--lx-h,72vh);min-height:440px;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
   .ph{flex:none;padding:12px 16px 10px;background:var(--bg2);border-bottom:1px solid var(--line)}
   .pb{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 16px 18px}
   .letter,.dec{scroll-margin-top:8px}
   .letter:first-child,.pb>.dec:first-child{margin-top:12px}
+  .letter{font-size:20px;margin:16px 0 4px;border-bottom-width:1.5px}
   .go-d{display:none}
   .dli{grid-template-columns:118px 1fr}
 }
@@ -96,6 +158,13 @@ html[data-theme=dark] .dli mark{background:rgba(240,133,122,.2)}
   .vtabs{display:flex;gap:8px;flex-basis:100%}
   .lxg{display:block}
   #lxm.v-d #pt,#lxm:not(.v-d) #pd{display:none}
+  #pf{display:none}
+  .row{padding:10px 6px}
+  .row .rd{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .inl{padding:0 6px 10px;border-bottom:1px solid var(--line)}
+  .inl .fiche{padding-top:6px}
+  .fiche .fd{font-size:17px}
+  .hbars{height:70px}
   .ph{padding-top:8px}
   .ph h2{display:none}
   .dli{grid-template-columns:86px 1fr;padding:9px 4px}
@@ -113,7 +182,7 @@ html[data-theme=dark] .dli mark{background:rgba(240,133,122,.2)}
 
 <div class="lhead"><div class="wrap">
   <h1>Encyclopédie</h1>
-  <p>Tous les termes et toutes les dates de toutes les fiches, au même endroit. Une seule recherche : les mots à gauche, les dates à droite (sur téléphone, les deux onglets sous la barre). Chaque résultat renvoie à l'endroit exact du cours.</p>
+  <p>Tous les termes et toutes les dates de toutes les fiches, au même endroit. Une seule recherche ; la frise du haut montre où tombent les dates (touche une barre pour filtrer) ; les termes à gauche, la fiche du terme choisi au centre, les dates à droite (sur téléphone, deux onglets sous la barre). Chaque résultat renvoie à l'endroit exact du cours.</p>
 </div></div>
 
 <div class="qbar" id="qbar"><div class="wrap">
@@ -127,6 +196,7 @@ html[data-theme=dark] .dli mark{background:rgba(240,133,122,.2)}
 </div></div>
 
 <main class="wrap" id="lxm">
+  <section class="hist" id="hist" aria-label="Où tombent les dates"><div class="hh"><b id="hti">Où tombent les dates</b><span id="hsu"></span><span class="hx" id="hx">Touche une barre pour filtrer</span></div><div class="hbars" id="hbars"></div><div class="hax" id="hax"></div><div class="htip" id="htip" hidden></div></section>
   <div class="lxg" id="lxg">
     <section class="pane" id="pt" aria-label="Termes">
       <div class="ph">
@@ -136,6 +206,7 @@ html[data-theme=dark] .dli mark{background:rgba(240,133,122,.2)}
       </div>
       <div class="pb" id="list"></div>
     </section>
+    <section class="pane" id="pf" aria-label="Fiche du terme" aria-live="polite"><div class="pb" id="fiche"></div></section>
     <section class="pane" id="pd" aria-label="Dates">
       <div class="ph">
         <h2>📅 Dates <small id="dn"></small></h2>
@@ -204,9 +275,82 @@ html[data-theme=dark] .dli mark{background:rgba(240,133,122,.2)}
     render(); list.scrollTop = 0;
   });
 
-  const card = (e) => `<div class="it${e.s ? ' star' : ''}"><div class="t">${e.s ? '<span class="st" title="Fait partie de l\'essentiel du chapitre">◎</span>' : ''}${esc(e.t)}<span class="tag c-${e.c}">${esc(DATA.cats[e.c].label)}</span></div>` +
-    (e.d ? `<p class="d">${esc(e.d)}</p>` : e.v ? `<p class="d">Traité dans : ${esc(e.v)}</p>` : '') +
-    `<div class="o">${e.o.map((o) => `<a href="cours/${encodeURIComponent(o.f)}#${encodeURIComponent(o.a)}">${esc(o.ti)} <span>· ${esc(o.l || o.n)}</span> →</a>`).join('')}</div></div>`;
+  // ---- lignes du dictionnaire (A) : nom, pastille de catégorie, définition en une ligne ----
+  items.forEach((e, i) => { e.i = i; });
+  const cap = (x) => (x ? x.charAt(0).toUpperCase() + x.slice(1) : x);
+  let sel = -1, open = -1, shownIds = [];
+  const trow = (e) => `<button type="button" class="row${wide.matches && e.i === sel ? ' on' : ''}" data-i="${e.i}"${wide.matches ? '' : ` aria-expanded="${e.i === open}"`}><i class="dot c-${e.c}" aria-hidden="true"></i>` +
+    `<span class="rt">${e.s ? '<span class="st" title="Fait partie de l\'essentiel du chapitre">◎</span>' : ''}${esc(e.t)}</span>` +
+    (e.d || e.v ? `<small class="rd">${esc(e.d ? cap(e.d) : 'Traité dans : ' + e.v)}</small>` : '') + '</button>' +
+    (!wide.matches && e.i === open ? `<div class="inl">${fiche(e)}</div>` : '');
+  const rows = (arr) => { shownIds.push(...arr.map((e) => e.i)); return `<div class="items">${arr.map(trow).join('')}</div>`; };
+
+  // ---- fiche du terme (A) : définition, chapitres, ses dates clés en frise, voir aussi ----
+  const byArt = new Map(), bySec = new Map();
+  const push = (m, k, e) => { if (!m.has(k)) m.set(k, []); m.get(k).push(e); };
+  items.forEach((e) => e.o.forEach((o) => { push(byArt, o.f + '#' + o.a, e); push(bySec, o.f + '|' + (o.l || ''), e); }));
+  function related(e) {
+    const out = [], seen = new Set([e.i]);
+    const add = (x) => { if (!seen.has(x.i) && x.c !== 'chiffre') { seen.add(x.i); out.push(x); } };
+    e.o.forEach((o) => (byArt.get(o.f + '#' + o.a) || []).forEach(add));
+    e.o.forEach((o) => (bySec.get(o.f + '|' + (o.l || '')) || []).filter((x) => x.s).forEach(add));
+    e.o.forEach((o) => (bySec.get(o.f + '|' + (o.l || '')) || []).forEach(add));
+    return out.slice(0, 8);
+  }
+  // dates de l'article où le terme est traité, et repères des frises qui portent son nom (les repères d'abord)
+  function keyDates(e) {
+    if (!DATES) return null;
+    const arts = new Set(e.o.map((o) => o.f + '#' + o.a));
+    const nm = norm(e.t.replace(/\([^)]*\)/g, ' ')).replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+    const byName = nm.length >= 6 && e.c !== 'chiffre';
+    const L = DATES.filter((o) => arts.has(o.h) || (byName && !o.k && (' ' + norm(o.t) + ' ').includes(' ' + nm + ' ')));
+    const seen = new Set(), out = [], rep = L.filter((o) => !o.k);
+    for (const o of rep.length >= 4 ? rep : [...rep, ...L.filter((o) => o.k)]) {
+      const key = norm(o.t); if (seen.has(key)) continue;
+      seen.add(key); out.push(o); if (out.length >= 7) break;
+    }
+    return out.sort((x, y) => x.y - y.y || (x.m || 0) - (y.m || 0));
+  }
+  const short = (t) => (t.length > 80 ? t.slice(0, 78).replace(/\s+\S*$/, '') + '…' : t);
+  const kdi = (o) => {
+    const inner = `<b>${o.y2 ? o.y + '–' + o.y2 : o.y}</b><i aria-hidden="true"></i><span>${esc(cap(short(o.t)))}</span>`;
+    return `<li class="${o.y2 ? 'per' : ''}">${o.h ? `<a href="cours/${o.h.split('#').map(encodeURIComponent).join('#')}" title="${esc(o.x || o.t)}">${inner}</a>` : `<div title="${esc(o.x || o.t)}">${inner}</div>`}</li>`;
+  };
+  function fiche(e) {
+    const C = DATA.cats[e.c] || { label: '' }, kd = keyDates(e), see = related(e);
+    return `<article class="fiche"><div class="fk"><span class="tag c-${e.c}">${esc(C.label)}</span>${e.s ? '<span class="ess">◎ L\'essentiel</span>' : ''}</div>` +
+      `<h2>${esc(e.t)}</h2>` + (e.d ? `<p class="fd">${esc(cap(e.d))}</p>` : e.v ? `<p class="fd">Traité dans : ${esc(e.v)}</p>` : '') +
+      `<div class="fo">${e.o.map((o) => `<a href="cours/${encodeURIComponent(o.f)}#${encodeURIComponent(o.a)}">📖 ${esc(o.ti)} <span>· ${esc(o.l || o.n)}</span> →</a>`).join('')}</div>` +
+      (kd && kd.length ? `<h3>Ses dates clés</h3><ol class="kd">${kd.map(kdi).join('')}</ol>` : '') +
+      (see.length ? `<h3>Voir aussi</h3><div class="see">${see.map((x) => `<button type="button" data-see="${x.i}">${esc(x.t)}</button>`).join('')}</div>` : '') + '</article>';
+  }
+  const ficheEl = $('fiche');
+  function drawFiche() {
+    if (!wide.matches) return;
+    const e = items[sel];
+    ficheEl.innerHTML = e ? fiche(e) : `<p class="fnone">${nT ? 'Choisis un terme dans la liste.' : 'Aucun terme ne correspond.<br>Essaie une suggestion à gauche, ou regarde les dates à droite.'}</p>`;
+    ficheEl.scrollTop = 0;
+  }
+  // un terme choisi : la fiche au centre (ordinateur) ou dépliée sous sa ligne (téléphone)
+  function pick(i, from) {
+    if (wide.matches) {
+      sel = i;
+      list.querySelectorAll('.row.on').forEach((r) => r.classList.remove('on'));
+      const r = list.querySelector(`.row[data-i="${i}"]`);
+      if (r) { r.classList.add('on'); if (from !== 'click') r.scrollIntoView({ block: 'nearest' }); }
+      drawFiche();
+      return;
+    }
+    const r = list.querySelector(`.row[data-i="${i}"]`);
+    if (!r) { const inl = list.querySelector('.inl'); if (inl) { inl.innerHTML = fiche(items[i]); open = i; } return; }
+    list.querySelectorAll('.inl').forEach((x) => x.remove());
+    list.querySelectorAll('.row[aria-expanded=true]').forEach((x) => x.setAttribute('aria-expanded', 'false'));
+    if (open === i && from === 'click') { open = -1; return; }
+    open = i; r.setAttribute('aria-expanded', 'true');
+    r.insertAdjacentHTML('afterend', `<div class="inl">${fiche(items[i])}</div>`);
+    const top = r.getBoundingClientRect().top, lim = bar.getBoundingClientRect().bottom;
+    if (top < lim + 4 || top > innerHeight * 0.6) scrollTo({ top: scrollY + top - lim - 8, behavior: 'smooth' });
+  }
 
   // Pertinence : 0 = le terme est exactement la recherche, 1 = il commence par elle,
   // 2 = tous les mots sont dans le terme, 3 = trouvé seulement dans la définition
@@ -219,47 +363,66 @@ html[data-theme=dark] .dli mark{background:rgba(240,133,122,.2)}
     return 3;
   }
 
-  let nT = items.length, nD = 0;
-  function render() {
-    const raw = q.value.trim(), phrase = norm(raw).replace(/\s+/g, ' ');
+  let nT = items.length, nD = 0, lastPhrase = null;
+  // la recherche sans sa date (« guerre froide 1962 » → « guerre froide ») ; une date seule reste telle quelle
+  const termPart = (v) => { if (!isDate(v)) return v; const w = parseD(v).words; return w.length ? w.join(' ') : v; };
+  // typed : la recherche vient de changer → le meilleur résultat est choisi
+  function render(typed) {
+    const raw = termPart(q.value.trim()), phrase = norm(raw).replace(/\s+/g, ' ');
     const words = phrase.split(' ').filter(Boolean);
     const shown = items.filter((e) => (cat === 'tout' || e.c === cat || (cat === 'ess' && e.s)) && words.every((w) => e.k.includes(w)));
-    nT = shown.length;
+    nT = shown.length; shownIds = [];
     $('tn').textContent = plural(nT, 'entrée');
+    if ((typed && phrase !== lastPhrase) || !shown.some((e) => e.i === sel)) sel = -1;
+    lastPhrase = phrase;
+    if (!shown.some((e) => e.i === open)) open = -1;
     if (!shown.length) {
       $('letters').innerHTML = '';
       // une date : elle est dans l'autre volet
-      if (isDate(raw)) {
-        list.innerHTML = `<p class="empty">Aucun terme ne contient « ${esc(raw)} ».<br>Les dates sont dans le volet <b>Dates</b>${wide.matches ? ', à droite' : ''}.<br><button type="button" class="go-d" data-go="d">📅 Voir les dates →</button></p>`;
-        return;
+      if (isDate(q.value)) {
+        list.innerHTML = `<p class="empty">Aucun terme ne contient « ${esc(q.value.trim())} ».<br>Les dates sont dans le volet <b>Dates</b>${wide.matches ? ', à droite' : ''}.<br><button type="button" class="go-d" data-go="d">📅 Voir les dates →</button></p>`;
+        drawFiche(); return;
       }
       // faute de frappe ? on propose les termes les plus proches ; vraiment rien → Google
       const pool = items.filter((e) => cat === 'tout' || e.c === cat || (cat === 'ess' && e.s));
       const fz = window.HGG_FUZZY && phrase.length >= 2 ? HGG_FUZZY.find(raw, pool, 12) : [];
       const gg = window.HGG_FUZZY ? `<a class="ggl" href="${HGG_FUZZY.google(raw)}" target="_blank" rel="noopener">Chercher « ${esc(raw)} » sur Google ↗</a>` : '';
       $('tn').textContent = fz.length ? 'aucune entrée exacte' : '0 entrée';
-      list.innerHTML = fz.length ? `<h2 class="letter">Tu voulais dire…</h2><div class="items">${fz.map(card).join('')}</div><p class="empty">${gg}</p>`
+      list.innerHTML = fz.length ? `<h2 class="letter">Tu voulais dire…</h2>${rows(fz)}<p class="empty">${gg}</p>`
         : `<p class="empty">Rien dans le lexique. ${gg}<br><small>Appuie sur Entrée pour lancer la recherche Google.</small></p>`;
-      return;
+      drawFiche(); return;
     }
     if (words.length) {
       $('letters').innerHTML = '';
       shown.forEach((e) => { e.sc = score(e, phrase, words); });
       shown.sort((a, b) => a.sc - b.sc || norm(a.t).localeCompare(norm(b.t), 'fr'));
       const best = shown.filter((e) => e.sc < 3), other = shown.filter((e) => e.sc === 3);
+      if (sel < 0) sel = shown[0].i;
       list.innerHTML =
-        (best.length ? `<h2 class="letter">Termes correspondants</h2><div class="items">${best.map(card).join('')}</div>` : '') +
-        (other.length ? `<h2 class="letter small">Mentionné dans la définition de…</h2><div class="items">${other.map(card).join('')}</div>` : '');
-      return;
+        (best.length ? `<h2 class="letter">Termes correspondants</h2>${rows(best)}` : '') +
+        (other.length ? `<h2 class="letter small">Mentionné dans la définition de…</h2>${rows(other)}` : '');
+      drawFiche(); return;
     }
     const groups = {};
     shown.forEach((e) => { (groups[e.L] = groups[e.L] || []).push(e); });
     const Ls = Object.keys(groups).sort((a, b) => (a === '#') - (b === '#') || a.localeCompare(b));
+    if (sel < 0) sel = groups[Ls[0]][0].i;
     $('letters').innerHTML = Ls.map((L) => `<a href="#L-${L === '#' ? 'num' : L}">${L}</a>`).join('');
-    list.innerHTML = Ls.map((L) => `<h2 class="letter" id="L-${L === '#' ? 'num' : L}">${L === '#' ? '0–9' : L}</h2><div class="items">` +
-      groups[L].map(card).join('') +
-      '</div>').join('');
+    list.innerHTML = Ls.map((L) => `<h2 class="letter" id="L-${L === '#' ? 'num' : L}">${L === '#' ? '0–9' : L}</h2>` + rows(groups[L])).join('');
+    drawFiche();
   }
+  list.addEventListener('click', (e) => {
+    const r = e.target.closest('.row'); if (r) { pick(+r.dataset.i, 'click'); return; }
+    const s = e.target.closest('[data-see]'); if (s) pick(+s.dataset.see, 'see');
+  });
+  ficheEl.addEventListener('click', (e) => { const s = e.target.closest('[data-see]'); if (s) pick(+s.dataset.see, 'see'); });
+  // ordinateur : ↑ ↓ depuis la barre de recherche parcourent la liste, la fiche suit
+  q.addEventListener('keydown', (e) => {
+    if (!wide.matches || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') || !shownIds.length) return;
+    e.preventDefault();
+    const k = shownIds.indexOf(sel), n = e.key === 'ArrowDown' ? Math.min(shownIds.length - 1, k + 1) : Math.max(0, k - 1);
+    pick(shownIds[n]);
+  });
 
   // ================= volet 2 : les dates (dates.json : repères des frises + dates écrites dans les articles) =================
   const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -297,7 +460,7 @@ html[data-theme=dark] .dli mark{background:rgba(240,133,122,.2)}
     const b = ev.target.closest('.chip'); if (!b) return;
     dcat = b.dataset.c;
     dcatsEl.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', x === b));
-    renderDates(); dlist.scrollTop = 0;
+    renderDates(); drawHist(); dlist.scrollTop = 0;
   });
   function renderDates() {
     if (!DATES) return 0;
@@ -341,6 +504,63 @@ html[data-theme=dark] .dli mark{background:rgba(240,133,122,.2)}
     return ex.length + dur.length;
   }
 
+  // ================= frise-histogramme (B) : où tombent les dates ; les pics = les années charnières =================
+  const hbars = $('hbars'), hax = $('hax'), htip = $('htip'), histEl = $('hist');
+  let BINS = [];
+  function drawHist() {
+    if (!DATES) return;
+    const v = q.value.trim(), Q = parseD(v), step = wide.matches ? 1 : 5, END = 2024;
+    const words = isDate(v) ? Q.words : norm(v).split(/\s+/).filter((w) => w.length >= 2);
+    const base = once(DATES.filter(inCat)), pool = words.length ? base.filter((o) => words.every((w) => o.kk.includes(w))) : base;
+    BINS = [{ lo: 1500, hi: 1899, av: 1, n: 0, L: [] }];
+    for (let y = 1900; y <= END; y += step) BINS.push({ lo: y, hi: Math.min(END, y + step - 1), n: 0, L: [] });
+    pool.forEach((o) => { const b = o.y < 1900 ? BINS[0] : BINS[Math.min(BINS.length - 1, 1 + Math.floor((o.y - 1900) / step))]; b.n++; b.L.push(o); });
+    const max = Math.max(1, ...BINS.map((b) => b.n));
+    // pics étiquetés : les plus hautes barres, assez espacées pour que les années ne se chevauchent pas
+    const gap = wide.matches ? 6 : 3, peaks = new Set();
+    [...BINS.keys()].filter((i) => i && BINS[i].n >= 2).sort((a, b) => BINS[b].n - BINS[a].n).forEach((i) => {
+      if (peaks.size < (wide.matches ? 7 : 4) && [...peaks].every((j) => Math.abs(j - i) >= gap)) peaks.add(i);
+    });
+    const isSel = (b) => Q.lo && b.lo <= Q.hi && b.hi >= Q.lo;
+    hbars.style.setProperty('--hcols', `minmax(22px,${wide.matches ? 4 : 2}fr) repeat(${BINS.length - 1},1fr)`);
+    hax.style.setProperty('--hcols', hbars.style.getPropertyValue('--hcols'));
+    const lab = (b) => (b.av ? 'avant 1900' : b.lo === b.hi ? String(b.lo) : `${b.lo}–${b.hi}`);
+    hbars.innerHTML = BINS.map((b, i) => {
+      const cls = [b.av ? 'av' : '', isSel(b) ? 'sel' : (words.length || !Q.lo) && b.n ? 'on' : ''].join(' ').trim();
+      return `<button type="button" data-b="${i}" class="${cls}" style="--h:${b.n ? Math.max(4, Math.round(b.n / max * 100)) : 0}%" aria-label="${lab(b)} : ${plural(b.n, 'date')}">` +
+        `<i></i>${peaks.has(i) || (isSel(b) && Q.lo === Q.hi) ? `<em>${b.lo}</em>` : ''}</button>`;
+    }).join('');
+    const tick = wide.matches ? 20 : 25;
+    hax.innerHTML = BINS.map((b) => `<span${b.av ? ' class="av"' : ''}>${b.av ? '<s>av. 1900</s>' : b.lo % tick === 0 && b.lo > 1900 ? `<s>${b.lo}</s>` : ''}</span>`).join('');
+    $('hti').textContent = `Où tombent les ${pool.length} dates ${words.length ? 'de ta recherche' : 'du programme'}`;
+    $('hsu').textContent = Q.lo ? `· sélection : ${Q.lo === Q.hi ? Q.lo : Q.lo + '–' + Q.hi}` : words.length || !wide.matches ? '' : '· les pics = les années charnières';
+    $('hx').innerHTML = Q.lo ? '<button type="button" data-clear="1">Effacer la date ✕</button>' : wide.matches ? 'Touche une barre pour filtrer' : 'Touche une barre';
+  }
+  const tipOn = (btn) => {
+    const b = BINS[+btn.dataset.b]; if (!b) return;
+    const L = [...b.L].sort((x, y) => (!!x.k - !!y.k) || x.y - y.y).slice(0, 3);
+    htip.innerHTML = `<b>${b.av ? 'Avant 1900' : b.lo === b.hi ? b.lo : b.lo + '–' + b.hi} · ${plural(b.n, 'date')}</b>` + L.map((o) => `• ${esc(cap(short(o.t)))}`).join('<br>') + (b.n > 3 ? '<br>…' : '');
+    const r = btn.getBoundingClientRect(), h = histEl.getBoundingClientRect();
+    htip.hidden = false;
+    const w = htip.offsetWidth, x = Math.min(h.width - w / 2 - 6, Math.max(w / 2 + 6, r.left - h.left + r.width / 2));
+    htip.style.left = x + 'px';
+  };
+  hbars.addEventListener('mouseover', (e) => { const b = e.target.closest('button'); if (b) tipOn(b); });
+  hbars.addEventListener('focusin', (e) => { const b = e.target.closest('button'); if (b) tipOn(b); });
+  hbars.addEventListener('mouseleave', () => { htip.hidden = true; });
+  hbars.addEventListener('focusout', () => { htip.hidden = true; });
+  // une barre touchée : la recherche garde ses mots et prend cette année (ou cette tranche) ; re-touchée, la date s'efface
+  const setQ = (v) => { q.value = v.replace(/\s+/g, ' ').trim(); q.dispatchEvent(new Event('input')); };
+  histEl.addEventListener('click', (e) => {
+    const v = q.value.trim(), Q = parseD(v), words = isDate(v) ? Q.words.join(' ') : v;
+    if (e.target.closest('[data-clear]')) { setQ(words); return; }
+    const btn = e.target.closest('#hbars button'); if (!btn) return;
+    const b = BINS[+btn.dataset.b]; if (!b || !b.n) return;
+    htip.hidden = true;
+    if (Q.lo === b.lo && Q.hi === b.hi) setQ(words);
+    else setQ(words + ' ' + (b.lo === b.hi ? b.lo : b.lo + '-' + b.hi));
+  });
+
   // ================= les deux ensemble =================
   // téléphone : quel onglet est ouvert ; une date tapée ouvre l'onglet Dates (si rien n'a été choisi à la main entre-temps)
   let view = 't', auto = false;
@@ -361,7 +581,7 @@ html[data-theme=dark] .dli mark{background:rgba(240,133,122,.2)}
   };
   let wasDate = isDate(q.value);
   const update = (typed) => {
-    render(); nD = renderDates();
+    render(typed); nD = renderDates(); drawHist();
     if (typed && !wide.matches) {
       const d = isDate(q.value);
       if (d && !wasDate && view === 't') { setView('d'); auto = true; }
@@ -375,7 +595,9 @@ html[data-theme=dark] .dli mark{background:rgba(240,133,122,.2)}
     const nRep = DATES.filter((o) => !o.k).length;
     dcatsEl.innerHTML = [['tout', 'Toutes', DATES.length], ['rep', '★ Repères des frises', nRep], ['art', 'Dans les articles', DATES.length - nRep]]
       .map(([k, l, n]) => `<button class="chip" type="button" data-c="${k}" aria-pressed="${k === dcat}">${l}<small>${n}</small></button>`).join('');
-    nD = renderDates(); counters(); restore();
+    nD = renderDates(); drawHist(); counters(); restore();
+    // la fiche ouverte gagne sa frise de dates clés
+    if (wide.matches) drawFiche(); else { const inl = list.querySelector('.inl'); if (inl && open >= 0) inl.innerHTML = fiche(items[open]); }
   }).catch(() => { dlist.innerHTML = '<p class="empty">Dates indisponibles hors connexion.</p>'; });
 
   if (location.hash === '#dates' || (params && params.get('v') === 'dates')) setView('d', true);
@@ -395,7 +617,7 @@ html[data-theme=dark] .dli mark{background:rgba(240,133,122,.2)}
   const KEY = 'hgg-encyclo';
   document.addEventListener('click', (e) => {
     const a = e.target.closest && e.target.closest('a[href^="cours/"]'); if (!a) return;
-    try { sessionStorage.setItem(KEY, JSON.stringify({ q: q.value, v: view, c: cat, dc: dcat, st: list.scrollTop, sd: dlist.scrollTop, at: Date.now() })); } catch (err) {}
+    try { sessionStorage.setItem(KEY, JSON.stringify({ q: q.value, v: view, c: cat, dc: dcat, st: list.scrollTop, sd: dlist.scrollTop, si: sel, oi: open, at: Date.now() })); } catch (err) {}
   }, true);
   let saved = null;
   try { saved = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) {}
@@ -406,6 +628,8 @@ html[data-theme=dark] .dli mark{background:rgba(240,133,122,.2)}
     dcat = saved.dc || 'tout';
     setView(saved.v === 'd' ? 'd' : 't', true);
     wasDate = isDate(q.value);
+    if (saved.si >= 0 && items[saved.si]) sel = saved.si;
+    if (saved.oi >= 0 && items[saved.oi]) open = saved.oi;
   }
   function restore() {
     if (!back) return;
