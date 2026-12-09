@@ -3,7 +3,7 @@
 // Une fois connecté, ces données suivent le compte : cibles « par cœur », progression des flashcards, thème.
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signOut, onAuthStateChanged, reauthenticateWithPopup } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { getFirestore, doc, getDoc, setDoc, onSnapshot, collection, query, orderBy, limit, getDocs, where, getCountFromServer, serverTimestamp, Timestamp, deleteDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { getFirestore, doc, getDoc, setDoc, onSnapshot, collection, query, orderBy, limit, getDocs, where, getCountFromServer, serverTimestamp, Timestamp, deleteDoc, addDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const app = initializeApp({
   apiKey: 'AIzaSyDcPqIF0AqW6hpU2rilFO07gIjVgmuUmYc',
@@ -129,6 +129,15 @@ window.HGG_CLOUD = {
     const snap = await getDocs(query(collection(db, 'classement'), orderBy('xp', 'desc'), limit(100)));
     return snap.docs.map((d) => ({ id: d.id, nom: d.data().nom, xp: d.data().xp || 0, g: d.data().g || 0, w: d.data().w || 0, wk: d.data().wk || '' }));
   },
+  // « Signaler une erreur » : un document par signalement, lisible seulement par l'administrateur
+  async report(r) {
+    if (!user) throw new Error('login');
+    await addDoc(collection(db, 'signalements'), {
+      page: String(r.page || '').slice(0, 200), ref: String(r.ref || '').slice(0, 120), titre: String(r.titre || '').slice(0, 200),
+      texte: String(r.texte || '').slice(0, 1000), uid: user.uid, nom: String(user.displayName || pseudo()).slice(0, 60), at: serverTimestamp(),
+    });
+    return true;
+  },
   async rename() { if (user) await setDoc(doc(db, 'classement', user.uid), { nom: pseudo(), at: Date.now() }, { merge: true }); },
   async top(kind) {
     const snap = await getDocs(query(collection(db, 'classement'), orderBy(kind + '.avg', 'desc'), limit(100)));
@@ -244,6 +253,32 @@ async function toggleBan(id, nom, isBanned) {
   } catch (e) { alert('Action impossible (' + (e.code || e.message) + ') : les nouvelles règles Firestore sont-elles publiées ?'); }
   loadAccounts();
 }
+// ---------- administrateur : signalements d'erreurs, avec « Traité » (supprime le signalement) ----------
+let sigOpen = false, sigs = null;
+async function loadSigs() {
+  try {
+    const snap = await getDocs(query(collection(db, 'signalements'), orderBy('at', 'desc'), limit(200)));
+    sigs = { list: snap.docs.map((d) => ({ id: d.id, ...d.data(), t: d.data().at ? d.data().at.toMillis() : 0 })) };
+  } catch (e) { sigs = { err: e.code || e.message }; }
+  render();
+}
+function showSigs() {
+  const el = box && box.querySelector('.sigl'); if (!el) return;
+  el.hidden = !sigOpen; if (!sigOpen) return;
+  const e = (x) => String(x == null ? '' : x).replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
+  const when = (t) => !t ? '' : new Date(t).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) + ' ' + new Date(t).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+  if (!sigs) { el.innerHTML = 'Chargement…'; return; }
+  if (sigs.err) { el.innerHTML = 'Liste impossible (' + e(sigs.err) + ') : publie les nouvelles règles Firestore (fichier firestore.rules).'; return; }
+  if (!sigs.list.length) { el.innerHTML = '<p class="anon">Aucun signalement en attente.</p>'; return; }
+  el.innerHTML = '<ul>' + sigs.list.map((s) => {
+    const href = s.page && s.page[0] === '/' && !s.page.startsWith('//') ? s.page + (s.ref ? '#' + encodeURIComponent(s.ref) : '') : '';
+    return `<li><a href="${e(href)}">${e(s.titre || s.page)}</a><p>${e(s.texte)}</p><small>${e(s.nom)} · ${when(s.t)}</small><button type="button" data-sig="${e(s.id)}">Traité</button></li>`;
+  }).join('') + '</ul>';
+}
+async function doneSig(id) {
+  try { await deleteDoc(doc(db, 'signalements', id)); } catch (e) { alert('Action impossible (' + (e.code || e.message) + ') : les nouvelles règles Firestore sont-elles publiées ?'); }
+  loadSigs();
+}
 function showLive() {
   const el = box && box.querySelector('.live');
   if (!el) return;
@@ -287,7 +322,7 @@ onAuthStateChanged(auth, async (u) => {
     if (user !== u) return;
     if (!d.exists()) { diag = 'aucun document admins/' + u.uid + ' trouvé'; render(); return; }
     diag = 'administrateur reconnu';
-    admin = true; render(); countLive();
+    admin = true; render(); countLive(); loadSigs();
     liveTimer = setInterval(() => { if (document.visibilityState === 'visible') { countLive(); if (whoOpen) loadWho(); } }, 30000);
   }).catch((e) => { diag = 'lecture refusée (' + (e.code || e.message) + ') : les règles ne sont pas publiées ?'; render(); });
   try {
@@ -308,11 +343,12 @@ function render() {
       `<button type="button" class="out" data-net="Se déconnecter demande une connexion internet.">Se déconnecter</button></div>` +
       (DIAG ? `<p class="diag">UID : <code>${user.uid}</code><br>Compteur : ${diag.replace(/[<>&]/g, '')}</p>` : '') +
       (admin ? '<div class="live" title="Navigateurs ayant le site ouvert dans les 2 dernières minutes (visible seulement par toi)"></div><div class="who" hidden></div>' +
-        `<button type="button" class="accbtn" data-net="La gestion des comptes demande une connexion internet." aria-expanded="${accOpen}">👥 Comptes et exclusions <em>${accOpen ? '▴' : '▾'}</em></button><div class="accl"${accOpen ? '' : ' hidden'}></div>` : '') +
+        `<button type="button" class="accbtn" data-net="La gestion des comptes demande une connexion internet." aria-expanded="${accOpen}">👥 Comptes et exclusions <em>${accOpen ? '▴' : '▾'}</em></button><div class="accl"${accOpen ? '' : ' hidden'}></div>` +
+        `<button type="button" class="accbtn sigbtn" data-net="Les signalements demandent une connexion internet." aria-expanded="${sigOpen}">⚑ Signalements${sigs && sigs.list ? ' (' + sigs.list.length + ')' : ''} <em>${sigOpen ? '▴' : '▾'}</em></button><div class="sigl"${sigOpen ? '' : ' hidden'}></div>` : '') +
       '<p class="why">Quand tu es connecté, ton nom apparaît dans la liste des personnes en ligne, visible seulement par l\'administrateur du site.</p>'
     : '<p class="lab">Compte</p><button type="button" class="in" data-net="La connexion au compte demande internet.">Se connecter avec Google</button>' +
       '<p class="why">Pour retrouver tes cibles « par cœur » et ta progression des flashcards sur tous tes appareils. Données de révision stockées dans Firebase (Google), supprimables sur demande.</p>';
-  showLive(); showAccounts();
+  showLive(); showAccounts(); showSigs();
 }
 function mount() {
   const db_ = document.querySelector('.hgg-drawer .db');
@@ -348,6 +384,16 @@ function mount() {
     '.hgg-account .accl button{flex:none;border:1.5px solid #B3372C;background:none;color:#B3372C;border-radius:999px;padding:3px 10px;font:600 12px Inter,system-ui,sans-serif;cursor:pointer}' +
     '.hgg-account .accl li.ban button{border-color:#1E7A4C;color:#1E7A4C}' +
     '[data-theme=dark] .hgg-account .accl small{color:#A8A297}[data-theme=dark] .hgg-account .accl li.ban button{border-color:#5CC58F;color:#5CC58F}[data-theme=dark] .hgg-account .accl button{border-color:#F0857A;color:#F0857A}' +
+    '.hgg-account .sigbtn{background:rgba(0,0,0,.045)}' +
+    '.hgg-account .sigl{margin:0 4px 8px;padding:4px 10px 8px;border-left:2px solid rgba(0,0,0,.18);font-size:13px}' +
+    '.hgg-account .sigl ul{list-style:none;margin:0;padding:0;max-height:360px;overflow:auto}' +
+    '.hgg-account .sigl li{position:relative;padding:7px 64px 7px 0;border-bottom:1px solid rgba(0,0,0,.06)}' +
+    '.hgg-account .sigl li a{display:block;font-weight:600;color:inherit;text-decoration:none}.hgg-account .sigl li a:hover{text-decoration:underline}' +
+    '.hgg-account .sigl li p{margin:2px 0;white-space:pre-wrap;overflow-wrap:anywhere}' +
+    '.hgg-account .sigl small,.hgg-account .sigl .anon{color:#6B6456;font-size:11.5px}' +
+    '.hgg-account .sigl button{position:absolute;top:7px;right:0;border:1.5px solid #1E7A4C;background:none;color:#1E7A4C;border-radius:999px;padding:3px 10px;font:600 12px Inter,system-ui,sans-serif;cursor:pointer}' +
+    '[data-theme=dark] .hgg-account .sigl small,[data-theme=dark] .hgg-account .sigl .anon{color:#A8A297}[data-theme=dark] .hgg-account .sigl button{border-color:#5CC58F;color:#5CC58F}' +
+    '[data-theme=dark] .hgg-account .sigbtn{background:rgba(255,255,255,.06)}' +
     '.hgg-account .live b{font-size:15px}.hgg-account .live span{color:#6B6456}' +
     '[data-theme=dark] .hgg-account .live span{color:#A8A297}' +
     '[data-theme=dark] .hgg-account .in{background:#EDEBE6;color:#141413;border-color:#EDEBE6}' +
@@ -358,6 +404,8 @@ function mount() {
   db_.insertBefore(box, db_.firstChild);
   box.addEventListener('click', async (e) => {
     if (e.target.closest('.in')) window.HGG_CLOUD.login();
+    if (e.target.closest('.sigbtn')) { sigOpen = !sigOpen; render(); if (sigOpen) loadSigs(); return; }
+    const sg = e.target.closest('[data-sig]'); if (sg) { sg.disabled = true; doneSig(sg.dataset.sig); return; }
     if (e.target.closest('.accbtn')) { accOpen = !accOpen; render(); if (accOpen) loadAccounts(); }
     const bb = e.target.closest('[data-ban]'); if (bb) toggleBan(bb.dataset.ban, bb.dataset.nom, bb.dataset.on === '1');
     if (e.target.closest('.out')) signOut(auth);

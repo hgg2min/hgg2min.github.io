@@ -30,7 +30,7 @@ Publié sur **https://hgg2min.github.io/** (dépôt `hgg2min/hgg2min.github.io`,
 |---|---|
 | `sources/*.txt` | Texte source d'une fiche de cours (format décrit en tête de `outils/fiche.mjs`) |
 | `outils/fiche.mjs` | Génère `cours/<fiche>.html` à partir d'une source : `node outils/fiche.mjs sources/X.txt` |
-| `cours/*.html` | Les 6 fiches du module 1 (M1-T1-C1 à C6), dans la DA de la fiche « Guerre froide » |
+| `cours/*.html` | Les 6 fiches du thème 1 du module 1 (M1-T1-C1 à C6), dans la DA de la fiche « Guerre froide » |
 | `outils/modele/` | CSS et JS communs des fiches |
 | `explications/*.json` | Contexte et explication de chaque article de fiche (repliés derrière un chevron) |
 | `programme.json` | Modules, thèmes, chapitres ; quelles fiches sont prêtes |
@@ -50,6 +50,7 @@ Publié sur **https://hgg2min.github.io/** (dépôt `hgg2min/hgg2min.github.io`,
 - `site.css` : styles communs, thèmes (jour/nuit/auto, 6 ambiances), tailles de texte.
 - `nav.js` : barre du haut, menu ☰ et réglages, fil d'Ariane, écran de connexion obligatoire, **hors ligne** (classe `html.hgg-off`, blocage des liens externes et des éléments `[data-net]`), installation de l'appli (`HGG_APP`), rappels.
 - `sync.js` : Firebase (connexion Google, synchronisation Firestore des clés `hgg-*` du localStorage, classement, exclusions, présence en ligne réservée à l'admin).
+- `signaler.js` : « Signaler une erreur » (drapeau ⚑ au survol de chaque article des fiches, lien en bas du menu ☰) ; envoi par `HGG_CLOUD.report` dans la collection Firestore `signalements`, lue et vidée par l'administrateur (menu ☰ → Compte → ⚑ Signalements).
 - `rang.js` : **économie des points** (`HGG_PTS`, registre `hgg-pts` par appareil, bonus du jour, puce de score en direct) et 13 grades (`HGG_RANK`).
 - `sw.js` : service worker. Télécharge **tout le site** (liste de fichiers + empreintes générée par `build.mjs`, pages en premier), reprend s'il est interrompu, ne retélécharge que ce qui change ; polices Google et Firebase gardés dans `hgg-ext`.
 - Autres : `theme.js`, `lecture.js/.css` (lecture des fiches, « Me tester »), `recherche.js` (recherche floue `HGG_FUZZY`), `reprise.js`, `roulette.js`, `focus.js`, `gestes.js`, `impression.js/.css`, `telephone.css`, `icones.js`.
@@ -76,7 +77,7 @@ Publié sur **https://hgg2min.github.io/** (dépôt `hgg2min/hgg2min.github.io`,
 
 ## Ce qui reste à faire
 
-- **Modules 2 à 4** : aucune fiche encore (seul le module 1, 6 fiches, est prêt). Ajouter les fiches au fur et à mesure (procédure dans `MODE-D-EMPLOI.md`, « Ajouter une nouvelle fiche »).
+- **Fiches** : seul le **thème 1 du module 1** est prêt (6 fiches, M1-T1-C1 à C6). Restent les thèmes 2 et 3 du module 1, puis les modules 2 à 4. Ajouter les fiches au fur et à mesure (procédure dans `MODE-D-EMPLOI.md`, « Ajouter une nouvelle fiche »).
 - **Khôlles** : importer les sujets du document de la classe (en cours, sans diffuser le document lui-même).
 - **Frises / Placer** : séries de 10 dates autour d'un même thème, et beaucoup plus de dates.
 - **Page Étudier** : réorganiser (grosses icônes d'exercices, retirer les boutons inutiles).

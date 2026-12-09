@@ -88,6 +88,14 @@ Pour corriger ou compléter l'une de ces fiches (par exemple avec tes notes manu
 - **Revenir à la carte d'avant** (mauvaise touche, swipe raté) : le petit lien discret **« ↶ Carte précédente »** en haut à droite (juste « ↶ » sur téléphone), ou **Ctrl+Z** (⌘+Z sur Mac). La réponse est annulée (planning de la carte, carnet d'erreurs, compteur du jour, « Faire le point ») et la carte revient, déjà retournée : tu peux répondre à nouveau. On peut annuler plusieurs fois de suite (jusqu'à 30 cartes) ; revenir à la liste des paquets vide l'historique.
 - Onglet **Statistiques** des flashcards : cartes vues aujourd'hui, minutes, série de jours, taux de réussite sur 30 jours, graphique des 30 derniers jours, état des cartes (nouvelles → maîtrisées), prévision des 14 prochains jours et tableau par chapitre.
 
+## Signaler une erreur
+
+- **Dans une fiche, sur ordinateur** : en passant la souris sur un article, un petit drapeau ⚑ apparaît au bout de son titre (après ★, ◎ et le chevron). Il ouvre une fenêtre « Signaler une erreur » : on décrit le problème, puis **Envoyer**.
+- **Partout (et sur téléphone)** : menu ☰ → tout en bas, « ⚑ Signaler une erreur sur cette page ». Dans une fiche, le signalement vise l'article affiché au milieu de l'écran.
+- Il faut être connecté et avoir internet. Le signalement garde la page, l'article, le texte et le nom du compte.
+- **Lire les signalements (administrateur)** : menu ☰ → Compte → **⚑ Signalements (nombre)**. Chaque ligne mène à l'article concerné ; « Traité » supprime le signalement une fois corrigé.
+- Les signalements sont dans la collection Firestore `signalements` : les règles correspondantes sont dans `firestore.rules` (à republier dans la console Firebase, voir ci-dessous).
+
 ## Synchronisation entre appareils (Firebase)
 
 - Menu ☰ → **Compte** → « Se connecter avec Google ». Une fois connecté, tes cibles « par cœur », ta progression des flashcards et ton thème suivent ton compte sur tous tes appareils.

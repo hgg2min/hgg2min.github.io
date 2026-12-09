@@ -26,7 +26,7 @@
     var el = document.getElementById(id), kind = KINDS[id.split('-')[0]];
     if (!el || !kind) return false;
     var copy = el.cloneNode(true);
-    copy.querySelectorAll('.hgg-target, .hgg-watch, .hgg-ex').forEach(function (s) { s.remove(); });
+    copy.querySelectorAll('.hgg-target, .hgg-watch, .hgg-ex, .hgg-flag').forEach(function (s) { s.remove(); });
     var full = txt(copy), cut = full.indexOf(' — ');
     var card = el.querySelector('a[href^="#"]');
     var name = cut > 0 ? full.slice(0, cut) : full;
@@ -111,7 +111,7 @@
       var pts = [].map.call(block.querySelectorAll(':scope > .pts > li'), txt).join(' ; ');
       // recto = l'en-tête (terme + date, auteur…), sans les points, encadrés ni boutons
       var head = block.cloneNode(true);
-      head.querySelectorAll('.pts, .sub, .hgg-target, .hgg-ex, .hgg-watch').forEach(function (x) { x.remove(); });
+      head.querySelectorAll('.pts, .sub, .hgg-target, .hgg-ex, .hgg-watch, .hgg-flag').forEach(function (x) { x.remove(); });
       return { k: key, f: PC.file, a: card.id, q: txt(head), r: pts, d: Date.now() };
     }
     function make(kind) {

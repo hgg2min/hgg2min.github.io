@@ -38,6 +38,19 @@ service cloud.firestore {
       allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
       allow create, update, delete: if isAdmin() && uid != request.auth.uid;
     }
+    // signalements d'erreurs : chaque compte peut en envoyer (à son nom), seul l'administrateur les lit et les supprime
+    match /signalements/{id} {
+      allow create: if allowed()
+        && request.resource.data.keys().hasOnly(['page', 'ref', 'titre', 'texte', 'uid', 'nom', 'at'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.at == request.time
+        && request.resource.data.page is string && request.resource.data.page.size() <= 200
+        && request.resource.data.ref is string && request.resource.data.ref.size() <= 120
+        && request.resource.data.titre is string && request.resource.data.titre.size() <= 200
+        && request.resource.data.texte is string && request.resource.data.texte.size() >= 3 && request.resource.data.texte.size() <= 1000
+        && request.resource.data.nom is string && request.resource.data.nom.size() <= 60;
+      allow read, delete: if isAdmin();
+    }
     // administrateurs : créés à la main dans la console Firebase, jamais modifiables depuis le site
     match /admins/{uid} {
       allow read: if request.auth != null && request.auth.uid == uid;
