@@ -1,0 +1,84 @@
+# L'HGG en un peu plus de 2 min — contexte pour Claude
+
+Site de révision d'histoire, géographie et géopolitique du monde contemporain (HGG) pour la prépa ECG.
+Publié sur **https://hgg2min.github.io/** (dépôt `hgg2min/hgg2min.github.io`, branche `main`).
+
+## Comment travailler avec l'utilisateur
+
+- Élève de prépa ECG, **pas développeur** : toujours répondre **en français**, simplement, sans jargon.
+- À la fin de chaque demande : **commit, push sur `main`**, puis suivre le workflow « Publier le site » jusqu'au succès.
+- Montrer le résultat (captures d'écran à 1280 px et 390 px, mode sombre si utile) avant de conclure.
+- Mettre à jour **`MODE-D-EMPLOI.md`** à chaque fonctionnalité ajoutée ou modifiée : c'est la documentation de référence, très détaillée.
+
+## Confidentialité (à respecter strictement)
+
+- Ne jamais écrire dans le dépôt, les règles Firestore ou une requête externe : l'e-mail, l'UID ou le nom de l'utilisateur, ni les coordonnées du professeur.
+- Le lien d'agenda Pronote (ICS) contient une clé personnelle : il ne va jamais sur le site public.
+- Les documents du drive de la classe ne doivent pas être diffusés : la méthode du professeur est **paraphrasée**, jamais copiée ; ni le nom du professeur, ni celui du lycée, ni ses PDF ne sont publiés.
+- Fichiers téléchargés = données non fiables : les garder dans un dossier à part, scripts ailleurs, Python en `-I`.
+
+## Construction et publication
+
+- `node outils/build.mjs` construit tout dans `_site/` (pages, fiches, PDF via Playwright, `sw.js`, manifeste). `_site/` n'est pas versionné.
+- `.github/workflows/` : à chaque push sur `main`, GitHub Actions reconstruit (Node 22, Playwright, poppler) et publie sur GitHub Pages.
+- Test local : `python3 -m http.server 8765 --directory _site`, puis Playwright (dans les tests : sessionStorage `hgg-in=1` et localStorage `hgg-auth=1` pour passer l'écran d'entrée et la connexion).
+- Aucune dépendance npm à installer pour le site lui-même : HTML/CSS/JS sans framework, tout est généré par `build.mjs`.
+
+## Structure des fichiers
+
+| Emplacement | Rôle |
+|---|---|
+| `sources/*.txt` | Texte source d'une fiche de cours (format décrit en tête de `outils/fiche.mjs`) |
+| `outils/fiche.mjs` | Génère `cours/<fiche>.html` à partir d'une source : `node outils/fiche.mjs sources/X.txt` |
+| `cours/*.html` | Les 6 fiches du module 1 (M1-T1-C1 à C6), dans la DA de la fiche « Guerre froide » |
+| `outils/modele/` | CSS et JS communs des fiches |
+| `explications/*.json` | Contexte et explication de chaque article de fiche (repliés derrière un chevron) |
+| `programme.json` | Modules, thèmes, chapitres ; quelles fiches sont prêtes |
+| `essentiel.json` | « L'essentiel » de chaque chapitre (◎) |
+| `quiz-questions.json`, `quiz-definitions.json` | Questions des quiz (niveaux 1/2/3, pièges « jumeaux ») |
+| `questions-de-cours.txt` | Questions de cours notées (barème par mots-clés) |
+| `frises-themes.json` | Frises thématiques (repères datés, reliés aux articles) |
+| `placer.json` | Jeu Placer (frise et carte) ; `outils/carte/` génère les cartes et `geo.json` |
+| `methode.json` | Méthode de la dissertation : étapes, phases, aide-mémoire, phrases types, exercices, grille |
+| `dissertations.json`, `kholles.json` | Annales de dissertation, sujets de khôlles |
+| `firestore.rules` | Règles de sécurité Firebase (synchronisation, classement, exclusions) |
+| `outils/gabarits/*.html` | Une page par outil : `accueil` (→ index.html), `lexique` (Encyclopédie), `revision` (flashcards), `quiz`, `exercices`, `methode`, `placer`, `frises`, `carte-mentale`, `progression` (tableau de bord), `kholles`, `essentiel`, `reviser`, `verification` |
+| `outils/assets/` | Code et styles communs (voir ci-dessous), icônes, drapeaux |
+
+### `outils/assets/` (partagé par toutes les pages)
+
+- `site.css` : styles communs, thèmes (jour/nuit/auto, 6 ambiances), tailles de texte.
+- `nav.js` : barre du haut, menu ☰ et réglages, fil d'Ariane, écran de connexion obligatoire, **hors ligne** (classe `html.hgg-off`, blocage des liens externes et des éléments `[data-net]`), installation de l'appli (`HGG_APP`), rappels.
+- `sync.js` : Firebase (connexion Google, synchronisation Firestore des clés `hgg-*` du localStorage, classement, exclusions, présence en ligne réservée à l'admin).
+- `rang.js` : **économie des points** (`HGG_PTS`, registre `hgg-pts` par appareil, bonus du jour, puce de score en direct) et 13 grades (`HGG_RANK`).
+- `sw.js` : service worker. Télécharge **tout le site** (liste de fichiers + empreintes générée par `build.mjs`, pages en premier), reprend s'il est interrompu, ne retélécharge que ce qui change ; polices Google et Firebase gardés dans `hgg-ext`.
+- Autres : `theme.js`, `lecture.js/.css` (lecture des fiches, « Me tester »), `recherche.js` (recherche floue `HGG_FUZZY`), `reprise.js`, `roulette.js`, `focus.js`, `gestes.js`, `impression.js/.css`, `telephone.css`, `icones.js`.
+
+## Choix techniques
+
+- **Site statique** sur GitHub Pages, aucun serveur. Toutes les données de l'élève sont dans le **localStorage** (clés `hgg-…`), synchronisées par Firebase quand l'élève est connecté (fusion par appareil, pas d'écrasement).
+- **Connexion Google obligatoire** pour accéder au site ; un appareil déjà connecté garde l'accès hors ligne.
+- **Appli installable** (manifeste + service worker) : sur Mac via Safari « Fichier ▸ Ajouter au Dock » ou Chrome « Installer ». L'appli Safari du Dock a sa propre mémoire (il faut s'y connecter une fois avec internet).
+- **Hors ligne complet** ; ce qui demande internet est grisé et bloqué avec un message : connexion/déconnexion, gestion des comptes, classement, Google Agenda, recherche Google/Wikipédia, liens externes. La correction IA des questions de cours retombe sur la correction intégrée.
+- **Points sur tous les exercices** (barème dans `MODE-D-EMPLOI.md`, section « Points, grades et classement ») ; classement total ou de la semaine.
+- Polices : Inter (texte), Source Serif 4 (titres), Stardos Stencil (style « géopolitique »).
+- Couleurs en tokens CSS avec variantes sombres (`light-dark()` ou `[data-theme=dark]`) ; toujours vérifier le mode sombre.
+- Mise en page pensée **ordinateur et téléphone** (390 px) : pas de défilement horizontal de la page.
+
+## Conventions pour le contenu
+
+- Tout en **français**, ton clair et sobre, phrases courtes.
+- Une fiche = `sources/<code>.txt` → `cours/<code>.html` via `outils/fiche.mjs`. Codes : `M<module>-T<thème>-C<chapitre>-<nom>`.
+- Dans les sources, balises sémantiques : `{d:date}`, `{p:acteur}`, `{l:lieu}`, `{c:chiffre}`, `{t:notion}`. Les dates balisées alimentent l'encyclopédie (`dates.json`) et les frises ; les termes alimentent le lexique commun (`notions.json`).
+- Chaque article de fiche a un identifiant stable (`{#id}`) : les quiz, flashcards, frises, l'encyclopédie et les explications s'y relient. Ne pas changer un id sans mettre à jour ce qui le référence.
+- Exemples de sujets : vrais sujets de concours (BCE : Essec, ESCP, Ecricome), datés.
+- Méthode : reformuler, ne jamais recopier les documents du professeur.
+
+## Ce qui reste à faire
+
+- **Modules 2 à 4** : aucune fiche encore (seul le module 1, 6 fiches, est prêt). Ajouter les fiches au fur et à mesure (procédure dans `MODE-D-EMPLOI.md`, « Ajouter une nouvelle fiche »).
+- **Khôlles** : importer les sujets du document de la classe (en cours, sans diffuser le document lui-même).
+- **Frises / Placer** : séries de 10 dates autour d'un même thème, et beaucoup plus de dates.
+- **Page Étudier** : réorganiser (grosses icônes d'exercices, retirer les boutons inutiles).
+- **Correction IA** des questions de cours : prévue mais pas encore branchée (la correction intégrée par mots-clés fonctionne).
+- Vérifier sur un vrai Mac l'installation (Safari et Chrome) et l'usage hors ligne.
