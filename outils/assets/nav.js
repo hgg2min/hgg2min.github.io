@@ -1,5 +1,17 @@
+// sens de la transition entre pages (voir site.css) : « retour » avec la flèche ← ou le bouton Précédent du navigateur
+window.addEventListener('pagereveal', function (e) {
+  if (!e.viewTransition) return;
+  var back = false, a = window.navigation && window.navigation.activation;
+  try { back = sessionStorage.getItem('hgg-vt') === 'back'; sessionStorage.removeItem('hgg-vt'); } catch (x) {}
+  if (a && a.navigationType === 'reload') { e.viewTransition.skipTransition(); return; }
+  if (a && a.navigationType === 'traverse' && a.from && a.entry) back = a.entry.index < a.from.index;
+  var root = document.documentElement;
+  root.classList.toggle('vt-back', back);
+  e.viewTransition.finished.then(function () { root.classList.remove('vt-back'); }, function () { root.classList.remove('vt-back'); });
+
 // Chaque écriture d'une donnée du site est datée ici (script classique, il marche même hors ligne,
 // quand le module de synchronisation ne peut pas se charger) : au retour du réseau, la version la plus récente gagne.
+});
 (function () {
   var raw = Storage.prototype.setItem;
   if (raw.__hgg) return;
@@ -389,6 +401,9 @@
     var host = document.querySelector('.topbar') || document.querySelector('.top .wrap');
     var inRev = (NAV.revision || []).some(function (p) { return isHere(p.href); });
     if (!host) return;
+    // la barre du haut reste en place pendant les transitions entre pages (seul le contenu glisse)
+    var barEl = host.closest('.topbar, .top') || host;
+    try { barEl.style.viewTransitionName = 'hgg-bar'; } catch (e) {}
     var st = document.createElement('style');
     st.textContent = CSS;
     document.head.appendChild(st);
@@ -464,10 +479,10 @@
       back.innerHTML = svg('back');
       // dans un sous-niveau, la flèche y remonte d'abord (ex. chapitre → tous les chapitres)
       back.addEventListener('click', function (e) {
+        try { sessionStorage.setItem('hgg-vt', 'back'); } catch (x) {}   // transition « retour » (glisse vers la droite)
         if (from) { store.set('hgg-restore', { page: from.href.split('#')[0], y: from.y, a: from.a, i: from.i, off: from.off }); store.set('hgg-from', null); return; }
         if (window.HGG_SUB) { e.preventDefault(); window.HGG_SUB.back(); }
       });
-      var barEl = host.closest('.topbar, .top') || host;
       var slot = document.querySelector('.hgg-back-slot');   // une page peut lui réserver une place (carte mentale : rien en dessous)
       var headRow = document.querySelector('.lhead > .wrap');   // page avec un titre : la flèche se range devant le titre (elle ne flotte plus par-dessus le contenu)
       if (slot) { back.classList.add('in-slot'); slot.appendChild(back); }

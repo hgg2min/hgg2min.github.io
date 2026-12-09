@@ -88,6 +88,15 @@ Pour corriger ou compléter l'une de ces fiches (par exemple avec tes notes manu
 - **Revenir à la carte d'avant** (mauvaise touche, swipe raté) : le petit lien discret **« ↶ Carte précédente »** en haut à droite (juste « ↶ » sur téléphone), ou **Ctrl+Z** (⌘+Z sur Mac). La réponse est annulée (planning de la carte, carnet d'erreurs, compteur du jour, « Faire le point ») et la carte revient, déjà retournée : tu peux répondre à nouveau. On peut annuler plusieurs fois de suite (jusqu'à 30 cartes) ; revenir à la liste des paquets vide l'historique.
 - Onglet **Statistiques** des flashcards : cartes vues aujourd'hui, minutes, série de jours, taux de réussite sur 30 jours, graphique des 30 derniers jours, état des cartes (nouvelles → maîtrisées), prévision des 14 prochains jours et tableau par chapitre.
 
+## Animations entre les pages (façon iPhone)
+
+- **Sur téléphone** : en ouvrant une page, elle glisse depuis la droite par-dessus l'ancienne, qui recule un peu en s'assombrissant. En revenant en arrière (flèche ← du site ou bouton Précédent du navigateur), c'est l'inverse : la page part vers la droite.
+- **Sur ordinateur** : même mouvement en plus court (petit glissement et fondu), pour ne pas fatiguer.
+- La **barre noire du haut ne bouge pas** : seul le contenu glisse.
+- Rien ne s'anime quand on recharge la page, ni si l'appareil demande de **réduire les animations** (réglage d'accessibilité).
+- Marche dans Chrome, Edge et Safari récents (Safari 18.2 et plus) ; ailleurs, la page s'affiche simplement sans animation.
+- Réglages : en bas de `outils/assets/site.css` (et `lecture.css` pour les fiches) ; le sens « retour » est décidé dans `outils/assets/nav.js`.
+
 ## Signaler une erreur
 
 - **Dans une fiche, sur ordinateur** : en passant la souris sur un article, un petit drapeau ⚑ apparaît au bout de son titre (après ★, ◎ et le chevron). Il ouvre une fenêtre « Signaler une erreur » : on décrit le problème, puis **Envoyer**.

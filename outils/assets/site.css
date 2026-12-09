@@ -215,13 +215,30 @@ html.hgg-exo .hgg-back-set{display:none}
 .lhead::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:4px;background:linear-gradient(100deg,color-mix(in srgb,var(--tool,#1C1C1A) 68%,#000),var(--tool,#1C1C1A) 60%,color-mix(in srgb,var(--tool,#1C1C1A) 55%,#fff));opacity:.9}
 html:not([style*="--tool"]) .lhead::after{height:1px;background:var(--line);opacity:1}
 
-/* transitions douces entre les pages (navigateurs récents), coupées si l'utilisateur limite les animations */
+/* transitions entre les pages « façon iPhone » : la nouvelle page glisse depuis la droite par-dessus l'ancienne,
+   qui recule un peu en s'assombrissant ; retour = l'inverse. La barre du haut reste en place (fondu de son contenu).
+   Sur ordinateur : glissement court + fondu. Coupées si l'utilisateur limite les animations. Le sens est donné par nav.js. */
 @view-transition{navigation:auto}
-::view-transition-old(root){animation:hggVtOut .16s ease-in both}
-::view-transition-new(root){animation:hggVtIn .22s ease-out both}
-@keyframes hggVtOut{to{opacity:0}}
-@keyframes hggVtIn{from{opacity:0;transform:translateY(6px)}}
-@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.5s;animation-timing-function:cubic-bezier(.32,.72,0,1);animation-fill-mode:both}
+::view-transition-old(root){animation-name:hggVtOut}
+::view-transition-new(root){animation-name:hggVtIn;box-shadow:-10px 0 30px rgba(0,0,0,.14)}
+html.vt-back::view-transition-old(root){animation-name:hggVtOutB;z-index:2;box-shadow:-10px 0 30px rgba(0,0,0,.14)}
+html.vt-back::view-transition-new(root){animation-name:hggVtInB;box-shadow:none}
+@keyframes hggVtOut{to{transform:translateX(-30%);filter:brightness(.9)}}
+@keyframes hggVtIn{from{transform:translateX(100%)}}
+@keyframes hggVtOutB{to{transform:translateX(100%)}}
+@keyframes hggVtInB{from{transform:translateX(-30%);filter:brightness(.9)}}
+.topbar,header.top{view-transition-name:hgg-bar}
+::view-transition-group(hgg-bar){z-index:3;animation-duration:.3s}
+::view-transition-old(hgg-bar),::view-transition-new(hgg-bar){animation-duration:.3s}
+@media (min-width:761px){
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.38s;box-shadow:none!important}
+  @keyframes hggVtOut{to{transform:translateX(-24px);opacity:0}}
+  @keyframes hggVtIn{from{transform:translateX(36px);opacity:0}}
+  @keyframes hggVtOutB{to{transform:translateX(36px);opacity:0}}
+  @keyframes hggVtInB{from{transform:translateX(-24px);opacity:0}}
+}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root),::view-transition-group(hgg-bar),::view-transition-old(hgg-bar),::view-transition-new(hgg-bar){animation:none!important}}
 /* hors ligne / en ligne */
 .hgg-net{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:10003;transform:translate(-50%,12px);max-width:90vw;padding:9px 16px;border-radius:999px;background:rgba(28,28,26,.9);color:#fff;font:600 13px Inter,system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 .hgg-net.on{opacity:1;transform:translate(-50%,0)}
