@@ -304,6 +304,62 @@ window.addEventListener('pagereveal', function (e) {
       due: function () { var o = rd(), now = Date.now(); return Object.keys(o).filter(function (k) { return o[k].due <= now; }).map(function (k) { var x = o[k]; x.id = k; return x; }); },
     };
   })();
+  // ---------- Questions venues de « Mes copies » (l'appli de correction de copies) ----------
+  // Lien : <page>?import=<JSON en base64url> ; chaque élément { id, q, r, u } va dans « Mes erreurs », à revoir tout de suite.
+  // On attend la première synchronisation du compte (événement hgg-synced, posé par sync.js) pour ne pas écraser
+  // le carnet venu d'un autre appareil ; sans module de synchronisation (hors ligne), on range tout de suite.
+  (function () {
+    var K = 'hgg-import';
+    try {
+      var p = new URLSearchParams(location.search), v = p.get('import');
+      if (v) {
+        sessionStorage.setItem(K, v);
+        p.delete('import');
+        var qs = p.toString();
+        history.replaceState(history.state, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+      }
+    } catch (e) {}
+    var pending = function () { try { return sessionStorage.getItem(K); } catch (e) { return null; } };
+    if (!pending()) return;
+    var clean = function (x, n) { return String(x == null ? '' : x).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n); };
+    var note = function (n) {
+      var d = document.createElement('div');
+      d.className = 'hgg-import'; d.setAttribute('role', 'status');
+      var here = (window.HGG_HERE || '').split('#')[0] === 'revision.html' && location.hash === '#erreurs';
+      d.innerHTML = '<span>✓ ' + n + ' question' + (n > 1 ? 's' : '') + ' de tes copies ' + (n > 1 ? 'sont' : 'est') + ' dans « Mes erreurs » : elle' + (n > 1 ? 's' : '') + ' reviendr' + (n > 1 ? 'ont' : 'a') + ' jusqu\'à ce que tu les saches.</span>' +
+        (here ? '' : '<a href="' + (window.HGG_BASE || '') + 'revision.html#erreurs">Les revoir</a>') + '<button type="button" aria-label="Fermer">✕</button>';
+      d.querySelector('button').addEventListener('click', function () { d.remove(); });
+      document.body.appendChild(d);
+      setTimeout(function () { d.remove(); }, 12000);
+    };
+    var done = false;
+    var run = function () {
+      var raw = pending(); if (done || !raw || !window.HGG_ERR) return;
+      done = true;
+      try { sessionStorage.removeItem(K); } catch (e) {}
+      var L = [];
+      try { var b = raw.replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '='; L = JSON.parse(decodeURIComponent(escape(atob(b)))); } catch (e) { L = []; }
+      if (!Array.isArray(L)) return;
+      var n = 0, now = Date.now(), all = window.HGG_ERR.all();
+      L.slice(0, 40).forEach(function (x) {
+        if (!x || typeof x !== 'object') return;
+        var id = 'copie:' + clean(x.id, 80).replace(/^copie:/, '').replace(/[^\w-]/g, ''), q = clean(x.q, 400), r = clean(x.r, 1500), u = clean(x.u, 160);
+        if (id === 'copie:' || !q || !r) return;
+        if (!/^cours\/[\w-]+\.html(#[\w-]+)?$/.test(u)) u = '';   // seulement un article du site
+        var old = all[id];
+        window.HGG_ERR.put(id, { q: q, r: r, src: 'Correction de copie', u: u, t: now, due: now, n: old ? old.n : 1 });
+        n++;
+      });
+      if (!n) return;
+      window.dispatchEvent(new Event('hgg-sync'));   // les pages ouvertes (Mes erreurs, accueil) se mettent à jour
+      if (document.body) note(n); else document.addEventListener('DOMContentLoaded', function () { note(n); });
+    };
+    if (window.HGG_SYNCED) run(); else window.addEventListener('hgg-synced', run);
+    // hors ligne, ou module de synchronisation absent : on range sans attendre
+    var alone = function () { if (!navigator.onLine || !window.HGG_CLOUD) run(); };
+    document.addEventListener('DOMContentLoaded', function () { if (!navigator.onLine) run(); });
+    setTimeout(alone, 30000);
+  })();
   // ---------- « Reprendre où j'en étais » : la dernière page ouverte (et, dans une fiche, le dernier article lu) ----------
   (function () {
     var K = 'hgg-last', here = window.HGG_HERE || '';

@@ -330,6 +330,7 @@ onAuthStateChanged(auth, async (u) => {
     apply(snap.exists() ? snap.data() : null);
     await upload();   // envoie la version fusionnée
     unsub = onSnapshot(ref, (s) => { if (!s.metadata.hasPendingWrites) apply(s.data()); });
+    window.HGG_SYNCED = true; window.dispatchEvent(new Event('hgg-synced'));   // première synchronisation faite (import « Mes copies »)
   } catch (e) { setStatus('Échec de la synchronisation'); }
 });
 
