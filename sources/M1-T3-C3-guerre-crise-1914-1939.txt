@@ -87,19 +87,22 @@ intro: Le cours « Économie, croissance et société dans les pays occidentaux 
 - causée par l'impression massive de monnaie pour payer
 - la demande dépasse largement l'offre car l'appareil productif est détruit (D ≫ O)
 - fuite devant la monnaie : on dépense tout de suite car l'argent ne vaudra bientôt plus rien → cercle vicieux
-- perte totale de confiance dans le mark : ruine des classes moyennes, l'épargne est réduite à néant
+- perte totale de confiance dans le mark
 - {d:30 août 1924} : création du Reichsmark
+-> M1-T1-C3#hyperinflation-allemande
 
 @Un système monétaire introuvable || {#eco-gold-exchange}
 - dans les années {d:1920}, on tente de rétablir un système monétaire mondial : l'échec est au bout
 - {t:conférence de Gênes} ({d:1922}) : le *gold exchange standard* (étalon de change-or), des devises convertibles en or servent de réserves
 - fonctionnement difficile jusqu'à son abandon en {d:1931}
 - ces incertitudes ralentissent le commerce mondial ; les {p:États-Unis}, grands gagnants de la guerre, refusent un rôle hégémonique
+-> M1-T1-C3#gold-exchange-standard
 
 @Plans Dawes et Young || ({d:1924} et {d:1929}) {#eco-dawes-young}
 - on fixe les réparations allemandes en fonction de ce que le pays peut réellement payer
 - circuit fragile : les {p:États-Unis} prêtent à l'{p:Allemagne}, qui paie ses réparations à la {p:France}, qui rembourse ses dettes aux {p:États-Unis}
 - {d:1928} : retrait brutal des capitaux américains d'{l:Europe}
+-> M1-T1-C3#plan-dawes
 [fig:reparations | Le circuit des capitaux dans les années 1920 (schéma redessiné d'après le cours).]
 
 ## B. Une forte croissance économique | Des « années folles » à nuancer.
@@ -108,6 +111,7 @@ intro: Le cours « Économie, croissance et société dans les pays occidentaux 
 - croissance du PIB/hab. ≈ {c:2,8 %} par an en {l:Europe} entre {d:1922} et {d:1929}, soit 3 fois plus qu'au XIX^{e} siècle
 - {l:États-Unis}, {l:Royaume-Uni} et surtout {l:Japon} (porté aussi par la demande américaine)
 - « années folles » : une expression à nuancer, la croissance est forte mais déséquilibrée
+-> M1-T1-C3#prosperite-des-annees-1920
 
 ## C. Les ressorts de la croissance américaine | Les États-Unis, laboratoire de la production moderne.
 
@@ -162,6 +166,7 @@ intro: Le cours « Économie, croissance et société dans les pays occidentaux 
 - {p:Irving Fisher}, quelques jours avant : « les cours ont atteint ce qui semble être un haut plateau permanent »
 - à partir du jeudi {d:24 octobre 1929}, les cours s'effondrent à {l:Wall Street} ; l'activité industrielle reculait en fait depuis juin
 - on croit que « la remontée est certaine » : elle ne vient pas
+-> M1-T1-C3#krach-de-wall-street
 [fig:krach | Le krach : la bulle éclate et les cours s'effondrent sous leur tendance.]
 
 @Crise bancaire américaine || {#eco-crise-bancaire}
@@ -180,6 +185,7 @@ intro: Le cours « Économie, croissance et société dans les pays occidentaux 
 @Propagation des États-Unis à l'Europe || {#eco-propagation}
 - comme pour les *subprimes* en {d:2008}, un choc local devient mondial
 - les {p:États-Unis} rapatrient leurs capitaux → faillites bancaires en {l:Allemagne} (très dépendante des capitaux américains) et en {l:Autriche} (Kreditanstalt, {d:1931})
+-> M1-T1-C3#grande-depression
 
 @Le piège de l'étalon-or || {#eco-piege-or}
 - au début des années {d:1930}, on reste dans le système de {l:Gênes} : chaque monnaie vaut un poids d'or
@@ -214,10 +220,12 @@ intro: Le cours « Économie, croissance et société dans les pays occidentaux 
 - sécuriser banques et monnaie : {t:Glass-Steagall Act} ({d:1933}) et {t:FDIC} (assurance des dépôts bancaires)
 - relancer l'économie : grands travaux pour recréer de l'activité et des emplois, relance de l'industrie, soutien à l'agriculture
 - volet social : {t:Social Security Act} ({d:1935}), embryon de sécurité sociale et de système de retraite
+-> M1-T1-C3#new-deal
 
 @Keynes et la demande effective || ({p:John Maynard Keynes}, *Théorie générale*, {d:1936}) {#eco-keynes}
 - l'État doit compenser la faiblesse de la demande privée
 - consommation + investissement + dépenses publiques = demande de biens et services → elle fixe la production, donc le volume d'emploi
+-> M1-T1-C3#keynesianisme
 [fig:keynes | Le raisonnement keynésien : c'est la demande qui fixe la production et l'emploi (schéma redessiné d'après le cours).]
 
 @Le New Deal était-il keynésien ? || {#eco-new-deal-keynesien}

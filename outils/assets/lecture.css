@@ -184,3 +184,11 @@ html[data-theme=dark] .hgg-ex.open>.b{box-shadow:inset 0 0 0 1px #3A3424}
 html[data-theme=dark] .hgg-ex h5{color:#E0BE5A}
 @media (max-width:640px){.hgg-watch{width:30px;height:30px;margin-left:4px}.hgg-ex>.b{font-size:15.5px}.hgg-ex.open>.b{padding:11px 13px}}
 @media print{.hgg-watch{display:none!important}.hgg-ex:not(.open){display:none}.hgg-ex>.b{background:none;box-shadow:none}}
+
+/* ---- renvois « Voir aussi » vers l'article d'une autre fiche (au lieu de recopier un contenu déjà expliqué ailleurs) ---- */
+.renvoi{margin:6px 0 2px;font-size:.86em;line-height:1.4;color:#6B6456}
+.renvoi a{color:inherit;font-weight:600;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+.renvoi a:hover{color:var(--accent,#1C5FA8)}
+.renvoi-ou{opacity:.8}
+html[data-theme=dark] .renvoi{color:#A8A297}
+html.hgg-quiz .renvoi{display:none}

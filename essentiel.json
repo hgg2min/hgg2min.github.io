@@ -1354,5 +1354,383 @@
     "id": "esp-rwanda"
    }
   ]
+ },
+ "M1-T3-C1-croissance-developpement.html": {
+  "citations": [
+   {
+    "id": "eco-developpement",
+    "q": "François Perroux sur le développement",
+    "r": "« le développement est bien autre chose que la croissance »",
+    "pieges": [
+     "« la croissance est bien autre chose que le développement »",
+     "« le développement n'est rien d'autre que la croissance »",
+     "« le développement est bien plus que le progrès »"
+    ]
+   },
+   {
+    "id": "eco-indicateurs",
+    "q": "Milton Friedman (1970) sur l'entreprise",
+    "r": "« la seule responsabilité sociale de l'entreprise est de faire des profits »",
+    "pieges": [
+     "« la première responsabilité sociale de l'entreprise est de faire des profits »",
+     "« la seule responsabilité de l'entreprise est d'innover »",
+     "« la seule responsabilité sociale de l'État est de faire des profits »"
+    ]
+   },
+   {
+    "id": "eco-wagner",
+    "q": "Adolph Wagner sur les dépenses publiques",
+    "r": "« plus une société se civilise, plus l'État est dispendieux »",
+    "pieges": [
+     "« plus une société s'enrichit, moins l'État est dispendieux »",
+     "« plus une société se civilise, plus l'impôt est lourd »",
+     "« plus l'État est dispendieux, plus la société se civilise »"
+    ]
+   }
+  ],
+  "definitions": [
+   {
+    "id": "eco-croissance",
+    "q": "Définition de la croissance économique (cours)",
+    "r": "L'augmentation soutenue et durable de la production de biens et services d'une économie sur une période donnée (en général un an)"
+   },
+   {
+    "id": "eco-developpement",
+    "q": "Définition du développement (cours)",
+    "r": "Le processus d'amélioration du bien-être social, politique et économique d'une société, par des transformations structurelles sur la longue durée"
+   },
+   {
+    "id": "eco-def-perroux",
+    "q": "Définition du développement par Perroux (1961)",
+    "r": "« La combinaison des changements mentaux et sociaux d'une population » qui la rendent apte à faire croître durablement son produit réel global"
+   }
+  ],
+  "oeuvres": [
+   {
+    "id": "eco-rostow",
+    "q": "Walt Rostow : ouvrage, date et thèse",
+    "r": "Les Étapes de la croissance économique (1960) : 5 étapes, de la société traditionnelle à la consommation de masse"
+   },
+   {
+    "id": "eco-aghion",
+    "q": "Philippe Aghion (prix Nobel 2025) : la distinction à connaître",
+    "r": "Économie d'imitation (on rattrape en copiant) ≠ économie d'innovation (il faut inventer)"
+   },
+   {
+    "id": "eco-inclusion",
+    "q": "Kate Raworth : la théorie et son idée",
+    "r": "La théorie du donut : un espace sûr et juste entre un plancher social et un plafond environnemental"
+   }
+  ],
+  "notions": [
+   {
+    "id": "eco-pib"
+   },
+   {
+    "id": "eco-ppa"
+   },
+   {
+    "id": "eco-progres-technique"
+   },
+   {
+    "id": "eco-institutions"
+   },
+   {
+    "id": "eco-dev-humain"
+   },
+   {
+    "id": "eco-idh"
+   },
+   {
+    "id": "eco-kuznets"
+   },
+   {
+    "id": "eco-limites-ecologiques"
+   }
+  ],
+  "acteurs": [
+   {
+    "id": "act-francois-perroux"
+   },
+   {
+    "id": "act-simon-kuznets"
+   },
+   {
+    "id": "act-amartya-sen"
+   },
+   {
+    "id": "act-acemoglu-johnson-et-robinson"
+   },
+   {
+    "id": "act-pnud"
+   }
+  ],
+  "dates": [
+   {
+    "id": "eco-frise",
+    "q": "Amorce de la croissance moderne",
+    "r": "1820"
+   },
+   {
+    "id": "eco-frise",
+    "q": "Période de stagnation (guerres et dépression)",
+    "r": "1914-1950"
+   },
+   {
+    "id": "eco-frise",
+    "q": "Croissance forte et rattrapage des États-Unis par l'Europe",
+    "r": "1950-1973"
+   }
+  ],
+  "chiffres": [
+   {
+    "id": "eco-tcam",
+    "q": "TCAM du PIB/hab. en France pendant les Trente Glorieuses",
+    "r": "+ 5,3 % par an"
+   },
+   {
+    "id": "eco-regle-70",
+    "q": "Règle de 70 : temps de doublement avec 10 % de croissance par an (Chine)",
+    "r": "7 ans"
+   },
+   {
+    "id": "eco-rnb",
+    "q": "Seuil d'extrême pauvreté de la Banque mondiale (aujourd'hui)",
+    "r": "2,15 dollars PPA par jour"
+   },
+   {
+    "id": "eco-rnb",
+    "q": "Personnes en extrême pauvreté en 2024 (contre 2 milliards en 1990)",
+    "r": "≈ 700 millions"
+   }
+  ]
+ },
+ "M1-T3-C2-premiere-mondialisation.html": {
+  "definitions": [
+   {
+    "id": "eco-dit",
+    "q": "Définition de la division internationale du travail (cours d'éco)",
+    "r": "L'attribution à chaque partie du monde d'une tâche dans la production"
+   },
+   {
+    "id": "eco-smi",
+    "q": "Définition du régime de change",
+    "r": "L'ensemble des règles qui fixent les parités entre les monnaies"
+   }
+  ],
+  "oeuvres": [
+   {
+    "id": "eco-premiere-mondialisation",
+    "q": "Suzanne Berger : ouvrage et date",
+    "r": "Notre première mondialisation (2003)"
+   },
+   {
+    "id": "eco-libre-echange",
+    "q": "Friedrich List : la thèse et la date",
+    "r": "Le protectionnisme éducateur (1841) : protéger les industries naissantes, puis s'ouvrir"
+   }
+  ],
+  "notions": [
+   {
+    "id": "eco-etalon-or"
+   },
+   {
+    "id": "eco-late-comers"
+   },
+   {
+    "id": "eco-2e-revolution"
+   },
+   {
+    "id": "eco-rupture-1914"
+   }
+  ],
+  "acteurs": [
+   {
+    "id": "act-friedrich-list"
+   },
+   {
+    "id": "act-grande-bretagne"
+   }
+  ],
+  "dates": [
+   {
+    "id": "eco-premiere-mondialisation",
+    "q": "Bornes de la première mondialisation",
+    "r": "1870-1914"
+   },
+   {
+    "id": "eco-etalon-or",
+    "q": "Suspension de la convertibilité-or",
+    "r": "Août 1914"
+   }
+  ]
+ },
+ "M1-T3-C3-guerre-crise-1914-1939.html": {
+  "citations": [
+   {
+    "id": "eco-krach",
+    "q": "Irving Fisher, quelques jours avant le krach de 1929",
+    "r": "« les cours ont atteint ce qui semble être un haut plateau permanent »",
+    "pieges": [
+     "« les cours ont atteint ce qui semble être un sommet provisoire »",
+     "« les cours n'ont jamais semblé aussi fragiles »",
+     "« les cours ont atteint un plateau qui ne peut que monter »"
+    ]
+   },
+   {
+    "id": "eco-mere-des-crises",
+    "q": "Ben Bernanke sur la crise de 1929",
+    "r": "« la mère de toutes les crises »",
+    "pieges": [
+     "« la crise de toutes les crises »",
+     "« la première de toutes les crises »",
+     "« la mère de toutes les guerres »"
+    ]
+   },
+   {
+    "id": "eco-deconnexion",
+    "q": "Paul Claudel (1928) sur Wall Street",
+    "r": "« une orgie de spéculation »",
+    "pieges": [
+     "« une folie de spéculation »",
+     "« une orgie de consommation »",
+     "« un festin de spéculation »"
+    ]
+   }
+  ],
+  "definitions": [
+   {
+    "id": "eco-economie-guerre",
+    "q": "Définition de l'économie de guerre (cours)",
+    "r": "Un système de production, de mobilisation et d'allocation des ressources destiné à soutenir l'effort de guerre"
+   },
+   {
+    "id": "eco-inflation",
+    "q": "Définition de l'hyperinflation (Cagan)",
+    "r": "Une hausse des prix de plus de 50 % par mois (plus de 13 000 % par an)"
+   },
+   {
+    "id": "eco-masse",
+    "q": "Définition de la consommation de masse",
+    "r": "Un modèle où une grande quantité de biens et services est consommée par une population, surtout par les classes moyennes"
+   }
+  ],
+  "oeuvres": [
+   {
+    "id": "eco-keynes",
+    "q": "Keynes : ouvrage, date et idée",
+    "r": "Théorie générale de l'emploi, de l'intérêt et de la monnaie (1936) : la demande effective fixe production et emploi"
+   },
+   {
+    "id": "eco-deconnexion",
+    "q": "John K. Galbraith : ouvrage, date et jugement",
+    "r": "La Crise économique de 1929 (1955) : une économie « fondamentalement malsaine »"
+   },
+   {
+    "id": "eco-minsky",
+    "q": "Hyman Minsky : l'idée à retenir",
+    "r": "Le paradoxe de la tranquillité : plus la période est calme, plus on prend de risques"
+   }
+  ],
+  "notions": [
+   {
+    "id": "eco-eviction"
+   },
+   {
+    "id": "eco-economie-dirigee"
+   },
+   {
+    "id": "eco-hyperinflation-allemande"
+   },
+   {
+    "id": "eco-gold-exchange"
+   },
+   {
+    "id": "eco-fordisme"
+   },
+   {
+    "id": "eco-crise-bancaire"
+   },
+   {
+    "id": "eco-piege-or"
+   },
+   {
+    "id": "eco-guerre-monnaies"
+   },
+   {
+    "id": "eco-new-deal"
+   }
+  ],
+  "acteurs": [
+   {
+    "id": "act-john-maynard-keynes"
+   },
+   {
+    "id": "act-franklin-d-roosevelt"
+   },
+   {
+    "id": "act-herbert-hoover"
+   },
+   {
+    "id": "act-friedrich-hayek"
+   },
+   {
+    "id": "act-henry-ford"
+   }
+  ],
+  "dates": [
+   {
+    "id": "eco-gold-exchange",
+    "q": "Conférence de Gênes (gold exchange standard)",
+    "r": "1922"
+   },
+   {
+    "id": "eco-krach",
+    "q": "Début du krach de Wall Street",
+    "r": "Jeudi 24 octobre 1929"
+   },
+   {
+    "id": "eco-guerre-commerciale",
+    "q": "Smoot-Hawley Tariff Act",
+    "r": "1930"
+   },
+   {
+    "id": "eco-piege-or",
+    "q": "Dévaluation de la livre sterling",
+    "r": "Septembre 1931"
+   },
+   {
+    "id": "eco-new-deal",
+    "q": "Glass-Steagall Act",
+    "r": "1933"
+   },
+   {
+    "id": "eco-new-deal",
+    "q": "Social Security Act",
+    "r": "1935"
+   }
+  ],
+  "chiffres": [
+   {
+    "id": "eco-financement-guerre",
+    "q": "Dépenses publiques pendant la Grande Guerre, par rapport à l'avant-guerre",
+    "r": "Environ × 5"
+   },
+   {
+    "id": "eco-croissance-1920",
+    "q": "Croissance du PIB/hab. en Europe entre 1922 et 1929",
+    "r": "≈ 2,8 % par an"
+   },
+   {
+    "id": "eco-crise-bancaire",
+    "q": "Faillites de banques américaines pendant la crise des années 1930",
+    "r": "≈ 10 000"
+   },
+   {
+    "id": "eco-crise-bancaire",
+    "q": "Chute du PIB américain entre 1929 et 1933",
+    "r": "≈ − 30 %"
+   }
+  ]
  }
 }

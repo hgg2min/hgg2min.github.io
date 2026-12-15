@@ -76,6 +76,23 @@ Publié sur **https://hgg2min.github.io/** (dépôt `hgg2min/hgg2min.github.io`,
 - Exemples de sujets : vrais sujets de concours (BCE : Essec, ESCP, Ecricome), datés.
 - Méthode : reformuler, ne jamais recopier les documents du professeur.
 
+## Règles pour chaque ajout de contenu (demande de l'utilisateur, à appliquer à chaque fois)
+
+1. **Tous les exercices correspondants.** Quand on ajoute ou complète une fiche (ou une partie de fiche), on ajoute dans la même demande tout ce qui fait vivre ce contenu dans les exercices :
+   - au moins une question de quiz par article (`quiz-questions.json` : question, réponse, 3 pièges avec « pourquoi c'est faux ») ;
+   - les questions « Qu'est-ce que… ? » des notions nouvelles (`quiz-definitions.json`) ;
+   - L'essentiel du chapitre (`essentiel.json`) : citations, définitions, œuvres, dates, chiffres → flashcards, Défi du jour, Mode 2 minutes ;
+   - des questions de cours notées (`questions-de-cours.txt`, `== 6` pour le chapitre 6 du thème 1, `== M1-T3-C1` pour toute autre fiche) ;
+   - les dates et lieux dans `placer.json` (frise, carte, séries de 10 dates par thème) ; les frises thématiques si le chapitre s'y prête ;
+   - les explications (`explications/<fiche>.json`).
+   À chaque publication, `build.mjs` affiche **« ⚠ article(s) sans exercice »** pour tout article qui n'a ni question de quiz, ni définition, ni flashcard : il ne doit plus y en avoir.
+2. **Pas de contenu en double entre fiches.** Avant d'ajouter un article, chercher s'il existe déjà dans une autre fiche (HGG, éco, autre thème). Puis décider :
+   - si la répétition a un intérêt (rappel utile dans un autre chapitre, autre angle : géopolitique d'un côté, mécanisme économique de l'autre), garder un **court rappel** et ajouter un **renvoi** vers l'article complet ;
+   - sinon, supprimer la redite et ne laisser que le renvoi.
+   Renvoi dans une source : ligne `-> M1-T1-C6#id-article` sous les points de la carte (ou de l'encadré) ; il s'affiche « → Voir aussi … (chapitre 6) ». Dans la fiche C5 (faite à la main), écrire directement `<p class="renvoi">`.
+   `build.mjs` signale **« ⚠ doublon possible sans renvoi »** quand deux fiches ont un article de même titre sans renvoi entre eux, et **« ⚠ redite possible »** quand un complément (`explications`) répète l'article.
+   Ne pas déplacer ni renuméroter les questions existantes de `quiz-questions.json` (les progrès sont rangés par position) : modifier sur place ou ajouter à la fin.
+
 ## Ce qui reste à faire
 
 - **Cours d'éco** (thème 3 du module 1, `"matiere": "eco"` dans `programme.json`) : affiché en petite bande « Éco » sous les fiches du thème 1, chaque chapitre relié au chapitre d'HGG de la même époque. 3 chapitres prêts (notions, 1870-1914, 1914-1939) ; reste Éco 4 (1945 à nos jours + finance internationale).
@@ -84,4 +101,6 @@ Publié sur **https://hgg2min.github.io/** (dépôt `hgg2min/hgg2min.github.io`,
 - **Frises / Placer** : séries de 10 dates autour d'un même thème, et beaucoup plus de dates.
 - **Page Étudier** : réorganiser (grosses icônes d'exercices, retirer les boutons inutiles).
 - **Correction IA** des questions de cours : prévue mais pas encore branchée (la correction intégrée par mots-clés fonctionne).
+- **Explications** (contexte repliable) : manquent pour les 3 cours d'éco et 25 articles du thème 2 (la reprise des quiz retombe alors sur le texte automatique).
+- **Frises thématiques** : aucune encore pour le thème 2 ni pour l'éco (la page Frises range les frises par numéro de chapitre du thème 1 : à adapter d'abord). Leurs dates sont déjà dans Placer.
 - Vérifier sur un vrai Mac l'installation (Safari et Chrome) et l'usage hors ligne.

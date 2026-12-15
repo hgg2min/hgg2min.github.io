@@ -14,6 +14,8 @@
 //   %% Nom du groupe | étiquette courte pour le lexique
 //   ! Nom | id-de-la-carte | description
 //   [fig:nom | légende]                             → graphique ou schéma (outils/figures/nom.svg) sous la carte ou l'encadré au même retrait
+//   -> M1-T1-C6#id-article                          → renvoi « Voir aussi » vers l'article d'une autre fiche (même retrait que la carte),
+//                                                     pour ne pas recopier ce qui est déjà expliqué ailleurs
 // Balises dans le texte : {d:date} {p:acteur} {l:lieu} {c:chiffre} {t:notion} *italique* ^{exposant}
 
 import fs from 'node:fs';
@@ -51,6 +53,19 @@ let part = null, partNum = 0, sec = null, ssCode = '', stack = [], idx = null, g
 const usedIds = new Set();
 const uniq = (id) => { let u = id, n = 2; while (usedIds.has(u)) u = `${id}-${n++}`; usedIds.add(u); return u; };
 
+// Renvoi vers l'article d'une autre fiche : titre de l'article et nom court de la fiche lus dans cours/
+function renvoi(code, id) {
+  const COURS = path.join(ROOT, 'cours');
+  const file = fs.readdirSync(COURS).find((f) => f.startsWith(code + '-') && f.endsWith('.html'));
+  if (!file) throw new Error(`Renvoi : fiche ${code} introuvable dans cours/`);
+  const h = fs.readFileSync(path.join(COURS, file), 'utf8');
+  const e = h.match(new RegExp(`<div class="entry" id="${id}">\\s*<span class="term">([\\s\\S]*?)</span>`));
+  if (!e) throw new Error(`Renvoi : article ${id} introuvable dans ${file}`);
+  const [, mo, th, ch] = code.match(/M(\d+)-T(\d+)-C(\d+)/);
+  const ou = th === '3' && mo === '1' ? `Éco ${ch}` : th === '1' && mo === '1' ? `chapitre ${ch}` : `module ${mo}, thème ${th}, chapitre ${ch}`;
+  return { href: `${file}#${id}`, t: e[1].replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&#8209;/g, '‑').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim(), ou };
+}
+
 for (const raw of lines) {
   if (!raw.trim() || raw.trim().startsWith('//')) continue;
   const indent = raw.match(/^ */)[0].length;
@@ -81,7 +96,7 @@ for (const raw of lines) {
     let id = null;
     rest = rest.replace(/\s*\{#([a-z0-9-]+)\}\s*$/, (_, x) => { id = x; return ''; });
     term = term.replace(/\s*\{#([a-z0-9-]+)\}\s*$/, (_, x) => { id = x; return ''; });
-    const node = { type: 'entry', term, rest, pts: [], subs: [], figs: [], loc: ssCode };
+    const node = { type: 'entry', term, rest, pts: [], subs: [], figs: [], renvois: [], loc: ssCode };
     if (level === 0) { node.id = uniq(id || slug(plain(term))); sec.items.push(node); stack = [node]; }
     else { const parent = stack[level - 1]; if (!parent) throw new Error('Retrait sans carte parente : ' + line); node.anchor = stack[0].id; parent.subs.push(node); stack[level] = node; stack.length = level + 1; }
     continue;
@@ -92,6 +107,7 @@ for (const raw of lines) {
     if (!fs.existsSync(f)) throw new Error('Figure introuvable : outils/figures/' + m[1] + '.svg');
     owner.figs.push({ svg: fs.readFileSync(f, 'utf8').trim(), cap: m[2] || '' }); continue;
   }
+  if ((m = line.match(/^-> (M\d+-T\d+-C\d+)#([a-z0-9-]+)$/))) { const owner = stack[indent / 2]; if (!owner) throw new Error('Renvoi sans carte : ' + line); owner.renvois.push(renvoi(m[1], m[2])); continue; }
   if ((m = line.match(/^- (.*)$/))) { const owner = stack[indent / 2]; if (!owner) throw new Error('Point sans carte : ' + line); owner.pts.push(m[1]); continue; }
   throw new Error('Ligne non reconnue : ' + line);
 }
@@ -104,11 +120,12 @@ function renderNode(n, depth) {
   const pts = n.pts.length ? `\n${p}  <ul class="pts">\n${n.pts.map((x) => `${p}    <li>${md(x)}</li>`).join('\n')}\n${p}  </ul>` : '';
   const subs = n.subs.map((s) => renderNode(s, depth + 1)).join('');
   const figs = n.figs.map((f) => `\n${p}  <figure class="fig">${f.svg}${f.cap ? `<figcaption>${md(f.cap)}</figcaption>` : ''}</figure>`).join('');
+  const rv = n.renvois.map((r) => `\n${p}  <p class="renvoi">→ Voir aussi <a href="${r.href}">${esc(r.t)}</a> <span class="renvoi-ou">(${esc(r.ou)})</span></p>`).join('');
   if (depth === 0) {
     if (!n.pts.length) throw new Error(`La carte « ${n.term} » doit avoir au moins un point (-)`);
-    return `\n  <div class="entry" id="${n.id}">\n    ${head}${pts.replace(/\n {4}/g, '\n    ')}${figs}${subs}\n  </div>\n  <div class="divider"></div>\n`;
+    return `\n  <div class="entry" id="${n.id}">\n    ${head}${pts.replace(/\n {4}/g, '\n    ')}${rv}${figs}${subs}\n  </div>\n  <div class="divider"></div>\n`;
   }
-  return `\n${p}<div class="sub">\n${p}  ${head}${pts}${figs}${subs}\n${p}</div>`;
+  return `\n${p}<div class="sub">\n${p}  ${head}${pts}${rv}${figs}${subs}\n${p}</div>`;
 }
 
 let body = '';

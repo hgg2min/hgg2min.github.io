@@ -495,6 +495,113 @@
    "m": 7,
    "d": 6,
    "a": "M1-T1-C6#guerre-du-biafra"
+  },
+  {
+   "c": "M1-T2-C1",
+   "t": "Chute du mur de Berlin",
+   "y": 1989,
+   "m": 11,
+   "d": 9,
+   "a": "M1-T2-C1#chute-du-mur-de-berlin"
+  },
+  {
+   "c": "M1-T2-C1",
+   "t": "Réunification allemande",
+   "y": 1990,
+   "m": 10,
+   "d": 3,
+   "a": "M1-T2-C1#chute-du-mur-de-berlin"
+  },
+  {
+   "c": "M1-T2-C1",
+   "t": "Création de zones économiques spéciales en Chine (Shenzhen)",
+   "y": 1980,
+   "a": "M1-T2-C1#reformes-de-deng-xiaoping"
+  },
+  {
+   "c": "M1-T2-C1",
+   "t": "Création du Mercosur (traité d'Asunción)",
+   "y": 1991,
+   "m": 3,
+   "d": 26,
+   "a": "M1-T2-C1#amerique-latine"
+  },
+  {
+   "c": "M1-T2-C1",
+   "t": "Libéralisation de l'économie indienne",
+   "y": 1991,
+   "a": "M1-T2-C1#tournant-indien"
+  },
+  {
+   "c": "M1-T2-C1",
+   "t": "Génocide des Tutsi au Rwanda",
+   "y": 1994,
+   "m": 4,
+   "a": "M1-T2-C1#afrique-des-annees-1990"
+  },
+  {
+   "c": "M1-T2-C1",
+   "t": "Vladimir Poutine succède à Boris Eltsine",
+   "y": 1999,
+   "m": 12,
+   "d": 31,
+   "a": "M1-T2-C1#arrivee-de-vladimir-poutine"
+  },
+  {
+   "c": "M1-T3-C1",
+   "t": "Les Étapes de la croissance économique de Walt Rostow",
+   "y": 1960,
+   "a": "M1-T3-C1#eco-rostow"
+  },
+  {
+   "c": "M1-T3-C1",
+   "t": "Définition du développement par François Perroux",
+   "y": 1961,
+   "a": "M1-T3-C1#eco-def-perroux"
+  },
+  {
+   "c": "M1-T3-C2",
+   "t": "Friedrich List théorise le protectionnisme éducateur",
+   "y": 1841,
+   "a": "M1-T3-C2#eco-libre-echange"
+  },
+  {
+   "c": "M1-T3-C3",
+   "t": "Conférence de Gênes : gold exchange standard",
+   "y": 1922,
+   "a": "M1-T3-C3#eco-gold-exchange"
+  },
+  {
+   "c": "M1-T3-C3",
+   "t": "Tarif Fordney-McCumber aux États-Unis",
+   "y": 1922,
+   "a": "M1-T3-C3#eco-protectionnisme-1920"
+  },
+  {
+   "c": "M1-T3-C3",
+   "t": "Plan Dawes sur les réparations allemandes",
+   "y": 1924,
+   "a": "M1-T3-C3#eco-dawes-young"
+  },
+  {
+   "c": "M1-T3-C3",
+   "t": "Création du Reichsmark",
+   "y": 1924,
+   "m": 8,
+   "d": 30,
+   "a": "M1-T3-C3#eco-hyperinflation-allemande"
+  },
+  {
+   "c": "M1-T3-C3",
+   "t": "Glass-Steagall Act",
+   "y": 1933,
+   "a": "M1-T3-C3#eco-new-deal"
+  },
+  {
+   "c": "M1-T3-C3",
+   "t": "Social Security Act",
+   "y": 1935,
+   "a": "M1-T3-C3#eco-new-deal"
   }
  ],
  "points": [
@@ -743,6 +850,54 @@
    "lon": 47.98,
    "r": 350,
    "a": "M1-T1-C5#guerre-golfe"
+  },
+  {
+   "c": "M1-T2-C1",
+   "t": "Place Tiananmen (Printemps de Pékin, 1989)",
+   "lat": 39.9,
+   "lon": 116.39,
+   "r": 300,
+   "a": "M1-T2-C1#fin-du-xxe-siecle"
+  },
+  {
+   "c": "M1-T2-C1",
+   "t": "Shenzhen, première zone économique spéciale (1980)",
+   "lat": 22.54,
+   "lon": 114.06,
+   "r": 300,
+   "a": "M1-T2-C1#reformes-de-deng-xiaoping"
+  },
+  {
+   "c": "M1-T2-C1",
+   "t": "Rwanda : génocide des Tutsi (1994)",
+   "lat": -1.95,
+   "lon": 30.06,
+   "r": 300,
+   "a": "M1-T2-C1#afrique-des-annees-1990"
+  },
+  {
+   "c": "M1-T2-C1",
+   "t": "Grozny, guerre de Tchétchénie (1994-1996)",
+   "lat": 43.32,
+   "lon": 45.69,
+   "r": 300,
+   "a": "M1-T2-C1#russie-des-annees-1990"
+  },
+  {
+   "c": "M1-T3-C3",
+   "t": "Wall Street, krach d'octobre 1929",
+   "lat": 40.71,
+   "lon": -74.01,
+   "r": 300,
+   "a": "M1-T3-C3#eco-krach"
+  },
+  {
+   "c": "M1-T3-C3",
+   "t": "Gênes, conférence monétaire (1922)",
+   "lat": 44.41,
+   "lon": 8.93,
+   "r": 300,
+   "a": "M1-T3-C3#eco-gold-exchange"
   }
  ],
  "organisations": [
@@ -933,6 +1088,17 @@
     "764"
    ],
    "a": "M1-T1-C5#asean"
+  },
+  {
+   "c": "M1-T2-C1",
+   "t": "Mercosur (1991)",
+   "pays": [
+    "076",
+    "032",
+    "858",
+    "600"
+   ],
+   "a": "M1-T2-C1#amerique-latine"
   }
  ],
  "blocs": {
@@ -3622,6 +3788,182 @@
      6,
      20,
      "Discours de La Baule"
+    ]
+   ]
+  },
+  {
+   "id": "monde90",
+   "c": "M1-T2-C1",
+   "t": "Le monde des années 1990",
+   "ev": [
+    [
+     1978,
+     12,
+     0,
+     "Deng Xiaoping lance les réformes en Chine"
+    ],
+    [
+     1980,
+     0,
+     0,
+     "Shenzhen, première zone économique spéciale"
+    ],
+    [
+     1989,
+     6,
+     4,
+     "Répression de la place Tiananmen"
+    ],
+    [
+     1989,
+     11,
+     9,
+     "Chute du mur de Berlin"
+    ],
+    [
+     1990,
+     10,
+     3,
+     "Réunification allemande"
+    ],
+    [
+     1991,
+     3,
+     26,
+     "Traité d'Asunción : naissance du Mercosur"
+    ],
+    [
+     1991,
+     12,
+     26,
+     "Disparition de l'URSS"
+    ],
+    [
+     1992,
+     1,
+     28,
+     "George Bush : « Grâce à Dieu, l'Amérique a gagné la guerre froide »"
+    ],
+    [
+     1994,
+     4,
+     0,
+     "Début du génocide des Tutsi au Rwanda"
+    ],
+    [
+     1994,
+     12,
+     0,
+     "Début de la première guerre de Tchétchénie"
+    ],
+    [
+     1998,
+     5,
+     0,
+     "Essais nucléaires indiens"
+    ],
+    [
+     1999,
+     12,
+     31,
+     "Vladimir Poutine remplace Boris Eltsine"
+    ],
+    [
+     2001,
+     9,
+     11,
+     "Attentats du 11 septembre"
+    ]
+   ]
+  },
+  {
+   "id": "eco-1914-1939",
+   "c": "M1-T3-C3",
+   "t": "L'économie de 1914 à 1939",
+   "ev": [
+    [
+     1914,
+     8,
+     0,
+     "Suspension de la convertibilité du franc en or"
+    ],
+    [
+     1915,
+     0,
+     0,
+     "Premier emprunt national en France"
+    ],
+    [
+     1922,
+     0,
+     0,
+     "Conférence de Gênes : gold exchange standard"
+    ],
+    [
+     1922,
+     0,
+     0,
+     "Tarif Fordney-McCumber"
+    ],
+    [
+     1923,
+     11,
+     15,
+     "Sommet de l'hyperinflation allemande"
+    ],
+    [
+     1924,
+     8,
+     30,
+     "Création du Reichsmark"
+    ],
+    [
+     1929,
+     10,
+     24,
+     "Jeudi noir à Wall Street"
+    ],
+    [
+     1930,
+     6,
+     17,
+     "Smoot-Hawley Tariff Act"
+    ],
+    [
+     1931,
+     5,
+     11,
+     "Faillite du Kreditanstalt de Vienne"
+    ],
+    [
+     1931,
+     9,
+     21,
+     "Dévaluation de la livre sterling"
+    ],
+    [
+     1933,
+     3,
+     4,
+     "Roosevelt lance le New Deal"
+    ],
+    [
+     1935,
+     8,
+     14,
+     "Social Security Act"
+    ],
+    [
+     1936,
+     2,
+     0,
+     "Keynes publie la Théorie générale"
+    ],
+    [
+     1936,
+     9,
+     0,
+     "Dévaluation du franc (Front populaire)"
     ]
    ]
   }

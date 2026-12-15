@@ -94,6 +94,7 @@ intro: Croissance et développement ne sont pas synonymes : la croissance est un
 - « pays sous-développés » : expression de {p:Harry Truman} ({d:1949}), enjeu de la {t:guerre froide} (zones d'influence)
 - « {t:Tiers-monde} » ({p:Alfred Sauvy}, {d:1952})
 - « PVD » (pays en voie de développement) puis « PED » (pays en développement), utilisés par l'{p:ONU} dans les années {d:1970}
+-> M1-T1-C6#tiers-monde
 
 @Définition de Perroux || ({d:1961}) {#eco-def-perroux}
 - le développement est « la combinaison des changements mentaux et sociaux d'une population » qui la rendent apte à faire croître, durablement et de façon cumulative, son produit réel global
@@ -141,8 +142,8 @@ intro: Croissance et développement ne sont pas synonymes : la croissance est un
 - au cours de son développement, un pays passe du secteur primaire au secondaire, puis au tertiaire
 
 @Les étapes de la croissance || ({p:Walt Rostow}, {d:1960}) {#eco-rostow}
-- 5 étapes : société traditionnelle → conditions préalables → décollage (*take off*) → marche vers la maturité → ère de la consommation de masse
 - vision linéaire : tous les pays suivraient le même chemin
+-> M1-T1-C6#etapes-de-la-croissance
 [fig:rostow | Les cinq étapes de la croissance selon Rostow (courbe redessinée d'après le cours).]
 
 ## B. La croissance, condition non suffisante du développement | Croissance ≠ développement : inégalités, crises sociales, crises écologiques.

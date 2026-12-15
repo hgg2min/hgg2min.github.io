@@ -154,5 +154,53 @@
   {"a": "nouvel-ordre-economique-international", "fam": "eco", "q": "Qu'est-ce que le nouvel ordre économique international (NOEI, 1974) ?", "r": "Une revendication du Tiers-monde pour des échanges plus justes : prix stables des matières premières, contrôle de ses ressources"},
   {"a": "dragons-asiatiques", "fam": "eco", "q": "Que sont les « dragons » asiatiques ?", "r": "Corée du Sud, Taïwan, Hong Kong et Singapour : des pays qui s'industrialisent très vite en misant sur les exportations"},
   {"a": "aide-au-developpement", "fam": "eco", "q": "Qu'est-ce que l'aide publique au développement ?", "r": "Des dons et des prêts des pays riches aux pays pauvres, qui servent aussi d'outil d'influence pendant la Guerre froide"}
+ ],
+ "M1-T2-C1-monde-annees-1990.html": [
+  {"a": "hyperpuissance", "fam": "ri", "q": "Qu'est-ce qu'une hyperpuissance selon Hubert Védrine ?", "r": "Une puissance qui domine dans tous les domaines à la fois, sans rival : les États-Unis des années 1990"},
+  {"a": "exceptionnalisme-americain", "fam": "idee", "q": "Qu'est-ce que l'exceptionnalisme américain ?", "r": "La croyance que les États-Unis sont une nation unique, moralement supérieure, investie d'une mission envers le monde"},
+  {"a": "unilateralisme-americain", "fam": "ri", "q": "Qu'est-ce que l'unilatéralisme ?", "r": "Le fait pour un État d'agir seul, sans attendre l'accord de ses alliés ni de l'ONU"},
+  {"a": "monde-multipolaire", "fam": "ri", "q": "Qu'est-ce qu'un monde multipolaire ?", "r": "Un monde organisé autour de plusieurs pôles de puissance comparables, et non plus d'un ou deux"},
+  {"a": "miracle-japonais", "fam": "eco", "q": "Qu'est-ce que le « miracle japonais » ?", "r": "La croissance très rapide du Japon après 1945, fondée sur la conquête des marchés sous le pilotage de l'État (MITI)"},
+  {"a": "globalisation", "fam": "eco", "q": "Qu'est-ce que la globalisation ?", "r": "Une économie où les réseaux d'entreprises supplantent le cadre national et unifient la planète en temps réel"},
+  {"a": "village-planetaire", "fam": "these", "q": "Qu'est-ce que le « village planétaire » selon McLuhan ?", "r": "L'idée que les médias de masse relient le monde entier, qui devient un seul espace interconnecté"},
+  {"a": "retour-du-religieux", "fam": "these", "q": "Qu'est-ce que le « retour du religieux » selon Gilles Kepel ?", "r": "L'idée que la religion, refoulée par les fondateurs d'États laïcs, revient en force en politique (Inde, Israël, Iran)"},
+  {"a": "la-norme-sans-la-force", "fam": "ri", "q": "Qu'est-ce qu'une puissance normative ?", "r": "Une puissance qui s'impose en fixant des règles et des normes plutôt que par la force"},
+  {"a": "fin-de-la-bipolarite", "fam": "these", "q": "Qu'est-ce que le « déclin américain » annoncé par Paul Kennedy (1987) ?", "r": "L'idée que les États-Unis, comme les empires avant eux, s'épuisent en dépenses militaires et perdent leur rang"}
+ ],
+ "M1-T3-C1-croissance-developpement.html": [
+  {"a": "eco-croissance", "fam": "eco", "q": "Qu'est-ce que la croissance économique ?", "r": "L'augmentation soutenue et durable de la production de biens et services d'un pays, mesurée par le PIB"},
+  {"a": "eco-developpement", "fam": "eco", "q": "Qu'est-ce que le développement ?", "r": "L'amélioration durable du bien-être social, politique et économique d'une société, par des transformations de structure"},
+  {"a": "eco-pib", "fam": "eco", "q": "Qu'est-ce que le PIB ?", "r": "La valeur de tout ce qui est produit en biens et services dans un pays pendant une année"},
+  {"a": "eco-tcam", "fam": "eco", "q": "Qu'est-ce que le TCAM ?", "r": "Le taux de croissance annuel moyen d'une variable sur une longue période"},
+  {"a": "eco-pib-reel", "fam": "eco", "q": "Qu'est-ce que le PIB réel (en volume) ?", "r": "Le PIB dont on a retiré l'effet de la hausse des prix (inflation)"},
+  {"a": "eco-ppa", "fam": "eco", "q": "Qu'est-ce que la parité de pouvoir d'achat (PPA) ?", "r": "Une correction des écarts de prix entre pays pour comparer ce qu'un revenu permet vraiment d'acheter"},
+  {"a": "eco-facteurs", "fam": "eco", "q": "Qu'est-ce que la FBCF ?", "r": "La formation brute de capital fixe : l'investissement en biens durables qui servent à produire"},
+  {"a": "eco-progres-technique", "fam": "eco", "q": "Qu'est-ce que le progrès technique ?", "r": "L'ensemble des innovations et améliorations d'organisation qui font produire plus avec les mêmes moyens"},
+  {"a": "eco-institutions", "fam": "eco", "q": "Que sont les institutions en économie ?", "r": "Les « règles du jeu » (droit de propriété, droit fiscal, absence de corruption) qui réduisent l'incertitude et créent des incitations"},
+  {"a": "eco-dev-humain", "fam": "concept", "q": "Qu'est-ce que le développement humain ?", "r": "L'élargissement des possibilités offertes aux individus : vivre longtemps en bonne santé, être instruit, avoir des ressources"},
+  {"a": "eco-rnb", "fam": "eco", "q": "Qu'est-ce que le RNB ?", "r": "Le revenu national brut : le PIB plus les revenus nets reçus de l'étranger"},
+  {"a": "eco-idh", "fam": "eco", "q": "Qu'est-ce que l'IDH ?", "r": "Un indice du PNUD qui combine espérance de vie, éducation et niveau de vie"},
+  {"a": "eco-finance-dev", "fam": "eco", "q": "Que sont les prélèvements obligatoires ?", "r": "Les impôts, taxes et cotisations sociales que l'État et la Sécurité sociale prélèvent pour financer services publics et redistribution"},
+  {"a": "eco-engel", "fam": "eco", "q": "Qu'est-ce que le coefficient budgétaire alimentaire ?", "r": "La part des dépenses alimentaires dans l'ensemble des dépenses de consommation d'un ménage"},
+  {"a": "eco-limites-ecologiques", "fam": "concept", "q": "Qu'est-ce que l'Anthropocène ?", "r": "Une période où l'activité humaine devient la principale force qui transforme la planète (climat, ressources, biodiversité)"},
+  {"a": "eco-indicateurs", "fam": "eco", "q": "Qu'est-ce que la RSE ?", "r": "La responsabilité sociale et environnementale des entreprises : prendre en compte leurs effets sur la société et la nature"}
+ ],
+ "M1-T3-C2-premiere-mondialisation.html": [
+  {"a": "eco-smi", "fam": "eco", "q": "Qu'est-ce que le système monétaire international (SMI) ?", "r": "Le cadre des règles et des relations monétaires qui accompagne les échanges commerciaux et financiers entre pays"},
+  {"a": "eco-libre-echange", "fam": "eco", "q": "Qu'est-ce que le protectionnisme éducateur (List) ?", "r": "Protéger provisoirement les industries naissantes de la concurrence étrangère, le temps qu'elles deviennent compétitives"},
+  {"a": "eco-late-comers", "fam": "eco", "q": "Que sont les late comers ?", "r": "Les pays qui s'industrialisent après la Grande-Bretagne et la rattrapent à partir de 1870, souvent poussés par l'État"}
+ ],
+ "M1-T3-C3-guerre-crise-1914-1939.html": [
+  {"a": "eco-economie-guerre", "fam": "eco", "q": "Qu'est-ce qu'une économie de guerre ?", "r": "Une économie dont la production et les ressources sont tournées en priorité vers l'effort de guerre"},
+  {"a": "eco-eviction", "fam": "eco", "q": "Qu'est-ce que l'effet d'éviction ?", "r": "Le recul d'une activité (ici l'économie civile) parce que l'État accapare les ressources (ici pour la guerre)"},
+  {"a": "eco-heritage-administree", "fam": "eco", "q": "Qu'est-ce qu'une économie mixte ?", "r": "Une économie où le marché et l'intervention de l'État coexistent"},
+  {"a": "eco-inflation", "fam": "eco", "q": "Qu'est-ce que la déflation ?", "r": "Une baisse générale et durable des prix, qui pousse à reporter les achats et fait reculer la production"},
+  {"a": "eco-inflation", "fam": "eco", "q": "Qu'est-ce que la désinflation ?", "r": "Un ralentissement de la hausse des prix : les prix montent encore, mais moins vite"},
+  {"a": "eco-masse", "fam": "eco", "q": "Que sont les économies d'échelle ?", "r": "La baisse du coût moyen de production quand on produit en plus grande quantité"},
+  {"a": "eco-crise-bancaire", "fam": "eco", "q": "Qu'est-ce qu'une panique bancaire ?", "r": "Une ruée des déposants qui retirent leur argent en même temps, au risque de faire tomber la banque"},
+  {"a": "eco-guerre-monnaies", "fam": "eco", "q": "Qu'est-ce qu'une dévaluation ?", "r": "La baisse volontaire de la valeur d'une monnaie par rapport à l'or ou aux autres monnaies, pour rendre ses exportations moins chères"},
+  {"a": "eco-reponse-liberale", "fam": "ecole", "q": "Que soutient la pensée néoclassique ?", "r": "Le marché est autorégulateur : en laissant jouer l'offre et la demande, l'économie retrouve seule son équilibre"},
+  {"a": "eco-keynes", "fam": "ecole", "q": "Qu'est-ce que la demande effective selon Keynes ?", "r": "La demande anticipée (consommation, investissement, dépenses publiques) qui fixe le niveau de production et d'emploi"},
+  {"a": "eco-deconnexion", "fam": "eco", "q": "Qu'est-ce qu'une bulle spéculative ?", "r": "Une hausse des prix d'un actif (actions) très au-dessus de sa valeur réelle, alimentée par la spéculation"}
  ]
 }

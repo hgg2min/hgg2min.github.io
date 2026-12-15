@@ -9,6 +9,7 @@ intro: La chute du mur de Berlin ({d:1989}) et la disparition de l'URSS ({d:1991
 - {d:9 novembre 1989} : le mur de Berlin tombe, sans qu'un coup de feu soit tiré
 - {d:3 octobre 1990} : réunification des deux Allemagnes, préparée par le traité « 2 + 4 » ({d:12 septembre 1990}), qui tient lieu de traité de paix
 - {d:décembre 1991} : fin de l'URSS ; la Russie et les autres républiques deviennent indépendantes, la plupart se regroupent dans la CEI
+-> M1-T1-C5#mur-berlin
 
 @Fin du XX^{e} siècle || vue d'Occident {#fin-du-xxe-siecle}
 - pour les Occidentaux, {d:1989} clôt le XX^{e} siècle : dès le lendemain du {d:9 novembre}, la presse titre « C'est la fin du XX^{e} siècle »
@@ -22,13 +23,16 @@ intro: La chute du mur de Berlin ({d:1989}) et la disparition de l'URSS ({d:1991
 - question du chapitre : fin du XX^{e} siècle ou début du XXI^{e} ?
   @Fin de l'histoire || ({p:Francis Fukuyama}, {d:1989-1992})
   - la démocratie libérale et l'économie de marché ont gagné : il n'existe plus d'idéologie capable de les concurrencer (complément, non détaillé dans le cours)
+  -> M1-T1-C1#fin-de-l-histoire
   @Choc des civilisations || ({p:Samuel Huntington}, {d:1993-1996})
   - les conflits ne seront plus idéologiques mais culturels, entre grandes aires de civilisation (complément, non détaillé dans le cours)
+  -> M1-T1-C1#choc-des-civilisations
 
 @Nouveaux acteurs des relations internationales
 - le {d:9 novembre 1989}, c'est une population qui se prend en main : la géopolitique ne peut plus se limiter aux seuls États
 - opinions publiques, firmes (avec la mondialisation) : les relations internationales ne sont plus uniquement interétatiques et dépassent la diplomatie
 - idée plus ancienne, mais qui s'accentue ; certains vont jusqu'à annoncer la chute de l'État, comme l'avaient prédit {p:Marx} et {p:Engels}
+-> M1-T1-C1#acteurs-des-relations-internationales
 
 @Mondialisation révélée
 - {d:1989} révèle aussi la {t:mondialisation} économique, jusque-là masquée par la bipolarité (et la tripolarité économique États-Unis, Europe, Japon)
@@ -62,6 +66,7 @@ intro: La chute du mur de Berlin ({d:1989}) et la disparition de l'URSS ({d:1991
 - terme du ministre français des Affaires étrangères pour désigner les États-Unis des années {d:1990}
 - il faut distinguer la {t:supériorité} (être le plus fort) et la {t:suprématie} (dominer les autres)
 - la puissance américaine est aussi culturelle
+-> M1-T1-C1#hyperpuissance
 
 @Exceptionnalisme américain
 - dès leurs origines, les Américains se pensent uniques ; dans les faits, aucune puissance ne peut alors se comparer à eux
@@ -138,6 +143,7 @@ intro: La chute du mur de Berlin ({d:1989}) et la disparition de l'URSS ({d:1991
 - elle permet le décollage économique du Japon, qui passe dans le camp occidental
 - point d'appui des États-Unis face à la Chine, à la Corée du Nord et à l'URSS : un « porte-avions insubmersible », un bastion
 - les États-Unis veulent faire du Japon la vitrine du capitalisme triomphant : accès aux technologies américaines, présence de dizaines de milliers de soldats américains au fort pouvoir d'achat
+-> M1-T1-C5#guerre-coree
 
 @Miracle japonais
 - une « croissance à la japonaise » très forte : en {d:1945}, l'un des pays les plus pauvres ; en {d:1975}, membre fondateur du G6, futur G7
@@ -158,6 +164,7 @@ intro: La chute du mur de Berlin ({d:1989}) et la disparition de l'URSS ({d:1991
 @Héritage maoïste
 - {t:Grand Bond en avant} ({d:1958-1962}) : environ {c:30 millions} de morts, un « grand bond en arrière »
 - {t:Révolution culturelle} ({d:1966-1976}), lancée par {p:Mao}, jusqu'à sa mort ({d:1976})
+-> M1-T1-C5#maoisme
 
 @Réformes de Deng Xiaoping || ({d:1978})
 - {p:Deng Xiaoping} modernise le pays en faisant passer les résultats économiques avant les slogans idéologiques
@@ -287,6 +294,7 @@ intro: La chute du mur de Berlin ({d:1989}) et la disparition de l'URSS ({d:1991
 - l'Europe se reconstruit en fondant son identité sur le droit : un multilatéralisme interne
 - exemple : le {l:Canada} rejoint l'UE sur de nombreux points
 - années {d:1990} : un nouveau chapitre, l'émergence d'une capacité nouvelle à dicter de nouvelles règles
+-> M1-T1-C1#puissance-normative
 
 @Bilan des pôles émergents
 - les années {d:1990} sont des années de mise en place, de transition : le monde va-t-il se structurer autour d'une ou de plusieurs puissances ?
@@ -300,6 +308,7 @@ intro: La chute du mur de Berlin ({d:1989}) et la disparition de l'URSS ({d:1991
 - un processus banal et, en même temps, un réel bouleversement du monde
 - des racines anciennes (migrations des populations), mais une caractéristique majeure des années {d:1990}
 - définition : l'extension du marché à presque tous les pays du monde et à des sphères de plus en plus nombreuses de l'activité humaine
+-> M1-T1-C1#mondialisation
 
 ### 1. Un processus ancien
 
@@ -317,6 +326,8 @@ intro: La chute du mur de Berlin ({d:1989}) et la disparition de l'URSS ({d:1991
 - fin XIX^{e} et fin XX^{e} : le même phénomène d'intégration économique (part du commerce extérieur des États-Unis : {c:9 %} puis {c:11 %}, chiffres du cours)
 - à la fin du XIX^{e} siècle, les migrations de capitaux sont encore plus importantes
 - les deux guerres mondiales et la guerre froide sont aussi des guerres de communication ; aucun pays n'échappe aux appétits concurrents
+-> M1-T1-C2#premiere-mondialisation
+-> M1-T3-C2#eco-premiere-mondialisation
 
 @Village planétaire || ({p:Marshall McLuhan}, années {d:1960})
 - le {t:village global} : les médias de masse relient le monde entier (couronnement de la reine d'Angleterre en {d:1953}, premiers pas sur la Lune en {d:1969})

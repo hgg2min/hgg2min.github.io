@@ -46,6 +46,7 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 @Hyperpuissance || ({p:Hubert Védrine}, {d:1998})
 - les {p:États-Unis} après {d:1991} : dominent dans tous les domaines à la fois, sans rival
 - plus qu'une superpuissance (qui avait un rival, l'{p:URSS})
+-> M1-T2-C1#hyperpuissance
 
 @Géoéconomie || ({p:Edward Luttwak}, {d:1990})
 - usage d'armes économiques (commerce, monnaie, sanctions, technologies) à des fins de puissance
@@ -56,6 +57,7 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 - les {t:États} : acteurs centraux, seuls pleinement souverains
 - organisations internationales ({p:ONU}, {p:FMI}, {p:OMC}) ; {t:ONG} (Croix-Rouge, MSF)
 - firmes multinationales ; opinions publiques ; acteurs religieux (Vatican) ; groupes armés non étatiques
+-> M1-T2-C1#nouveaux-acteurs-des-relations-internationales
 
 # I. Les ancêtres
 
@@ -145,6 +147,7 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 @Containment || (endiguement, {p:George Kennan}, {d:1946-1947})
 - application de Spykman pendant la Guerre froide : encercler l'{p:URSS} (Heartland) par des alliances sur le Rimland
 - {t:OTAN} à l'ouest, {t:OTASE} et pactes en Asie, {t:pacte de Bagdad} au Moyen-Orient
+-> M1-T1-C5#truman
 
 # IV. Les contemporains et l'évolution du monde après 1945
 
@@ -153,9 +156,11 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 @Fin de l'histoire || ({p:Francis Fukuyama}, {d:1989-1992})
 - après la chute de l'URSS, la démocratie libérale et le marché seraient le stade final de l'histoire
 - démentie par le {d:11-Septembre}, le retour des grandes puissances et la guerre en {l:Ukraine}
+-> M1-T2-C1#victoire-du-bloc-de-l-ouest
 
 @Choc des civilisations || ({p:Samuel Huntington}, {d:1993-1996})
 - les conflits ne seraient plus idéologiques mais civilisationnels (7 ou 8 civilisations) ; « l'Ouest contre le reste »
+-> M1-T2-C1#victoire-du-bloc-de-l-ouest
   @Une théorie très critiquée
   - essentialisme : fige des « civilisations » supposées homogènes ; confond religion et civilisation
   - nombreux conflits à l'intérieur d'une même « civilisation »
@@ -328,6 +333,7 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 - « devoir d'ingérence » humanitaire défendu par {p:Bernard Kouchner} et le juriste {p:Mario Bettati} (années {d:1980})
 - responsabilité de protéger, adoptée au Sommet mondial de l'{t:ONU} ({d:2005}) : si un État ne protège pas sa population (génocide, crimes contre l'humanité), la communauté internationale doit le faire
 - invoquée en {l:Libye} ({d:2011}) : la Russie et la Chine y voient depuis un prétexte pour renverser des régimes
+-> M1-T1-C6#droit-d-ingerence
 
 ## B. Peuples, identités et territoires | Les ressorts identitaires des rivalités.
 
@@ -396,6 +402,7 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 - puissance de statu quo : veut conserver l'ordre qui l'avantage (France et Royaume-Uni après {d:1919})
 - puissance révisionniste : veut le changer, par la négociation ou par la force (Allemagne, Italie, Japon dans les années {d:1930})
 - grille réaliste ({p:Hans Morgenthau}) utile aujourd'hui : la Russie conteste l'ordre européen d'après {d:1991}, la Chine l'ordre dominé par les États-Unis
+-> M1-T1-C3#revisionnisme
 
 @Piège de Thucydide || ({p:Graham Allison}, {d:2017})
 - quand une puissance montante menace de supplanter la puissance établie, la guerre devient probable
@@ -499,6 +506,7 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 - mise en relation croissante des territoires par les flux (marchandises, capitaux, personnes, informations), sous l'action des États et des firmes
 - deux grandes vagues : avant {d:1914} (chapitre 2) et depuis les années {d:1980}
 - effets géopolitiques : interdépendances, nouvelles rivalités (technologies, routes maritimes), et aujourd'hui fragmentation (protectionnisme, sanctions, « démondialisation »)
+-> M1-T2-C1#mondialisation
 
 @Régionalisation
 - regroupement d'États voisins pour coopérer ou intégrer leurs économies : {t:Union européenne}, ASEAN ({d:1967}), Mercosur ({d:1991}), Union africaine ({d:2002})
@@ -514,6 +522,7 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 - puissance qui s'exerce en fixant les règles et les normes que les autres adoptent (droit, standards, régulation)
 - l'{t:Union européenne} : « effet Bruxelles » ({p:Anu Bradford}, {d:2020}), avec la protection des données (RGPD, {d:2018}) ou les normes environnementales
 - limite : sans force militaire, la norme ne suffit pas toujours face aux rapports de force (*La Norme sans la force*, {d:2005})
+-> M1-T2-C1#la-norme-sans-la-force
 
 % acteurs | Les géopolitologues et penseurs à citer dans une copie.
 %% Ancêtres et école allemande | Ancêtres

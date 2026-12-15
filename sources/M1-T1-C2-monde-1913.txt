@@ -8,6 +8,7 @@ intro: La Première Guerre mondiale surprend un monde qui se croit en paix : l'E
 - intensification sans précédent des échanges de marchandises, de capitaux et d'hommes entre {d:1870} et {d:1914}
 - portée et organisée par l'Europe → autre lecture : une « européanisation du monde »
 - question du cours : mondialisation, internationalisation, européanisation ou « anglobalisation » ?
+-> M1-T3-C2#eco-premiere-mondialisation
 
 @Anglobalisation || ({p:Niall Ferguson})
 - la mondialisation de {d:1913} est d'abord britannique : livre sterling, flotte, câbles, capitaux de {l:Londres}
@@ -78,6 +79,7 @@ intro: La Première Guerre mondiale surprend un monde qui se croit en paix : l'E
 @Division internationale du travail (DIT) || {#dit}
 - Europe industrielle / reste du monde fournisseur de produits bruts
 - même les pays souverains ({l:Amérique latine}, {l:Chine}) subissent les conditions commerciales et financières européennes
+-> M1-T3-C2#eco-dit
   @Loi des avantages comparatifs || ({p:David Ricardo})
   - chaque pays a intérêt à se spécialiser là où il est relativement le plus efficace : justification libérale de la DIT
 
@@ -101,6 +103,7 @@ intro: La Première Guerre mondiale surprend un monde qui se croit en paix : l'E
 - électricité (ampoule d'{p:Edison}, {d:1879}), chimie (l'{p:Allemagne} en tête), pétrole
 - acier en masse (procédé Bessemer, {d:1856}), moteur à explosion et automobile ({p:Benz}, {p:Daimler}, années {d:1880}), avion ({p:frères Wright}, {d:1903})
 - afflux d'or ({l:Afrique du Sud}, {l:Alaska}) → hausse des prix et des profits après {d:1896}
+-> M1-T3-C2#eco-2e-revolution
 
 @Révolution des transports et des communications
 - Européens = {c:83 %} de la flotte de commerce mondiale ; le {l:canal de Suez} ({d:1869}) raccourcit la route des Indes
@@ -129,6 +132,7 @@ intro: La Première Guerre mondiale surprend un monde qui se croit en paix : l'E
 @Libre-échange britannique
 - droits de douane nuls : la {p:Grande-Bretagne}, 1^{re} exportatrice, croit à la spécialisation (DIT)
 - 1^{re} puissance commerciale du monde en {d:1913}… talonnée par les {p:États-Unis} et l'{p:Allemagne}
+-> M1-T3-C2#eco-libre-echange
   @Climateric britannique
   - {d:1906-1913} : apogée de la suprématie britannique et début de son déclin relatif
 
@@ -143,6 +147,7 @@ intro: La Première Guerre mondiale surprend un monde qui se croit en paix : l'E
 - chaque monnaie est convertible en or à un taux fixe : stabilité des changes, confiance
 - l'Europe détient plus de {c:60 %} du stock d'or mondial ; en pratique, c'est la livre qui circule
 - avec la {t:Home Fleet}, pilier de la {t:pax britannica}
+-> M1-T3-C2#eco-etalon-or
 
 ## B. L'Europe domine politiquement | Au capitalisme triomphant correspond le modèle de la démocratie politique… inégalement réparti.
 
@@ -228,6 +233,7 @@ intro: La Première Guerre mondiale surprend un monde qui se croit en paix : l'E
 @Taylorisme et fordisme
 - {p:Frederick Taylor} : organisation scientifique du travail ({d:1911})
 - {p:Henry Ford} : travail à la chaîne ({d:1913}), Ford T, hauts salaires pour consommer en masse
+-> M1-T3-C3#eco-fordisme
 
 @Manifest Destiny || ({d:1845})
 - « destinée manifeste » : Dieu aurait confié aux Américains la mission de s'étendre et de diffuser leur modèle

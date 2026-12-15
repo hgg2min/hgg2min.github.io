@@ -9,6 +9,7 @@ intro: Entre {d:1870} et {d:1914}, les économies nationales s'ouvrent comme jam
 - entre {d:1870} et {d:1914} : ouverture croissante des économies nationales
 - intensification des migrations humaines et des transferts culturels
 - ce taux d'ouverture n'est retrouvé qu'après {d:1970}
+-> M1-T1-C2#premiere-mondialisation
 
 # I. Une économie ouverte et libérale
 
@@ -20,12 +21,13 @@ intro: Entre {d:1870} et {d:1914}, les économies nationales s'ouvrent comme jam
 
 @Libre-échange britannique || ({d:1830-1840}) {#eco-libre-echange}
 - la {p:Grande-Bretagne}, économie dominante, promeut le libre-échange : elle a tout à y gagner
+-> M1-T1-C2#libre-echange-britannique
   @Protectionnisme éducateur || ({p:Friedrich List}, {d:1841})
   - réponse allemande : protéger d'abord ses industries naissantes pour les faire émerger, puis s'ouvrir au monde
 
 @DIT || (division internationale du travail) {#eco-dit}
 - attribution à chaque partie du monde d'une tâche dans la production
-- avant {d:1914} : l'{l:Europe} industrielle importe des matières premières et exporte des produits manufacturés
+-> M1-T1-C2#dit
 
 ## B. L'étalon-or | Un système monétaire international stable, centré sur Londres.
 
@@ -33,6 +35,7 @@ intro: Entre {d:1870} et {d:1914}, les économies nationales s'ouvrent comme jam
 - chaque monnaie (franc, mark, livre, dollar) vaut un poids fixe d'or et peut être convertie en or
 - système fondé sur la livre sterling et l'or : parités fixes, confiance, échanges facilités
 - il s'effondre avec la guerre : la convertibilité est suspendue dès {d:août 1914}
+-> M1-T1-C2#gold-standard
 
 @SMI et régime de change || {#eco-smi}
 - {t:SMI} (système monétaire international) : le cadre des relations monétaires qui accompagne les échanges commerciaux et financiers
@@ -51,6 +54,7 @@ intro: Entre {d:1870} et {d:1914}, les économies nationales s'ouvrent comme jam
 @Deuxième révolution industrielle || {#eco-2e-revolution}
 - moteur, électricité, chimie, puis usines et travail à la chaîne au début du XX^{e} siècle
 - ouvre la période « schumpétérienne » ({d:1870-1973}) des grandes vagues d'innovations
+-> M1-T1-C2#seconde-revolution-industrielle
 
 ## B. Une mondialisation qui se brise | La guerre de 1914 met fin à cet équilibre.
 

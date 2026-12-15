@@ -2,7 +2,8 @@
 # Elles servent à l'exercice « Questions de cours » et aux contrôles de la séance d'apprentissage.
 #
 # Format :
-#   == 6                         chapitre (numéro de la fiche)
+#   == 6                         chapitre (numéro de la fiche du thème 1 du module 1)
+#   == M1-T3-C1                  n'importe quelle autre fiche (cours d'éco, thème 2…), par le début de son nom
 #   ? La question                une question
 #   @ id-article id-article      les articles du cours qui y répondent (liens « Relire » et cours donné au correcteur)
 #   - Élément attendu [mots ; mots]
@@ -473,3 +474,133 @@
 - La sécession du Katanga minier provoque une intervention de l'ONU. [katanga|secession|onu|minier]
 - La Guerre froide s'en mêle : assassinat de Patrice Lumumba (1961), coup d'État de Mobutu (1965), soutenu par l'Ouest. [lumumba|mobutu|1961|1965|guerre froide|occident|ouest]
 - Elle révèle la fragilité des nouveaux États et la « malédiction des ressources ». [fragil|ressources|malediction|richesse|instab]
+
+# Chapitre 6 : notes de cours ajoutées en décembre 2026
+
+== 6
+? Comment la question du développement s'impose-t-elle au Tiers-monde dans les années 1970-1980 ?
+@ nouvel-ordre-economique-international rapport-meadows crise-de-la-dette conventions-de-lome dragons-asiatiques obstacles-au-developpement
+- Le Tiers-monde réclame des échanges plus justes : le nouvel ordre économique international (1974), après le choc pétrolier. [noei|nouvel ordre|1974|petrol|opep ; juste|equitable|prix|matieres premieres]
+- Le rapport Meadows du Club de Rome (1972) alerte sur les limites à la croissance et le pillage des ressources. [meadows|club de rome|limites|1972 ; croissance|ressources|planete|epuis]
+- La crise de la dette : endettés à taux variables, les pays du Sud sont frappés par la hausse des taux ; le Mexique fait faillite en 1982. [dette|endett|taux ; mexique|1982|faillite]
+- Le Sud se divise : les dragons asiatiques décollent par l'exportation, l'Afrique s'appauvrit (1 % de la richesse mondiale en 1990). [dragon|coree|taiwan|singapour|hong kong ; afrique|appauvri|pauvre|1 %|1990]
+
+? Le droit d'ingérence est-il un néocolonialisme ?
+@ droit-d-ingerence neocolonialisme debats-historiographiques aide-au-developpement
+- Le droit d'ingérence part d'un « devoir d'humanité » : la souveraineté n'a plus de sens quand un peuple n'a plus de quoi vivre. [humanit|humanitaire|devoir ; souverain|westphal]
+- L'humanitaire sauve des vies et change les règles internationales, mais il viole la souveraineté des États. [sauve|vies|regles ; viol|souverain|ingeren]
+- Certains y voient un néocolonialisme : un écho du « devoir de civiliser » (Ferry) et du « fardeau de l'homme blanc » (Kipling). [neocolon|ferry|kipling|fardeau|civilis]
+- Le débat historiographique reste ouvert : Blanchard, Singaravélou, et Guillaume Blanc sur le « colonialisme vert » en Afrique. [blanchard|singaravelou|blanc|colonialisme vert|parcs|historien]
+
+# Thème 2, chapitre 1 : le monde des années 1990
+
+== M1-T2-C1
+? Pourquoi 1989 est-elle vécue en Occident comme la fin du XXe siècle ?
+@ fin-du-xxe-siecle chute-du-mur-de-berlin victoire-du-bloc-de-l-ouest nouveaux-acteurs-des-relations-internationales mondialisation-revelee
+- Le mur de Berlin tombe le 9 novembre 1989 sans un coup de feu ; l'Allemagne est réunifiée le 3 octobre 1990 et l'URSS disparaît en décembre 1991. [mur|berlin|9 novembre|1989 ; reunif|1990|urss|1991]
+- Le communisme s'effondre de l'intérieur, « par KO » : une victoire sans bataille de l'Ouest et des États-Unis. [communis|effondr|ko|sans bataille ; victoire|ouest|etats unis|americ]
+- Certains annoncent une ère nouvelle : la « fin de l'histoire » (Fukuyama) ou le « choc des civilisations » (Huntington). [fukuyama|fin de l histoire|huntington|choc des civilisations]
+- 1989 révèle de nouveaux acteurs (populations, opinions, firmes) et la mondialisation, jusque-là masquée par la bipolarité. [acteur|opinion|population|firme ; mondialis|interdepend|bipolar]
+
+? Les États-Unis des années 1990 sont-ils une hyperpuissance ?
+@ puissance-sans-egale hyperpuissance exceptionnalisme-americain unilateralisme-americain refus-des-traites fractures-de-la-societe-americaine limites-externes
+- Une puissance sans égale dans l'histoire : le mot « hyperpuissance » est d'Hubert Védrine. [hyperpuissance|vedrine|sans egale|premiere puissance|tous les domaines]
+- L'exceptionnalisme (« empire de la liberté », Destinée manifeste) nourrit un unilatéralisme assumé : Albright parle de « nation indispensable ». [exceptionnal|destinee manifeste|mission|empire de la liberte ; unilateral|albright|indispensable]
+- Les États-Unis refusent les traités qui les lient : essais nucléaires (1996), mines antipersonnelles (1997), CPI (1998). [traite|cpi|cour penale|ottawa|mines|essais nucleaires|refus]
+- Mais leur puissance a des limites : fractures sociales (pauvreté, prisons, gated communities), abstention, lobbys, et l'« extension impériale excessive » annoncée par Paul Kennedy. [pauvre|prison|gated|abstention|lobby ; kennedy|declin|overstretch|extension imperiale|limite]
+
+? Quels pôles de puissance émergent ou déclinent dans les années 1990 ?
+@ monde-multipolaire crise-japonaise reformes-de-deng-xiaoping puissance-autoritaire tournant-indien russie-des-annees-1990 la-norme-sans-la-force bilan-des-poles-emergents
+- Dès 1971, Nixon et Kissinger voient un monde à cinq pôles (États-Unis, URSS, Europe, Japon, Chine), et peut-être l'Inde. [nixon|kissinger|1971|cinq poles|multipolaire]
+- Le Japon entre en crise, tandis que la Chine de Deng Xiaoping s'ouvre (ZES, 1980) sans se démocratiser (Tiananmen, 1989). [japon|crise ; chine|deng|zes|shenzhen|tiananmen|autoritaire]
+- L'Inde se libéralise (1991) et se rapproche des États-Unis ; la Russie s'effondre (oligarques, Tchétchénie) et se sent humiliée. [inde|1991|liberalis ; russie|oligarque|tchetchen|humili|eltsine]
+- L'Europe devient une puissance normative, « la norme sans la force » (Zaki Laïdi) ; le 11 septembre 2001 ouvre une nouvelle ère centrée sur l'Asie. [europe|ue|normative|laidi|norme ; 11 septembre|2001|asie]
+
+? Pourquoi l'Afrique apparaît-elle comme un contre-exemple de pôle émergent dans les années 1990 ?
+@ afrique-des-annees-1990 afrique-abandonnee etats-africains
+- Elle a tout pour être puissante (ressources, démographie), mais c'est la zone la plus déstabilisée : guerres civiles, génocide des Tutsi au Rwanda (1994). [ressources|demograph ; guerre|rwanda|tutsi|genocide|1994|destabilis]
+- La fin de la guerre froide lui fait perdre son intérêt pour les deux Grands : la « fatigue de l'Afrique » gagne l'Europe. [guerre froide|deux grands|interet|abandon|fatigue]
+- Des États prédateurs, contrôlés par des factions ; seuls 9 pays connaissent un vrai pluralisme politique. [predat|faction|ethni|pluralisme|9 pays|etat nation]
+- Un poids économique dérisoire : 10 % de la population mondiale pour 1 % du PIB en 2000, une dépendance envers le FMI et les banques. [10 %|1 %|pib|belgique ; fmi|dette|endett|depend]
+
+? Qu'est-ce que la mondialisation, et est-elle nouvelle dans les années 1990 ?
+@ mondialisation origines-de-la-mondialisation manifeste-du-parti-communiste premiere-mondialisation village-planetaire globalisation
+- La mondialisation est l'extension du marché à presque tous les pays et à des sphères de plus en plus nombreuses de l'activité humaine. [extension|marche|tous les pays|activite humaine|interdepend]
+- Le phénomène est ancien : Marx et Engels (1848) décrivent déjà une « interdépendance universelle des nations » ; la première mondialisation (fin du XIXe siècle) avait même plus de capitaux en mouvement. [marx|engels|1848|manifeste ; premiere mondialisation|xixe|1914|capitaux]
+- La nouveauté vient des transports et des communications qui abolissent les distances : le « village planétaire » de McLuhan. [mcluhan|village|transport|communication|distance|medias]
+- La globalisation va plus loin : des réseaux d'entreprises supplantent le cadre national et unifient la planète en temps réel (Levitt, 1983). [globalis|levitt|1983|reseau|firme|entreprise|temps reel|world company]
+
+# Cours d'économie
+
+== M1-T3-C1
+? Comment mesure-t-on la croissance économique, et avec quelles précautions ?
+@ eco-croissance eco-pib eco-tcam eco-regle-70 eco-pib-reel eco-ppa
+- La croissance est l'augmentation soutenue et durable de la production d'un pays, mesurée par le PIB. [augmentation|hausse ; production|pib|biens et services]
+- Le PIB par habitant mesure l'enrichissement réel de la population ; on mesure sur la durée avec le TCAM (France : + 5,3 % par an pendant les Trente Glorieuses). [par habitant|enrichissement ; tcam|duree|moyen|5,3|trente glorieuses]
+- Il faut raisonner en volume (PIB réel), c'est-à-dire en retirant l'inflation. [reel|volume ; inflation|prix]
+- Pour comparer les pays, on corrige les écarts de prix avec la parité de pouvoir d'achat (PPA). [ppa|parite|pouvoir d achat ; compar|pays]
+
+? D'où vient la croissance économique ?
+@ eco-fonction-production eco-facteurs eco-progres-technique eco-institutions eco-etat-croissance eco-aghion
+- Des facteurs de production : le travail (quantité, qualité) et le capital (investissement, FBCF). [travail|main d oeuvre|population active ; capital|investiss|fbcf]
+- Du progrès technique (le A de Y = A · f(K, L)), qui crée des gains de productivité. [progres technique|innovation|productivit|smith]
+- Des institutions, « règles du jeu » qui réduisent l'incertitude (Acemoglu, Johnson, Robinson, prix Nobel 2024). [institution|regles|propriete|acemoglu|robinson]
+- De l'État, qui pousse le rattrapage (late comers), relance en crise (Keynes) ou crée des conditions favorables (politiques de l'offre) ; Aghion distingue imitation et innovation. [etat|keynes|late comers|offre ; aghion|imitation|innovation]
+
+? La croissance suffit-elle au développement ?
+@ eco-developpement eco-finance-dev eco-kuznets eco-limites-sociales eco-limites-ecologiques eco-inclusion
+- La croissance est nécessaire : elle finance, par les prélèvements obligatoires, la santé, l'éducation et la redistribution. [necessaire|condition ; prelevements|impot|redistribu|services publics|sante|education]
+- Mais elle ne suffit pas : la courbe de Kuznets est invalidée, les inégalités montent aux États-Unis depuis les années 1990. [kuznets|inegalit|invalid]
+- Elle a des limites sociales (précarité, niveau de vie qui stagne) et écologiques (Anthropocène, découplage seulement relatif). [precar|bien etre|burn out|social ; ecolog|climat|anthropocene|decouplage|co2]
+- D'où de nouveaux indicateurs et modèles : IDH, RSE et ESG, théorie du donut (Raworth), paradoxe d'Easterlin. [idh|rse|esg|csrd|donut|raworth|easterlin]
+
+? Comment la notion de développement a-t-elle évolué ?
+@ eco-vocabulaire eco-def-perroux eco-dev-humain eco-rnb eco-idh
+- Le vocabulaire change avec l'histoire : « pays sous-développés » (Truman, 1949), Tiers-monde (Sauvy, 1952), PVD puis PED (ONU, années 1970). [truman|1949|sous developpe ; sauvy|tiers monde|pvd|ped]
+- Perroux (1961) : le développement est la combinaison des changements mentaux et sociaux d'une population. [perroux|1961|mentaux|sociaux]
+- Amartya Sen et le PNUD : le développement humain élargit les possibilités, les « capabilités ». [sen|capabilit|pnud|possibilit|libert]
+- On le mesure par le RNB/hab. (Banque mondiale) et l'IDH (santé, éducation, niveau de vie), complétés par des indicateurs d'inégalités. [rnb|banque mondiale ; idh|esperance de vie|education|niveau de vie]
+
+== M1-T3-C2
+? Pourquoi parle-t-on d'une « première mondialisation » entre 1870 et 1914 ?
+@ eco-premiere-mondialisation eco-liberalisme eco-libre-echange eco-dit eco-etalon-or eco-late-comers
+- Entre 1870 et 1914, les économies s'ouvrent comme jamais : marchandises, matières premières, capitaux et hommes circulent (Suzanne Berger). [1870|1914|berger ; marchandises|capitaux|migration|flux|ouverture]
+- Le cadre est libéral : la Grande-Bretagne promeut le libre-échange, l'Allemagne lui oppose le protectionnisme éducateur (List). [libre echange|liberal|grande bretagne|royaume uni ; list|protection|educateur]
+- La division internationale du travail : l'Europe industrielle importe des matières premières et exporte des produits manufacturés. [dit|division internationale ; europe|matieres premieres|manufactur]
+- L'étalon-or, autour de Londres et de la livre, assure des parités fixes et la confiance. [etalon or|gold|or ; livre|londres|parite|fixe|confiance]
+
+? Comment la guerre de 1914 met-elle fin à la première mondialisation ?
+@ eco-rupture-1914 eco-etalon-or eco-smi eco-late-comers
+- La convertibilité des monnaies en or est suspendue dès août 1914 : l'étalon-or s'effondre. [convertib|etalon or|or ; 1914|suspend|effondr]
+- Les échanges sont contrôlés et les économies tournées vers la guerre. [controle|echanges|economie de guerre|guerre]
+- Le niveau d'ouverture de 1913 ne sera retrouvé qu'après 1970. [1913|1970|ouverture|retrouv]
+- Dans les années 1920, la tentative de reconstruire un système monétaire mondial échoue. [1920|systeme monetaire|smi|gold exchange|genes|echec|echou]
+
+== M1-T3-C3
+? Comment fonctionne une économie de guerre pendant la Première Guerre mondiale ?
+@ eco-economie-guerre eco-eviction eco-guerre-usure eco-economie-dirigee eco-financement-guerre
+- Toute l'économie est tournée vers la guerre : « des canons plutôt que du beurre », au prix d'un effet d'éviction de l'économie civile. [canons|beurre|effort de guerre ; eviction|civil]
+- La guerre d'usure exige toujours plus de ressources, dont le pétrole (40 à 100 millions de tonnes entre 1914 et 1921). [usure|longue|ressources ; petrole|moyen orient]
+- L'État dirige l'économie : Albert Thomas en France, Rathenau en Allemagne ; prix fixés, main-d'œuvre mobilisée (femmes, coloniaux). [etat|dirig ; thomas|rathenau|femmes|prix|planif]
+- Il la finance par l'impôt, l'emprunt national et la planche à billets, d'où inflation et endettement envers les États-Unis. [impot|emprunt|planche a billets|creation monetaire ; inflation|dette|endett|etats unis]
+
+? Quels déséquilibres économiques les années 1920 laissent-elles derrière la prospérité ?
+@ eco-contexte-1920 eco-hyperinflation-allemande eco-gold-exchange eco-dawes-young eco-croissance-1920 eco-desequilibres-structurels
+- L'hyperinflation allemande (1922-1923) : la planche à billets et la fuite devant la monnaie ruinent les classes moyennes. [hyperinflation|allemagne|mark|1923 ; fuite|confiance|classes moyennes|epargne]
+- Un système monétaire introuvable : le gold exchange standard de Gênes (1922) fonctionne mal jusqu'en 1931. [genes|gold exchange|1922|1931|systeme monetaire]
+- Un circuit financier fragile (plans Dawes et Young) qui dépend des capitaux américains, retirés brutalement en 1928. [dawes|young|reparations|circuit ; 1928|capitaux americains|retrait]
+- Une croissance forte (≈ 2,8 % par an en Europe) mais déséquilibrée : surproduction, agriculture en crise, protectionnisme (Fordney-McCumber, 1922). [2,8|croissance|annees folles ; surproduction|agricult|fordney|protection]
+
+? Comment le krach de 1929 devient-il une crise mondiale ?
+@ eco-deconnexion eco-krach eco-crise-bancaire eco-minsky eco-propagation eco-piege-or eco-guerre-monnaies eco-guerre-commerciale
+- Une bulle spéculative alimentée par le crédit (call loans) éclate le jeudi 24 octobre 1929. [bulle|specul|call loans|credit ; krach|24 octobre|wall street]
+- La crise bancaire (environ 10 000 faillites) fait chuter le PIB américain d'environ 30 % : un actif sur quatre au chômage. [banque|panique|faillite|10 000 ; pib|30 %|chomage]
+- Le rapatriement des capitaux américains propage la crise à l'Europe (Kreditanstalt, 1931). [capitaux|rapatri ; europe|allemagne|autriche|kreditanstalt|1931]
+- Le piège de l'étalon-or (politiques déflationnistes), la guerre des monnaies et le protectionnisme (Smoot-Hawley, 1930) aggravent la dépression. [etalon or|deflation ; devalu|guerre des monnaies ; smoot|hawley|protection|guerre commerciale]
+
+? La crise de 1929 marque-t-elle la fin du libéralisme ?
+@ eco-reponse-liberale eco-new-deal eco-keynes eco-new-deal-keynesien eco-plan-1 eco-plan-2 eco-plan-3
+- La crise semble condamner le libéralisme classique : le marché ne se corrige pas seul, la déflation et l'inaction de Hoover aggravent la crise. [liberal|neoclassique|autoregul|laisser faire ; deflation|hoover]
+- Le New Deal de Roosevelt (1933) fait intervenir l'État : banques (Glass-Steagall), grands travaux, Social Security Act (1935). [new deal|roosevelt|1933 ; glass|grands travaux|social security|1935]
+- Keynes (Théorie générale, 1936) donne une doctrine à l'intervention : la demande effective fixe la production et l'emploi. [keynes|1936|theorie generale ; demande|depense publique|relance]
+- Mais le libéralisme se transforme plus qu'il ne meurt : colloque Lippmann (1938), Société du Mont-Pèlerin (Hayek, 1947), retour dans les années 1980. [lippmann|1938|mont pelerin|hayek|1947|neoliberal|1980]

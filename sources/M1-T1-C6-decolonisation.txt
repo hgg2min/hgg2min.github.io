@@ -319,7 +319,7 @@ intro: L'affaiblissement des puissances européennes après la Seconde Guerre mo
 
 @Panarabisme || ({p:Nasser})
 - unir tous les Arabes, du Maroc au Golfe, contre l'Occident et Israël
-- nationalisation du canal de Suez ({d:1956}) ; République arabe unie Égypte-Syrie ({d:1958-1961}), vite dissoute
+-> M1-T1-C5#panarabisme
 
 @Tricontinentale || ({l:La Havane}, {d:1966})
 - mouvement révolutionnaire anti-impérialiste (Asie, Afrique, Amérique latine), proche de l'URSS
@@ -411,6 +411,7 @@ intro: L'affaiblissement des puissances européennes après la Seconde Guerre mo
 - certains y voient un néocolonialisme : écho du « devoir » de civiliser de {p:Jules Ferry} et du « fardeau de l'homme blanc » de {p:Kipling}
 - au lieu de rendre dépendant, laisser les sociétés locales se développer elles-mêmes ?
 - firmes, États, opinions, ONG : même de bonne foi, ne sont-ils pas pris dans un engrenage de domination ?
+-> M1-T1-C1#ingerence-et-responsabilite-de-proteger
 
 @Débats historiographiques
 - le néocolonialisme est l'une des notions les plus débattues par les historiens

@@ -90,6 +90,7 @@ intro: En {d:1919}, les vainqueurs redessinent l'Europe et le monde à leur avan
 - volonté de réviser les traités : {p:Allemagne}, {p:Hongrie} (Trianon), {p:Bulgarie}
 - l'{p:Italie} se sent flouée : « victoire mutilée » ({p:D'Annunzio}, {l:Fiume}) — un « vainqueur vaincu »
 - ≠ pays attachés au statu quo ({p:France}, Petite Entente)
+-> M1-T1-C1#statu-quo-et-revisionnisme
 
 @Retrait américain
 - le Sénat américain refuse de ratifier le traité de Versailles ({d:1920})
@@ -190,6 +191,7 @@ intro: En {d:1919}, les vainqueurs redessinent l'Europe et le monde à leur avan
 - rééchelonne les réparations et organise des prêts américains à l'Allemagne
 - circuit : capitaux américains → Allemagne → réparations aux Alliés → remboursement des dettes aux États-Unis
 - tout repose sur les prêts américains : le système s'écroule en {d:1929} ; plan Young ({d:1929})
+-> M1-T3-C3#eco-dawes-young
 
 @Crise de reconversion || ({d:1920-1921})
 - passage brutal d'une économie de guerre à une économie de paix : chômage, déflation
@@ -198,6 +200,7 @@ intro: En {d:1919}, les vainqueurs redessinent l'Europe et le monde à leur avan
 @Prospérité des années 1920
 - croissance ({d:1924-1929}) portée par l'électricité, l'automobile, la radio, l'aviation : les « années folles »
 - mais jamais de plein emploi en Europe : plus de {c:4 millions} de chômeurs ({d:1926-1929})
+-> M1-T3-C3#eco-croissance-1920
 
 ## C. L'impossible retour à l'étalon-or | Une stabilisation monétaire désordonnée et égoïste.
 
@@ -205,22 +208,27 @@ intro: En {d:1919}, les vainqueurs redessinent l'Europe et le monde à leur avan
 - 1 $ = 14 marks en {d:1919} → {c:4 200 milliards} de marks le 15 novembre {d:1923}
 - ruine des classes moyennes et des épargnants : traumatisme durable
 - nouveau mark (Rentenmark, {d:1924})
+-> M1-T3-C3#eco-hyperinflation-allemande
 
 @Gold Exchange Standard || (conférence de {l:Gênes}, {d:1922})
 - les banques centrales gardent de l'or ou des devises convertibles (£, $)
 - retour de la livre à sa parité d'avant-guerre ({p:Churchill}, {d:1925}) au prix d'une forte déflation ; franc {p:Poincaré} ({d:1928}) dévalué
 - système fragile, détruit par la crise en {d:1931}
+-> M1-T3-C3#eco-gold-exchange
 
 ## D. 1929-1939 : ébranlement du monde capitaliste et politiques de lutte contre la crise | Une crise profonde, durable et mondiale.
 
 @Krach de Wall Street || ({d:octobre 1929})
 - bulle spéculative : valeur des titres de 27 à {c:89 Md$} ({d:1925-1929}), achats à crédit
 - « jeudi noir » ({d:24 octobre 1929}) : vente panique ; la chute continue jusqu'en {d:1932}
+-> M1-T3-C3#eco-krach
 
 @Grande Dépression
 - chaîne : krach → faillites bancaires → crédit bloqué → moins d'investissement et de consommation → chômage
 - production mondiale : {c:-40 %} ({d:1929-1932}) ; {c:22 %} de chômeurs aux États-Unis en {d:1932}
 - la crise devient mondiale par le rapatriement des capitaux américains ({p:Kreditanstalt} de Vienne, {d:1931})
+-> M1-T3-C3#eco-propagation
+-> M1-T1-C2#grande-depression
   @Crise du monde dominé
   - effondrement des prix des matières premières : exportations -50 % à -80 % ({l:Chili}, {l:Brésil})
 
@@ -234,10 +242,12 @@ intro: En {d:1919}, les vainqueurs redessinent l'Europe et le monde à leur avan
 - l'État fédéral intervient : grands travaux hydroélectriques (TVA), emploi des jeunes chômeurs (CCC), aide aux agriculteurs, régulation des banques
 - NIRA : régulation de la concurrence et des salaires (en partie annulée par la Cour suprême, {d:1935})
 - Social Security Act ({d:1935}) : naissance de l'État-providence américain
+-> M1-T3-C3#eco-new-deal
 
 @Keynésianisme || ({p:John Maynard Keynes}, {d:1936})
 - *Théorie générale* : en crise, l'État doit relancer la demande par la dépense publique
 - rupture avec les politiques de déflation (baisser salaires et dépenses), qui ont aggravé la crise
+-> M1-T3-C3#eco-keynes
 
 @Politiques de lutte contre la crise
 - échec des déflations (Angleterre jusqu'en {d:1931}, Allemagne jusqu'en {d:1933}, France jusqu'en {d:1936})
@@ -278,6 +288,7 @@ intro: En {d:1919}, les vainqueurs redessinent l'Europe et le monde à leur avan
 @Totalitarisme || ({p:Hannah Arendt}, {d:1951})
 - un État qui veut contrôler toute la société, jusqu'aux esprits : parti unique, terreur, propagande, idéologie
 - notion appliquée au fascisme, au nazisme et au stalinisme
+-> M1-T1-C5#totalitarisme
   @Fascisme ≠ nazisme
   - le fascisme est d'abord une vision nationale et sociale ; le nazisme est fondé sur la race
 

@@ -574,6 +574,32 @@ for (const n of fs.readdirSync(path.join(ASSETS, 'drapeaux'))) fs.copyFileSync(p
   }
   fs.writeFileSync(path.join(OUT, 'quiz.html'), tpl('quiz.html', { TITRE: esc(site.titre), DATA: JSON.stringify({ quiz: Q }).replace(/</g, '\\u003c'), REPRISE: asset('reprise.js') }));
   fs.writeFileSync(path.join(OUT, 'notions.json'), JSON.stringify(NOTIONS));
+  // Règle 1 (CLAUDE.md) : chaque article d'une fiche doit avoir au moins un exercice rédigé
+  // (question de quiz, question « Qu'est-ce que… ? » ou flashcard de L'essentiel)
+  {
+    let sans = 0;
+    for (const f of ordered) {
+      const ok = new Set([...(qqs[f.file] || []).map((d) => d.a), ...(qdefs[f.file] || []).map((d) => d.a), ...f.ess.filter((g) => FLASH.includes(g.k)).flatMap((g) => g.items.map((it) => it.id))]);
+      const manque = Object.keys(f.entries).filter((id) => !ok.has(id));
+      if (manque.length) { sans += manque.length; console.warn(`⚠ ${manque.length} article(s) sans exercice dans ${f.file} : ${manque.join(', ')}`); }
+    }
+    if (!sans) console.log('✓ exercices : chaque article a au moins une question');
+  }
+  // Règle 2 (CLAUDE.md) : pas de contenu en double entre fiches. Deux articles de même titre dans deux fiches
+  // doivent être reliés par un renvoi « Voir aussi » (ligne « -> M1-T1-C6#id » dans la source) dans au moins un sens.
+  {
+    const nt = (t) => norm(t.replace(/\s*\(.*$/, '')).replace(/^(l|la|le|les) /, '');
+    const seen = new Map();
+    for (const f of ordered) for (const [id, e] of Object.entries(f.entries)) {
+      const k = nt(e.titre); if (k.length < 4) continue;
+      for (const [g, gid] of seen.get(k) || []) {
+        if (g === f) continue;
+        const lie = (a, aid, b, bid) => { const body = a.html.split(`<div class="entry" id="${aid}">`)[1] || ''; return body.slice(0, body.indexOf('<div class="divider">')).includes(`href="${b.file}#${bid}"`); };
+        if (!lie(f, id, g, gid) && !lie(g, gid, f, id)) console.warn(`⚠ doublon possible sans renvoi : ${g.file}#${gid} et ${f.file}#${id} (« ${e.titre} »)`);
+      }
+      seen.set(k, [...(seen.get(k) || []), [f, id]]);
+    }
+  }
 }
 
 // Outils de révision : page de choix
@@ -930,7 +956,8 @@ const qdc = (() => {
   src.split('\n').forEach((raw, ln) => {
     const l = raw.trim(); let m;
     if (!l || l.startsWith('#')) return;
-    if ((m = l.match(/^==\s*(\d+)/))) { f = ordered.find((x) => x.ch === +m[1]) || null; if (!f) console.warn(`⚠ questions-de-cours.txt l.${ln + 1} : chapitre ${m[1]} introuvable`); q = null; return; }
+    // « == 6 » = chapitre 6 du thème 1 (module 1) ; « == M1-T3-C1 » = n'importe quelle fiche (cours d'éco, thème 2…)
+    if ((m = l.match(/^==\s*(M\d+-T\d+-C\d+|\d+)\b/))) { f = /^M/.test(m[1]) ? ordered.find((x) => x.file.startsWith(m[1] + '-')) || null : ordered.find((x) => x.mod === 1 && x.th === 1 && x.ch === +m[1]) || null; if (!f) console.warn(`⚠ questions-de-cours.txt l.${ln + 1} : chapitre ${m[1]} introuvable`); q = null; return; }
     if (!f) return;
     if (l.startsWith('? ')) { q = { id: '', f: f.file, n: f.ch, q: l.slice(2).trim(), refs: [], a: [] }; out.push(q); return; }
     if (!q) return;
@@ -947,7 +974,7 @@ const qdc = (() => {
   out.forEach((x) => {
     // années du sujet (question, barème, articles du cours et leurs explications) : une année loin de toutes est signalée « à vérifier »
     x.y = BM.years([x.q, ...x.a.map((a) => a.t), ...x.refs.map(([id]) => (BODY[x.f + '#' + id] || '') + ' ' + explTxt(EXPL[x.f][id]))].join(' '));
-    let id = x.n + ':' + slugQ(x.q).slice(0, 48); while (ids.has(id)) id += '-'; ids.add(id); x.id = id; if (!x.refs.length || x.a.length < 2) console.warn(`⚠ questions-de-cours.txt : question incomplète (${x.q})`); });
+    let id = (x.f.startsWith('M1-T1-') ? x.n : x.f.slice(0, 8)) + ':' + slugQ(x.q).slice(0, 48); while (ids.has(id)) id += '-'; ids.add(id); x.id = id; if (!x.refs.length || x.a.length < 2) console.warn(`⚠ questions-de-cours.txt : question incomplète (${x.q})`); });
   return out.filter((x) => x.a.length >= 2);
 })();
 fs.writeFileSync(path.join(OUT, 'exercices.html'), tpl('exercices.html', {
