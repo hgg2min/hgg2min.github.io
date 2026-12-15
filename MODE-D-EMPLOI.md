@@ -87,6 +87,7 @@ Le cours d'économie (1 h par semaine) correspond au **thème 3 du module 1**, �
 | Éco 5 · Les modèles de croissance de 1945 à nos jours, et la finance internationale | 1945 → aujourd'hui | *à venir* | 4, 5 et 6 |
 
 - Chaque carte « Éco » de la bande indique son époque, le ou les chapitres d'HGG correspondants (liens), et les boutons **Lire** et **PDF**.
+- **Alignement vertical (écran d'ordinateur, à partir de 1180 px de large)** : les fiches d'HGG du thème 1 se rangent sur une seule ligne de 6 colonnes, et chaque cours d'éco se place **exactement sous le chapitre d'HGG de la même époque** : Éco 1 sous la fiche 1, Éco 2 sous la fiche 2, Éco 3 puis Éco 4 **l'un sous l'autre** sous la fiche 3 (1914-1929 puis 1929-1939), Éco 5 sous les fiches 4 à 6. On lit ainsi les époques en suivant chaque colonne de haut en bas. Sur un écran plus étroit (et au téléphone), les cartes d'éco s'empilent simplement et rappellent sous leur titre « ↔ HGG … » le chapitre correspondant. Réglage : `--col` (colonne), `--row` (rangée) et `--span` (largeur) calculés par `build.mjs` à partir de `"hgg"` dans `programme.json`.
 - Dans l'autre sens, chaque carte d'HGG porte une petite pastille **« Éco 3 · 1914-1929 »** (par exemple) qui fait descendre jusqu'au cours d'éco de la même époque.
 - Ces fiches sont des fiches comme les autres : lexique, encyclopédie, recherche, PDF, hors ligne, « Me tester »… Dans « Mes cours » (haut de l'accueil), leur numéro est précédé de **É** et leur nom court de « Éco · ».
 - Le module 1 affiche « 6 fiches · 4 en éco ».

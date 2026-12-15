@@ -304,7 +304,10 @@ for (const mod of programme.modules) {
     const items = Object.entries(par.chapitres).map(([n, v]) => {
       const f = fiches.find((x) => x.mod === mod.num && x.th === p.num && x.ch === +n);
       const vis = v.hgg.map((c) => { const h = hggF(c); return h ? `<a href="cours/${h.file}">${c}. ${esc(h.court)}</a>` : `${c}`; }).join(' · ');
-      const span = v.hgg.length > 1 ? ` style="--span:${v.hgg.length}"` : '';
+      // position dans la colonne du chapitre d'HGG de la même époque (écran large) : colonne, rangée, largeur
+      const col = Math.min(...v.hgg);
+      const row = Object.entries(par.chapitres).filter(([m, w]) => +m < +n && Math.min(...w.hgg) === col).length + 1;
+      const span = ` style="--col:${col};--row:${row};--span:${v.hgg.length}"`;
       if (!f) return `
           <div class="eco-card todo" id="eco-${p.num}-${n}"${span}><div class="eco-top"><span class="eco-n">Éco ${n}</span><span class="eco-ep">${esc(v.epoque)}</span><span class="badge">À venir</span></div>
             <h5>${esc(v.titre || 'Chapitre ' + n)}</h5><p class="eco-par">↔ HGG ${vis}</p></div>`;
@@ -318,7 +321,7 @@ for (const mod of programme.modules) {
     return `
         <div class="eco-band" id="m${mod.num}-t${p.num}">
           <div class="eco-head"><span class="eco-tag">Éco</span><b>${esc(par.titre || p.titre)}</b><span class="eco-th">Thème ${p.num} · ${esc(p.titre)}</span><span class="eco-sub">${esc(par.sousTitre || '')}</span></div>
-          <div class="eco-grid">${items}</div>
+          <div class="eco-grid" style="--cols:${Math.max(...fiches.filter((f) => f.mod === mod.num && f.th === hggTh).map((f) => f.ch), 0)}">${items}</div>
         </div>`;
   }).join('');
   for (const th of mod.themes) {
@@ -358,7 +361,7 @@ for (const mod of programme.modules) {
       <div class="theme" id="m${mod.num}-t${th.num}">
         <h3><span class="tnum">Thème ${th.num}</span> ${esc(th.titre)}</h3>
         ${th.points?.length ? `<details class="points"><summary>Au programme officiel</summary><ul>${th.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></details>` : ''}
-        <div class="grid">${cards}</div>${ecoBand(th.num)}
+        <div class="grid${paralleles.some((p) => p.parallele.theme === th.num) ? ' with-eco' : ''}" style="--cols:${max}">${cards}</div>${ecoBand(th.num)}
       </div>`;
   }
   if (soon.length) themesHtml += `

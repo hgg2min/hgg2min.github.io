@@ -80,7 +80,18 @@ main .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important}
 .eco-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:10px}
 .eco-card{border:1px solid var(--line);border-left:4px solid var(--eco);border-radius:10px;background:var(--card);padding:10px 12px;display:flex;flex-direction:column;gap:5px;min-width:0;scroll-margin-top:80px}
 .eco-card.todo{border-style:dashed;border-left-style:solid;border-left-color:var(--empty,var(--line));background:transparent}
-@media(min-width:900px){.eco-card[style*="--span"]{grid-column:span var(--span)}}
+/* écran large : mêmes colonnes que les fiches d'HGG, chaque cours d'éco sous le chapitre de la même époque */
+@media(min-width:1180px){
+  main .grid.with-eco{grid-template-columns:repeat(var(--cols),minmax(0,1fr))!important}
+  .eco-band{margin-inline:-15px;padding-inline:14px}
+  .eco-grid{grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:14px;grid-auto-flow:dense}
+  .eco-card{grid-column:var(--col)/span var(--span);grid-row:var(--row);align-self:start}
+  .eco-card .eco-par{display:none}
+}
+@media(min-width:1180px) and (max-width:1500px){
+  .grid.with-eco .card{padding:14px 14px}.grid.with-eco .card h4{font-size:17px}
+  .grid.with-eco .actions .btn{padding:9px 8px;font-size:13px}
+}
 .eco-card:target{outline:2px solid var(--eco);outline-offset:2px}
 .eco-top{display:flex;align-items:center;gap:8px;font-size:12px}
 .eco-n{font-weight:800;color:var(--eco)}
