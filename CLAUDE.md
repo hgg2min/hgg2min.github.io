@@ -78,7 +78,7 @@ Publié sur **https://hgg2min.github.io/** (dépôt `hgg2min/hgg2min.github.io`,
 
 ## Ce qui reste à faire
 
-- **Cours d'éco** (thème 3 du module 1, `"matiere": "eco"` dans `programme.json`) : affiché en petite bande « Éco » sous les fiches du thème 1, chaque chapitre relié au chapitre d'HGG de la même époque. 4 chapitres prêts (notions, 1870-1914, 1914-1929, 1929-1939) ; reste Éco 5 (1945 à nos jours + finance internationale).
+- **Cours d'éco** (thème 3 du module 1, `"matiere": "eco"` dans `programme.json`) : affiché en petite bande « Éco » sous les fiches du thème 1, chaque chapitre relié au chapitre d'HGG de la même époque. 3 chapitres prêts (notions, 1870-1914, 1914-1939) ; reste Éco 4 (1945 à nos jours + finance internationale).
 - **Fiches** : le **thème 1 du module 1** est prêt (6 fiches, M1-T1-C1 à C6) ; le thème 2 a sa fiche 1 (M1-T2-C1, années 1990, sans la partie I.C.3 et la suite, pas encore reçues). Restent la suite du thème 2, puis les modules 2 à 4. Ajouter les fiches au fur et à mesure (procédure dans `MODE-D-EMPLOI.md`, « Ajouter une nouvelle fiche »).
 - **Khôlles** : importer les sujets du document de la classe (en cours, sans diffuser le document lui-même).
 - **Frises / Placer** : séries de 10 dates autour d'un même thème, et beaucoup plus de dates.
