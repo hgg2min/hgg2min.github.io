@@ -5483,5 +5483,463 @@
     ]
    ]
   }
+ ],
+ "M1-T2-C1-monde-annees-1990.html": [
+  {
+   "a": "chute-du-mur-de-berlin",
+   "q": "Quel pays ouvre en 1989 sa frontière avec l'Autriche, permettant aux Allemands de l'Est de fuir ?",
+   "r": "La Hongrie",
+   "p": [
+    [
+     "La Tchécoslovaquie",
+     "elle s'ouvre plus tard, à l'automne"
+    ],
+    [
+     "La Pologne",
+     "pas de frontière avec l'Autriche"
+    ],
+    [
+     "La Yougoslavie",
+     "hors du bloc soviétique"
+    ]
+   ]
+  },
+  {
+   "a": "chute-du-mur-de-berlin",
+   "q": "Quand l'Allemagne est-elle réunifiée ?",
+   "r": "Le 3 octobre 1990",
+   "p": [
+    [
+     "Le 9 novembre 1989",
+     "c'est la chute du mur"
+    ],
+    [
+     "Le 25 décembre 1991",
+     "c'est la fin de l'URSS"
+    ],
+    [
+     "Le 7 février 1992",
+     "c'est le traité de Maastricht"
+    ]
+   ]
+  },
+  {
+   "a": "fin-du-xxe-siecle",
+   "q": "Comment le cours qualifie-t-il la victoire de l'Ouest en 1989 ?",
+   "r": "Une victoire « par KO », l'adversaire s'effondrant de l'intérieur",
+   "p": [
+    [
+     "Une victoire militaire au terme d'une guerre",
+     "aucune bataille"
+    ],
+    [
+     "Une victoire négociée à l'ONU",
+     "l'ONU n'y joue aucun rôle"
+    ],
+    [
+     "Une victoire aux points, lente et contestée",
+     "effondrement brutal"
+    ]
+   ]
+  },
+  {
+   "a": "victoire-du-bloc-de-l-ouest",
+   "q": "Qui annonce la « fin de l'histoire » ?",
+   "r": "Francis Fukuyama",
+   "p": [
+    [
+     "Samuel Huntington",
+     "il annonce le choc des civilisations"
+    ],
+    [
+     "Paul Kennedy",
+     "il annonce le déclin américain"
+    ],
+    [
+     "Hubert Védrine",
+     "il parle d'hyperpuissance"
+    ]
+   ]
+  },
+  {
+   "a": "hyperpuissance",
+   "q": "Qui invente le mot « hyperpuissance » pour les États-Unis ?",
+   "r": "Hubert Védrine",
+   "p": [
+    [
+     "Zbigniew Brzezinski",
+     "il parle d'« échiquier »"
+    ],
+    [
+     "Pascal Boniface",
+     "il parle de monde uni-multipolaire"
+    ],
+    [
+     "Madeleine Albright",
+     "elle parle de « nation indispensable »"
+    ]
+   ]
+  },
+  {
+   "a": "exceptionnalisme-americain",
+   "q": "À quel épisode remonte la croyance en l'exceptionnalisme américain ?",
+   "r": "L'arrivée des Pères pèlerins du Mayflower (1620)",
+   "p": [
+    [
+     "La guerre de Sécession",
+     "trop tardive"
+    ],
+    [
+     "L'achat de la Louisiane",
+     "1803, expansion territoriale"
+    ],
+    [
+     "La doctrine Monroe",
+     "1823, politique étrangère"
+    ]
+   ]
+  },
+  {
+   "a": "unilateralisme-americain",
+   "q": "Quel sénateur fait sortir les États-Unis de l'isolationnisme par sa résolution de 1948 ?",
+   "r": "Arthur Vandenberg",
+   "p": [
+    [
+     "Joseph McCarthy",
+     "chasse aux communistes"
+    ],
+    [
+     "Henry Cabot Lodge",
+     "il fait rejeter le traité de Versailles"
+    ],
+    [
+     "George Kennan",
+     "diplomate, théoricien de l'endiguement"
+    ]
+   ]
+  },
+  {
+   "a": "unilateralisme-americain",
+   "q": "Quel est l'objectif géopolitique constant des États-Unis selon le cours ?",
+   "r": "Empêcher qu'une puissance domine le Rimland eurasiatique",
+   "p": [
+    [
+     "Contrôler le Heartland russe",
+     "c'est la théorie de Mackinder"
+    ],
+    [
+     "Dominer l'Amérique du Sud seule",
+     "trop restreint"
+    ],
+    [
+     "Coloniser l'Afrique",
+     "jamais leur objectif"
+    ]
+   ]
+  },
+  {
+   "a": "refus-des-traites",
+   "q": "Lequel de ces traités les États-Unis n'ont-ils pas ratifié ?",
+   "r": "Le statut de la Cour pénale internationale (1998)",
+   "p": [
+    [
+     "Le traité de l'Atlantique Nord (1949)",
+     "ils le fondent"
+    ],
+    [
+     "La Charte de l'ONU (1945)",
+     "ils la ratifient"
+    ],
+    [
+     "Le traité de non-prolifération (1968)",
+     "ils le ratifient"
+    ]
+   ]
+  },
+  {
+   "a": "limites-externes",
+   "q": "Comment Pascal Boniface qualifie-t-il le monde des années 1990 ?",
+   "r": "Une « situation hybride uni-multipolaire »",
+   "p": [
+    [
+     "Un monde apolaire",
+     "notion postérieure"
+    ],
+    [
+     "Un monde bipolaire",
+     "la bipolarité vient de finir"
+    ],
+    [
+     "Un monde pentapolaire",
+     "vision de Nixon et Kissinger"
+    ]
+   ]
+  },
+  {
+   "a": "guerre-de-coree-don-du-ciel",
+   "q": "Qui qualifie la guerre de Corée de « don du ciel » pour le Japon ?",
+   "r": "Shigeru Yoshida",
+   "p": [
+    [
+     "Hirohito",
+     "l'empereur"
+    ],
+    [
+     "Douglas MacArthur",
+     "général américain"
+    ],
+    [
+     "Shinzo Abe",
+     "bien plus tard"
+    ]
+   ]
+  },
+  {
+   "a": "miracle-japonais",
+   "q": "Quelle part du PNB mondial le Japon représente-t-il à la fin des années 1980 ?",
+   "r": "16 %",
+   "p": [
+    [
+     "5 %",
+     "trop faible"
+    ],
+    [
+     "30 %",
+     "plus que les États-Unis"
+    ],
+    [
+     "50 %",
+     "impossible"
+    ]
+   ]
+  },
+  {
+   "a": "reformes-de-deng-xiaoping",
+   "q": "Quelle ville devient la première zone économique spéciale chinoise ?",
+   "r": "Shenzhen",
+   "p": [
+    [
+     "Shanghai",
+     "ouverte plus tard (Pudong, 1990)"
+    ],
+    [
+     "Pékin",
+     "capitale politique"
+    ],
+    [
+     "Wuhan",
+     "ville de l'intérieur"
+    ]
+   ]
+  },
+  {
+   "a": "reformes-de-deng-xiaoping",
+   "q": "Quels sont les quatre domaines des « Quatre Modernisations » ?",
+   "r": "Industrie, agriculture, sciences et techniques, défense",
+   "p": [
+    [
+     "Industrie, commerce, banque, armée",
+     "pas la liste officielle"
+    ],
+    [
+     "Agriculture, éducation, santé, culture",
+     "pas la liste officielle"
+    ],
+    [
+     "Démocratie, droit, presse, justice",
+     "Deng refuse la modernisation politique"
+    ]
+   ]
+  },
+  {
+   "a": "tournant-indien",
+   "q": "Quel traité l'Inde refuse-t-elle de signer ?",
+   "r": "Le traité de non-prolifération nucléaire (TNP)",
+   "p": [
+    [
+     "La Charte de l'ONU",
+     "membre fondateur"
+    ],
+    [
+     "Le traité de Kyoto",
+     "elle le ratifie"
+    ],
+    [
+     "Le GATT",
+     "membre dès 1948"
+    ]
+   ]
+  },
+  {
+   "a": "retour-du-religieux",
+   "q": "Quel pays Gilles Kepel met-il en parallèle avec l'Inde pour le retour du religieux ?",
+   "r": "Israël",
+   "p": [
+    [
+     "La Chine",
+     "athéisme d'État"
+    ],
+    [
+     "La Turquie",
+     "non cité dans le cours"
+    ],
+    [
+     "Le Brésil",
+     "non cité"
+    ]
+   ]
+  },
+  {
+   "a": "arrivee-de-vladimir-poutine",
+   "q": "Quand Boris Eltsine démissionne-t-il au profit de Vladimir Poutine ?",
+   "r": "Le 31 décembre 1999",
+   "p": [
+    [
+     "Le 25 décembre 1991",
+     "démission de Gorbatchev"
+    ],
+    [
+     "Le 7 mai 2000",
+     "investiture de Poutine"
+    ],
+    [
+     "Le 3 octobre 1993",
+     "crise du Parlement russe"
+    ]
+   ]
+  },
+  {
+   "a": "afrique-des-annees-1990",
+   "q": "Quel événement de 1994 symbolise la crise africaine des années 1990 ?",
+   "r": "Le génocide des Tutsi au Rwanda",
+   "p": [
+    [
+     "La fin de l'apartheid",
+     "bonne nouvelle, pas une crise"
+    ],
+    [
+     "La guerre du Biafra",
+     "1967-1970"
+    ],
+    [
+     "L'indépendance de l'Algérie",
+     "1962"
+    ]
+   ]
+  },
+  {
+   "a": "etats-africains",
+   "q": "En 2000, le PIB de l'Afrique subsaharienne équivaut à celui de quel pays ?",
+   "r": "La Belgique",
+   "p": [
+    [
+     "La France",
+     "bien plus riche"
+    ],
+    [
+     "Les États-Unis",
+     "sans commune mesure"
+    ],
+    [
+     "Le Luxembourg",
+     "bien plus petit"
+    ]
+   ]
+  },
+  {
+   "a": "amerique-latine",
+   "q": "Quels pays sont à l'origine du Mercosur (1991) ?",
+   "r": "Le Brésil et l'Argentine, avec l'Uruguay et le Paraguay",
+   "p": [
+    [
+     "Le Mexique et les États-Unis",
+     "c'est l'ALENA"
+    ],
+    [
+     "Le Chili et le Pérou",
+     "pas fondateurs"
+    ],
+    [
+     "Cuba et le Venezuela",
+     "l'ALBA, plus tard"
+    ]
+   ]
+  },
+  {
+   "a": "la-norme-sans-la-force",
+   "q": "Qui qualifie l'Europe de « norme sans la force » ?",
+   "r": "Zaki Laïdi",
+   "p": [
+    [
+     "Jacques Delors",
+     "« objet politique non identifié »"
+    ],
+    [
+     "Robert Kagan",
+     "l'Europe, Vénus face à Mars"
+    ],
+    [
+     "Raymond Aron",
+     "« paix impossible, guerre improbable »"
+    ]
+   ]
+  },
+  {
+   "a": "origines-de-la-mondialisation",
+   "q": "Qui forge la notion d'« économie-monde » ?",
+   "r": "Fernand Braudel",
+   "p": [
+    [
+     "Immanuel Wallerstein",
+     "il la reprend ensuite"
+    ],
+    [
+     "Karl Marx",
+     "il parle de marché mondial"
+    ],
+    [
+     "Adam Smith",
+     "division du travail"
+    ]
+   ]
+  },
+  {
+   "a": "village-planetaire",
+   "q": "Qui parle de « village global » (village planétaire) ?",
+   "r": "Marshall McLuhan",
+   "p": [
+    [
+     "Theodore Levitt",
+     "globalisation"
+    ],
+    [
+     "Paul Valéry",
+     "le monde fini"
+    ],
+    [
+     "Fernand Braudel",
+     "économie-monde"
+    ]
+   ]
+  },
+  {
+   "a": "globalisation",
+   "q": "Qui popularise le mot « globalisation » en 1983 ?",
+   "r": "Theodore Levitt",
+   "p": [
+    [
+     "Milton Friedman",
+     "économiste monétariste"
+    ],
+    [
+     "Kenichi Ohmae",
+     "le monde sans frontières, après"
+    ],
+    [
+     "Joseph Stiglitz",
+     "critique de la mondialisation"
+    ]
+   ]
+  }
  ]
 }

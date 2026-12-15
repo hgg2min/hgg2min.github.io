@@ -1,0 +1,117 @@
+{
+ "_aide": "Explications de la reprise (après un quiz, le Mode 2 minutes ou des flashcards). Une entrée par article du cours (l'identifiant = ce qui suit # dans l'adresse de la fiche). type : notion (« Comment ça fonctionne »), evenement (« Ce qui se joue ») ou auteur (« Le raisonnement »). contexte : pourquoi et quand la notion apparaît. fonctionnement : comment elle marche, ce qu'elle produit, ses limites. Le titre ne sert qu'à s'y retrouver.",
+ "chute-du-mur-de-berlin": {
+  "titre": "Chute du mur de Berlin",
+  "type": "evenement",
+  "contexte": "En 1989, Gorbatchev laisse faire les réformes en Europe de l'Est. La Hongrie démantèle le rideau de fer avec l'Autriche : des milliers d'Allemands de l'Est passent à l'Ouest par ce détour.",
+  "fonctionnement": "Le 9 novembre 1989, une annonce confuse du régime est-allemand ouvre les points de passage : la foule franchit le mur sans violence. En moins d'un an, l'Allemagne est réunifiée (3 octobre 1990) et, fin 1991, l'URSS disparaît. Le symbole de la guerre froide tombe sans bataille."
+ },
+ "fin-du-xxe-siecle": {
+  "titre": "Fin du XXe siècle",
+  "type": "notion",
+  "contexte": "Pour beaucoup d'historiens, le « court XXe siècle » va de 1914 à 1989-1991 (Eric Hobsbawm, L'Âge des extrêmes, 1994).",
+  "fonctionnement": "La fin du communisme en Europe referme l'ère des idéologies et des guerres mondiales. La victoire de l'Ouest est obtenue « par KO » : l'adversaire s'effondre de lui-même. Mais en Chine, le Printemps de Pékin est écrasé (juin 1989) : le communisme survit en se transformant."
+ },
+ "victoire-du-bloc-de-l-ouest": {
+  "titre": "Victoire du bloc de l'Ouest",
+  "type": "notion",
+  "contexte": "En 1991, les États-Unis restent la seule superpuissance : aucune puissance n'a jamais concentré autant de force militaire, économique et culturelle.",
+  "fonctionnement": "Deux grandes lectures s'opposent. Fukuyama annonce la « fin de l'histoire » : la démocratie libérale n'a plus de rivale idéologique. Huntington répond par le « choc des civilisations » : les conflits futurs opposeront des aires culturelles. Le cours propose une troisième voie : une époque de transition."
+ },
+ "nouveaux-acteurs-des-relations-internationales": {
+  "titre": "Nouveaux acteurs des relations internationales",
+  "type": "notion",
+  "contexte": "La chute du mur est d'abord l'œuvre de populations, pas d'États : la géopolitique ne peut plus se limiter à la diplomatie entre gouvernements.",
+  "fonctionnement": "Opinions publiques, firmes multinationales, ONG ou médias pèsent sur les relations internationales, qui deviennent « transnationales ». C'est pourquoi l'analyse doit croiser les échelles, du local au mondial."
+ },
+ "hyperpuissance": {
+  "titre": "Hyperpuissance",
+  "type": "notion",
+  "contexte": "Le mot est lancé à la fin des années 1990 par Hubert Védrine, ministre français des Affaires étrangères, pour dire que « superpuissance » ne suffit plus.",
+  "fonctionnement": "Les États-Unis dominent dans tous les domaines à la fois : armée, économie, monnaie, technologie, culture. Le cours distingue la supériorité (être le plus fort) de la suprématie (imposer sa volonté aux autres)."
+ },
+ "exceptionnalisme-americain": {
+  "titre": "Exceptionnalisme américain",
+  "type": "notion",
+  "contexte": "Il remonte aux colons puritains du Mayflower (1620), qui voient l'Amérique comme une terre promise, à l'opposé d'une Europe corrompue.",
+  "fonctionnement": "Les Américains se pensent investis d'une mission : diffuser la liberté et la démocratie. Cette croyance, presque religieuse (Jefferson, Paine, la Destinée manifeste), justifie aussi bien l'isolement que l'intervention dans le monde, toujours « au nom de la morale »."
+ },
+ "unilateralisme-americain": {
+  "titre": "Unilatéralisme américain",
+  "type": "notion",
+  "contexte": "Sûrs de leur bon droit après 1991, les États-Unis agissent souvent seuls, sans attendre l'accord de l'ONU ni de leurs alliés.",
+  "fonctionnement": "Wilson opposait déjà la morale à la Realpolitik européenne. Dans les années 1990, Washington se voit en « chef d'orchestre » du monde : Bush proclame la victoire dans la guerre froide, Albright parle de « nation indispensable ». Objectif géopolitique constant : empêcher qu'une puissance domine le Rimland eurasiatique."
+ },
+ "refus-des-traites": {
+  "titre": "Refus des traités",
+  "type": "notion",
+  "contexte": "Les années 1990 voient naître de grands traités multilatéraux : interdiction des essais nucléaires, des mines antipersonnelles, Cour pénale internationale.",
+  "fonctionnement": "Les États-Unis refusent de les ratifier, car ils limiteraient leur souveraineté et leur liberté d'action. Refuser la supranationalité est un levier de puissance, mais cela inquiète leurs partenaires."
+ },
+ "limites-externes": {
+  "titre": "Limites externes",
+  "type": "notion",
+  "contexte": "Paul Kennedy, dans Naissance et déclin des grandes puissances (1987), montre que les empires s'épuisent quand leurs engagements dépassent leurs moyens.",
+  "fonctionnement": "L'unilatéralisme a un coût : il radicalise les rivaux et pousse les alliés à chercher des alternatives. Pascal Boniface parle d'un monde « uni-multipolaire » : une seule superpuissance, mais plusieurs pôles qui comptent."
+ },
+ "miracle-japonais": {
+  "titre": "Miracle japonais",
+  "type": "notion",
+  "contexte": "Ruiné en 1945, le Japon profite de la guerre de Corée et de l'aide américaine pour se reconstruire comme vitrine du capitalisme en Asie.",
+  "fonctionnement": "L'État (le MITI) oriente les grands groupes vers l'exportation et les hautes technologies. Le Japon devient une puissance économique sans puissance militaire : 16 % du PNB mondial à la fin des années 1980. Sa réussite inquiète l'Occident, avant la crise des années 1990."
+ },
+ "crise-japonaise": {
+  "titre": "Crise japonaise",
+  "type": "evenement",
+  "contexte": "À la fin des années 1980, une énorme bulle spéculative (bourse, immobilier) gonfle au Japon.",
+  "fonctionnement": "Son éclatement au début des années 1990 ouvre une « décennie perdue » : croissance faible, banques fragilisées, instabilité politique. La Chine prend peu à peu la place du Japon comme centre de l'Asie, même si le Japon reste riche et influent."
+ },
+ "reformes-de-deng-xiaoping": {
+  "titre": "Réformes de Deng Xiaoping",
+  "type": "evenement",
+  "contexte": "Après la mort de Mao (1976), la Chine sort ruinée du Grand Bond en avant et de la Révolution culturelle.",
+  "fonctionnement": "À partir de 1978, Deng Xiaoping ouvre l'économie : décollectivisation agricole, zones économiques spéciales (Shenzhen), investissements étrangers. Le pragmatisme l'emporte sur l'idéologie (« peu importe qu'un chat soit noir ou gris »), mais le Parti garde tout le pouvoir politique."
+ },
+ "puissance-autoritaire": {
+  "titre": "Puissance autoritaire",
+  "type": "notion",
+  "contexte": "En juin 1989, l'armée écrase le mouvement démocratique de Tiananmen : le Parti refuse de suivre la voie de l'URSS.",
+  "fonctionnement": "La Chine combine capitalisme et autoritarisme : croissance et consommation contre absence de libertés politiques. Elle veut redevenir l'« Empire du Milieu » et propose aujourd'hui un modèle alternatif à celui des États-Unis."
+ },
+ "tournant-indien": {
+  "titre": "Tournant indien",
+  "type": "evenement",
+  "contexte": "En 1991, l'Inde perd son allié soviétique et frôle la faillite.",
+  "fonctionnement": "Elle libéralise son économie, se rapproche des États-Unis et mise sur l'éducation et l'informatique ; sa diaspora fait le lien. Elle affirme aussi sa puissance nucléaire (essais de 1998) hors du TNP, face à la Chine et au Pakistan."
+ },
+ "russie-des-annees-1990": {
+  "titre": "Russie des années 1990",
+  "type": "notion",
+  "contexte": "Après 1991, Boris Eltsine applique une « thérapie de choc » libérale.",
+  "fonctionnement": "Les privatisations enrichissent une poignée d'oligarques, la production s'effondre, la pauvreté explose et l'armée s'enlise en Tchétchénie. La Russie garde son arsenal nucléaire, mais se sent humiliée et méprisée par l'Occident : un ressentiment que Poutine exploitera."
+ },
+ "afrique-des-annees-1990": {
+  "titre": "Afrique des années 1990",
+  "type": "notion",
+  "contexte": "Avec la fin de la guerre froide, les deux Grands se désintéressent de l'Afrique, qui perd son importance stratégique.",
+  "fonctionnement": "Le continent connaît guerres civiles, conflits régionaux (Grands Lacs) et le génocide des Tutsi au Rwanda (1994). L'« afro-pessimisme » domine : riche en ressources et en population, l'Afrique reste en marge de la puissance (10 % de la population mondiale, 1 % du PIB)."
+ },
+ "la-norme-sans-la-force": {
+  "titre": "La norme sans la force",
+  "type": "auteur",
+  "contexte": "Après deux guerres mondiales et la perte des empires coloniaux, l'Europe a renoncé à la puissance militaire.",
+  "fonctionnement": "Zaki Laïdi montre qu'elle exerce son influence autrement : en produisant des normes (droit, commerce, environnement) que les autres finissent par adopter. C'est une « puissance normative », un objet politique original, sans équivalent."
+ },
+ "mondialisation": {
+  "titre": "Mondialisation",
+  "type": "notion",
+  "contexte": "Le mot se répand dans les années 1990, quand la fin de la guerre froide ouvre presque tout le globe au marché.",
+  "fonctionnement": "C'est l'extension du marché à presque tous les pays et à de plus en plus d'activités humaines. Le processus est ancien (Grandes Découvertes, XIXe siècle), mais il change de nature quand les échanges se font en réseau et en temps réel : on parle alors de globalisation."
+ },
+ "globalisation": {
+  "titre": "Globalisation",
+  "type": "notion",
+  "contexte": "Theodore Levitt popularise le mot en 1983 pour décrire des marchés devenus mondiaux.",
+  "fonctionnement": "Les firmes organisent leur production en réseaux à l'échelle du globe ; les capitaux circulent librement et en temps réel. Le cadre national recule : c'est ce qui distingue la globalisation d'une simple économie mondiale."
+ }
+}

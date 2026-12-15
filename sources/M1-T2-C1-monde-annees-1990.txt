@@ -1,0 +1,379 @@
+titre: Fin de l'histoire, choc des civilisations ou époque de transition ?
+court: Années 1990
+intro: La chute du mur de Berlin ({d:1989}) et la disparition de l'URSS ({d:1991}) referment le XX^{e} siècle : le bloc de l'Ouest l'emporte sans combat et les États-Unis deviennent une puissance sans équivalent dans l'histoire. Les contemporains hésitent entre plusieurs lectures : triomphe définitif de la démocratie libérale (« fin de l'histoire »), nouveaux affrontements entre aires de civilisation (« choc des civilisations »), ou simple époque de transition vers un monde multipolaire. Les années 1990 sont-elles un « âge d'or » de l'hyperpuissance américaine, ou la matrice du monde éclaté d'aujourd'hui ?
+
+# Introduction | Les nouveaux paradigmes de la géopolitique contemporaine | 1989 vu par ceux qui l'ont vécu : ce que la fin de la guerre froide change dans la manière de penser le monde.
+
+@Chute du mur de Berlin || ({d:9 novembre 1989})
+- {d:1989} : la Hongrie ouvre sa frontière avec l'Autriche ; des Allemands de l'Est partent « en vacances » en Hongrie, puis passent en Autriche et en RFA
+- {d:9 novembre 1989} : le mur de Berlin tombe, sans qu'un coup de feu soit tiré
+- {d:3 octobre 1990} : réunification des deux Allemagnes, préparée par le traité « 2 + 4 » ({d:12 septembre 1990}), qui tient lieu de traité de paix
+- {d:décembre 1991} : fin de l'URSS ; la Russie et les autres républiques deviennent indépendantes, la plupart se regroupent dans la CEI
+
+@Fin du XX^{e} siècle || vue d'Occident {#fin-du-xxe-siecle}
+- pour les Occidentaux, {d:1989} clôt le XX^{e} siècle : dès le lendemain du {d:9 novembre}, la presse titre « C'est la fin du XX^{e} siècle »
+- une victoire sans bataille, « par KO » : le communisme s'effondre de l'intérieur, dans le chaos
+- depuis le XX^{e} congrès du PCUS ({d:1956}), les tentatives de libéraliser le communisme ont toutes échoué
+- l'opinion publique chinoise est touchée elle aussi : c'est le {t:Printemps de Pékin} ({d:1989}), écrasé place {l:Tiananmen}
+
+@Victoire du bloc de l'Ouest
+- victoire incontestable des États-Unis, puissants comme jamais aucune puissance ne l'a été
+- beaucoup y voient le début d'un « âge d'or » durable, voire d'une paix définitive
+- question du chapitre : fin du XX^{e} siècle ou début du XXI^{e} ?
+  @Fin de l'histoire || ({p:Francis Fukuyama}, {d:1989-1992})
+  - la démocratie libérale et l'économie de marché ont gagné : il n'existe plus d'idéologie capable de les concurrencer (complément, non détaillé dans le cours)
+  @Choc des civilisations || ({p:Samuel Huntington}, {d:1993-1996})
+  - les conflits ne seront plus idéologiques mais culturels, entre grandes aires de civilisation (complément, non détaillé dans le cours)
+
+@Nouveaux acteurs des relations internationales
+- le {d:9 novembre 1989}, c'est une population qui se prend en main : la géopolitique ne peut plus se limiter aux seuls États
+- opinions publiques, firmes (avec la mondialisation) : les relations internationales ne sont plus uniquement interétatiques et dépassent la diplomatie
+- idée plus ancienne, mais qui s'accentue ; certains vont jusqu'à annoncer la chute de l'État, comme l'avaient prédit {p:Marx} et {p:Engels}
+
+@Mondialisation révélée
+- {d:1989} révèle aussi la {t:mondialisation} économique, jusque-là masquée par la bipolarité (et la tripolarité économique États-Unis, Europe, Japon)
+- mondialisation = interdépendance mondiale
+- objectif du chapitre : retrouver les outils d'analyse des contemporains de {d:1989}, en jouant sur l'imbrication des échelles
+- les années {d:1990} : une décennie de questionnements, matrice des phénomènes de société et de civilisation actuels
+
+# I. Le bouleversement de la scène mondiale
+
+## A. Un monde unipolaire ? La suprématie américaine | La disparition de l'URSS laisse les États-Unis seuls au sommet.
+
+@Fin de la bipolarité
+- la chute du mur fait disparaître la logique bipolaire Est-Ouest
+- un multilatéralisme fondé sur l'ONU va-t-il la remplacer ?
+- il serait faux de dire que les États-Unis sont tout-puissants
+  @Déclin américain || ({p:Paul Kennedy})
+  - dans *Naissance et déclin des grandes puissances* ({d:1987}), {p:Paul Kennedy} annonce le déclin des États-Unis
+  - dans les années {d:1990}, l'analyse semble fausse ; elle paraît plus juste aujourd'hui
+  - car les États-Unis restent alors la seule puissance globale
+
+### 1. L'hyperpuissance américaine
+
+@Puissance sans égale
+- depuis leur création, les États-Unis n'ont presque jamais eu à pratiquer une diplomatie entre puissances égales
+- étapes : se protéger de l'Europe, puis s'étendre aux dépens des Amérindiens et du {l:Mexique}
+- à la fin des années {d:1940}, ils détiennent l'essentiel du stock d'or mondial (environ {c:80 %} selon le cours ; on lit souvent les deux tiers) : une superpuissance
+- seule limite : l'enlisement lointain du {l:Vietnam} (années {d:1960-1970})
+- l'Empire mongol, la Chine impériale, Rome n'étaient que des puissances régionales : les États-Unis sont la première puissance mondiale de l'histoire
+
+@Hyperpuissance || ({p:Hubert Védrine})
+- terme du ministre français des Affaires étrangères pour désigner les États-Unis des années {d:1990}
+- il faut distinguer la {t:supériorité} (être le plus fort) et la {t:suprématie} (dominer les autres)
+- la puissance américaine est aussi culturelle
+
+@Exceptionnalisme américain
+- dès leurs origines, les Américains se pensent uniques ; dans les faits, aucune puissance ne peut alors se comparer à eux
+- une croyance qui va au-delà du constat du rapport de force : elle remonte aux Pères pèlerins du *Mayflower* ({d:1620}), plus d'un siècle avant l'indépendance ({d:1776})
+- ils se pensent exceptionnels et, d'une certaine façon, moralement supérieurs : un cas unique, à part peut-être la France
+- les colons venus en Amérique veulent rompre avec le mal de l'Europe : les Espagnols apportaient la « vraie religion », les Britanniques fondent un monde nouveau
+- le projet du Nouveau Monde : refaçonner une terre (le cours parle de « terraformation ») pour atteindre la perfection, ni plus ni moins
+- une mythologie collective quasi religieuse : {p:Thomas Jefferson} parle d'« empire de la liberté »
+  @« Il est en notre pouvoir de recommencer le monde » || ({p:Thomas Paine}, {d:1776})
+  - pierre angulaire des relations extérieures américaines, que l'on retrouve dans la {t:Destinée manifeste} (formule de {p:John O'Sullivan}, {d:1845})
+
+@Unilatéralisme américain
+- les États-Unis agissent seuls, au nom de leur mission : « Dieu nous a confié une mission »
+- unilatéralisme national (États-Unis) face à l'unilatéralisme international du communisme : chacun veut faire progresser moralement le monde
+- le reste du monde comprend mal cette volonté ; or l'unilatéralisme américain est territorialisé (il part du territoire des États-Unis et de son modèle)
+- {p:Woodrow Wilson} : toujours agir au nom de la morale, contre le cynisme européen de la {t:Realpolitik} et contre la force brutale
+- {p:Arthur Vandenberg} (résolution de {d:1948}) : c'est au nom de la morale que les États-Unis sortent de l'{t:isolationnisme}
+- deux objectifs : politique (lutter au nom de la liberté) et géopolitique (empêcher qu'une puissance domine le {t:Rimland}, les bords de l'Eurasie)
+- {p:Washington} se voit naturellement, par nature même, comme le chef d'orchestre unique et incontesté du monde : un leadership au nom du bien commun
+  @Discours de George Bush || ({d:28 janvier 1992})
+  - « Grâce à Dieu, l'Amérique a gagné la guerre froide. Un monde jadis divisé en deux camps armés reconnaît aujourd'hui la supériorité d'une seule puissance, celle des États-Unis. Cette constatation n'inspire plus aucune peur, car le monde a confiance en notre nation, et il a raison. »
+  @« Nation indispensable » || ({p:Madeleine Albright}, {d:1998})
+  - secrétaire d'État de {p:Bill Clinton}, elle pousse l'OTAN à intervenir en ex-{l:Yougoslavie} ({l:Kosovo}, {d:1999}, sans mandat de l'ONU)
+  - « Notre destinée manifeste est d'être la seule nation indispensable au monde »
+
+@Refus des traités
+- il faut craindre l'unilatéralisme américain : il ne tient aucun compte des intérêts des autres
+- les États-Unis refusent les traités venus de l'extérieur, car ils pensent avoir raison seuls
+- traité d'interdiction complète des essais nucléaires ({d:1996}, rejeté par le Sénat en {d:1999}), mines antipersonnelles (Ottawa, {d:1997}), Cour pénale internationale (Rome, {d:1998})
+- refus de voir l'ONU comme pivot international : ils s'opposent à tout ce qui va vers la supranationalité
+- leur statut de puissance les pousse à refuser de traiter les autres d'égal à égal : un levier de leur puissance
+
+### 2. Les limites de la puissance américaine
+
+@Fractures de la société américaine
+- les États-Unis sont les premiers en tout, mais la base même de leur puissance a des limites internes et externes
+- pauvreté : en {d:2008}, plus de {c:33 millions} d'Américains vivent sous le seuil de pauvreté (chiffre du cours ; le chiffre officiel est d'environ 40 millions, {c:13 %})
+- sécurité intérieure : en {d:2008}, {c:1 adulte sur 100} est en prison, dont près de la moitié sont des Noirs ; en {d:2000}, plus de jeunes Noirs en prison qu'à l'université
+- un étudiant coûte environ {c:20 000 $} par an, un prisonnier beaucoup plus (le cours dit {c:100 000 $})
+- en {d:2000}, des millions d'Américains vivent dans des {t:gated communities} (quartiers fermés) ; la sécurité privée a deux fois plus de moyens que la publique : une loi privée qui s'impose
+
+@Comportements économiques
+- les catégories aisées veulent vivre à l'écart (logique ségrégationniste) : les inégalités ne cessent d'augmenter
+- la dette ne cesse d'augmenter ; depuis que {p:Nixon} a suspendu la convertibilité du dollar en or ({d:15 août 1971}), ce sont les autres pays qui en subissent les effets
+
+@Crise du système politique
+- abstention massive : à peine la moitié des électeurs vote à la présidentielle de {d:2000} (environ {c:51 %} ; le cours note {c:30 %}, ordre de grandeur des élections de mi-mandat)
+- forte présence des lobbys, qui défendent des intérêts particuliers
+
+@Limites externes
+- les États-Unis ne veulent aucun autre pôle de puissance : ils craignent le Japon, la Chine et, moins, l'Europe
+- après la chute du mur, le monde est-il unipolaire ou multipolaire ? {p:Pascal Boniface} : une « situation hybride uni-multipolaire »
+- principal danger selon {p:Paul Kennedy} : l'{t:extension impériale excessive} (*imperial overstretch*)
+- paradoxe : si les États-Unis accentuent leur unilatéralisme, ils radicalisent leurs rivaux et poussent leurs alliés à chercher d'autres partenaires
+- cercle vicieux : l'hyperpuissance mène à l'unilatéralisme, qui fragilise l'hyperpuissance
+
+## B. Les pôles émergents | Japon, Chine, Inde, Russie, Afrique, Amérique latine, Europe : quels rivaux ?
+
+@Monde multipolaire || ({p:Nixon}, {p:Kissinger})
+- dès la diplomatie du ping-pong ({d:1971}), {p:Nixon} et {p:Kissinger} voient cinq pôles de puissance
+- États-Unis, URSS (puis Russie), Europe, Japon, Chine
+- et peut-être, grande nouveauté, l'Inde
+
+### 1. Le Japon ou les limites de la puissance
+
+@Japon vaincu || ({d:1945})
+- le Japon, qui voulait dominer l'Asie, est battu et humilié : bombardements massifs, deux bombes atomiques ({l:Hiroshima}, {l:Nagasaki})
+- pour la première fois de son histoire millénaire, il subit une occupation
+- lui-même s'était fermé au monde jusqu'à l'ère Meiji ({p:Mutsuhito}, {d:1868})
+- la Constitution de {d:1947} (article 9) lui interdit une armée offensive
+
+@Guerre de Corée, « don du ciel » || ({p:Yoshida})
+- le Premier ministre {p:Shigeru Yoshida} qualifie la guerre de Corée ({d:1950-1953}) de « don du ciel »
+- elle permet le décollage économique du Japon, qui passe dans le camp occidental
+- point d'appui des États-Unis face à la Chine, à la Corée du Nord et à l'URSS : un « porte-avions insubmersible », un bastion
+- les États-Unis veulent faire du Japon la vitrine du capitalisme triomphant : accès aux technologies américaines, présence de dizaines de milliers de soldats américains au fort pouvoir d'achat
+
+@Miracle japonais
+- une « croissance à la japonaise » très forte : en {d:1945}, l'un des pays les plus pauvres ; en {d:1975}, membre fondateur du G6, futur G7
+- premiers à formuler le concept de {t:société de l'information}
+- ils renoncent à la puissance militaire au profit de la conquête des marchés
+- le {t:MITI} (ministère du Commerce international et de l'Industrie) : les grands groupes industriels collaborent sous son contrôle, mélange de dirigisme d'État et de libéralisme économique
+- but : être les plus compétitifs du monde ; ça marche : PNB égal à {c:1/3} de celui du Royaume-Uni en {d:1951}, égal à ceux de la France, de la RFA et du Royaume-Uni réunis à la fin des années {d:1980}, soit {c:16 %} du PNB mondial
+- en {d:1990}, {c:8} des {c:10} plus grandes banques de dépôt du monde sont japonaises
+- la réussite japonaise est ressentie comme une menace par les Occidentaux, États-Unis compris : {p:Édith Cresson}, Première ministre française ({d:1991}), compare les Japonais à des « fourmis »
+
+@Crise japonaise || (années {d:1990})
+- le Japon entre en crise : économique, politique, sociale et géopolitique
+- très vite, {l:Pékin} remplace {l:Tokyo} comme centre de l'Asie, et le Japon craint d'être remplacé par la Chine
+- en {d:2000}, il reste pourtant le premier créancier de la planète, la première puissance économique d'Asie, un modèle de modernité et une grande influence culturelle
+
+### 2. La Chine, émergence fulgurante
+
+@Héritage maoïste
+- {t:Grand Bond en avant} ({d:1958-1962}) : environ {c:30 millions} de morts, un « grand bond en arrière »
+- {t:Révolution culturelle} ({d:1966-1976}), lancée par {p:Mao}, jusqu'à sa mort ({d:1976})
+
+@Réformes de Deng Xiaoping || ({d:1978})
+- {p:Deng Xiaoping} modernise le pays en faisant passer les résultats économiques avant les slogans idéologiques
+- « Peu importe qu'un chat soit noir ou gris, pourvu qu'il attrape les souris »
+- programme des {t:Quatre Modernisations} : industrie, agriculture, sciences et techniques, défense nationale
+- priorités : nourrir la population ; créer des {t:zones économiques spéciales} (ZES) comme {l:Shenzhen} ({d:1980}), près de {l:Hong Kong} (britannique jusqu'en {d:1997})
+- fin de l'autarcie maoïste ; relations diplomatiques d'égal à égal avec les États-Unis ({d:1979}) et normalisation avec l'URSS, après la rupture sino-soviétique
+- contrôle très strict des naissances (politique de l'enfant unique, {d:1979}), jusqu'aux stérilisations forcées
+- pour investir en Chine, une entreprise étrangère doit toujours s'associer à une entreprise chinoise
+- libéralisation économique mais pas démocratique : « privilégier le consommateur au détriment du citoyen »
+
+@Puissance autoritaire
+- {p:Deng Xiaoping} ne veut pas répéter les erreurs de l'URSS et de l'Europe de l'Est
+- répression : {l:Tiananmen} ({d:juin 1989}), {l:Tibet}, Ouïghours ({l:Xinjiang}, camps de travail) ; aucun pays occidental ne refuse pour autant de signer des accords
+- puissance nucléaire depuis {d:1964}
+- la Chine doit redevenir le pivot du monde, l'« Empire du Milieu »
+- retour à l'équilibre confucéen, qui masque l'athéisme communiste
+- un {t:capitalisme bureaucratique et familial}
+- aujourd'hui, seul pays à égaler les États-Unis et à pouvoir proposer à {l:Washington} une autre vision du monde, en s'intégrant de plus en plus fortement à la mondialisation
+
+@Failles chinoises
+- disparités régionales de développement : un littoral riche (ZES) et un intérieur pauvre, d'où l'exode rural
+- disparités sociales ; risque de sécession de l'Est par rapport à l'Ouest
+- {l:Pékin} favorise la consommation pour éviter les émeutes : il accepte les contestations socio-économiques, mais pas politiques
+- une économie de marché est-elle compatible avec un ordre intérieur autoritaire ? L'émergence passe-t-elle forcément par la libéralisation politique ?
+- le Parti communiste s'intègre à la mondialisation économique pour garder le pouvoir par le plaisir de la consommation
+
+@Une émergence sous-estimée
+- {p:Gerald Segal} (*Does China Matter?*, {d:1999}) pense que la Chine ne se développera pas vraiment : c'est faux
+- dans les années {d:1990}, la Chine est encore loin au classement (le cours note le {c:107^{e}} rang pour l'IDH, plus bas encore pour le PNB par habitant)
+- aujourd'hui, elle est 1^{re} ou 2^{e} pour le PIB (selon le mode de calcul) ; son IDH a beaucoup progressé (vers le {c:75^{e}} rang ; le cours note le 30^{e})
+- en {d:2000}, on pense qu'au mieux la Chine sera une menace régionale en Asie : très peu imaginent qu'elle devienne un véritable adversaire
+
+### 3. L'Inde, « la plus grande démocratie » et un pilier du multilatéralisme
+
+@Inde non alignée
+- le clivage Est-Ouest offre à l'Inde le rôle de leader des {t:non-alignés} et un poids géopolitique majeur
+- mais aussi des liens étroits avec l'URSS, notamment pour son armée
+- depuis {d:1947}, la plus grande démocratie du monde, avec de nombreux handicaps : administration et corruption, système des castes, misère et extrême misère
+- certes, la {t:Révolution verte} (années {d:1960-1970}) permet de rattraper le retard agricole
+
+@Tournant indien || (années {d:1990})
+- l'URSS disparaît : que faire ? L'Inde se rapproche des États-Unis, devenus son premier partenaire commercial
+- libéralisation de l'économie ({d:1991}) et effort d'éducation
+- émigration vers les États-Unis : la {t:fuite des cerveaux} (*brain drain*) devient un retour sur investissement (*brain gain*) quand les diplômés reviennent
+- refus d'adhérer au {t:TNP} (traité de non-prolifération) ; essais nucléaires en {d:1974} et {d:1998}
+- la Chine inquiète vraiment les Indiens, surtout à propos du {l:Tibet}, alors que l'Inde se pense légitime pour dominer l'Asie
+- l'Inde est un marché potentiel, mais les Occidentaux préfèrent-ils un régime communiste ? La Chine fait plus fantasmer, l'Inde est moins regardée
+- l'Inde a plus de potentiel mais elle est plus pauvre que la Chine ; exemple : en Chine, il n'y a plus de morts dans la rue
+
+@Retour du religieux || ({p:Gilles Kepel})
+- {p:Kepel} fait le parallèle entre l'Inde et Israël : la religion, refoulée par les fondateurs, revient car elle n'a jamais disparu de la société ; exemple aussi de l'Iran
+- des dirigeants autoritaires (dérives) font revenir la religion : en Inde, le but devient un pays purement hindou (nationalisme hindou)
+
+@Multipolarité indienne
+- l'Inde veut un monde multipolaire, mais pas égalitaire : l'égalité doit se faire entre les deux ensembles, les riches et les pauvres
+- elle réclame un siège permanent au Conseil de sécurité de l'ONU
+- elle s'oppose au {t:droit d'ingérence}
+
+### 4. La Russie, un phénix géopolitique
+
+@Russie des années 1990
+- héritière d'une grande puissance qui faisait trembler le monde, la Russie fait désormais peur par sa faiblesse
+- fin du pacte de Varsovie ({d:1991}) : la fin du communisme n'apporte ni stabilité ni démocratie
+- privatisations au profit des {t:oligarques} : un système mafieux se met en place
+- l'économie russe s'effondre de moitié : PIB égal à la moitié de celui des Pays-Bas
+- les conditions de vie se dégradent : plus de la moitié de la population vit sous le seuil de pauvreté (chiffre du cours)
+- médias contrôlés, justice dépendante
+- l'armée s'engage dans la guerre de {l:Tchétchénie} : {d:1994-1996}, un échec ; puis {d:1999-2009}
+
+@Arrivée de Vladimir Poutine || ({d:31 décembre 1999})
+- {p:Boris Eltsine} démissionne ; il est remplacé par {p:Vladimir Poutine}, qui avait promis de « buter » les terroristes tchétchènes « jusque dans les chiottes » ({d:septembre 1999})
+- seul pouvoir qui reste à la Russie : la puissance nucléaire
+- revenir à un État fort, voulu par le peuple qui associe l'idée d'État fort à la stabilité
+- démographie : la population baisse dès les années {d:1990} ; les démographes annonçaient une chute de 20 à 30 millions d'habitants, qui se réalise en partie avec la guerre en Ukraine ; aujourd'hui environ {c:143 millions}
+
+@Humiliation russe
+- la Russie est tenue à l'écart et jugée faible : un sentiment d'être méprisée
+- souvenir du fou rire de {p:Bill Clinton} face à un {p:Boris Eltsine} ivre ({d:1995})
+- les Russes se sentent humiliés ; la Chine se montre condescendante envers la Russie
+- la Russie court derrière un statut international qu'elle n'a plus : elle veut se faire respecter
+
+### 5. L'Afrique, quel avenir ?
+
+@Afrique des années 1990
+- un contre-exemple de pôle émergent, alors qu'elle a tout pour être l'un des continents les plus puissants (ressources, démographie)
+- la zone stratégique la plus déstabilisée : conflits interethniques, guerres civiles, conflits régionaux, {t:génocide des Tutsi} au {l:Rwanda} ({d:1994})
+- des pays semblent sombrer ; les années {d:1990} donnent raison à {p:René Dumont} (*L'Afrique noire est mal partie*, {d:1962})
+- en Europe, fin des financements et de la compassion ; de plus en plus de voix parlent d'un tonneau des Danaïdes : la « fatigue de l'Afrique »
+- des États prédateurs, un gaspillage de masse
+- {p:Stephen Smith}, journaliste au *Monde* spécialiste de l'Afrique, publie *Négrologie* ({d:2003}) ; le cours y lit une dénonciation du néocolonialisme, mais le livre est surtout connu pour accuser les élites africaines
+
+@Afrique abandonnée
+- fin de la guerre froide : l'Afrique (food power, non-alignement) avait un réel intérêt pour les deux Grands ; elle le perd et sa situation s'aggrave
+- un continent de plus en plus abandonné à son sort
+- le {t:FMI} prête, mais avec une quote-part faible et des taux élevés et variables ; endettement auprès du FMI et des banques privées, appauvrissement
+
+@États africains
+- seulement {c:9} pays au pluralisme politique réel : Afrique du Sud, Botswana, Malawi, Sénégal, Mali, Nigeria, Namibie, Tanzanie, Côte d'Ivoire
+- ailleurs, des constitutions non appliquées
+- l'Afrique noire n'a jamais pu mettre en place l'{t:État-nation}, sinon parfois par la force
+- à la différence de l'Afrique du Nord : royaume du Maroc ; Algérie, État-nation construit autour du FLN et de la libération ; Tunisie, État-nation qui remonte à Carthage ; Égypte autour de {p:Nasser} ; la Libye est un cas à part
+- en Afrique noire, l'appareil d'État est contrôlé par des factions (souvent ethniques) : une classe dirigeante omnipotente et prédatrice, qui tient son pouvoir d'une figure autoritaire
+- conséquences : analphabétisme, sous-nutrition
+- en {d:2000}, le PIB de toute l'Afrique subsaharienne équivaut à celui de la Belgique ; {c:10 %} de la population mondiale pour {c:1 %} du PIB mondial
+- spécialisée sur quelques marchés, elle reste dépendante de l'extérieur, notamment de l'Europe : hors de l'échiquier de la puissance
+
+### 6. L'Amérique latine, Sisyphe d'un nouveau continent
+
+@Amérique latine
+- la formule prêtée à {p:Clemenceau} (« Le Brésil est un pays d'avenir, et le restera longtemps ») semble juste
+- années {d:1980} : la « {t:décennie perdue} » (crise de la dette) ; en {d:2000}, l'Amérique latine semble pourtant démarrer
+- retour de régimes démocratiques
+- au point que le Brésil revendique un siège au Conseil de sécurité : l'économie est le moteur
+- {t:Mercosur} (Mercosul en portugais), créé en {d:1991} (traité d'Asunción) à l'initiative du Brésil et de l'Argentine : faire de l'économie un levier international et géopolitique
+- le Mercosur devient le 4^{e} pôle économique du monde, après l'UE, l'ALENA et le Japon (puis l'Asie du Sud-Est ; la Russie a décroché)
+- de multiples accords économiques internationaux : le Mercosur veut profiter de la mondialisation
+
+### 7. L'Europe, « la norme sans la force »
+
+@La norme sans la force || ({p:Zaki Laïdi})
+- {p:Zaki Laïdi} fait le point sur la situation européenne : l'UE est le résultat de deux contraintes, la déchéance géopolitique et la décolonisation
+- selon lui, l'avenir du monde s'écrit en Europe
+- la CEE, devenue UE ({d:1992}), est une {t:puissance normative} : elle impose des règles plutôt que la force
+- un « {t:objet politique non identifié} » (OPNI), selon le mot de {p:Jacques Delors}
+- ses piliers : intérieur, juridique, économique, diplomatique
+- l'Europe se reconstruit en fondant son identité sur le droit : un multilatéralisme interne
+- exemple : le {l:Canada} rejoint l'UE sur de nombreux points
+- années {d:1990} : un nouveau chapitre, l'émergence d'une capacité nouvelle à dicter de nouvelles règles
+
+@Bilan des pôles émergents
+- les années {d:1990} sont des années de mise en place, de transition : le monde va-t-il se structurer autour d'une ou de plusieurs puissances ?
+- le {d:11 septembre 2001} montre que l'hyperpuissance n'existe pas
+- une nouvelle ère, centrée sur l'Asie, commence
+
+## C. Réalités et limites de la mondialisation | Un processus ancien, devenu radicalement nouveau dans les années 1990.
+
+@Mondialisation
+- deux sens : géographique (l'extension au globe) et mise en réseau du monde selon un système particulier (la {t:globalisation})
+- un processus banal et, en même temps, un réel bouleversement du monde
+- des racines anciennes (migrations des populations), mais une caractéristique majeure des années {d:1990}
+- définition : l'extension du marché à presque tous les pays du monde et à des sphères de plus en plus nombreuses de l'activité humaine
+
+### 1. Un processus ancien
+
+@Origines de la mondialisation
+- pour {p:Jacques Lévy} et {p:Laurent Carroué}, la première mondialisation date des Grandes Découvertes ; pour d'autres, du début de l'humanité
+- {p:Fernand Braudel} parle d'{t:économie-monde} pour qualifier la première mondialisation
+- {p:Paul Valéry} (*Regards sur le monde actuel*, {d:1931}) : la colonisation est le phénomène majeur du XIX^{e} siècle et de la première moitié du XX^{e} ; « Le temps du monde fini commence »
+- une solidarité nouvelle et obligée entre régions et événements, une interconnexion complète : « solidaire ou solitaire »
+- la mondialisation est d'abord une européanisation du monde
+
+@Manifeste du Parti communiste || ({p:Marx} et {p:Engels}, {d:1848})
+- « À l'ancien isolement et à l'autarcie locale et nationale se substituent un trafic universel, une interdépendance universelle des nations. Et ce qui est vrai de la production matérielle ne l'est pas moins des productions de l'esprit. »
+
+@Première mondialisation || (fin du XIX^{e} siècle)
+- fin XIX^{e} et fin XX^{e} : le même phénomène d'intégration économique (part du commerce extérieur des États-Unis : {c:9 %} puis {c:11 %}, chiffres du cours)
+- à la fin du XIX^{e} siècle, les migrations de capitaux sont encore plus importantes
+- les deux guerres mondiales et la guerre froide sont aussi des guerres de communication ; aucun pays n'échappe aux appétits concurrents
+
+@Village planétaire || ({p:Marshall McLuhan}, années {d:1960})
+- le {t:village global} : les médias de masse relient le monde entier (couronnement de la reine d'Angleterre en {d:1953}, premiers pas sur la Lune en {d:1969})
+- la première échelle devient le globe interconnecté et interdépendant
+- la nouveauté réside dans la transformation des moyens de transport et de communication, qui suppriment les distances
+- Paris-New York : environ {c:10 jours} vers {d:1890}, quelques heures en {d:1990} (le Concorde vole en environ 3 h 30)
+- un krach boursier se propage en 3 jours en {d:1929}, en une seconde en {d:2008}
+
+### 2. Un phénomène radicalement nouveau
+
+@Globalisation
+- le cadre national est supplanté par des réseaux d'entreprises articulés entre eux : la « World Company »
+- les obstacles techniques et géographiques disparaissent
+- terme employé par {p:Theodore Levitt} ({d:1983}), repris aussitôt par le BIT : « une vague de libéralisation des échanges, des flux de capitaux, ainsi que l'importance croissante de ces flux et de la concurrence internationale dans le monde »
+- la globalisation transforme l'homme, car elle bouleverse l'espace et le temps : c'est ce qui distingue une économie mondiale d'une économie globale
+- accumulation du capital et unité en temps réel à l'échelle de la planète : « We Are the World » ({d:1985})
+
+% acteurs | Les figures et les auteurs des années 1990.
+%% Dirigeants | Dirigeants
+! George H. W. Bush | unilateralisme-americain | président des États-Unis ({d:1989-1993}), proclame la victoire américaine dans la guerre froide.
+! Bill Clinton | unilateralisme-americain | président des États-Unis ({d:1993-2001}), l'Amérique de l'hyperpuissance.
+! Madeleine Albright | unilateralisme-americain | secrétaire d'État de Clinton ; les États-Unis, « nation indispensable ».
+! Hubert Védrine | hyperpuissance | ministre français des Affaires étrangères ({d:1997-2002}) ; invente le mot « hyperpuissance ».
+! Deng Xiaoping | reformes-de-deng-xiaoping | dirigeant chinois après Mao, père des réformes économiques ({d:1978}).
+! Boris Eltsine | russie-des-annees-1990 | premier président de la Russie ({d:1991-1999}), années de chaos et d'oligarques.
+! Vladimir Poutine | arrivee-de-vladimir-poutine | successeur d'Eltsine ({d:1999-2000}), restaure un État fort.
+! Shigeru Yoshida | guerre-de-coree-don-du-ciel | Premier ministre japonais ; la guerre de Corée, « don du ciel ».
+! Édith Cresson | miracle-japonais | Première ministre française ({d:1991-1992}), symbole de la peur du Japon.
+%% Penseurs | Penseurs
+! Francis Fukuyama | victoire-du-bloc-de-l-ouest | « la fin de l'histoire » : la démocratie libérale n'a plus de rivale.
+! Samuel Huntington | victoire-du-bloc-de-l-ouest | « le choc des civilisations » : conflits entre aires culturelles.
+! Paul Kennedy | fin-de-la-bipolarite | historien ; *Naissance et déclin des grandes puissances* ({d:1987}), extension impériale excessive.
+! Pascal Boniface | limites-externes | géopolitologue ; le monde des années 1990, « situation hybride uni-multipolaire ».
+! Zaki Laïdi | la-norme-sans-la-force | politiste ; l'Europe, « la norme sans la force ».
+! Gilles Kepel | retour-du-religieux | politiste ; le retour du religieux (Inde, Israël, Iran).
+! Gerald Segal | une-emergence-sous-estimee | *Does China Matter?* ({d:1999}) : sous-estime l'émergence chinoise.
+! Thomas Paine | exceptionnalisme-americain | « Il est en notre pouvoir de recommencer le monde » ({d:1776}).
+! Fernand Braudel | origines-de-la-mondialisation | historien ; la notion d'économie-monde.
+! Marshall McLuhan | village-planetaire | le « village global » des médias de masse.
+! Theodore Levitt | globalisation | économiste américain ; popularise le mot « globalisation » ({d:1983}).
+
+% chiffres | Les ordres de grandeur des années 1990.
+%% Chiffres | Chiffres
+! 16 % | miracle-japonais | part du Japon dans le PNB mondial à la fin des années {d:1980}.
+! 8 sur 10 | miracle-japonais | plus grandes banques de dépôt du monde japonaises en {d:1990}.
+! 30 millions | heritage-maoiste | morts du Grand Bond en avant ({d:1958-1962}), environ.
+! 143 millions | arrivee-de-vladimir-poutine | habitants de la Russie aujourd'hui, environ.
+! 10 % → 1 % | etats-africains | part de l'Afrique subsaharienne dans la population puis dans le PIB mondiaux ({d:2000}).
+! 9 | etats-africains | pays africains au pluralisme politique réel dans les années {d:1990}.
+! 1 sur 100 | fractures-de-la-societe-americaine | adultes américains en prison en {d:2008}.
+
+% espaces | Les espaces-clés du monde des années 1990.
+%% Lieux | Lieux
+! Berlin | chute-du-mur-de-berlin | le mur tombe le {d:9 novembre 1989}.
+! Tiananmen | fin-du-xxe-siecle | place de Pékin où le mouvement démocratique est écrasé en {d:juin 1989}.
+! Shenzhen | reformes-de-deng-xiaoping | première zone économique spéciale ({d:1980}), face à Hong Kong.
+! Tchétchénie | russie-des-annees-1990 | république du Caucase russe en guerre ({d:1994-1996}, {d:1999-2009}).
+! Rwanda | afrique-des-annees-1990 | génocide des Tutsi ({d:1994}).
+! Kosovo | unilateralisme-americain | intervention de l'OTAN sans mandat de l'ONU ({d:1999}).
+! Rimland | unilateralisme-americain | bordure de l'Eurasie que les États-Unis veulent empêcher de tomber sous une seule puissance.

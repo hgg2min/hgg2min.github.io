@@ -1,0 +1,1065 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fin de l'histoire, choc des civilisations ou époque de transition ? — Fiches cartes</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1C1C1A; --paper:#fff;
+  --cyan:#A9E4DC; --tag:#B3372C; --person:#1E7A4C; --place:#C23B82; --gold:#9C7A1E;
+  --bullet:#B9B2A4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:#FAF9F6}
+a{color:inherit}
+a.autolink{text-decoration:none;border-bottom:1px dotted currentColor;cursor:pointer}
+a.autolink:hover{border-bottom-style:solid}
+:target{animation:flash-highlight 1.8s ease}
+@keyframes flash-highlight{from{background:#FFF1B8}to{background:transparent}}
+
+/* ---- top bar / sommaire ---- */
+.topbar{position:sticky;top:0;z-index:50;background:#1C1C1A;color:#fff;padding:10px 24px;
+  display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:13px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.topbar b{font-size:14px;margin-right:10px;white-space:nowrap}
+.topbar a{opacity:.82;text-decoration:none;padding:3px 7px;border-radius:5px;white-space:nowrap}
+.topbar a:hover{opacity:1;background:rgba(255,255,255,.12)}
+.topbar .grp-I a{border-bottom:2px solid #3FAE7A}
+.topbar .grp-II a{border-bottom:2px solid #3F84C8}
+.topbar .grp-III a{border-bottom:2px solid #D9594A}
+.topbar .grp-IV a{border-bottom:2px solid #A87BC9}
+.topbar .grp-V a{border-bottom:2px solid #3FA7B0}
+.topbar .grp-idx a{border-bottom:2px solid #9A9284}
+
+.page{max-width:min(1680px,94vw);margin:0 auto;padding:44px 48px 120px}
+
+.masthead{text-align:center;padding:10px 0 34px;border-bottom:3px solid #1C1C1A;margin-bottom:30px}
+.masthead h0{display:block;font-size:36px;font-weight:800;margin:0 0 6px}
+.masthead p{margin:0;color:#6b6456;font-size:14px}
+.masthead .tagline{font-style:italic}
+.introbox{max-width:680px;margin:18px auto 0;text-align:left;background:#F3F1EC;
+  border:1px solid #E4E0D8;border-left:4px solid #5B564C;border-radius:10px;
+  padding:16px 20px;font-size:13.3px;line-height:1.56;color:#3A362E}
+.introbox-title{margin:0 0 8px;font-size:11px;font-weight:800;text-transform:uppercase;
+  letter-spacing:.5px;color:#5B564C}
+.introbox p{margin:0 0 9px;color:inherit;font-size:inherit}
+.introbox p:last-child{margin-bottom:0}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;margin-top:16px;font-size:12.5px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:13px;height:13px;border-radius:3px;display:inline-block}
+
+/* ---- part banners (solid I=green II=blue III=red, index=neutral) ---- */
+.partband{color:#fff;font-weight:800;font-size:29px;padding:18px 26px;border-radius:12px;margin:50px 0 24px;letter-spacing:.2px}
+.partband .sub{display:block;font-size:14.5px;font-weight:500;opacity:.88;margin-top:5px;border:none;padding:0;margin-left:0}
+.idxband{background:#5B564C}
+
+/* ---- subpart header (pastel tint of the part's color) ---- */
+.hdr{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:#9A9284;margin:0 0 4px}
+.rule{height:3px;background:var(--accent);margin-bottom:10px;border-radius:2px}
+h1{font-size:28px;margin:0 0 8px;color:var(--accent);background:var(--accent-soft);
+   padding:11px 19px;border-radius:11px;display:inline-block}
+.sub2{font-size:18px;color:#6b6456;margin:0 0 16px;max-width:1150px}
+
+/* ---- numbered sub-section wash (used inside Part I) ---- */
+.wash{background:var(--accent-soft);border-radius:8px;padding:2px 16px;margin-bottom:4px}
+h2{font-size:21px;margin:28px 0 4px;color:var(--accent);opacity:.85}
+
+/* ---- notion entries ---- */
+.entry{font-size:21px;line-height:1.48;padding:12px 0;max-width:1150px}
+.term{font-weight:700;border-radius:4px;padding:1px 8px;background:var(--cyan);
+  font-size:23px;display:inline-block;margin-bottom:5px}
+.entry > .term{font-size:28px;padding:2px 12px;margin-bottom:9px;letter-spacing:.1px}
+.date{font-weight:700;color:var(--tag)}
+.person{font-weight:600;color:var(--person)}
+.place{font-weight:600;color:var(--place)}
+.chiffre{font-weight:700;color:var(--gold)}
+.sub{margin:8px 0 0 28px;padding:7px 0 7px 20px;border-left:3px solid #D8D2C6}
+.divider{height:1px;background:#E4E0D8;margin:0}
+
+/* ---- key-point bullet lists (muted, non-distracting) ---- */
+.pts{margin:2px 0 0 0;padding-left:17px}
+.pts li{margin:2px 0}
+.pts li::marker{color:var(--bullet)}
+
+/* ---- plan ultra détaillé : arbre façon "arborescence de code" ---- */
+.progtree{font-family:'SF Mono','Consolas','Menlo',monospace;font-size:12.3px;line-height:1.62;
+  background:#20201D;color:#E8E4DA;border-radius:12px;padding:20px 22px;overflow-x:auto;
+  white-space:pre;box-shadow:inset 0 0 0 1px #3A3832}
+.tnode{white-space:pre}
+.tconn{color:#6B6456;white-space:pre}
+.tlabel{color:#E8E4DA;white-space:normal}
+.tlabel a{color:inherit;text-decoration:none;border-bottom:1px dotted #8A8371}
+.tlabel a:hover{border-bottom-style:solid;border-bottom-color:currentColor}
+.tnode.nd-part .tlabel{font-weight:800;font-size:13.5px;letter-spacing:.2px}
+.tnode.nd-part{margin-top:10px}
+.tnode.nd-sub .tlabel{font-weight:700}
+.tnode.nd-sec .tlabel{font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.4px;opacity:.85}
+.tnode.nd-entry .tlabel{font-weight:400;color:#C9C4B6}
+@media (max-width:640px){.progtree{font-size:10.8px;padding:14px 10px}}
+
+/* ---- lexique alphabétique : style "index de concordance", dense et sobre ---- */
+.lexcompact{font-size:14.5px}
+.lexcols{column-width:300px;column-gap:38px;column-fill:auto}
+.lexletter{font-size:15px;font-weight:800;color:#1C1C1A;background:none;display:block;
+  padding:0;margin:16px 0 3px;break-inside:avoid;break-after:avoid-column}
+.lexletter:first-child{margin-top:0}
+.lexitem{break-inside:avoid;display:block;padding:1px 0 1px 15px;text-indent:-15px;
+  line-height:1.5}
+.lexitem a{text-decoration:none}
+.lexitem a:hover .term-lex,.lexitem a:hover .person{text-decoration:underline}
+.lexitem::before{content:"–\00a0";color:#9A9284}
+.term-lex{font-weight:700;color:#0F7A82}
+.lexitem .loc{font-size:11.5px;color:#9A9284;white-space:nowrap}
+.lex-notion{font-weight:700;color:#1C5FA8}
+.lex-auteur{font-weight:600;color:#1E7A4C}
+.lex-echelle{font-weight:600;color:#7A4C9C}
+.lex-chiffre{font-weight:700;color:#B8911F}
+
+/* ---- grands titres de catégorie du lexique (et de l'index) ---- */
+.biglex,.idxh1biglex{font-size:34px;font-weight:800;margin:4px 0 14px;padding-bottom:8px;
+  border-bottom:4px solid currentColor;display:inline-block;letter-spacing:.2px;background:none}
+#lex-notions,#lex-auteurs,#lex-echelles{margin-bottom:10px}
+
+/* ---- index / glossary sections ---- */
+.idxh1{background:none;color:#1C1C1A;padding:0;font-size:22px;margin:0 0 4px}
+.idxgrp{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:#8A8371;
+  margin:26px 0 8px;padding-bottom:4px;border-bottom:1px solid #E4E0D8}
+.idxgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px 28px;font-size:13.5px;line-height:1.4}
+@media (min-width:1050px){.idxgrid{grid-template-columns:1fr 1fr 1fr}}
+@media (min-width:1500px){.idxgrid{grid-template-columns:1fr 1fr 1fr 1fr}}
+.idxgrid div{padding:3px 0}
+.idxgrid a{text-decoration:none}
+.idxgrid a:hover .person,.idxgrid a:hover .place,.idxgrid a:hover .chiffre{text-decoration:underline}
+
+@media print{
+  .topbar{display:none}
+  .page{padding:0 8px;max-width:none}
+  .entry{page-break-inside:avoid}
+  .partband{page-break-before:always;margin-top:0}
+}
+@media (max-width:640px){
+  .idxgrid{grid-template-columns:1fr}
+}
+
+/* ---- graphiques et schémas (cours d'économie) ---- */
+.fig{margin:14px 0 6px;max-width:620px;background:#fff;border:1px solid #E4E0D8;border-radius:12px;padding:12px 14px 10px;color:#1C1C1A;page-break-inside:avoid}
+.fig svg{display:block;width:100%;height:auto;font-family:'Inter',system-ui,sans-serif}
+.fig figcaption{margin-top:6px;font-size:13px;line-height:1.4;color:#6b6456;font-style:italic}
+.sub .fig{max-width:560px}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <b>Années 1990 — sommaire</b>
+  <span class="grp-idx"><a href="#lex-notions">Lexique</a></span>
+  <a href="#intro">Introduction</a>
+  <span class="grp-I"><a href="#I-A">I.A</a> <a href="#I-B">I.B</a> <a href="#I-C">I.C</a></span>
+  <span class="grp-idx"><a href="#acteurs">Acteurs</a> <a href="#chiffres">Chiffres</a> <a href="#espaces">Échelles</a></span>
+</nav>
+
+<div class="page">
+
+  <div class="masthead">
+    <h0>Fin de l'histoire, choc des civilisations ou époque de transition&nbsp;?</h0>
+    <p class="tagline">Fiches cartes de révision — organisées selon le plan du cours, en points clés</p>
+    <div class="introbox">
+      <p class="introbox-title">Ce que pose l'introduction du cours</p>
+      <p>La chute du mur de Berlin (<span class="date">1989</span>) et la disparition de l'URSS (<span class="date">1991</span>) referment le XX<sup>e</sup> siècle&nbsp;: le bloc de l'Ouest l'emporte sans combat et les États-Unis deviennent une puissance sans équivalent dans l'histoire. Les contemporains hésitent entre plusieurs lectures&nbsp;: triomphe définitif de la démocratie libérale («&nbsp;fin de l'histoire&nbsp;»), nouveaux affrontements entre aires de civilisation («&nbsp;choc des civilisations&nbsp;»), ou simple époque de transition vers un monde multipolaire. Les années 1990 sont-elles un «&nbsp;âge d'or&nbsp;» de l'hyperpuissance américaine, ou la matrice du monde éclaté d'aujourd'hui&nbsp;?</p>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--cyan)"></i>notion</span>
+      <span><i style="background:var(--tag)"></i>date / événement-repère</span>
+      <span><i style="background:var(--person)"></i>acteur (pays, personne, organisation, opinion)</span>
+      <span><i style="background:var(--place)"></i>échelle / espace</span>
+      <span><i style="background:var(--gold)"></i>chiffre clé</span>
+    </div>
+  </div>
+
+
+<div class="partband idxband">Lexique alphabétique
+    <span class="sub">Nom ou notion &rarr; son emplacement dans le dossier. Cliquez pour y aller directement ; pour les portraits complets des acteurs, les chiffres clés et les descriptions détaillées, voir plus bas les sections Acteurs / Chiffres / Échelles.</span>
+</div>
+
+<section id="lex-notions">
+<h1 class="biglex" style="color:#1C5FA8;border-color:#1C5FA8">Notions</h1>
+<div class="sub2">50 notions et concepts du cours, classés A à Z.</div>
+<div class="lexcompact"><div class="lexcols">
+<div class="lexletter">A</div>
+<div class="lexitem"><a href="#afrique-abandonnee"><span class="lex-notion">Afrique abandonnée</span></a> <span class="loc">I.B.5</span></div>
+<div class="lexitem"><a href="#afrique-des-annees-1990"><span class="lex-notion">Afrique des années 1990</span></a> <span class="loc">I.B.5</span></div>
+<div class="lexitem"><a href="#amerique-latine"><span class="lex-notion">Amérique latine</span></a> <span class="loc">I.B.6</span></div>
+<div class="lexitem"><a href="#arrivee-de-vladimir-poutine"><span class="lex-notion">Arrivée de Vladimir Poutine</span></a> <span class="loc">I.B.4</span></div>
+<div class="lexletter">B</div>
+<div class="lexitem"><a href="#bilan-des-poles-emergents"><span class="lex-notion">Bilan des pôles émergents</span></a> <span class="loc">I.B.7</span></div>
+<div class="lexletter">C</div>
+<div class="lexitem"><a href="#victoire-du-bloc-de-l-ouest"><span class="lex-notion">Choc des civilisations</span></a> <span class="loc">Intro</span></div>
+<div class="lexitem"><a href="#chute-du-mur-de-berlin"><span class="lex-notion">Chute du mur de Berlin</span></a> <span class="loc">Intro</span></div>
+<div class="lexitem"><a href="#comportements-economiques"><span class="lex-notion">Comportements économiques</span></a> <span class="loc">I.A.2</span></div>
+<div class="lexitem"><a href="#crise-du-systeme-politique"><span class="lex-notion">Crise du système politique</span></a> <span class="loc">I.A.2</span></div>
+<div class="lexitem"><a href="#crise-japonaise"><span class="lex-notion">Crise japonaise</span></a> <span class="loc">I.B.1</span></div>
+<div class="lexletter">D</div>
+<div class="lexitem"><a href="#fin-de-la-bipolarite"><span class="lex-notion">Déclin américain</span></a> <span class="loc">I.A</span></div>
+<div class="lexitem"><a href="#unilateralisme-americain"><span class="lex-notion">Discours de George Bush</span></a> <span class="loc">I.A.1</span></div>
+<div class="lexletter">E</div>
+<div class="lexitem"><a href="#etats-africains"><span class="lex-notion">États africains</span></a> <span class="loc">I.B.5</span></div>
+<div class="lexitem"><a href="#exceptionnalisme-americain"><span class="lex-notion">Exceptionnalisme américain</span></a> <span class="loc">I.A.1</span></div>
+<div class="lexletter">F</div>
+<div class="lexitem"><a href="#failles-chinoises"><span class="lex-notion">Failles chinoises</span></a> <span class="loc">I.B.2</span></div>
+<div class="lexitem"><a href="#victoire-du-bloc-de-l-ouest"><span class="lex-notion">Fin de l'histoire</span></a> <span class="loc">Intro</span></div>
+<div class="lexitem"><a href="#fin-de-la-bipolarite"><span class="lex-notion">Fin de la bipolarité</span></a> <span class="loc">I.A</span></div>
+<div class="lexitem"><a href="#fin-du-xxe-siecle"><span class="lex-notion">Fin du XXe siècle</span></a> <span class="loc">Intro</span></div>
+<div class="lexitem"><a href="#fractures-de-la-societe-americaine"><span class="lex-notion">Fractures de la société américaine</span></a> <span class="loc">I.A.2</span></div>
+<div class="lexletter">G</div>
+<div class="lexitem"><a href="#globalisation"><span class="lex-notion">Globalisation</span></a> <span class="loc">I.C.2</span></div>
+<div class="lexitem"><a href="#guerre-de-coree-don-du-ciel"><span class="lex-notion">Guerre de Corée, « don du ciel »</span></a> <span class="loc">I.B.1</span></div>
+<div class="lexletter">H</div>
+<div class="lexitem"><a href="#heritage-maoiste"><span class="lex-notion">Héritage maoïste</span></a> <span class="loc">I.B.2</span></div>
+<div class="lexitem"><a href="#humiliation-russe"><span class="lex-notion">Humiliation russe</span></a> <span class="loc">I.B.4</span></div>
+<div class="lexitem"><a href="#hyperpuissance"><span class="lex-notion">Hyperpuissance</span></a> <span class="loc">I.A.1</span></div>
+<div class="lexletter">I</div>
+<div class="lexitem"><a href="#exceptionnalisme-americain"><span class="lex-notion">« Il est en notre pouvoir de recommencer le monde »</span></a> <span class="loc">I.A.1</span></div>
+<div class="lexitem"><a href="#inde-non-alignee"><span class="lex-notion">Inde non alignée</span></a> <span class="loc">I.B.3</span></div>
+<div class="lexletter">J</div>
+<div class="lexitem"><a href="#japon-vaincu"><span class="lex-notion">Japon vaincu</span></a> <span class="loc">I.B.1</span></div>
+<div class="lexletter">L</div>
+<div class="lexitem"><a href="#la-norme-sans-la-force"><span class="lex-notion">La norme sans la force</span></a> <span class="loc">I.B.7</span></div>
+<div class="lexitem"><a href="#limites-externes"><span class="lex-notion">Limites externes</span></a> <span class="loc">I.A.2</span></div>
+<div class="lexletter">M</div>
+<div class="lexitem"><a href="#manifeste-du-parti-communiste"><span class="lex-notion">Manifeste du Parti communiste</span></a> <span class="loc">I.C.1</span></div>
+<div class="lexitem"><a href="#miracle-japonais"><span class="lex-notion">Miracle japonais</span></a> <span class="loc">I.B.1</span></div>
+<div class="lexitem"><a href="#monde-multipolaire"><span class="lex-notion">Monde multipolaire</span></a> <span class="loc">I.B</span></div>
+<div class="lexitem"><a href="#mondialisation"><span class="lex-notion">Mondialisation</span></a> <span class="loc">I.C</span></div>
+<div class="lexitem"><a href="#mondialisation-revelee"><span class="lex-notion">Mondialisation révélée</span></a> <span class="loc">Intro</span></div>
+<div class="lexitem"><a href="#multipolarite-indienne"><span class="lex-notion">Multipolarité indienne</span></a> <span class="loc">I.B.3</span></div>
+<div class="lexletter">N</div>
+<div class="lexitem"><a href="#unilateralisme-americain"><span class="lex-notion">« Nation indispensable »</span></a> <span class="loc">I.A.1</span></div>
+<div class="lexitem"><a href="#nouveaux-acteurs-des-relations-internationales"><span class="lex-notion">Nouveaux acteurs des relations internationales</span></a> <span class="loc">Intro</span></div>
+<div class="lexletter">O</div>
+<div class="lexitem"><a href="#origines-de-la-mondialisation"><span class="lex-notion">Origines de la mondialisation</span></a> <span class="loc">I.C.1</span></div>
+<div class="lexletter">P</div>
+<div class="lexitem"><a href="#premiere-mondialisation"><span class="lex-notion">Première mondialisation</span></a> <span class="loc">I.C.1</span></div>
+<div class="lexitem"><a href="#puissance-autoritaire"><span class="lex-notion">Puissance autoritaire</span></a> <span class="loc">I.B.2</span></div>
+<div class="lexitem"><a href="#puissance-sans-egale"><span class="lex-notion">Puissance sans égale</span></a> <span class="loc">I.A.1</span></div>
+<div class="lexletter">R</div>
+<div class="lexitem"><a href="#reformes-de-deng-xiaoping"><span class="lex-notion">Réformes de Deng Xiaoping</span></a> <span class="loc">I.B.2</span></div>
+<div class="lexitem"><a href="#refus-des-traites"><span class="lex-notion">Refus des traités</span></a> <span class="loc">I.A.1</span></div>
+<div class="lexitem"><a href="#retour-du-religieux"><span class="lex-notion">Retour du religieux</span></a> <span class="loc">I.B.3</span></div>
+<div class="lexitem"><a href="#russie-des-annees-1990"><span class="lex-notion">Russie des années 1990</span></a> <span class="loc">I.B.4</span></div>
+<div class="lexletter">T</div>
+<div class="lexitem"><a href="#tournant-indien"><span class="lex-notion">Tournant indien</span></a> <span class="loc">I.B.3</span></div>
+<div class="lexletter">U</div>
+<div class="lexitem"><a href="#une-emergence-sous-estimee"><span class="lex-notion">Une émergence sous-estimée</span></a> <span class="loc">I.B.2</span></div>
+<div class="lexitem"><a href="#unilateralisme-americain"><span class="lex-notion">Unilatéralisme américain</span></a> <span class="loc">I.A.1</span></div>
+<div class="lexletter">V</div>
+<div class="lexitem"><a href="#victoire-du-bloc-de-l-ouest"><span class="lex-notion">Victoire du bloc de l'Ouest</span></a> <span class="loc">Intro</span></div>
+<div class="lexitem"><a href="#village-planetaire"><span class="lex-notion">Village planétaire</span></a> <span class="loc">I.C.1</span></div>
+</div></div>
+</section>
+
+<section id="lex-auteurs">
+<h1 class="biglex" style="color:#1E7A4C;border-color:#1E7A4C">Auteurs</h1>
+<div class="sub2">20 acteurs — dirigeants, penseurs, organisations — classés A à Z.</div>
+<div class="lexcompact"><div class="lexcols">
+<div class="lexletter">B</div>
+<div class="lexitem"><a href="#act-bill-clinton"><span class="lex-auteur">Bill Clinton</span></a> <span class="loc">Dirigeants</span></div>
+<div class="lexitem"><a href="#act-boris-eltsine"><span class="lex-auteur">Boris Eltsine</span></a> <span class="loc">Dirigeants</span></div>
+<div class="lexletter">D</div>
+<div class="lexitem"><a href="#act-deng-xiaoping"><span class="lex-auteur">Deng Xiaoping</span></a> <span class="loc">Dirigeants</span></div>
+<div class="lexletter">E</div>
+<div class="lexitem"><a href="#act-edith-cresson"><span class="lex-auteur">Édith Cresson</span></a> <span class="loc">Dirigeants</span></div>
+<div class="lexletter">F</div>
+<div class="lexitem"><a href="#act-fernand-braudel"><span class="lex-auteur">Fernand Braudel</span></a> <span class="loc">Penseurs</span></div>
+<div class="lexitem"><a href="#act-francis-fukuyama"><span class="lex-auteur">Francis Fukuyama</span></a> <span class="loc">Penseurs</span></div>
+<div class="lexletter">G</div>
+<div class="lexitem"><a href="#act-george-h-w-bush"><span class="lex-auteur">George H. W. Bush</span></a> <span class="loc">Dirigeants</span></div>
+<div class="lexitem"><a href="#act-gerald-segal"><span class="lex-auteur">Gerald Segal</span></a> <span class="loc">Penseurs</span></div>
+<div class="lexitem"><a href="#act-gilles-kepel"><span class="lex-auteur">Gilles Kepel</span></a> <span class="loc">Penseurs</span></div>
+<div class="lexletter">H</div>
+<div class="lexitem"><a href="#act-hubert-vedrine"><span class="lex-auteur">Hubert Védrine</span></a> <span class="loc">Dirigeants</span></div>
+<div class="lexletter">M</div>
+<div class="lexitem"><a href="#act-madeleine-albright"><span class="lex-auteur">Madeleine Albright</span></a> <span class="loc">Dirigeants</span></div>
+<div class="lexitem"><a href="#act-marshall-mcluhan"><span class="lex-auteur">Marshall McLuhan</span></a> <span class="loc">Penseurs</span></div>
+<div class="lexletter">P</div>
+<div class="lexitem"><a href="#act-pascal-boniface"><span class="lex-auteur">Pascal Boniface</span></a> <span class="loc">Penseurs</span></div>
+<div class="lexitem"><a href="#act-paul-kennedy"><span class="lex-auteur">Paul Kennedy</span></a> <span class="loc">Penseurs</span></div>
+<div class="lexletter">S</div>
+<div class="lexitem"><a href="#act-samuel-huntington"><span class="lex-auteur">Samuel Huntington</span></a> <span class="loc">Penseurs</span></div>
+<div class="lexitem"><a href="#act-shigeru-yoshida"><span class="lex-auteur">Shigeru Yoshida</span></a> <span class="loc">Dirigeants</span></div>
+<div class="lexletter">T</div>
+<div class="lexitem"><a href="#act-theodore-levitt"><span class="lex-auteur">Theodore Levitt</span></a> <span class="loc">Penseurs</span></div>
+<div class="lexitem"><a href="#act-thomas-paine"><span class="lex-auteur">Thomas Paine</span></a> <span class="loc">Penseurs</span></div>
+<div class="lexletter">V</div>
+<div class="lexitem"><a href="#act-vladimir-poutine"><span class="lex-auteur">Vladimir Poutine</span></a> <span class="loc">Dirigeants</span></div>
+<div class="lexletter">Z</div>
+<div class="lexitem"><a href="#act-zaki-laidi"><span class="lex-auteur">Zaki Laïdi</span></a> <span class="loc">Penseurs</span></div>
+</div></div>
+</section>
+
+<section id="lex-echelles">
+<h1 class="biglex" style="color:#7A4C9C;border-color:#7A4C9C">Échelles &amp; lieux</h1>
+<div class="sub2">7 espaces et échelles géographiques, classés A à Z.</div>
+<div class="lexcompact"><div class="lexcols">
+<div class="lexletter">B</div>
+<div class="lexitem"><a href="#esp-berlin"><span class="lex-echelle">Berlin</span></a> <span class="loc">Lieux</span></div>
+<div class="lexletter">K</div>
+<div class="lexitem"><a href="#esp-kosovo"><span class="lex-echelle">Kosovo</span></a> <span class="loc">Lieux</span></div>
+<div class="lexletter">R</div>
+<div class="lexitem"><a href="#esp-rimland"><span class="lex-echelle">Rimland</span></a> <span class="loc">Lieux</span></div>
+<div class="lexitem"><a href="#esp-rwanda"><span class="lex-echelle">Rwanda</span></a> <span class="loc">Lieux</span></div>
+<div class="lexletter">S</div>
+<div class="lexitem"><a href="#esp-shenzhen"><span class="lex-echelle">Shenzhen</span></a> <span class="loc">Lieux</span></div>
+<div class="lexletter">T</div>
+<div class="lexitem"><a href="#esp-tchetchenie"><span class="lex-echelle">Tchétchénie</span></a> <span class="loc">Lieux</span></div>
+<div class="lexitem"><a href="#esp-tiananmen"><span class="lex-echelle">Tiananmen</span></a> <span class="loc">Lieux</span></div>
+</div></div>
+</section>
+
+
+  <section id="intro" style="--accent:#6B6456;--accent-soft:#EFEDE7">
+  <div class="hdr">Années 1990 · Introduction</div>
+  <div class="rule"></div>
+  <h1>Les nouveaux paradigmes de la géopolitique contemporaine</h1>
+  <div class="sub2">1989 vu par ceux qui l'ont vécu&nbsp;: ce que la fin de la guerre froide change dans la manière de penser le monde.</div>
+
+  <div class="entry" id="chute-du-mur-de-berlin">
+    <span class="term">Chute du mur de Berlin</span> (<span class="date">9 novembre 1989</span>)
+      <ul class="pts">
+        <li><span class="date">1989</span>&nbsp;: la Hongrie ouvre sa frontière avec l'Autriche&nbsp;; des Allemands de l'Est partent «&nbsp;en vacances&nbsp;» en Hongrie, puis passent en Autriche et en RFA</li>
+        <li><span class="date">9 novembre 1989</span>&nbsp;: le mur de Berlin tombe, sans qu'un coup de feu soit tiré</li>
+        <li><span class="date">3 octobre 1990</span>&nbsp;: réunification des deux Allemagnes, préparée par le traité «&nbsp;2 + 4&nbsp;» (<span class="date">12 septembre 1990</span>), qui tient lieu de traité de paix</li>
+        <li><span class="date">décembre 1991</span>&nbsp;: fin de l'URSS&nbsp;; la Russie et les autres républiques deviennent indépendantes, la plupart se regroupent dans la CEI</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="fin-du-xxe-siecle">
+    <span class="term">Fin du XX<sup>e</sup> siècle</span> vue d'Occident
+      <ul class="pts">
+        <li>pour les Occidentaux, <span class="date">1989</span> clôt le XX<sup>e</sup> siècle&nbsp;: dès le lendemain du <span class="date">9 novembre</span>, la presse titre «&nbsp;C'est la fin du XX<sup>e</sup> siècle&nbsp;»</li>
+        <li>une victoire sans bataille, «&nbsp;par KO&nbsp;»&nbsp;: le communisme s'effondre de l'intérieur, dans le chaos</li>
+        <li>depuis le XX<sup>e</sup> congrès du PCUS (<span class="date">1956</span>), les tentatives de libéraliser le communisme ont toutes échoué</li>
+        <li>l'opinion publique chinoise est touchée elle aussi&nbsp;: c'est le <span class="term">Printemps de Pékin</span> (<span class="date">1989</span>), écrasé place <span class="place">Tiananmen</span></li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="victoire-du-bloc-de-l-ouest">
+    <span class="term">Victoire du bloc de l'Ouest</span>
+      <ul class="pts">
+        <li>victoire incontestable des États-Unis, puissants comme jamais aucune puissance ne l'a été</li>
+        <li>beaucoup y voient le début d'un «&nbsp;âge d'or&nbsp;» durable, voire d'une paix définitive</li>
+        <li>question du chapitre&nbsp;: fin du XX<sup>e</sup> siècle ou début du XXI<sup>e</sup>&nbsp;?</li>
+      </ul>
+      <div class="sub">
+        <span class="term">Fin de l'histoire</span> (<span class="person">Francis Fukuyama</span>, <span class="date">1989&#8209;1992</span>)
+        <ul class="pts">
+          <li>la démocratie libérale et l'économie de marché ont gagné&nbsp;: il n'existe plus d'idéologie capable de les concurrencer (complément, non détaillé dans le cours)</li>
+        </ul>
+      </div>
+      <div class="sub">
+        <span class="term">Choc des civilisations</span> (<span class="person">Samuel Huntington</span>, <span class="date">1993&#8209;1996</span>)
+        <ul class="pts">
+          <li>les conflits ne seront plus idéologiques mais culturels, entre grandes aires de civilisation (complément, non détaillé dans le cours)</li>
+        </ul>
+      </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="nouveaux-acteurs-des-relations-internationales">
+    <span class="term">Nouveaux acteurs des relations internationales</span>
+      <ul class="pts">
+        <li>le <span class="date">9 novembre 1989</span>, c'est une population qui se prend en main&nbsp;: la géopolitique ne peut plus se limiter aux seuls États</li>
+        <li>opinions publiques, firmes (avec la mondialisation)&nbsp;: les relations internationales ne sont plus uniquement interétatiques et dépassent la diplomatie</li>
+        <li>idée plus ancienne, mais qui s'accentue&nbsp;; certains vont jusqu'à annoncer la chute de l'État, comme l'avaient prédit <span class="person">Marx</span> et <span class="person">Engels</span></li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="mondialisation-revelee">
+    <span class="term">Mondialisation révélée</span>
+      <ul class="pts">
+        <li><span class="date">1989</span> révèle aussi la <span class="term">mondialisation</span> économique, jusque-là masquée par la bipolarité (et la tripolarité économique États-Unis, Europe, Japon)</li>
+        <li>mondialisation = interdépendance mondiale</li>
+        <li>objectif du chapitre&nbsp;: retrouver les outils d'analyse des contemporains de <span class="date">1989</span>, en jouant sur l'imbrication des échelles</li>
+        <li>les années <span class="date">1990</span>&nbsp;: une décennie de questionnements, matrice des phénomènes de société et de civilisation actuels</li>
+      </ul>
+  </div>
+
+  </section>
+
+<div class="partband" style="background:#1E7A4C">I. Le bouleversement de la scène mondiale</div>
+
+  <section id="I-A" style="--accent:#1E7A4C;--accent-soft:#D9EFE3">
+  <div class="hdr">I. Le bouleversement de la scène mondiale · A</div>
+  <div class="rule"></div>
+  <h1>A. Un monde unipolaire&nbsp;? La suprématie américaine</h1>
+  <div class="sub2">La disparition de l'URSS laisse les États-Unis seuls au sommet.</div>
+
+  <div class="entry" id="fin-de-la-bipolarite">
+    <span class="term">Fin de la bipolarité</span>
+      <ul class="pts">
+        <li>la chute du mur fait disparaître la logique bipolaire Est-Ouest</li>
+        <li>un multilatéralisme fondé sur l'ONU va-t-il la remplacer&nbsp;?</li>
+        <li>il serait faux de dire que les États-Unis sont tout-puissants</li>
+      </ul>
+      <div class="sub">
+        <span class="term">Déclin américain</span> (<span class="person">Paul Kennedy</span>)
+        <ul class="pts">
+          <li>dans <i>Naissance et déclin des grandes puissances</i> (<span class="date">1987</span>), <span class="person">Paul Kennedy</span> annonce le déclin des États-Unis</li>
+          <li>dans les années <span class="date">1990</span>, l'analyse semble fausse&nbsp;; elle paraît plus juste aujourd'hui</li>
+          <li>car les États-Unis restent alors la seule puissance globale</li>
+        </ul>
+      </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="wash"><h2>1. L'hyperpuissance américaine</h2></div>
+
+  <div class="entry" id="puissance-sans-egale">
+    <span class="term">Puissance sans égale</span>
+      <ul class="pts">
+        <li>depuis leur création, les États-Unis n'ont presque jamais eu à pratiquer une diplomatie entre puissances égales</li>
+        <li>étapes&nbsp;: se protéger de l'Europe, puis s'étendre aux dépens des Amérindiens et du <span class="place">Mexique</span></li>
+        <li>à la fin des années <span class="date">1940</span>, ils détiennent l'essentiel du stock d'or mondial (environ <span class="chiffre">80 %</span> selon le cours&nbsp;; on lit souvent les deux tiers)&nbsp;: une superpuissance</li>
+        <li>seule limite&nbsp;: l'enlisement lointain du <span class="place">Vietnam</span> (années <span class="date">1960&#8209;1970</span>)</li>
+        <li>l'Empire mongol, la Chine impériale, Rome n'étaient que des puissances régionales&nbsp;: les États-Unis sont la première puissance mondiale de l'histoire</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="hyperpuissance">
+    <span class="term">Hyperpuissance</span> (<span class="person">Hubert Védrine</span>)
+      <ul class="pts">
+        <li>terme du ministre français des Affaires étrangères pour désigner les États-Unis des années <span class="date">1990</span></li>
+        <li>il faut distinguer la <span class="term">supériorité</span> (être le plus fort) et la <span class="term">suprématie</span> (dominer les autres)</li>
+        <li>la puissance américaine est aussi culturelle</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="exceptionnalisme-americain">
+    <span class="term">Exceptionnalisme américain</span>
+      <ul class="pts">
+        <li>dès leurs origines, les Américains se pensent uniques&nbsp;; dans les faits, aucune puissance ne peut alors se comparer à eux</li>
+        <li>une croyance qui va au-delà du constat du rapport de force&nbsp;: elle remonte aux Pères pèlerins du <i>Mayflower</i> (<span class="date">1620</span>), plus d'un siècle avant l'indépendance (<span class="date">1776</span>)</li>
+        <li>ils se pensent exceptionnels et, d'une certaine façon, moralement supérieurs&nbsp;: un cas unique, à part peut-être la France</li>
+        <li>les colons venus en Amérique veulent rompre avec le mal de l'Europe&nbsp;: les Espagnols apportaient la «&nbsp;vraie religion&nbsp;», les Britanniques fondent un monde nouveau</li>
+        <li>le projet du Nouveau Monde&nbsp;: refaçonner une terre (le cours parle de «&nbsp;terraformation&nbsp;») pour atteindre la perfection, ni plus ni moins</li>
+        <li>une mythologie collective quasi religieuse&nbsp;: <span class="person">Thomas Jefferson</span> parle d'«&nbsp;empire de la liberté&nbsp;»</li>
+      </ul>
+      <div class="sub">
+        <span class="term">«&nbsp;Il est en notre pouvoir de recommencer le monde&nbsp;»</span> (<span class="person">Thomas Paine</span>, <span class="date">1776</span>)
+        <ul class="pts">
+          <li>pierre angulaire des relations extérieures américaines, que l'on retrouve dans la <span class="term">Destinée manifeste</span> (formule de <span class="person">John O'Sullivan</span>, <span class="date">1845</span>)</li>
+        </ul>
+      </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="unilateralisme-americain">
+    <span class="term">Unilatéralisme américain</span>
+      <ul class="pts">
+        <li>les États-Unis agissent seuls, au nom de leur mission&nbsp;: «&nbsp;Dieu nous a confié une mission&nbsp;»</li>
+        <li>unilatéralisme national (États-Unis) face à l'unilatéralisme international du communisme&nbsp;: chacun veut faire progresser moralement le monde</li>
+        <li>le reste du monde comprend mal cette volonté&nbsp;; or l'unilatéralisme américain est territorialisé (il part du territoire des États-Unis et de son modèle)</li>
+        <li><span class="person">Woodrow Wilson</span>&nbsp;: toujours agir au nom de la morale, contre le cynisme européen de la <span class="term">Realpolitik</span> et contre la force brutale</li>
+        <li><span class="person">Arthur Vandenberg</span> (résolution de <span class="date">1948</span>)&nbsp;: c'est au nom de la morale que les États-Unis sortent de l'<span class="term">isolationnisme</span></li>
+        <li>deux objectifs&nbsp;: politique (lutter au nom de la liberté) et géopolitique (empêcher qu'une puissance domine le <span class="term">Rimland</span>, les bords de l'Eurasie)</li>
+        <li><span class="person">Washington</span> se voit naturellement, par nature même, comme le chef d'orchestre unique et incontesté du monde&nbsp;: un leadership au nom du bien commun</li>
+      </ul>
+      <div class="sub">
+        <span class="term">Discours de George Bush</span> (<span class="date">28 janvier 1992</span>)
+        <ul class="pts">
+          <li>«&nbsp;Grâce à Dieu, l'Amérique a gagné la guerre froide. Un monde jadis divisé en deux camps armés reconnaît aujourd'hui la supériorité d'une seule puissance, celle des États-Unis. Cette constatation n'inspire plus aucune peur, car le monde a confiance en notre nation, et il a raison.&nbsp;»</li>
+        </ul>
+      </div>
+      <div class="sub">
+        <span class="term">«&nbsp;Nation indispensable&nbsp;»</span> (<span class="person">Madeleine Albright</span>, <span class="date">1998</span>)
+        <ul class="pts">
+          <li>secrétaire d'État de <span class="person">Bill Clinton</span>, elle pousse l'OTAN à intervenir en ex-<span class="place">Yougoslavie</span> (<span class="place">Kosovo</span>, <span class="date">1999</span>, sans mandat de l'ONU)</li>
+          <li>«&nbsp;Notre destinée manifeste est d'être la seule nation indispensable au monde&nbsp;»</li>
+        </ul>
+      </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="refus-des-traites">
+    <span class="term">Refus des traités</span>
+      <ul class="pts">
+        <li>il faut craindre l'unilatéralisme américain&nbsp;: il ne tient aucun compte des intérêts des autres</li>
+        <li>les États-Unis refusent les traités venus de l'extérieur, car ils pensent avoir raison seuls</li>
+        <li>traité d'interdiction complète des essais nucléaires (<span class="date">1996</span>, rejeté par le Sénat en <span class="date">1999</span>), mines antipersonnelles (Ottawa, <span class="date">1997</span>), Cour pénale internationale (Rome, <span class="date">1998</span>)</li>
+        <li>refus de voir l'ONU comme pivot international&nbsp;: ils s'opposent à tout ce qui va vers la supranationalité</li>
+        <li>leur statut de puissance les pousse à refuser de traiter les autres d'égal à égal&nbsp;: un levier de leur puissance</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="wash"><h2>2. Les limites de la puissance américaine</h2></div>
+
+  <div class="entry" id="fractures-de-la-societe-americaine">
+    <span class="term">Fractures de la société américaine</span>
+      <ul class="pts">
+        <li>les États-Unis sont les premiers en tout, mais la base même de leur puissance a des limites internes et externes</li>
+        <li>pauvreté&nbsp;: en <span class="date">2008</span>, plus de <span class="chiffre">33 millions</span> d'Américains vivent sous le seuil de pauvreté (chiffre du cours&nbsp;; le chiffre officiel est d'environ 40 millions, <span class="chiffre">13 %</span>)</li>
+        <li>sécurité intérieure&nbsp;: en <span class="date">2008</span>, <span class="chiffre">1 adulte sur 100</span> est en prison, dont près de la moitié sont des Noirs&nbsp;; en <span class="date">2000</span>, plus de jeunes Noirs en prison qu'à l'université</li>
+        <li>un étudiant coûte environ <span class="chiffre">20 000 $</span> par an, un prisonnier beaucoup plus (le cours dit <span class="chiffre">100 000 $</span>)</li>
+        <li>en <span class="date">2000</span>, des millions d'Américains vivent dans des <span class="term">gated communities</span> (quartiers fermés)&nbsp;; la sécurité privée a deux fois plus de moyens que la publique&nbsp;: une loi privée qui s'impose</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="comportements-economiques">
+    <span class="term">Comportements économiques</span>
+      <ul class="pts">
+        <li>les catégories aisées veulent vivre à l'écart (logique ségrégationniste)&nbsp;: les inégalités ne cessent d'augmenter</li>
+        <li>la dette ne cesse d'augmenter&nbsp;; depuis que <span class="person">Nixon</span> a suspendu la convertibilité du dollar en or (<span class="date">15 août 1971</span>), ce sont les autres pays qui en subissent les effets</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="crise-du-systeme-politique">
+    <span class="term">Crise du système politique</span>
+      <ul class="pts">
+        <li>abstention massive&nbsp;: à peine la moitié des électeurs vote à la présidentielle de <span class="date">2000</span> (environ <span class="chiffre">51 %</span>&nbsp;; le cours note <span class="chiffre">30 %</span>, ordre de grandeur des élections de mi-mandat)</li>
+        <li>forte présence des lobbys, qui défendent des intérêts particuliers</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="limites-externes">
+    <span class="term">Limites externes</span>
+      <ul class="pts">
+        <li>les États-Unis ne veulent aucun autre pôle de puissance&nbsp;: ils craignent le Japon, la Chine et, moins, l'Europe</li>
+        <li>après la chute du mur, le monde est-il unipolaire ou multipolaire&nbsp;? <span class="person">Pascal Boniface</span>&nbsp;: une «&nbsp;situation hybride uni-multipolaire&nbsp;»</li>
+        <li>principal danger selon <span class="person">Paul Kennedy</span>&nbsp;: l'<span class="term">extension impériale excessive</span> (<i>imperial overstretch</i>)</li>
+        <li>paradoxe&nbsp;: si les États-Unis accentuent leur unilatéralisme, ils radicalisent leurs rivaux et poussent leurs alliés à chercher d'autres partenaires</li>
+        <li>cercle vicieux&nbsp;: l'hyperpuissance mène à l'unilatéralisme, qui fragilise l'hyperpuissance</li>
+      </ul>
+  </div>
+
+  </section>
+
+  <section id="I-B" style="--accent:#1E7A4C;--accent-soft:#D9EFE3">
+  <div class="hdr">I. Le bouleversement de la scène mondiale · B</div>
+  <div class="rule"></div>
+  <h1>B. Les pôles émergents</h1>
+  <div class="sub2">Japon, Chine, Inde, Russie, Afrique, Amérique latine, Europe&nbsp;: quels rivaux&nbsp;?</div>
+
+  <div class="entry" id="monde-multipolaire">
+    <span class="term">Monde multipolaire</span> (<span class="person">Nixon</span>, <span class="person">Kissinger</span>)
+      <ul class="pts">
+        <li>dès la diplomatie du ping-pong (<span class="date">1971</span>), <span class="person">Nixon</span> et <span class="person">Kissinger</span> voient cinq pôles de puissance</li>
+        <li>États-Unis, URSS (puis Russie), Europe, Japon, Chine</li>
+        <li>et peut-être, grande nouveauté, l'Inde</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="wash"><h2>1. Le Japon ou les limites de la puissance</h2></div>
+
+  <div class="entry" id="japon-vaincu">
+    <span class="term">Japon vaincu</span> (<span class="date">1945</span>)
+      <ul class="pts">
+        <li>le Japon, qui voulait dominer l'Asie, est battu et humilié&nbsp;: bombardements massifs, deux bombes atomiques (<span class="place">Hiroshima</span>, <span class="place">Nagasaki</span>)</li>
+        <li>pour la première fois de son histoire millénaire, il subit une occupation</li>
+        <li>lui-même s'était fermé au monde jusqu'à l'ère Meiji (<span class="person">Mutsuhito</span>, <span class="date">1868</span>)</li>
+        <li>la Constitution de <span class="date">1947</span> (article 9) lui interdit une armée offensive</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="guerre-de-coree-don-du-ciel">
+    <span class="term">Guerre de Corée, «&nbsp;don du ciel&nbsp;»</span> (<span class="person">Yoshida</span>)
+      <ul class="pts">
+        <li>le Premier ministre <span class="person">Shigeru Yoshida</span> qualifie la guerre de Corée (<span class="date">1950&#8209;1953</span>) de «&nbsp;don du ciel&nbsp;»</li>
+        <li>elle permet le décollage économique du Japon, qui passe dans le camp occidental</li>
+        <li>point d'appui des États-Unis face à la Chine, à la Corée du Nord et à l'URSS&nbsp;: un «&nbsp;porte-avions insubmersible&nbsp;», un bastion</li>
+        <li>les États-Unis veulent faire du Japon la vitrine du capitalisme triomphant&nbsp;: accès aux technologies américaines, présence de dizaines de milliers de soldats américains au fort pouvoir d'achat</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="miracle-japonais">
+    <span class="term">Miracle japonais</span>
+      <ul class="pts">
+        <li>une «&nbsp;croissance à la japonaise&nbsp;» très forte&nbsp;: en <span class="date">1945</span>, l'un des pays les plus pauvres&nbsp;; en <span class="date">1975</span>, membre fondateur du G6, futur G7</li>
+        <li>premiers à formuler le concept de <span class="term">société de l'information</span></li>
+        <li>ils renoncent à la puissance militaire au profit de la conquête des marchés</li>
+        <li>le <span class="term">MITI</span> (ministère du Commerce international et de l'Industrie)&nbsp;: les grands groupes industriels collaborent sous son contrôle, mélange de dirigisme d'État et de libéralisme économique</li>
+        <li>but&nbsp;: être les plus compétitifs du monde&nbsp;; ça marche&nbsp;: PNB égal à <span class="chiffre">1/3</span> de celui du Royaume-Uni en <span class="date">1951</span>, égal à ceux de la France, de la RFA et du Royaume-Uni réunis à la fin des années <span class="date">1980</span>, soit <span class="chiffre">16 %</span> du PNB mondial</li>
+        <li>en <span class="date">1990</span>, <span class="chiffre">8</span> des <span class="chiffre">10</span> plus grandes banques de dépôt du monde sont japonaises</li>
+        <li>la réussite japonaise est ressentie comme une menace par les Occidentaux, États-Unis compris&nbsp;: <span class="person">Édith Cresson</span>, Première ministre française (<span class="date">1991</span>), compare les Japonais à des «&nbsp;fourmis&nbsp;»</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="crise-japonaise">
+    <span class="term">Crise japonaise</span> (années <span class="date">1990</span>)
+      <ul class="pts">
+        <li>le Japon entre en crise&nbsp;: économique, politique, sociale et géopolitique</li>
+        <li>très vite, <span class="place">Pékin</span> remplace <span class="place">Tokyo</span> comme centre de l'Asie, et le Japon craint d'être remplacé par la Chine</li>
+        <li>en <span class="date">2000</span>, il reste pourtant le premier créancier de la planète, la première puissance économique d'Asie, un modèle de modernité et une grande influence culturelle</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="wash"><h2>2. La Chine, émergence fulgurante</h2></div>
+
+  <div class="entry" id="heritage-maoiste">
+    <span class="term">Héritage maoïste</span>
+      <ul class="pts">
+        <li><span class="term">Grand Bond en avant</span> (<span class="date">1958&#8209;1962</span>)&nbsp;: environ <span class="chiffre">30 millions</span> de morts, un «&nbsp;grand bond en arrière&nbsp;»</li>
+        <li><span class="term">Révolution culturelle</span> (<span class="date">1966&#8209;1976</span>), lancée par <span class="person">Mao</span>, jusqu'à sa mort (<span class="date">1976</span>)</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="reformes-de-deng-xiaoping">
+    <span class="term">Réformes de Deng Xiaoping</span> (<span class="date">1978</span>)
+      <ul class="pts">
+        <li><span class="person">Deng Xiaoping</span> modernise le pays en faisant passer les résultats économiques avant les slogans idéologiques</li>
+        <li>«&nbsp;Peu importe qu'un chat soit noir ou gris, pourvu qu'il attrape les souris&nbsp;»</li>
+        <li>programme des <span class="term">Quatre Modernisations</span>&nbsp;: industrie, agriculture, sciences et techniques, défense nationale</li>
+        <li>priorités&nbsp;: nourrir la population&nbsp;; créer des <span class="term">zones économiques spéciales</span> (ZES) comme <span class="place">Shenzhen</span> (<span class="date">1980</span>), près de <span class="place">Hong Kong</span> (britannique jusqu'en <span class="date">1997</span>)</li>
+        <li>fin de l'autarcie maoïste&nbsp;; relations diplomatiques d'égal à égal avec les États-Unis (<span class="date">1979</span>) et normalisation avec l'URSS, après la rupture sino-soviétique</li>
+        <li>contrôle très strict des naissances (politique de l'enfant unique, <span class="date">1979</span>), jusqu'aux stérilisations forcées</li>
+        <li>pour investir en Chine, une entreprise étrangère doit toujours s'associer à une entreprise chinoise</li>
+        <li>libéralisation économique mais pas démocratique&nbsp;: «&nbsp;privilégier le consommateur au détriment du citoyen&nbsp;»</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="puissance-autoritaire">
+    <span class="term">Puissance autoritaire</span>
+      <ul class="pts">
+        <li><span class="person">Deng Xiaoping</span> ne veut pas répéter les erreurs de l'URSS et de l'Europe de l'Est</li>
+        <li>répression&nbsp;: <span class="place">Tiananmen</span> (<span class="date">juin 1989</span>), <span class="place">Tibet</span>, Ouïghours (<span class="place">Xinjiang</span>, camps de travail)&nbsp;; aucun pays occidental ne refuse pour autant de signer des accords</li>
+        <li>puissance nucléaire depuis <span class="date">1964</span></li>
+        <li>la Chine doit redevenir le pivot du monde, l'«&nbsp;Empire du Milieu&nbsp;»</li>
+        <li>retour à l'équilibre confucéen, qui masque l'athéisme communiste</li>
+        <li>un <span class="term">capitalisme bureaucratique et familial</span></li>
+        <li>aujourd'hui, seul pays à égaler les États-Unis et à pouvoir proposer à <span class="place">Washington</span> une autre vision du monde, en s'intégrant de plus en plus fortement à la mondialisation</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="failles-chinoises">
+    <span class="term">Failles chinoises</span>
+      <ul class="pts">
+        <li>disparités régionales de développement&nbsp;: un littoral riche (ZES) et un intérieur pauvre, d'où l'exode rural</li>
+        <li>disparités sociales&nbsp;; risque de sécession de l'Est par rapport à l'Ouest</li>
+        <li><span class="place">Pékin</span> favorise la consommation pour éviter les émeutes&nbsp;: il accepte les contestations socio-économiques, mais pas politiques</li>
+        <li>une économie de marché est-elle compatible avec un ordre intérieur autoritaire&nbsp;? L'émergence passe-t-elle forcément par la libéralisation politique&nbsp;?</li>
+        <li>le Parti communiste s'intègre à la mondialisation économique pour garder le pouvoir par le plaisir de la consommation</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="une-emergence-sous-estimee">
+    <span class="term">Une émergence sous-estimée</span>
+      <ul class="pts">
+        <li><span class="person">Gerald Segal</span> (<i>Does China Matter?</i>, <span class="date">1999</span>) pense que la Chine ne se développera pas vraiment&nbsp;: c'est faux</li>
+        <li>dans les années <span class="date">1990</span>, la Chine est encore loin au classement (le cours note le <span class="chiffre">107<sup>e</span></sup> rang pour l'IDH, plus bas encore pour le PNB par habitant)</li>
+        <li>aujourd'hui, elle est 1<sup>re</sup> ou 2<sup>e</sup> pour le PIB (selon le mode de calcul)&nbsp;; son IDH a beaucoup progressé (vers le <span class="chiffre">75<sup>e</span></sup> rang&nbsp;; le cours note le 30<sup>e</sup>)</li>
+        <li>en <span class="date">2000</span>, on pense qu'au mieux la Chine sera une menace régionale en Asie&nbsp;: très peu imaginent qu'elle devienne un véritable adversaire</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="wash"><h2>3. L'Inde, «&nbsp;la plus grande démocratie&nbsp;» et un pilier du multilatéralisme</h2></div>
+
+  <div class="entry" id="inde-non-alignee">
+    <span class="term">Inde non alignée</span>
+      <ul class="pts">
+        <li>le clivage Est-Ouest offre à l'Inde le rôle de leader des <span class="term">non-alignés</span> et un poids géopolitique majeur</li>
+        <li>mais aussi des liens étroits avec l'URSS, notamment pour son armée</li>
+        <li>depuis <span class="date">1947</span>, la plus grande démocratie du monde, avec de nombreux handicaps&nbsp;: administration et corruption, système des castes, misère et extrême misère</li>
+        <li>certes, la <span class="term">Révolution verte</span> (années <span class="date">1960&#8209;1970</span>) permet de rattraper le retard agricole</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="tournant-indien">
+    <span class="term">Tournant indien</span> (années <span class="date">1990</span>)
+      <ul class="pts">
+        <li>l'URSS disparaît&nbsp;: que faire&nbsp;? L'Inde se rapproche des États-Unis, devenus son premier partenaire commercial</li>
+        <li>libéralisation de l'économie (<span class="date">1991</span>) et effort d'éducation</li>
+        <li>émigration vers les États-Unis&nbsp;: la <span class="term">fuite des cerveaux</span> (<i>brain drain</i>) devient un retour sur investissement (<i>brain gain</i>) quand les diplômés reviennent</li>
+        <li>refus d'adhérer au <span class="term">TNP</span> (traité de non-prolifération)&nbsp;; essais nucléaires en <span class="date">1974</span> et <span class="date">1998</span></li>
+        <li>la Chine inquiète vraiment les Indiens, surtout à propos du <span class="place">Tibet</span>, alors que l'Inde se pense légitime pour dominer l'Asie</li>
+        <li>l'Inde est un marché potentiel, mais les Occidentaux préfèrent-ils un régime communiste&nbsp;? La Chine fait plus fantasmer, l'Inde est moins regardée</li>
+        <li>l'Inde a plus de potentiel mais elle est plus pauvre que la Chine&nbsp;; exemple&nbsp;: en Chine, il n'y a plus de morts dans la rue</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="retour-du-religieux">
+    <span class="term">Retour du religieux</span> (<span class="person">Gilles Kepel</span>)
+      <ul class="pts">
+        <li><span class="person">Kepel</span> fait le parallèle entre l'Inde et Israël&nbsp;: la religion, refoulée par les fondateurs, revient car elle n'a jamais disparu de la société&nbsp;; exemple aussi de l'Iran</li>
+        <li>des dirigeants autoritaires (dérives) font revenir la religion&nbsp;: en Inde, le but devient un pays purement hindou (nationalisme hindou)</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="multipolarite-indienne">
+    <span class="term">Multipolarité indienne</span>
+      <ul class="pts">
+        <li>l'Inde veut un monde multipolaire, mais pas égalitaire&nbsp;: l'égalité doit se faire entre les deux ensembles, les riches et les pauvres</li>
+        <li>elle réclame un siège permanent au Conseil de sécurité de l'ONU</li>
+        <li>elle s'oppose au <span class="term">droit d'ingérence</span></li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="wash"><h2>4. La Russie, un phénix géopolitique</h2></div>
+
+  <div class="entry" id="russie-des-annees-1990">
+    <span class="term">Russie des années 1990</span>
+      <ul class="pts">
+        <li>héritière d'une grande puissance qui faisait trembler le monde, la Russie fait désormais peur par sa faiblesse</li>
+        <li>fin du pacte de Varsovie (<span class="date">1991</span>)&nbsp;: la fin du communisme n'apporte ni stabilité ni démocratie</li>
+        <li>privatisations au profit des <span class="term">oligarques</span>&nbsp;: un système mafieux se met en place</li>
+        <li>l'économie russe s'effondre de moitié&nbsp;: PIB égal à la moitié de celui des Pays-Bas</li>
+        <li>les conditions de vie se dégradent&nbsp;: plus de la moitié de la population vit sous le seuil de pauvreté (chiffre du cours)</li>
+        <li>médias contrôlés, justice dépendante</li>
+        <li>l'armée s'engage dans la guerre de <span class="place">Tchétchénie</span>&nbsp;: <span class="date">1994&#8209;1996</span>, un échec&nbsp;; puis <span class="date">1999&#8209;2009</span></li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="arrivee-de-vladimir-poutine">
+    <span class="term">Arrivée de Vladimir Poutine</span> (<span class="date">31 décembre 1999</span>)
+      <ul class="pts">
+        <li><span class="person">Boris Eltsine</span> démissionne&nbsp;; il est remplacé par <span class="person">Vladimir Poutine</span>, qui avait promis de «&nbsp;buter&nbsp;» les terroristes tchétchènes «&nbsp;jusque dans les chiottes&nbsp;» (<span class="date">septembre 1999</span>)</li>
+        <li>seul pouvoir qui reste à la Russie&nbsp;: la puissance nucléaire</li>
+        <li>revenir à un État fort, voulu par le peuple qui associe l'idée d'État fort à la stabilité</li>
+        <li>démographie&nbsp;: la population baisse dès les années <span class="date">1990</span>&nbsp;; les démographes annonçaient une chute de 20 à 30 millions d'habitants, qui se réalise en partie avec la guerre en Ukraine&nbsp;; aujourd'hui environ <span class="chiffre">143 millions</span></li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="humiliation-russe">
+    <span class="term">Humiliation russe</span>
+      <ul class="pts">
+        <li>la Russie est tenue à l'écart et jugée faible&nbsp;: un sentiment d'être méprisée</li>
+        <li>souvenir du fou rire de <span class="person">Bill Clinton</span> face à un <span class="person">Boris Eltsine</span> ivre (<span class="date">1995</span>)</li>
+        <li>les Russes se sentent humiliés&nbsp;; la Chine se montre condescendante envers la Russie</li>
+        <li>la Russie court derrière un statut international qu'elle n'a plus&nbsp;: elle veut se faire respecter</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="wash"><h2>5. L'Afrique, quel avenir&nbsp;?</h2></div>
+
+  <div class="entry" id="afrique-des-annees-1990">
+    <span class="term">Afrique des années 1990</span>
+      <ul class="pts">
+        <li>un contre-exemple de pôle émergent, alors qu'elle a tout pour être l'un des continents les plus puissants (ressources, démographie)</li>
+        <li>la zone stratégique la plus déstabilisée&nbsp;: conflits interethniques, guerres civiles, conflits régionaux, <span class="term">génocide des Tutsi</span> au <span class="place">Rwanda</span> (<span class="date">1994</span>)</li>
+        <li>des pays semblent sombrer&nbsp;; les années <span class="date">1990</span> donnent raison à <span class="person">René Dumont</span> (<i>L'Afrique noire est mal partie</i>, <span class="date">1962</span>)</li>
+        <li>en Europe, fin des financements et de la compassion&nbsp;; de plus en plus de voix parlent d'un tonneau des Danaïdes&nbsp;: la «&nbsp;fatigue de l'Afrique&nbsp;»</li>
+        <li>des États prédateurs, un gaspillage de masse</li>
+        <li><span class="person">Stephen Smith</span>, journaliste au <i>Monde</i> spécialiste de l'Afrique, publie <i>Négrologie</i> (<span class="date">2003</span>)&nbsp;; le cours y lit une dénonciation du néocolonialisme, mais le livre est surtout connu pour accuser les élites africaines</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="afrique-abandonnee">
+    <span class="term">Afrique abandonnée</span>
+      <ul class="pts">
+        <li>fin de la guerre froide&nbsp;: l'Afrique (food power, non-alignement) avait un réel intérêt pour les deux Grands&nbsp;; elle le perd et sa situation s'aggrave</li>
+        <li>un continent de plus en plus abandonné à son sort</li>
+        <li>le <span class="term">FMI</span> prête, mais avec une quote-part faible et des taux élevés et variables&nbsp;; endettement auprès du FMI et des banques privées, appauvrissement</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="etats-africains">
+    <span class="term">États africains</span>
+      <ul class="pts">
+        <li>seulement <span class="chiffre">9</span> pays au pluralisme politique réel&nbsp;: Afrique du Sud, Botswana, Malawi, Sénégal, Mali, Nigeria, Namibie, Tanzanie, Côte d'Ivoire</li>
+        <li>ailleurs, des constitutions non appliquées</li>
+        <li>l'Afrique noire n'a jamais pu mettre en place l'<span class="term">État-nation</span>, sinon parfois par la force</li>
+        <li>à la différence de l'Afrique du Nord&nbsp;: royaume du Maroc&nbsp;; Algérie, État-nation construit autour du FLN et de la libération&nbsp;; Tunisie, État-nation qui remonte à Carthage&nbsp;; Égypte autour de <span class="person">Nasser</span>&nbsp;; la Libye est un cas à part</li>
+        <li>en Afrique noire, l'appareil d'État est contrôlé par des factions (souvent ethniques)&nbsp;: une classe dirigeante omnipotente et prédatrice, qui tient son pouvoir d'une figure autoritaire</li>
+        <li>conséquences&nbsp;: analphabétisme, sous-nutrition</li>
+        <li>en <span class="date">2000</span>, le PIB de toute l'Afrique subsaharienne équivaut à celui de la Belgique&nbsp;; <span class="chiffre">10 %</span> de la population mondiale pour <span class="chiffre">1 %</span> du PIB mondial</li>
+        <li>spécialisée sur quelques marchés, elle reste dépendante de l'extérieur, notamment de l'Europe&nbsp;: hors de l'échiquier de la puissance</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="wash"><h2>6. L'Amérique latine, Sisyphe d'un nouveau continent</h2></div>
+
+  <div class="entry" id="amerique-latine">
+    <span class="term">Amérique latine</span>
+      <ul class="pts">
+        <li>la formule prêtée à <span class="person">Clemenceau</span> («&nbsp;Le Brésil est un pays d'avenir, et le restera longtemps&nbsp;») semble juste</li>
+        <li>années <span class="date">1980</span>&nbsp;: la «&nbsp;<span class="term">décennie perdue</span>&nbsp;» (crise de la dette)&nbsp;; en <span class="date">2000</span>, l'Amérique latine semble pourtant démarrer</li>
+        <li>retour de régimes démocratiques</li>
+        <li>au point que le Brésil revendique un siège au Conseil de sécurité&nbsp;: l'économie est le moteur</li>
+        <li><span class="term">Mercosur</span> (Mercosul en portugais), créé en <span class="date">1991</span> (traité d'Asunción) à l'initiative du Brésil et de l'Argentine&nbsp;: faire de l'économie un levier international et géopolitique</li>
+        <li>le Mercosur devient le 4<sup>e</sup> pôle économique du monde, après l'UE, l'ALENA et le Japon (puis l'Asie du Sud-Est&nbsp;; la Russie a décroché)</li>
+        <li>de multiples accords économiques internationaux&nbsp;: le Mercosur veut profiter de la mondialisation</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="wash"><h2>7. L'Europe, «&nbsp;la norme sans la force&nbsp;»</h2></div>
+
+  <div class="entry" id="la-norme-sans-la-force">
+    <span class="term">La norme sans la force</span> (<span class="person">Zaki Laïdi</span>)
+      <ul class="pts">
+        <li><span class="person">Zaki Laïdi</span> fait le point sur la situation européenne&nbsp;: l'UE est le résultat de deux contraintes, la déchéance géopolitique et la décolonisation</li>
+        <li>selon lui, l'avenir du monde s'écrit en Europe</li>
+        <li>la CEE, devenue UE (<span class="date">1992</span>), est une <span class="term">puissance normative</span>&nbsp;: elle impose des règles plutôt que la force</li>
+        <li>un «&nbsp;<span class="term">objet politique non identifié</span>&nbsp;» (OPNI), selon le mot de <span class="person">Jacques Delors</span></li>
+        <li>ses piliers&nbsp;: intérieur, juridique, économique, diplomatique</li>
+        <li>l'Europe se reconstruit en fondant son identité sur le droit&nbsp;: un multilatéralisme interne</li>
+        <li>exemple&nbsp;: le <span class="place">Canada</span> rejoint l'UE sur de nombreux points</li>
+        <li>années <span class="date">1990</span>&nbsp;: un nouveau chapitre, l'émergence d'une capacité nouvelle à dicter de nouvelles règles</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="bilan-des-poles-emergents">
+    <span class="term">Bilan des pôles émergents</span>
+      <ul class="pts">
+        <li>les années <span class="date">1990</span> sont des années de mise en place, de transition&nbsp;: le monde va-t-il se structurer autour d'une ou de plusieurs puissances&nbsp;?</li>
+        <li>le <span class="date">11 septembre 2001</span> montre que l'hyperpuissance n'existe pas</li>
+        <li>une nouvelle ère, centrée sur l'Asie, commence</li>
+      </ul>
+  </div>
+
+  </section>
+
+  <section id="I-C" style="--accent:#1E7A4C;--accent-soft:#D9EFE3">
+  <div class="hdr">I. Le bouleversement de la scène mondiale · C</div>
+  <div class="rule"></div>
+  <h1>C. Réalités et limites de la mondialisation</h1>
+  <div class="sub2">Un processus ancien, devenu radicalement nouveau dans les années 1990.</div>
+
+  <div class="entry" id="mondialisation">
+    <span class="term">Mondialisation</span>
+      <ul class="pts">
+        <li>deux sens&nbsp;: géographique (l'extension au globe) et mise en réseau du monde selon un système particulier (la <span class="term">globalisation</span>)</li>
+        <li>un processus banal et, en même temps, un réel bouleversement du monde</li>
+        <li>des racines anciennes (migrations des populations), mais une caractéristique majeure des années <span class="date">1990</span></li>
+        <li>définition&nbsp;: l'extension du marché à presque tous les pays du monde et à des sphères de plus en plus nombreuses de l'activité humaine</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="wash"><h2>1. Un processus ancien</h2></div>
+
+  <div class="entry" id="origines-de-la-mondialisation">
+    <span class="term">Origines de la mondialisation</span>
+      <ul class="pts">
+        <li>pour <span class="person">Jacques Lévy</span> et <span class="person">Laurent Carroué</span>, la première mondialisation date des Grandes Découvertes&nbsp;; pour d'autres, du début de l'humanité</li>
+        <li><span class="person">Fernand Braudel</span> parle d'<span class="term">économie-monde</span> pour qualifier la première mondialisation</li>
+        <li><span class="person">Paul Valéry</span> (<i>Regards sur le monde actuel</i>, <span class="date">1931</span>)&nbsp;: la colonisation est le phénomène majeur du XIX<sup>e</sup> siècle et de la première moitié du XX<sup>e</sup>&nbsp;; «&nbsp;Le temps du monde fini commence&nbsp;»</li>
+        <li>une solidarité nouvelle et obligée entre régions et événements, une interconnexion complète&nbsp;: «&nbsp;solidaire ou solitaire&nbsp;»</li>
+        <li>la mondialisation est d'abord une européanisation du monde</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="manifeste-du-parti-communiste">
+    <span class="term">Manifeste du Parti communiste</span> (<span class="person">Marx</span> et <span class="person">Engels</span>, <span class="date">1848</span>)
+      <ul class="pts">
+        <li>«&nbsp;À l'ancien isolement et à l'autarcie locale et nationale se substituent un trafic universel, une interdépendance universelle des nations. Et ce qui est vrai de la production matérielle ne l'est pas moins des productions de l'esprit.&nbsp;»</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="premiere-mondialisation">
+    <span class="term">Première mondialisation</span> (fin du XIX<sup>e</sup> siècle)
+      <ul class="pts">
+        <li>fin XIX<sup>e</sup> et fin XX<sup>e</sup>&nbsp;: le même phénomène d'intégration économique (part du commerce extérieur des États-Unis&nbsp;: <span class="chiffre">9 %</span> puis <span class="chiffre">11 %</span>, chiffres du cours)</li>
+        <li>à la fin du XIX<sup>e</sup> siècle, les migrations de capitaux sont encore plus importantes</li>
+        <li>les deux guerres mondiales et la guerre froide sont aussi des guerres de communication&nbsp;; aucun pays n'échappe aux appétits concurrents</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="village-planetaire">
+    <span class="term">Village planétaire</span> (<span class="person">Marshall McLuhan</span>, années <span class="date">1960</span>)
+      <ul class="pts">
+        <li>le <span class="term">village global</span>&nbsp;: les médias de masse relient le monde entier (couronnement de la reine d'Angleterre en <span class="date">1953</span>, premiers pas sur la Lune en <span class="date">1969</span>)</li>
+        <li>la première échelle devient le globe interconnecté et interdépendant</li>
+        <li>la nouveauté réside dans la transformation des moyens de transport et de communication, qui suppriment les distances</li>
+        <li>Paris-New York&nbsp;: environ <span class="chiffre">10 jours</span> vers <span class="date">1890</span>, quelques heures en <span class="date">1990</span> (le Concorde vole en environ 3 h 30)</li>
+        <li>un krach boursier se propage en 3 jours en <span class="date">1929</span>, en une seconde en <span class="date">2008</span></li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="wash"><h2>2. Un phénomène radicalement nouveau</h2></div>
+
+  <div class="entry" id="globalisation">
+    <span class="term">Globalisation</span>
+      <ul class="pts">
+        <li>le cadre national est supplanté par des réseaux d'entreprises articulés entre eux&nbsp;: la «&nbsp;World Company&nbsp;»</li>
+        <li>les obstacles techniques et géographiques disparaissent</li>
+        <li>terme employé par <span class="person">Theodore Levitt</span> (<span class="date">1983</span>), repris aussitôt par le BIT&nbsp;: «&nbsp;une vague de libéralisation des échanges, des flux de capitaux, ainsi que l'importance croissante de ces flux et de la concurrence internationale dans le monde&nbsp;»</li>
+        <li>la globalisation transforme l'homme, car elle bouleverse l'espace et le temps&nbsp;: c'est ce qui distingue une économie mondiale d'une économie globale</li>
+        <li>accumulation du capital et unité en temps réel à l'échelle de la planète&nbsp;: «&nbsp;We Are the World&nbsp;» (<span class="date">1985</span>)</li>
+      </ul>
+  </div>
+
+  </section>
+
+ <div class="partband idxband">Index de révision
+    <span class="sub">Acteurs, chiffres clés et échelles/espaces du cours — cliquez un nom pour revenir à sa fiche.</span>
+</div>
+<section id="acteurs">
+<h1 class="idxh1biglex" style="color:#1E7A4C;border-color:#1E7A4C">Acteurs</h1>
+<div class="sub2">Les figures et les auteurs des années 1990.</div>
+<h3 class="idxgrp">Dirigeants</h3>
+<div class="idxgrid">
+<div id="act-george-h-w-bush"><a href="#unilateralisme-americain"><span class="person">George H. W. Bush</span></a> — président des États-Unis (<span class="date">1989&#8209;1993</span>), proclame la victoire américaine dans la guerre froide.</div>
+<div id="act-bill-clinton"><a href="#unilateralisme-americain"><span class="person">Bill Clinton</span></a> — président des États-Unis (<span class="date">1993&#8209;2001</span>), l'Amérique de l'hyperpuissance.</div>
+<div id="act-madeleine-albright"><a href="#unilateralisme-americain"><span class="person">Madeleine Albright</span></a> — secrétaire d'État de Clinton&nbsp;; les États-Unis, «&nbsp;nation indispensable&nbsp;».</div>
+<div id="act-hubert-vedrine"><a href="#hyperpuissance"><span class="person">Hubert Védrine</span></a> — ministre français des Affaires étrangères (<span class="date">1997&#8209;2002</span>)&nbsp;; invente le mot «&nbsp;hyperpuissance&nbsp;».</div>
+<div id="act-deng-xiaoping"><a href="#reformes-de-deng-xiaoping"><span class="person">Deng Xiaoping</span></a> — dirigeant chinois après Mao, père des réformes économiques (<span class="date">1978</span>).</div>
+<div id="act-boris-eltsine"><a href="#russie-des-annees-1990"><span class="person">Boris Eltsine</span></a> — premier président de la Russie (<span class="date">1991&#8209;1999</span>), années de chaos et d'oligarques.</div>
+<div id="act-vladimir-poutine"><a href="#arrivee-de-vladimir-poutine"><span class="person">Vladimir Poutine</span></a> — successeur d'Eltsine (<span class="date">1999&#8209;2000</span>), restaure un État fort.</div>
+<div id="act-shigeru-yoshida"><a href="#guerre-de-coree-don-du-ciel"><span class="person">Shigeru Yoshida</span></a> — Premier ministre japonais&nbsp;; la guerre de Corée, «&nbsp;don du ciel&nbsp;».</div>
+<div id="act-edith-cresson"><a href="#miracle-japonais"><span class="person">Édith Cresson</span></a> — Première ministre française (<span class="date">1991&#8209;1992</span>), symbole de la peur du Japon.</div>
+</div>
+<h3 class="idxgrp">Penseurs</h3>
+<div class="idxgrid">
+<div id="act-francis-fukuyama"><a href="#victoire-du-bloc-de-l-ouest"><span class="person">Francis Fukuyama</span></a> — «&nbsp;la fin de l'histoire&nbsp;»&nbsp;: la démocratie libérale n'a plus de rivale.</div>
+<div id="act-samuel-huntington"><a href="#victoire-du-bloc-de-l-ouest"><span class="person">Samuel Huntington</span></a> — «&nbsp;le choc des civilisations&nbsp;»&nbsp;: conflits entre aires culturelles.</div>
+<div id="act-paul-kennedy"><a href="#fin-de-la-bipolarite"><span class="person">Paul Kennedy</span></a> — historien&nbsp;; <i>Naissance et déclin des grandes puissances</i> (<span class="date">1987</span>), extension impériale excessive.</div>
+<div id="act-pascal-boniface"><a href="#limites-externes"><span class="person">Pascal Boniface</span></a> — géopolitologue&nbsp;; le monde des années 1990, «&nbsp;situation hybride uni-multipolaire&nbsp;».</div>
+<div id="act-zaki-laidi"><a href="#la-norme-sans-la-force"><span class="person">Zaki Laïdi</span></a> — politiste&nbsp;; l'Europe, «&nbsp;la norme sans la force&nbsp;».</div>
+<div id="act-gilles-kepel"><a href="#retour-du-religieux"><span class="person">Gilles Kepel</span></a> — politiste&nbsp;; le retour du religieux (Inde, Israël, Iran).</div>
+<div id="act-gerald-segal"><a href="#une-emergence-sous-estimee"><span class="person">Gerald Segal</span></a> — <i>Does China Matter?</i> (<span class="date">1999</span>)&nbsp;: sous-estime l'émergence chinoise.</div>
+<div id="act-thomas-paine"><a href="#exceptionnalisme-americain"><span class="person">Thomas Paine</span></a> — «&nbsp;Il est en notre pouvoir de recommencer le monde&nbsp;» (<span class="date">1776</span>).</div>
+<div id="act-fernand-braudel"><a href="#origines-de-la-mondialisation"><span class="person">Fernand Braudel</span></a> — historien&nbsp;; la notion d'économie-monde.</div>
+<div id="act-marshall-mcluhan"><a href="#village-planetaire"><span class="person">Marshall McLuhan</span></a> — le «&nbsp;village global&nbsp;» des médias de masse.</div>
+<div id="act-theodore-levitt"><a href="#globalisation"><span class="person">Theodore Levitt</span></a> — économiste américain&nbsp;; popularise le mot «&nbsp;globalisation&nbsp;» (<span class="date">1983</span>).</div>
+</div>
+</section>
+
+<section id="chiffres">
+<h1 class="idxh1biglex" style="color:#B8911F;border-color:#B8911F">Chiffres clés</h1>
+<div class="sub2">Les ordres de grandeur des années 1990.</div>
+<h3 class="idxgrp">Chiffres</h3>
+<div class="idxgrid">
+<div id="chf-16"><a href="#miracle-japonais"><span class="chiffre">16 %</span></a> — part du Japon dans le PNB mondial à la fin des années <span class="date">1980</span>.</div>
+<div id="chf-8-sur-10"><a href="#miracle-japonais"><span class="chiffre">8 sur 10</span></a> — plus grandes banques de dépôt du monde japonaises en <span class="date">1990</span>.</div>
+<div id="chf-30-millions"><a href="#heritage-maoiste"><span class="chiffre">30 millions</span></a> — morts du Grand Bond en avant (<span class="date">1958&#8209;1962</span>), environ.</div>
+<div id="chf-143-millions"><a href="#arrivee-de-vladimir-poutine"><span class="chiffre">143 millions</span></a> — habitants de la Russie aujourd'hui, environ.</div>
+<div id="chf-10-1"><a href="#etats-africains"><span class="chiffre">10 % → 1 %</span></a> — part de l'Afrique subsaharienne dans la population puis dans le PIB mondiaux (<span class="date">2000</span>).</div>
+<div id="chf-9"><a href="#etats-africains"><span class="chiffre">9</span></a> — pays africains au pluralisme politique réel dans les années <span class="date">1990</span>.</div>
+<div id="chf-1-sur-100"><a href="#fractures-de-la-societe-americaine"><span class="chiffre">1 sur 100</span></a> — adultes américains en prison en <span class="date">2008</span>.</div>
+</div>
+</section>
+
+<section id="espaces">
+<h1 class="idxh1biglex" style="color:#7A4C9C;border-color:#7A4C9C">Échelles &amp; espaces</h1>
+<div class="sub2">Les espaces-clés du monde des années 1990.</div>
+<h3 class="idxgrp">Lieux</h3>
+<div class="idxgrid">
+<div id="esp-berlin"><a href="#chute-du-mur-de-berlin"><span class="place">Berlin</span></a> — le mur tombe le <span class="date">9 novembre 1989</span>.</div>
+<div id="esp-tiananmen"><a href="#fin-du-xxe-siecle"><span class="place">Tiananmen</span></a> — place de Pékin où le mouvement démocratique est écrasé en <span class="date">juin 1989</span>.</div>
+<div id="esp-shenzhen"><a href="#reformes-de-deng-xiaoping"><span class="place">Shenzhen</span></a> — première zone économique spéciale (<span class="date">1980</span>), face à Hong Kong.</div>
+<div id="esp-tchetchenie"><a href="#russie-des-annees-1990"><span class="place">Tchétchénie</span></a> — république du Caucase russe en guerre (<span class="date">1994&#8209;1996</span>, <span class="date">1999&#8209;2009</span>).</div>
+<div id="esp-rwanda"><a href="#afrique-des-annees-1990"><span class="place">Rwanda</span></a> — génocide des Tutsi (<span class="date">1994</span>).</div>
+<div id="esp-kosovo"><a href="#unilateralisme-americain"><span class="place">Kosovo</span></a> — intervention de l'OTAN sans mandat de l'ONU (<span class="date">1999</span>).</div>
+<div id="esp-rimland"><a href="#unilateralisme-americain"><span class="place">Rimland</span></a> — bordure de l'Eurasie que les États-Unis veulent empêcher de tomber sous une seule puissance.</div>
+</div>
+</section>
+
+</div>
+
+<script>
+(function(){
+  var indexSections = ['acteurs','chiffres','espaces'];
+  var nameMap = {};
+  var counter = 0;
+
+  function normalize(s){
+    return s.replace(/ /g,' ').replace(/\s+/g,' ').trim();
+  }
+
+  // 1) Give every index entry a stable id, and record every name/place/figure
+  //    it contains so body mentions can link back to it.
+  indexSections.forEach(function(secId){
+    var sec = document.getElementById(secId);
+    if(!sec) return;
+    var divs = sec.querySelectorAll('.idxgrid > div');
+    divs.forEach(function(div){
+      if(!div.id){
+        div.id = 'idx-' + (counter++);
+      }
+      var spans = div.querySelectorAll('span.person, span.place, span.chiffre');
+      spans.forEach(function(span){
+        var key = normalize(span.textContent);
+        if(key && !(key in nameMap)){
+          nameMap[key] = div.id;
+        }
+      });
+    });
+  });
+
+  // 2) Walk every other person/place/chiffre mention in the document and,
+  //    where its text matches an index entry, wrap it in a link to that entry.
+  var candidates = document.querySelectorAll('span.person, span.place, span.chiffre');
+  candidates.forEach(function(span){
+    if(span.closest('#acteurs, #chiffres, #espaces')) return;
+    if(span.closest('a')) return;
+    var key = normalize(span.textContent);
+    var targetId = nameMap[key];
+    if(targetId){
+      var a = document.createElement('a');
+      a.href = '#' + targetId;
+      a.className = 'autolink';
+      span.parentNode.insertBefore(a, span);
+      a.appendChild(span);
+    }
+  });
+})();
+
+// 3) Make every in-page link land in the middle of the screen instead of
+//    jumping to the very top (where the sticky nav bar can hide/cut it off).
+(function(){
+  function centerOn(id, smooth){
+    if(!id) return;
+    var el = document.getElementById(id);
+    if(!el) return;
+    el.scrollIntoView({behavior: smooth ? 'smooth' : 'auto', block: 'center'});
+  }
+
+  // Let the browser follow the link normally (so the URL hash really changes
+  // and the native :target CSS flash-highlight still fires), then nudge the
+  // scroll position to the middle of the screen right after.
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a[href^="#"]');
+    if(!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if(!id) return;
+    if(!document.getElementById(id)) return;
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){ centerOn(id, true); });
+    });
+  });
+
+  // Direct load / refresh on a URL that already has a hash.
+  if(window.location.hash){
+    window.addEventListener('load', function(){
+      setTimeout(function(){ centerOn(window.location.hash.slice(1), false); }, 50);
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1136,5 +1136,223 @@
     "id": "esp-algerie"
    }
   ]
+ },
+ "M1-T2-C1-monde-annees-1990.html": {
+  "citations": [
+   {
+    "id": "unilateralisme-americain",
+    "q": "George Bush, discours sur l'état de l'Union (28 janvier 1992)",
+    "r": "« Grâce à Dieu, l'Amérique a gagné la guerre froide »",
+    "pieges": [
+     "« Grâce au peuple, l'Amérique a gagné la guerre froide »",
+     "« Grâce à Dieu, l'Occident a gagné la guerre froide »",
+     "« Grâce à Dieu, l'Amérique a gagné la paix »"
+    ]
+   },
+   {
+    "id": "unilateralisme-americain",
+    "q": "Madeleine Albright (1998) sur les États-Unis",
+    "r": "« la seule nation indispensable au monde »",
+    "pieges": [
+     "« la seule nation exceptionnelle au monde »",
+     "« la seule puissance indispensable au monde »",
+     "« la première nation libre du monde »"
+    ]
+   },
+   {
+    "id": "reformes-de-deng-xiaoping",
+    "q": "Deng Xiaoping : le pragmatisme économique",
+    "r": "« Peu importe qu'un chat soit noir ou gris, pourvu qu'il attrape les souris »",
+    "pieges": [
+     "« Peu importe qu'un chat soit blanc ou noir, pourvu qu'il attrape les rats »",
+     "« Peu importe qu'un chat soit rouge ou gris, pourvu qu'il attrape les souris »",
+     "« Peu importe la couleur du chat, pourvu qu'il chasse »"
+    ]
+   },
+   {
+    "id": "exceptionnalisme-americain",
+    "q": "Thomas Paine (1776)",
+    "r": "« Il est en notre pouvoir de recommencer le monde »",
+    "pieges": [
+     "« Il est de notre devoir de recommencer le monde »",
+     "« Il est en notre pouvoir de sauver le monde »",
+     "« Il est en notre pouvoir de libérer le monde »"
+    ]
+   },
+   {
+    "id": "origines-de-la-mondialisation",
+    "q": "Paul Valéry, Regards sur le monde actuel (1931)",
+    "r": "« Le temps du monde fini commence »",
+    "pieges": [
+     "« Le temps du monde fini s'achève »",
+     "« Le temps du monde ouvert commence »",
+     "« Le monde fini commence son temps »"
+    ]
+   }
+  ],
+  "definitions": [
+   {
+    "id": "mondialisation",
+    "q": "Définition de la mondialisation (cours)",
+    "r": "L'extension du marché à presque tous les pays du monde et à des sphères de plus en plus nombreuses de l'activité humaine"
+   },
+   {
+    "id": "hyperpuissance",
+    "q": "Supériorité ≠ suprématie",
+    "r": "Supériorité : être le plus fort ; suprématie : dominer les autres, imposer sa volonté"
+   }
+  ],
+  "oeuvres": [
+   {
+    "id": "fin-de-la-bipolarite",
+    "q": "Paul Kennedy : ouvrage, date et thèse",
+    "r": "Naissance et déclin des grandes puissances (1987) : les empires déclinent par extension impériale excessive"
+   },
+   {
+    "id": "la-norme-sans-la-force",
+    "q": "Zaki Laïdi : formule sur l'Europe",
+    "r": "La Norme sans la force : l'UE, puissance normative"
+   },
+   {
+    "id": "une-emergence-sous-estimee",
+    "q": "Gerald Segal : ouvrage, date et thèse",
+    "r": "Does China Matter? (1999) : la Chine ne deviendrait pas une grande puissance (thèse démentie)"
+   }
+  ],
+  "notions": [
+   {
+    "id": "fin-du-xxe-siecle"
+   },
+   {
+    "id": "hyperpuissance"
+   },
+   {
+    "id": "exceptionnalisme-americain"
+   },
+   {
+    "id": "unilateralisme-americain"
+   },
+   {
+    "id": "monde-multipolaire"
+   },
+   {
+    "id": "miracle-japonais"
+   },
+   {
+    "id": "puissance-autoritaire"
+   },
+   {
+    "id": "retour-du-religieux"
+   },
+   {
+    "id": "la-norme-sans-la-force"
+   },
+   {
+    "id": "mondialisation"
+   },
+   {
+    "id": "globalisation"
+   },
+   {
+    "id": "village-planetaire"
+   }
+  ],
+  "acteurs": [
+   {
+    "id": "act-george-h-w-bush"
+   },
+   {
+    "id": "act-madeleine-albright"
+   },
+   {
+    "id": "act-hubert-vedrine"
+   },
+   {
+    "id": "act-deng-xiaoping"
+   },
+   {
+    "id": "act-boris-eltsine"
+   },
+   {
+    "id": "act-vladimir-poutine"
+   },
+   {
+    "id": "act-paul-kennedy"
+   },
+   {
+    "id": "act-francis-fukuyama"
+   },
+   {
+    "id": "act-samuel-huntington"
+   }
+  ],
+  "dates": [
+   {
+    "id": "chute-du-mur-de-berlin",
+    "q": "Chute du mur de Berlin",
+    "r": "9 novembre 1989"
+   },
+   {
+    "id": "chute-du-mur-de-berlin",
+    "q": "Réunification allemande",
+    "r": "3 octobre 1990"
+   },
+   {
+    "id": "fin-du-xxe-siecle",
+    "q": "Printemps de Pékin écrasé place Tiananmen",
+    "r": "Juin 1989"
+   },
+   {
+    "id": "reformes-de-deng-xiaoping",
+    "q": "Début des réformes de Deng Xiaoping",
+    "r": "1978 (ZES de Shenzhen : 1980)"
+   },
+   {
+    "id": "arrivee-de-vladimir-poutine",
+    "q": "Démission d'Eltsine, Poutine au pouvoir",
+    "r": "31 décembre 1999"
+   },
+   {
+    "id": "afrique-des-annees-1990",
+    "q": "Génocide des Tutsi au Rwanda",
+    "r": "1994"
+   },
+   {
+    "id": "amerique-latine",
+    "q": "Création du Mercosur (traité d'Asunción)",
+    "r": "1991"
+   },
+   {
+    "id": "comportements-economiques",
+    "q": "Nixon suspend la convertibilité du dollar en or",
+    "r": "15 août 1971"
+   }
+  ],
+  "chiffres": [
+   {
+    "id": "miracle-japonais",
+    "q": "Part du Japon dans le PNB mondial à la fin des années 1980",
+    "r": "16 %"
+   },
+   {
+    "id": "etats-africains",
+    "q": "Afrique subsaharienne en 2000 : part de la population puis du PIB mondiaux",
+    "r": "10 % de la population, 1 % du PIB"
+   }
+  ],
+  "echelles": [
+   {
+    "id": "esp-berlin"
+   },
+   {
+    "id": "esp-tiananmen"
+   },
+   {
+    "id": "esp-shenzhen"
+   },
+   {
+    "id": "esp-rwanda"
+   }
+  ]
  }
 }
