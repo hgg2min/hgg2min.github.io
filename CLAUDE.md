@@ -53,6 +53,7 @@ Publié sur **https://hgg2min.github.io/** (dépôt `hgg2min/hgg2min.github.io`,
 - `sync.js` : Firebase (connexion Google, synchronisation Firestore des clés `hgg-*` du localStorage, classement, exclusions, présence en ligne réservée à l'admin).
 - `signaler.js` : « Signaler une erreur » (drapeau ⚑ au survol de chaque article des fiches, lien en bas du menu ☰) ; envoi par `HGG_CLOUD.report` dans la collection Firestore `signalements`, lue et vidée par l'administrateur (menu ☰ → Compte → ⚑ Signalements).
 - `rang.js` : **économie des points** (`HGG_PTS`, registre `hgg-pts` par appareil, bonus du jour, puce de score en direct) et 13 grades (`HGG_RANK`).
+- `srs.js` : planificateur des flashcards façon Anki (`HGG_SRS` : intervalles des 4 boutons), partagé par la page Flashcards et la séance d'apprentissage (même planning `hgg-srs`).
 - `sw.js` : service worker. Télécharge **tout le site** (liste de fichiers + empreintes générée par `build.mjs`, pages en premier), reprend s'il est interrompu, ne retélécharge que ce qui change ; polices Google et Firebase gardés dans `hgg-ext`.
 - Autres : `theme.js`, `lecture.js/.css` (lecture des fiches, « Me tester »), `recherche.js` (recherche floue `HGG_FUZZY`), `reprise.js`, `roulette.js`, `focus.js`, `gestes.js`, `impression.js/.css`, `telephone.css`, `icones.js`.
 

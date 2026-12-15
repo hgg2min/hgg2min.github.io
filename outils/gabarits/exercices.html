@@ -293,6 +293,14 @@ mark.cw.plus{background:color-mix(in srgb,#1C5FA8 18%,transparent)}
 .qc-sum b.okc{color:light-dark(#1E7A4C,#5CC58F)}.qc-sum b.midc{color:light-dark(#9A6B00,#E3B341)}.qc-sum b.koc{color:light-dark(#B3372C,#F08A7E)}
 .se-two .btn{flex:1;min-width:140px;justify-content:center}
 .btn.ok{border-color:#1E7A4C;color:#1E7A4C}.btn.ko{border-color:#C62828;color:#C62828}
+.se-ans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;margin-top:4px}
+.se-ans button{font:600 15px Inter,system-ui,sans-serif;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:10px 6px;cursor:pointer}
+.se-ans button small{display:block;font-weight:500;font-size:12px;color:var(--sub);margin-bottom:2px}
+.se-ans kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacity:.55}
+.se-ans .again{border-color:#B3372C}.se-ans .hard{border-color:#C2410C}.se-ans .good{border-color:#1E7A4C}.se-ans .easy{border-color:#1C5FA8}
+.se-ans button:hover{background:var(--bg2)}
+.se-ansx{margin:8px 0 0;font-size:12.5px;color:var(--sub);text-align:center}
+@media(max-width:600px){.se-ans{grid-template-columns:repeat(2,minmax(0,1fr))}.se-ans kbd{display:none}}
 .se-r.okc b{color:#1E7A4C}.se-r.midc b{color:#C2410C}.se-r.koc b{color:#C62828}
 .grn{color:#1E7A4C;font-weight:700}
 .se-chr button i{font:800 15px Inter,system-ui,sans-serif}
@@ -384,6 +392,7 @@ mark.cw.plus{background:color-mix(in srgb,#1C5FA8 18%,transparent)}
 
 <script id="data" type="application/json">{{DATA}}</script>
 <script>{{REPRISE}}</script>
+<script>{{SRS}}</script>
 <script>
 {
   const DATA = JSON.parse(document.getElementById('data').textContent);
@@ -1507,6 +1516,21 @@ mark.cw.plus{background:color-mix(in srgb,#1C5FA8 18%,transparent)}
   };
   const kwOf = (s) => [...new Set(Object.values(s.k || {}).flat())].filter((w) => w && w.length > 2);
   const cardItem = (c) => ({ id: 'c:' + c.id, q: c.q, r: c.r, u: `cours/${c.f}#${c.a}`, ty: c.type, f: c.f });
+  // flashcards de la séance : les 4 boutons d'Anki avec le prochain intervalle, sur le même planning que la page Flashcards (« hgg-srs »)
+  // (on ne touche pas au journal « hgg-srs-log » : les points de la séance sont déjà comptés ici)
+  const srsId = (it) => window.HGG_SRS && /^c:/.test(it.id) ? it.id.slice(2) : '';
+  const srsSt = (id) => (load('hgg-srs', {})[id]) || { s: 'new' };
+  function seAns(it) {
+    const now = Date.now(), c = srsSt(srsId(it)), L = ['À revoir', 'Difficile', 'Correct', 'Facile'], C = ['again', 'hard', 'good', 'easy'], K = ['1 ←', '2 ↓', '3 ↑', '4 →'];
+    return '<div class="se-ans">' + [1, 2, 3, 4].map((b) => `<button class="${C[b - 1]}" type="button" data-se="${b === 1 ? 'no' : 'yes'}" data-b="${b}"><small>${HGG_SRS.fmt(HGG_SRS.next(c, b, now))}</small>${L[b - 1]}<kbd>${K[b - 1]}</kbd></button>`).join('') + `</div><p class="se-ansx">« À revoir » : elle repasse dans la séance · les autres : +${PTS.flash} pts</p>`;
+  }
+  function srsAnswer(it, b) {
+    const id = srsId(it); if (!id || !b) return;
+    const S = load('hgg-srs', {}), c = S[id] || { s: 'new' };
+    if (c.s === 'new') { const n = S._new || {}; S._new = { day: HGG_SRS.today(), count: (n.day === HGG_SRS.today() ? n.count : 0) + 1 }; }
+    S[id] = { ...HGG_SRS.next(c, b, Date.now()), t: Date.now() };
+    save('hgg-srs', S);
+  }
   const yearOf = (c) => { const y = [...new Set((c.r.match(/\b(1[0-9]\d\d|20\d\d)\b/g) || []))]; return y.length === 1 ? +y[0] : null; };
   const evTxt = (q) => q.replace(/\s*[:,]\s*(et\s+)?(dates?|quand|ann[ée]e)\b.*$/i, '').replace(/^(date|ann[ée]e) (de la |de l'|du |des |de |d')/i, '').replace(/\s*\?$/, '').replace(/^./, (x) => x.toUpperCase());
 
@@ -1723,7 +1747,7 @@ mark.cw.plus{background:color-mix(in srgb,#1C5FA8 18%,transparent)}
     if (s.k === 'err' || s.k === 'flash' || s.k === 'rat') {
       const ty = it.ty && DATA.groups[it.ty];
       seEl.innerHTML = top() + `<div class="qcard se-card"><span class="ty" style="background:${ty ? ty.c : STEP[s.k].c}">${ty ? ty.t : 'À revoir'}</span>${it.again ? `<span class="se-again" title="Cette carte revient jusqu'à ce que tu la saches">🔁 ${it.again + 1}e passage</span>` : ''}<p class="q">${esc(it.q)}</p>` +
-        (it.shown ? `<p class="se-r">${esc(it.r)}</p><div class="se-two"><button class="btn ko" type="button" data-se="no">✗ À revoir <small>elle repassera</small></button><button class="btn ok" type="button" data-se="yes">✓ Je savais <small>+${PTS.flash}</small></button></div>`
+        (it.shown ? `<p class="se-r">${esc(it.r)}</p>` + (srsId(it) ? seAns(it) : `<div class="se-two"><button class="btn ko" type="button" data-se="no">✗ À revoir <small>elle repassera</small></button><button class="btn ok" type="button" data-se="yes">✓ Je savais <small>+${PTS.flash}</small></button></div>`)
           : `<button class="btn primary se-flip" type="button" data-se="flip">Retourner la carte <small>espace</small></button>`) + '</div>';
       return;
     }
@@ -1973,6 +1997,7 @@ mark.cw.plus{background:color-mix(in srgb,#1C5FA8 18%,transparent)}
     if (a === 'flip') { it.shown = true; return seDraw(); }
     if (a === 'yes' || a === 'no') {
       const ok = a === 'yes', re = !!it.again;   // re : la carte repasse (déjà ratée dans cette étape)
+      srsAnswer(it, +(e.target.closest('[data-b]') || {}).dataset?.b || 0);
       if (!re) tally(s.k === 'err' || s.k === 'rat' ? s.k : 'flash', ok ? 1 : 0);
       SE.asked.add(it.id);
       award(ok ? PTS.flash : 0, ok);
@@ -2071,6 +2096,11 @@ mark.cw.plus{background:color-mix(in srgb,#1C5FA8 18%,transparent)}
     if (!SE || seEl.hidden || e.target.closest('input,textarea,select')) return;
     const s = step();
     if (e.key === ' ' && SE.ph === 'item' && (s.k === 'flash' || s.k === 'err' || s.k === 'rat') && !s.items[SE.j].shown) { e.preventDefault(); s.items[SE.j].shown = true; seDraw(); }
+    if (SE.ph === 'item' && (s.k === 'flash' || s.k === 'err' || s.k === 'rat') && s.items[SE.j].shown) {
+      const b = { 1: 1, 2: 2, 3: 3, 4: 4, ArrowLeft: 1, q: 1, ArrowDown: 2, s: 2, ArrowUp: 3, z: 3, ArrowRight: 4, d: 4 }[e.key];
+      const el = b && seEl.querySelector(`.se-ans [data-b="${b}"]`);
+      if (el) { e.preventDefault(); el.click(); }
+    }
     if (SE.ph === 'item' && s.k === 'vf' && !s.items[SE.j].done && /^[vf]$/i.test(e.key)) { const b = seEl.querySelector(`[data-v="${/v/i.test(e.key) ? 1 : 0}"]`); if (b) b.click(); }
     if (e.key === 'Enter' && SE.ph === 'item' && (s.k === 'vf' || s.k === 'qcm' || s.k === 'quiz') && s.items[SE.j].done && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('button,a'))) { e.preventDefault(); next(); }
   });

@@ -441,7 +441,7 @@ fs.writeFileSync(path.join(OUT, 'essentiel.html'), tpl('essentiel.html', {
 
 // Espace révision : flashcards (répétition espacée façon Anki) sur l'essentiel de chaque chapitre
 fs.writeFileSync(path.join(OUT, 'revision.html'), tpl('revision.html', {
-  TITRE: esc(site.titre), REPRISE: asset('reprise.js'),
+  TITRE: esc(site.titre), REPRISE: asset('reprise.js'), SRS: asset('srs.js'),
   DATA: JSON.stringify({
     fiches: ordered.map((f) => ({ file: f.file, t: f.court, n: f.ch, m: f.mod, th: f.th })),
     groups: Object.fromEntries(ESS_GROUPS.map((g) => [g.k, { t: g.label, c: g.c }])),
@@ -978,7 +978,7 @@ const qdc = (() => {
   return out.filter((x) => x.a.length >= 2);
 })();
 fs.writeFileSync(path.join(OUT, 'exercices.html'), tpl('exercices.html', {
-  TITRE: esc(site.titre), REPRISE: asset('reprise.js'),
+  TITRE: esc(site.titre), REPRISE: asset('reprise.js'), SRS: asset('srs.js'),
   DATA: JSON.stringify({
     fiches: ordered.map((f) => ({ file: f.file, t: f.court, n: f.ch })),
     groups: Object.fromEntries(ESS_GROUPS.map((g) => [g.k, { t: g.label, c: g.c }])),
