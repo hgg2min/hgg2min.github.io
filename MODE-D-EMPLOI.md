@@ -182,6 +182,7 @@ Page **Quiz** (Outils de révision → Chaque jour) :
 - Les quiz sont rangés par chapitre (pastilles en haut), puis par grande partie du plan (I, II, III…).
 - Il y a trois sortes de quiz, 28 en tout, chacun en 3 niveaux :
   - le **grand quiz** sur tout le programme, en haut de la page : **30 questions** ;
+  - le **quiz sur plusieurs chapitres**, juste en dessous : touche les chapitres à mélanger (au moins 2, par exemple ch. 5 + ch. 6 + Éco 2), puis un des 3 niveaux. **20 questions** pour 2 chapitres, **30** à partir de 3, prises dans tous les chapitres choisis (au plus une ou deux par notion, toutes les parties représentées). Le choix est gardé pour la fois suivante ; « Effacer » le vide. Chaque combinaison a son propre meilleur score ; le quiz en cours se reprend comme les autres. (Techniquement, un tel quiz porte le numéro de chapitre `-2 - masque`, un bit par chapitre choisi.)
   - un **quiz du chapitre**, qui mélange toutes les parties : **20 questions** ;
   - un **quiz par grande partie** : **15 questions** au plus. Une partie qui a peu de notions en a moins (5 ou 6), car il y a **une seule question par notion**.
 - Les 3 niveaux, chacun avec sa couleur :

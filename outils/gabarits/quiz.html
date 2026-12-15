@@ -43,6 +43,13 @@ html.hgg-exo{--exo-w:1220px}
 .qz.big{margin:0;padding:14px;border-color:color-mix(in srgb,var(--lc) 45%,transparent);background:color-mix(in srgb,var(--lc) 7%,var(--card))}
 .qz.big .ic{width:46px;height:40px;font:700 13px Inter,system-ui,sans-serif;letter-spacing:-1px}
 .part.gl .part-h{background:linear-gradient(110deg,#5A4410,#B8860B 60%,#E0B64A)}
+/* quiz sur plusieurs chapitres */
+.part.mc .part-h{background:linear-gradient(110deg,#173A5E,#1C5FA8 60%,#4F8FD6)}
+.mcs{display:flex;flex-wrap:wrap;gap:8px;padding:16px 16px 0}
+.mcs button{font:600 13.5px Inter,system-ui,sans-serif;padding:8px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:left;max-width:100%}
+.mcs button[aria-pressed=true]{background:#1C5FA8;border-color:#1C5FA8;color:#fff}
+.mcs .mc-x{border-style:dashed;color:var(--sub)}
+.mc-hint{margin:0;padding:14px 16px 16px;font-size:13.5px;color:var(--sub)}
 .part.chq .part-h{background:linear-gradient(110deg,#1C1C1A,#3B1A5A 70%,#5B2A86)}
 .resume{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px;padding:14px 18px;border-radius:14px;background:#1C1C1A;color:#fff}
 .resume b{flex:1;min-width:200px;font-weight:600}
@@ -108,13 +115,14 @@ html.hgg-exo{--exo-w:1220px}
 
 <div class="lhead"><div class="wrap">
   <h1>Quiz</h1>
-  <p>Des quiz courts, une question par notion : de vraies questions sur chaque article du cours, des « Qu'est-ce que… ? », des dates, des chiffres et des citations à connaître. Un grand quiz sur tout le programme (30 questions), un quiz par chapitre (20), un quiz par grande partie (15), chacun en trois niveaux : les pièges sont de plus en plus proches. Comme dans NotebookLM : un indice si tu bloques, une explication sous chaque proposition, la remise en contexte après chaque réponse, puis une reprise de tes erreurs et « Refaire mes erreurs ».</p>
+  <p>Des quiz courts, une question par notion : de vraies questions sur chaque article du cours, des « Qu'est-ce que… ? », des dates, des chiffres et des citations à connaître. Un grand quiz sur tout le programme (30 questions), un quiz sur les chapitres de ton choix (20 ou 30), un quiz par chapitre (20), un quiz par grande partie (15), chacun en trois niveaux : les pièges sont de plus en plus proches. Comme dans NotebookLM : un indice si tu bloques, une explication sous chaque proposition, la remise en contexte après chaque réponse, puis une reprise de tes erreurs et « Refaire mes erreurs ».</p>
 </div></div>
 
 <main class="wrap">
   <section id="cat">
     <div id="res"></div>
     <div id="glob"></div>
+    <div id="multi"></div>
     <div class="chs" id="chs" role="group" aria-label="Chapitre"></div>
     <div class="legend" data-bulb="Les 3 niveaux"><span class="lv" style="--lc:var(--l1)"><i>★</i> Niveau 1</span> découverte : pièges d'autres chapitres, dates éloignées
       <span class="lv" style="--lc:var(--l2)"><i>★★</i> Niveau 2</span> maîtrise : pièges du même chapitre
@@ -264,7 +272,12 @@ html.hgg-exo{--exo-w:1220px}
   // un quiz par partie ; nombre de notions différentes qu'il peut interroger
   const META = DATA.quiz.map((C, ci) => ({ parts: C.parts.map((P, pi) => ({ n: new Set(cands(C, P, pi, ci).map((x) => x.ei)).size, k: 1 })) }));
   // taille des quiz : courts, une question par notion
-  const SIZE = (ci, pi) => (ci < 0 ? 30 : pi < 0 ? 20 : 15);
+  // quiz sur plusieurs chapitres choisis : ci = -2 - masque (un bit par chapitre), pour garder le même format partout (sauvegarde, reprise, « Refaire »)
+  const multiOf = (ci) => { if (ci > -2) return null; const m = -ci - 2, L = DATA.quiz.map((_, c) => c).filter((c) => m & (1 << c)); return L.length >= 2 && m < (1 << DATA.quiz.length) ? L : null; };
+  const multiCode = (L) => -2 - L.reduce((m, c) => m | (1 << c), 0);
+  const okCi = (ci) => ci === -1 || !!multiOf(ci) || !!DATA.quiz[ci];
+  const chLab = (c) => { const C = DATA.quiz[c]; return /^M1-T3-/.test(C.f) ? `Éco ${C.n}` : /^M1-T1-/.test(C.f) ? `ch. ${C.n}` : `${C.f.slice(3, 5)} ch. ${C.n}`; };
+  const SIZE = (ci, pi) => (ci <= -2 ? Math.min(30, 10 * (multiOf(ci) || [0, 0]).length) : ci < 0 ? 30 : pi < 0 ? 20 : 15);
   const W = (x, L) => (x.ty === 'q' ? [0, 2.4, 2.2, 2][L] : x.ty === 'f' ? 1.8 : 2.2);
   // choix des questions : jamais deux questions qui se recoupent sur la même notion, deux au plus par article.
   // 1er passage : une question par article (le plus d'articles possible) ; 2e passage : une seconde question si le quiz n'est pas plein.
@@ -284,8 +297,8 @@ html.hgg-exo{--exo-w:1220px}
   }
   // quiz qui mélangent : pi = -1 → tout le chapitre ci ; ci = -1 → tous les chapitres
   function buildMix(ci, L) {
-    const r = rng(`${ci < 0 ? 'tout' : DATA.quiz[ci].f}|mix|${L}`), max = SIZE(ci, -1);
-    const pool = (ci < 0 ? DATA.quiz.map((_, c) => c) : [ci]).flatMap((c) => DATA.quiz[c].parts.flatMap((P, p) => cands(DATA.quiz[c], P, p, c))).map((x) => ({ ...x, w: W(x, L) }));
+    const r = rng(`${ci <= -2 ? 'multi:' + multiOf(ci).map((c) => DATA.quiz[c].f).join('+') : ci < 0 ? 'tout' : DATA.quiz[ci].f}|mix|${L}`), max = SIZE(ci, -1);
+    const pool = (multiOf(ci) || (ci < 0 ? DATA.quiz.map((_, c) => c) : [ci])).flatMap((c) => DATA.quiz[c].parts.flatMap((P, p) => cands(DATA.quiz[c], P, p, c))).map((x) => ({ ...x, w: W(x, L) }));
     const nParts = new Set(pool.map((x) => `${x.ci}:${x.pi}`)).size;
     let pick = select(pool, max, r, Math.ceil(max / nParts) + 1);
     if (pick.length < max) pick = select(pool, max, r);
@@ -343,8 +356,8 @@ html.hgg-exo{--exo-w:1220px}
 
   // ---------- catalogue ----------
   const ST = () => load('hgg-quiz', {});
-  const idOf = (ci, pi, qi, L) => `${ci < 0 ? 'tout' : DATA.quiz[ci].f}|${pi}|${qi}|${L}`;
-  const nameOf = (ci, pi, qi, L) => { if (ci < 0) return `Grand quiz · tous les chapitres · ${LV[L].n}`; if (pi < 0) return `Ch. ${DATA.quiz[ci].n} · Quiz du chapitre · ${LV[L].n}`; const C = DATA.quiz[ci], P = C.parts[pi], K = META[ci].parts[pi].k; return `Ch. ${C.n} · ${P.r || ROM[pi]}. ${P.t}${K > 1 ? ` · Quiz ${qi + 1}` : ''} · ${LV[L].n}`; };
+  const idOf = (ci, pi, qi, L) => `${ci <= -2 ? 'multi:' + (multiOf(ci) || []).map((c) => DATA.quiz[c].f).join('+') : ci < 0 ? 'tout' : DATA.quiz[ci].f}|${pi}|${qi}|${L}`;
+  const nameOf = (ci, pi, qi, L) => { if (ci <= -2) return `${(multiOf(ci) || []).length} chapitres (${(multiOf(ci) || []).map(chLab).join(', ')}) · ${LV[L].n}`; if (ci < 0) return `Grand quiz · tous les chapitres · ${LV[L].n}`; if (pi < 0) return `Ch. ${DATA.quiz[ci].n} · Quiz du chapitre · ${LV[L].n}`; const C = DATA.quiz[ci], P = C.parts[pi], K = META[ci].parts[pi].k; return `Ch. ${C.n} · ${P.r || ROM[pi]}. ${P.t}${K > 1 ? ` · Quiz ${qi + 1}` : ''} · ${LV[L].n}`; };
   let CH = load('hgg-quiz-ch', 0); if (!DATA.quiz[CH]) CH = 0;
   const chs = document.getElementById('chs'), partsBox = document.getElementById('parts'), cat = document.getElementById('cat'), play = document.getElementById('play');
   const chN = (ci) => META[ci].parts.reduce((a, x) => a + x.n, 0);
@@ -354,6 +367,12 @@ html.hgg-exo{--exo-w:1220px}
     // une ligne de 3 boutons (niveaux 1, 2, 3) pour un quiz qui mélange
     const mixRow = (ci, pi = -1, qi = 0) => '<div class="mix">' + [1, 2, 3].map((L) => { const s = S[idOf(ci, pi, qi, L)]; return `<button class="qz big${s && s.best >= 0.8 * (s.of || NQ) ? ' done' : ''}" type="button" data-q="${ci},${pi},${qi},${L}" style="--lc:${LV[L].c}"><span class="ic">${LV[L].s}</span><span class="nm">${LV[L].n}<small>${['', 'découverte', 'maîtrise', 'expert'][L]} · ${s ? `${s.n} essai${s.n > 1 ? 's' : ''}` : 'jamais fait'}</small></span><span class="sc">${s ? `${s.best}/${s.of || NQ}` : ''}</span></button>`; }).join('') + '</div>';
     document.getElementById('glob').innerHTML = `<div class="part gl"><div class="part-h"><span class="rom">★</span><div><h2>Grand quiz : tous les chapitres</h2><small>${SIZE(-1)} questions sur les <b>${DATA.quiz.reduce((a, _, ci) => a + chN(ci), 0)} notions</b> de tout le programme</small></div></div>${mixRow(-1)}</div>`;
+    // quiz sur plusieurs chapitres : on touche les chapitres voulus (au moins 2), le choix est gardé
+    const MC = load('hgg-quiz-multi', []).map((f) => DATA.quiz.findIndex((C) => C.f === f)).filter((c) => c >= 0).sort((a, b) => a - b);
+    const mcode = MC.length >= 2 ? multiCode(MC) : 0;
+    document.getElementById('multi').innerHTML = `<div class="part mc"><div class="part-h"><span class="rom">+</span><div><h2>Quiz sur plusieurs chapitres</h2><small>${mcode ? `${SIZE(mcode, -1)} questions mélangées sur les <b>${MC.reduce((a, c) => a + chN(c), 0)} notions</b> des ${MC.length} chapitres choisis` : 'Choisis les chapitres à mélanger dans un même quiz'}</small></div></div>` +
+      `<div class="mcs" role="group" aria-label="Chapitres du quiz">${DATA.quiz.map((C, ci) => `<button type="button" data-mc="${ci}" aria-pressed="${MC.includes(ci)}">${esc(chLab(ci).replace(/^ch\./, 'Ch.'))} · ${esc(C.t.replace(/^Éco · /, ''))}</button>`).join('')}${MC.length ? '<button type="button" class="mc-x" data-mc="x">Effacer</button>' : ''}</div>` +
+      (mcode ? mixRow(mcode) : `<p class="mc-hint">${MC.length ? 'Encore un chapitre au moins.' : 'Touche au moins 2 chapitres.'}</p>`) + '</div>';
     partsBox.innerHTML = `<div class="part chq"><div class="part-h"><span class="rom">${C.n}</span><div><h2>Quiz du chapitre : ${esc(C.t)}</h2><small>${SIZE(CH, -1)} questions sur les <b>${chN(CH)} notions</b> du chapitre : ${C.parts.map((P, pi) => `${P.r || ROM[pi]} ${META[CH].parts[pi].n}`).join(' · ')}</small></div></div>${mixRow(CH)}</div>` + C.parts.map((P, pi) => {
       const K = META[CH].parts[pi].k;
       return `<div class="part"><div class="part-h"><span class="rom">${P.r || ROM[pi]}</span><div><h2>${esc(P.t)}</h2><small>${P.e.length} articles · <b>${Math.min(SIZE(CH, pi), META[CH].parts[pi].n)} questions</b>, une par notion · 3 niveaux</small></div></div>` + (K === 1 ? mixRow(CH, pi, 0) + '</div>' : '<div class="series">' +
@@ -361,10 +380,16 @@ html.hgg-exo{--exo-w:1220px}
           Array.from({ length: K }, (_, qi) => { const s = S[idOf(CH, pi, qi, L)]; return `<button class="qz${s && s.best >= 0.8 * (s.of || NQ) ? ' done' : ''}" type="button" data-q="${CH},${pi},${qi},${L}"><span class="ic">${qi + 1}</span><span class="nm">Quiz ${qi + 1}<small>${s ? `${s.n} essai${s.n > 1 ? 's' : ''}` : 'jamais fait'}</small></span><span class="sc">${s ? `${s.best}/${s.of || NQ}` : ''}</span></button>`; }).join('') + '</div>').join('') + '</div></div>');
     }).join('');
     const R = load('hgg-quiz-cours', null), res = document.getElementById('res'), F = load(FIN, null);
-    res.innerHTML = (R && (R.ci === -1 || DATA.quiz[R.ci]) ? `<div class="resume"><b>Quiz en cours : ${esc(nameOf(R.ci, R.pi, R.qi, R.L))} (question ${R.i + 1}/${R.of})</b><button type="button" id="rgo" style="background:#F2C94C;color:#1C1C1A">Reprendre</button><button type="button" id="rno" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)">Abandonner</button></div>` : '') +
+    res.innerHTML = (R && okCi(R.ci) ? `<div class="resume"><b>Quiz en cours : ${esc(nameOf(R.ci, R.pi, R.qi, R.L))} (question ${R.i + 1}/${R.of})</b><button type="button" id="rgo" style="background:#F2C94C;color:#1C1C1A">Reprendre</button><button type="button" id="rno" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)">Abandonner</button></div>` : '') +
       (finOk(F) && F.Q.length && Date.now() - F.d < 7 * 864e5 ? `<div class="resume"><b>Correction ${F.retry ? 'de « Mes erreurs » · ' : 'du quiz '}${esc(nameOf(F.ci, F.pi, F.qi, F.L))} : ${F.ok}/${F.n}, ${F.Q.length} erreur${F.Q.length > 1 ? 's' : ''} expliquée${F.Q.length > 1 ? 's' : ''}</b><button type="button" id="fgo" style="background:#F2C94C;color:#1C1C1A">Reprendre la correction</button><button type="button" id="fno" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)">Fermer</button></div>` : '');
   }
   chs.addEventListener('click', (e) => { const b = e.target.closest('[data-ch]'); if (!b) return; CH = +b.dataset.ch; save('hgg-quiz-ch', CH); drawCat(); });
+  document.getElementById('multi').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-mc]'); if (!b) return;
+    let F = load('hgg-quiz-multi', []).filter((f) => DATA.quiz.some((C) => C.f === f));
+    if (b.dataset.mc === 'x') F = []; else { const f = DATA.quiz[+b.dataset.mc].f; F = F.includes(f) ? F.filter((x) => x !== f) : F.concat(f); }
+    save('hgg-quiz-multi', F); drawCat();
+  });
   cat.addEventListener('click', (e) => { const b = e.target.closest('[data-q]'); if (!b) return; const [ci, pi, qi, L] = b.dataset.q.split(',').map(Number); start(ci, pi, qi, L); });
   document.getElementById('res').addEventListener('click', (e) => {
     const R = load('hgg-quiz-cours', null);
@@ -549,7 +574,7 @@ html.hgg-exo{--exo-w:1220px}
   }
   // rouvrir la correction gardée (retour du cours ou du lexique, ou bouton « Reprendre la correction »)
   const FIN = 'hgg-quiz-fin';
-  const finOk = (F) => F && Array.isArray(F.Q) && F.n && (F.ci === -1 || DATA.quiz[F.ci]) && (F.pi < 0 || (META[F.ci] && META[F.ci].parts[F.pi]));
+  const finOk = (F) => F && Array.isArray(F.Q) && F.n && okCi(F.ci) && (F.pi < 0 || (META[F.ci] && META[F.ci].parts[F.pi]));
   function reopen(F, v) {
     const pk = {}; (F.pk || []).forEach((x, i) => { if (x != null) pk[i] = x; });
     G = { ci: F.ci, pi: F.pi, qi: F.qi, L: F.L, Q: F.Q, n: F.n, i: F.n, ok: F.ok, pts: F.pts, combo: 0, bad: F.Q.map((_, i) => i), pk, hn: F.hn || 0, done: true, retry: !!F.retry, rec: !!F.rec };
@@ -577,7 +602,7 @@ html.hgg-exo{--exo-w:1220px}
   try {
     const R0 = load('hgg-quiz-cours', null);
     // retour du cours, ou page rechargée / rouverte par le téléphone en plein quiz : il reprend tout seul
-    if (sessionStorage.getItem('hgg-quiz-back') || (window.HGG_RUN && HGG_RUN.live('quiz'))) { sessionStorage.removeItem('hgg-quiz-back'); if (R0 && (R0.ci === -1 || DATA.quiz[R0.ci])) start(R0.ci, R0.pi, R0.qi, R0.L, R0); }
+    if (sessionStorage.getItem('hgg-quiz-back') || (window.HGG_RUN && HGG_RUN.live('quiz'))) { sessionStorage.removeItem('hgg-quiz-back'); if (R0 && okCi(R0.ci)) start(R0.ci, R0.pi, R0.qi, R0.L, R0); }
     // retour du cours, du lexique ou d'une autre page alors qu'on lisait la correction : elle se rouvre au même endroit
     const B = JSON.parse(sessionStorage.getItem('hgg-quiz-fin-back') || 'null'); sessionStorage.removeItem('hgg-quiz-fin-back');
     const F0 = load(FIN, null);
