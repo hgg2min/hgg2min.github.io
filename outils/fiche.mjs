@@ -13,6 +13,7 @@
 //   % acteurs | phrase      % chiffres | phrase      % espaces | phrase   → index
 //   %% Nom du groupe | étiquette courte pour le lexique
 //   ! Nom | id-de-la-carte | description
+//   [fig:nom | légende]                             → graphique ou schéma (outils/figures/nom.svg) sous la carte ou l'encadré au même retrait
 // Balises dans le texte : {d:date} {p:acteur} {l:lieu} {c:chiffre} {t:notion} *italique* ^{exposant}
 
 import fs from 'node:fs';
@@ -80,10 +81,16 @@ for (const raw of lines) {
     let id = null;
     rest = rest.replace(/\s*\{#([a-z0-9-]+)\}\s*$/, (_, x) => { id = x; return ''; });
     term = term.replace(/\s*\{#([a-z0-9-]+)\}\s*$/, (_, x) => { id = x; return ''; });
-    const node = { type: 'entry', term, rest, pts: [], subs: [], loc: ssCode };
+    const node = { type: 'entry', term, rest, pts: [], subs: [], figs: [], loc: ssCode };
     if (level === 0) { node.id = uniq(id || slug(plain(term))); sec.items.push(node); stack = [node]; }
     else { const parent = stack[level - 1]; if (!parent) throw new Error('Retrait sans carte parente : ' + line); node.anchor = stack[0].id; parent.subs.push(node); stack[level] = node; stack.length = level + 1; }
     continue;
+  }
+  if ((m = line.match(/^\[fig:([a-z0-9-]+)\s*(?:\|\s*(.*?))?\]$/))) {
+    const owner = stack[indent / 2]; if (!owner) throw new Error('Figure sans carte : ' + line);
+    const f = path.join(ROOT, 'outils', 'figures', m[1] + '.svg');
+    if (!fs.existsSync(f)) throw new Error('Figure introuvable : outils/figures/' + m[1] + '.svg');
+    owner.figs.push({ svg: fs.readFileSync(f, 'utf8').trim(), cap: m[2] || '' }); continue;
   }
   if ((m = line.match(/^- (.*)$/))) { const owner = stack[indent / 2]; if (!owner) throw new Error('Point sans carte : ' + line); owner.pts.push(m[1]); continue; }
   throw new Error('Ligne non reconnue : ' + line);
@@ -96,11 +103,12 @@ function renderNode(n, depth) {
   const head = `<span class="term">${md(n.term)}</span>${n.rest ? ' ' + md(n.rest) : ''}`;
   const pts = n.pts.length ? `\n${p}  <ul class="pts">\n${n.pts.map((x) => `${p}    <li>${md(x)}</li>`).join('\n')}\n${p}  </ul>` : '';
   const subs = n.subs.map((s) => renderNode(s, depth + 1)).join('');
+  const figs = n.figs.map((f) => `\n${p}  <figure class="fig">${f.svg}${f.cap ? `<figcaption>${md(f.cap)}</figcaption>` : ''}</figure>`).join('');
   if (depth === 0) {
     if (!n.pts.length) throw new Error(`La carte « ${n.term} » doit avoir au moins un point (-)`);
-    return `\n  <div class="entry" id="${n.id}">\n    ${head}${pts.replace(/\n {4}/g, '\n    ')}${subs}\n  </div>\n  <div class="divider"></div>\n`;
+    return `\n  <div class="entry" id="${n.id}">\n    ${head}${pts.replace(/\n {4}/g, '\n    ')}${figs}${subs}\n  </div>\n  <div class="divider"></div>\n`;
   }
-  return `\n${p}<div class="sub">\n${p}  ${head}${pts}${subs}\n${p}</div>`;
+  return `\n${p}<div class="sub">\n${p}  ${head}${pts}${figs}${subs}\n${p}</div>`;
 }
 
 let body = '';

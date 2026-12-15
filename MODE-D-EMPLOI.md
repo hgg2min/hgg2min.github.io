@@ -72,6 +72,31 @@ Les fiches n°1, 2, 3, 4 et 6 du thème 1 sont produites à partir d'un fichier 
 **Boîte à outils (fiche 1, partie VII).** La fiche Géopolitique se termine par 43 définitions générales et grilles d'analyse, à réutiliser dans tous les chapitres : l'État, la nation et la souveraineté (État-nation, autodétermination, *uti possidetis*, responsabilité de protéger), les identités (nationalisme, irrédentisme, minorité, diaspora), la hiérarchie des puissances (superpuissance, puissance moyenne et émergente, hégémonie, empire, polarité, ordre international, équilibre des puissances, révisionnisme, piège de Thucydide), la sécurité (sécurité collective, alliance, dissuasion, dilemme de sécurité, neutralité, guerre asymétrique, terrorisme), les espaces (État tampon, État pivot, État failli, zone grise, interface, détroits, espaces maritimes, ressources) et la méthode (enjeu, rapport de force, temporalités, mondialisation, régionalisation, sanctions, puissance normative). Chaque article a son complément derrière le chevron ⌄ et apparaît dans l'encyclopédie, les quiz et les flashcards du chapitre 1.
 Pour corriger ou compléter l'une de ces fiches (par exemple avec tes notes manuscrites), le plus simple est de demander à Claude : « ajoute à la fiche 1939 telle notion dans telle partie ».
 
+## Cours d'économie (en parallèle des cours d'HGG)
+
+Le cours d'économie (1 h par semaine) correspond au **thème 3 du module 1**, « L'économie mondiale d'un siècle à l'autre ». Il n'est pas affiché comme un grand thème à part : sur l'accueil, il forme une **petite bande « Éco »** (couleur bleu-vert) rangée **juste sous les fiches d'HGG du thème 1**, au-dessus de « À venir dans ce module ».
+
+**Les chapitres, rangés par époque** (chacun relié au chapitre d'HGG de la même période) :
+
+| Chapitre | Époque | Fichier | En parallèle de (HGG) |
+|---|---|---|---|
+| Éco 1 · Croissance et développement : les notions de base | toutes époques | `M1-T3-C1-croissance-developpement` | 1. Géopolitique |
+| Éco 2 · Avant 1914 : la première mondialisation économique | 1870-1914 | `M1-T3-C2-premiere-mondialisation` | 2. Le monde en 1913 |
+| Éco 3 · 1914-1929 : économie de guerre et années 1920 | 1914-1929 | `M1-T3-C3-guerre-annees-1920` | 3. Le monde en 1939 |
+| Éco 4 · 1929-1939 : la grande crise et les nouvelles réponses | 1929-1939 | `M1-T3-C4-crise-1929` | 3. Le monde en 1939 |
+| Éco 5 · Les modèles de croissance de 1945 à nos jours, et la finance internationale | 1945 → aujourd'hui | *à venir* | 4, 5 et 6 |
+
+- Chaque carte « Éco » de la bande indique son époque, le ou les chapitres d'HGG correspondants (liens), et les boutons **Lire** et **PDF**.
+- Dans l'autre sens, chaque carte d'HGG porte une petite pastille **« Éco 3 · 1914-1929 »** (par exemple) qui fait descendre jusqu'au cours d'éco de la même époque.
+- Ces fiches sont des fiches comme les autres : lexique, encyclopédie, recherche, PDF, hors ligne, « Me tester »… Dans « Mes cours » (haut de l'accueil), leur numéro est précédé de **É** et leur nom court de « Éco · ».
+- Le module 1 affiche « 6 fiches · 4 en éco ».
+
+**Où c'est réglé.** Dans `programme.json`, le thème 3 du module 1 porte `"matiere": "eco"` et un bloc `"parallele"` : le thème d'HGG qu'il accompagne (`"theme": 1`) et, pour chaque chapitre d'éco, son époque (`"epoque"`) et les chapitres d'HGG correspondants (`"hgg": [3]`). Un chapitre sans fiche s'affiche en pointillés « À venir » avec son titre (`"titre"`). Pour ajouter l'Éco 5, il suffit d'écrire `sources/M1-T3-C5-….txt` puis `node outils/fiche.mjs sources/M1-T3-C5-….txt`.
+
+**Graphiques et schémas.** Les graphiques et schémas du cours (TCAM, frise de la croissance, Rostow, Kuznets, découplage PIB/CO₂, donut, Easterlin, cercle fordiste, travail à la chaîne, circuit des réparations, bulle financière, offre et demande, krach, cycle de Minsky, schéma de Keynes, enchaînement de la crise de 1929, Aghion) ont été **redessinés** à partir des photos : ils sont nets, s'adaptent au téléphone, au mode sombre et à l'impression. Chacun est un fichier `outils/figures/<nom>.svg`. Dans une source, on place un graphique sous une carte avec une ligne `[fig:nom | légende]`, au même retrait que la carte (ou que l'encadré) qu'il illustre.
+
+**Confidentialité.** Le cours est reformulé ; ni le nom du professeur, ni les photocopies distribuées ne sont publiés (le texte sur la crise de 1929 est seulement résumé).
+
 ## Menu
 
 - **☰ en haut à gauche** : ouvre le menu du site. En haut, **⚙ Réglages** (jour / nuit / auto). Dans une fiche, il affiche ensuite le **plan de la fiche** (parties et sous-parties, lexique, index), puis les pages du site en détail (accueil, lexique, outils de révision et chacun de leurs outils). Les fiches se trouvent sur l'accueil.

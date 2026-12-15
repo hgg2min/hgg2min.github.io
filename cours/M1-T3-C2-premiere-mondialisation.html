@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avant 1914 : la première mondialisation économique — Fiches cartes</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1C1C1A; --paper:#fff;
+  --cyan:#A9E4DC; --tag:#B3372C; --person:#1E7A4C; --place:#C23B82; --gold:#9C7A1E;
+  --bullet:#B9B2A4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:#FAF9F6}
+a{color:inherit}
+a.autolink{text-decoration:none;border-bottom:1px dotted currentColor;cursor:pointer}
+a.autolink:hover{border-bottom-style:solid}
+:target{animation:flash-highlight 1.8s ease}
+@keyframes flash-highlight{from{background:#FFF1B8}to{background:transparent}}
+
+/* ---- top bar / sommaire ---- */
+.topbar{position:sticky;top:0;z-index:50;background:#1C1C1A;color:#fff;padding:10px 24px;
+  display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:13px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.topbar b{font-size:14px;margin-right:10px;white-space:nowrap}
+.topbar a{opacity:.82;text-decoration:none;padding:3px 7px;border-radius:5px;white-space:nowrap}
+.topbar a:hover{opacity:1;background:rgba(255,255,255,.12)}
+.topbar .grp-I a{border-bottom:2px solid #3FAE7A}
+.topbar .grp-II a{border-bottom:2px solid #3F84C8}
+.topbar .grp-III a{border-bottom:2px solid #D9594A}
+.topbar .grp-IV a{border-bottom:2px solid #A87BC9}
+.topbar .grp-V a{border-bottom:2px solid #3FA7B0}
+.topbar .grp-idx a{border-bottom:2px solid #9A9284}
+
+.page{max-width:min(1680px,94vw);margin:0 auto;padding:44px 48px 120px}
+
+.masthead{text-align:center;padding:10px 0 34px;border-bottom:3px solid #1C1C1A;margin-bottom:30px}
+.masthead h0{display:block;font-size:36px;font-weight:800;margin:0 0 6px}
+.masthead p{margin:0;color:#6b6456;font-size:14px}
+.masthead .tagline{font-style:italic}
+.introbox{max-width:680px;margin:18px auto 0;text-align:left;background:#F3F1EC;
+  border:1px solid #E4E0D8;border-left:4px solid #5B564C;border-radius:10px;
+  padding:16px 20px;font-size:13.3px;line-height:1.56;color:#3A362E}
+.introbox-title{margin:0 0 8px;font-size:11px;font-weight:800;text-transform:uppercase;
+  letter-spacing:.5px;color:#5B564C}
+.introbox p{margin:0 0 9px;color:inherit;font-size:inherit}
+.introbox p:last-child{margin-bottom:0}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;margin-top:16px;font-size:12.5px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:13px;height:13px;border-radius:3px;display:inline-block}
+
+/* ---- part banners (solid I=green II=blue III=red, index=neutral) ---- */
+.partband{color:#fff;font-weight:800;font-size:29px;padding:18px 26px;border-radius:12px;margin:50px 0 24px;letter-spacing:.2px}
+.partband .sub{display:block;font-size:14.5px;font-weight:500;opacity:.88;margin-top:5px;border:none;padding:0;margin-left:0}
+.idxband{background:#5B564C}
+
+/* ---- subpart header (pastel tint of the part's color) ---- */
+.hdr{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:#9A9284;margin:0 0 4px}
+.rule{height:3px;background:var(--accent);margin-bottom:10px;border-radius:2px}
+h1{font-size:28px;margin:0 0 8px;color:var(--accent);background:var(--accent-soft);
+   padding:11px 19px;border-radius:11px;display:inline-block}
+.sub2{font-size:18px;color:#6b6456;margin:0 0 16px;max-width:1150px}
+
+/* ---- numbered sub-section wash (used inside Part I) ---- */
+.wash{background:var(--accent-soft);border-radius:8px;padding:2px 16px;margin-bottom:4px}
+h2{font-size:21px;margin:28px 0 4px;color:var(--accent);opacity:.85}
+
+/* ---- notion entries ---- */
+.entry{font-size:21px;line-height:1.48;padding:12px 0;max-width:1150px}
+.term{font-weight:700;border-radius:4px;padding:1px 8px;background:var(--cyan);
+  font-size:23px;display:inline-block;margin-bottom:5px}
+.entry > .term{font-size:28px;padding:2px 12px;margin-bottom:9px;letter-spacing:.1px}
+.date{font-weight:700;color:var(--tag)}
+.person{font-weight:600;color:var(--person)}
+.place{font-weight:600;color:var(--place)}
+.chiffre{font-weight:700;color:var(--gold)}
+.sub{margin:8px 0 0 28px;padding:7px 0 7px 20px;border-left:3px solid #D8D2C6}
+.divider{height:1px;background:#E4E0D8;margin:0}
+
+/* ---- key-point bullet lists (muted, non-distracting) ---- */
+.pts{margin:2px 0 0 0;padding-left:17px}
+.pts li{margin:2px 0}
+.pts li::marker{color:var(--bullet)}
+
+/* ---- plan ultra détaillé : arbre façon "arborescence de code" ---- */
+.progtree{font-family:'SF Mono','Consolas','Menlo',monospace;font-size:12.3px;line-height:1.62;
+  background:#20201D;color:#E8E4DA;border-radius:12px;padding:20px 22px;overflow-x:auto;
+  white-space:pre;box-shadow:inset 0 0 0 1px #3A3832}
+.tnode{white-space:pre}
+.tconn{color:#6B6456;white-space:pre}
+.tlabel{color:#E8E4DA;white-space:normal}
+.tlabel a{color:inherit;text-decoration:none;border-bottom:1px dotted #8A8371}
+.tlabel a:hover{border-bottom-style:solid;border-bottom-color:currentColor}
+.tnode.nd-part .tlabel{font-weight:800;font-size:13.5px;letter-spacing:.2px}
+.tnode.nd-part{margin-top:10px}
+.tnode.nd-sub .tlabel{font-weight:700}
+.tnode.nd-sec .tlabel{font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.4px;opacity:.85}
+.tnode.nd-entry .tlabel{font-weight:400;color:#C9C4B6}
+@media (max-width:640px){.progtree{font-size:10.8px;padding:14px 10px}}
+
+/* ---- lexique alphabétique : style "index de concordance", dense et sobre ---- */
+.lexcompact{font-size:14.5px}
+.lexcols{column-width:300px;column-gap:38px;column-fill:auto}
+.lexletter{font-size:15px;font-weight:800;color:#1C1C1A;background:none;display:block;
+  padding:0;margin:16px 0 3px;break-inside:avoid;break-after:avoid-column}
+.lexletter:first-child{margin-top:0}
+.lexitem{break-inside:avoid;display:block;padding:1px 0 1px 15px;text-indent:-15px;
+  line-height:1.5}
+.lexitem a{text-decoration:none}
+.lexitem a:hover .term-lex,.lexitem a:hover .person{text-decoration:underline}
+.lexitem::before{content:"–\00a0";color:#9A9284}
+.term-lex{font-weight:700;color:#0F7A82}
+.lexitem .loc{font-size:11.5px;color:#9A9284;white-space:nowrap}
+.lex-notion{font-weight:700;color:#1C5FA8}
+.lex-auteur{font-weight:600;color:#1E7A4C}
+.lex-echelle{font-weight:600;color:#7A4C9C}
+.lex-chiffre{font-weight:700;color:#B8911F}
+
+/* ---- grands titres de catégorie du lexique (et de l'index) ---- */
+.biglex,.idxh1biglex{font-size:34px;font-weight:800;margin:4px 0 14px;padding-bottom:8px;
+  border-bottom:4px solid currentColor;display:inline-block;letter-spacing:.2px;background:none}
+#lex-notions,#lex-auteurs,#lex-echelles{margin-bottom:10px}
+
+/* ---- index / glossary sections ---- */
+.idxh1{background:none;color:#1C1C1A;padding:0;font-size:22px;margin:0 0 4px}
+.idxgrp{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:#8A8371;
+  margin:26px 0 8px;padding-bottom:4px;border-bottom:1px solid #E4E0D8}
+.idxgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px 28px;font-size:13.5px;line-height:1.4}
+@media (min-width:1050px){.idxgrid{grid-template-columns:1fr 1fr 1fr}}
+@media (min-width:1500px){.idxgrid{grid-template-columns:1fr 1fr 1fr 1fr}}
+.idxgrid div{padding:3px 0}
+.idxgrid a{text-decoration:none}
+.idxgrid a:hover .person,.idxgrid a:hover .place,.idxgrid a:hover .chiffre{text-decoration:underline}
+
+@media print{
+  .topbar{display:none}
+  .page{padding:0 8px;max-width:none}
+  .entry{page-break-inside:avoid}
+  .partband{page-break-before:always;margin-top:0}
+}
+@media (max-width:640px){
+  .idxgrid{grid-template-columns:1fr}
+}
+
+/* ---- graphiques et schémas (cours d'économie) ---- */
+.fig{margin:14px 0 6px;max-width:620px;background:#fff;border:1px solid #E4E0D8;border-radius:12px;padding:12px 14px 10px;color:#1C1C1A;page-break-inside:avoid}
+.fig svg{display:block;width:100%;height:auto;font-family:'Inter',system-ui,sans-serif}
+.fig figcaption{margin-top:6px;font-size:13px;line-height:1.4;color:#6b6456;font-style:italic}
+.sub .fig{max-width:560px}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <b>Éco 2 · 1870-1914 — sommaire</b>
+  <span class="grp-idx"><a href="#lex-notions">Lexique</a></span>
+  <a href="#intro">Introduction</a>
+  <span class="grp-I"><a href="#I-A">I.A</a> <a href="#I-B">I.B</a></span>
+  <span class="grp-II"><a href="#II-A">II.A</a> <a href="#II-B">II.B</a></span>
+  <span class="grp-idx"><a href="#acteurs">Acteurs</a></span>
+</nav>
+
+<div class="page">
+
+  <div class="masthead">
+    <h0>Avant 1914&nbsp;: la première mondialisation économique</h0>
+    <p class="tagline">Cours d'économie (1 h par semaine) — en parallèle du chapitre «&nbsp;Le monde en 1913&nbsp;»</p>
+    <div class="introbox">
+      <p class="introbox-title">Ce que pose l'introduction du cours</p>
+      <p>Entre <span class="date">1870</span> et <span class="date">1914</span>, les économies nationales s'ouvrent comme jamais&nbsp;: marchandises, capitaux et hommes circulent dans un cadre libéral organisé autour de <span class="place">Londres</span>, de la livre sterling et de l'or. C'est la «&nbsp;première mondialisation&nbsp;» (<span class="person">Suzanne Berger</span>), dont le niveau d'ouverture ne sera retrouvé qu'après <span class="date">1970</span>. Le chapitre montre ses mécanismes, et pourquoi la guerre de <span class="date">1914</span> y met brutalement fin.</p>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--cyan)"></i>notion</span>
+      <span><i style="background:var(--tag)"></i>date / événement-repère</span>
+      <span><i style="background:var(--person)"></i>acteur (pays, personne, organisation, opinion)</span>
+      <span><i style="background:var(--place)"></i>échelle / espace</span>
+      <span><i style="background:var(--gold)"></i>chiffre clé</span>
+    </div>
+  </div>
+
+
+<div class="partband idxband">Lexique alphabétique
+    <span class="sub">Nom ou notion &rarr; son emplacement dans le dossier. Cliquez pour y aller directement ; pour les portraits complets des acteurs, les chiffres clés et les descriptions détaillées, voir plus bas les sections Acteurs / Chiffres / Échelles.</span>
+</div>
+
+<section id="lex-notions">
+<h1 class="biglex" style="color:#1C5FA8;border-color:#1C5FA8">Notions</h1>
+<div class="sub2">10 notions et concepts du cours, classés A à Z.</div>
+<div class="lexcompact"><div class="lexcols">
+<div class="lexletter">D</div>
+<div class="lexitem"><a href="#eco-2e-revolution"><span class="lex-notion">Deuxième révolution industrielle</span></a> <span class="loc">II.A</span></div>
+<div class="lexitem"><a href="#eco-dit"><span class="lex-notion">DIT</span></a> <span class="loc">I.A</span></div>
+<div class="lexletter">E</div>
+<div class="lexitem"><a href="#eco-etalon-or"><span class="lex-notion">Étalon-or</span></a> <span class="loc">I.B</span></div>
+<div class="lexletter">L</div>
+<div class="lexitem"><a href="#eco-late-comers"><span class="lex-notion">Late comers</span></a> <span class="loc">II.A</span></div>
+<div class="lexitem"><a href="#eco-liberalisme"><span class="lex-notion">Libéralisme économique</span></a> <span class="loc">I.A</span></div>
+<div class="lexitem"><a href="#eco-libre-echange"><span class="lex-notion">Libre-échange britannique</span></a> <span class="loc">I.A</span></div>
+<div class="lexletter">P</div>
+<div class="lexitem"><a href="#eco-premiere-mondialisation"><span class="lex-notion">Première mondialisation</span></a> <span class="loc">Intro</span></div>
+<div class="lexitem"><a href="#eco-libre-echange"><span class="lex-notion">Protectionnisme éducateur</span></a> <span class="loc">I.A</span></div>
+<div class="lexletter">R</div>
+<div class="lexitem"><a href="#eco-rupture-1914"><span class="lex-notion">Rupture de 1914</span></a> <span class="loc">II.B</span></div>
+<div class="lexletter">S</div>
+<div class="lexitem"><a href="#eco-smi"><span class="lex-notion">SMI et régime de change</span></a> <span class="loc">I.B</span></div>
+</div></div>
+</section>
+
+<section id="lex-auteurs">
+<h1 class="biglex" style="color:#1E7A4C;border-color:#1E7A4C">Auteurs</h1>
+<div class="sub2">4 acteurs — dirigeants, penseurs, organisations — classés A à Z.</div>
+<div class="lexcompact"><div class="lexcols">
+<div class="lexletter">A</div>
+<div class="lexitem"><a href="#act-allemagne-etats-unis-japon"><span class="lex-auteur">Allemagne, États-Unis, Japon</span></a> <span class="loc">Puissances</span></div>
+<div class="lexletter">F</div>
+<div class="lexitem"><a href="#act-friedrich-list"><span class="lex-auteur">Friedrich List</span></a> <span class="loc">Auteurs</span></div>
+<div class="lexletter">G</div>
+<div class="lexitem"><a href="#act-grande-bretagne"><span class="lex-auteur">Grande-Bretagne</span></a> <span class="loc">Puissances</span></div>
+<div class="lexletter">S</div>
+<div class="lexitem"><a href="#act-suzanne-berger"><span class="lex-auteur">Suzanne Berger</span></a> <span class="loc">Auteurs</span></div>
+</div></div>
+</section>
+
+
+  <section id="intro" style="--accent:#6B6456;--accent-soft:#EFEDE7">
+  <div class="hdr">Éco 2 · 1870-1914 · Introduction</div>
+  <div class="rule"></div>
+  <h1>Le cadre</h1>
+  <div class="sub2">Ce que la guerre va détruire&nbsp;: un monde ouvert, libéral et adossé à l'or.</div>
+
+  <div class="entry" id="eco-premiere-mondialisation">
+    <span class="term">Première mondialisation</span> (<span class="person">Suzanne Berger</span>)
+      <ul class="pts">
+        <li>entre <span class="date">1870</span> et <span class="date">1914</span>&nbsp;: ouverture croissante des économies nationales</li>
+        <li>intensification des migrations humaines et des transferts culturels</li>
+        <li>ce taux d'ouverture n'est retrouvé qu'après <span class="date">1970</span></li>
+      </ul>
+  </div>
+
+  </section>
+
+<div class="partband" style="background:#1E7A4C">I. Une économie ouverte et libérale</div>
+
+  <section id="I-A" style="--accent:#1E7A4C;--accent-soft:#D9EFE3">
+  <div class="hdr">I. Une économie ouverte et libérale · A</div>
+  <div class="rule"></div>
+  <h1>A. Le libéralisme économique</h1>
+  <div class="sub2">Une ouverture voulue et organisée.</div>
+
+  <div class="entry" id="eco-liberalisme">
+    <span class="term">Libéralisme économique</span>
+      <ul class="pts">
+        <li>ouverture croissante, due à une politique active de promotion du libéralisme</li>
+        <li>trois grands flux&nbsp;: marchandises, matières premières, capitaux</li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="eco-libre-echange">
+    <span class="term">Libre-échange britannique</span> (<span class="date">1830&#8209;1840</span>)
+      <ul class="pts">
+        <li>la <span class="person">Grande-Bretagne</span>, économie dominante, promeut le libre-échange&nbsp;: elle a tout à y gagner</li>
+      </ul>
+      <div class="sub">
+        <span class="term">Protectionnisme éducateur</span> (<span class="person">Friedrich List</span>, <span class="date">1841</span>)
+        <ul class="pts">
+          <li>réponse allemande&nbsp;: protéger d'abord ses industries naissantes pour les faire émerger, puis s'ouvrir au monde</li>
+        </ul>
+      </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="eco-dit">
+    <span class="term">DIT</span> (division internationale du travail)
+      <ul class="pts">
+        <li>attribution à chaque partie du monde d'une tâche dans la production</li>
+        <li>avant <span class="date">1914</span>&nbsp;: l'<span class="place">Europe</span> industrielle importe des matières premières et exporte des produits manufacturés</li>
+      </ul>
+  </div>
+
+  </section>
+
+  <section id="I-B" style="--accent:#1E7A4C;--accent-soft:#D9EFE3">
+  <div class="hdr">I. Une économie ouverte et libérale · B</div>
+  <div class="rule"></div>
+  <h1>B. L'étalon-or</h1>
+  <div class="sub2">Un système monétaire international stable, centré sur Londres.</div>
+
+  <div class="entry" id="eco-etalon-or">
+    <span class="term">Étalon-or</span> (<i>gold standard</i>, <span class="date">1870&#8209;1914</span>)
+      <ul class="pts">
+        <li>chaque monnaie (franc, mark, livre, dollar) vaut un poids fixe d'or et peut être convertie en or</li>
+        <li>système fondé sur la livre sterling et l'or&nbsp;: parités fixes, confiance, échanges facilités</li>
+        <li>il s'effondre avec la guerre&nbsp;: la convertibilité est suspendue dès <span class="date">août 1914</span></li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="eco-smi">
+    <span class="term">SMI et régime de change</span>
+      <ul class="pts">
+        <li><span class="term">SMI</span> (système monétaire international)&nbsp;: le cadre des relations monétaires qui accompagne les échanges commerciaux et financiers</li>
+        <li><span class="term">régime de change</span>&nbsp;: ensemble des règles qui fixent les parités entre les monnaies</li>
+        <li>les deux sont indissociables&nbsp;; quand une crise éclate, on change souvent de système monétaire</li>
+      </ul>
+  </div>
+
+  </section>
+
+<div class="partband" style="background:#1C5FA8">II. Une croissance qui s'accélère</div>
+
+  <section id="II-A" style="--accent:#1C5FA8;--accent-soft:#DCE8F7">
+  <div class="hdr">II. Une croissance qui s'accélère · A</div>
+  <div class="rule"></div>
+  <h1>A. L'accélération de 1870</h1>
+  <div class="sub2">L'âge des late comers et de la 2<sup>e</sup> révolution industrielle.</div>
+
+  <div class="entry" id="eco-late-comers">
+    <span class="term">Late comers</span>
+      <ul class="pts">
+        <li>à partir de <span class="date">1870</span>, de nouveaux pays industriels rattrapent la <span class="person">Grande-Bretagne</span>&nbsp;: <span class="person">Allemagne</span>, <span class="person">États-Unis</span>, <span class="person">Japon</span></li>
+        <li>l'État y joue souvent un rôle moteur (protection, banques, infrastructures)</li>
+        <li>c'est le «&nbsp;décollage&nbsp;» (<i>take off</i>) décrit par <span class="person">Rostow</span></li>
+      </ul>
+  </div>
+  <div class="divider"></div>
+
+  <div class="entry" id="eco-2e-revolution">
+    <span class="term">Deuxième révolution industrielle</span>
+      <ul class="pts">
+        <li>moteur, électricité, chimie, puis usines et travail à la chaîne au début du XX<sup>e</sup> siècle</li>
+        <li>ouvre la période «&nbsp;schumpétérienne&nbsp;» (<span class="date">1870&#8209;1973</span>) des grandes vagues d'innovations</li>
+      </ul>
+  </div>
+
+  </section>
+
+  <section id="II-B" style="--accent:#1C5FA8;--accent-soft:#DCE8F7">
+  <div class="hdr">II. Une croissance qui s'accélère · B</div>
+  <div class="rule"></div>
+  <h1>B. Une mondialisation qui se brise</h1>
+  <div class="sub2">La guerre de 1914 met fin à cet équilibre.</div>
+
+  <div class="entry" id="eco-rupture-1914">
+    <span class="term">Rupture de 1914</span>
+      <ul class="pts">
+        <li>fin de la convertibilité des monnaies en or, contrôle des échanges, économies tournées vers la guerre</li>
+        <li>le monde ne retrouvera pas avant longtemps le niveau d'ouverture de <span class="date">1913</span></li>
+        <li>dans les années <span class="date">1920</span>, la tentative de reconstruire un système monétaire mondial échouera (voir Éco 3)</li>
+      </ul>
+  </div>
+
+  </section>
+
+ <div class="partband idxband">Index de révision
+    <span class="sub">Acteurs, chiffres clés et échelles/espaces du cours — cliquez un nom pour revenir à sa fiche.</span>
+</div>
+<section id="acteurs">
+<h1 class="idxh1biglex" style="color:#1E7A4C;border-color:#1E7A4C">Acteurs</h1>
+<div class="sub2">Les acteurs du chapitre.</div>
+<h3 class="idxgrp">Auteurs</h3>
+<div class="idxgrid">
+<div id="act-suzanne-berger"><a href="#eco-premiere-mondialisation"><span class="person">Suzanne Berger</span></a> — politiste américaine&nbsp;: <i>Notre première mondialisation</i> (2003)</div>
+<div id="act-friedrich-list"><a href="#eco-libre-echange"><span class="person">Friedrich List</span></a> — économiste allemand&nbsp;: le protectionnisme éducateur (1841)</div>
+</div>
+<h3 class="idxgrp">Puissances</h3>
+<div class="idxgrid">
+<div id="act-grande-bretagne"><a href="#eco-libre-echange"><span class="person">Grande-Bretagne</span></a> — économie dominante, cœur de l'étalon-or et du libre-échange</div>
+<div id="act-allemagne-etats-unis-japon"><a href="#eco-late-comers"><span class="person">Allemagne, États-Unis, Japon</span></a> — les late comers qui rattrapent après 1870</div>
+</div>
+</section>
+
+</div>
+
+<script>
+(function(){
+  var indexSections = ['acteurs','chiffres','espaces'];
+  var nameMap = {};
+  var counter = 0;
+
+  function normalize(s){
+    return s.replace(/ /g,' ').replace(/\s+/g,' ').trim();
+  }
+
+  // 1) Give every index entry a stable id, and record every name/place/figure
+  //    it contains so body mentions can link back to it.
+  indexSections.forEach(function(secId){
+    var sec = document.getElementById(secId);
+    if(!sec) return;
+    var divs = sec.querySelectorAll('.idxgrid > div');
+    divs.forEach(function(div){
+      if(!div.id){
+        div.id = 'idx-' + (counter++);
+      }
+      var spans = div.querySelectorAll('span.person, span.place, span.chiffre');
+      spans.forEach(function(span){
+        var key = normalize(span.textContent);
+        if(key && !(key in nameMap)){
+          nameMap[key] = div.id;
+        }
+      });
+    });
+  });
+
+  // 2) Walk every other person/place/chiffre mention in the document and,
+  //    where its text matches an index entry, wrap it in a link to that entry.
+  var candidates = document.querySelectorAll('span.person, span.place, span.chiffre');
+  candidates.forEach(function(span){
+    if(span.closest('#acteurs, #chiffres, #espaces')) return;
+    if(span.closest('a')) return;
+    var key = normalize(span.textContent);
+    var targetId = nameMap[key];
+    if(targetId){
+      var a = document.createElement('a');
+      a.href = '#' + targetId;
+      a.className = 'autolink';
+      span.parentNode.insertBefore(a, span);
+      a.appendChild(span);
+    }
+  });
+})();
+
+// 3) Make every in-page link land in the middle of the screen instead of
+//    jumping to the very top (where the sticky nav bar can hide/cut it off).
+(function(){
+  function centerOn(id, smooth){
+    if(!id) return;
+    var el = document.getElementById(id);
+    if(!el) return;
+    el.scrollIntoView({behavior: smooth ? 'smooth' : 'auto', block: 'center'});
+  }
+
+  // Let the browser follow the link normally (so the URL hash really changes
+  // and the native :target CSS flash-highlight still fires), then nudge the
+  // scroll position to the middle of the screen right after.
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a[href^="#"]');
+    if(!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if(!id) return;
+    if(!document.getElementById(id)) return;
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){ centerOn(id, true); });
+    });
+  });
+
+  // Direct load / refresh on a URL that already has a hash.
+  if(window.location.hash){
+    window.addEventListener('load', function(){
+      setTimeout(function(){ centerOn(window.location.hash.slice(1), false); }, 50);
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

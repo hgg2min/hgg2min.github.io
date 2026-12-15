@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 150" font-size="13" fill="currentColor" role="img" aria-label="Les limites écologiques de la croissance"><defs><marker id="ah-eco" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<text x="70" y="62" text-anchor="middle">Ressources</text><text x="70" y="80" text-anchor="middle">naturelles</text><text x="70" y="98" text-anchor="middle">épuisables</text>
+<path d="M130 60 C150 40 170 40 190 52" fill="none" stroke="#3FAE7A" stroke-width="2" marker-end="url(#ah-eco)"/><path d="M130 80 H186" fill="none" stroke="#3FAE7A" stroke-width="2" marker-end="url(#ah-eco)"/><path d="M130 100 C150 120 170 120 190 108" fill="none" stroke="#3FAE7A" stroke-width="2" marker-end="url(#ah-eco)"/>
+<ellipse cx="250" cy="80" rx="58" ry="40" fill="none" stroke="#D9594A" stroke-width="2.5"/><text x="250" y="76" text-anchor="middle" fill="#D9594A" font-weight="700">Croissance</text><text x="250" y="94" text-anchor="middle" fill="#D9594A" font-weight="700">du PIB</text>
+<path d="M312 80 H352" stroke="currentColor" stroke-width="2" marker-end="url(#ah-eco)"/>
+<text x="362" y="56">– déchets</text><text x="362" y="84">– pollution</text><text x="362" y="112">– rejets de GES</text>
+</svg>

@@ -30,7 +30,8 @@ Publié sur **https://hgg2min.github.io/** (dépôt `hgg2min/hgg2min.github.io`,
 |---|---|
 | `sources/*.txt` | Texte source d'une fiche de cours (format décrit en tête de `outils/fiche.mjs`) |
 | `outils/fiche.mjs` | Génère `cours/<fiche>.html` à partir d'une source : `node outils/fiche.mjs sources/X.txt` |
-| `cours/*.html` | Les 6 fiches du thème 1 du module 1 (M1-T1-C1 à C6), dans la DA de la fiche « Guerre froide » |
+| `cours/*.html` | Les 6 fiches du thème 1 du module 1 (M1-T1-C1 à C6), dans la DA de la fiche « Guerre froide », et 4 fiches d'éco (M1-T3-C1 à C4) |
+| `outils/figures/*.svg` | Graphiques et schémas redessinés (cours d'éco), insérés dans une source par `[fig:nom \| légende]` |
 | `outils/modele/` | CSS et JS communs des fiches |
 | `explications/*.json` | Contexte et explication de chaque article de fiche (repliés derrière un chevron) |
 | `programme.json` | Modules, thèmes, chapitres ; quelles fiches sont prêtes |
@@ -77,6 +78,7 @@ Publié sur **https://hgg2min.github.io/** (dépôt `hgg2min/hgg2min.github.io`,
 
 ## Ce qui reste à faire
 
+- **Cours d'éco** (thème 3 du module 1, `"matiere": "eco"` dans `programme.json`) : affiché en petite bande « Éco » sous les fiches du thème 1, chaque chapitre relié au chapitre d'HGG de la même époque. 4 chapitres prêts (notions, 1870-1914, 1914-1929, 1929-1939) ; reste Éco 5 (1945 à nos jours + finance internationale).
 - **Fiches** : seul le **thème 1 du module 1** est prêt (6 fiches, M1-T1-C1 à C6). Restent les thèmes 2 et 3 du module 1, puis les modules 2 à 4. Ajouter les fiches au fur et à mesure (procédure dans `MODE-D-EMPLOI.md`, « Ajouter une nouvelle fiche »).
 - **Khôlles** : importer les sujets du document de la classe (en cours, sans diffuser le document lui-même).
 - **Frises / Placer** : séries de 10 dates autour d'un même thème, et beaucoup plus de dates.

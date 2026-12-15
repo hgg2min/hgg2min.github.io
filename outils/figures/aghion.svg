@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" font-size="13" fill="currentColor" role="img" aria-label="Économie d'imitation et économie d'innovation selon Philippe Aghion"><defs><marker id="ah-agh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect x="10" y="12" width="200" height="104" rx="10" fill="none" stroke="#3FAE7A" stroke-width="2"/><rect x="270" y="12" width="200" height="104" rx="10" fill="none" stroke="#3F84C8" stroke-width="2"/>
+<text x="110" y="34" text-anchor="middle" font-weight="700" fill="#3FAE7A">Économie d'imitation</text><text x="110" y="58" text-anchor="middle">Chine, Inde</text><text x="110" y="80" text-anchor="middle">on copie la frontière</text><text x="110" y="98" text-anchor="middle">technologique : rattrapage</text>
+<text x="370" y="34" text-anchor="middle" font-weight="700" fill="#3F84C8">Économie d'innovation</text><text x="370" y="58" text-anchor="middle">Corée du Sud, Taïwan,</text><text x="370" y="76" text-anchor="middle">États-Unis, (Europe)</text><text x="370" y="98" text-anchor="middle">on repousse la frontière : R&amp;D</text>
+<path d="M110 120 v28" stroke="currentColor" marker-end="url(#ah-agh)"/><path d="M370 120 v28" stroke="currentColor" marker-end="url(#ah-agh)"/>
+<text x="110" y="170" text-anchor="middle" font-weight="700" fill="#D9594A">croissance forte</text><text x="370" y="170" text-anchor="middle" font-weight="700" fill="#D9594A">croissance plus faible</text>
+<text x="240" y="194" text-anchor="middle" font-size="12" opacity=".75">plus on se rapproche de la frontière, plus il faut innover pour croître</text>
+</svg>

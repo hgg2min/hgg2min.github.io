@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 220" font-size="12.5" fill="currentColor" role="img" aria-label="Formation d'une bulle financière"><defs><marker id="ah-bul" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line x1="60" y1="185" x2="440" y2="185" stroke="currentColor" marker-end="url(#ah-bul)"/><line x1="60" y1="185" x2="60" y2="20" stroke="currentColor" marker-end="url(#ah-bul)"/>
+<text x="66" y="24">cours (valeur)</text><text x="438" y="203" text-anchor="end">temps</text>
+<line x1="62" y1="170" x2="420" y2="110" stroke="#3FAE7A" stroke-width="3"/><text x="300" y="150" fill="#3FAE7A" font-weight="700">valeur fondamentale</text><text x="300" y="165" fill="#3FAE7A" font-size="11">(bénéfices, chiffre d'affaires…)</text>
+<path d="M62 162 C150 150 200 140 230 132 C270 120 290 80 315 30" fill="none" stroke="#3F84C8" stroke-width="3"/><text x="320" y="34" fill="#3F84C8" font-weight="700">valeur en Bourse</text>
+<line x1="230" y1="132" x2="230" y2="185" stroke="#D9594A" stroke-dasharray="4 4"/><text x="230" y="200" text-anchor="middle" fill="#D9594A">spéculation</text>
+<line x1="60" y1="132" x2="230" y2="132" stroke="currentColor" stroke-opacity=".4" stroke-dasharray="4 4"/><text x="8" y="128" font-size="11">invest.</text><text x="8" y="141" font-size="11">massifs</text>
+<path d="M290 60 V122" stroke="#D9594A" stroke-width="1.6" marker-start="url(#ah-bul)" marker-end="url(#ah-bul)"/><ellipse cx="250" cy="88" rx="38" ry="20" fill="none" stroke="#D9594A"/><text x="250" y="86" text-anchor="middle" fill="#D9594A" font-size="11.5">bulle</text><text x="250" y="99" text-anchor="middle" fill="#D9594A" font-size="11.5">financière</text>
+</svg>

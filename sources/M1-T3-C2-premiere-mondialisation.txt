@@ -1,0 +1,68 @@
+titre: Avant 1914 : la première mondialisation économique
+sous-titre: Cours d'économie (1 h par semaine) — en parallèle du chapitre « Le monde en 1913 »
+court: Éco 2 · 1870-1914
+intro: Entre {d:1870} et {d:1914}, les économies nationales s'ouvrent comme jamais : marchandises, capitaux et hommes circulent dans un cadre libéral organisé autour de {l:Londres}, de la livre sterling et de l'or. C'est la « première mondialisation » ({p:Suzanne Berger}), dont le niveau d'ouverture ne sera retrouvé qu'après {d:1970}. Le chapitre montre ses mécanismes, et pourquoi la guerre de {d:1914} y met brutalement fin.
+
+# Introduction | Le cadre | Ce que la guerre va détruire : un monde ouvert, libéral et adossé à l'or.
+
+@Première mondialisation || ({p:Suzanne Berger}) {#eco-premiere-mondialisation}
+- entre {d:1870} et {d:1914} : ouverture croissante des économies nationales
+- intensification des migrations humaines et des transferts culturels
+- ce taux d'ouverture n'est retrouvé qu'après {d:1970}
+
+# I. Une économie ouverte et libérale
+
+## A. Le libéralisme économique | Une ouverture voulue et organisée.
+
+@Libéralisme économique || {#eco-liberalisme}
+- ouverture croissante, due à une politique active de promotion du libéralisme
+- trois grands flux : marchandises, matières premières, capitaux
+
+@Libre-échange britannique || ({d:1830-1840}) {#eco-libre-echange}
+- la {p:Grande-Bretagne}, économie dominante, promeut le libre-échange : elle a tout à y gagner
+  @Protectionnisme éducateur || ({p:Friedrich List}, {d:1841})
+  - réponse allemande : protéger d'abord ses industries naissantes pour les faire émerger, puis s'ouvrir au monde
+
+@DIT || (division internationale du travail) {#eco-dit}
+- attribution à chaque partie du monde d'une tâche dans la production
+- avant {d:1914} : l'{l:Europe} industrielle importe des matières premières et exporte des produits manufacturés
+
+## B. L'étalon-or | Un système monétaire international stable, centré sur Londres.
+
+@Étalon-or || (*gold standard*, {d:1870-1914}) {#eco-etalon-or}
+- chaque monnaie (franc, mark, livre, dollar) vaut un poids fixe d'or et peut être convertie en or
+- système fondé sur la livre sterling et l'or : parités fixes, confiance, échanges facilités
+- il s'effondre avec la guerre : la convertibilité est suspendue dès {d:août 1914}
+
+@SMI et régime de change || {#eco-smi}
+- {t:SMI} (système monétaire international) : le cadre des relations monétaires qui accompagne les échanges commerciaux et financiers
+- {t:régime de change} : ensemble des règles qui fixent les parités entre les monnaies
+- les deux sont indissociables ; quand une crise éclate, on change souvent de système monétaire
+
+# II. Une croissance qui s'accélère
+
+## A. L'accélération de 1870 | L'âge des late comers et de la 2^{e} révolution industrielle.
+
+@Late comers || {#eco-late-comers}
+- à partir de {d:1870}, de nouveaux pays industriels rattrapent la {p:Grande-Bretagne} : {p:Allemagne}, {p:États-Unis}, {p:Japon}
+- l'État y joue souvent un rôle moteur (protection, banques, infrastructures)
+- c'est le « décollage » (*take off*) décrit par {p:Rostow}
+
+@Deuxième révolution industrielle || {#eco-2e-revolution}
+- moteur, électricité, chimie, puis usines et travail à la chaîne au début du XX^{e} siècle
+- ouvre la période « schumpétérienne » ({d:1870-1973}) des grandes vagues d'innovations
+
+## B. Une mondialisation qui se brise | La guerre de 1914 met fin à cet équilibre.
+
+@Rupture de 1914 || {#eco-rupture-1914}
+- fin de la convertibilité des monnaies en or, contrôle des échanges, économies tournées vers la guerre
+- le monde ne retrouvera pas avant longtemps le niveau d'ouverture de {d:1913}
+- dans les années {d:1920}, la tentative de reconstruire un système monétaire mondial échouera (voir Éco 3)
+
+% acteurs | Les acteurs du chapitre.
+%% Auteurs | Auteurs
+! Suzanne Berger | eco-premiere-mondialisation | politiste américaine : *Notre première mondialisation* (2003)
+! Friedrich List | eco-libre-echange | économiste allemand : le protectionnisme éducateur (1841)
+%% Puissances | Puissances
+! Grande-Bretagne | eco-libre-echange | économie dominante, cœur de l'étalon-or et du libre-échange
+! Allemagne, États-Unis, Japon | eco-late-comers | les late comers qui rattrapent après 1870

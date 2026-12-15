@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 230" font-size="13" fill="currentColor" role="img" aria-label="Croissance du PIB par habitant en France par grandes périodes"><defs><marker id="ah-tcam" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line x1="50" y1="190" x2="460" y2="190" stroke="currentColor" marker-end="url(#ah-tcam)"/><line x1="50" y1="190" x2="50" y2="20" stroke="currentColor" marker-end="url(#ah-tcam)"/>
+<text x="58" y="26" font-size="12">PIB / hab.</text>
+<polyline points="50,190 200,90 340,60 440,52" fill="none" stroke="#3F84C8" stroke-width="3"/>
+<line x1="340" y1="60" x2="440" y2="52" stroke="#3F84C8" stroke-width="3" stroke-dasharray="6 5"/>
+<g fill="none" stroke="currentColor" stroke-opacity=".35"><line x1="200" y1="190" x2="200" y2="90"/><line x1="340" y1="190" x2="340" y2="60"/></g>
+<text x="96" y="128" fill="#D9594A" font-weight="700">+ 5,3 %/an</text><text x="232" y="66" fill="#D9594A" font-weight="700">+ 2,3 %/an</text><text x="360" y="40" fill="#D9594A" font-weight="700">+ 0,9 %/an</text>
+<g text-anchor="middle" font-size="12"><text x="50" y="208">1945</text><text x="200" y="208">1975</text><text x="340" y="208">2008</text><text x="440" y="208">2023</text></g>
+<text x="125" y="225" text-anchor="middle" font-size="11" opacity=".7">Trente Glorieuses</text><text x="270" y="225" text-anchor="middle" font-size="11" opacity=".7">ralentissement</text><text x="395" y="225" text-anchor="middle" font-size="11" opacity=".7">croissance molle</text>
+</svg>

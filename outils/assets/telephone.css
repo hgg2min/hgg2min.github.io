@@ -40,6 +40,8 @@
   .entry > .term{font-size:15.5px;padding:1px 8px;margin-bottom:5px}
   .sub{margin:5px 0 0 6px;padding:4px 0 4px 11px;border-left-width:2px}
   .pts{padding-left:15px}
+  .fig{padding:8px 6px 6px;margin:10px 0 4px}
+  .fig figcaption{font-size:11.5px}
 
   /* lexique : deux colonnes */
   .biglex,.idxh1biglex{font-size:20px;margin:2px 0 8px;padding-bottom:4px;border-bottom-width:3px}

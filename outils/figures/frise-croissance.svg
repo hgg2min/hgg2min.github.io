@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 190" font-size="12" fill="currentColor" role="img" aria-label="Frise des temps forts de la croissance économique moderne"><defs><marker id="ah-frise" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line x1="20" y1="90" x2="505" y2="90" stroke="currentColor" stroke-width="2" marker-end="url(#ah-frise)"/>
+<g stroke="currentColor" stroke-width="2"><line x1="40" y1="83" x2="40" y2="97"/><line x1="110" y1="83" x2="110" y2="97"/><line x1="190" y1="83" x2="190" y2="97"/><line x1="270" y1="83" x2="270" y2="97"/><line x1="350" y1="83" x2="350" y2="97"/><line x1="450" y1="83" x2="450" y2="97"/></g>
+<g text-anchor="middle" font-weight="700"><text x="40" y="76">1820</text><text x="110" y="76">1870</text><text x="190" y="76">1914</text><text x="270" y="76">1950</text><text x="350" y="76">1973</text><text x="450" y="76">2010</text></g>
+<g text-anchor="middle"><text x="8" y="40" text-anchor="start">amorce de la</text><text x="8" y="54" text-anchor="start">croissance moderne</text>
+<text x="190" y="40" fill="#D9594A">stagnation :</text><text x="190" y="54" fill="#D9594A">guerres, dépression</text>
+<text x="350" y="40" fill="#D9594A">ralentissement</text><text x="350" y="54" fill="#D9594A">en Europe</text>
+<text x="465" y="40" fill="#3FAE7A">décrochage</text><text x="465" y="54" fill="#3FAE7A">UE / États-Unis</text>
+<text x="110" y="116" fill="#D9594A">accélération,</text><text x="110" y="130" fill="#D9594A">late comers</text>
+<text x="270" y="116">croissance forte,</text><text x="270" y="130">rattrapage Europe / É.-U.</text>
+<text x="400" y="116" fill="#D9594A">pays</text><text x="400" y="130" fill="#D9594A">émergents</text></g>
+<path d="M110 150v10h240v-10" fill="none" stroke="currentColor"/><text x="230" y="178" text-anchor="middle" font-style="italic">période « schumpétérienne » (innovations en grappes)</text>
+</svg>

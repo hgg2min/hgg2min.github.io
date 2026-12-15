@@ -32,6 +32,20 @@
         {
           "num": 3,
           "titre": "L'économie mondiale d'un siècle à l'autre",
+          "nbChapitres": 5,
+          "matiere": "eco",
+          "parallele": {
+            "theme": 1,
+            "titre": "Cours d'économie",
+            "sousTitre": "1 h par semaine, en parallèle des chapitres d'HGG de la même époque",
+            "chapitres": {
+              "1": { "epoque": "Les notions", "hgg": [1] },
+              "2": { "epoque": "1870-1914", "hgg": [2] },
+              "3": { "epoque": "1914-1929", "hgg": [3] },
+              "4": { "epoque": "1929-1939", "hgg": [3] },
+              "5": { "epoque": "1945 à nos jours", "hgg": [4, 5, 6], "titre": "Les modèles de croissance de 1945 à nos jours, et la finance internationale" }
+            }
+          },
           "points": [
             "La croissance et le développement : une introduction",
             "Économie, croissance et sociétés dans les pays occidentaux de 1913 à 1945",

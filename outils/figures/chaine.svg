@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 156" font-size="12.5" fill="currentColor" role="img" aria-label="Le travail à la chaîne"><defs><marker id="ah-ch" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect x="140" y="40" width="300" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
+<g stroke="currentColor"><line x1="180" y1="40" x2="180" y2="66"/><line x1="220" y1="40" x2="220" y2="66"/><line x1="260" y1="40" x2="260" y2="66"/><line x1="300" y1="40" x2="300" y2="66"/><line x1="340" y1="40" x2="340" y2="66"/><line x1="380" y1="40" x2="380" y2="66"/></g>
+<g fill="none" stroke="currentColor"><circle cx="160" cy="72" r="6"/><circle cx="230" cy="72" r="6"/><circle cx="300" cy="72" r="6"/><circle cx="370" cy="72" r="6"/><circle cx="430" cy="72" r="6"/></g>
+<path d="M150 28 H300" stroke="#3F84C8" stroke-width="2" marker-end="url(#ah-ch)"/><text x="225" y="22" text-anchor="middle" fill="#3F84C8">convoyeur</text>
+<g fill="none" stroke="currentColor" stroke-width="2"><circle cx="210" cy="96" r="6"/><path d="M210 102v16M200 108h20M210 118l-7 12M210 118l7 12"/><circle cx="320" cy="96" r="6"/><path d="M320 102v16M310 108h20M320 118l-7 12M320 118l7 12"/></g>
+<g fill="none" stroke="#D9594A" stroke-width="2"><rect x="44" y="70" width="12" height="7"/><circle cx="50" cy="84" r="6"/><path d="M50 90v18M40 98h20M50 108l-7 12M50 108l7 12"/><path d="M90 104h22v-14"/><path d="M95 104v-6h12"/></g>
+<text x="6" y="138" fill="#D9594A" font-size="11.5">le contremaître règle</text><text x="6" y="152" fill="#D9594A" font-size="11.5">la vitesse du tapis</text>
+<text x="265" y="140" text-anchor="middle">ouvriers postés, gestes répétés</text>
+</svg>

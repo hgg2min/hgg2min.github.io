@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 210" font-size="12.5" fill="currentColor" role="img" aria-label="Le krach boursier de 1929"><defs><marker id="ah-kr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line x1="40" y1="185" x2="460" y2="185" stroke="currentColor" marker-end="url(#ah-kr)"/><line x1="40" y1="185" x2="40" y2="15" stroke="currentColor" marker-end="url(#ah-kr)"/>
+<text x="46" y="20">cours</text>
+<line x1="42" y1="160" x2="440" y2="110" stroke="#3FAE7A" stroke-width="2.5"/>
+<path d="M42 152 C150 140 200 128 230 118 C255 100 270 60 285 30" fill="none" stroke="#3F84C8" stroke-width="3"/>
+<path d="M285 30 L320 178" stroke="#3F84C8" stroke-width="3" marker-end="url(#ah-kr)"/>
+<path d="M285 30 l6 -14 l4 10 l10 -8 l-2 12 l12 2 l-10 8 l8 10 l-12 -2 l-4 10 l-4 -10 l-10 4 l4 -10 l-10 -6 l12 -2z" fill="none" stroke="#D9594A" stroke-width="1.5" transform="translate(-6 -2)"/>
+<text x="326" y="74" fill="#D9594A" font-weight="700">krach boursier</text><text x="326" y="90" fill="#D9594A" font-size="11.5">jeudi 24 octobre 1929</text>
+<path d="M330 172 L440 120" stroke="currentColor" stroke-dasharray="5 5"/><text x="440" y="108" text-anchor="end" font-size="11.5" font-style="italic">« la remontée est certaine »</text>
+<text x="60" y="70" font-size="11.5" font-style="italic">Fisher, octobre 1929 :</text><text x="60" y="85" font-size="11.5" font-style="italic">« un haut plateau permanent »</text>
+</svg>

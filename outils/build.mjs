@@ -98,7 +98,10 @@ for (const file of fs.readdirSync(COURS).sort()) {
       sub.ids.push(t[4]);
     }
   }
-  fiches.push({ file, mod, th, ch, slug: m[4], titre, court, tagline: tag ? text(tag[1]) : '', intro, html, desc, entries, lex, nbCartes, plan });
+  // Cours d'économie (thème marqué « matiere: eco » dans programme.json) : « Éco · » devant le nom court
+  const thInfo = programme.modules.find((x) => x.num === mod)?.themes.find((x) => x.num === th);
+  const eco = thInfo?.matiere === 'eco';
+  fiches.push({ file, mod, th, ch, eco, slug: m[4], titre, court: eco ? `Éco · ${court}` : court, tagline: tag ? text(tag[1]) : '', intro, html, desc, entries, lex, nbCartes, plan });
 }
 
 // ---------- l'essentiel de chaque chapitre (essentiel.json) ----------
@@ -291,7 +294,35 @@ for (const mod of programme.modules) {
   let themesHtml = '';
   let nbMod = 0;
   const soon = [];   // thèmes sans aucune fiche : une seule ligne compacte « À venir » au lieu de grands cadres vides
+  // Thèmes « en parallèle » (cours d'économie) : petite bande rangée sous les cartes du thème d'HGG qu'ils accompagnent
+  const paralleles = mod.themes.filter((th) => th.parallele && fiches.some((f) => f.mod === mod.num && f.th === th.num));
+  const ecoOf = (hggTh, c) => paralleles.filter((p) => p.parallele.theme === hggTh).flatMap((p) => Object.entries(p.parallele.chapitres)
+    .filter(([, v]) => v.hgg.includes(c)).map(([n]) => ({ p, n: +n, f: fiches.find((f) => f.mod === mod.num && f.th === p.num && f.ch === +n) })));
+  const ecoBand = (hggTh) => paralleles.filter((p) => p.parallele.theme === hggTh).map((p) => {
+    const par = p.parallele;
+    const hggF = (n) => fiches.find((f) => f.mod === mod.num && f.th === hggTh && f.ch === n);
+    const items = Object.entries(par.chapitres).map(([n, v]) => {
+      const f = fiches.find((x) => x.mod === mod.num && x.th === p.num && x.ch === +n);
+      const vis = v.hgg.map((c) => { const h = hggF(c); return h ? `<a href="cours/${h.file}">${c}. ${esc(h.court)}</a>` : `${c}`; }).join(' · ');
+      const span = v.hgg.length > 1 ? ` style="--span:${v.hgg.length}"` : '';
+      if (!f) return `
+          <div class="eco-card todo" id="eco-${p.num}-${n}"${span}><div class="eco-top"><span class="eco-n">Éco ${n}</span><span class="eco-ep">${esc(v.epoque)}</span><span class="badge">À venir</span></div>
+            <h5>${esc(v.titre || 'Chapitre ' + n)}</h5><p class="eco-par">↔ HGG ${vis}</p></div>`;
+      return `
+          <article class="eco-card" id="eco-${p.num}-${n}"${span}><div class="eco-top"><span class="eco-n">Éco ${n}</span><span class="eco-ep">${esc(v.epoque)}</span></div>
+            <h5><a href="cours/${f.file}">${esc(f.titre)}</a></h5>
+            <p class="eco-par">↔ HGG ${vis}</p>
+            <div class="eco-act"><a class="btn primary" href="cours/${f.file}">Lire</a>${HAS_PDF ? `<a class="btn" href="telechargements/${pdfName(f.file)}" download title="Prête à imprimer">PDF</a>` : ''}<span class="stats">${f.nbCartes} cartes</span></div>
+          </article>`;
+    }).join('');
+    return `
+        <div class="eco-band" id="m${mod.num}-t${p.num}">
+          <div class="eco-head"><span class="eco-tag">Éco</span><b>${esc(par.titre || p.titre)}</b><span class="eco-th">Thème ${p.num} · ${esc(p.titre)}</span><span class="eco-sub">${esc(par.sousTitre || '')}</span></div>
+          <div class="eco-grid">${items}</div>
+        </div>`;
+  }).join('');
   for (const th of mod.themes) {
+    if (th.parallele && paralleles.includes(th)) continue;
     if (!fiches.some((f) => f.mod === mod.num && f.th === th.num)) { soon.push(th); continue; }
     const fs_ = fiches.filter((f) => f.mod === mod.num && f.th === th.num).sort((a, b) => a.ch - b.ch);
     nbMod += fs_.length;
@@ -306,6 +337,7 @@ for (const mod of programme.modules) {
           <h4><a href="cours/${f.file}">${esc(f.titre)}</a></h4>
           <p class="stats">${f.nbCartes} cartes · ${lexCount(f)} termes au lexique</p>
           ${f.essCount ? `<a class="ess-link" href="essentiel.html#f-${f.slug}">◎ L'essentiel du chapitre (${f.essCount})</a>` : ''}
+          ${ecoOf(th.num, c).map((e) => `<a class="eco-chip" href="#eco-${e.p.num}-${e.n}" title="Cours d'économie de la même époque">Éco ${e.n} · ${esc(e.p.parallele.chapitres[e.n].epoque)}</a>`).join('')}
           <div class="actions">
             <a class="btn primary" href="cours/${f.file}">Lire</a>
             ${HAS_PDF ? `<a class="btn" href="telechargements/${pdfName(f.file)}" download title="Prête à imprimer">⬇ PDF</a>` : ''}
@@ -326,14 +358,14 @@ for (const mod of programme.modules) {
       <div class="theme" id="m${mod.num}-t${th.num}">
         <h3><span class="tnum">Thème ${th.num}</span> ${esc(th.titre)}</h3>
         ${th.points?.length ? `<details class="points"><summary>Au programme officiel</summary><ul>${th.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></details>` : ''}
-        <div class="grid">${cards}</div>
+        <div class="grid">${cards}</div>${ecoBand(th.num)}
       </div>`;
   }
   if (soon.length) themesHtml += `
       <div class="soon"><span class="lt">${nbMod ? 'À venir dans ce module' : 'À venir'}</span><ul>${soon.map((th) => `<li id="m${mod.num}-t${th.num}"><details><summary><span class="tnum">Thème ${th.num}</span> ${esc(th.titre)}</summary>${th.points?.length ? `<ul>${th.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}</details></li>`).join('')}</ul></div>`;
   modulesHtml += `
     <section class="module m${mod.num}${nbMod ? '' : ' empty'}" id="m${mod.num}">
-      <div class="mhead"><span class="mnum">Module ${mod.num}</span><span class="mcount">${nbMod ? `${nbMod} fiche${nbMod > 1 ? 's' : ''}` : 'bientôt'}</span></div>
+      <div class="mhead"><span class="mnum">Module ${mod.num}</span><span class="mcount">${nbMod ? `${nbMod} fiche${nbMod > 1 ? 's' : ''}` : 'bientôt'}${(() => { const n = fiches.filter((f) => f.mod === mod.num && f.eco).length; return n ? ` · ${n} en éco` : ''; })()}</span></div>
       <h2>${esc(mod.titre)}</h2>
       ${themesHtml}
     </section>`;
@@ -358,7 +390,7 @@ for (const mod of programme.modules) {
 const nbTermes = lexique.filter((e) => e.c !== 'chiffre').length;
 // « Mes cours » en haut de l'accueil : chaque fiche, à lire ou à télécharger, sans descendre dans la page
 const coursHtml = [...fiches].sort((a, b) => a.mod - b.mod || a.th - b.th || a.ch - b.ch).map((f) => `
-      <li style="--c:var(--m${f.mod})"><a class="cl" href="cours/${f.file}"><span class="n">${f.ch}</span><span class="t">${esc(f.court || f.titre)}</span></a>` +
+      <li style="--c:var(--m${f.mod})"><a class="cl" href="cours/${f.file}"><span class="n">${f.eco ? 'É' + f.ch : f.ch}</span><span class="t">${esc(f.court || f.titre)}</span></a>` +
   `${HAS_PDF ? `<a class="dl" href="telechargements/${pdfName(f.file)}" download title="Télécharger le PDF (à imprimer)" aria-label="PDF : ${esc(f.court || f.titre)}">PDF</a>` : ''}<a class="dl" href="telechargements/${f.file}" download title="Télécharger la fiche interactive (HTML)" aria-label="HTML : ${esc(f.court || f.titre)}">HTML</a></li>`).join('');
 fs.writeFileSync(path.join(OUT, 'index.html'), tpl('accueil.html', {
   TITRE: esc(site.titre), SOUSTITRE: esc(site.sousTitre), NAV: navHtml, MODULES: modulesHtml, PROGRESS: progress, COURS: coursHtml,

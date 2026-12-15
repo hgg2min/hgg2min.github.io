@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 230" font-size="12.5" fill="currentColor" role="img" aria-label="Courbe de Kuznets des inégalités"><defs><marker id="ah-kuz" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line x1="60" y1="190" x2="460" y2="190" stroke="currentColor" marker-end="url(#ah-kuz)"/><line x1="60" y1="190" x2="60" y2="20" stroke="currentColor" marker-end="url(#ah-kuz)"/>
+<text x="66" y="24">inégalités (indice de Gini)</text><text x="458" y="208" text-anchor="end">PIB / hab.</text>
+<path d="M62 186 C120 30 330 30 400 186" fill="none" stroke="#3F84C8" stroke-width="3"/>
+<text x="70" y="208" fill="#D9594A">pays peu développé</text><text x="300" y="208" fill="#3FAE7A">pays développé</text>
+<path d="M330 120 C360 90 380 70 430 50" fill="none" stroke="#D9594A" stroke-width="2.5" stroke-dasharray="6 5"/><text x="400" y="42" fill="#D9594A" font-weight="700" text-anchor="middle">É.-U. depuis 1990 : ✗</text>
+</svg>

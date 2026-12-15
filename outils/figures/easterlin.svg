@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" font-size="12.5" fill="currentColor" role="img" aria-label="Paradoxe d'Easterlin"><defs><marker id="ah-eas" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line x1="50" y1="170" x2="440" y2="170" stroke="currentColor" marker-end="url(#ah-eas)"/><line x1="50" y1="170" x2="50" y2="20" stroke="currentColor" marker-end="url(#ah-eas)"/>
+<text x="56" y="26">bien-être</text><text x="438" y="188" text-anchor="end">PIB / hab.</text>
+<path d="M52 166 L180 64 C200 52 230 50 260 50 H420" fill="none" stroke="#3F84C8" stroke-width="3"/>
+<text x="150" y="130" fill="#3FAE7A" font-weight="700">le revenu rend</text><text x="150" y="146" fill="#3FAE7A" font-weight="700">plus heureux…</text>
+<text x="270" y="40" fill="#D9594A" font-weight="700">… puis plafonne</text>
+</svg>

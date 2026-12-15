@@ -97,6 +97,7 @@ html.hgg-quiz .qz-rv{animation:qzr .35s ease-out}
 /* ---- mode nuit (menu Paramètres) ---- */
 html[data-theme=dark]{color-scheme:dark;--cyan:#1E4E4A;--tag:#F0857A;--person:#5CC58F;--place:#E683BA;--gold:#E0BE5A;--bullet:#5B564C}
 html[data-theme=dark] body{background:#141413;color:#E8E4DA}
+html[data-theme=dark] .fig{background:#1E1D1B;border-color:#2E2C28;color:#E8E4DA}html[data-theme=dark] .fig figcaption{color:#A8A297}
 html[data-theme=dark] .masthead{border-bottom-color:#E8E4DA}
 html[data-theme=dark] .masthead p,html[data-theme=dark] .sub2{color:#A8A297}
 html[data-theme=dark] .introbox{background:#1E1D1B;border-color:#2E2C28;border-left-color:#8A8371;color:#D6D1C6}

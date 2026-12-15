@@ -1,0 +1,211 @@
+titre: Croissance et développement : les notions de base
+sous-titre: Cours d'économie (1 h par semaine) — fiche cartes, graphiques et schémas redessinés d'après le cours
+court: Éco 1 · Croissance
+intro: Croissance et développement ne sont pas synonymes : la croissance est un phénomène quantitatif (produire plus), le développement une transformation qualitative et durable de la société ({p:François Perroux}). Exemple d'accroche : vers {d:2018}, des économistes réputés pensaient encore que la {p:Chine} n'atteindrait jamais la « frontière technologique » à cause de son régime communiste — on sait aujourd'hui que c'était faux. Le cours se demande donc comment on mesure la croissance, d'où elle vient, ce qu'est le développement, et quels liens complexes unissent les deux.
+
+# Introduction | Les deux définitions à connaître par cœur | Tout le chapitre repose sur cette distinction.
+
+@Croissance économique || {#eco-croissance}
+- augmentation soutenue et durable de la production de biens et services d'une économie (un pays), sur une période donnée (en général un an)
+- mesurée par le {t:PIB} (produit intérieur brut) ; définitions complémentaires de {p:François Perroux} et {p:Simon Kuznets}
+- phénomène quantitatif : on produit plus
+
+@Développement || {#eco-developpement}
+- processus d'amélioration du bien-être social, politique et économique d'une société
+- transformations structurelles sur la longue durée : « le développement est bien autre chose que la croissance » ({p:F. Perroux})
+- phénomène qualitatif : on vit mieux
+
+# I. La croissance
+
+## A. Définitions et mesures | Mesurer la croissance demande des précautions : en volume, par habitant, sur la durée.
+
+@PIB et PIB par habitant || {#eco-pib}
+- évolution du {t:PIB} : mesure la croissance de la production d'un pays
+- évolution du {t:PIB par habitant} : mesure l'enrichissement réel d'une population
+- une mesure fiable se fait sur la durée, jamais sur une seule année
+
+@TCAM || (taux de croissance annuel moyen) {#eco-tcam}
+- taux moyen de croissance par an sur une longue période
+- {l:France} : PIB/hab. ≈ {c:+ 5,3 %} par an pendant les {d:Trente Glorieuses}, puis ≈ {c:+ 2,3 %} ({d:1975-2008}), puis ≈ {c:+ 0,9 %} ({d:2008-2023})
+[fig:tcam-france | La croissance du PIB par habitant en France ralentit par paliers depuis 1945 (graphique redessiné d'après le cours).]
+
+@Règle de 70 || {#eco-regle-70}
+- 70 ÷ taux de croissance = nombre d'années pour qu'une variable double
+- {l:France} des {d:Trente Glorieuses} (TCAM {c:4,4 %}) : 70 ÷ 4,4 ≈ {c:16 ans} pour doubler le PIB/hab.
+- {l:Chine} (TCAM {c:10 %}) : 70 ÷ 10 = {c:7 ans}
+
+@PIB nominal et PIB réel || {#eco-pib-reel}
+- précaution d'usage : calculer le PIB en volume (réel), c'est-à-dire en retirant l'{t:inflation}
+- valeur réelle = valeur nominale ÷ indice des prix
+- exemple : si le PIB nominal augmente de {c:3 %} et les prix aussi de {c:3 %}, la croissance réelle est nulle
+
+@Comparer dans l'espace : le PIB en PPA || {#eco-ppa}
+- {t:PPA} = parité de pouvoir d'achat : on corrige les différences de prix entre pays
+- permet de comparer ce qu'un revenu permet réellement d'acheter d'un pays à l'autre
+
+## B. Les déterminants de la croissance | D'où vient la croissance ? Des facteurs de production, du progrès technique, des institutions et de l'État.
+
+@Fonction de production || Y = A · f(K, L) {#eco-fonction-production}
+- Y = production ; K = {t:capital} ; L = {t:travail} (*labour*) ; A = {t:progrès technique}
+- le progrès technique est ce qui fait croître la production au-delà de ce qu'expliquent le capital et le travail
+
+@Facteurs de production || {#eco-facteurs}
+- le travail : quantité (population active, heures) et qualité (formation)
+- le capital : matériel et immatériel, mesuré par la {t:FBCF} (formation brute de capital fixe = investissement)
+
+@Progrès technique || {#eco-progres-technique}
+- améliore la « puissance productive du travail » ({p:Adam Smith}) → {t:gains de productivité} → hausse du PIB/hab.
+- prend la forme d'innovations, d'une meilleure organisation du travail, de formation…
+  @Trois vagues d'innovation (révolutions industrielles)
+  - XIX^{e} siècle : 1^{re} révolution industrielle (chemin de fer, coton, machine à vapeur)
+  - début XX^{e} siècle – années {d:1970} : moteur, électricité, avion, usines, travail à la chaîne
+  - fin du XX^{e} siècle : informatique
+
+@Institutions || {#eco-institutions}
+- les « règles du jeu » économiques qui encadrent les relations entre les hommes : elles réduisent l'incertitude et créent des incitations
+- exemples : droit de propriété, absence de corruption, droit fiscal, droit du travail
+- {t:prix Nobel} {d:2024} : {p:Daron Acemoglu}, {p:Simon Johnson} et {p:James Robinson}, pour leurs travaux sur la façon dont les institutions se forment et influencent la prospérité
+
+@L'État, acteur de la croissance ou en retrait || {#eco-etat-croissance}
+- phases de décollage et de rattrapage des {t:late comers} à la fin du XIX^{e} siècle : l'État pousse l'industrialisation
+- périodes de crise : interventionnisme ({p:J. M. Keynes}, années {d:1930})
+- {t:politiques de l'offre} (années {d:1980}, à discuter) : l'État crée des conditions favorables à l'investissement et à la croissance
+
+@Économie d'imitation et économie d'innovation || ({p:Philippe Aghion}, prix Nobel {d:2025}) {#eco-aghion}
+- économie d'imitation ({l:Chine}, {l:Inde}) : on rattrape en copiant les techniques existantes → croissance forte
+- économie d'innovation ({l:Corée du Sud}, {l:Taïwan}, {l:États-Unis}, en partie l'{l:Europe}) : il faut inventer (R&D) → croissance plus faible
+- {t:rapport Draghi} ({d:2024}) : croissance médiocre de l'{p:UE} → nécessité d'investir et d'innover
+[fig:aghion | Plus un pays est proche de la frontière technologique, plus sa croissance dépend de l'innovation.]
+
+## C. Les temps forts de la croissance économique moderne | Une frise à connaître pour situer chaque époque.
+
+@Frise de la croissance moderne || {#eco-frise}
+- {d:1820} amorce de la croissance moderne ; {d:1870} accélération, arrivée des {t:late comers}
+- {d:1914-1950} stagnation : guerres et dépression ; {d:1950-1973} croissance forte, rattrapage des {l:États-Unis} par l'{l:Europe}
+- après {d:1973} ralentissement en {l:Europe}, essor des {t:pays émergents} ; vers {d:2010} décrochage de l'{p:UE} face aux {p:États-Unis}
+- de {d:1870} à {d:1973} : une période « schumpétérienne » (grandes vagues d'innovations, {p:Joseph Schumpeter})
+[fig:frise-croissance | Les temps forts de la croissance économique moderne (frise redessinée d'après le cours).]
+
+# II. Le développement
+
+## A. La notion de développement | Un mot qui a changé de sens avec l'histoire.
+
+@Évolution du vocabulaire || {#eco-vocabulaire}
+- « pays sous-développés » : expression de {p:Harry Truman} ({d:1949}), enjeu de la {t:guerre froide} (zones d'influence)
+- « {t:Tiers-monde} » ({p:Alfred Sauvy}, {d:1952})
+- « PVD » (pays en voie de développement) puis « PED » (pays en développement), utilisés par l'{p:ONU} dans les années {d:1970}
+
+@Définition de Perroux || ({d:1961}) {#eco-def-perroux}
+- le développement est « la combinaison des changements mentaux et sociaux d'une population » qui la rendent apte à faire croître, durablement et de façon cumulative, son produit réel global
+
+@Développement humain || ({p:PNUD}, {p:Amartya Sen}) {#eco-dev-humain}
+- élargir l'éventail des possibilités offertes aux individus (définition du {p:PNUD})
+- un processus d'expansion des libertés réelles : les « capabilités » (pouvoir choisir sa vie)
+- concrètement : vivre longtemps et en bonne santé, être instruit, disposer de ressources
+- troisième dimension ajoutée ensuite : l'environnement (développement durable)
+
+## B. Les indicateurs de développement | Les inégalités de développement se mesurent avec plusieurs indicateurs.
+
+@RNB par habitant || ({p:Banque mondiale}) {#eco-rnb}
+- indicateur quantitatif ; RNB = PIB + revenus nets reçus de l'étranger
+- extrême pauvreté : vivre avec moins de {c:2,15 dollars PPA} par jour → {c:2 milliards} de personnes en {d:1990}, ≈ {c:700 millions} en {d:2024}
+
+@IDH || (indice de développement humain, {p:PNUD}) {#eco-idh}
+- combine santé (espérance de vie), éducation et niveau de vie
+- prend en compte les dimensions économique, humaine (et durable) du développement
+  @IDHI, IPM, IIG
+  - indicateurs qui tiennent compte des inégalités : IDH ajusté aux inégalités, indice de pauvreté multidimensionnelle, indice d'inégalité de genre
+
+# III. Croissance et développement : des relations complexes
+
+## A. La croissance, condition nécessaire du développement | Sans croissance préalable et soutenue, pas de progrès durable des indicateurs.
+
+@Croissance = enrichissement collectif || {#eco-enrichissement}
+- révolutions industrielles → gains de productivité → partage de ces gains → hausse du PIB/hab.
+- bilan : hausse des revenus, de la consommation, enrichissement collectif
+
+@La croissance finance le développement || {#eco-finance-dev}
+- développement économique (RNB/hab.) et humain (IDH) progressent grâce à la croissance
+- l'État opère des {t:prélèvements obligatoires} (impôts, taxes, cotisations sociales) → recettes
+- il finance la redistribution et les services publics (santé, éducation, infrastructures) → dépenses publiques
+- croissance et développement se renforcent : la redistribution corrige les inégalités et soutient la consommation ; santé, éducation et infrastructures augmentent la productivité
+
+@Loi de Wagner || ({p:Adolph Wagner}) {#eco-wagner}
+- « plus une société se civilise, plus l'État est dispendieux » : les dépenses publiques augmentent avec le développement
+
+@Loi d'Engel || {#eco-engel}
+- coefficient budgétaire alimentaire = dépenses alimentaires ÷ dépenses totales de consommation
+- quand le revenu augmente, ce coefficient baisse (par exemple de {c:0,8} à {c:0,2}) : signe d'amélioration du niveau de vie
+
+@Loi des trois secteurs || {#eco-trois-secteurs}
+- au cours de son développement, un pays passe du secteur primaire au secondaire, puis au tertiaire
+
+@Les étapes de la croissance || ({p:Walt Rostow}, {d:1960}) {#eco-rostow}
+- 5 étapes : société traditionnelle → conditions préalables → décollage (*take off*) → marche vers la maturité → ère de la consommation de masse
+- vision linéaire : tous les pays suivraient le même chemin
+[fig:rostow | Les cinq étapes de la croissance selon Rostow (courbe redessinée d'après le cours).]
+
+## B. La croissance, condition non suffisante du développement | Croissance ≠ développement : inégalités, crises sociales, crises écologiques.
+
+@Courbe de Kuznets || (invalidée) {#eco-kuznets}
+- hypothèse : les inégalités augmentent au début du développement puis diminuent (courbe « en cloche »)
+- invalidée : aux {l:États-Unis}, les inégalités augmentent fortement depuis les années {d:1990} ; même constat pour l'environnement
+- pour le {p:FMI}, dans une économie libérale, les inégalités fragilisent souvent la cohésion sociale
+[fig:kuznets | La courbe de Kuznets des inégalités et son contre-exemple américain.]
+
+@Limites sociales et humaines || {#eco-limites-sociales}
+- le PIB ne mesure pas le bien-être → indicateurs alternatifs (sondages de satisfaction…)
+- la logique de productivité peut dégrader l'emploi et la vie : précarisation, *bullshit jobs*, *burn-out*
+- aux {l:États-Unis}, depuis {d:1975}, le niveau de vie de beaucoup ne suit plus la croissance
+
+@Limites écologiques || {#eco-limites-ecologiques}
+- destruction de l'environnement, épuisement des ressources, changement climatique
+- ces effets fondent, pour certains, l'idée d'{t:Anthropocène}
+[fig:ecologie | La croissance puise dans des ressources épuisables et rejette déchets, pollution et gaz à effet de serre.]
+  @Découplage
+  - découplage relatif : le PIB augmente plus vite que les émissions de CO₂ (elles augmentent quand même)
+  - il faudrait un découplage absolu : le PIB augmente pendant que les émissions baissent, sous les limites planétaires
+  [fig:pib-co2 | Découplage relatif (constaté) et découplage absolu (nécessaire).]
+
+## C. Vers une croissance au service d'un développement durable et inclusif ? | Un débat : concilier progrès économique, équité sociale et soutenabilité écologique.
+
+@Repenser les indicateurs || {#eco-indicateurs}
+- le PIB, une mauvaise boussole ? {p:Kuznets} lui-même disait que ce n'est pas un indicateur de bien-être
+- {t:RSE} : responsabilité sociale et environnementale des entreprises
+- {p:Milton Friedman} ({d:1970}) : « la seule responsabilité sociale de l'entreprise est de faire des profits » → idée largement dépassée depuis les années {d:1990}
+- critères {t:ESG} (environnement, social, gouvernance) ; en Europe, la norme {t:CSRD} impose de publier sa performance extra-financière
+
+@Inclusion et redistribution || {#eco-inclusion}
+- faut-il dissocier le progrès humain de la croissance ? ({p:John Stuart Mill} et l'état stationnaire)
+  @Théorie du donut || ({p:Kate Raworth})
+  - entre un plancher social (besoins essentiels) et un plafond environnemental (limites planétaires) : l'« espace sûr et juste pour l'humanité »
+  [fig:donut | La théorie du donut : un développement à la fois inclusif et durable.]
+  @Paradoxe d'Easterlin || ({p:Richard Easterlin}, {d:1974})
+  - le PIB/hab. augmente le bien-être… mais à partir d'un certain niveau, il n'y contribue plus
+  [fig:easterlin | Au-delà d'un certain revenu, le bien-être déclaré plafonne.]
+
+% acteurs | Les économistes et institutions du chapitre.
+%% Économistes | Économistes
+! François Perroux | eco-developpement | économiste français : « le développement est bien autre chose que la croissance » (1961)
+! Simon Kuznets | eco-kuznets | inventeur de la comptabilité nationale ; courbe des inégalités en cloche
+! Adam Smith | eco-progres-technique | la « puissance productive du travail »
+! Walt Rostow | eco-rostow | les cinq étapes de la croissance (1960)
+! Philippe Aghion | eco-aghion | prix Nobel 2025 : économie d'imitation et économie d'innovation
+! Acemoglu, Johnson et Robinson | eco-institutions | prix Nobel 2024 : le rôle des institutions
+! Amartya Sen | eco-dev-humain | les « capabilités », base de l'IDH
+! Milton Friedman | eco-indicateurs | la responsabilité de l'entreprise : faire des profits (1970)
+! Kate Raworth | eco-inclusion | la théorie du donut
+! Richard Easterlin | eco-inclusion | le paradoxe : plus riche n'est pas toujours plus heureux
+%% Institutions | Institutions
+! PNUD | eco-idh | programme de l'ONU pour le développement : publie l'IDH
+! Banque mondiale | eco-rnb | mesure le RNB/hab. et l'extrême pauvreté
+! FMI | eco-kuznets | les inégalités fragilisent la cohésion sociale
+
+% chiffres | Les chiffres clés à retenir.
+%% Croissance | Croissance
+! + 5,3 %/an | eco-tcam | PIB/hab. en France pendant les Trente Glorieuses
+! 70 ÷ taux | eco-regle-70 | nombre d'années pour doubler (règle de 70)
+! 7 ans | eco-regle-70 | temps de doublement avec 10 % de croissance (Chine)
+%% Développement | Développement
+! 2,15 $ PPA par jour | eco-rnb | seuil d'extrême pauvreté (Banque mondiale)
+! 700 millions | eco-rnb | personnes en extrême pauvreté en 2024 (2 milliards en 1990)
