@@ -24,10 +24,25 @@ html.hgg-exo{--exo-w:1220px}
 .qmode button[aria-selected=true] .mi{background:var(--mc);color:#fff}
 .qmode button:hover{border-color:var(--mc)}
 @media(max-width:760px){.qmode{gap:6px}.qmode button{flex-direction:column;justify-content:flex-start;text-align:center;gap:6px;padding:10px 6px}.qmode b{font-size:13.5px;line-height:1.2}.qmode small{display:none}.qmode .mi{width:32px;height:32px;font-size:16px}}
-.cg{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.cg+.cg{margin-top:8px}.cg>i{flex:none;width:100%;font:700 11.5px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.6px;color:var(--sub);font-style:normal}
-@media(max-width:760px){.chs .cg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.chs .cg>i{width:auto}.chs .cg button{flex:none}}
-.chs button{flex:none;font:600 14px Inter,system-ui,sans-serif;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.chs button[aria-pressed=true]{background:#5B2A86;border-color:#5B2A86;color:#fff}
+.chs .cg-h,.mcs .cg-h{margin:14px 2px 8px;font:700 11.5px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.7px;color:var(--sub)}
+.chs .cg-h:first-child,.mcs .cg-h:first-child{margin-top:0}
+/* cartes de chapitre (un chapitre / chapitres au choix) */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.chc{position:relative;display:flex;align-items:center;gap:11px;min-width:0;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:left;font:inherit;transition:border-color .12s,background .12s}
+.chc:hover{border-color:var(--ac)}
+.chc .cn{flex:none;display:grid;place-items:center;min-width:34px;height:34px;padding:0 6px;border-radius:9px;background:color-mix(in srgb,var(--ac) 13%,var(--card));color:light-dark(var(--ac),color-mix(in srgb,var(--ac) 40%,#fff));font:700 15px "Stardos Stencil",Georgia,serif;white-space:nowrap}
+.chc .ct{flex:1;min-width:0;font:600 14px/1.3 Inter,system-ui,sans-serif}
+.chc .tt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.chc .ct small{font:500 12px Inter,system-ui,sans-serif;color:var(--sub)}
+.chc .ck{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);color:transparent;font:700 13px Inter,system-ui,sans-serif}
+.chc[aria-pressed=true]{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 9%,var(--card));box-shadow:0 0 0 1px var(--ac) inset}
+.chc[aria-pressed=true] .cn{background:var(--ac);color:#fff}
+.chc[aria-pressed=true] .ck{background:var(--ac);border-color:var(--ac);color:#fff}
+.chc .cq{display:block;font:500 12px Inter,system-ui,sans-serif;color:var(--sub);margin-top:1px}
+@media(max-width:760px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.chc{padding:8px 9px;gap:8px}.chc .cn{min-width:28px;height:28px;font-size:13px}.chc .ct{font-size:13px}.chc .ck{display:none}}
+.chs{margin-bottom:18px;padding-top:12px}
+.cq-s{display:none}
+@media(max-width:760px){.cq-l{display:none}.cq-s{display:inline}.chc .tt{font-size:13px}}
 .legend{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 18px;font-size:13.5px;color:var(--sub)}
 .lv{display:inline-flex;align-items:center;gap:5px;font:700 12px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.5px;color:#fff;background:var(--lc);padding:4px 9px;border-radius:999px;white-space:nowrap}
 .lv i{font-style:normal;letter-spacing:0}
@@ -51,17 +66,34 @@ html.hgg-exo{--exo-w:1220px}
 .qz.done .ic{position:relative;color:transparent}
 .qz.done .ic::after{color:#fff}
 .mix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:16px}
-@media(max-width:760px){.mix{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.mix{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:12px}.qz.big{flex-direction:column;justify-content:center;text-align:center;gap:5px;padding:10px 4px}.qz.big .nm{flex:none;font-size:14px}.qz.big .nm small{display:none}.qz.big .ic{width:42px;height:34px}.qz.big .sc:empty{display:none}}
+#parts{scroll-margin-top:110px}
 .qz.big{margin:0;padding:14px;border-color:color-mix(in srgb,var(--lc) 45%,transparent);background:color-mix(in srgb,var(--lc) 7%,var(--card))}
 .qz.big .ic{width:46px;height:40px;font:700 13px Inter,system-ui,sans-serif;letter-spacing:-1px}
 .part.gl .part-h{background:linear-gradient(110deg,#5A4410,#B8860B 60%,#E0B64A)}
 /* quiz sur plusieurs chapitres */
 .part.mc .part-h{background:linear-gradient(110deg,#173A5E,#1C5FA8 60%,#4F8FD6)}
 .mcs{padding:16px 16px 0}
-.mcs button{font:600 13.5px Inter,system-ui,sans-serif;padding:8px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:left;max-width:100%}
-.mcs button[aria-pressed=true]{background:#1C5FA8;border-color:#1C5FA8;color:#fff}
-.mcs .mc-x{border-style:dashed;color:var(--sub)}
-.mc-hint{margin:0;padding:14px 16px 16px;font-size:13.5px;color:var(--sub)}
+.mc-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0;padding:14px 16px 0;font-size:13.5px;color:var(--sub)}
+.mc-bar b{color:var(--ink)}
+.mc-x{font:600 13px Inter,system-ui,sans-serif;padding:5px 11px;border-radius:999px;border:1.5px dashed var(--line);background:none;color:var(--sub);cursor:pointer}
+.mc-hint{margin:0;padding:12px 16px 16px;font-size:13.5px;color:var(--sub)}
+/* parties du chapitre : une ligne par partie, les 3 niveaux à droite */
+.plist{padding:6px 16px 10px}
+.prow{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.prow:first-child{border-top:0}
+.prow .rom{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:color-mix(in srgb,#5B2A86 12%,var(--card));color:light-dark(#5B2A86,#C9B3E6);font:700 16px "Stardos Stencil",Georgia,serif}
+.prow .pt{flex:1;min-width:0;font:600 15px/1.3 "Source Serif 4",Georgia,serif}
+.prow .pt small{display:block;font:500 12.5px Inter,system-ui,sans-serif;color:var(--sub);margin-top:2px}
+.lvs{flex:none;display:grid;grid-template-columns:repeat(3,92px);gap:6px}
+.lvb{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 4px;border-radius:10px;border:1.5px solid color-mix(in srgb,var(--lc) 45%,transparent);background:color-mix(in srgb,var(--lc) 7%,var(--card));color:var(--ink);cursor:pointer;font:inherit;transition:transform .12s}
+.lvb:hover{transform:translateY(-1px);border-color:var(--lc)}
+.lvb i{font-style:normal;font:700 12px Inter,system-ui,sans-serif;color:var(--lc);letter-spacing:-.5px}
+.lvb span{font:600 12px Inter,system-ui,sans-serif;color:var(--sub)}
+.lvb.done{background:var(--lc);border-color:var(--lc)}
+.lvb.done i,.lvb.done span{color:#fff}
+.part-sub{margin:0;padding:14px 20px 0;font:700 11.5px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.7px;color:var(--sub)}
+@media(max-width:760px){.prow{flex-wrap:wrap;gap:8px 12px}.prow .rom{width:32px;height:32px;font-size:14px}.prow .pt{flex:1 1 calc(100% - 48px)}.lvs{width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}}
 .part.chq .part-h{background:linear-gradient(110deg,#1C1C1A,#3B1A5A 70%,#5B2A86)}
 .resume{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px;padding:14px 18px;border-radius:14px;background:#1C1C1A;color:#fff}
 .resume b{flex:1;min-width:200px;font-weight:600}
@@ -295,7 +327,9 @@ html.hgg-exo{--exo-w:1220px}
   const okCi = (ci) => ci === -1 || !!multiOf(ci) || !!DATA.quiz[ci];
   // chapitres rangés par thème : Thème 1, Thème 2…, puis l'éco
   const grpOf = (c) => { const f = DATA.quiz[c].f; return /^M1-T3-/.test(f) ? 'Éco' : `Thème ${+f.slice(4, 5)}${f.slice(0, 2) !== 'M1' ? ` (module ${f.slice(1, 2)})` : ''}`; };
-  const grouped = (pill, tail = '') => { const G = []; DATA.quiz.forEach((_, c) => { const g = grpOf(c); let x = G.find((y) => y.g === g); if (!x) G.push(x = { g, c: [] }); x.c.push(c); }); return G.map((x, k) => `<div class="cg"><i>${esc(x.g)}</i>${x.c.map(pill).join('')}${k === G.length - 1 ? tail : ''}</div>`).join(''); };
+  const grouped = (pill, tail = '') => { const G = []; DATA.quiz.forEach((_, c) => { const g = grpOf(c); let x = G.find((y) => y.g === g); if (!x) G.push(x = { g, c: [] }); x.c.push(c); }); return G.map((x, k) => `<p class="cg-h">${esc(x.g)}</p><div class="cgrid">${x.c.map(pill).join('')}${k === G.length - 1 ? tail : ''}</div>`).join(''); };
+  const ACC = { 'Éco': '#1E7A4C', 'Thème 1': '#5B2A86', 'Thème 2': '#1C5FA8' };
+  const chCard = (ci, k, on) => { const C = DATA.quiz[ci], g = grpOf(ci); return `<button type="button" class="chc" data-${k}="${ci}" aria-pressed="${on}" style="--ac:${ACC[g] || '#7A4E12'}"><span class="cn">${/^Éco/.test(g) ? 'É' + C.n : C.n}</span><span class="ct"><span class="tt">${esc(C.t.replace(/^Éco · /, ''))}</span><span class="cq"><span class="cq-l">${chN(ci)} questions · ${C.parts.length} partie${C.parts.length > 1 ? 's' : ''}</span><span class="cq-s">${chN(ci)} q.</span></span></span>${k === 'mc' ? '<span class="ck" aria-hidden="true">✓</span>' : ''}</button>`; };
   const chLab = (c) => { const C = DATA.quiz[c]; return /^M1-T3-/.test(C.f) ? `Éco ${C.n}` : /^M1-T1-/.test(C.f) ? `ch. ${C.n}` : `${C.f.slice(3, 5)} ch. ${C.n}`; };
   const SIZE = (ci, pi) => (ci <= -2 ? Math.min(30, 10 * (multiOf(ci) || [0, 0]).length) : ci < 0 ? 30 : pi < 0 ? 20 : 15);
   const W = (x, L) => (x.ty === 'q' ? [0, 2.4, 2.2, 2][L] : x.ty === 'f' ? 1.8 : 2.2);
@@ -383,7 +417,7 @@ html.hgg-exo{--exo-w:1220px}
   const MODE = () => { const m = load('hgg-quiz-mode', 'one'); return ['one', 'multi', 'all'].includes(m) ? m : 'one'; };
   const chN = (ci) => META[ci].parts.reduce((a, x) => a + x.n, 0);
   function drawCat() {
-    chs.innerHTML = grouped((ci) => { const C = DATA.quiz[ci]; return `<button type="button" data-ch="${ci}" aria-pressed="${ci === CH}">${esc(chLab(ci).replace(/^ch\./, 'Ch.').replace(/^T\d ch\./, 'Ch.'))} · ${esc(C.t.replace(/^Éco · /, ''))} <small style="opacity:.7;font-weight:500">· ${chN(ci)} q.</small></button>`; });
+    chs.innerHTML = grouped((ci) => chCard(ci, 'ch', ci === CH));
     const S = ST(), C = DATA.quiz[CH];
     // une ligne de 3 boutons (niveaux 1, 2, 3) pour un quiz qui mélange
     const mixRow = (ci, pi = -1, qi = 0) => '<div class="mix">' + [1, 2, 3].map((L) => { const s = S[idOf(ci, pi, qi, L)]; return `<button class="qz big${s && s.best >= 0.8 * (s.of || NQ) ? ' done' : ''}" type="button" data-q="${ci},${pi},${qi},${L}" style="--lc:${LV[L].c}"><span class="ic">${LV[L].s}</span><span class="nm">${LV[L].n}<small>${['', 'découverte', 'maîtrise', 'expert'][L]} · ${s ? `${s.n} essai${s.n > 1 ? 's' : ''}` : 'jamais fait'}</small></span><span class="sc">${s ? `${s.best}/${s.of || NQ}` : ''}</span></button>`; }).join('') + '</div>';
@@ -392,14 +426,14 @@ html.hgg-exo{--exo-w:1220px}
     const MC = load('hgg-quiz-multi', []).map((f) => DATA.quiz.findIndex((C) => C.f === f)).filter((c) => c >= 0).sort((a, b) => a - b);
     const mcode = MC.length >= 2 ? multiCode(MC) : 0;
     document.getElementById('multi').innerHTML = `<div class="part mc"><div class="part-h"><span class="rom">+</span><div><h2>Quiz sur plusieurs chapitres</h2><small>${mcode ? `${SIZE(mcode, -1)} questions mélangées sur les <b>${MC.reduce((a, c) => a + chN(c), 0)} notions</b> des ${MC.length} chapitres choisis` : 'Choisis les chapitres à mélanger dans un même quiz'}</small></div></div>` +
-      `<div class="mcs" role="group" aria-label="Chapitres du quiz">${grouped((ci) => `<button type="button" data-mc="${ci}" aria-pressed="${MC.includes(ci)}">${esc(chLab(ci).replace(/^ch\./, 'Ch.').replace(/^T\d ch\./, 'Ch.'))} · ${esc(DATA.quiz[ci].t.replace(/^Éco · /, ''))}</button>`, MC.length ? '<button type="button" class="mc-x" data-mc="x">Effacer</button>' : '')}</div>` +
-      (mcode ? mixRow(mcode) : `<p class="mc-hint">${MC.length ? 'Encore un chapitre au moins.' : 'Touche au moins 2 chapitres.'}</p>`) + '</div>';
-    partsBox.innerHTML = `<div class="part chq"><div class="part-h"><span class="rom">${C.n}</span><div><h2>Quiz du chapitre : ${esc(C.t)}</h2><small>${SIZE(CH, -1)} questions sur les <b>${chN(CH)} notions</b> du chapitre : ${C.parts.map((P, pi) => `${P.r || ROM[pi]} ${META[CH].parts[pi].n}`).join(' · ')}</small></div></div>${mixRow(CH)}</div>` + C.parts.map((P, pi) => {
+      `<div class="mcs" role="group" aria-label="Chapitres du quiz">${grouped((ci) => chCard(ci, 'mc', MC.includes(ci)))}</div>` +
+      (MC.length ? `<p class="mc-bar"><span><b>${MC.length}</b> chapitre${MC.length > 1 ? 's' : ''} choisi${MC.length > 1 ? 's' : ''} : ${MC.map(chLab).join(', ')}</span><button type="button" class="mc-x" data-mc="x">Tout décocher</button></p>` : '') +
+      (mcode ? mixRow(mcode) : `<p class="mc-hint">${MC.length ? 'Coche encore au moins un chapitre.' : 'Coche au moins 2 chapitres.'}</p>`) + '</div>';
+    partsBox.innerHTML = `<div class="part chq"><div class="part-h"><span class="rom">${C.n}</span><div><h2>Quiz du chapitre : ${esc(C.t)}</h2><small>${SIZE(CH, -1)} questions sur les <b>${chN(CH)} notions</b> du chapitre : ${C.parts.map((P, pi) => `${P.r || ROM[pi]} ${META[CH].parts[pi].n}`).join(' · ')}</small></div></div>${mixRow(CH)}</div>` + `<div class="part"><p class="part-sub">Ou une seule partie du chapitre</p><div class="plist">` + C.parts.map((P, pi) => {
+      const lv = (qi) => '<div class="lvs">' + [1, 2, 3].map((L) => { const s = S[idOf(CH, pi, qi, L)], ok = s && s.best >= 0.8 * (s.of || NQ); return `<button class="lvb${ok ? ' done' : ''}" type="button" data-q="${CH},${pi},${qi},${L}" style="--lc:${LV[L].c}" title="${LV[L].n} : ${['', 'découverte', 'maîtrise', 'expert'][L]}"><i>${LV[L].s}</i><span>${s ? `${s.best}/${s.of || NQ}` : LV[L].n.replace('Niveau ', 'Niv. ')}</span></button>`; }).join('') + '</div>';
       const K = META[CH].parts[pi].k;
-      return `<div class="part"><div class="part-h"><span class="rom">${P.r || ROM[pi]}</span><div><h2>${esc(P.t)}</h2><small>${P.e.length} articles · <b>${Math.min(SIZE(CH, pi), META[CH].parts[pi].n)} questions</b>, une par notion · 3 niveaux</small></div></div>` + (K === 1 ? mixRow(CH, pi, 0) + '</div>' : '<div class="series">' +
-        [1, 2, 3].map((L) => `<div class="serie" style="--lc:${LV[L].c}"><div class="sh"><span class="lv" style="--lc:${LV[L].c}"><i>${LV[L].s}</i> ${LV[L].n}</span><span>${['', 'découverte', 'maîtrise', 'expert'][L]}</span></div>` +
-          Array.from({ length: K }, (_, qi) => { const s = S[idOf(CH, pi, qi, L)]; return `<button class="qz${s && s.best >= 0.8 * (s.of || NQ) ? ' done' : ''}" type="button" data-q="${CH},${pi},${qi},${L}"><span class="ic">${qi + 1}</span><span class="nm">Quiz ${qi + 1}<small>${s ? `${s.n} essai${s.n > 1 ? 's' : ''}` : 'jamais fait'}</small></span><span class="sc">${s ? `${s.best}/${s.of || NQ}` : ''}</span></button>`; }).join('') + '</div>').join('') + '</div></div>');
-    }).join('');
+      return `<div class="prow"><span class="rom">${P.r || ROM[pi]}</span><span class="pt">${esc(P.t)}<small>${Math.min(SIZE(CH, pi), META[CH].parts[pi].n)} questions · ${P.e.length} articles</small></span>${Array.from({ length: K }, (_, qi) => lv(qi)).join('')}</div>`;
+    }).join('') + '</div></div>';
     // une seule sorte de quiz affichée à la fois : un chapitre, chapitres au choix, tout le programme
     const M = MODE();
     document.querySelectorAll('#qmode [data-mode]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.mode === M)));
@@ -410,7 +444,11 @@ html.hgg-exo{--exo-w:1220px}
     res.innerHTML = (R && okCi(R.ci) ? `<div class="resume"><b>Quiz en cours : ${esc(nameOf(R.ci, R.pi, R.qi, R.L))} (question ${R.i + 1}/${R.of})</b><button type="button" id="rgo" style="background:#F2C94C;color:#1C1C1A">Reprendre</button><button type="button" id="rno" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)">Abandonner</button></div>` : '') +
       (finOk(F) && F.Q.length && Date.now() - F.d < 7 * 864e5 ? `<div class="resume"><b>Correction ${F.retry ? 'de « Mes erreurs » · ' : 'du quiz '}${esc(nameOf(F.ci, F.pi, F.qi, F.L))} : ${F.ok}/${F.n}, ${F.Q.length} erreur${F.Q.length > 1 ? 's' : ''} expliquée${F.Q.length > 1 ? 's' : ''}</b><button type="button" id="fgo" style="background:#F2C94C;color:#1C1C1A">Reprendre la correction</button><button type="button" id="fno" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)">Fermer</button></div>` : '');
   }
-  chs.addEventListener('click', (e) => { const b = e.target.closest('[data-ch]'); if (!b) return; CH = +b.dataset.ch; save('hgg-quiz-ch', CH); drawCat(); });
+  chs.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ch]'); if (!b) return; CH = +b.dataset.ch; save('hgg-quiz-ch', CH); drawCat();
+    // au téléphone, la liste des chapitres est longue : on descend directement au quiz du chapitre choisi
+    if (matchMedia('(max-width:760px)').matches) partsBox.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  });
   document.getElementById('qmode').addEventListener('click', (e) => { const b = e.target.closest('[data-mode]'); if (!b) return; save('hgg-quiz-mode', b.dataset.mode); drawCat(); });
   document.getElementById('multi').addEventListener('click', (e) => {
     const b = e.target.closest('[data-mc]'); if (!b) return;

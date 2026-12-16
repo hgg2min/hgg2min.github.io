@@ -180,13 +180,13 @@ Les sujets se mettent à jour tout seuls quand tu ajoutes ou modifies une fiche.
 ## Quiz
 Page **Quiz** (Outils de révision → Chaque jour) :
 - En haut de la page, **trois grandes cases** choisissent la sorte de quiz ; une seule est affichée à la fois (le choix est gardé, clé `hgg-quiz-mode`) :
-  - **Un chapitre** : les chapitres sont rangés par **Thème 1, Thème 2, Éco** (au téléphone, chaque rangée défile sur le côté) ; dessous, le quiz du chapitre puis un quiz par grande partie du plan (I, II, III…) ;
-  - **Chapitres au choix** : le quiz sur plusieurs chapitres (voir plus bas) ;
+  - **Un chapitre** : les chapitres sont des **cartes** (numéro, titre, nombre de questions) rangées sous **Thème 1, Thème 2, Éco** ; la carte choisie est entourée. Dessous, le quiz du chapitre (3 niveaux), puis « Ou une seule partie du chapitre » : une ligne par partie (I, II, III…) avec ses 3 niveaux à droite, qui affichent le meilleur score (case pleine quand le niveau est réussi à 80 %). Au téléphone, les cartes vont 2 par ligne, et toucher un chapitre fait descendre directement à son quiz ;
+  - **Chapitres au choix** : les mêmes cartes, avec une case à cocher ; une ligne rappelle les chapitres cochés, avec « Tout décocher » (voir plus bas) ;
   - **Tout le programme** : le grand quiz.
-  Au téléphone, les trois cases tiennent sur une ligne.
+  Au téléphone, les trois cases tiennent sur une ligne, et les 3 niveaux aussi.
 - Il y a trois sortes de quiz, 28 en tout, chacun en 3 niveaux :
   - le **grand quiz** sur tout le programme, en haut de la page : **30 questions** ;
-  - le **quiz sur plusieurs chapitres**, juste en dessous : touche les chapitres à mélanger (au moins 2, par exemple ch. 5 + ch. 6 + Éco 2), puis un des 3 niveaux. **20 questions** pour 2 chapitres, **30** à partir de 3, prises dans tous les chapitres choisis (au plus une ou deux par notion, toutes les parties représentées). Le choix est gardé pour la fois suivante ; « Effacer » le vide. Chaque combinaison a son propre meilleur score ; le quiz en cours se reprend comme les autres. (Techniquement, un tel quiz porte le numéro de chapitre `-2 - masque`, un bit par chapitre choisi.)
+  - le **quiz sur plusieurs chapitres**, juste en dessous : touche les chapitres à mélanger (au moins 2, par exemple ch. 5 + ch. 6 + Éco 2), puis un des 3 niveaux. **20 questions** pour 2 chapitres, **30** à partir de 3, prises dans tous les chapitres choisis (au plus une ou deux par notion, toutes les parties représentées). Le choix est gardé pour la fois suivante ; « Tout décocher » le vide. Chaque combinaison a son propre meilleur score ; le quiz en cours se reprend comme les autres. (Techniquement, un tel quiz porte le numéro de chapitre `-2 - masque`, un bit par chapitre choisi.)
   - un **quiz du chapitre**, qui mélange toutes les parties : **20 questions** ;
   - un **quiz par grande partie** : **15 questions** au plus. Une partie qui a peu de notions en a moins (5 ou 6), car il y a **une seule question par notion**.
 - Les 3 niveaux, chacun avec sa couleur :
