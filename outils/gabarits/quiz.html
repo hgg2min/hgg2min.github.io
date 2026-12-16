@@ -99,20 +99,27 @@ html.hgg-exo{--exo-w:1220px}
 .resume b{flex:1;min-width:200px;font-weight:600}
 .resume button{font:700 14px Inter,system-ui,sans-serif;padding:9px 14px;border-radius:999px;border:0;cursor:pointer}
 /* jeu */
-.qtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 10px}
-.qtop .nm{font-weight:600;font-size:14px;color:var(--sub);flex:1;min-width:160px}
-.qtop .pts{font:700 15px Inter,system-ui,sans-serif}
-.qtop .combo{font:700 13px Inter,system-ui,sans-serif;color:#C27C0E}
+.qtop{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin:6px 0 10px}
+.qt-l{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 280px}
+.qt-l .nm{font-weight:600;font-size:14px;color:var(--sub);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qt-r{display:flex;align-items:center;gap:8px;flex:none}
+.qt-r>span{font:600 13.5px Inter,system-ui,sans-serif;padding:5px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
+.qt-r .qn{color:var(--sub)}.qt-r .qn b{color:var(--ink)}
+.qtop .pts{font-weight:700}
+.qtop .combo{color:#C27C0E;border-color:color-mix(in srgb,#C27C0E 45%,transparent)}
+@media(max-width:600px){.qt-l{flex-basis:100%}.qt-r{width:100%;justify-content:flex-start}}
 .pbar{height:7px;border-radius:4px;background:var(--empty,#e8e6df);overflow:hidden}
 .pbar i{display:block;height:100%;background:var(--lc);transition:width .25s}
 .qcard{margin:16px auto 0;max-width:1160px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:clamp(22px,4.5vw,44px);box-shadow:0 8px 24px rgba(0,0,0,.06)}
 .qcard .ty{display:inline-block;font:700 13px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.5px;color:#fff;background:var(--lc);padding:3px 9px;border-radius:999px}
-.qcard .ctx{display:block;clear:both;margin:16px 0 0;padding:4px 0 4px 14px;border-left:5px solid var(--lc);font:800 clamp(21px,2.6vw,30px)/1.2 Inter,system-ui,sans-serif;letter-spacing:-.01em;color:var(--ink)}
-.qcard .ctx small{display:block;margin-bottom:3px;font:700 12px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.7px;color:var(--sub)}
-.qcard .q{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(24px,3.1vw,36px);line-height:1.3;margin:14px 0 22px}
+.qhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.qcard .ctx{min-width:0;font:600 15px/1.35 Inter,system-ui,sans-serif;color:var(--sub)}
+.qcard .ctx::before{content:'📖 '}
+.qcard .q{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(24px,3.1vw,36px);line-height:1.3;margin:16px 0 24px}
 .qcard .q .k{font-weight:700}
 .qcard .q .hole{display:inline-block;min-width:4.5em;border-bottom:3px solid var(--lc);color:var(--lc);text-align:center;font-weight:700}
 .opts{display:grid;grid-template-columns:minmax(0,1fr);gap:11px}
+@media(min-width:761px){.opts.two,.opts.vf{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .opt{display:flex;gap:12px;align-items:flex-start;text-align:left;font:500 clamp(16.5px,1.6vw,19px)/1.45 Inter,system-ui,sans-serif;padding:16px 18px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .opt kbd{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:7px;margin-top:1px;background:var(--empty,#eee);font:700 12px Inter,system-ui,sans-serif;color:var(--sub)}
 .opt:hover:not(:disabled){border-color:var(--ink)}
@@ -123,13 +130,28 @@ html.hgg-exo{--exo-w:1220px}
 .fb b.t{display:block;color:var(--fc);margin-bottom:4px}
 .fb mark{background:color-mix(in srgb,#F2C94C 55%,transparent);color:inherit;padding:0 2px;border-radius:3px}
 .fb .lk{display:inline-block;margin-top:6px;font-weight:600;font-size:14px}
-.next{display:flex;justify-content:flex-end;margin-top:14px}
+.next{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:14px}
+.next .nk{font:600 12.5px Inter,system-ui,sans-serif;color:var(--sub)}
+@media(max-width:760px){.next{position:sticky;bottom:10px;z-index:5}.next .nk{display:none}.next .btn{width:100%;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.25)}}
 .btn.big{font-size:16px;padding:12px 20px}
 .end{text-align:center}
+.ehead{display:flex;align-items:center;justify-content:center;gap:18px;margin:18px 0 6px}
 .end .medal{font-size:64px;line-height:1}
-.end .score{font:700 clamp(46px,8vw,72px)/1 "Source Serif 4",Georgia,serif;margin:8px 0 2px}
-.end .sub{color:var(--sub);margin:0 0 16px}
-.end .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.end .score{font:700 clamp(50px,8vw,76px)/1 "Source Serif 4",Georgia,serif;text-align:left}
+.end .score small{font-size:.45em;color:var(--sub);font-weight:600}
+.end .rec{margin:6px 0 0;font:700 14px Inter,system-ui,sans-serif;color:#C27C0E;text-align:left}
+.end .sub{color:var(--sub);margin:4px 0 0}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+.stats>div{min-width:104px;padding:10px 14px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
+.stats b{display:block;font:700 22px Inter,system-ui,sans-serif}
+.stats span{font-size:12.5px;color:var(--sub)}
+.end .adv{max-width:620px;margin:14px auto 0;color:var(--sub);font-size:15.5px;line-height:1.5}
+.end .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.end .acts:empty{display:none}
+.end .acts.sec{margin-top:10px}
+.end .eh{margin:22px 0 0;font-size:13.5px;color:var(--sub)}
+.end .eh::after{content:' ↓'}
+@media(max-width:600px){.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.stats>div{min-width:0}.end .acts .btn{flex:1 1 100%;justify-content:center}.end .acts.sec .btn{flex:1 1 0}}
 .opt > span{min-width:0}
 .opt .why{display:block;margin-top:5px;font:500 14.5px/1.45 Inter,system-ui,sans-serif;color:var(--sub)}
 .opt.ok .why{color:light-dark(#1E7A4C,#5CC58F);font-weight:700}
@@ -137,8 +159,9 @@ html.hgg-exo{--exo-w:1220px}
 .hrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
 .hintb{display:inline-flex;align-items:center;gap:8px;font:600 14px Inter,system-ui,sans-serif;padding:8px 14px;border-radius:999px;border:1.5px dashed color-mix(in srgb,#C27C0E 60%,var(--line));background:transparent;color:var(--ink);cursor:pointer}
 .hintb:disabled{opacity:.55;cursor:default}
-.hintb kbd{display:grid;place-items:center;width:20px;height:20px;border-radius:5px;background:var(--empty,#eee);font:700 11px Inter,system-ui,sans-serif;color:var(--sub)}
+.hintb kbd{margin-left:2px;display:grid;place-items:center;width:20px;height:20px;border-radius:5px;background:var(--empty,#eee);font:700 11px Inter,system-ui,sans-serif;color:var(--sub)}
 .hrow .hn{font-size:12.5px;color:var(--sub)}
+@media(max-width:760px){.hintb kbd{display:none}.hrow .hn{font-size:12px}}
 .hbox{margin-top:10px;padding:14px 16px;border-radius:12px;background:color-mix(in srgb,#F2C94C 13%,var(--card));border:1px solid color-mix(in srgb,#F2C94C 50%,transparent);font-size:16px}
 .hbox > b{display:block;margin-bottom:6px}
 .fbc{margin-top:12px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg2)}
@@ -529,15 +552,21 @@ html.hgg-exo{--exo-w:1220px}
   const keep = () => { if (!G.retry) save('hgg-quiz-cours', { ci: G.ci, pi: G.pi, qi: G.qi, L: G.L, i: G.i, ok: G.ok, pts: G.pts, bad: G.bad, pk: G.pk, of: G.Q.length }); };
   function top() {
     const n = G.Q.length;
-    return `<div class="qtop" style="--lc:${LV[G.L].c}"><span class="lv" style="--lc:${LV[G.L].c}"><i>${LV[G.L].s}</i> ${LV[G.L].n}</span><span class="nm">${G.retry ? 'Mes erreurs · ' : ''}${esc(nameOf(G.ci, G.pi, G.qi, G.L).replace(/ · Niveau \d$/, ''))}</span>${G.combo >= 3 ? `<span class="combo">🔥 combo ×${G.combo >= 8 ? 2 : 1.5}</span>` : ''}<span class="pts">${G.ok}/${G.i + (G.answered ? 1 : 0)} · ${G.pts} pts</span></div><div class="pbar" style="--lc:${LV[G.L].c}"><i style="width:${(G.i + (G.answered ? 1 : 0)) / n * 100}%"></i></div>`;
+    // en-tête du jeu : à gauche le quiz et son niveau, à droite où on en est (question n / total) et le score
+    const done = G.i + (G.answered ? 1 : 0);
+    return `<div class="qtop" style="--lc:${LV[G.L].c}"><div class="qt-l"><span class="lv" style="--lc:${LV[G.L].c}"><i>${LV[G.L].s}</i> ${LV[G.L].n}</span><span class="nm">${G.retry ? 'Mes erreurs · ' : ''}${esc(nameOf(G.ci, G.pi, G.qi, G.L).replace(/ · Niveau \d$/, ''))}</span></div>` +
+      `<div class="qt-r">${G.combo >= 3 ? `<span class="combo">🔥 ×${G.combo >= 8 ? 2 : 1.5}</span>` : ''}<span class="qn">Question <b>${Math.min(G.i + 1, n)}</b>/${n}</span><span class="pts" title="bonnes réponses · points gagnés">✓ ${G.ok}${done ? `/${done}` : ''} · ${G.pts} pts</span></div></div>` +
+      `<div class="pbar" style="--lc:${LV[G.L].c}"><i style="width:${done / n * 100}%"></i></div>`;
   }
   function ask() {
     if (G.i >= G.Q.length) return end();
     G.answered = false; G.hinted = false;
     const q = G.Q[G.i];
-    play.innerHTML = top() + `<div class="qcard" style="--lc:${LV[G.L].c}"><span class="ty">${esc(q.ty)}</span><span style="float:right;font:600 13px Inter,sans-serif;color:var(--sub)">${G.i + 1} / ${G.Q.length}</span>${q.ctx ? `<span class="ctx"><small>Sur</small>${esc(q.ctx)}</span>` : ''}<div class="q">${q.q}</div>` +
-      `<div class="opts">${q.opts.map((o, i) => `<button class="opt" type="button" data-i="${i}"><kbd>${i + 1}</kbd><span>${esc(o)}</span></button>`).join('')}</div>` +
-      (RP() ? `<div class="hrow"><button class="hintb" type="button" id="hb"><kbd>I</kbd>💡 Indice</button><span class="hn">situe la question dans le cours · points ÷ 2</span></div><div id="hbx"></div>` : '') + `<div id="fbx"></div></div>`;
+    // propositions courtes : 2 colonnes sur ordinateur (tout se voit d'un coup d'œil)
+    const short = q.opts.length === 4 && q.opts.every((o) => String(o).length <= 42);
+    play.innerHTML = top() + `<div class="qcard" style="--lc:${LV[G.L].c}"><div class="qhead"><span class="ty">${esc(q.ty)}</span>${q.ctx ? `<span class="ctx" title="Le sujet de la question">${esc(q.ctx)}</span>` : ''}</div><div class="q">${q.q}</div>` +
+      `<div class="opts${short ? ' two' : ''}${q.opts.length === 2 ? ' vf' : ''}">${q.opts.map((o, i) => `<button class="opt" type="button" data-i="${i}"><kbd>${i + 1}</kbd><span>${esc(o)}</span></button>`).join('')}</div>` +
+      (RP() ? `<div class="hrow"><button class="hintb" type="button" id="hb">💡 Indice <kbd>I</kbd></button><span class="hn">te situe dans le cours, sans donner la réponse · points ÷ 2</span></div><div id="hbx"></div>` : '') + `<div id="fbx"></div></div>`;
   }
   // indice : où et quand on est dans le cours, sans dévoiler la réponse ni les propositions
   function showHint() {
@@ -576,10 +605,10 @@ html.hgg-exo{--exo-w:1220px}
     if (won && window.HGG_PTS) { HGG_PTS.add('quiz', won, { quiet: true }); HGG_PTS.pop('+' + won, play.querySelector('.qtop .pts')); }
     play.querySelector('.pbar i').style.width = (G.i + 1) / G.Q.length * 100 + '%';
     const combo = G.combo >= 3 ? ` · combo ${G.combo} 🔥` : '';
-    const head = !mcq ? (good ? '✓ Bien vu : c\'était ' : '✗ Non : c\'était ') + (q.fake ? 'faux, ' + esc(q.fake) : 'vrai') + (good ? combo : '') : good ? '✓ Bonne réponse' + combo : '✗ Raté : la bonne réponse est en vert, et chaque proposition est expliquée';
+    const head = !mcq ? (good ? '✓ Bien vu : c\'était ' : '✗ Non : c\'était ') + (q.fake ? 'faux, ' + esc(q.fake) : 'vrai') + (good ? combo : '') : good ? '✓ Bonne réponse' + combo : '✗ Raté : la bonne réponse est en vert';
     play.querySelector('#fbx').innerHTML = `<div class="fb" style="--fc:${good ? '#1E7A4C' : '#C62828'}"><b class="t">${head}</b>${li ? `Dans le cours : ${li}` : ''}</div>` +
-      `<div class="fbc" id="fbc"><a class="lk" href="cours/${q.f}#${q.a}">Relire « ${esc(q.at)} » →</a></div>` +
-      `<div class="next"><button class="btn primary big" type="button" id="nx">${G.i + 1 < G.Q.length ? 'Suivant →' : 'Voir mon score'}</button></div>`;
+      `<div class="next"><span class="nk">Entrée ↵</span><button class="btn primary big" type="button" id="nx">${G.i + 1 < G.Q.length ? 'Question suivante →' : 'Voir mon score'}</button></div>` +
+      `<div class="fbc" id="fbc"><a class="lk" href="cours/${q.f}#${q.a}">Relire « ${esc(q.at)} » →</a></div>`;
     // remise en contexte : où on est dans le cours, le moment, les acteurs, ce que dit le cours
     // remise en contexte : où on est dans le cours, le moment, les acteurs, ce que dit le cours
     if (RP()) RP().data().then(() => {
@@ -623,16 +652,21 @@ html.hgg-exo{--exo-w:1220px}
     const hints = G.hn ? ` · ${G.hn} indice${G.hn > 1 ? 's' : ''}` : '';
     const redo = G.bad.length ? `<button class="btn primary big" type="button" data-retry>↻ Refaire ${G.bad.length > 1 ? `mes ${G.bad.length} erreurs` : 'mon erreur'}</button><a class="btn big" href="revision.html#erreurs">Réviser en flashcards</a>` : '';
     if (G.retry) {
-      play.innerHTML = `<div class="qcard end" style="--lc:${LV[G.L].c}"><div class="medal">${G.bad.length ? '🔁' : '✅'}</div><div class="score">${G.ok} / ${n}</div><p class="sub">${G.bad.length ? `erreurs corrigées · encore ${G.bad.length} à revoir` : 'toutes tes erreurs sont corrigées'} · +${G.pts} points${hints}</p><span class="lv" style="--lc:${LV[G.L].c}"><i>${LV[G.L].s}</i> Mes erreurs · ${esc(nameOf(G.ci, G.pi, G.qi, G.L))}</span>` +
-        `<div class="acts">${redo}<button class="btn big" type="button" data-go="${G.ci},${G.pi},${G.qi},${G.L}">↻ Tout le quiz</button><button class="btn big" type="button" id="back">Tous les quiz</button></div>` +
-        (G.bad.length ? '<div id="rp-host"></div>' : '') + '</div>';
+      play.innerHTML = `<div class="qcard end" style="--lc:${LV[G.L].c}"><span class="lv" style="--lc:${LV[G.L].c}"><i>${LV[G.L].s}</i> Mes erreurs · ${esc(nameOf(G.ci, G.pi, G.qi, G.L))}</span>` +
+        `<div class="ehead"><div class="medal">${G.bad.length ? '🔁' : '✅'}</div><div><div class="score">${G.ok}<small> / ${n}</small></div><p class="sub">${G.bad.length ? `encore ${G.bad.length} à revoir` : 'toutes tes erreurs sont corrigées'}</p></div></div>` +
+        `<div class="stats"><div><b>${G.ok}/${n}</b><span>corrigées</span></div><div><b>+${G.pts}</b><span>points</span></div>${G.hn ? `<div><b>${G.hn}</b><span>indice${G.hn > 1 ? 's' : ''}</span></div>` : ''}</div>` +
+        `<div class="acts">${redo}</div><div class="acts sec"><button class="btn" type="button" data-go="${G.ci},${G.pi},${G.qi},${G.L}">↻ Tout le quiz</button><button class="btn" type="button" id="back">← Tous les quiz</button></div>` +
+        (G.bad.length ? `<p class="eh">Tes erreurs sont expliquées juste en dessous.</p><div id="rp-host"></div>` : '') + '</div>';
     } else {
       const medal = pc >= 0.9 ? '🏆' : pc >= 0.8 ? '🥇' : pc >= 0.65 ? '🥈' : pc >= 0.5 ? '🥉' : '📚';
       const K = G.pi < 0 ? 1 : META[G.ci].parts[G.pi].k, nxt = G.L < 3 ? [G.pi, G.qi, G.L + 1] : G.qi + 1 < K ? [G.pi, G.qi + 1, 1] : null;
-      play.innerHTML = `<div class="qcard end" style="--lc:${LV[G.L].c}"><div class="medal">${medal}</div><div class="score">${G.ok} / ${n}</div><p class="sub">soit <b>${String(note).replace('.', ',')}/20</b> · +${G.pts} points${hints}${G.rec ? ' · nouveau record !' : ''}</p><span class="lv" style="--lc:${LV[G.L].c}"><i>${LV[G.L].s}</i> ${esc(nameOf(G.ci, G.pi, G.qi, G.L))}</span>` +
-        `<p class="sub" style="margin-top:14px">${pc >= 0.8 ? (G.L < 3 ? 'Très solide : passe au niveau supérieur, les pièges seront plus proches.' : 'Niveau expert maîtrisé, bravo !') : pc >= 0.5 ? 'Pas mal : lis la reprise de tes erreurs, puis refais-les.' : 'Lis la reprise de tes erreurs, refais-les, puis retente ce niveau : les questions restent les mêmes.'}</p>` +
-        `<div class="acts">${redo}${nxt && pc >= 0.6 ? `<button class="btn${G.bad.length ? '' : ' primary'} big" type="button" data-go="${G.ci},${nxt.join(',')}">${nxt[2] > G.L ? `Passer au ${LV[nxt[2]].n} →` : `Quiz ${nxt[1] + 1} →`}</button>` : ''}<button class="btn big" type="button" data-go="${G.ci},${G.pi},${G.qi},${G.L}">↻ Recommencer</button><button class="btn big" type="button" id="back">Tous les quiz</button></div>` +
-        (G.bad.length ? `<p class="sub" style="margin-top:16px">Tes erreurs sont aussi rangées dans « Mes erreurs ».</p><div id="rp-host"></div>` : '') + '</div>';
+      play.innerHTML = `<div class="qcard end" style="--lc:${LV[G.L].c}"><span class="lv" style="--lc:${LV[G.L].c}"><i>${LV[G.L].s}</i> ${esc(nameOf(G.ci, G.pi, G.qi, G.L))}</span>` +
+        `<div class="ehead"><div class="medal">${medal}</div><div><div class="score">${G.ok}<small> / ${n}</small></div>${G.rec ? '<p class="rec">🎉 Nouveau record !</p>' : ''}</div></div>` +
+        `<div class="stats">${n !== 20 ? `<div><b>${String(note).replace('.', ',')}</b><span>sur 20</span></div>` : ''}<div><b>${n - G.ok}</b><span>erreur${n - G.ok > 1 ? 's' : ''}</span></div><div><b>+${G.pts}</b><span>points</span></div>${G.hn ? `<div><b>${G.hn}</b><span>indice${G.hn > 1 ? 's' : ''}</span></div>` : ''}</div>` +
+        `<p class="adv">${pc >= 0.8 ? (G.L < 3 ? 'Très solide : passe au niveau supérieur, les pièges seront plus proches.' : 'Niveau expert maîtrisé, bravo !') : pc >= 0.5 ? 'Pas mal : lis la reprise de tes erreurs, puis refais-les.' : 'Lis la reprise de tes erreurs, refais-les, puis retente ce niveau : les questions restent les mêmes.'}</p>` +
+        `<div class="acts">${redo}${nxt && pc >= 0.6 ? `<button class="btn${G.bad.length ? '' : ' primary'} big" type="button" data-go="${G.ci},${nxt.join(',')}">${nxt[2] > G.L ? `Passer au ${LV[nxt[2]].n} →` : `Quiz ${nxt[1] + 1} →`}</button>` : ''}</div>` +
+        `<div class="acts sec"><button class="btn" type="button" data-go="${G.ci},${G.pi},${G.qi},${G.L}">↻ Recommencer</button><button class="btn" type="button" id="back">← Tous les quiz</button></div>` +
+        (G.bad.length ? `<p class="eh">Tes erreurs sont expliquées juste en dessous, et rangées dans « Mes erreurs ».</p><div id="rp-host"></div>` : '') + '</div>';
     }
     // reprise rédigée : chaque erreur remise dans son contexte
     if (G.bad.length && RP()) return RP().render(document.getElementById('rp-host'), G.bad.map((i) => itemOf(G.Q[i], G.pk[i])), { src: 'quiz' });
