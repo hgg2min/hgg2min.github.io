@@ -584,6 +584,15 @@ for (const n of fs.readdirSync(path.join(ASSETS, 'drapeaux'))) fs.copyFileSync(p
       if (manque.length) { sans += manque.length; console.warn(`⚠ ${manque.length} article(s) sans exercice dans ${f.file} : ${manque.join(', ')}`); }
     }
     if (!sans) console.log('✓ exercices : chaque article a au moins une question');
+    // la bonne réponse ne doit pas se deviner parce qu'elle est nettement plus longue (plus détaillée) que les pièges
+    // (même règle que tell() dans gabarits/quiz.html : plus longue que tous les pièges, d'au moins 35 % et 8 caractères)
+    const longues = [];
+    for (const [file, L] of Object.entries(qqs)) if (Array.isArray(L)) L.forEach((d, i) => {
+      const mx = Math.max(0, ...(d.p || []).map((p) => String(p[0]).length)), lr = String(d.r).length;
+      if (mx && lr > mx && lr >= 1.35 * mx && lr - mx >= 8) longues.push(`${file.slice(0, 8)} n°${i} « ${d.r} »`);
+    });
+    if (longues.length) console.warn(`⚠ ${longues.length} question(s) où la bonne réponse se repère à sa longueur (raccourcir la réponse ou détailler les pièges) :\n   ${longues.join('\n   ')}`);
+    else console.log('✓ quiz : aucune bonne réponse repérable à sa longueur');
   }
   // Règle 2 (CLAUDE.md) : pas de contenu en double entre fiches. Deux articles de même titre dans deux fiches
   // doivent être reliés par un renvoi « Voir aussi » (ligne « -> M1-T1-C6#id » dans la source) dans au moins un sens.

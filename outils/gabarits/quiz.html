@@ -400,6 +400,11 @@ html.hgg-exo{--exo-w:1220px}
     if (out.length < 3) out.push(...fromPool(pool, ans, ctx, L, r, out.map(norm)).slice(0, 3 - out.length));
     return out;
   }
+  // la bonne réponse ne doit pas se repérer parce qu'elle est nettement plus longue (plus détaillée) que les pièges
+  const LEN = (v) => String(v).length;
+  const tell = (a, W) => { if (!W.length) return false; const mx = Math.max(...W.map(LEN)), la = LEN(a); return la > mx && la >= 1.35 * mx && la - mx >= 8; };
+  // on retire les pièges jusqu'à 8 fois et on garde le tirage dont le plus long piège est le plus proche de la réponse
+  const evenLen = (a, gen) => { let best = gen(); for (let t = 0; t < 8 && tell(a, best); t++) { const w = gen(); if (w.length >= best.length && Math.max(0, ...w.map(LEN)) > Math.max(0, ...best.map(LEN))) best = w; } return best; };
   function finish(pick, L, r, max) {
     return pick.map((x) => {
       const ci = x.ci, C = DATA.quiz[ci], E = C.parts[x.pi].e[x.ei], base = { a: E.a, at: E.t, f: C.f, ci };
@@ -411,19 +416,21 @@ html.hgg-exo{--exo-w:1220px}
         const at = toks(wq + ' ' + ans);
         let li = '', best = 1;
         E.l.forEach((l) => { const sc = inter(toks(plain(l)), at) + (norm(plain(l)).includes(norm(ans)) ? 3 : 0); if (sc > best) { best = sc; li = l; } });
-        const wrong = shuf(wp.map((o) => o[0]), r).slice(0, L === 1 ? 2 : 3);
+        // niveau 1 : 2 pièges sur 3, dont toujours le plus long (pour ne pas laisser la réponse seule à être détaillée)
+        const all = wp.map((o) => o[0]), lg = all.reduce((m, o) => (LEN(o) > LEN(m) ? o : m), all[0]);
+        const wrong = L === 1 ? shuf([lg, ...shuf(all.filter((o) => o !== lg), r).slice(0, 1)], r) : shuf(all, r);
         return { ...base, ty: 'Question', q: esc(wq), ctx: topic(C, E, ans, ...wrong) || C.t, ans, opts: shuf([ans, ...wrong], r), pw, li, key: `${E.a}#w${x.j}` };
       }
       if (x.ty === 'q') {
         const [dq, ans, fam, da, dt] = E.df[x.j];
-        return { ...base, a: da, at: dt, fam, ty: 'Définition', q: esc(dq), ctx: C.t, ans, opts: shuf([ans, ...defWrong(ans, fam, ctx, L, r)], r), key: `${da}#q${x.j}` };
+        return { ...base, a: da, at: dt, fam, ty: 'Définition', q: esc(dq), ctx: C.t, ans, opts: shuf([ans, ...evenLen(ans, () => defWrong(ans, fam, ctx, L, r))], r), key: `${da}#q${x.j}` };
       }
       const [fq, fr0, fk, fp] = E.fl[x.j];
       const clip = (s) => (fk === 'citations' ? clipC(s) : s);
       const fr = clip(fr0);
       // pièges écrits à la main (citation légèrement modifiée, auteur plausible) ; sinon citations sans auteur visible
       ctx.fk = fk;
-      let wrong = fp && fp.length ? shuf(fp.map(clip), r).slice(0, L === 1 ? 2 : 3) : fk === 'definitions' ? defWrong(fr0, '', ctx, L, r) : distract('f', fr0, ctx, L, r).map(clip);
+      let wrong = fp && fp.length ? shuf(fp.map(clip), r).slice(0, L === 1 ? 2 : 3) : evenLen(fr, () => (fk === 'definitions' ? defWrong(fr0, '', ctx, L, r) : distract('f', fr0, ctx, L, r).map(clip)));
       if (fk === 'citations' && !(fp && fp.length) && /^«/.test(fr)) wrong = wrong.filter((w) => /^«/.test(w));
       // chiffres et dates : toujours le contexte (chapitre + article) pour savoir « quand »
       const tp = topic(C, E, fr), cy = (C.t.match(/\b\d{4}\b/) || [])[0], cx = (fk === 'chiffres' || fk === 'dates') && tp && tp !== C.t && !(cy && fk === 'dates' && fr.includes(cy)) ? `${C.t} · ${tp}` : tp;
@@ -431,6 +438,7 @@ html.hgg-exo{--exo-w:1220px}
     }).filter((q) => q.opts.length >= 3 || (q.opts.length === 2 && q.ans !== q.opts[0] + q.opts[1])).slice(0, max);
   }
 
+  if (/[?&]test-longueurs\b/.test(location.search)) window.HGG_QZ_TEST = { build, tell, n: DATA.quiz.length, size: (ci) => DATA.quiz[ci].parts.length };
   // ---------- catalogue ----------
   const ST = () => load('hgg-quiz', {});
   const idOf = (ci, pi, qi, L) => `${ci <= -2 ? 'multi:' + (multiOf(ci) || []).map((c) => DATA.quiz[c].f).join('+') : ci < 0 ? 'tout' : DATA.quiz[ci].f}|${pi}|${qi}|${L}`;

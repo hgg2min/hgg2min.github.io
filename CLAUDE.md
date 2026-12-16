@@ -92,6 +92,7 @@ Publié sur **https://hgg2min.github.io/** (dépôt `hgg2min/hgg2min.github.io`,
    - sinon, supprimer la redite et ne laisser que le renvoi.
    Renvoi dans une source : ligne `-> M1-T1-C6#id-article` sous les points de la carte (ou de l'encadré) ; il s'affiche « → Voir aussi … (chapitre 6) ». Dans la fiche C5 (faite à la main), écrire directement `<p class="renvoi">`.
    `build.mjs` signale **« ⚠ doublon possible sans renvoi »** quand deux fiches ont un article de même titre sans renvoi entre eux, et **« ⚠ redite possible »** quand un complément (`explications`) répète l'article.
+3. **La bonne réponse ne doit jamais se deviner.** Dans un QCM, elle ne doit pas être nettement plus longue ni plus détaillée que les pièges (ex. à éviter : « Le Ghana de Kwame Nkrumah » face à « Le Congo », « La Guinée »). Écrire la réponse et les 3 pièges avec la même forme et le même niveau de détail : soit raccourcir la réponse (le détail reste dans la phrase du cours affichée à la correction), soit détailler les pièges de la même façon. `build.mjs` affiche **« ⚠ question(s) où la bonne réponse se repère à sa longueur »** (réponse plus longue que tous les pièges d'au moins 35 % et 8 caractères) ; le quiz applique la même règle aux pièges tirés automatiquement (définitions, flashcards) et, au niveau 1, garde toujours le piège le plus long.
    Ne pas déplacer ni renuméroter les questions existantes de `quiz-questions.json` (les progrès sont rangés par position) : modifier sur place ou ajouter à la fin.
 
 ## Ce qui reste à faire

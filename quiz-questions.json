@@ -42,7 +42,7 @@
   {
    "a": "possibilisme",
    "q": "Que soutient le possibilisme de Vidal de la Blache ?",
-   "r": "Le milieu offre des possibilités et des limites, mais l'homme choisit ce qu'il en fait",
+   "r": "L'homme choisit ce qu'il fait des possibilités du milieu",
    "p": [
     [
      "Le milieu naturel fixe presque mécaniquement le destin des peuples",
@@ -156,18 +156,18 @@
   {
    "a": "demarche-geopolitique",
    "q": "Que fait d'abord une démarche géopolitique ?",
-   "r": "Identifier les acteurs, leurs rivalités, leurs représentations et leurs stratégies sur un territoire",
+   "r": "Identifier les acteurs, leurs rivalités et leurs stratégies",
    "p": [
     [
-     "Mesurer la superficie et le relief d'un État",
+     "Mesurer la superficie, le relief et les ressources d'un État",
      "c'est le déterminisme géographique"
     ],
     [
-     "Classer les États selon leur civilisation",
+     "Classer les États selon leur civilisation et leur religion",
      "c'est l'approche de Huntington"
     ],
     [
-     "Étudier un seul conflit à l'échelle mondiale",
+     "Étudier un seul conflit, toujours à l'échelle mondiale",
      "il faut au contraire croiser les échelles"
     ]
    ]
@@ -213,14 +213,14 @@
   {
    "a": "holodomor",
    "q": "Qu'est-ce que l'Holodomor (1932-1933) ?",
-   "r": "Une famine provoquée en Ukraine par la collectivisation forcée de Staline",
+   "r": "Une famine provoquée en Ukraine par Staline",
    "p": [
     [
-     "La déportation des Tatars de Crimée",
+     "La déportation des Tatars de Crimée par Staline",
      "elle a lieu en 1944"
     ],
     [
-     "La Grande Terreur stalinienne",
+     "La Grande Terreur stalinienne contre les cadres",
      "les purges de 1936-1938"
     ],
     [
@@ -251,7 +251,7 @@
   {
    "a": "memorandum-de-budapest",
    "q": "Par le mémorandum de Budapest (1994), à quoi l'Ukraine renonce-t-elle ?",
-   "r": "À l'arsenal nucléaire hérité de l'URSS",
+   "r": "À l'arsenal nucléaire soviétique",
    "p": [
     [
      "À la Crimée",
@@ -292,15 +292,15 @@
    "r": "La Pologne, la Hongrie et la Tchéquie",
    "p": [
     [
-     "Les pays baltes",
+     "L'Estonie, la Lettonie et la Lituanie",
      "ils entrent en 2004"
     ],
     [
-     "La Finlande et la Suède",
-     "après l'invasion de l'Ukraine (2023, 2024)"
+     "La Finlande, la Suède et l'Autriche",
+     "la Finlande et la Suède entrent après 2022 ; l'Autriche reste neutre"
     ],
     [
-     "L'Ukraine et la Géorgie",
+     "L'Ukraine, la Géorgie et la Moldavie",
      "promesse de Bucarest (2008), jamais tenue"
     ]
    ]
@@ -327,18 +327,18 @@
   {
    "a": "maidan",
    "q": "Quel refus du président Ianoukovytch déclenche la révolte de Maïdan (2013) ?",
-   "r": "Le refus de signer un accord avec l'Union européenne",
+   "r": "Signer un accord avec l'Union européenne",
    "p": [
     [
-     "Le refus de rendre la Crimée",
+     "Rendre la Crimée à la Russie",
      "la Crimée est annexée après Maïdan"
     ],
     [
-     "Le refus d'entrer dans l'OTAN",
+     "Faire entrer l'Ukraine dans l'OTAN",
      "ce n'est pas l'enjeu de Maïdan"
     ],
     [
-     "Le refus de livrer du gaz à la Russie",
+     "Livrer du gaz à la Russie",
      "c'est Moscou qui manie l'arme du gaz"
     ]
    ]
@@ -365,7 +365,7 @@
   {
    "a": "annexion-de-la-crimee",
    "q": "Quels accords tentent, sans effet durable, d'arrêter la guerre du Donbass ?",
-   "r": "Les accords de Minsk (2014 et 2015)",
+   "r": "Les accords de Minsk",
    "p": [
     [
      "Le mémorandum de Budapest",
@@ -403,18 +403,18 @@
   {
    "a": "invasion-de-l-ukraine",
    "q": "Face aux sanctions occidentales, quelle arme Moscou emploie-t-elle ?",
-   "r": "L'arme du gaz (arrêt des livraisons, sabotage de Nord Stream)",
+   "r": "L'arme du gaz",
    "p": [
     [
-     "L'arme du pétrole, comme l'OPEP en 1973",
+     "L'arme du pétrole",
      "c'est le choc pétrolier de 1973"
     ],
     [
-     "Un embargo sur le blé vers l'Europe",
+     "Un embargo sur le blé",
      "l'enjeu du blé touche surtout l'Afrique et le Moyen-Orient"
     ],
     [
-     "La fermeture du canal de Suez",
+     "La fermeture de Suez",
      "la Russie ne contrôle pas Suez"
     ]
    ]
@@ -498,7 +498,7 @@
   {
    "a": "coming-anarchy",
    "q": "Quel monde Robert Kaplan annonce-t-il dans The Coming Anarchy (1994) ?",
-   "r": "Un monde de chaos, d'États faillis et de conflits locaux",
+   "r": "Un monde de chaos et d'États faillis",
    "p": [
     [
      "Un monde pacifié par la démocratie libérale",
@@ -615,15 +615,15 @@
    "r": "Parce qu'il porte des ressources, mais aussi une identité et une mémoire",
    "p": [
     [
-     "Uniquement pour ses ressources",
+     "Uniquement pour ses ressources, jamais pour autre chose",
      "le cours insiste aussi sur l'identité"
     ],
     [
-     "Parce que le droit international l'impose",
+     "Parce que le droit international l'impose aux États",
      "non"
     ],
     [
-     "Parce qu'il n'a jamais de frontières",
+     "Parce qu'un territoire n'a jamais de frontières fixes",
      "un territoire est justement borné"
     ]
    ]
@@ -631,10 +631,10 @@
   {
    "a": "conflit",
    "q": "Quelle différence entre un conflit latent et un conflit ouvert ?",
-   "r": "Le latent reste à l'état de tensions, l'ouvert devient une guerre",
+   "r": "Le latent reste des tensions, l'ouvert est une guerre",
    "p": [
     [
-     "Le latent est armé, l'ouvert est diplomatique",
+     "Le latent est armé, l'ouvert reste diplomatique",
      "c'est l'inverse"
     ],
     [
@@ -642,7 +642,7 @@
      "ce n'est pas le critère"
     ],
     [
-     "Il n'y a aucune différence",
+     "Aucune : les deux mots désignent une guerre",
      "le cours les distingue"
     ]
    ]
@@ -650,18 +650,18 @@
   {
    "a": "strategie",
    "q": "Qu'est-ce qu'une stratégie en géopolitique ?",
-   "r": "Un ensemble cohérent de moyens au service d'un objectif de puissance ou de sécurité",
+   "r": "Des moyens coordonnés au service d'un objectif",
    "p": [
     [
-     "Une opposition d'intérêts entre acteurs",
+     "Une opposition d'intérêts entre des acteurs rivaux",
      "c'est un conflit"
     ],
     [
-     "Ce qu'un acteur peut gagner ou perdre",
+     "Ce qu'un acteur peut gagner ou perdre dans un conflit",
      "c'est un enjeu"
     ],
     [
-     "La comparaison des moyens de chaque acteur",
+     "La comparaison des moyens et de la volonté des acteurs",
      "c'est le rapport de force"
     ]
    ]
@@ -688,7 +688,7 @@
   {
    "a": "hyperpuissance",
    "q": "Qu'est-ce qui distingue l'hyperpuissance de la superpuissance ?",
-   "r": "Elle domine dans tous les domaines sans aucun rival",
+   "r": "Elle domine partout, sans rival",
    "p": [
     [
      "Elle possède seule l'arme nucléaire",
@@ -764,18 +764,18 @@
   {
    "a": "etat",
    "q": "Combien de critères la convention de Montevideo (1933) fixe-t-elle pour définir un État ?",
-   "r": "Quatre : population, territoire, gouvernement, capacité d'entrer en relation avec d'autres États",
+   "r": "Quatre : population, territoire, gouvernement, relations",
    "p": [
     [
-     "Deux : territoire et armée",
+     "Deux : un territoire et une armée nationale",
      "incomplet"
     ],
     [
-     "Trois : territoire, langue, religion",
+     "Trois : un territoire, une langue et une religion",
      "la langue et la religion ne sont pas des critères"
     ],
     [
-     "Cinq, dont l'entrée à l'ONU",
+     "Cinq, dont l'entrée à l'ONU et une monnaie propre",
      "l'ONU n'existe pas en 1933"
     ]
    ]
@@ -859,7 +859,7 @@
   {
    "a": "uti-possidetis-juris",
    "q": "Quelle organisation applique l'uti possidetis juris en Afrique en 1964 ?",
-   "r": "L'OUA (résolution du Caire)",
+   "r": "L'OUA",
    "p": [
     [
      "L'ONU",
@@ -916,18 +916,18 @@
   {
    "a": "irredentisme",
    "q": "D'où vient le mot irrédentisme ?",
-   "r": "De l'Italia irredenta : Trentin et Trieste, autrichiens jusqu'en 1918",
+   "r": "De l'Italia irredenta (Trentin, Trieste)",
    "p": [
     [
      "De la revendication allemande des Sudètes",
      "c'est un exemple, pas l'origine du mot"
     ],
     [
-     "Du « monde russe »",
+     "Du « monde russe » de Poutine",
      "exemple récent, pas l'origine"
     ],
     [
-     "De la révolte irlandaise",
+     "De la révolte irlandaise de 1916",
      "sans rapport"
     ]
    ]
@@ -954,18 +954,18 @@
   {
    "a": "diaspora",
    "q": "Comment une diaspora agit-elle comme acteur géopolitique ?",
-   "r": "Par des envois d'argent, du lobbying et des relais d'influence",
+   "r": "Par l'argent envoyé, le lobbying et l'influence",
    "p": [
     [
-     "Par une armée propre",
+     "Par une armée propre et des milices",
      "elle n'en a pas"
     ],
     [
-     "Par un siège à l'ONU",
+     "Par un siège à l'ONU et des ambassades",
      "non"
     ],
     [
-     "Par des frontières reconnues",
+     "Par des frontières reconnues et un drapeau",
      "elle est par définition dispersée"
     ]
    ]
@@ -973,18 +973,18 @@
   {
    "a": "superpuissance",
    "q": "Quelle est la base d'une superpuissance pendant la guerre froide ?",
-   "r": "La capacité d'agir partout, d'abord militaire et nucléaire",
+   "r": "Agir partout, d'abord par l'arme nucléaire",
    "p": [
     [
-     "Un poids normatif sans armée",
+     "Un poids normatif et culturel, sans armée",
      "c'est la puissance normative"
     ],
     [
-     "La domination d'une seule région",
+     "La domination d'une seule région du monde",
      "c'est une puissance régionale"
     ],
     [
-     "Le seul poids économique",
+     "Le seul poids économique et commercial",
      "insuffisant"
     ]
    ]
@@ -1011,7 +1011,7 @@
   {
    "a": "puissance-emergente",
    "q": "Qui invente l'acronyme BRIC en 2001 ?",
-   "r": "Jim O'Neill, de Goldman Sachs",
+   "r": "Jim O'Neill",
    "p": [
     [
      "Hubert Védrine",
@@ -1030,18 +1030,18 @@
   {
    "a": "hegemonie",
    "q": "Comment Kindleberger explique-t-il la gravité de la crise de 1929 ?",
-   "r": "Aucune puissance n'assume plus le coût de la stabilité économique mondiale",
+   "r": "Plus aucune puissance n'assume la stabilité mondiale",
    "p": [
     [
-     "Par l'espace vital allemand",
+     "Par l'espace vital réclamé par l'Allemagne",
      "c'est Ratzel"
     ],
     [
-     "Par la surproduction agricole seulement",
+     "Par la seule surproduction agricole américaine",
      "explication partielle, pas celle de Kindleberger"
     ],
     [
-     "Par le piège de Thucydide",
+     "Par le piège de Thucydide entre deux puissances",
      "c'est Allison"
     ]
    ]
@@ -1106,18 +1106,18 @@
   {
    "a": "equilibre-des-puissances",
    "q": "Quel est le principe de l'équilibre des puissances ?",
-   "r": "Former des coalitions pour empêcher une puissance de dominer toutes les autres",
+   "r": "S'allier pour empêcher une puissance de dominer les autres",
    "p": [
     [
      "Une agression contre un membre est une agression contre tous",
      "c'est la sécurité collective"
     ],
     [
-     "Rester en dehors des guerres",
+     "Rester en dehors des guerres et des alliances",
      "c'est la neutralité"
     ],
     [
-     "Laisser une puissance fixer les règles",
+     "Laisser une seule puissance fixer les règles",
      "c'est l'hégémonie"
     ]
    ]
@@ -1220,18 +1220,18 @@
   {
    "a": "dilemme-de-securite",
    "q": "Quel mécanisme décrit le dilemme de sécurité ?",
-   "r": "En s'armant pour se protéger, un État inquiète ses voisins qui s'arment à leur tour",
+   "r": "En s'armant, un État inquiète ses voisins, qui s'arment à leur tour",
    "p": [
     [
      "Une puissance montante finit par affronter la puissance établie",
      "c'est le piège de Thucydide"
     ],
     [
-     "Personne n'ose attaquer en premier",
+     "Personne n'ose attaquer en premier, par peur de la riposte",
      "c'est la dissuasion"
     ],
     [
-     "Une puissance fixe les règles",
+     "Une puissance dominante fixe seule les règles du jeu",
      "c'est l'hégémonie"
     ]
    ]
@@ -1277,18 +1277,18 @@
   {
    "a": "terrorisme",
    "q": "Pourquoi n'y a-t-il pas de définition commune du terrorisme à l'ONU ?",
-   "r": "« Le terroriste des uns est le combattant de la liberté des autres » : c'est un enjeu de représentations",
+   "r": "C'est un enjeu de représentations : chacun nomme « terroriste » son ennemi",
    "p": [
     [
-     "Parce que le terrorisme n'existe que depuis 2001",
+     "Parce que le terrorisme n'existe que depuis les attentats de 2001",
      "il existe à toutes les époques"
     ],
     [
-     "Parce que l'ONU n'a jamais condamné d'attentat",
+     "Parce que l'ONU n'a jamais condamné un seul attentat terroriste",
      "faux"
     ],
     [
-     "Parce qu'il ne vise jamais les civils",
+     "Parce que le terrorisme ne vise jamais les populations civiles",
      "il les vise souvent"
     ]
    ]
@@ -1315,18 +1315,18 @@
   {
    "a": "etat-pivot",
    "q": "Qu'est-ce qu'un État pivot ?",
-   "r": "Un État qui compte par sa position : son orientation peut faire basculer une région",
+   "r": "Un État dont l'orientation peut faire basculer une région",
    "p": [
     [
      "Un État qui n'assure plus ses fonctions régaliennes",
      "c'est un État failli"
     ],
     [
-     "Un petit État entre deux puissances",
+     "Un petit État coincé entre deux grandes puissances",
      "c'est un État tampon"
     ],
     [
-     "Un État qui fixe les normes des autres",
+     "Un État qui fixe les normes juridiques des autres",
      "c'est une puissance normative"
     ]
    ]
@@ -1353,18 +1353,18 @@
   {
    "a": "zone-grise",
    "q": "Quel exemple d'action « sous le seuil de la guerre » le cours donne-t-il ?",
-   "r": "La Russie en Crimée (2014) avec des soldats sans insigne",
+   "r": "La Russie en Crimée (2014)",
    "p": [
     [
      "Les attentats du 11 septembre",
      "terrorisme"
     ],
     [
-     "Le blocus de Berlin",
+     "Le blocus de Berlin (1948)",
      "crise de guerre froide"
     ],
     [
-     "La guerre du Golfe",
+     "La guerre du Golfe (1991)",
      "guerre ouverte"
     ]
    ]
@@ -1375,15 +1375,15 @@
    "r": "La frontière États-Unis–Mexique",
    "p": [
     [
-     "Le Heartland",
+     "Le Heartland eurasiatique",
      "c'est le cœur de l'Eurasie chez Mackinder"
     ],
     [
-     "La Suisse",
+     "La Suisse, État neutre",
      "pays neutre"
     ],
     [
-     "Le Sahel",
+     "Le Sahel et ses déserts",
      "exemple de zone grise"
     ]
    ]
@@ -1451,7 +1451,7 @@
    "r": "« Qu'est-ce qui est en jeu, et pour qui ? »",
    "p": [
     [
-     "« Qui a tiré le premier ? »",
+     "« Qui a tiré le premier, et pourquoi ? »",
      "non"
     ],
     [
@@ -1459,7 +1459,7 @@
      "utile, mais pas la première question"
     ],
     [
-     "« Quel est le régime politique ? »",
+     "« Quel est le régime politique en place ? »",
      "non"
     ]
    ]
@@ -1467,18 +1467,18 @@
   {
    "a": "rapport-de-force",
    "q": "Que compare-t-on dans un rapport de force ?",
-   "r": "Les moyens et la volonté de chaque acteur à un moment donné",
+   "r": "Les moyens et la volonté des acteurs",
    "p": [
     [
-     "Seulement les armées",
+     "Seulement le nombre de soldats",
      "le cours dit qu'il ne se résume pas aux armes"
     ],
     [
-     "Seulement les PIB",
+     "Seulement le PIB de chaque État",
      "trop restreint"
     ],
     [
-     "Les discours et les intérêts",
+     "Les discours et les intérêts déclarés",
      "c'est la distinction des enjeux"
     ]
    ]
@@ -1543,14 +1543,14 @@
   {
    "a": "sanctions-et-embargo",
    "q": "Contre quel pays les sanctions se sont-elles montrées réellement efficaces selon le cours ?",
-   "r": "L'Afrique du Sud de l'apartheid (années 1980)",
+   "r": "L'Afrique du Sud",
    "p": [
     [
      "L'Iran",
      "efficacité plus limitée"
     ],
     [
-     "La Russie (2022)",
+     "La Russie",
      "efficacité plus limitée"
     ],
     [
@@ -1697,10 +1697,10 @@
   {
    "a": "guerre-des-boers",
    "q": "Contre qui les Britanniques mènent-ils la guerre des Boers (1899-1902) ?",
-   "r": "Les républiques boers d'Afrique du Sud",
+   "r": "Les républiques boers",
    "p": [
     [
-     "Les Zoulous",
+     "Le royaume zoulou",
      "guerre de 1879"
     ],
     [
@@ -1719,15 +1719,15 @@
    "r": "Une longue baisse des prix et des profits malgré la hausse de la production",
    "p": [
     [
-     "Le krach boursier de Wall Street",
+     "Le krach boursier de Wall Street et la crise qui suit",
      "c'est 1929"
     ],
     [
-     "Une chute brutale de la production industrielle",
+     "Une chute brutale et durable de la production industrielle",
      "la production continue d'augmenter"
     ],
     [
-     "Une crise due à l'afflux d'or",
+     "Une crise de surchauffe due à l'afflux d'or californien",
      "l'afflux d'or relance au contraire les prix après 1896"
     ]
    ]
@@ -1754,14 +1754,14 @@
   {
    "a": "seconde-revolution-industrielle",
    "q": "Après 1896, qu'est-ce qui relance les prix et les profits ?",
-   "r": "L'afflux d'or (Afrique du Sud, Alaska)",
+   "r": "L'afflux d'or d'Afrique du Sud et d'Alaska",
    "p": [
     [
-     "Le traité Cobden-Chevalier",
+     "Le traité de libre-échange Cobden-Chevalier",
      "1860 : libre-échange franco-britannique"
     ],
     [
-     "Le travail à la chaîne de Ford",
+     "Le travail à la chaîne inventé par Ford",
      "1913"
     ],
     [
@@ -1792,18 +1792,18 @@
   {
    "a": "europe-coeur-du-commerce-mondial",
    "q": "Comment la Grande-Bretagne paie-t-elle son déficit commercial ?",
-   "r": "Grâce aux revenus « invisibles » et à l'excédent indien",
+   "r": "Grâce aux revenus « invisibles » et à l'Inde",
    "p": [
     [
-     "Grâce à ses exportations de blé",
+     "Grâce à ses exportations de blé vers l'Europe",
      "elle importe au contraire sa nourriture"
     ],
     [
-     "Grâce aux emprunts russes",
+     "Grâce aux emprunts russes placés à Londres",
      "c'est la France qui y place ses capitaux"
     ],
     [
-     "Grâce à des droits de douane élevés",
+     "Grâce à des droits de douane très élevés",
      "elle est libre-échangiste"
     ]
    ]
@@ -1811,7 +1811,7 @@
   {
    "a": "traite-cobden-chevalier",
    "q": "Quel est le premier grand traité de libre-échange, signé en 1860 ?",
-   "r": "Le traité Cobden-Chevalier, entre la Grande-Bretagne et la France",
+   "r": "Le traité Cobden-Chevalier",
    "p": [
     [
      "Le traité de Francfort",
@@ -1833,15 +1833,15 @@
    "r": "Le « doux commerce » pacifie les relations entre États",
    "p": [
     [
-     "La lutte pour la vie entre les peuples",
+     "La lutte pour la vie entre les peuples et les races",
      "c'est Herbert Spencer"
     ],
     [
-     "L'État est un organisme qui doit croître",
+     "L'État est un organisme qui doit croître pour survivre",
      "c'est Ratzel"
     ],
     [
-     "La séparation des pouvoirs",
+     "La séparation des pouvoirs protège la liberté",
      "vrai Montesquieu, mais pas sur le commerce"
     ]
    ]
@@ -1849,7 +1849,7 @@
   {
    "a": "protectionnisme-selectif",
    "q": "Vers 1913, quel pays a les droits de douane les plus élevés ?",
-   "r": "Les États-Unis (38,5 %)",
+   "r": "Les États-Unis",
    "p": [
     [
      "La France",
@@ -1887,7 +1887,7 @@
   {
    "a": "geographie-de-la-democratie-en-europe",
    "q": "Quel pays a la législation sociale la plus avancée d'Europe vers 1913 ?",
-   "r": "L'Allemagne (Bismarck)",
+   "r": "L'Allemagne",
    "p": [
     [
      "La Grande-Bretagne",
@@ -1928,15 +1928,15 @@
    "r": "L'Égypte aux Britanniques, le Maroc aux Français",
    "p": [
     [
-     "Le Congo contre le Maroc",
+     "Le Congo aux Britanniques, le Maroc aux Français",
      "c'est l'accord franco-allemand après Agadir (1911)"
     ],
     [
-     "L'Inde contre l'Indochine",
+     "L'Inde aux Britanniques, l'Indochine aux Français",
      "jamais en jeu"
     ],
     [
-     "Le Soudan contre Madagascar",
+     "Le Soudan aux Britanniques, Madagascar aux Français",
      "rien de tel"
     ]
    ]
@@ -2020,18 +2020,18 @@
   {
    "a": "guerre-hispano-americaine",
    "q": "Que gagnent les États-Unis par la guerre hispano-américaine de 1898 ?",
-   "r": "Porto Rico, Guam et les Philippines ; Cuba sous tutelle",
+   "r": "Porto Rico, Guam et les Philippines",
    "p": [
     [
-     "Hawaï et l'Alaska",
+     "Hawaï, l'Alaska et les îles Samoa",
      "l'Alaska est acheté à la Russie en 1867"
     ],
     [
-     "Le canal de Panama",
+     "Le canal de Panama et sa zone",
      "ouvert en 1914, après une autre affaire"
     ],
     [
-     "Le Mexique du Nord",
+     "Le nord du Mexique et la Californie",
      "c'est la guerre de 1846-1848"
     ]
    ]
@@ -2210,14 +2210,14 @@
   {
    "a": "revolution-russe-de-1905",
    "q": "Qu'est-ce que Nicolas II concède après la révolution de 1905 ?",
-   "r": "Une Douma (parlement), vite vidée de ses pouvoirs",
+   "r": "Une Douma, vite vidée de ses pouvoirs",
    "p": [
     [
-     "L'abdication",
+     "Son abdication en faveur de son frère",
      "c'est en 1917"
     ],
     [
-     "La réforme agraire immédiate",
+     "Une réforme agraire immédiate",
      "non"
     ],
     [
@@ -2365,15 +2365,15 @@
    "r": "Les Européens sous-estiment le dynamisme financier américain",
    "p": [
     [
-     "Ils refusent d'investir hors d'Europe",
+     "Les Européens refusent d'investir hors d'Europe",
      "ils placent au contraire 200 Md F à l'étranger"
     ],
     [
-     "Ils abandonnent l'étalon-or",
+     "Les Européens abandonnent l'étalon-or trop tôt",
      "il tient jusqu'en 1914"
     ],
     [
-     "Ils prêtent trop à l'Allemagne",
+     "Les Européens prêtent beaucoup trop à l'Allemagne",
      "rien de tel"
     ]
    ]
@@ -2419,18 +2419,18 @@
   {
    "a": "crises-marocaines",
    "q": "Comment se règle la crise d'Agadir (1911) ?",
-   "r": "Par un échange : le Maroc à la France contre une partie du Congo à l'Allemagne",
+   "r": "Le Maroc à la France, une partie du Congo à l'Allemagne",
    "p": [
     [
-     "Par une guerre franco-allemande",
+     "Une guerre franco-allemande éclair",
      "elle n'éclate qu'en 1914"
     ],
     [
-     "Par le partage du Maroc entre France et Allemagne",
+     "Le Maroc partagé entre France et Allemagne",
      "non : le Maroc revient à la France"
     ],
     [
-     "Par l'arbitrage des États-Unis",
+     "Un arbitrage des États-Unis",
      "rien de tel"
     ]
    ]
@@ -2445,7 +2445,7 @@
      "envahie en 1914"
     ],
     [
-     "La Croatie",
+     "La Croatie-Slavonie",
      "déjà dans l'empire"
     ],
     [
@@ -2590,18 +2590,18 @@
   {
    "a": "democratie-liberale",
    "q": "Qui est exclu de la démocratie libérale vers 1913 ?",
-   "r": "Les colonies (sauf les dominions) et les pays dominés",
+   "r": "Les colonies et les pays dominés",
    "p": [
     [
      "Les dominions britanniques",
      "ils ont le self-government"
     ],
     [
-     "Les classes moyennes",
+     "Les classes moyennes urbaines",
      "elles en sont au contraire le socle"
     ],
     [
-     "Les pays d'Europe du Nord-Ouest",
+     "L'Europe du Nord-Ouest",
      "c'est son cœur"
     ]
    ]
@@ -2609,14 +2609,14 @@
   {
    "a": "anglobalisation",
    "q": "Que désigne l'« anglobalisation » ?",
-   "r": "Une mondialisation de 1913 d'abord britannique : livre, flotte, câbles et capitaux de Londres",
+   "r": "Une mondialisation de 1913 d'abord britannique",
    "p": [
     [
      "La domination américaine sur le monde après 1991",
      "c'est l'hyperpuissance"
     ],
     [
-     "La diffusion mondiale de la langue anglaise après 1945",
+     "La diffusion de la langue anglaise après 1945",
      "ce n'est pas le sens du cours"
     ],
     [
@@ -2628,14 +2628,14 @@
   {
    "a": "belle-epoque",
    "q": "Pourquoi l'expression « Belle Époque » est-elle une illusion rétrospective ?",
-   "r": "Forgée après 1918, elle cache des équilibres mondiaux déjà en pleine mutation",
+   "r": "Forgée après 1918, elle cache un monde déjà en mutation",
    "p": [
     [
      "Elle date de 1900 et décrit une crise économique",
      "elle est forgée après la guerre, sur un passé idéalisé"
     ],
     [
-     "Elle désigne les années 1920 aux États-Unis",
+     "Elle désigne les années folles aux États-Unis",
      "ce sont les « années folles »"
     ],
     [
@@ -2725,18 +2725,18 @@
   {
    "a": "accords-sykes-picot",
    "q": "Que prévoient les accords secrets Sykes-Picot (1916) ?",
-   "r": "Le partage du Moyen-Orient ottoman entre la France et le Royaume-Uni",
+   "r": "Le partage du Moyen-Orient entre France et Royaume-Uni",
    "p": [
     [
-     "Un grand royaume arabe indépendant",
+     "Un grand royaume arabe indépendant sous les Hachémites",
      "c'est la promesse faite aux Arabes, trahie par ces accords"
     ],
     [
-     "Un foyer national juif en Palestine",
+     "Un foyer national juif en Palestine britannique",
      "c'est la déclaration Balfour (1917)"
     ],
     [
-     "L'indépendance de la Turquie",
+     "L'indépendance de la Turquie de Mustafa Kemal",
      "c'est le traité de Lausanne (1923)"
     ]
    ]
@@ -2782,18 +2782,18 @@
   {
    "a": "traites-de-sevres-et-de-lausanne",
    "q": "Quel vaincu réussit à réviser son traité par les armes ?",
-   "r": "La Turquie de Mustafa Kemal (Sèvres → Lausanne)",
+   "r": "La Turquie de Mustafa Kemal",
    "p": [
     [
-     "L'Allemagne",
+     "L'Allemagne de Weimar",
      "elle le révise plus tard, sous Hitler"
     ],
     [
-     "La Hongrie",
+     "La Hongrie de Horthy",
      "Trianon reste en place"
     ],
     [
-     "La Bulgarie",
+     "La Bulgarie de Stambolijski",
      "Neuilly reste en place"
     ]
    ]
@@ -2937,23 +2937,23 @@
    "r": "Rosa Luxemburg et Karl Liebknecht",
    "p": [
     [
-     "Béla Kun",
+     "Béla Kun et Tibor Szamuely",
      "révolution hongroise, 1919"
     ],
     [
-     "Friedrich Ebert",
+     "Friedrich Ebert et Gustav Noske",
      "il fait réprimer la révolte"
     ],
     [
-     "Gustav Stresemann",
-     "ministre de Weimar dans les années 1920"
+     "Gustav Stresemann et Walther Rathenau",
+     "ministres de Weimar dans les années 1920"
     ]
    ]
   },
   {
    "a": "traite-de-rapallo",
    "q": "Quels « parias » de l'Europe se rapprochent par le traité de Rapallo (1922) ?",
-   "r": "L'Allemagne de Weimar et la Russie soviétique",
+   "r": "L'Allemagne et la Russie soviétique",
    "p": [
     [
      "L'Italie et la Hongrie",
@@ -2975,15 +2975,15 @@
    "r": "Les concessions faites au Japon à Versailles",
    "p": [
     [
-     "La chute de la dynastie Qing",
+     "La chute de la dynastie Qing en 1911",
      "1911"
     ],
     [
-     "L'invasion de la Mandchourie",
+     "L'invasion japonaise de la Mandchourie",
      "1931"
     ],
     [
-     "La guerre de l'opium",
+     "Les traités inégaux des guerres de l'opium",
      "XIXe siècle"
     ]
    ]
@@ -3010,7 +3010,7 @@
   {
    "a": "massacre-d-amritsar",
    "q": "Que se passe-t-il à Amritsar le 13 avril 1919 ?",
-   "r": "L'armée britannique tire sur une foule désarmée",
+   "r": "L'armée britannique tire sur une foule",
    "p": [
     [
      "Gandhi lance la marche du sel",
@@ -3021,7 +3021,7 @@
      "1947"
     ],
     [
-     "Les musulmans fondent le Pakistan",
+     "La Ligue musulmane réclame le Pakistan",
      "1947"
     ]
    ]
@@ -3143,10 +3143,10 @@
   {
    "a": "occupation-de-la-ruhr",
    "q": "Pourquoi la France occupe-t-elle la Ruhr en 1923 ?",
-   "r": "Pour se payer elle-même : l'Allemagne ne paie plus les réparations",
+   "r": "Parce que l'Allemagne ne paie plus les réparations",
    "p": [
     [
-     "Pour annexer la Rhénanie",
+     "Pour annexer la Rhénanie à la France",
      "rien de tel"
     ],
     [
@@ -3154,7 +3154,7 @@
      "c'est en 1936, et la France ne réagit pas"
     ],
     [
-     "Pour soutenir les spartakistes",
+     "Pour soutenir les révolutionnaires spartakistes",
      "l'inverse"
     ]
    ]
@@ -3162,10 +3162,10 @@
   {
    "a": "plan-dawes",
    "q": "Que fait le plan Dawes (1924) ?",
-   "r": "Il rééchelonne les réparations et organise des prêts américains à l'Allemagne",
+   "r": "Il étale les réparations et attire des prêts américains",
    "p": [
     [
-     "Il annule les réparations",
+     "Il annule purement et simplement les réparations",
      "c'est la conférence de Lausanne, 1932"
     ],
     [
@@ -3200,7 +3200,7 @@
   {
    "a": "crise-de-reconversion",
    "q": "Où afflue l'or pendant la crise de reconversion de 1920-1921 ?",
-   "r": "Aux États-Unis (44 % du stock mondial en 1924)",
+   "r": "Aux États-Unis",
    "p": [
     [
      "À Londres",
@@ -3314,7 +3314,7 @@
   {
    "a": "montee-electorale-du-nazisme",
    "q": "Quel score fait le parti nazi en juillet 1932 ?",
-   "r": "37,3 % (1er parti)",
+   "r": "37,3 %",
    "p": [
     [
      "18,3 %",
@@ -3352,18 +3352,18 @@
   {
    "a": "6-fevrier-1934",
    "q": "Que se passe-t-il à Paris le 6 février 1934 ?",
-   "r": "Les ligues d'extrême droite manifestent contre la Chambre : une quinzaine de morts",
+   "r": "Les ligues d'extrême droite manifestent contre la Chambre",
    "p": [
     [
-     "Le Front populaire gagne les élections",
+     "Le Front populaire gagne les élections législatives",
      "mai 1936"
     ],
     [
-     "La signature des accords Matignon",
+     "Les accords Matignon sont signés à l'hôtel Matignon",
      "juin 1936"
     ],
     [
-     "Un coup d'État fasciste réussi",
+     "Un coup d'État fasciste réussit et renverse le régime",
      "la République tient"
     ]
    ]
@@ -3390,14 +3390,14 @@
   {
    "a": "invasion-de-la-mandchourie",
    "q": "Quelle conséquence a l'invasion de la Mandchourie pour la SDN ?",
-   "r": "Le Japon quitte la SDN (1933) : première faille de la sécurité collective",
+   "r": "Le Japon quitte la SDN en 1933",
    "p": [
     [
      "Le Japon est exclu de la SDN",
      "il part de lui-même"
     ],
     [
-     "La SDN envoie une armée",
+     "La SDN envoie une armée en Chine",
      "elle n'en a pas"
     ],
     [
@@ -3450,11 +3450,11 @@
    "r": "L'attaque de l'Éthiopie par Mussolini",
    "p": [
     [
-     "L'Anschluss",
+     "L'Anschluss de l'Autriche par Hitler",
      "1938, le front est déjà mort"
     ],
     [
-     "La guerre d'Espagne",
+     "La guerre d'Espagne et Guernica",
      "1936"
     ],
     [
@@ -3485,18 +3485,18 @@
   {
    "a": "contestation-coloniale",
    "q": "Quelle grande révolte a lieu en Palestine de 1936 à 1939 ?",
-   "r": "Une révolte arabe contre les Britanniques et l'immigration juive",
+   "r": "Une révolte arabe contre les Britanniques",
    "p": [
     [
-     "La révolte du Rif",
+     "La révolte du Rif contre l'Espagne",
      "Maroc, 1921-1926"
     ],
     [
-     "Le soulèvement de Yen Bai",
+     "Le soulèvement de Yen Bai en Indochine",
      "Indochine, 1930"
     ],
     [
-     "La révolte des Boxers",
+     "La révolte des Boxers contre les étrangers",
      "Chine, 1899-1901"
     ]
    ]
@@ -3561,7 +3561,7 @@
   {
    "a": "guerre-civile-chinoise",
    "q": "Qui affronte Mao Zedong dans la guerre civile chinoise ?",
-   "r": "Tchang Kaï-chek (Guomindang)",
+   "r": "Tchang Kaï-chek",
    "p": [
     [
      "Sun Yat-sen",
@@ -3640,15 +3640,15 @@
    "r": "En octobre 1922",
    "p": [
     [
-     "En 1925",
+     "En octobre 1925",
      "début de la dictature"
     ],
     [
-     "En 1935",
+     "En octobre 1935",
      "attaque de l'Éthiopie"
     ],
     [
-     "En 1919",
+     "En mars 1919",
      "fondation des faisceaux"
     ]
    ]
@@ -3694,18 +3694,18 @@
   {
    "a": "front-populaire",
    "q": "Que prévoient les accords Matignon (juin 1936) ?",
-   "r": "La semaine de 40 heures et deux semaines de congés payés",
+   "r": "Les 40 heures et deux semaines de congés payés",
    "p": [
     [
      "La nationalisation de toutes les entreprises",
      "non"
     ],
     [
-     "Le droit de vote des femmes",
+     "Le droit de vote des femmes françaises",
      "1944"
     ],
     [
-     "La sécurité sociale",
+     "La création de la sécurité sociale",
      "1945"
     ]
    ]
@@ -3905,18 +3905,18 @@
   {
    "a": "proces-de-tokyo",
    "q": "Pourquoi l'empereur Hirohito n'est-il pas jugé au procès de Tokyo ?",
-   "r": "Les Américains le gardent comme symbole pour gouverner le Japon",
+   "r": "Les Américains le gardent pour gouverner le Japon",
    "p": [
     [
-     "Il est mort en 1945",
+     "Il est mort dans les bombardements de 1945",
      "il règne jusqu'en 1989"
     ],
     [
-     "Il a fui en Chine",
+     "Il a fui en Chine avant la capitulation",
      "non"
     ],
     [
-     "Il a été jugé à Nuremberg",
+     "Il a déjà été jugé au procès de Nuremberg",
      "non"
     ]
    ]
@@ -3981,10 +3981,10 @@
   {
    "a": "course-a-l-europe",
    "q": "Après 1945, qu'est-ce qui décide du système politique de chaque pays d'Europe ?",
-   "r": "L'armée qui l'a libéré : là où elle s'arrête, son système s'impose",
+   "r": "L'armée qui l'a libéré",
    "p": [
     [
-     "Un partage du monde signé à Yalta",
+     "Le partage signé à Yalta",
      "c'est un mythe"
     ],
     [
@@ -3992,7 +3992,7 @@
      "promises à l'Est, jamais tenues"
     ],
     [
-     "Le vote de l'ONU",
+     "Un vote de l'ONU",
      "non"
     ]
    ]
@@ -4038,18 +4038,18 @@
   {
    "a": "traites-de-paris",
    "q": "Avec quels pays les traités de Paris (février 1947) sont-ils signés ?",
-   "r": "L'Italie, la Roumanie, la Hongrie, la Bulgarie et la Finlande",
+   "r": "L'Italie, la Roumanie, la Hongrie, la Bulgarie, la Finlande",
    "p": [
     [
-     "L'Allemagne et le Japon",
-     "l'Allemagne attend 1990, le Japon 1951"
+     "L'Allemagne, l'Autriche, le Japon et la Corée",
+     "l'Allemagne attend 1990, le Japon 1951, l'Autriche 1955"
     ],
     [
-     "L'Autriche",
-     "traité en 1955"
+     "L'Autriche, la Pologne, la Grèce et la Yougoslavie",
+     "l'Autriche attend 1955 ; les autres sont des pays alliés"
     ],
     [
-     "La Pologne et la Tchécoslovaquie",
+     "La Pologne, la Tchécoslovaquie, la Norvège, la Belgique",
      "pays alliés, pas vaincus"
     ]
    ]
@@ -4193,15 +4193,15 @@
    "r": "Les défaites européennes face au Japon",
    "p": [
     [
-     "La bombe atomique",
+     "La bombe atomique sur Hiroshima",
      "non"
     ],
     [
-     "La création de l'ONU",
+     "La création de l'ONU à San Francisco",
      "non"
     ],
     [
-     "La révolution chinoise",
+     "La révolution communiste chinoise",
      "1949, plus tard"
     ]
    ]
@@ -4209,10 +4209,10 @@
   {
    "a": "massacres-de-setif-et-guelma",
    "q": "Que se passe-t-il en Algérie le 8 mai 1945 ?",
-   "r": "Des manifestations nationalistes sont réprimées dans le sang (Sétif, Guelma)",
+   "r": "Une répression sanglante de manifestants",
    "p": [
     [
-     "L'Algérie devient indépendante",
+     "L'Algérie proclame son indépendance",
      "1962"
     ],
     [
@@ -4418,7 +4418,7 @@
   {
    "a": "guerre-ideologique",
    "q": "En quoi la Seconde Guerre mondiale est-elle une guerre idéologique ?",
-   "r": "C'est un choc à mort entre deux systèmes, pas seulement entre États ou dynasties",
+   "r": "C'est un choc à mort entre deux systèmes de pensée",
    "p": [
     [
      "Elle oppose surtout des empires coloniaux pour leurs colonies",
@@ -4437,18 +4437,18 @@
   {
    "a": "guerre-totale",
    "q": "Quel trait caractérise la guerre totale ?",
-   "r": "Toutes les forces de la nation sont mobilisées et les civils deviennent des cibles",
+   "r": "Toute la nation est mobilisée et les civils deviennent des cibles",
    "p": [
     [
-     "Seules les armées professionnelles combattent",
+     "Seules les armées professionnelles combattent, loin des civils",
      "c'est l'inverse de la guerre totale"
     ],
     [
-     "Elle se limite à un seul continent",
+     "Elle se limite à un seul continent et à un seul front",
      "la Seconde Guerre mondiale est mondiale"
     ],
     [
-     "Elle se règle par une négociation rapide",
+     "Elle se règle vite par une négociation entre gouvernements",
      "elle se termine par une capitulation sans conditions"
     ]
    ]
@@ -4475,7 +4475,7 @@
   {
    "a": "operation-barbarossa",
    "q": "Quelle conséquence a l'opération Barbarossa (juin 1941) ?",
-   "r": "L'URSS rejoint le camp allié : naissance de la « Grande Alliance »",
+   "r": "L'URSS rejoint le camp allié",
    "p": [
     [
      "L'URSS signe un pacte avec l'Allemagne",
@@ -4486,7 +4486,7 @@
      "c'est Pearl Harbor (décembre 1941)"
     ],
     [
-     "Le Japon attaque l'URSS",
+     "Le Japon attaque l'URSS en Sibérie",
      "le Japon et l'URSS restent neutres jusqu'en 1945"
     ]
    ]
@@ -4494,18 +4494,18 @@
   {
    "a": "pearl-harbor",
    "q": "Quelle est la conséquence de l'attaque de Pearl Harbor ?",
-   "r": "Les États-Unis sortent de l'isolationnisme et la guerre devient mondiale",
+   "r": "Les États-Unis entrent en guerre : elle devient mondiale",
    "p": [
     [
-     "Le Japon capitule",
+     "Le Japon capitule face aux États-Unis",
      "il capitule en septembre 1945"
     ],
     [
-     "L'URSS déclare la guerre au Japon",
+     "L'URSS déclare aussitôt la guerre au Japon",
      "seulement en août 1945"
     ],
     [
-     "La France entre en guerre",
+     "La France libre entre en guerre contre le Japon",
      "elle y est depuis 1939"
     ]
    ]
@@ -4513,10 +4513,10 @@
   {
    "a": "bataille-de-stalingrad",
    "q": "Pourquoi Stalingrad est-elle un tournant ?",
-   "r": "C'est la première grande défaite de l'armée allemande, à l'Est",
+   "r": "C'est la première grande défaite allemande à l'Est",
    "p": [
     [
-     "C'est la première défaite japonaise",
+     "C'est la première grande défaite japonaise",
      "c'est Midway"
     ],
     [
@@ -4573,7 +4573,7 @@
    "r": "La rupture de la Grande Alliance en 1947",
    "p": [
     [
-     "La capitulation japonaise",
+     "La capitulation japonaise (1945)",
      "elle l'ouvre"
     ],
     [
@@ -4648,10 +4648,10 @@
   {
    "a": "suez",
    "q": "Pourquoi Nasser nationalise-t-il le canal de Suez en juillet 1956 ?",
-   "r": "Pour financer le barrage d'Assouan, après le retrait des crédits américains",
+   "r": "Pour financer le barrage d'Assouan",
    "p": [
     [
-     "Pour punir Israël après la guerre des Six-Jours",
+     "Pour punir Israël après la guerre",
      "1967, plus tard"
     ],
     [
@@ -4670,7 +4670,7 @@
    "r": "Les États-Unis et l'URSS",
    "p": [
     [
-     "L'OTAN",
+     "L'OTAN et l'ONU",
      "non"
     ],
     [
@@ -4678,7 +4678,7 @@
      "non"
     ],
     [
-     "Israël",
+     "Israël et la Jordanie",
      "il attaque avec eux"
     ]
    ]
@@ -4686,7 +4686,7 @@
   {
    "a": "spoutnik",
    "q": "Qu'est-ce que Spoutnik (octobre 1957) ?",
-   "r": "Le premier satellite artificiel, lancé par l'URSS",
+   "r": "Le premier satellite artificiel",
    "p": [
     [
      "Le premier homme dans l'espace",
@@ -4705,10 +4705,10 @@
   {
    "a": "ids",
    "q": "Qu'est-ce que l'Initiative de défense stratégique (1983) ?",
-   "r": "Le projet de bouclier antimissile spatial de Reagan",
+   "r": "Le bouclier antimissile spatial de Reagan",
    "p": [
     [
-     "Le traité de limitation des armements",
+     "Le traité de limitation des armements SALT",
      "SALT I, 1972"
     ],
     [
@@ -4716,7 +4716,7 @@
      "la réponse aux SS-20, pas l'IDS"
     ],
     [
-     "Le programme spatial soviétique",
+     "Le programme spatial soviétique Soyouz",
      "non"
     ]
    ]
@@ -4724,7 +4724,7 @@
   {
    "a": "ids",
    "q": "Quel effet l'IDS a-t-elle sur l'URSS ?",
-   "r": "Elle l'épuise financièrement, à force de vouloir suivre",
+   "r": "Elle l'épuise financièrement",
    "p": [
     [
      "Elle la pousse à envahir l'Afghanistan",
@@ -4735,7 +4735,7 @@
      "c'est un projet américain"
     ],
     [
-     "Elle n'a aucun effet",
+     "Elle n'a aucun effet sur elle",
      "elle pèse sur son budget"
     ]
    ]
@@ -4773,7 +4773,7 @@
      "c'est Prague en 1968"
     ],
     [
-     "Par un référendum",
+     "Par un référendum truqué",
      "non"
     ]
    ]
@@ -4819,7 +4819,7 @@
   {
    "a": "american-way-of-life",
    "q": "Qu'est-ce que l'American Way of Life ?",
-   "r": "Une image idéalisée du mode de vie américain : confort, consommation, maison, voiture",
+   "r": "Une image idéalisée du mode de vie américain",
    "p": [
     [
      "Le programme de Roosevelt contre la crise",
@@ -4830,7 +4830,7 @@
      "la Nouvelle Frontière"
     ],
     [
-     "Le refus de s'engager à l'étranger",
+     "Le refus américain de s'engager à l'étranger",
      "l'isolationnisme"
     ]
    ]
@@ -4838,18 +4838,18 @@
   {
    "a": "droits-civiques",
    "q": "Quelle contestation interne majeure ébranle le modèle américain dans les années 1950-1960 ?",
-   "r": "La question raciale et le mouvement des droits civiques",
+   "r": "La question raciale et les droits civiques",
    "p": [
     [
-     "Le maccarthysme",
+     "Le maccarthysme et la chasse aux communistes",
      "répression anticommuniste, pas une contestation du modèle"
     ],
     [
-     "Le Watergate",
+     "Le scandale du Watergate",
      "1972-1974"
     ],
     [
-     "La Grande Dépression",
+     "Le retour de la Grande Dépression",
      "1929"
     ]
    ]
@@ -4940,11 +4940,11 @@
      "non"
     ],
     [
-     "Par l'OTAN",
+     "Par les troupes de l'OTAN",
      "non"
     ],
     [
-     "Par un référendum",
+     "Par un référendum truqué",
      "non"
     ]
    ]
@@ -4952,7 +4952,7 @@
   {
    "a": "rupture-sino-sovietique",
    "q": "Que reproche Pékin à Moscou lors de la rupture sino-soviétique ?",
-   "r": "Sa coexistence pacifique, jugée trop conciliante avec l'Ouest",
+   "r": "Sa coexistence pacifique avec l'Ouest",
    "p": [
     [
      "Son intervention en Hongrie",
@@ -4993,7 +4993,7 @@
    "r": "Il retire la France du commandement intégré",
    "p": [
     [
-     "Il quitte l'alliance atlantique",
+     "Il quitte l'alliance atlantique elle-même",
      "la France reste membre de l'Alliance"
     ],
     [
@@ -5001,7 +5001,7 @@
      "non"
     ],
     [
-     "Il fonde l'OTAN",
+     "Il fonde l'OTAN avec Truman",
      "1949"
     ]
    ]
@@ -5256,7 +5256,7 @@
   {
    "a": "olp",
    "q": "Que demande la résolution 242 de l'ONU après la guerre des Six-Jours ?",
-   "r": "Le retrait israélien des territoires occupés : « la paix contre les territoires »",
+   "r": "Le retrait israélien des territoires occupés",
    "p": [
     [
      "La création immédiate d'un État palestinien",
@@ -5267,7 +5267,7 @@
      "non"
     ],
     [
-     "La fin de l'embargo pétrolier",
+     "La fin de l'embargo pétrolier arabe",
      "1973"
     ]
    ]
@@ -5275,18 +5275,18 @@
   {
    "a": "guerre-six-jours",
    "q": "Quels territoires Israël occupe-t-il en 1967 ?",
-   "r": "Le Sinaï, Gaza, la Cisjordanie, Jérusalem-Est et le Golan",
+   "r": "Le Sinaï, Gaza, la Cisjordanie et le Golan",
    "p": [
     [
-     "Le Liban-Sud seul",
+     "Le Liban-Sud et la plaine de la Bekaa",
      "1982 et après"
     ],
     [
-     "Le Koweït",
+     "Le Koweït et ses champs de pétrole",
      "envahi par l'Irak en 1990"
     ],
     [
-     "Chypre",
+     "Chypre et les îles du Dodécanèse",
      "envahie par la Turquie en 1974"
     ]
    ]
@@ -5332,18 +5332,18 @@
   {
    "a": "guerre-kippour",
    "q": "Quelle riposte arabe suit la guerre du Kippour ?",
-   "r": "L'embargo de l'OPAEP : premier choc pétrolier",
+   "r": "L'embargo pétrolier de l'OPAEP",
    "p": [
     [
      "La nationalisation du canal de Suez",
      "1956"
     ],
     [
-     "La révolution iranienne",
+     "La révolution islamique iranienne",
      "1979"
     ],
     [
-     "L'invasion du Koweït",
+     "L'invasion irakienne du Koweït",
      "1990"
     ]
    ]
@@ -5351,18 +5351,18 @@
   {
    "a": "camp-david",
    "q": "Qui signe les accords de Camp David (1978) ?",
-   "r": "Sadate et Begin, sous l'égide de Carter",
+   "r": "Sadate et Begin, avec Carter",
    "p": [
     [
      "Arafat et Rabin, avec Clinton",
      "Oslo, 1993"
     ],
     [
-     "Nasser et Ben Gourion",
+     "Nasser et Ben Gourion, avec Eisenhower",
      "jamais de paix entre eux"
     ],
     [
-     "Hussein de Jordanie et Rabin",
+     "Hussein de Jordanie et Rabin, avec Clinton",
      "paix de 1994"
     ]
    ]
@@ -5408,18 +5408,18 @@
   {
    "a": "liban",
    "q": "Pourquoi appelait-on le Liban la « Suisse du Moyen-Orient » ?",
-   "r": "Un État multiconfessionnel où le pouvoir est réparti entre communautés",
+   "r": "Un pouvoir réparti entre ses communautés religieuses",
    "p": [
     [
-     "Un pays neutre pendant la Guerre froide",
+     "Un pays neutre pendant toute la Guerre froide",
      "non"
     ],
     [
-     "Un pays de montagnes sans pétrole",
+     "Un pays de montagnes, sans pétrole",
      "pas le sens de l'image"
     ],
     [
-     "Une fédération de cantons",
+     "Une fédération de cantons autonomes",
      "non"
     ]
    ]
@@ -5430,7 +5430,7 @@
    "r": "L'ayatollah Khomeiny",
    "p": [
     [
-     "Le shah",
+     "Le shah Mohammad Reza Pahlavi",
      "renversé"
     ],
     [
@@ -5438,7 +5438,7 @@
      "Irak"
     ],
     [
-     "Mossadegh",
+     "Mohammad Mossadegh",
      "Premier ministre renversé en 1953"
     ]
    ]
@@ -5541,7 +5541,7 @@
   {
    "a": "accords-oslo",
    "q": "Que prévoient les accords d'Oslo (1993) ?",
-   "r": "La reconnaissance mutuelle d'Israël et de l'OLP, et une Autorité palestinienne",
+   "r": "La reconnaissance mutuelle d'Israël et de l'OLP",
    "p": [
     [
      "La paix israélo-égyptienne",
@@ -5598,7 +5598,7 @@
   {
    "a": "guerre-coree",
    "q": "Sous quel commandement l'ONU intervient-elle en Corée ?",
-   "r": "Américain (MacArthur)",
+   "r": "Américain",
    "p": [
     [
      "Britannique",
@@ -5620,7 +5620,7 @@
    "r": "La CIA, le Pakistan et l'Arabie saoudite",
    "p": [
     [
-     "L'Iran et l'Irak",
+     "L'Iran, l'Irak et la Syrie",
      "en guerre entre eux"
     ],
     [
@@ -5628,7 +5628,7 @@
      "non"
     ],
     [
-     "La Chine seule",
+     "La Chine, seule, par l'Asie centrale",
      "non"
     ]
    ]
@@ -5769,10 +5769,10 @@
   {
    "a": "bipolarite",
    "q": "Pourquoi la bipolarité est-elle un schéma incomplet ?",
-   "r": "D'autres acteurs pèsent : Chine, France gaullienne, OUA, ASEAN, Ligue arabe",
+   "r": "D'autres acteurs pèsent : Chine, France, OUA, ASEAN…",
    "p": [
     [
-     "Parce que l'URSS n'est pas une superpuissance",
+     "Parce que l'URSS n'est pas une vraie superpuissance",
      "elle l'est dès 1945"
     ],
     [
@@ -5791,15 +5791,15 @@
    "r": "En septembre 1949",
    "p": [
     [
-     "En 1945",
+     "En août 1945",
      "seuls les États-Unis ont alors la bombe"
     ],
     [
-     "En 1953",
+     "En mars 1953",
      "c'est la bombe H soviétique"
     ],
     [
-     "En 1962",
+     "En octobre 1962",
      "c'est la crise de Cuba"
     ]
    ]
@@ -5807,14 +5807,14 @@
   {
    "a": "multilateralisme",
    "q": "Pourquoi le multilatéralisme onusien reste-t-il un « vœu pieux » pendant la guerre froide ?",
-   "r": "La guerre froide et le refus de souveraineté partagée bloquent l'ONU",
+   "r": "Les blocs et le refus de partager la souveraineté la paralysent",
    "p": [
     [
-     "Parce que l'ONU n'a pas de Conseil de sécurité",
+     "Parce que l'ONU n'a pas encore de Conseil de sécurité",
      "il existe dès 1945"
     ],
     [
-     "Parce que les États-Unis n'y adhèrent pas",
+     "Parce que les États-Unis refusent d'y adhérer",
      "c'était le cas de la SDN"
     ],
     [
@@ -5883,18 +5883,18 @@
   {
    "a": "condominium",
    "q": "Qu'est-ce que le condominium américano-soviétique ?",
-   "r": "Un accord tacite (vers 1962-1975) pour qu'aucune crise locale ne fasse imploser leurs camps",
+   "r": "Un accord tacite pour que les crises locales n'embrasent pas leurs camps",
    "p": [
     [
-     "Une alliance officielle signée en 1972",
+     "Une alliance officielle signée en 1972 entre Nixon et Brejnev",
      "c'est un accord de fait, pas une alliance"
     ],
     [
-     "Le partage de Berlin en quatre secteurs",
+     "Le partage de Berlin en quatre secteurs d'occupation",
      "c'est l'occupation de 1945"
     ],
     [
-     "La gestion commune de l'ONU",
+     "La gestion commune de l'ONU par les deux Grands",
      "ce n'est pas le sens"
     ]
    ]
@@ -5940,14 +5940,14 @@
   {
    "a": "panarabisme",
    "q": "Quelle union éphémère Nasser forme-t-il de 1958 à 1961 ?",
-   "r": "La République arabe unie (Égypte-Syrie)",
+   "r": "La République arabe unie",
    "p": [
     [
-     "La Ligue arabe",
+     "La Ligue des États arabes",
      "fondée en 1945"
     ],
     [
-     "L'OPAEP",
+     "L'OPAEP pétrolière",
      "pétrole, 1968"
     ],
     [
@@ -5980,18 +5980,18 @@
   {
    "a": "choc-de-l-occupation-japonaise",
    "q": "Pourquoi l'occupation japonaise (1941-1945) ébranle-t-elle les empires en Asie ?",
-   "r": "Une puissance non blanche chasse les Européens : le mythe de leur invincibilité s'effondre",
+   "r": "Un pays non blanc chasse les Européens : leur invincibilité est un mythe",
    "p": [
     [
-     "Le Japon accorde l'indépendance à toutes les colonies",
+     "Le Japon accorde l'indépendance à toutes les colonies d'Asie",
      "il les occupe durement"
     ],
     [
-     "Les États-Unis rachètent les colonies européennes",
+     "Les États-Unis rachètent les colonies européennes d'Asie",
      "non"
     ],
     [
-     "L'ONU condamne la colonisation",
+     "L'ONU condamne la colonisation dès la fin de la guerre",
      "l'ONU n'existe qu'en 1945"
     ]
    ]
@@ -6101,7 +6101,7 @@
      "Algérie, mai 1945"
     ],
     [
-     "La Toussaint rouge",
+     "La Toussaint rouge algérienne",
      "Algérie, 1954"
     ],
     [
@@ -6116,34 +6116,34 @@
    "r": "« L'arabe est notre langue, l'islam notre religion, l'Algérie notre patrie »",
    "p": [
     [
-     "« L'Afrique doit s'unir »",
-     "Nkrumah"
+     "« Cherchez d'abord le royaume politique, et tout le reste vous sera donné »",
+     "Kwame Nkrumah"
     ],
     [
-     "« La pauvreté dans la liberté »",
-     "Sékou Touré"
+     "« Nous préférons la pauvreté dans la liberté à la richesse dans l'esclavage »",
+     "Sékou Touré, 1958"
     ],
     [
-     "« L'indépendance dans l'interdépendance »",
-     "Mendès France / Edgar Faure"
+     "« Si j'avais découvert la nation algérienne, je serais nationaliste »",
+     "Ferhat Abbas en 1936 : c'est à lui que répondent les oulémas"
     ]
    ]
   },
   {
    "a": "cachemire",
    "q": "Pourquoi le Cachemire est-il disputé entre l'Inde et le Pakistan ?",
-   "r": "À majorité musulmane, il est rattaché à l'Inde par son prince en 1947",
+   "r": "Musulman en majorité, il est rattaché à l'Inde par son prince",
    "p": [
     [
-     "À majorité hindoue, il est donné au Pakistan",
+     "Hindou en majorité, il est donné au Pakistan par Londres",
      "l'inverse"
     ],
     [
-     "Il est resté britannique",
+     "Il est resté une colonie britannique après 1947",
      "non"
     ],
     [
-     "Il a fait sécession en 1971",
+     "Il a fait sécession avec l'aide de l'Inde en 1971",
      "c'est le Bangladesh"
     ]
    ]
@@ -6151,14 +6151,14 @@
   {
    "a": "bangladesh",
    "q": "Quel territoire fait sécession du Pakistan en 1971, avec l'aide de l'Inde ?",
-   "r": "Le Bangladesh (Pakistan oriental)",
+   "r": "Le Bangladesh",
    "p": [
     [
      "Le Cachemire",
      "disputé, sans sécession"
     ],
     [
-     "Ceylan (Sri Lanka)",
+     "Ceylan",
      "indépendant du Royaume-Uni en 1948"
     ],
     [
@@ -6219,7 +6219,7 @@
      "vaincu"
     ],
     [
-     "Celle du Royaume-Uni",
+     "Celle du Royaume-Uni et de l'Australie",
      "non"
     ]
    ]
@@ -6379,18 +6379,18 @@
   {
    "a": "retour-de-de-gaulle",
    "q": "Quelle crise ramène de Gaulle au pouvoir ?",
-   "r": "La crise du 13 mai 1958 à Alger",
+   "r": "La crise du 13 mai 1958",
    "p": [
     [
      "Le putsch des généraux",
      "1961, contre de Gaulle"
     ],
     [
-     "Diên Biên Phu",
+     "La chute de Diên Biên Phu",
      "1954"
     ],
     [
-     "Mai 1968",
+     "La crise de mai 1968",
      "dix ans plus tard"
     ]
    ]
@@ -6553,15 +6553,15 @@
    "r": "La révolution des Œillets au Portugal",
    "p": [
     [
-     "La mort de Franco",
+     "La mort de Franco en Espagne",
      "1975, en Espagne"
     ],
     [
-     "La fin de l'apartheid",
+     "La fin de l'apartheid en Afrique du Sud",
      "1991"
     ],
     [
-     "L'année de l'Afrique",
+     "L'année de l'Afrique et ses indépendances",
      "1960"
     ]
    ]
@@ -6588,18 +6588,18 @@
   {
    "a": "plan-de-partage-de-la-palestine",
    "q": "Que propose la résolution 181 de l'ONU (29 novembre 1947) ?",
-   "r": "Deux États, l'un juif, l'autre arabe, et Jérusalem sous statut international",
+   "r": "Deux États et Jérusalem internationale",
    "p": [
     [
-     "Un seul État binational",
+     "Un seul État binational judéo-arabe",
      "non"
     ],
     [
-     "Le retour des réfugiés palestiniens",
+     "Le retour de tous les réfugiés palestiniens",
      "c'est la résolution 194 (1948)"
     ],
     [
-     "La paix contre les territoires",
+     "La paix contre les territoires occupés",
      "résolution 242 (1967)"
     ]
    ]
@@ -6610,15 +6610,15 @@
    "r": "Les Palestiniens et les États arabes",
    "p": [
     [
-     "Les sionistes",
+     "Les sionistes de Ben Gourion",
      "ils l'acceptent"
     ],
     [
-     "Les États-Unis",
+     "Les États-Unis de Truman",
      "ils le soutiennent"
     ],
     [
-     "L'URSS",
+     "L'URSS de Staline",
      "elle le soutient"
     ]
    ]
@@ -6664,18 +6664,18 @@
   {
    "a": "sequelles-coloniales",
    "q": "Lequel de ces liens maintient l'influence des anciennes métropoles ?",
-   "r": "Les accords de coopération, les bases militaires et la monnaie",
+   "r": "La coopération, les bases militaires et la monnaie",
    "p": [
     [
-     "Le droit de vote des anciens colons",
+     "Le droit de vote des anciens colons en métropole",
      "non"
     ],
     [
-     "Le partage des sièges à l'ONU",
+     "Un partage des sièges à l'ONU avec la métropole",
      "non"
     ],
     [
-     "Le statut de mandat de la SDN",
+     "Le maintien du statut de mandat de la SDN",
      "disparu"
     ]
    ]
@@ -6686,15 +6686,15 @@
    "r": "Lire le monde en Nord / Sud plutôt qu'en Est / Ouest",
    "p": [
     [
-     "Un nouvel ordre économique international",
+     "Un nouvel ordre économique international, voté à l'ONU",
      "résolution de l'ONU de 1974"
     ],
     [
-     "L'ouverture vers l'Est",
+     "L'Ostpolitik : une ouverture de la RFA vers l'Est",
      "l'Ostpolitik du même Brandt, 1969"
     ],
     [
-     "Cinq étapes de la croissance",
+     "Cinq étapes de la croissance pour tous les pays",
      "Rostow, 1960"
     ]
    ]
@@ -6854,7 +6854,7 @@
   {
    "a": "afrique-subsaharienne",
    "q": "Quel est le premier État d'Afrique noire indépendant (1957) ?",
-   "r": "Le Ghana de Kwame Nkrumah",
+   "r": "Le Ghana",
    "p": [
     [
      "La Guinée",
@@ -6930,7 +6930,7 @@
   {
    "a": "droit-des-peuples-a-disposer-d-eux-memes",
    "q": "Pourquoi le droit des peuples à disposer d'eux-mêmes est-il une arme pour les colonisés ?",
-   "r": "Les métropoles ont signé des textes (Charte de l'Atlantique, Charte de l'ONU) qui condamnent leurs empires",
+   "r": "Les métropoles ont signé des chartes qui condamnent leurs empires",
    "p": [
     [
      "Il autorise les colonies à faire sécession par la force",
@@ -6941,7 +6941,7 @@
      "il vient des Quatorze Points de Wilson"
     ],
     [
-     "Il ne concerne que l'Europe",
+     "Il ne concerne que les peuples d'Europe",
      "les colonisés s'en emparent"
     ]
    ]
@@ -6968,18 +6968,18 @@
   {
    "a": "empires-coloniaux-en-1945",
    "q": "Dans quel état sont les empires coloniaux en 1945 ?",
-   "r": "Britannique et français à leur extension maximale, ébranlés mais pas encore remis en cause par les métropoles",
+   "r": "À leur apogée, ébranlés mais pas encore remis en cause",
    "p": [
     [
-     "Déjà presque tous démantelés",
+     "Déjà presque tous démantelés par les métropoles",
      "la grande vague vient après 1945"
     ],
     [
-     "Réduits à quelques comptoirs",
+     "Réduits à quelques comptoirs côtiers",
      "ils sont à leur extension maximale"
     ],
     [
-     "Placés sous tutelle de l'ONU",
+     "Placés sous la tutelle de l'ONU",
      "seuls les anciens mandats le sont"
     ]
    ]
@@ -7025,18 +7025,18 @@
   {
    "a": "conference-de-new-delhi",
    "q": "Quel groupe se forme à l'ONU après la conférence de New Delhi ?",
-   "r": "Un groupe afro-asiatique anticolonialiste et pacifiste",
+   "r": "Un groupe afro-asiatique anticolonialiste",
    "p": [
     [
-     "Le pacte de Bagdad",
+     "Le pacte de Bagdad, pro-occidental",
      "alliance pro-occidentale"
     ],
     [
-     "L'OPEP",
+     "L'OPEP, des pays pétroliers",
      "organisation de pays pétroliers (1960)"
     ],
     [
-     "Le Commonwealth",
+     "Le Commonwealth des anciennes colonies",
      "association de l'ancien empire britannique"
     ]
    ]
@@ -7101,14 +7101,14 @@
   {
    "a": "droit-d-ingerence",
    "q": "Pourquoi certains voient-ils un néocolonialisme dans le droit d'ingérence ?",
-   "r": "Il rappelle le « devoir de civiliser » de Ferry et le « fardeau de l'homme blanc » de Kipling",
+   "r": "Il rappelle le « devoir de civiliser » de l'époque coloniale",
    "p": [
     [
      "Il a été inventé par les puissances coloniales en 1885",
      "il apparaît à la fin du XXe siècle"
     ],
     [
-     "Il interdit toute aide humanitaire",
+     "Il interdit toute aide humanitaire dans le Sud",
      "il la justifie au contraire"
     ],
     [
@@ -7120,18 +7120,18 @@
   {
    "a": "debats-historiographiques",
    "q": "Que dénonce Guillaume Blanc dans L'Invention du colonialisme vert ?",
-   "r": "Des parcs naturels créés en Afrique dont on chasse les habitants",
+   "r": "Des parcs naturels africains vidés de leurs habitants",
    "p": [
     [
      "La déforestation par les entreprises chinoises",
      "pas le sujet du livre"
     ],
     [
-     "L'oubli des massacres de Sétif",
+     "L'oubli des massacres de Sétif en 1945",
      "autre sujet"
     ],
     [
-     "La dette des pays africains",
+     "La dette publique des pays africains",
      "pas le sujet"
     ]
    ]
@@ -7182,15 +7182,15 @@
    "r": "Une victoire « par KO », l'adversaire s'effondrant de l'intérieur",
    "p": [
     [
-     "Une victoire militaire au terme d'une guerre",
+     "Une victoire militaire, au terme d'une guerre ouverte",
      "aucune bataille"
     ],
     [
-     "Une victoire négociée à l'ONU",
+     "Une victoire négociée à l'ONU entre les deux blocs",
      "l'ONU n'y joue aucun rôle"
     ],
     [
-     "Une victoire aux points, lente et contestée",
+     "Une victoire aux points, lente et longtemps contestée",
      "effondrement brutal"
     ]
    ]
@@ -7236,18 +7236,18 @@
   {
    "a": "exceptionnalisme-americain",
    "q": "À quel épisode remonte la croyance en l'exceptionnalisme américain ?",
-   "r": "L'arrivée des Pères pèlerins du Mayflower (1620)",
+   "r": "L'arrivée du Mayflower (1620)",
    "p": [
     [
-     "La guerre de Sécession",
+     "La guerre de Sécession (1861)",
      "trop tardive"
     ],
     [
-     "L'achat de la Louisiane",
+     "L'achat de la Louisiane (1803)",
      "1803, expansion territoriale"
     ],
     [
-     "La doctrine Monroe",
+     "La doctrine Monroe (1823)",
      "1823, politique étrangère"
     ]
    ]
@@ -7274,18 +7274,18 @@
   {
    "a": "unilateralisme-americain",
    "q": "Quel est l'objectif géopolitique constant des États-Unis selon le cours ?",
-   "r": "Empêcher qu'une puissance domine le Rimland eurasiatique",
+   "r": "Empêcher qu'une puissance domine le Rimland",
    "p": [
     [
-     "Contrôler le Heartland russe",
+     "Contrôler directement le Heartland russe",
      "c'est la théorie de Mackinder"
     ],
     [
-     "Dominer l'Amérique du Sud seule",
+     "Dominer seuls l'Amérique du Sud",
      "trop restreint"
     ],
     [
-     "Coloniser l'Afrique",
+     "Coloniser l'Afrique riche en ressources",
      "jamais leur objectif"
     ]
    ]
@@ -7315,15 +7315,15 @@
    "r": "Une « situation hybride uni-multipolaire »",
    "p": [
     [
-     "Un monde apolaire",
+     "Un monde « apolaire », sans puissance",
      "notion postérieure"
     ],
     [
-     "Un monde bipolaire",
+     "Un monde toujours « bipolaire »",
      "la bipolarité vient de finir"
     ],
     [
-     "Un monde pentapolaire",
+     "Un monde « pentapolaire » à cinq pôles",
      "vision de Nixon et Kissinger"
     ]
    ]
@@ -7391,15 +7391,15 @@
    "r": "Industrie, agriculture, sciences et techniques, défense",
    "p": [
     [
-     "Industrie, commerce, banque, armée",
+     "Industrie, commerce, banque, armée et police",
      "pas la liste officielle"
     ],
     [
-     "Agriculture, éducation, santé, culture",
+     "Agriculture, éducation, santé et culture",
      "pas la liste officielle"
     ],
     [
-     "Démocratie, droit, presse, justice",
+     "Démocratie, droit, presse et justice indépendante",
      "Deng refuse la modernisation politique"
     ]
    ]
@@ -7407,18 +7407,18 @@
   {
    "a": "tournant-indien",
    "q": "Quel traité l'Inde refuse-t-elle de signer ?",
-   "r": "Le traité de non-prolifération nucléaire (TNP)",
+   "r": "Le TNP (non-prolifération nucléaire)",
    "p": [
     [
-     "La Charte de l'ONU",
+     "La Charte des Nations unies",
      "membre fondateur"
     ],
     [
-     "Le traité de Kyoto",
+     "Le protocole de Kyoto (climat)",
      "elle le ratifie"
     ],
     [
-     "Le GATT",
+     "Le GATT (commerce)",
      "membre dès 1948"
     ]
    ]
@@ -7502,18 +7502,18 @@
   {
    "a": "amerique-latine",
    "q": "Quels pays sont à l'origine du Mercosur (1991) ?",
-   "r": "Le Brésil et l'Argentine, avec l'Uruguay et le Paraguay",
+   "r": "Le Brésil, l'Argentine, l'Uruguay et le Paraguay",
    "p": [
     [
-     "Le Mexique et les États-Unis",
+     "Le Mexique, les États-Unis et le Canada",
      "c'est l'ALENA"
     ],
     [
-     "Le Chili et le Pérou",
+     "Le Chili, le Pérou, la Colombie et l'Équateur",
      "pas fondateurs"
     ],
     [
-     "Cuba et le Venezuela",
+     "Cuba, le Venezuela, la Bolivie et le Nicaragua",
      "l'ALBA, plus tard"
     ]
    ]
@@ -7616,7 +7616,7 @@
   {
    "a": "mondialisation-revelee",
    "q": "Qu'est-ce qui masquait la mondialisation économique avant 1989 ?",
-   "r": "La bipolarité (et la tripolarité économique États-Unis, Europe, Japon)",
+   "r": "La bipolarité Est-Ouest",
    "p": [
     [
      "Le protectionnisme des années 1930",
@@ -7654,7 +7654,7 @@
   {
    "a": "fractures-de-la-societe-americaine",
    "q": "Que sont les gated communities ?",
-   "r": "Des quartiers fermés, protégés par une sécurité privée",
+   "r": "Des quartiers fermés et gardés",
    "p": [
     [
      "Des réserves amérindiennes",
@@ -7665,7 +7665,7 @@
      "ce sont les ZES chinoises"
     ],
     [
-     "Des prisons privées",
+     "Des prisons gérées par le privé",
      "pas le sens"
     ]
    ]
@@ -7673,7 +7673,7 @@
   {
    "a": "crise-du-systeme-politique",
    "q": "Quelle participation note-t-on à la présidentielle américaine de 2000 ?",
-   "r": "À peine la moitié des électeurs vote (environ 51 %)",
+   "r": "Environ 51 %",
    "p": [
     [
      "Plus de 90 %",
@@ -7695,15 +7695,15 @@
    "r": "Cinq : États-Unis, URSS, Europe, Japon, Chine",
    "p": [
     [
-     "Deux : États-Unis et URSS",
+     "Deux : les États-Unis et l'URSS",
      "c'est la bipolarité qu'ils dépassent"
     ],
     [
-     "Trois : États-Unis, Europe, Japon",
+     "Trois : États-Unis, Europe et Japon",
      "c'est la tripolarité économique"
     ],
     [
-     "Sept : le G7",
+     "Sept : les pays du G7 réunis",
      "le G7 est un club de pays riches, pas leur analyse"
     ]
    ]
@@ -7730,7 +7730,7 @@
   {
    "a": "crise-japonaise",
    "q": "Quel statut le Japon garde-t-il en 2000 malgré sa crise ?",
-   "r": "Premier créancier de la planète et première puissance économique d'Asie",
+   "r": "Premier créancier de la planète",
    "p": [
     [
      "Première puissance militaire d'Asie",
@@ -7787,18 +7787,18 @@
   {
    "a": "failles-chinoises",
    "q": "Quelle contestation Pékin accepte-t-il selon le cours ?",
-   "r": "Les contestations socio-économiques, mais pas politiques",
+   "r": "Les contestations économiques, pas politiques",
    "p": [
     [
-     "Les contestations politiques, mais pas économiques",
+     "Les contestations politiques, pas économiques",
      "c'est l'inverse"
     ],
     [
-     "Toutes, depuis 1989",
+     "Toutes les contestations, depuis 1989",
      "Tiananmen montre le contraire"
     ],
     [
-     "Aucune, même économique",
+     "Aucune, même sur les salaires",
      "Pékin favorise la consommation pour éviter les émeutes"
     ]
    ]
@@ -7863,14 +7863,14 @@
   {
    "a": "humiliation-russe",
    "q": "Quel épisode de 1995 symbolise l'humiliation russe ?",
-   "r": "Le fou rire de Bill Clinton face à Boris Eltsine ivre",
+   "r": "Le fou rire de Clinton face à un Eltsine ivre",
    "p": [
     [
-     "La signature du traité « 2 + 4 »",
+     "La signature du traité « 2 + 4 » sur l'Allemagne",
      "c'est 1990, réunification allemande"
     ],
     [
-     "Le discours de Munich de Poutine",
+     "Le discours de Poutine à Munich contre l'OTAN",
      "c'est 2007"
     ],
     [
@@ -7882,18 +7882,18 @@
   {
    "a": "afrique-abandonnee",
    "q": "Pourquoi l'Afrique perd-elle de son intérêt à la fin de la guerre froide ?",
-   "r": "Les deux Grands n'ont plus besoin de s'y disputer alliés et ressources",
+   "r": "Les deux Grands ne s'y disputent plus alliés et ressources",
    "p": [
     [
-     "Elle devient entièrement autosuffisante",
+     "Elle devient entièrement autosuffisante en 1991",
      "sa situation s'aggrave"
     ],
     [
-     "Elle rejoint massivement l'UE",
+     "Elle rejoint massivement l'Union européenne",
      "pas dans le cours"
     ],
     [
-     "Ses ressources s'épuisent toutes en 1991",
+     "Toutes ses ressources s'épuisent en 1991",
      "ce n'est pas la cause"
     ]
    ]
@@ -7920,18 +7920,18 @@
   {
    "a": "manifeste-du-parti-communiste",
    "q": "Quelle idée du Manifeste du Parti communiste (1848) annonce la mondialisation ?",
-   "r": "Une interdépendance universelle des nations remplace l'autarcie locale et nationale",
+   "r": "L'interdépendance des nations remplace l'autarcie",
    "p": [
     [
      "La fin de l'histoire par la démocratie libérale",
      "c'est Fukuyama"
     ],
     [
-     "Le choc des civilisations",
+     "Le choc des civilisations entre grands blocs",
      "c'est Huntington"
     ],
     [
-     "La lutte pour l'espace vital",
+     "La lutte des peuples pour leur espace vital",
      "c'est Ratzel"
     ]
    ]
@@ -7939,14 +7939,14 @@
   {
    "a": "premiere-mondialisation",
    "q": "Quelle différence le cours relève-t-il entre la fin du XIXe et la fin du XXe siècle ?",
-   "r": "À la fin du XIXe siècle, les migrations de capitaux sont encore plus importantes",
+   "r": "Les migrations de capitaux sont plus fortes à la fin du XIXe",
    "p": [
     [
      "Le commerce extérieur américain pèse dix fois plus en 1990",
      "9 % puis 11 % : à peine plus"
     ],
     [
-     "Il n'y avait aucune migration avant 1914",
+     "Il n'y avait aucune migration humaine avant 1914",
      "l'émigration européenne est massive"
     ],
     [
@@ -7960,10 +7960,10 @@
   {
    "a": "eco-croissance",
    "q": "Comment définit-on la croissance économique ?",
-   "r": "L'augmentation soutenue et durable de la production de biens et services d'un pays sur une période donnée",
+   "r": "L'augmentation durable de la production d'un pays",
    "p": [
     [
-     "La transformation qualitative et durable des structures d'une société",
+     "La transformation qualitative des structures d'une société",
      "c'est le développement (Perroux)"
     ],
     [
@@ -7971,7 +7971,7 @@
      "c'est le développement humain (PNUD)"
     ],
     [
-     "La hausse générale et durable des prix",
+     "La hausse générale et durable des prix d'un pays",
      "c'est l'inflation"
     ]
    ]
@@ -7979,14 +7979,14 @@
   {
    "a": "eco-developpement",
    "q": "Qu'est-ce qui distingue le développement de la croissance ?",
-   "r": "Il est qualitatif : une amélioration durable du bien-être social, politique et économique",
+   "r": "Il est qualitatif : un mieux-être durable",
    "p": [
     [
-     "Il est quantitatif : on produit plus chaque année",
+     "Il est quantitatif : on produit plus",
      "c'est la croissance"
     ],
     [
-     "Il se mesure uniquement par le PIB par habitant",
+     "Il se mesure seulement par le PIB par habitant",
      "le PIB mesure la croissance, pas le développement"
     ],
     [
@@ -7998,18 +7998,18 @@
   {
    "a": "eco-pib",
    "q": "Quel indicateur mesure l'enrichissement réel d'une population ?",
-   "r": "L'évolution du PIB par habitant",
+   "r": "Le PIB par habitant",
    "p": [
     [
-     "L'évolution du PIB total",
+     "Le PIB total",
      "il mesure la croissance de la production, pas l'enrichissement par personne"
     ],
     [
-     "L'IPC",
+     "L'indice des prix (IPC)",
      "il mesure les prix (inflation)"
     ],
     [
-     "La FBCF",
+     "L'investissement (FBCF)",
      "elle mesure l'investissement"
     ]
    ]
@@ -8074,18 +8074,18 @@
   {
    "a": "eco-ppa",
    "q": "À quoi sert le calcul du PIB en parité de pouvoir d'achat (PPA) ?",
-   "r": "À comparer entre pays ce qu'un revenu permet réellement d'acheter",
+   "r": "Comparer ce qu'un revenu permet d'acheter selon les pays",
    "p": [
     [
-     "À retirer l'inflation d'une année sur l'autre",
+     "Retirer l'inflation d'une année sur l'autre",
      "c'est le PIB réel (en volume)"
     ],
     [
-     "À ajouter les revenus reçus de l'étranger",
+     "Ajouter les revenus reçus de l'étranger",
      "c'est le RNB"
     ],
     [
-     "À mesurer la santé et l'éducation",
+     "Mesurer la santé et l'éducation d'un pays",
      "c'est l'IDH"
     ]
    ]
@@ -8112,7 +8112,7 @@
   {
    "a": "eco-facteurs",
    "q": "Par quel agrégat mesure-t-on l'investissement en capital ?",
-   "r": "La FBCF (formation brute de capital fixe)",
+   "r": "La FBCF",
    "p": [
     [
      "Le RNB",
@@ -8169,18 +8169,18 @@
   {
    "a": "eco-etat-croissance",
    "q": "Quand l'État pousse-t-il l'industrialisation selon le cours ?",
-   "r": "Lors du décollage et du rattrapage des late comers, à la fin du XIXe siècle",
+   "r": "Lors du rattrapage des late comers, fin XIXe",
    "p": [
     [
      "Pendant les politiques de l'offre des années 1980",
      "l'État crée alors des conditions favorables mais se met en retrait"
     ],
     [
-     "Uniquement dans les années 1930, avec Keynes",
+     "Seulement dans les années 1930, avec Keynes",
      "c'est l'interventionnisme de crise"
     ],
     [
-     "Jamais avant 1945",
+     "Jamais avant la Seconde Guerre mondiale",
      "les late comers montrent le contraire"
     ]
    ]
@@ -8188,18 +8188,18 @@
   {
    "a": "eco-aghion",
    "q": "Selon Philippe Aghion, pourquoi la Chine et l'Inde ont-elles connu une croissance forte ?",
-   "r": "Elles sont des économies d'imitation qui rattrapent en copiant les techniques existantes",
+   "r": "Ce sont des économies d'imitation, qui rattrapent",
    "p": [
     [
      "Elles sont à la frontière technologique et innovent",
      "c'est l'économie d'innovation (États-Unis, Corée du Sud)"
     ],
     [
-     "Elles ont suivi le rapport Draghi",
+     "Elles ont appliqué les recettes du rapport Draghi",
      "il concerne l'UE (2024)"
     ],
     [
-     "Elles ont des institutions démocratiques",
+     "Elles ont des institutions démocratiques solides",
      "ce n'est pas l'argument d'Aghion"
     ]
    ]
@@ -8207,7 +8207,7 @@
   {
    "a": "eco-frise",
    "q": "Quelle période de la croissance moderne est une stagnation ?",
-   "r": "1914-1950, avec les guerres et la dépression",
+   "r": "1914-1950",
    "p": [
     [
      "1870-1914",
@@ -8245,14 +8245,14 @@
   {
    "a": "eco-def-perroux",
    "q": "Pour Perroux (1961), le développement est d'abord…",
-   "r": "la combinaison des changements mentaux et sociaux d'une population",
+   "r": "des changements mentaux et sociaux d'une population",
    "p": [
     [
-     "l'augmentation soutenue du PIB",
+     "l'augmentation soutenue du PIB d'un pays",
      "c'est la croissance"
     ],
     [
-     "l'élargissement des capabilités",
+     "l'élargissement des capabilités des individus",
      "c'est Amartya Sen"
     ],
     [
@@ -8321,18 +8321,18 @@
   {
    "a": "eco-enrichissement",
    "q": "Par quel enchaînement la croissance enrichit-elle la population ?",
-   "r": "Révolutions industrielles → gains de productivité → partage des gains → hausse du PIB/hab.",
+   "r": "Innovations → gains de productivité → partage des gains → hausse du PIB/hab.",
    "p": [
     [
-     "Inflation → hausse des salaires → enrichissement",
+     "Inflation → hausse des salaires → hausse des prix → enrichissement",
      "l'inflation réduit le pouvoir d'achat de la monnaie"
     ],
     [
-     "Prélèvements → redistribution → croissance",
+     "Prélèvements → redistribution → consommation → croissance",
      "c'est le lien croissance-développement, dans l'autre sens"
     ],
     [
-     "Déflation → baisse des prix → hausse du pouvoir d'achat",
+     "Déflation → baisse des prix → hausse du pouvoir d'achat → épargne",
      "la déflation fait reculer la production"
     ]
    ]
@@ -8340,18 +8340,18 @@
   {
    "a": "eco-finance-dev",
    "q": "Comment la croissance finance-t-elle le développement ?",
-   "r": "Elle accroît les prélèvements obligatoires qui financent services publics et redistribution",
+   "r": "Elle accroît les prélèvements qui financent services publics et redistribution",
    "p": [
     [
-     "Elle fait baisser le coefficient budgétaire alimentaire",
+     "Elle fait baisser la part du budget des ménages consacrée à l'alimentation",
      "c'est la loi d'Engel, un effet, pas un financement"
     ],
     [
-     "Elle supprime le besoin de dépenses publiques",
+     "Elle supprime le besoin de dépenses publiques et d'impôts",
      "au contraire, elles augmentent (loi de Wagner)"
     ],
     [
-     "Elle réduit automatiquement les inégalités",
+     "Elle réduit automatiquement les inégalités entre les ménages",
      "la courbe de Kuznets est invalidée"
     ]
    ]
@@ -8416,7 +8416,7 @@
   {
    "a": "eco-rostow",
    "q": "Quel reproche principal fait-on au modèle de Rostow ?",
-   "r": "Sa vision linéaire : tous les pays suivraient le même chemin",
+   "r": "Sa vision linéaire, la même pour tous",
    "p": [
     [
      "Il néglige le progrès technique",
@@ -8427,7 +8427,7 @@
      "Rostow écrit un « manifeste non communiste »"
     ],
     [
-     "Il ne prévoit pas de consommation de masse",
+     "Il oublie la consommation de masse",
      "c'est sa 5e étape"
     ]
    ]
@@ -8454,7 +8454,7 @@
   {
    "a": "eco-limites-sociales",
    "q": "Quelle limite sociale de la croissance le cours relève-t-il aux États-Unis ?",
-   "r": "Depuis 1975, le niveau de vie de beaucoup ne suit plus la croissance",
+   "r": "Depuis 1975, le niveau de vie de beaucoup stagne",
    "p": [
     [
      "Le PIB par habitant baisse depuis 1975",
@@ -8562,7 +8562,7 @@
      "c'est la mondialisation de la fin du XXe siècle"
     ],
     [
-     "Esclaves, sucre et coton",
+     "Esclaves, sucre et coton brut",
      "c'est le commerce triangulaire"
     ]
    ]
@@ -8570,18 +8570,18 @@
   {
    "a": "eco-libre-echange",
    "q": "Que propose Friedrich List en 1841 face au libre-échange britannique ?",
-   "r": "Le protectionnisme éducateur : protéger les industries naissantes avant de s'ouvrir",
+   "r": "Le protectionnisme éducateur des industries naissantes",
    "p": [
     [
      "Le libre-échange total pour toutes les nations",
      "c'est la position britannique"
     ],
     [
-     "L'étalon-or",
+     "L'adoption de l'étalon-or par l'Allemagne",
      "c'est un système monétaire, pas une politique commerciale"
     ],
     [
-     "La division internationale du travail",
+     "La division internationale du travail de Ricardo",
      "c'est la justification libérale de la spécialisation"
     ]
    ]
@@ -8665,18 +8665,18 @@
   {
    "a": "eco-2e-revolution",
    "q": "Quelle période ouvre la deuxième révolution industrielle selon le cours ?",
-   "r": "La période « schumpétérienne » (1870-1973) des grandes vagues d'innovations",
+   "r": "La période « schumpétérienne » (1870-1973)",
    "p": [
     [
-     "La période de stagnation de 1914-1950",
+     "La période de stagnation (1914-1950)",
      "c'est une phase de la frise, pas son ouverture"
     ],
     [
-     "Les Trente Glorieuses seulement",
+     "Les seules Trente Glorieuses (1945-1973)",
      "trop court"
     ],
     [
-     "La révolution informatique",
+     "La révolution informatique (après 1975)",
      "c'est la 3e vague, fin du XXe siècle"
     ]
    ]
@@ -8684,7 +8684,7 @@
   {
    "a": "eco-rupture-1914",
    "q": "Qu'est-ce qui met fin à la première mondialisation ?",
-   "r": "La guerre de 1914 : fin de la convertibilité-or, contrôle des échanges, économies de guerre",
+   "r": "La guerre de 1914",
    "p": [
     [
      "Le krach de 1929",
@@ -8819,7 +8819,7 @@
   {
    "a": "eco-demographie",
    "q": "Combien la France compte-t-elle d'habitants en 1938 ?",
-   "r": "41,9 millions, presque autant qu'en 1913",
+   "r": "41,9 millions",
    "p": [
     [
      "50 millions",
@@ -8830,7 +8830,7 @@
      "trop bas"
     ],
     [
-     "41,7 millions",
+     "45,2 millions",
      "c'est 1913"
     ]
    ]
@@ -8876,10 +8876,10 @@
   {
    "a": "eco-contexte-1920",
    "q": "Qu'est-ce qui apparaît à la fin des années 1920 selon le cours ?",
-   "r": "Des bulles spéculatives sur les cours boursiers",
+   "r": "Des bulles spéculatives en Bourse",
    "p": [
     [
-     "Une déflation mondiale",
+     "Une déflation mondiale des prix",
      "elle vient avec la crise, après 1929"
     ],
     [
@@ -8887,7 +8887,7 @@
      "jamais atteint dans les années 1920"
     ],
     [
-     "L'abandon de l'étalon-or",
+     "L'abandon général de l'étalon-or",
      "c'est 1931"
     ]
    ]
@@ -8895,7 +8895,7 @@
   {
    "a": "eco-inflation",
    "q": "Selon Phillip Cagan, à partir de quel seuil parle-t-on d'hyperinflation ?",
-   "r": "Plus de 50 % de hausse des prix par mois",
+   "r": "Plus de 50 % par mois",
    "p": [
     [
      "Plus de 10 % par an",
@@ -8933,7 +8933,7 @@
   {
    "a": "eco-gold-exchange",
    "q": "Que crée la conférence de Gênes en 1922 ?",
-   "r": "Le gold exchange standard : des devises convertibles en or servent de réserves",
+   "r": "Le gold exchange standard",
    "p": [
     [
      "L'étalon-or classique",
@@ -8944,7 +8944,7 @@
      "c'est 1924, sur les réparations"
     ],
     [
-     "La SDN",
+     "La Société des Nations",
      "c'est le traité de Versailles (1919)"
     ]
    ]
@@ -8952,18 +8952,18 @@
   {
    "a": "eco-dawes-young",
    "q": "Comment fonctionne le circuit des plans Dawes et Young ?",
-   "r": "Les États-Unis prêtent à l'Allemagne, qui paie la France, qui rembourse les États-Unis",
+   "r": "Les États-Unis prêtent à l'Allemagne, qui paie la France, qui rembourse Washington",
    "p": [
     [
-     "L'Allemagne prête à la France, qui paie les États-Unis",
+     "L'Allemagne prête à la France, qui paie les États-Unis, qui prêtent à Londres",
      "l'Allemagne est débitrice"
     ],
     [
-     "La France prête à l'Allemagne pour qu'elle se reconstruise",
+     "La France prête à l'Allemagne pour qu'elle reconstruise son industrie",
      "la France exige au contraire des réparations"
     ],
     [
-     "Le Royaume-Uni finance seul la reconstruction allemande",
+     "Le Royaume-Uni finance seul la reconstruction de l'Allemagne vaincue",
      "ce sont les capitaux américains"
     ]
    ]
@@ -9012,7 +9012,7 @@
    "r": "Pour que ses ouvriers deviennent des clients",
    "p": [
     [
-     "Pour financer l'effort de guerre",
+     "Pour financer l'effort de guerre américain",
      "les États-Unis n'entrent en guerre qu'en 1917"
     ],
     [
@@ -9066,7 +9066,7 @@
   {
    "a": "eco-annees-rugissantes",
    "q": "Que se passe-t-il en 1928 pour les capitaux américains placés en Europe ?",
-   "r": "Ils sont retirés brutalement pour spéculer à Wall Street",
+   "r": "Ils repartent spéculer à Wall Street",
    "p": [
     [
      "Ils doublent grâce au plan Young",
@@ -9077,7 +9077,7 @@
      "Gênes date de 1922"
     ],
     [
-     "Ils financent la guerre",
+     "Ils financent le réarmement",
      "on est en temps de paix"
     ]
    ]
@@ -9085,14 +9085,14 @@
   {
    "a": "eco-desequilibres-structurels",
    "q": "Quel déséquilibre structurel touche l'industrie américaine des années 1920 ?",
-   "r": "Une production de masse supérieure à la consommation de masse (surproduction)",
+   "r": "Une production de masse supérieure à la consommation",
    "p": [
     [
-     "Une demande très supérieure à l'offre",
+     "Une demande très supérieure à l'offre industrielle",
      "c'est le cas de l'hyperinflation allemande (D ≫ O)"
     ],
     [
-     "Une pénurie de main-d'œuvre",
+     "Une pénurie durable de main-d'œuvre qualifiée",
      "au contraire, chômage technologique"
     ],
     [
@@ -9123,7 +9123,7 @@
   {
    "a": "eco-deconnexion",
    "q": "Que sont les call loans ?",
-   "r": "Des emprunts pour acheter des actions à crédit, jusqu'à 90 % de la mise",
+   "r": "Des emprunts pour acheter des actions à crédit",
    "p": [
     [
      "Des prêts américains à l'Allemagne pour ses réparations",
@@ -9134,7 +9134,7 @@
      "c'est l'emprunt de 1915"
     ],
     [
-     "Une assurance des dépôts bancaires",
+     "Une assurance publique des dépôts bancaires",
      "c'est la FDIC"
     ]
    ]
@@ -9180,7 +9180,7 @@
   {
    "a": "eco-minsky",
    "q": "Qu'est-ce que le « paradoxe de la tranquillité » de Minsky ?",
-   "r": "Plus une période est calme, plus on prend de risques, ce qui prépare la crise",
+   "r": "Plus une période est calme, plus on prend de risques",
    "p": [
     [
      "Plus on épargne, moins l'économie croît",
@@ -9191,7 +9191,7 @@
      "c'est Easterlin"
     ],
     [
-     "Plus un pays est riche, plus l'État dépense",
+     "Plus un pays est riche, plus son État dépense",
      "c'est la loi de Wagner"
     ]
    ]
@@ -9218,18 +9218,18 @@
   {
    "a": "eco-piege-or",
    "q": "Pourquoi l'étalon-or aggrave-t-il la crise au début des années 1930 ?",
-   "r": "Pour défendre la parité-or, les pays mènent des politiques déflationnistes",
+   "r": "Pour défendre la parité-or, on mène des politiques déflationnistes",
    "p": [
     [
-     "Il oblige à imprimer massivement de la monnaie",
+     "Il oblige les banques centrales à imprimer massivement de la monnaie",
      "c'est l'inverse : il limite la création monétaire"
     ],
     [
-     "Il supprime tous les droits de douane",
+     "Il supprime tous les droits de douane entre pays membres",
      "rien à voir"
     ],
     [
-     "Il impose de dévaluer chaque année",
+     "Il impose aux pays de dévaluer leur monnaie chaque année",
      "la parité est fixe"
     ]
    ]
@@ -9275,7 +9275,7 @@
   {
    "a": "eco-reponse-liberale",
    "q": "Que préconise la pensée néoclassique face à la crise ?",
-   "r": "Laisser jouer l'offre et la demande : le marché se corrige seul",
+   "r": "Laisser le marché se corriger seul",
    "p": [
     [
      "Relancer la demande par la dépense publique",
@@ -9313,18 +9313,18 @@
   {
    "a": "eco-keynes",
    "q": "Selon Keynes, qu'est-ce qui fixe le volume de la production et de l'emploi ?",
-   "r": "La demande effective (consommation + investissement + dépenses publiques)",
+   "r": "La demande effective",
    "p": [
     [
      "L'offre, qui crée sa propre demande",
      "c'est la loi de Say, que Keynes critique"
     ],
     [
-     "La quantité d'or détenue par la banque centrale",
+     "Le stock d'or de la banque centrale",
      "c'est la logique de l'étalon-or"
     ],
     [
-     "Le niveau des salaires, qui s'ajuste seul",
+     "Le niveau des salaires",
      "c'est le raisonnement néoclassique"
     ]
    ]
@@ -9332,18 +9332,18 @@
   {
    "a": "eco-new-deal-keynesien",
    "q": "Pourquoi le New Deal n'est-il keynésien qu'en partie ?",
-   "r": "Il précède la Théorie générale et Roosevelt cherche vite à revenir à l'équilibre budgétaire",
+   "r": "Il précède la Théorie générale et vise vite l'équilibre budgétaire",
    "p": [
     [
-     "Il refuse toute dépense publique",
+     "Il refuse toute dépense publique au nom de l'équilibre",
      "il relance par les grands travaux"
     ],
     [
-     "Il est inspiré par Hayek",
+     "Il est directement inspiré par les idées de Hayek",
      "Hayek est un libéral"
     ],
     [
-     "Il est mis en place après 1945",
+     "Il est mis en place après 1945, sous Truman",
      "il commence en 1933"
     ]
    ]
@@ -9354,15 +9354,15 @@
    "r": "Déséquilibres → krach → crise bancaire → crise économique → crise sociale",
    "p": [
     [
-     "Krach → déséquilibres → crise sociale → crise bancaire",
+     "Krach → déséquilibres → crise sociale → crise bancaire → crise économique",
      "les déséquilibres précèdent le krach"
     ],
     [
-     "Crise bancaire → krach → déséquilibres",
+     "Crise bancaire → krach → déséquilibres → crise sociale → crise économique",
      "le krach déclenche la crise bancaire"
     ],
     [
-     "Crise sociale → krach → crise économique",
+     "Crise sociale → krach → crise économique → déséquilibres → crise bancaire",
      "la crise sociale est une conséquence"
     ]
    ]
@@ -9370,18 +9370,18 @@
   {
    "a": "eco-plan-1",
    "q": "Dans le sujet type, quelle erreur de Hoover illustre la fin du « laisser-faire » ?",
-   "r": "Une inaction initiale et des politiques déflationnistes procycliques",
+   "r": "Une inaction puis des politiques déflationnistes",
    "p": [
     [
-     "Le lancement du New Deal",
+     "Le lancement trop rapide du New Deal",
      "c'est Roosevelt"
     ],
     [
-     "La dévaluation du dollar en 1931",
+     "La dévaluation du dollar dès 1931",
      "le dollar est dévalué en 1933"
     ],
     [
-     "La création de la FDIC",
+     "La création de la FDIC en 1933",
      "c'est le New Deal"
     ]
    ]
