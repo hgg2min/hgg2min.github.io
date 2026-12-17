@@ -16,7 +16,7 @@ const app = initializeApp({
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-const KEYS = ['hgg-pts', 'hgg-qdc', 'hgg-srs', 'hgg-pc-perso', 'hgg-pc-off', 'hgg-ess-perso', 'hgg-ess-off', 'hgg-theme', 'hgg-maps', 'hgg-defi', 'hgg-placer', 'hgg-placer-srs', 'hgg-pseudo', 'hgg-pb', 'hgg-srs-log', 'hgg-read', 'hgg-frises', 'hgg-kholles', 'hgg-annales', 'hgg-frises-ex', 'hgg-ambiance', 'hgg-texte', 'hgg-erreurs', 'hgg-last', 'hgg-plan', 'hgg-plan-done', 'hgg-sprint', 'hgg-ordres', 'hgg-rappel', 'hgg-seances', 'hgg-xp', 'hgg-quiz', 'hgg-echeances', 'hgg-methode', 'hgg-grilles'];
+const KEYS = ['hgg-pts', 'hgg-qdc', 'hgg-srs', 'hgg-pc-perso', 'hgg-pc-off', 'hgg-ess-perso', 'hgg-ess-off', 'hgg-theme', 'hgg-maps', 'hgg-defi', 'hgg-placer', 'hgg-placer-srs', 'hgg-pseudo', 'hgg-pb', 'hgg-srs-log', 'hgg-read', 'hgg-frises', 'hgg-kholles', 'hgg-annales', 'hgg-frises-ex', 'hgg-ambiance', 'hgg-texte', 'hgg-erreurs', 'hgg-last', 'hgg-plan', 'hgg-plan-done', 'hgg-sprint', 'hgg-ordres', 'hgg-rappel', 'hgg-seances', 'hgg-xp', 'hgg-quiz', 'hgg-echeances', 'hgg-methode', 'hgg-grilles', 'hgg-err-del'];
 const MOD = 'hgg-mod';   // date de dernière modification locale de chaque donnée
 const ls = {
   get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -65,6 +65,21 @@ function mergePts(a, b) {
   return JSON.stringify(out);
 }
 
+// Carnet « Mes erreurs » : erreur par erreur (la version la plus récemment modifiée gagne), en tenant compte
+// des erreurs retirées (« Je savais ») sur l'autre appareil, notées dans hgg-err-del avec leur date
+function mergeErr(la, ra, ld, rd) {
+  const P = (x) => { try { return JSON.parse(x || '{}') || {}; } catch (e) { return {}; } };
+  const A = P(la), B = P(ra), D = { ...P(ld) }, old = Date.now() - 90 * 864e5;
+  for (const [id, t] of Object.entries(P(rd))) if (!D[id] || t > D[id]) D[id] = t;
+  for (const id of Object.keys(D)) if (D[id] < old) delete D[id];
+  const at = (v) => (v && (v.m || v.t)) || 0, out = {};
+  for (const id of new Set([...Object.keys(A), ...Object.keys(B)])) {
+    const v = at(B[id]) > at(A[id]) ? B[id] : A[id] || B[id];
+    if (v && !(D[id] >= at(v))) out[id] = v;
+  }
+  return [JSON.stringify(out), JSON.stringify(D)];
+}
+
 let ref = null, unsub = null;
 async function upload() {
   if (!user) return;
@@ -80,16 +95,34 @@ async function upload() {
 function apply(remote) {
   if (!remote || !remote.data) return false;
   const m = mods(), rm = remote.mod || {};
-  let changed = false;
+  let changed = false, mc = false, up = false;
+  const take = (k, nv, lv, rv) => {
+    if (nv !== rv) up = true;   // fusion : l'autre appareil n'a pas encore ce résultat, on le renvoie
+    if (nv !== lv) { setLocal(k, nv); changed = true; }
+    // on garde la date de la version adoptée : sinon l'envoi suivant ferait passer la donnée pour plus ancienne qu'elle n'est
+    const t = Math.max(m[k] || 0, rm[k] || 0);
+    if (t !== (m[k] || 0)) { m[k] = t; mc = true; }
+  };
   for (const k of KEYS) {
+    if (k === 'hgg-err-del') continue;   // fusionné avec le carnet d'erreurs
     const lv = ls.get(k), rv = remote.data[k];
+    if (k === 'hgg-erreurs') {
+      const ld = ls.get('hgg-err-del'), rdl = remote.data['hgg-err-del'];
+      if ((rv == null || rv === lv) && (rdl == null || rdl === ld)) continue;
+      const [ne, nd] = mergeErr(lv, rv, ld, rdl);
+      take(k, ne, lv, rv); take('hgg-err-del', nd, ld, rdl);
+      continue;
+    }
     if (rv == null || rv === lv) continue;
     let nv;
     if (k === 'hgg-srs') nv = mergeSrs(lv, rv);
     else if (k === 'hgg-pts') nv = mergePts(lv, rv);
     else nv = (rm[k] || 0) > (m[k] || 0) ? rv : lv;
-    if (nv !== lv) { setLocal(k, nv); changed = true; }
+    if (nv === lv) continue;
+    take(k, nv, lv, rv);
   }
+  if (mc) { try { ls.raw.call(localStorage, MOD, JSON.stringify(m)); } catch (e) {} }
+  if (up && user) { clearTimeout(timer); timer = setTimeout(upload, 1500); }
   if (changed) window.dispatchEvent(new Event('hgg-sync'));   // les pages se mettent à jour (thème, cibles, flashcards)
   return changed;
 }

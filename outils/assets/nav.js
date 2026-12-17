@@ -295,21 +295,38 @@ window.addEventListener('pagereveal', function (e) {
     var rd = function () { try { return JSON.parse(localStorage.getItem(K)) || {}; } catch (e) { return {}; } };
     var wr = function (o) { try { localStorage.setItem(K, JSON.stringify(o)); } catch (e) {} };
     var tomorrow = function () { var d = new Date(); d.setDate(d.getDate() + 1); d.setHours(4, 0, 0, 0); return d.getTime(); };
+    // chaque écriture est datée (m) et chaque retrait laisse une trace (hgg-err-del) : sync.js fusionne ainsi
+    // le carnet du téléphone et celui de l'ordinateur erreur par erreur, sans en perdre ni en faire revenir
+    var gone = function (id) { try { var d = JSON.parse(localStorage.getItem('hgg-err-del')) || {}; d[id] = Date.now(); localStorage.setItem('hgg-err-del', JSON.stringify(d)); } catch (e) {} };
     window.HGG_ERR = {
       all: rd,
-      add: function (e) { if (!e || !e.id) return; var o = rd(), old = o[e.id]; o[e.id] = { q: e.q, r: e.r, src: e.src, u: e.u || '', t: Date.now(), due: tomorrow(), n: (old ? old.n : 0) + 1 }; wr(o); },
-      ok: function (id) { var o = rd(); if (o[id]) { delete o[id]; wr(o); } },
-      again: function (id) { var o = rd(); if (o[id]) { o[id].due = tomorrow(); o[id].n++; wr(o); } },
-      put: function (id, v) { var o = rd(); if (v) o[id] = v; else delete o[id]; wr(o); },   // remettre une erreur telle qu'elle était (annuler)
+      add: function (e) { if (!e || !e.id) return; var o = rd(), old = o[e.id], now = Date.now(); o[e.id] = { q: e.q, r: e.r, src: e.src, u: e.u || '', t: now, m: now, due: tomorrow(), n: (old ? old.n : 0) + 1 }; wr(o); },
+      ok: function (id) { var o = rd(); if (o[id]) { delete o[id]; gone(id); wr(o); } },
+      again: function (id) { var o = rd(); if (o[id]) { o[id].due = tomorrow(); o[id].n++; o[id].m = Date.now(); wr(o); } },
+      put: function (id, v) { var o = rd(); if (v) { v.m = Date.now(); o[id] = v; } else if (o[id]) { delete o[id]; gone(id); } wr(o); },   // remettre une erreur telle qu'elle était (annuler)
       due: function () { var o = rd(), now = Date.now(); return Object.keys(o).filter(function (k) { return o[k].due <= now; }).map(function (k) { var x = o[k]; x.id = k; return x; }); },
     };
   })();
-  // ---------- Questions venues de « Mes copies » (l'appli de correction de copies) ----------
+  // ---------- Questions venues de « Mes copies » (My Prépa, l'appli de correction de copies) ----------
   // Lien : <page>?import=<JSON en base64url> ; chaque élément { id, q, r, u } va dans « Mes erreurs », à revoir tout de suite.
   // On attend la première synchronisation du compte (événement hgg-synced, posé par sync.js) pour ne pas écraser
   // le carnet venu d'un autre appareil ; sans module de synchronisation (hors ligne), on range tout de suite.
+  // Le lien s'ouvre parfois dans un navigateur où l'élève n'est pas connecté (iPhone : l'appli de l'écran d'accueil a
+  // sa propre mémoire) : un encadré propose alors de copier les questions puis de les coller dans l'appli
+  // (« Mes erreurs » ▸ « Coller depuis My Prépa », HGG_IMPORT.paste).
   (function () {
     var K = 'hgg-import';
+    var installed = function () { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; };
+    // valeur base64url d'un lien d'envoi, ou d'un texte collé qui en contient un
+    var grab = function (t) {
+      t = String(t || '').trim();
+      var m = /[?&]import=([\w-]+)/.exec(t);
+      if (m) return m[1];
+      return /^[\w-]{16,}$/.test(t) ? t : '';
+    };
+    var decode = function (raw) {
+      try { var b = raw.replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '='; var L = JSON.parse(decodeURIComponent(escape(atob(b)))); return Array.isArray(L) ? L : null; } catch (e) { return null; }
+    };
     try {
       var p = new URLSearchParams(location.search), v = p.get('import');
       if (v) {
@@ -320,7 +337,6 @@ window.addEventListener('pagereveal', function (e) {
       }
     } catch (e) {}
     var pending = function () { try { return sessionStorage.getItem(K); } catch (e) { return null; } };
-    if (!pending()) return;
     var clean = function (x, n) { return String(x == null ? '' : x).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n); };
     var note = function (n) {
       var d = document.createElement('div');
@@ -332,14 +348,12 @@ window.addEventListener('pagereveal', function (e) {
       document.body.appendChild(d);
       setTimeout(function () { d.remove(); }, 12000);
     };
-    var done = false;
+    var busy = false;
     var run = function () {
-      var raw = pending(); if (done || !raw || !window.HGG_ERR) return;
-      done = true;
+      var raw = pending(); if (busy || !raw || !window.HGG_ERR) return;
+      busy = true;
       try { sessionStorage.removeItem(K); } catch (e) {}
-      var L = [];
-      try { var b = raw.replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '='; L = JSON.parse(decodeURIComponent(escape(atob(b)))); } catch (e) { L = []; }
-      if (!Array.isArray(L)) return;
+      var L = decode(raw) || [];
       var n = 0, now = Date.now(), all = window.HGG_ERR.all();
       L.slice(0, 40).forEach(function (x) {
         if (!x || typeof x !== 'object') return;
@@ -350,15 +364,63 @@ window.addEventListener('pagereveal', function (e) {
         window.HGG_ERR.put(id, { q: q, r: r, src: 'Correction de copie', u: u, t: now, due: now, n: old ? old.n : 1 });
         n++;
       });
+      busy = false;
+      var box = document.querySelector('.hgg-envoi'); if (box) box.remove();
       if (!n) return;
       window.dispatchEvent(new Event('hgg-sync'));   // les pages ouvertes (Mes erreurs, accueil) se mettent à jour
       if (document.body) note(n); else document.addEventListener('DOMContentLoaded', function () { note(n); });
     };
-    if (window.HGG_SYNCED) run(); else window.addEventListener('hgg-synced', run);
+    var ready = function () { return window.HGG_SYNCED || !navigator.onLine || !window.HGG_CLOUD; };
+    window.addEventListener('hgg-synced', run);
+    // « Coller depuis My Prépa » : lit le presse-papiers (ou le texte donné) et range les questions
+    window.HGG_IMPORT = {
+      grab: grab,
+      count: function (t) { var L = decode(grab(t)); return L ? L.length : 0; },
+      paste: function (text) {
+        var go = function (t) {
+          var raw = grab(t), L = raw && decode(raw);
+          if (!L || !L.length) return 0;
+          try { sessionStorage.setItem(K, raw); } catch (e) {}
+          if (ready()) run();
+          return L.length;
+        };
+        if (text != null) return Promise.resolve(go(text));
+        if (!navigator.clipboard || !navigator.clipboard.readText) return Promise.reject(new Error('clip'));
+        return navigator.clipboard.readText().then(go);
+      },
+    };
+    if (!pending()) return;
+    if (window.HGG_SYNCED) run();
     // hors ligne, ou module de synchronisation absent : on range sans attendre
     var alone = function () { if (!navigator.onLine || !window.HGG_CLOUD) run(); };
     document.addEventListener('DOMContentLoaded', function () { if (!navigator.onLine) run(); });
     setTimeout(alone, 30000);
+    // ouvert dans un navigateur où l'élève n'est pas connecté : proposer de passer par l'appli
+    var known = false; try { known = localStorage.getItem('hgg-auth') === '1'; } catch (e) {}
+    if (known || installed()) return;
+    var offer = function () {
+      var raw = pending(); if (!raw || document.querySelector('.hgg-envoi')) return;
+      try { if (sessionStorage.getItem('hgg-import-ici') === raw || localStorage.getItem('hgg-auth') === '1') return; } catch (e) {}
+      var L = decode(raw) || [], n = L.length; if (!n) return;
+      var link = new URL((window.HGG_BASE || '') + 'revision.html', location.href).href + '?import=' + raw + '#erreurs';
+      var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var d = document.createElement('div');
+      d.className = 'hgg-envoi'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Questions de My Prépa');
+      d.innerHTML = '<div class="ec"><p class="ek">Depuis My Prépa</p><h2>' + n + ' question' + (n > 1 ? 's' : '') + ' pour « Mes erreurs »</h2>' +
+        '<p>Tu n\'es pas connecté dans ce navigateur. Le plus simple : les mettre dans <b>ton appli L\'HGG</b>, déjà connectée et synchronisée.</p>' +
+        '<ol><li>Touche <b>Copier</b> ci-dessous.</li><li>Ouvre l\'appli <b>L\'HGG</b> ' + (ios ? '(icône de ton écran d\'accueil)' : '(dans ton Dock)') + '.</li><li>Va dans <b>Flashcards ▸ Mes erreurs</b> et touche <b>📋 Coller depuis My Prépa</b>.</li></ol>' +
+        '<button type="button" class="eb" data-copy>📋 Copier les questions</button><p class="es" aria-live="polite"></p>' +
+        '<button type="button" class="el" data-here>Non, me connecter ici pour les ranger</button></div>';
+      d.querySelector('[data-copy]').addEventListener('click', function () {
+        var b = this, s = d.querySelector('.es');
+        var ok = function () { b.textContent = '✓ Copié : ouvre maintenant ton appli L\'HGG'; s.textContent = 'Les questions restent aussi ici tant que tu ne fermes pas cette page.'; };
+        var fail = function () { s.innerHTML = 'Copie impossible ici : sélectionne le lien ci-dessous et copie-le.<input readonly value="' + link.replace(/"/g, '') + '">'; var i = s.querySelector('input'); i.focus(); i.select(); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(ok, fail); else fail();
+      });
+      d.querySelector('[data-here]').addEventListener('click', function () { try { sessionStorage.setItem('hgg-import-ici', raw); } catch (e) {} d.remove(); });
+      document.body.appendChild(d);
+    };
+    if (document.body) offer(); else document.addEventListener('DOMContentLoaded', offer);
   })();
   // ---------- « Reprendre où j'en étais » : la dernière page ouverte (et, dans une fiche, le dernier article lu) ----------
   (function () {
@@ -778,7 +840,7 @@ window.addEventListener('pagereveal', function (e) {
   if (!known) root.classList.add('hgg-gate');
   var css = document.createElement('style');
   css.textContent =
-    'html.hgg-gate body>*:not(.hgg-gatebox){visibility:hidden!important}html.hgg-gate body{overflow:hidden}' +
+    'html.hgg-gate body>*:not(.hgg-gatebox):not(.hgg-envoi){visibility:hidden!important}html.hgg-gate body{overflow:hidden}' +
     '.hgg-gatebox{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:20px;background:var(--bg,#F7F5F0)}' +
     '.hgg-gatebox .gc{width:min(420px,100%);padding:30px 26px 24px;border-radius:22px;background:var(--card,#fff);border:1px solid var(--line,#E4E0D8);box-shadow:0 30px 70px -30px rgba(0,0,0,.35);text-align:center}' +
     '.hgg-gatebox img{width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 14px}' +
@@ -809,7 +871,7 @@ window.addEventListener('pagereveal', function (e) {
     });
   }
   window.HGG_GATE = {
-    open: function () { try { localStorage.setItem('hgg-auth', '1'); } catch (e) {} root.classList.remove('hgg-gate'); if (box) { box.remove(); box = null; } },
+    open: function () { try { localStorage.setItem('hgg-auth', '1'); } catch (e) {} var ev = document.querySelector('.hgg-envoi'); if (ev) ev.remove(); root.classList.remove('hgg-gate'); if (box) { box.remove(); box = null; } },
     close: function (msg) {
       // hors ligne, un compte déjà connecté sur cet appareil garde l'accès (l'appli marche sans internet)
       if (msg !== 'banni' && navigator.onLine === false && known) return;

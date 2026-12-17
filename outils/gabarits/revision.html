@@ -167,6 +167,8 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
 .deck .bd{position:absolute;top:14px;right:14px;min-width:30px;padding:4px 9px;border-radius:999px;background:#fff;color:var(--c);font:800 13px Inter,system-ui,sans-serif;text-align:center}
 .deck.errd{width:100%;min-height:0;margin-bottom:8px}
 .deck.errd p{margin:0;font-size:14px;opacity:.9}
+.mpaste{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 14px}.mpaste .mps{font-size:13.5px;color:var(--sub);flex:1 1 220px}.mpaste textarea{flex:1 1 100%;min-height:54px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:13px ui-monospace,monospace}
+.flash.done .mpaste{justify-content:center;margin:16px 0 0}
 .decks{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 .mix{margin-top:6px}
 .mixh{margin:-4px 0 10px;color:var(--sub);font-size:14.5px}
@@ -295,6 +297,7 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
     let h = `<button class="deck hero" type="button" data-f="" style="--c:#7A1F2B"><svg class="big" viewBox="0 0 24 24"><path d="${ICO}"/></svg>` +
       `<small class="kk">Toutes les fiches · ${all.length} cartes</small><h2>${todo ? `${todo} carte${todo > 1 ? 's' : ''} à faire aujourd'hui` : 'Rien à faire aujourd\'hui'}</h2>${pills(q0)}${bar(all)}<span class="go">${todo ? 'Commencer' : 'Réviser quand même'} →</span></button>`;
     if (errAll) h += `<button class="deck errd" type="button" data-err style="--c:#B3372C"><svg class="big" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17v.1"/></svg><small class="kk">Mes erreurs</small><h3>${errs.length ? `${errs.length} à revoir aujourd'hui` : 'À jour'}</h3><p>${errAll} au total, venues du défi, des quiz, des flashcards et de Placer.</p></button>`;
+    h += mpaste();
     // plusieurs chapitres dans l'ordre de priorité : l'ordre où on les touche = l'ordre de passage
     const MIX = load('hgg-flash-mix', []).filter((f) => fiche[f]), qm = MIX.length ? queue(MIX.join('|')) : null, nm = qm ? qm.fresh.length + qm.learn.length + qm.review.length : 0;
     h += `<section class="mix"><h2 class="sec">Plusieurs chapitres, dans ton ordre</h2><p class="mixh">Touche les chapitres dans l'ordre où tu veux les faire : toutes les cartes du 1er passent d'abord, puis celles du 2e, et ainsi de suite.</p>` +
@@ -347,6 +350,21 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
     pane.innerHTML = `<div class="study"><div class="sbar"><button class="btn" type="button" data-cont>← Reprendre la séance</button></div><div id="rp-host"></div></div>`;
     window.scrollTo(0, 0); pendV = v || null; reprise();
   }
+  // ---------- « Coller depuis My Prépa » : les questions copiées dans My Prépa (ou sur la page d'envoi) entrent dans « Mes erreurs » ----------
+  const mpaste = () => window.HGG_IMPORT ? '<div class="mpaste"><button type="button" class="btn" data-mpaste>📋 Coller depuis My Prépa</button><span class="mps" aria-live="polite">Les questions de tes copies, copiées dans My Prépa, arrivent ici.</span></div>' : '';
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-mpaste]'); if (!b || !window.HGG_IMPORT) return;
+    const box = b.closest('.mpaste'), st = box.querySelector('.mps');
+    const nothing = () => { st.textContent = 'Rien à coller : dans My Prépa, touche « Envoyer dans mon site HGG », puis « Copier les questions ».'; };
+    const manual = () => {
+      if (box.querySelector('textarea')) return;
+      st.textContent = 'Ton appareil n\'a pas laissé lire le presse-papiers : appuie longuement dans le cadre ci-dessous, puis « Coller ».';
+      const t = document.createElement('textarea'); t.rows = 2; t.setAttribute('aria-label', 'Colle ici les questions de My Prépa');
+      t.addEventListener('input', () => HGG_IMPORT.paste(t.value).then((n) => { if (n) { t.remove(); st.textContent = '✓ ' + n + ' question' + (n > 1 ? 's' : '') + ' ajoutée' + (n > 1 ? 's' : '') + '.'; } else nothing(); }));
+      box.appendChild(t); t.focus();
+    };
+    HGG_IMPORT.paste().then((n) => { if (n) st.textContent = '✓ ' + n + ' question' + (n > 1 ? 's' : '') + ' ajoutée' + (n > 1 ? 's' : '') + '.'; else nothing(); }, manual);
+  });
   // ---------- « Mes erreurs » : on revoit ce qu'on a raté, « Je savais » le retire du carnet ----------
   function studyErr(force) {
     const list = HGG_ERR.due(), A = HGG_ERR.all();
@@ -358,7 +376,7 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
     const head = `<div class="sbar"><button class="btn" type="button" data-back>← Paquets</button>${undoBtn()}<div class="cnt"><span class="l">${list.length}</span></div></div>`;
     if (!card) {
       const all = Object.keys(HGG_ERR.all()).length;
-      pane.innerHTML = '<div class="study">' + head + `<div class="flash done"><h2>Carnet d'erreurs à jour</h2><p>${all ? `${all} erreur(s) reviendront demain : c'est le bon moment pour les revoir.` : 'Plus aucune erreur à revoir. Bravo !'}</p></div></div>`;
+      pane.innerHTML = '<div class="study">' + head + `<div class="flash done"><h2>Carnet d'erreurs à jour</h2><p>${all ? `${all} erreur(s) reviendront demain : c'est le bon moment pour les revoir.` : 'Plus aucune erreur à revoir. Bravo !'}</p>${mpaste()}</div></div>`;
       keepCur();
       return;
     }

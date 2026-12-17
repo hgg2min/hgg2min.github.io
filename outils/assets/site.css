@@ -300,3 +300,15 @@ html.hgg-focus .hgg-chip{display:none}
 .hgg-import a{flex:none;color:#fff;background:#B3372C;border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:700}
 .hgg-import button{all:unset;flex:none;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;color:var(--sub)}
 .hgg-import button:focus-visible,.hgg-import a:focus-visible{outline:2px solid #B3372C;outline-offset:2px}
+/* envoi My Prépa ouvert dans un navigateur non connecté : passer par l'appli (nav.js) */
+.hgg-envoi{position:fixed;inset:0;z-index:100001;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,var(--bg,#F7F5F0) 82%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overflow:auto}
+.hgg-envoi .ec{width:min(460px,100%);padding:24px 22px 18px;border-radius:20px;background:var(--card);color:var(--ink);border:1.5px solid color-mix(in srgb,#B3372C 30%,var(--line));box-shadow:0 30px 70px -30px rgba(0,0,0,.45);font:400 15px/1.5 Inter,system-ui,sans-serif}
+.hgg-envoi .ek{margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#B3372C}
+.hgg-envoi h2{margin:0 0 8px;font:700 22px/1.25 "Source Serif 4",Georgia,serif}
+.hgg-envoi p{margin:0 0 10px;color:var(--sub)}
+.hgg-envoi ol{margin:0 0 16px;padding-left:22px}.hgg-envoi li{margin:4px 0}
+.hgg-envoi .eb{width:100%;padding:13px;border:0;border-radius:12px;background:#B3372C;color:#fff;font:700 15.5px Inter,system-ui,sans-serif;cursor:pointer}
+.hgg-envoi .es{min-height:1.2em;margin:8px 0 6px;font-size:13.5px}
+.hgg-envoi .es input{display:block;width:100%;margin-top:6px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:12px ui-monospace,monospace}
+.hgg-envoi .el{all:unset;display:block;margin:4px auto 0;padding:6px;cursor:pointer;color:var(--sub);font-size:13.5px;text-decoration:underline;text-underline-offset:3px}
+.hgg-envoi .eb:focus-visible,.hgg-envoi .el:focus-visible{outline:2px solid #B3372C;outline-offset:2px}

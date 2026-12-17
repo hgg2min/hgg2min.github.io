@@ -1142,6 +1142,8 @@ if (HAS_PDF) {
 // Appli installable + hors ligne : manifeste et service worker (liste des pages à garder sous la main)
 fs.writeFileSync(path.join(OUT, 'manifest.webmanifest'), JSON.stringify({
   name: site.titre || "L'HGG en un peu plus de 2 min", short_name: "L'HGG", lang: 'fr', id: './index.html', start_url: './index.html', scope: './', display: 'standalone', display_override: ['standalone', 'minimal-ui'],
+  // Chrome (ordinateur) : un lien vers le site, par exemple l'envoi de My Prépa, s'ouvre dans l'appli installée, dans sa fenêtre déjà ouverte
+  launch_handler: { client_mode: ['navigate-existing', 'auto'] },
   background_color: '#F7F5F0', theme_color: '#1C1C1A', description: 'Fiches, flashcards et exercices pour réviser l\'HGG en prépa.',
   icons: [{ src: 'assets/icone-192.png?v=' + ICON_V, sizes: '192x192', type: 'image/png' }, { src: 'assets/icone-512.png?v=' + ICON_V, sizes: '512x512', type: 'image/png' }, { src: 'assets/icone-512.png?v=' + ICON_V, sizes: '512x512', type: 'image/png', purpose: 'maskable' }, { src: 'assets/icone.svg', sizes: 'any', type: 'image/svg+xml' }],
 }, null, 2));
