@@ -135,7 +135,8 @@ KINDS = {'Range/mtn': 'm', 'Desert': 'd', 'Peninsula': 'p', 'Plateau': 'h', 'Dep
 for f in load('ne_10m_geography_regions_polys'):
     p = f['properties']
     name, kind = p.get('NAME_FR'), KINDS.get(p.get('FEATURECLA'))
-    if name and kind and f['geometry'] and (p.get('SCALERANK') or 0) <= 6:
+    anglais = name and name.endswith((' Mountain', ' Mountains', ' Range', ' Ranges', ' Desert', ' Plain', ' Hills', ' Basin', ' Peninsula', ' Highland', ' Valley'))  # pas de nom français dans la source
+    if name and kind and not anglais and f['geometry'] and (p.get('SCALERANK') or 0) <= 6:
         data['reliefs'].append([name, *label_point(f['geometry']), int(p.get('SCALERANK') or 0), kind])
 
 with open(OUT, 'w', encoding='utf-8') as fh:
