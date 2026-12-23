@@ -131,7 +131,7 @@ Le cours d'économie (1 h par semaine) correspond au **thème 3 du module 1**, �
 ## Réviser : flashcards
 
 - **Cible ◎** à côté du titre de chaque carte et encadré : un appui l'ajoute à **ton** essentiel (ou retire un élément de la sélection). Tes ajouts apparaissent dans « Mes ajouts » sur la page L'essentiel et dans les flashcards.
-- **Écran d'entrée** : à la première visite (une fois par session), on fait glisser le curseur (ou on maintient la barre espace) pour que l'avion tire sur la cible et ouvre le site.
+- **Écran d'entrée** : à la première visite (une fois par session), on appuie sur le gros buzzer **LANCER** (voir « Écran d'entrée » plus bas).
 - **Flashcards** (bouton sur l'accueil, ou ◎ dans la barre) : répétition espacée d'Anki (espace = retourner ; ← Q à revoir, ↓ S difficile, → D correct, ↑ Z facile ; 20 nouvelles cartes par jour).
 - **Plusieurs chapitres, dans ton ordre** (Flashcards, au-dessus de « Par chapitre ») : touche les chapitres dans l'ordre où tu veux les faire (pastilles « 1er », « 2e »…), par ex. 6 puis 5, puis « Commencer ». Toutes les cartes du 1er chapitre (en cours, à revoir, nouvelles) passent d'abord, puis celles du 2e, etc. Les 20 nouvelles cartes du jour sont prises dans le même ordre. Pour changer l'ordre, retire un chapitre et touche-le à nouveau ; « Effacer » vide la sélection. Elle est gardée pour la fois suivante. (La séance et les questions de cours ne gèrent pas d'ordre : les chapitres choisis y sont mélangés.)
 - **Revenir à la carte d'avant** (mauvaise touche, swipe raté) : le petit lien discret **« ↶ Carte précédente »** en haut à droite (juste « ↶ » sur téléphone), ou **Ctrl+Z** (⌘+Z sur Mac). La réponse est annulée (planning de la carte, carnet d'erreurs, compteur du jour, « Faire le point ») et la carte revient, déjà retournée : tu peux répondre à nouveau. On peut annuler plusieurs fois de suite (jusqu'à 30 cartes) ; revenir à la liste des paquets vide l'historique.
@@ -400,34 +400,35 @@ Dans le menu ⚙ (ou Maj + F) : l'interface disparaît (barres, menus, boutons),
 ## Barre du haut et outils de révision
 En haut à gauche : ☰ menu, accueil, lexique, et la toque **Outils de révision**, qui ouvre la page où l'on choisit son exercice : page blanche (texte), flashcards, carte mentale, plus le défi du jour et L'essentiel.
 
-**Barre en verre** (sur la page Globe pour tout le monde ; sur les autres pages pour le compte administrateur, en essai) : la barre est transparente et floute ce qui passe derrière, la **flèche retour** est dedans, tout à gauche, et le titre du site n'y est plus. Restent ☰, accueil, lexique, outils de révision, le fil d'Ariane et la roue des réglages. Sur le globe, la carte continue derrière la barre.
+**Barre en verre** (sur toutes les pages) : la barre est transparente et floute ce qui passe derrière, la **flèche retour** est dedans, tout à gauche, et le titre du site n'y est plus. Restent ☰, accueil, lexique, outils de révision, le fil d'Ariane et la roue des réglages. Sur le globe, la carte continue derrière la barre.
 
 ## Calendrier de la prépa (accueil)
 Du début de la prépa (1re année) jusqu'au concours (2e année), une grille par année : une case par jour sur ordinateur, une case par semaine sur téléphone. Semaines faites en vert foncé, semaine en cours en vert clair, aujourd'hui en rouge, concours en jaune. Il avance tout seul. Les dates sont dans **`programme.json`** : `"debutPrepa": "2026-09-01"` et `"concours": "2028-04-12"` (année-mois-jour). Change la date du concours quand la date officielle est connue. Si la case du calendrier est étroite (petite fenêtre, zoom du navigateur, téléphone), il passe automatiquement à une case par semaine au lieu d'une case par jour.
 
 ## Accueil sur téléphone
-Sur téléphone, l'accueil va droit au but (l'explication est sur l'écran de l'avion) : le **dictionnaire de poche** (recherche dans le lexique), les outils de révision, le calendrier, l'avancement du programme, puis tous les chapitres.
+Sur téléphone, l'accueil est le même que sur ordinateur, en une ou deux colonnes : la recherche et le bouton, le programme (4 modules en 2 par 2), « Aujourd'hui », puis « Ta prépa ».
 
-## Aperçu des nouveautés (réservé au compte administrateur)
+## L'accueil (nouveau design, pour tout le monde)
 
-Le nouveau design de l'accueil est **en essai** : seul le **compte administrateur** le voit. Tous les autres gardent l'accueil habituel. La page Globe, elle, reste la même pour tout le monde.
-
-- Quand le compte administrateur est reconnu (il faut être connecté une fois avec internet sur l'appareil), l'accueil ouvre tout seul la page `apercu.html`. Si ton compte est bien administrateur, tu vois **⚑ Signalements** dans le menu ☰ → Compte.
-- L'aperçu est **clair et sobre** : blanc, bleu du ciel, une seule encre bleu nuit. En haut, un ciel avec des **nuages en 3D** fabriqués pour le site, le titre, la recherche et un seul bouton. Puis « Le programme », « Aujourd'hui » et « Ta prépa ».
-- **Pas de barre en haut** : trois petits points discrets en haut à gauche ouvrent le menu. Le menu de côté a un nouveau dessin (panneau détaché du bord, grands titres, une seule couleur), sur toutes les pages du compte administrateur.
-- **Un seul bouton** : tant que le défi du jour n'est pas fait, il s'appelle **S'entraîner** ; il lance le défi tout de suite puis ouvre la page des outils de révision. Une fois le défi fait, il devient **Outils de révision**. Les raccourcis de « Aujourd'hui » suivent la même règle (défi d'abord, puis l'exercice choisi). Lire une fiche reste libre, et le menu donne toujours accès à tout.
-- À l'entrée, on **traverse les nuages** (2,5 secondes ; un clic, Échap ou Entrée pour passer ; rien ne bouge si l'ordinateur demande moins d'animations).
-- « Le programme » s'ouvre en trois temps : les **4 modules en carrés** sur toute la largeur, sans défilement (2 par 2 sur téléphone ; chacun porte l'événement qui le résume, et les chiffres de l'année s'écartent au survol : 1989 chute du mur de Berlin, 2021 porte-conteneurs bloqué à Suez, 1993 poignée de main Rabin-Arafat, 1972 rencontre Nixon-Mao), les thèmes sur une frise du temps, puis les chapitres en voyage autour d'un globe. Le **cours d'économie** n'est pas un thème : il est présenté à part, **en parallèle de tous les thèmes**.
-- « Aujourd'hui » : **Reprendre** (seulement la dernière page ouverte), **3 exercices recommandés** et ton **classement**, alignés sur les mêmes colonnes que les modules. « Ta prépa » : le calendrier et l'avancement, deux blocs de même taille.
-- Les cartes des modules montrent une **photo en noir et blanc** de l'événement (images libres de Wikimedia Commons, recadrées ; les auteurs sont cités sous les cartes).
-- Réglages des événements et des repères : `parcours.json` (`evenement`, `annee`, `photo` facultative pour un module). Code : `outils/assets/parcours.js` et `parcours.css`, gabarit `outils/gabarits/apercu.html`. Nuages : `outils/parcours/nuages.cpp` puis `nuages.py` (images `nuage-1` à `nuage-5`), à relancer seulement pour changer leur forme.
-- Le site étant sur un dépôt public, quelqu'un qui s'y connaît peut quand même trouver ces nouveautés : ce n'est pas un coffre-fort.
-- Pour les montrer à tout le monde plus tard : remplacer l'accueil (`accueil.html`) par l'aperçu.
+- **Clair et sobre** : blanc, bleu du ciel, une seule encre bleu nuit. En haut, un ciel avec des **nuages en 3D** fabriqués pour le site, le titre, la recherche et un seul bouton. **Pas de petits textes d'explication.**
+- En descendant, la phrase « Histoire, géographie et géopolitique du monde contemporain » **s'éclaire mot après mot**. Puis viennent « Le programme », « Aujourd'hui » et « Ta prépa ».
+- **Pas de barre en haut** : trois petits points discrets en haut à gauche ouvrent le menu (panneau détaché du bord).
+- **Un seul bouton** : tant que le défi du jour n'est pas fait, il s'appelle **S'entraîner** ; il lance le défi tout de suite puis ouvre la page des outils de révision. Une fois le défi fait, il devient **Outils de révision**. Les raccourcis de « Aujourd'hui » suivent la même règle. Lire une fiche reste libre, et le menu donne toujours accès à tout.
+- « Le programme » s'ouvre en trois temps : les **4 modules en carrés** sur toute la largeur (2 par 2 sur téléphone ; chacun porte une photo en noir et blanc de l'événement qui le résume : 1989 mur de Berlin, 2021 canal de Suez, 1993 Rabin-Arafat, 1972 Nixon-Mao), les thèmes sur une frise du temps, puis les chapitres en voyage autour d'un globe. Le **cours d'économie** est présenté à part, **en parallèle de tous les thèmes**.
+- « Aujourd'hui » : **Reprendre** (la dernière page ouverte), **3 exercices recommandés** et ton **classement**. « Ta prépa » : le calendrier et l'avancement.
+- **Pied de page** : le logo en noir et blanc, l'auteur, l'encyclopédie et « Crédits photos » (à déplier ; les auteurs doivent être cités).
+- Réglages : `parcours.json` (`evenement`, `annee`, `photo`). Code : `outils/gabarits/accueil.html`, `outils/assets/parcours.js` et `parcours.css`. Nuages : `outils/parcours/nuages.cpp` puis `nuages.py`.
+- L'ancienne adresse `apercu.html` renvoie à l'accueil.
 
 ## Écran d'entrée
-- **Sur ordinateur** : mini-jeu obligatoire. Pilote l'avion avec **Z Q S D** (ou W A S D, ou les flèches) : il se retourne quand il recule et crache des flammes quand il avance. **Espace** tire, **Maj** donne un boost (1 seconde, rechargement de 4 secondes, jauge BOOST en haut à gauche). Touche **3 fois** la cible, qui accélère à chaque touche. Pas d'accès au site sans réussir.
-- **Sur téléphone et tablette** : glisse le curseur jusqu'au bout.
-L'écran n'apparaît qu'une fois par visite (jusqu'à la fermeture de l'onglet).
+À la première visite (une fois par session) : un site de lancement au crépuscule et un **gros buzzer LANCER** (clic, doigt, Espace ou Entrée).
+
+1. Les **gyrophares** s'allument, les deux battants du **silo** se soulèvent et coulissent.
+2. Mise à feu, fumée, la **fusée** sort du sol et la caméra la suit jusque dans les nuages.
+3. On traverse les nuages et l'accueil apparaît.
+
+Environ 10 secondes ; **un clic pendant le vol passe directement à l'accueil**. Si l'ordinateur demande moins d'animations, ou ne sait pas dessiner en 3D, le bouton ouvre le site tout de suite.
+Technique : scène dessinée en direct dans `outils/assets/entree.js` avec la bibliothèque three.js (`outils/assets/vendor/`, licence MIT), chargée seulement pour l'entrée et disponible hors ligne.
 
 ## Placer : frise et carte
 Page **Placer** (dans Outils de révision), séries de 10 notées sur 20, filtrables par chapitre :
@@ -887,7 +888,7 @@ On peut importer plusieurs fichiers .ics (Pronote, colloscope, Apple…) ; chacu
 - La flèche retour se range devant le titre de la page ; sur les fiches, elle reste sous la barre sans sautiller. Avec la barre en verre, elle est dans la barre.
 
 ## Accueil : cours, grade, raccourcis, logo
-- **Flèche « Le programme ↓ »** en bas du haut de page : invite à descendre vers les fiches (disparaît dès qu'on fait défiler). Le panneau « Mes cours » a été retiré (jugé inutile).
+- **Flèche ⌄** en bas du haut de page : invite à descendre (elle disparaît dès qu'on fait défiler). Le panneau « Mes cours » a été retiré (jugé inutile).
 - **Espace révision** (bouton « Choisir un exercice ») placé AU-DESSUS des 3 raccourcis.
 - **Carte de grade** : médaille, points, rang au classement → ouvre la progression.
 - **⚡ Tes exercices** : seulement les 3 exercices les plus utilisés (compteur `hgg-usage`) ; « Mes erreurs » remplace le 3e s'il y a des erreurs à revoir. Tout le reste est dans l'espace révision (exprès, pour ne pas surcharger).

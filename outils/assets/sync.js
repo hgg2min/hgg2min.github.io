@@ -360,21 +360,10 @@ function showLive() {
       `<p class="anon">+ ${who.anonOn} visiteur${who.anonOn > 1 ? 's' : ''} sans compte en ligne · ${who.anonDay} aujourd'hui</p>`;
 }
 
-// Nouveautés en cours d'essai, visibles seulement par le compte administrateur. Le repère reste sur l'appareil
-// (clé sans « hgg- » : elle n'est pas synchronisée) pour fonctionner aussi hors ligne.
-function apercu(oui) {
-  try {
-    if ((localStorage.getItem('apercu') === '1') === oui) return;
-    if (oui) localStorage.setItem('apercu', '1'); else localStorage.removeItem('apercu');
-    window.dispatchEvent(new Event('apercu'));
-  } catch (e) {}
-}
-
 let unBan = null, kicked = false;
 onAuthStateChanged(auth, async (u) => {
   user = u;
   admin = false; live = null; clearInterval(liveTimer);
-  if (!u) apercu(false);
   window.dispatchEvent(new Event('hgg-cloud'));
   if (unsub) { unsub(); unsub = null; }
   if (unBan) { unBan(); unBan = null; }
@@ -395,9 +384,9 @@ onAuthStateChanged(auth, async (u) => {
   diag = 'vérification…'; render();
   getDoc(doc(db, 'admins', u.uid)).then((d) => {
     if (user !== u) return;
-    if (!d.exists()) { diag = 'aucun document admins/' + u.uid + ' trouvé'; apercu(false); render(); return; }
+    if (!d.exists()) { diag = 'aucun document admins/' + u.uid + ' trouvé'; render(); return; }
     diag = 'administrateur reconnu';
-    admin = true; apercu(true); render(); countLive(); loadSigs();
+    admin = true; render(); countLive(); loadSigs();
     liveTimer = setInterval(() => { if (document.visibilityState === 'visible') { countLive(); if (whoOpen) loadWho(); } }, 30000);
   }).catch((e) => { diag = 'lecture refusée (' + (e.code || e.message) + ') : les règles ne sont pas publiées ?'; render(); });
   try {

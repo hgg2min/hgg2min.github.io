@@ -56,14 +56,8 @@ window.addEventListener('pagereveal', function (e) {
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function txt(el) { return el.textContent.replace(/\s+/g, ' ').trim(); }
 
-  // nouveautés à l'essai (compte administrateur) : le menu prend son nouveau dessin
-  // « verre » : barre du haut transparente, flèche retour dedans, sans le titre. Sur le globe pour tous, ailleurs avec les nouveautés.
-  function neuf() {
-    var on = false; try { on = localStorage.getItem('apercu') === '1'; } catch (e) {}
-    document.documentElement.classList.toggle('hgg-neuf', on);
-    document.documentElement.classList.toggle('hgg-verre', on || HERE === 'globe.html');
-  }
-  neuf(); window.addEventListener('apercu', neuf);
+  // nouveau dessin du menu et barre du haut en verre (flèche retour dedans, sans le titre)
+  document.documentElement.classList.add('hgg-neuf', 'hgg-verre');
 
   var CSS =
     // raccourcis de la barre du haut
@@ -173,8 +167,8 @@ window.addEventListener('pagereveal', function (e) {
     'html.hgg-neuf[data-theme=dark]{--mi:#eef1f8;--ms:#97a0b6;--ml:rgba(255,255,255,.1);--mh:rgba(255,255,255,.07);--mf:rgba(15,21,36,.9)}' +
     '.hgg-neuf .hgg-veil{background:rgba(10,20,45,.28);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}' +
     'html.hgg-neuf .hgg-drawer{top:10px;bottom:10px;left:10px;width:min(360px,calc(100vw - 20px));border-radius:26px;overflow:hidden;background:var(--mf);color:var(--mi);' +
-      '-webkit-backdrop-filter:blur(28px) saturate(1.4);backdrop-filter:blur(28px) saturate(1.4);box-shadow:0 30px 80px rgba(10,20,45,.3),inset 0 0 0 1px var(--ml);transform:translateX(calc(-100% - 24px));transition:transform .45s cubic-bezier(.2,.8,.2,1)}' +
-    'html.hgg-neuf .hgg-drawer.on{transform:none}' +
+      '-webkit-backdrop-filter:blur(28px) saturate(1.4);backdrop-filter:blur(28px) saturate(1.4);box-shadow:inset 0 0 0 1px var(--ml);transform:translateX(calc(-100% - 24px));transition:transform .45s cubic-bezier(.2,.8,.2,1)}' +
+    'html.hgg-neuf .hgg-drawer.on{transform:none;box-shadow:0 30px 80px rgba(10,20,45,.3),inset 0 0 0 1px var(--ml)}' +
     'html.hgg-neuf .hgg-drawer .dh{min-height:64px;padding:0 14px 0 24px;background:none!important;color:var(--mi);border-bottom:1px solid var(--ml)}' +
     'html.hgg-neuf .hgg-drawer .set,html.hgg-neuf .hgg-drawer .x{color:var(--mi);border-radius:999px}' +
     'html.hgg-neuf .hgg-drawer .set:hover,html.hgg-neuf .hgg-drawer .set[aria-expanded=true],html.hgg-neuf .hgg-drawer .x:hover{background:var(--mh)}' +

@@ -134,7 +134,14 @@ body.ciel footer{border-top:1px solid var(--line);color:var(--sub)}
 .mod small{margin-top:16px;font:600 11.5px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--sub)}
 .mod b{flex:1;margin:6px 0;font:700 clamp(16px,1.5vw,22px)/1.25 "Source Serif 4",Georgia,serif;text-wrap:balance}
 .mod i{font-style:normal;font-size:13.5px;color:var(--sub)}
-.mod-credits{margin:10px var(--bord) 0;font-size:10.5px;line-height:1.5;color:var(--sub);opacity:.75}
+/* accueil : plus de petits textes ; la phrase de présentation arrive en descendant */
+.phrase{max-width:18em;margin:0 auto;padding:clamp(56px,12vh,130px) 24px 0;text-align:center;font:700 clamp(28px,4.2vw,56px)/1.18 "Source Serif 4",Georgia,serif;letter-spacing:-.02em;text-wrap:balance}
+.phrase span{transition:opacity .25s}
+body.ciel .hgg-credit,body.ciel .pc-sous{display:none}
+body.ciel footer .credits{display:inline}
+body.ciel footer .credits summary{display:inline;cursor:pointer;text-decoration:underline;list-style:none}
+body.ciel footer .credits summary::-webkit-details-marker{display:none}
+body.ciel footer .credits p{margin:10px 0 0;font-size:12.5px;line-height:1.6}
 @media(max-width:700px){
   .mods{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}
   .mod-img{border-radius:16px}
@@ -269,24 +276,6 @@ a.th:hover{transform:translateY(-4px);border-color:var(--ink)}
   body.ciel .haut .search input{flex:1 1 0;min-width:0;padding:10px 12px}
   body.ciel .haut .search .btn{flex:none;width:auto;padding:10px 16px}
 }
-
-/* ---------- écran d'entrée : le même ciel ---------- */
-body.ciel #splash{color:#fff;background:linear-gradient(180deg,#4f8fdc 0%,#86b6ee 45%,#cfe3f9 75%,#ffffff 100%)}
-body.ciel #splash::before{content:"";position:absolute;inset:0;pointer-events:none;background:url(assets/parcours/nuage-2.webp) left -20vw bottom 2vh/max(56vw,520px) no-repeat,url(assets/parcours/nuage-4.webp) right -14vw bottom -3vh/max(52vw,480px) no-repeat,url(assets/parcours/nuage-5.webp) center bottom -9vw/max(125vw,900px) no-repeat}
-body.ciel #splash>*{position:relative}
-body.ciel .sp-title{text-shadow:0 1px 24px rgba(16,44,92,.28)}
-body.ciel .sp-title em,body.ciel .sp-title span{color:#fff}
-body.ciel .sp-sub{color:#fff;text-shadow:0 1px 12px rgba(16,44,92,.45)}
-body.ciel .sp-sub b{color:#fff}
-body.ciel .sp-sub .chip{color:#0f1b33;background:rgba(255,255,255,.92);border-color:transparent;text-shadow:none}
-body.ciel .sp-sub .ic{stroke:#0f1b33}
-body.ciel #splash.game .sp-sky{border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.14)}
-body.ciel .sp-jet{filter:drop-shadow(0 14px 14px rgba(30,50,90,.3))}
-body.ciel .sp-bar{background:rgba(255,255,255,.88);border-color:transparent;color:#0f1b33}
-body.ciel .sp-score{color:#fff}
-body.ciel .sp-hint{color:#0f1b33;opacity:.9}
-body.ciel #splash.game .sp-hint{padding:8px 14px;width:max-content;max-width:100%;border-radius:999px;background:rgba(255,255,255,.88)}
-body.ciel .sp-hint kbd{color:#0f1b33;border-color:rgba(15,27,51,.3)}
 
 /* ---------- l'arrivée : on traverse les nuages ---------- */
 .arrivee{position:fixed;inset:0;z-index:30002;overflow:hidden;cursor:pointer;user-select:none;background:linear-gradient(180deg,#4f8fdc 0%,#8fbdef 50%,#e8f2fd 100%)}
