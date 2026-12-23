@@ -733,7 +733,8 @@ for (const n of fs.readdirSync(path.join(ASSETS, 'drapeaux'))) fs.copyFileSync(p
     if (absents.length) console.warn(`⚠ date(s) de placer.json absente(s) du globe : ${absents.map((q) => `${q.y} ${q.t}`).join(' ; ')}`);
   }
   fs.copyFileSync(path.join(ASSETS, 'globe', 'terre.jpg'), path.join(OUT, 'assets', 'terre.jpg'));
-  for (const f of fs.readdirSync(path.join(ASSETS, 'globe'))) if (f.endsWith('.png')) fs.copyFileSync(path.join(ASSETS, 'globe', f), path.join(OUT, 'assets', f));
+  // cartes posées sur le globe : la cuvette de Diên Biên Phu et les fonds du monde en relief
+  for (const f of ['dbp.png', 'relief-monde.webp', 'relief-monde-4k.webp']) fs.copyFileSync(path.join(ASSETS, 'globe', f), path.join(OUT, 'assets', f));
   // la géographie détaillée et les frontières, chargées par la page quand on en a besoin
   for (const f of fs.readdirSync(carte)) if (/^globe-(detail|front-\d+)\.json$/.test(f)) fs.copyFileSync(path.join(carte, f), path.join(OUT, f));
   fs.writeFileSync(path.join(OUT, 'globe.html'), tpl('globe.html', { TITRE: esc(site.titre), DATA: JSON.stringify(G).replace(/</g, '\\u003c'), SCRIPT: asset('globe/relief.js') + asset('globe/globe.js') }));

@@ -301,11 +301,24 @@ Page **Khôlles & annales** (Outils de révision) :
 
 ## Le globe (grands axes, grandes batailles et chronologie)
 
-Page **Globe** (menu ☰, ou Outils de révision → « Se repérer » → « Le globe »). Trois onglets en haut.
+Page **Globe** (menu ☰, ou Outils de révision → « Se repérer » → « Le globe »). La page tient sur un seul écran : à gauche (en bas sur téléphone) un **panneau**, à droite la **Terre**.
 
-### Zoomer : la géographie détaillée
+### Le panneau : trois onglets rangés de la même façon
 
-Dès que l'on zoome (partout sur la Terre, dans les trois onglets), le globe peint la zone à l'écran en **aplats nets** : relief et profondeurs de la mer, côtes, lacs, fleuves principaux, canaux (Suez, Panama, Kiel), frontières, et les noms des pays, villes, mers, déserts et montagnes. Plus on zoome, plus il y a de villes et de rivières. Une **échelle en kilomètres** est affichée en bas.
+**Axes**, **Batailles**, **Chronologie**. Chaque onglet montre d'abord une **liste**. On choisit dans la liste (ou sur le globe, où les axes et les batailles portent le même numéro) : la **fiche** s'ouvre à la place de la liste, avec « ← Tous les axes » (ou batailles, ou événements) pour revenir, et « Précédent » / « Suivant ». La liste de la chronologie est découpée en quatre périodes : avant 1914, 1914 à 1945, 1945 à 1991, depuis 1991.
+
+### Se déplacer sur le globe
+
+- **Deux doigts** sur le globe (pavé tactile) : il se déplace dans tous les sens. Deux doigts sur le panneau : le panneau défile, comme d'habitude.
+- **Zoomer** : pincer (ou Ctrl + molette), double-clic, boutons − et +. Le zoom se fait vers le point visé.
+- On peut aussi glisser avec la souris ou un doigt.
+- **Plein écran** retire le panneau ; « Fermer » ou Échap pour revenir.
+
+### La carte, selon la distance
+
+- **De loin** (on voit l'espace autour) : la photo de la Terre.
+- **De près** : plus de photo, une carte en **aplats nets** avec le **relief** et les profondeurs de la mer. Le monde entier en relief est prêt d'avance ; la zone regardée est ensuite repeinte en plus fin, d'abord en brouillon pendant le mouvement, puis nette. Côtes, lacs, fleuves, canaux, noms des pays, villes, mers, déserts et montagnes, et **échelle en kilomètres**.
+- **Dès qu'il y a des zones ou des flèches** (axes, batailles, époque, événement avec mouvements, zoom sur un détroit) : la photo de la Terre disparaît, **même de loin**. Il reste la carte avec son relief, pour que les figurés se lisent bien.
 
 ### Les époques d'un lieu
 
@@ -320,25 +333,25 @@ On peut aussi choisir une époque directement dans la Chronologie (boutons en ha
 
 Les frontières des époques sont **approximatives** (elles servent à voir les camps à l'échelle du monde).
 
-- **Grands axes** : six routes du commerce mondial (Asie-Europe par Suez, pétrole du Golfe par Ormuz, détour par le Cap, Pacifique et Panama, route du Nord, trains Chine-Europe). Le globe tourne vers la route choisie, avec une explication courte, des chiffres clés, l'actualité, les liens vers les fiches et, sur certaines routes, des boutons **« Zoomer sur… »**.
-- **Grandes batailles** : Tsushima, Stalingrad, Normandie, Corée, Diên Biên Phu, guerre des Six-Jours. Le globe vole jusqu'au lieu, la zone devient une carte du **relief** posée sur la sphère (le reste de la Terre s'éteint), avec **seulement les fleuves qui ont compté** dans la bataille (le Don et la Volga à Stalingrad, le Naktong et le Yalou en Corée…) et les mouvements des deux camps (flèches bleues et rouges). Toucher une phase l'affiche et arrête le défilement.
+- **Grands axes** : six routes du commerce mondial (Asie-Europe par Suez, pétrole du Golfe par Ormuz, détour par le Cap, Pacifique et Panama, route du Nord, trains Chine-Europe). Le globe tourne vers la route choisie, avec une explication courte, des boutons **« Zoomer sur… »** sur certaines routes, des chiffres clés, l'actualité et les liens vers les fiches.
+- **Grandes batailles** : Tsushima, Stalingrad, Normandie, Corée, Diên Biên Phu, guerre des Six-Jours. Le globe vole jusqu'au lieu, la zone devient une carte du **relief** (le reste de la Terre s'éteint), avec **seulement les fleuves qui ont compté** (le Don et la Volga à Stalingrad, le Naktong et le Yalou en Corée…) et les mouvements des deux camps (flèches bleues et rouges). Les phases défilent toutes seules ; en toucher une l'affiche et arrête le défilement.
   - **Diên Biên Phu** montre le **vrai relief de la cuvette** (paliers d'altitude et courbes de niveau), la rivière Nam Youm, la piste d'aviation, les points d'appui français, la zone tenue par les Français qui rétrécit, les tranchées et l'artillerie du Viet Minh sur les hauteurs. Les positions sont approximatives.
 - **Chronologie** : 300 événements, placés et datés (de 1679 à 2026) : ceux des fiches et les grands conflits de chaque époque.
-  - À gauche (en bas sur téléphone) : choix de l'époque et du chapitre, case « Avec flèches » (offensives et mouvements), recherche, liste.
-  - Toucher un événement (dans la liste, sur le globe ou sur la frise) : le globe y vole. S'il y a des mouvements, ils apparaissent en **flèches numérotées**, chacune expliquée et datée (rouge : offensive ; bleu : riposte ; jaune : flux ou aide). Boutons Précédent et Suivant, lien vers la fiche, et zoom ou bataille détaillée quand il y en a.
+  - En haut du panneau : choix de l'époque et du chapitre, case « Avec flèches » (offensives et mouvements), recherche, liste.
+  - Toucher un événement (dans la liste, sur le globe ou sur la frise) : le globe vole sur sa région, assez près pour la reconnaître (environ 2 500 km de haut), pas plus. S'il y a des mouvements, ils apparaissent en **flèches numérotées**, chacune expliquée et datée (rouge : offensive ; bleu : riposte ; jaune : flux ou aide). Boutons Précédent et Suivant, lien vers la fiche, et zoom ou bataille détaillée quand il y en a.
   - **Frise** en bas : chaque trait est un événement, glisse dessus pour voyager dans le temps. **Lecture** les fait défiler tout seuls. Les flèches gauche et droite du clavier passent au précédent ou au suivant.
 - **Zooms détaillés** : détroits de Malacca, Bab el-Mandeb, Ormuz, Gibraltar, Taïwan, détroits turcs, canaux de Suez et de Panama. Relief et profondeur de la mer, routes des navires, ports (d'autres noms apparaissent quand on zoome davantage), et des flèches datées qui racontent l'histoire du lieu.
 - **Noms de code** : quand un nom de code ou un surnom apparaît (points d'appui de Diên Biên Phu, plages de Normandie, opérations Castor, Uranus, Barbarossa…), un encadré **« Que veulent dire ces noms ? »** l'explique.
-- **Naviguer** : glisser pour tourner, pincer (ou Ctrl + molette, double-clic, boutons − et +) pour zoomer. **Explorer** met le globe en plein écran ; Échap ou « Fermer » pour revenir.
 - Liens directs : `globe.html#axes`, `globe.html#batailles`, `globe.html#chronologie`, `globe.html#dien-bien-phu`…
-- La page marche hors ligne (le globe, les côtes, les frontières et les cartes sont téléchargés avec le site). Le **relief détaillé** vient d'internet : il est gardé pour les zones déjà vues ; sans connexion ailleurs, on voit les côtes et les fleuves sur des aplats unis.
+- La page marche hors ligne (le globe, le monde en relief, les côtes, les frontières sont téléchargés avec le site). Le **relief très fin** vient d'internet : sans connexion, on garde le relief du monde, un peu moins détaillé de très près.
 - Les chiffres et l'actualité datent de **décembre 2026** : à mettre à jour si la situation change (surtout Ormuz et la mer Rouge).
 
 **Modifier le contenu** :
 - un événement de la chronologie = une ligne dans **`globe-evenements.txt`** (le format est expliqué en tête du fichier, avec `>année` pour la fin d'un conflit et `&fleuve` pour les fleuves qui ont compté) ;
 - les époques (dates, camps, couleurs, pays de chaque camp) sont dans **`globe-epoques.json`** ;
 - les axes, les batailles et la liste des noms de code (`codes`) sont dans **`globe.json`** ;
-- les zooms détaillés (ports, flèches datées, textes) sont dans **`globe-zooms.json`** ; leurs cartes de relief sont générées par `outils/carte/generer-relief.py` (ajouter la zone dans `ZONES`) ;
+- les zooms détaillés (boîte, ports, flèches datées, textes) sont dans **`globe-zooms.json`** ; il n'y a plus d'image à fabriquer, le relief est peint sur place (seule la cuvette de Diên Biên Phu a une image, `outils/assets/globe/dbp.png`) ;
+- le monde en relief vu de près (`relief-monde.webp`) est fabriqué par `outils/carte/generer-relief-monde.mjs`, à relancer seulement si les couleurs du relief changent ;
 - les côtes, fleuves, villes et noms viennent de `outils/carte/generer-detail.py` (données Natural Earth, domaine public), les frontières des époques de `outils/carte/generer-frontieres.py` (historical-basemaps, licence GPL-3.0, voir `outils/carte/LICENCE-frontieres.txt`) ; le relief vient des tuiles d'altitude AWS Open Data ; la photo de la Terre est celle de la NASA (Blue Marble).
 
 Règle : **toute nouvelle information du site (date, lieu, chiffre d'un passage) va aussi sur le globe**. La construction avertit quand une date de Placer n'y est pas.

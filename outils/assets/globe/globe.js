@@ -1,13 +1,13 @@
-// Page « Globe » : une Terre qui tourne vers chaque grand axe d'échange ou chaque bataille au fil du défilement.
+// Page « Globe » : un écran comme une carte. À gauche, un seul panneau (grands axes, grandes batailles, chronologie :
+// une liste, puis la fiche de ce qu'on choisit) ; à droite, la Terre, qu'on déplace avec deux doigts.
 // Aucune bibliothèque : la sphère est dessinée par un petit programme WebGL, les routes par un canvas posé dessus.
-// Quand on zoome, relief.js repeint la zone visible (relief, côtes, fleuves, frontières de l'époque choisie) et la
-// plaque sur la sphère ; les batailles et les événements ont leur carte, avec les seuls fleuves qui ont compté.
+// De loin, une photo de la Terre ; dès qu'on zoome, une carte en aplats : le relief (fond du monde tout prêt, puis
+// relief.js repeint la zone visible). Dès qu'il y a des zones ou des flèches, plus de photo, même de loin : le relief.
 // Données : globe.json, globe-epoques.json, globe-evenements.txt, globe-zooms.json.
 (() => {
   const D = JSON.parse(document.getElementById('gdata').textContent);
   const $ = (s, el = document) => el.querySelector(s);
   const wrap = $('.gwrap'), stage = $('.gstage'), glc = $('.gstage canvas.gl'), ov = $('.gstage canvas.ov'), legend = $('.glegend'), explorer = $('.gexplore');
-  const nav = $('.gnav'), stepsEl = $('.gsteps');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -18,15 +18,33 @@
 
   /* ---------- la sphère ---------- */
   const gl = glc.getContext('webgl', { premultipliedAlpha: true, antialias: false });
-  let U = null, texReady = false;
+  let U = null, texReady = false, baseReady = false;
+  const texture = (unit, src, fmt = gl.RGBA, tex = gl.createTexture()) => {
+    gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, fmt, fmt, gl.UNSIGNED_BYTE, src);
+    const pot = (n) => (n & (n - 1)) === 0, wrapS = pot(src.width) && pot(src.height) ? gl.REPEAT : gl.CLAMP_TO_EDGE;
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, wrapS], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    gl.activeTexture(gl.TEXTURE0);
+    return tex;
+  };
   if (gl) {
     const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
     const prog = gl.createProgram();
     gl.attachShader(prog, sh(gl.VERTEX_SHADER, 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }'));
     gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, `
       precision highp float;
-      uniform sampler2D tex; uniform sampler2D fig; uniform vec4 box; uniform float figA; uniform sampler2D det; uniform vec4 dbox; uniform float detA; uniform sampler2D era; uniform float eraA; uniform vec2 c; uniform float r; uniform float lat0; uniform float lon0; uniform float dim;
+      uniform sampler2D tex; uniform sampler2D base; uniform float baseA; uniform float near;
+      uniform sampler2D fig; uniform vec4 box; uniform float figA;
+      uniform sampler2D det; uniform vec4 dbox; uniform sampler2D prv; uniform vec4 pbox; uniform float mixA; uniform float detA;
+      uniform sampler2D era; uniform float eraA; uniform vec2 c; uniform float r; uniform float lat0; uniform float lon0; uniform float dim;
       const float PI = 3.14159265358979;
+      vec3 zone(sampler2D s, vec4 b, vec3 under, float lat, float lon){ // la zone repeinte en détail
+        if (b.z <= b.x) return under;
+        vec2 v = vec2(mod(lon - b.x, 2.0 * PI) / (b.z - b.x), (b.w - lat) / (b.w - b.y));
+        if (v.x <= 0.0 || v.x >= 1.0 || v.y <= 0.0 || v.y >= 1.0) return under;
+        float soft = smoothstep(0.0, 0.03, min(min(v.x, 1.0 - v.x), min(v.y, 1.0 - v.y)));
+        return mix(under, texture2D(s, v).rgb, soft);
+      }
       void main(){
         vec2 p = (gl_FragCoord.xy - c) / r; float d = length(p);
         float edge = clamp((1.0 - d) * r + 0.5, 0.0, 1.0);
@@ -39,14 +57,15 @@
           vec2 eq = vec2(fract(lon / (2.0 * PI) + 0.5), 0.5 - lat / PI);
           vec3 t = texture2D(tex, eq).rgb;
           float light = 0.62 + 0.55 * max(dot(vec3(q, z), normalize(vec3(-0.45, 0.5, 0.75))), 0.0);
-          if (eraA > 0.0) t = mix(t, texture2D(era, eq).rgb, eraA);
-          t = t * mix(light, 0.82 + 0.25 * light, eraA) + vec3(0.22, 0.45, 0.95) * pow(1.0 - z, 2.6) * 0.75;
-          if (detA > 0.0) { // la zone repeinte en détail
-            vec2 dv = vec2(mod(lon - dbox.x, 2.0 * PI) / (dbox.z - dbox.x), (dbox.w - lat) / (dbox.w - dbox.y));
-            if (dv.x > 0.0 && dv.x < 1.0 && dv.y > 0.0 && dv.y < 1.0) {
-              float soft = smoothstep(0.0, 0.03, min(min(dv.x, 1.0 - dv.x), min(dv.y, 1.0 - dv.y)));
-              t = mix(t, texture2D(det, dv).rgb, detA * soft);
-            }
+          vec3 relief = texture2D(base, vec2(lon / (2.0 * PI) + 0.5, eq.y)).rgb;
+          if (baseA > 0.0) t = mix(t, relief * mix(1.3, 1.0, near), baseA); // la carte en relief remplace la photo
+          // les camps d'une époque gardent le relief : leur couleur suit les hauteurs
+          if (eraA > 0.0) t = mix(t, texture2D(era, eq).rgb * (baseA > 0.0 ? 0.78 + 0.8 * dot(relief, vec3(0.3, 0.55, 0.15)) : 1.0), eraA);
+          t = t * mix(light, 0.82 + 0.25 * light, max(eraA, near)) + vec3(0.22, 0.45, 0.95) * pow(1.0 - z, 2.6) * 0.75;
+          if (detA > 0.0) {
+            vec3 n = mixA < 1.0 ? zone(prv, pbox, t, lat, lon) : t;
+            n = mix(n, zone(det, dbox, n, lat, lon), mixA);
+            t = mix(t, n, detA);
           }
           if (figA > 0.0) {
             vec2 uv = vec2(mod(lon - box.x, 2.0 * PI) / (box.z - box.x), (box.w - lat) / (box.w - box.y));
@@ -66,18 +85,18 @@
     const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const a = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    U = Object.fromEntries(['c', 'r', 'lat0', 'lon0', 'dim', 'tex', 'fig', 'box', 'figA', 'det', 'dbox', 'detA', 'era', 'eraA'].map((n) => [n, gl.getUniformLocation(prog, n)]));
-    gl.uniform1i(U.tex, 0); gl.uniform1i(U.fig, 1); gl.uniform1i(U.det, 2); gl.uniform1i(U.era, 3);
-    const im = new Image();
-    im.onload = () => {
-      const tex = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
-      for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.REPEAT], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
-      texReady = true; kick();
-    };
-    im.src = 'assets/terre.jpg';
+    U = Object.fromEntries(['c', 'r', 'lat0', 'lon0', 'dim', 'tex', 'base', 'baseA', 'near', 'fig', 'box', 'figA', 'det', 'dbox', 'prv', 'pbox', 'mixA', 'detA', 'era', 'eraA'].map((n) => [n, gl.getUniformLocation(prog, n)]));
+    gl.uniform1i(U.tex, 0); gl.uniform1i(U.fig, 1); gl.uniform1i(U.det, 2); gl.uniform1i(U.era, 3); gl.uniform1i(U.base, 4); gl.uniform1i(U.prv, 5);
+    const image = (src, then) => { const im = new Image(); im.onload = () => { then(im); kick(); }; im.src = src; };
+    image('assets/terre.jpg', (im) => { texture(0, im, gl.RGB); texReady = true; });
+    // le monde en relief, tout prêt : en petit sur téléphone ou si la carte graphique ne prend pas plus grand
+    const grand = innerWidth >= 900 && gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 8192;
+    image(`assets/relief-monde${grand ? '' : '-4k'}.webp`, (im) => {
+      const tex = texture(4, im, gl.RGB); // vu de loin, des réductions toutes prêtes évitent le scintillement
+      gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, tex); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.activeTexture(gl.TEXTURE0);
+      baseReady = true;
+    });
   }
-
   /* ---------- la vue : centre (lat, lon), zoom, et le vol d'une étape à l'autre ---------- */
   const view = { lat: 20, lon: 40, z: 1 };
   let flight = null;
@@ -93,30 +112,24 @@
   }
 
   /* ---------- projection orthographique (la même que celle de la sphère) ---------- */
-  // « seen » : hauteur de la scène réellement à l'écran (plus petite tant que le titre de la page est visible)
-  let W = 0, H = 0, R = 0, CX = 0, CY = 0, DPR = 1, seen = 0;
-  const measure = () => { const v = clamp(innerHeight - stage.getBoundingClientRect().top, H * 0.5, H); if (Math.abs(v - seen) > 8) seen = v; };
-  // où se place le globe (centre, rayon, place libre pour zoomer) selon l'onglet et l'écran
+  let W = 0, H = 0, R = 0, CX = 0, CY = 0, DPR = 1;
+  // où se place le globe (centre, rayon, place libre pour zoomer) selon l'écran, le panneau et la frise
   function geom() {
-    if (tab === 'chrono') {
-      const fh = $('.gfrise').offsetHeight || 52;
-      if (phone()) { const free = Math.max(160, H - $('.gpanel').offsetHeight - fh - 8); return { cx: W / 2, cy: free / 2 + 4, base: Math.min(W * 0.45, free * 0.47), sw: W * 0.44, sh: free * 0.44 }; }
-      const left = $('.gpanel').offsetLeft + $('.gpanel').offsetWidth + 16, aw = W - left, ah = H - fh - 24;
-      const under = scene?.zoomId ? 56 : C.era ? 92 : 0; // la légende d'un zoom ou d'une époque occupe le haut
-      return { cx: left + aw / 2, cy: (ah + under) / 2 + 8, base: Math.min(aw * 0.42, ah * 0.45, (ah - under) * 0.485), sw: aw * 0.42, sh: (ah - under) * 0.44 };
-    }
-    return { cx: explore || phone() ? W * 0.5 : W * 0.66, cy: explore ? H * 0.5 : phone() ? H * 0.31 : seen * 0.53,
-      base: phone() ? Math.min(W * 0.44, H * 0.23) : Math.min(W * 0.27, (seen || H) * 0.4), sw: phone() ? W * 0.47 : W * 0.25, sh: phone() ? H * 0.19 : (seen || H) * 0.37 };
+    const pn = $('.gpanel'), fr = $('.gfrise'), fh = fr.hidden ? 0 : fr.offsetHeight || 52;
+    if (explore) { const ah = H - (fh ? fh + 24 : 0); return { cx: W / 2, cy: ah / 2, base: Math.min(W * 0.44, ah * 0.45), sw: W * 0.42, sh: ah * 0.42 }; }
+    if (phone()) { const free = Math.max(160, H - pn.offsetHeight - fh - 8); return { cx: W / 2, cy: free / 2 + 4, base: Math.min(W * 0.45, free * 0.47), sw: W * 0.44, sh: free * 0.44 }; }
+    const left = pn.offsetLeft + pn.offsetWidth + 8, aw = W - left, ah = H - (fh ? fh + 24 : 0);
+    const under = scene?.zoomId ? 56 : C.era ? 92 : 0; // la légende d'un zoom ou d'une époque occupe le haut
+    return { cx: left + aw / 2, cy: (ah + under) / 2 + 4, base: Math.min(aw * 0.42, ah * 0.45, (ah - under) * 0.485), sw: aw * 0.42, sh: (ah - under) * 0.44 };
   }
-  const baseR = () => geom().base;
   const header = $('header.top');
-  let topH = 52;
   function layout() {
-    topH = header?.offsetHeight || 0; wrap.style.setProperty('--top', topH + 'px');
+    const top = Math.max(header?.offsetHeight || 0, Math.round(wrap.getBoundingClientRect().top + scrollY));
+    wrap.style.setProperty('--top', (explore ? 0 : top) + 'px');
     W = stage.clientWidth; H = stage.clientHeight; DPR = Math.min(devicePixelRatio || 1, 2);
     for (const c of [glc, ov]) { c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); }
     if (gl) gl.viewport(0, 0, glc.width, glc.height);
-    seen = 0; measure(); kick();
+    kick();
   }
   function project(lat, lon, lat0, lon0) {
     const a = lat * RAD, b = (lon - lon0) * RAD, o = lat0 * RAD;
@@ -141,8 +154,8 @@
     return out;
   }
 
-  /* ---------- les étapes ---------- */
-  let tab = 'axes', steps = [], active = -1, shownAt = 0, lock = null;
+  /* ---------- le panneau : une liste par onglet, puis la fiche de ce qu'on choisit ---------- */
+  let tab = 'axes', active = -1, hoverStep = -1, shownAt = 0, sceneAt = 0;
   const link = ([label, url]) => `<a class="gfiche" href="${esc(url)}">Voir la fiche : ${esc(label)}</a>`;
   const figures = (list) => `<dl>${list.map(([v, l]) => `<div><dt>${esc(v)}</dt><dd>${esc(l)}</dd></div>`).join('')}</dl>`;
   // la première « phase » de Tsushima est le voyage de la flotte russe, montré sur le globe
@@ -150,62 +163,70 @@
   function openZoom(box, id) {
     box.innerHTML = `<p>${esc(D.zooms[id].texte)}</p>${arrowList(D.zooms[id].fleches)}${codesFor([D.zooms[id].texte, D.zooms[id].fleches])}`;
     box.removeAttribute('hidden'); showZoom(id);
-    if (tab === 'chrono') { card.classList.add('zooming'); card.scrollTo({ top: box.previousElementSibling.offsetTop - 50, behavior: reduce ? 'instant' : 'smooth' }); }
+    card.classList.add('zooming'); card.scrollTo({ top: box.previousElementSibling.offsetTop - 50, behavior: reduce ? 'instant' : 'smooth' });
+  }
+  const INTRO = {
+    axes: 'Les six grandes routes du commerce mondial. Choisis-en une, dans la liste ou sur le globe.',
+    batailles: 'Six batailles, de 1905 à 1967, phase par phase.',
+    chrono: '',
+  };
+  const annee = (b) => (String(b.date).match(/\d{4}/) || [''])[0];
+  function renderList() {
+    const intro = $('.gintro');
+    intro.textContent = INTRO[tab]; intro.hidden = !INTRO[tab];
+    $('.gfilters').hidden = tab !== 'chrono';
+    listEl.className = `glist ${tab}`;
+    if (tab === 'chrono') return filterList();
+    listEl.innerHTML = D[tab].map((s, i) => `<li><button type="button" data-open="${i}"><b>${tab === 'axes' ? i + 1 : esc(annee(s))}</b><span><strong>${esc(s.titre)}</strong><small>${esc(s.sous)}</small></span></button></li>`).join('');
   }
   function setMode(chrono) {
     wrap.classList.toggle('chrono', chrono);
-    for (const el of [$('.gpanel'), $('.gfrise')]) el.hidden = !chrono;
+    $('.gfrise').hidden = !chrono;
   }
-  function build(which, at, keep) {
-    tab = which; active = -1; lock = null; C.era = ''; placesKey = null; $('.gepoques').hidden = true;
+  function build(which, keep) {
+    tab = which; active = -1; hoverStep = -1; C.era = ''; C.sel = -1; C.hover = -1; placesKey = null; $('.gepoques').hidden = true;
     for (const t of document.querySelectorAll('.gtabs button')) t.setAttribute('aria-selected', String(t.dataset.tab === which));
-    clearInterval(auto); stopPlay(); scene = null; figTo = 0; legend.hidden = true;
+    clearInterval(auto); stopPlay(); scene = null; figTo = 0; legend.hidden = true; held = false;
     setMode(which === 'chrono');
-    if (which === 'chrono') {
-      steps = []; stepsEl.innerHTML = ''; nav.innerHTML = '';
-      for (const b of $('.gper').children) b.setAttribute('aria-pressed', String(b.dataset.era === ''));
-      layout(); filterList(); select(-1);
-      if (keep) { Object.assign(view, keep); flight = null; kick(); } else flyTo(30, 20, 1);
-      return;
-    }
-    const list = D[which];
-    stepsEl.innerHTML = list.map((s, i) => which === 'axes'
-      ? `<article class="gstep" data-i="${i}" id="g-${s.id}"><div class="gtxt"><h2>${esc(s.titre)}</h2><p class="gsous">${esc(s.sous)}</p><p>${esc(s.texte)}</p>${figures(s.chiffres)}${s.actu ? `<p class="gactu">${esc(s.actu)}</p>` : ''}${s.zooms ? `<p class="gzooms">${s.zooms.map((z) => `<button type="button" data-zoom="${esc(z)}">${esc(D.zooms[z].bouton)}</button>`).join('')}</p><div class="gzoomtxt" hidden></div>` : ''}<p class="glinks">${s.fiches.map(link).join('')}</p></div></article>`
-      : `<article class="gstep" data-i="${i}" id="g-${s.id}"><div class="gtxt"><h2>${esc(s.titre)}</h2><p class="gsous">${esc(s.sous)}, ${esc(s.date)}</p><p>${esc(s.texte)}</p><ol class="gphases">${s.list.map((p, k) => `<li><button type="button" data-ph="${k}"><b>${esc(p.t)}</b><span>${esc(p.d)}</span></button></li>`).join('')}</ol>${codesFor([s.texte, s.lieux, s.phases])}${figures(s.chiffres)}<p class="gactu">${esc(s.bilan)}</p><p class="glinks">${link(s.fiche)}</p></div></article>`).join('');
-    nav.innerHTML = list.map((s, i) => `<button type="button" data-go="${i}">${esc(s.titre)}</button>`).join('');
-    steps = [...stepsEl.children];
-    layout();
-    if (at != null) jump(at, true); else { setActive(0); kick(); }
+    panel.classList.remove('open'); card.hidden = true; card.classList.remove('zooming');
+    for (const b of $('.gper').children) b.setAttribute('aria-pressed', String(b.dataset.era === ''));
+    layout(); renderList(); listBox.scrollTop = 0;
+    if (keep) { Object.assign(view, keep); flight = null; kick(); } else overview();
   }
+  const overview = () => flyTo(tab === 'chrono' ? 30 : 25, tab === 'chrono' ? 20 : 45, 1);
   let phase = 0, auto = 0;
-  function setActive(i) {
-    if (i === active) return;
-    held = false;
-    active = i; shownAt = performance.now();
-    steps.forEach((el, k) => el.classList.toggle('on', k === i));
-    [...nav.children].forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
-    const cur = nav.children[i];
-    if (cur && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2, behavior: 'smooth' });
-    const s = D[tab][i];
-    clearInterval(auto);
-    steps[i].querySelector('.gzoomtxt')?.setAttribute('hidden', '');
+  // ouvrir la fiche d'un axe ou d'une bataille ; -1 : revenir à la liste
+  function open(i) {
+    active = i; held = false; hoverStep = -1; shownAt = performance.now(); clearInterval(auto);
+    scene = null; figTo = 0; legend.hidden = true;
+    panel.classList.toggle('open', i >= 0); card.hidden = i < 0; card.classList.remove('zooming');
+    const list = D[tab], s = list[i];
+    history.replaceState(null, '', '#' + (s ? s.id : tab));
+    if (!s) { overview(); kick(); return; }
+    const top = `<div class="gtop"><button type="button" class="gback">${tab === 'axes' ? 'Tous les axes' : 'Toutes les batailles'}</button><span>${i + 1} sur ${list.length}</span></div>`;
+    const nav = '<div class="gnp"><button type="button" data-step="-1">Précédent</button><button type="button" data-step="1">Suivant</button></div>';
+    card.innerHTML = top + (tab === 'axes'
+      ? `<h2>${esc(s.titre)}</h2><p class="gsous">${esc(s.sous)}</p><p>${esc(s.texte)}</p>${s.zooms ? `<p class="gzooms">${s.zooms.map((z) => `<button type="button" data-zoom="${esc(z)}">${esc(D.zooms[z].bouton)}</button>`).join('')}</p><div class="gzoomtxt" hidden></div>` : ''}${figures(s.chiffres)}${s.actu ? `<p class="gactu">${esc(s.actu)}</p>` : ''}<p class="glinks">${s.fiches.map(link).join('')}</p>`
+      : `<h2>${esc(s.titre)}</h2><p class="gsous">${esc(s.sous)}, ${esc(s.date)}</p><p>${esc(s.texte)}</p><ol class="gphases">${s.list.map((p, k) => `<li><button type="button" data-ph="${k}"><b>${esc(p.t)}</b><span>${esc(p.d)}</span></button></li>`).join('')}</ol>${figures(s.chiffres)}<p class="gactu">${esc(s.bilan)}</p>${codesFor([s.texte, s.lieux, s.phases])}<p class="glinks">${link(s.fiche)}</p>`) + nav;
+    card.scrollTop = 0;
     if (tab === 'axes') { showMap(null); flyTo(s.vue[0], s.vue[1], s.vue[2]); }
     else {
       setPhase(0);
-      if (!reduce) auto = setInterval(() => { if (document.hidden || held) return; setPhase((phase + 1) % D.batailles[active].list.length); }, 4600);
+      if (!reduce) auto = setInterval(() => { if (document.hidden || held) return; setPhase((phase + 1) % s.list.length); }, 4600);
     }
+    kick();
   }
   function setPhase(k) {
     held = false;
     const b = D.batailles[active], p = b.list[k]; phase = k;
-    steps[active].querySelectorAll('[data-ph]').forEach((el, j) => el.setAttribute('aria-pressed', String(j === k)));
+    card.querySelectorAll('[data-ph]').forEach((el, j) => el.setAttribute('aria-pressed', String(j === k)));
     if (p.globe) { showMap(null); flyTo(b.vue[0], b.vue[1], b.vue[2]); shownAt = performance.now(); }
     else showMap(b, b.phases.indexOf(p));
     kick();
   }
 
   /* ---------- la zone en aplat : une image par champ de bataille ou par zoom, plaquée sur la sphère ---------- */
-  let scene = null, sceneAt = 0, figTo = 0, figA = 0, figTex = null, boxRad = [0, 0, 1, 1];
+  let scene = null, figTo = 0, figA = 0, figTex = null, boxRad = [0, 0, 1, 1];
   // la carte d'un champ de bataille, peinte une fois : sa boîte au centre, autant de marge autour
   const battleMaps = new Map();
   function battleMap(b) {
@@ -251,7 +272,7 @@
     scene = { id: b.id, b, P: b.phases[k], core: b.bbox, max: z * 2.6, ready }; sceneAt = performance.now();
     if (!same) {
       figTo = 0;
-      if (b.img) loadFigure(b.img, b.bbox, () => scene?.id === b.id);
+      if (b.img) loadFigure(b.img, b.bbox, () => scene?.id === b.id); // Diên Biên Phu : la cuvette, c'est le sujet
       else { const m = battleMap(b); m.p.then((cv) => { if (cv && scene?.id === b.id) putTexture(cv, m.bbox); }); }
       flyTo((s + n) / 2, (w + e) / 2, z);
     }
@@ -260,10 +281,10 @@
     kick();
   }
   function showZoom(id) {
-    const z = D.zooms[id], [w, s, e, n] = z.bbox;
-    scene = { zoomId: id, z, max: zoomFor(z.bbox) * (z.vue[2] || 1) * 2.6 }; sceneAt = performance.now(); legend.hidden = false; legend.className = 'glegend zoom';
+    const z = D.zooms[id];
+    scene = { zoomId: id, z, max: 1e9 }; sceneAt = performance.now(); figTo = 0; legend.hidden = false; legend.className = 'glegend zoom';
     legend.innerHTML = `<b>${esc(z.titre)}</b>${z.legende.map(([c, l]) => `<i style="--c:${esc(c)}">${esc(l)}</i>`).join('')}<span class="zb">Riposte</span><span class="r">Offensive</span><span class="o">Flux ou aide</span>`;
-    loadFigure(z.img, z.bbox, () => scene?.zoomId === id); flyTo(z.vue[0], z.vue[1], zoomFor(z.bbox) * (z.vue[2] || 1)); kick();
+    flyTo(z.vue[0], z.vue[1], zoomFor(z.bbox) * (z.vue[2] || 1)); kick();
   }
 
   // courbe douce (Catmull-Rom) échantillonnée, en latitude et longitude
@@ -389,11 +410,19 @@
   }
 
   /* ---------- dessin ---------- */
-  let raf = 0, visible = true, held = false, explore = false;
+  let raf = 0, held = false, explore = false;
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  // des zones ou des flèches à l'écran : plus de photo (floue de près), même vu de loin, seulement le relief
+  const figured = () => !!(C.era || scene
+    || (tab !== 'chrono' && (tab === 'axes' || active >= 0))
+    || (tab === 'chrono' && C.sel >= 0 && D.events[C.sel].fl));
+  const smoothZ = (z) => { const k = clamp((z - 1.15) / 0.4); return k * k * (3 - 2 * k); };
+  let lastNow = 0, baseA = 0;
   function frame(now) {
     raf = 0;
-    if (!W || !visible || document.hidden) return;
+    if (!W || document.hidden) return;
+    const dt = Math.min(64, lastNow ? now - lastNow : 16); lastNow = now;
+    const ease = (ms) => 1 - Math.exp(-dt / ms);
     if (flight) {
       const f = flight, k = clamp((now - f.t0) / f.dur), e = inOut(k);
       view.lat = f.from.lat + f.dlat * e; view.lon = f.from.lon + f.dlon * e;
@@ -401,30 +430,34 @@
       if (k >= 1) flight = null;
     }
     if (scene?.ready) figTo = view.z > scene.max ? 0 : 1; // zoomé bien au-delà de la carte : la vue détaillée prend le relais
-    figA += (figTo - figA) * 0.07;
-    const drift = reduce || flight || scene || held || (tab === 'chrono' && C.sel >= 0) ? 0 : Math.sin(now / 9000) * 2.5 / view.z;
+    figA += (figTo - figA) * ease(220);
+    const drift = reduce || flight || scene || held || active >= 0 || C.sel >= 0 || view.z > 1.2 ? 0 : Math.sin(now / 9000) * 2.5 / view.z;
     const lat = view.lat, lon = view.lon + drift;
-    measure();
     const g = geom(); R = g.base * view.z; CX = g.cx; CY = g.cy;
     follow(now);
-    ERA.a += ((C.era && ERA.id === C.era ? 1 : 0) - ERA.a) * 0.09;
-    DET.a += ((DET.on && DET.deg && DET.key === C.era ? 1 : 0) - DET.a) * 0.14;
+    // la photo laisse place à la carte dès que la Terre commence à remplir l'écran, ou qu'il y a des figurés
+    const near = smoothZ(view.z);
+    baseA += ((baseReady ? (figured() ? 1 : near) : 0) - baseA) * ease(90);
+    ERA.a += ((C.era && ERA.id === C.era ? 1 : 0) - ERA.a) * ease(170);
+    DET.a = DET.cur && DET.cur.key === C.era && DET.on ? DET.a + (1 - DET.a) * ease(90) : 0;
+    DET.mix = Math.min(1, DET.mix + dt / 200);
     if (gl && texReady) {
       gl.uniform2f(U.c, CX * DPR, (H - CY) * DPR); gl.uniform1f(U.r, R * DPR);
       gl.uniform1f(U.lat0, lat * RAD); gl.uniform1f(U.lon0, lon * RAD); gl.uniform1f(U.dim, 1); gl.uniform1f(U.figA, figA); gl.uniform4fv(U.box, boxRad);
-      gl.uniform1f(U.eraA, ERA.a); gl.uniform1f(U.detA, DET.a); gl.uniform4fv(U.dbox, DET.box);
+      gl.uniform1f(U.baseA, baseA); gl.uniform1f(U.near, near); gl.uniform1f(U.eraA, ERA.a);
+      gl.uniform1f(U.detA, DET.a); gl.uniform4fv(U.dbox, DET.box); gl.uniform4fv(U.pbox, DET.pbox); gl.uniform1f(U.mixA, DET.mix);
       gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
     drawRoutes(now, lat, lon);
-    if (!reduce || flight) kick();
+    if (!reduce || flight || DET.mix < 1 || Math.abs(figTo - figA) > 0.01) kick();
   }
   const cache = new Map();
   const dense = (r) => cache.get(r) || (cache.set(r, densify(r)), cache.get(r));
   function drawRoutes(now, lat, lon) {
     const c = ov.getContext('2d'); c.setTransform(DPR, 0, 0, DPR, 0, 0); c.clearRect(0, 0, W, H);
     hidden = () => false;
-    if (tab === 'chrono') {
-      const pn = $('.gpanel'), fh = $('.gfrise').offsetHeight + 24;
+    if (!explore) { // pas de nom sous le panneau ni sous la frise
+      const pn = $('.gpanel'), fr = $('.gfrise'), fh = fr.hidden ? 0 : fr.offsetHeight + 24;
       const left = phone() ? 0 : pn.offsetLeft + pn.offsetWidth + 4, low = phone() ? H - pn.offsetHeight - fh + 18 : H - fh;
       hidden = (x, y) => x < left || y > low;
     }
@@ -433,28 +466,17 @@
       const l = a.left - o.left - 8, t = a.top - o.top - 4, b = a.bottom - o.top + 4;
       hidden = (x, y) => before(x, y) || (x > l && y > t && y < b);
     }
-    if (!scene || figTo === 0) drawNames(c, lat, lon);
+    badges = [];
+    if (!scene) drawNames(c, lat, lon);
     drawScale(c);
     if (tab === 'chrono') { (scene?.zoomId ? drawZoom : drawChrono)(c, now, lat, lon); return; }
-    if (active < 0) return;
     if (scene) { (scene.zoomId ? drawZoom : drawBattle)(c, now, lat, lon); return; }
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    if (active < 0) return drawOverview(c, now, lat, lon);
     const s = D[tab][active], routes = tab === 'axes' ? s.routes : s.trajets || [];
     const points = tab === 'axes' ? s.points : [[s.titre, s.lieu[0], s.lieu[1]]];
     const grow = reduce ? 1 : clamp((now - shownAt - 350) / 2200);
-    c.lineCap = 'round'; c.lineJoin = 'round';
-    for (const r of routes) {
-      const pts = dense(r), n = Math.ceil(pts.length * grow);
-      c.beginPath(); let pen = false;
-      for (let i = 0; i < n; i++) {
-        const [x, y, z] = project(pts[i][0], pts[i][1], lat, lon);
-        if (z <= 0.02) { pen = false; continue; }
-        if (pen) c.lineTo(x, y); else c.moveTo(x, y);
-        pen = true;
-      }
-      c.setLineDash([]); c.strokeStyle = 'rgba(255,186,73,.28)'; c.lineWidth = 7; c.stroke();
-      c.strokeStyle = '#ffc45e'; c.lineWidth = 2.2; c.stroke();
-      if (!reduce) { c.setLineDash([1, 17]); c.lineDashOffset = -now / 38; c.strokeStyle = '#fff6dd'; c.lineWidth = 4.2; c.stroke(); c.setLineDash([]); }
-    }
+    for (const r of routes) drawRoute(c, now, r, lat, lon, grow, 1);
     c.font = `600 ${phone() ? 11.5 : 13}px Inter, system-ui, sans-serif`; c.textBaseline = 'middle';
     const taken = [];
     for (const [name, a, b] of points) {
@@ -470,19 +492,63 @@
     }
   }
 
-  /* ---------- la zone visible repeinte en détail dès qu'on s'arrête ---------- */
-  const DET = { tex: null, box: [0, 0, 1, 1], deg: null, key: '', a: 0, on: false, moved: 0, job: 0, wait: null };
-  const ERA = { tex: null, id: '', a: 0, job: 0 };
-  function upload(holder, unit, src) {
-    if (!gl) return;
-    holder.tex = holder.tex || gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, holder.tex);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
-    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
-    gl.activeTexture(gl.TEXTURE0);
+  function drawRoute(c, now, r, lat, lon, grow, strength) {
+    const pts = dense(r), n = Math.ceil(pts.length * grow);
+    c.beginPath(); let pen = false;
+    for (let i = 0; i < n; i++) {
+      const [x, y, z] = project(pts[i][0], pts[i][1], lat, lon);
+      if (z <= 0.02) { pen = false; continue; }
+      if (pen) c.lineTo(x, y); else c.moveTo(x, y);
+      pen = true;
+    }
+    c.setLineDash([]); c.strokeStyle = `rgba(255,186,73,${0.28 * strength})`; c.lineWidth = 7; c.stroke();
+    c.strokeStyle = `rgba(255,196,94,${0.35 + 0.65 * strength})`; c.lineWidth = 2.2; c.stroke();
+    if (!reduce && strength > 0.7) { c.setLineDash([1, 17]); c.lineDashOffset = -now / 38; c.strokeStyle = '#fff6dd'; c.lineWidth = 4.2; c.stroke(); c.setLineDash([]); }
   }
+  // la vue d'ensemble : tous les axes (ou toutes les batailles), numérotés comme dans la liste, et qu'on peut toucher
+  let badges = [];
+  function drawOverview(c, now, lat, lon) {
+    const list = D[tab], grow = reduce ? 1 : clamp((now - shownAt - 200) / 1800);
+    if (tab === 'axes') list.forEach((s, i) => { if (i !== hoverStep) for (const r of s.routes) drawRoute(c, now, r, lat, lon, grow, hoverStep < 0 ? 0.8 : 0.25); });
+    if (tab === 'axes' && hoverStep >= 0) for (const r of list[hoverStep].routes) drawRoute(c, now, r, lat, lon, 1, 1);
+    const taken = [];
+    list.forEach((s, i) => {
+      let at = null;
+      if (tab === 'batailles') at = project(s.lieu[0], s.lieu[1], lat, lon);
+      else for (const f of [0.5, 0.3, 0.7, 0.15, 0.85]) { // un endroit de la route qui n'a pas déjà un numéro
+        const pts = dense(s.routes[0]), p = pts[Math.floor((pts.length - 1) * f)], q = project(p[0], p[1], lat, lon);
+        if (q[2] > 0.15 && !badges.some((b) => Math.hypot(b.x - q[0], b.y - q[1]) < 34)) { at = q; break; }
+      }
+      if (!at || at[2] <= 0.1) return;
+      let [x, y] = at;
+      while (badges.some((b) => Math.hypot(b.x - x, b.y - y) < 27)) y += 28;
+      if (hidden(x, y)) return;
+      badges.push({ x, y, i });
+    });
+    c.save(); c.textBaseline = 'middle';
+    for (const { x, y, i } of badges) {
+      const on = i === hoverStep;
+      c.beginPath(); c.arc(x, y, on ? 14 : 12, 0, 6.2832); c.fillStyle = on ? '#fff6dd' : '#ffc45e'; c.fill(); c.lineWidth = 2; c.strokeStyle = '#0a0d16'; c.stroke();
+      c.fillStyle = '#0a0d16'; c.textAlign = 'center'; c.font = '700 12.5px Inter, system-ui, sans-serif'; c.fillText(String(i + 1), x, y + 0.5);
+      c.textAlign = 'left';
+      if (!phone() || on) { c.font = `600 ${on ? 14 : 12.5}px Inter, system-ui, sans-serif`; label(c, taken, list[i].titre, x + 8, y); }
+    }
+    c.restore();
+  }
+  const badgeAt = (cx, cy, far) => {
+    const box = stage.getBoundingClientRect(), x = cx - box.left, y = cy - box.top;
+    let best = -1, d = far;
+    for (const b of badges) { const h = Math.hypot(b.x - x, b.y - y); if (h < d) { d = h; best = b.i; } }
+    return best;
+  };
+
+  /* ---------- la zone visible repeinte en détail, sans attendre la fin du mouvement ---------- */
+  const DET = { tex: null, ptex: null, box: [0, 0, 0, 0], pbox: [0, 0, 0, 0], cur: null, a: 0, mix: 1, on: false, moved: 0, busy: 0, job: 0, done: 0 };
+  const ERA = { tex: null, id: '', a: 0, job: 0 };
+  function upload(holder, unit, src) { if (gl) holder.tex = texture(unit, src, gl.RGBA, holder.tex || gl.createTexture()); }
   // la partie de la Terre qui est à l'écran : [ouest, sud, est, nord]
-  function visibleBox() {
-    const g = geom(), r = g.base * view.z, so = Math.sin(view.lat * RAD), co = Math.cos(view.lat * RAD);
+  function visibleBox(at) {
+    const g = geom(), r = g.base * at.z, so = Math.sin(at.lat * RAD), co = Math.cos(at.lat * RAD);
     let w = 0, e = 0, s = 90, n = -90;
     for (let i = 0; i <= 20; i++) for (let j = 0; j <= 20; j++) {
       let x = ((i / 20) * W - g.cx) / r, y = (g.cy - (j / 20) * H) / r;
@@ -495,32 +561,42 @@
       const y = co * pole, z = so * pole, py = g.cy - y * r;
       if (z > 0 && py > 0 && py < H) { w = -180; e = 180; if (pole > 0) n = 90; else s = -90; }
     }
-    return [view.lon + w, s, view.lon + e, n];
+    return [at.lon + w, s, at.lon + e, n];
   }
   const covers = (b, v) => {
     const shift = Math.round((b[0] + b[2] - v[0] - v[2]) / 720) * 360;
     return v[1] >= b[1] && v[3] <= b[3] && (b[2] - b[0] >= 359 || (v[0] + shift >= b[0] && v[2] + shift <= b[2]));
   };
   let placesAt = 0;
+  // deux temps : un brouillon presque immédiat (même en plein mouvement ou vers la destination d'un vol),
+  // puis la version nette dès que la main s'arrête ; l'ancienne reste dessous et fond dans la nouvelle
   function follow(now) {
-    const still = !flight && !pointers.size && now - DET.moved > 180;
-    if (still && now - placesAt > 260) { placesAt = now; updatePlaces(); }
-    DET.on = view.z >= 1.7;
-    if (!DET.on || !still) return;
-    const vis = visibleBox(), r = geom().base * view.z, ppd = r * RAD * Math.min(DPR, 1.5), era = C.era;
-    const fits = (d) => d && d.key === era && covers(d.deg, [vis[0], Math.max(-88, vis[1]), vis[2], Math.min(88, vis[3])]) && ppd < d.ppd * 1.45 && ppd > d.ppd / 2.2;
-    if (fits(DET.cur) || fits(DET.wait)) return;
-    const mx = (vis[2] - vis[0]) * 0.18, my = (vis[3] - vis[1]) * 0.18;
+    const moving = !!flight || pointers.size > 0 || now - DET.moved < 130;
+    if (!moving && now - placesAt > 240) { placesAt = now; updatePlaces(); }
+    const at = flight ? { lat: flight.from.lat + flight.dlat, lon: flight.from.lon + flight.dlon, z: flight.z } : view;
+    DET.on = view.z >= 1.45;
+    if (at.z < 1.45 || (DET.busy && now - DET.busy < 2500)) return;
+    const vis = visibleBox(at), r = geom().base * at.z, ppd = r * RAD * Math.min(DPR, 1.5), key = C.era;
+    const need = [vis[0], Math.max(-88, vis[1]), vis[2], Math.min(88, vis[3])];
+    const sharp = DET.cur && DET.cur.key === key && covers(DET.cur.deg, need) ? DET.cur.ppd / ppd : 0;
+    if (sharp > 0.72 && sharp < 2.3) return;
+    const draft = sharp < 0.4 || sharp > 3.4;
+    if (!draft && moving) return;
+    const k = draft ? 0.42 : 1, max = draft ? 900 : 1792;
+    const mx = (vis[2] - vis[0]) * 0.22, my = (vis[3] - vis[1]) * 0.22;
     let [w, s, e, n] = [vis[0] - mx, Math.max(-88, vis[1] - my), vis[2] + mx, Math.min(88, vis[3] + my)];
-    if (e - w >= 360) { w = view.lon - 180; e = view.lon + 180; }
-    const Wt = Math.round(clamp((e - w) * ppd * Math.max(0.3, Math.cos(((s + n) / 2) * RAD)), 384, 2048)), Ht = Math.round(clamp((n - s) * ppd, 384, 2048));
-    const kmpp = 6371 / r, job = ++DET.job, meta = { key: era, deg: [w, s, e, n], ppd };
-    DET.wait = meta;
-    RELIEF.paint({ bbox: meta.deg, W: Wt, H: Ht, px: Ht / (n - s) / (r * RAD), fleuves: kmpp > 5 ? 3 : kmpp > 1.5 ? 4 : 6, limites: !era, ...paintEra() }).then((cv) => {
-      if (job !== DET.job) return;
-      DET.wait = null;
-      if (!cv) return;
-      upload(DET, 2, cv); DET.cur = meta; DET.deg = meta.deg; DET.key = meta.key; DET.box = meta.deg.map((v) => v * RAD); kick();
+    if (e - w >= 360) { w = at.lon - 180; e = at.lon + 180; }
+    const Wt = Math.round(clamp((e - w) * ppd * k * Math.max(0.3, Math.cos(((s + n) / 2) * RAD)), 320, max)), Ht = Math.round(clamp((n - s) * ppd * k, 320, max));
+    const kmpp = 6371 / r, era = C.era, job = ++DET.job, meta = { key, deg: [w, s, e, n], ppd: ppd * k };
+    DET.busy = now;
+    RELIEF.paint({ bbox: meta.deg, W: Wt, H: Ht, px: Ht / (n - s) / (r * RAD), fleuves: kmpp > 5 ? 3 : kmpp > 1.5 ? 4 : 6, ...(era ? paintEra() : {}) }).then((cv) => {
+      if (job === DET.job) DET.busy = 0;
+      if (!cv || job < DET.done || era !== C.era || !gl) return;
+      DET.done = job;
+      [DET.tex, DET.ptex] = [DET.ptex, DET.tex];
+      DET.pbox = DET.box; DET.mix = DET.cur && DET.cur.key === key ? 0 : 1;
+      if (DET.ptex) { gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, DET.ptex); gl.activeTexture(gl.TEXTURE0); }
+      upload(DET, 2, cv); DET.cur = meta; DET.box = meta.deg.map((v) => v * RAD); kick();
     });
   }
 
@@ -529,7 +605,7 @@
   function drawNames(c, lat, lon) {
     named = [];
     const geo = RELIEF.geo;
-    if (!geo || view.z < 1.7 || DET.a < 0.3) return;
+    if (!geo || view.z < 1.6 || (DET.a < 0.3 && baseA < 0.9)) return;
     const kmpp = 6371 / R, taken = named, era = C.era, ph = phone();
     c.save(); c.textBaseline = 'middle'; c.lineJoin = 'round';
     let shown = 0;
@@ -557,9 +633,9 @@
   function drawScale(c) {
     if (view.z < 1.7) return;
     const kmpp = 6371 / R, nice = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].filter((v) => v <= 120 * kmpp).pop() || 1, len = nice / kmpp;
-    const chrono = tab === 'chrono', fh = chrono ? $('.gfrise').offsetHeight + 8 : 0;
-    const x = chrono ? (phone() ? 12 : $('.gpanel').offsetLeft + $('.gpanel').offsetWidth + 16) : phone() ? 12 : W * 0.5;
-    const y = chrono ? (phone() ? H - $('.gpanel').offsetHeight - fh - 52 : H - fh - 30) : phone() ? H * 0.5 - 62 : H - 26;
+    const pn = $('.gpanel'), fr = $('.gfrise'), fh = fr.hidden ? 0 : fr.offsetHeight + 8;
+    const x = phone() || explore ? 12 : pn.offsetLeft + pn.offsetWidth + 16;
+    const y = H - fh - (phone() && !explore ? pn.offsetHeight + 16 : 30);
     c.save(); c.lineWidth = 2; c.strokeStyle = '#f3ead0'; c.beginPath(); c.moveTo(x, y - 6); c.lineTo(x, y); c.lineTo(x + len, y); c.lineTo(x + len, y - 6); c.stroke();
     c.font = '600 11.5px Inter, system-ui, sans-serif'; c.textBaseline = 'bottom'; c.lineWidth = 3; c.strokeStyle = 'rgba(6,10,18,.8)';
     c.strokeText(`${nice} km`, x + 5, y - 3); c.fillStyle = '#f3ead0'; c.fillText(`${nice} km`, x + 5, y - 3); c.restore();
@@ -590,12 +666,12 @@
     if (tab !== 'chrono') {
       const keep = { ...view };
       if (explore) setExplore(false);
-      history.replaceState(null, '', '#chronologie'); build('chrono', null, keep); toGlobe();
+      history.replaceState(null, '', '#chronologie'); build('chrono', keep);
     }
     stopPlay(); if (C.sel >= 0) select(-1);
     C.era = id; C.hover = -1; sceneAt = performance.now(); placesKey = null;
     for (const b of $('.gper').children) b.setAttribute('aria-pressed', String(b.dataset.era === id));
-    paintWorld(); filterList(); listEl.scrollTop = 0; eraLegend(); placesAt = 0; kick();
+    paintWorld(); filterList(); listBox.scrollTop = 0; eraLegend(); placesAt = 0; kick();
   }
   const placesBox = $('.gepoques');
   let placesKey = '';
@@ -603,7 +679,7 @@
   function updatePlaces() {
     const kmpp = 6371 / (geom().base * view.z), near = kmpp * geom().sw * 2.2 <= 2700; // on voit moins de 2 700 km de large
     legend.classList.toggle('near', near);
-    const show = tab !== 'batailles' && near && !(tab === 'chrono' && C.sel >= 0);
+    const show = tab !== 'batailles' && near && !(tab === 'chrono' && C.sel >= 0) && !(phone() && active >= 0);
     let list = [];
     if (show) {
       const here = { lat: view.lat, lon: view.lon }, radius = clamp((geom().sw * 1.2 * kmpp) / 111, 4, 9), best = new Map();
@@ -633,9 +709,16 @@
   let settle = 0;
   const grab = () => { flight = null; held = true; stopPlay(); DET.moved = performance.now(); clearTimeout(settle); settle = setTimeout(kick, 220); };
   function zoomBy(k) { grab(); view.z = clamp(view.z * k, 0.7, 2500); kick(); }
-  function panBy(dx, dy) { grab(); view.lon -= (dx / R) / RAD / Math.max(0.3, Math.cos(view.lat * RAD)); view.lat = clamp(view.lat + (dy / R) / RAD, -85, 85); kick(); }
+  function panBy(dx, dy) { grab(); const r = geom().base * view.z; view.lon -= (dx / r) / RAD / Math.max(0.3, Math.cos(view.lat * RAD)); view.lat = clamp(view.lat + (dy / r) / RAD, -85, 85); kick(); }
+  // zoomer vers le point visé : ce qui est sous le curseur reste sous le curseur
+  function zoomAt(k, cx, cy) {
+    const box = stage.getBoundingClientRect(), g = geom(), before = view.z;
+    zoomBy(k);
+    const real = view.z / before;
+    if (view.z > 1.4 && cx != null) panBy(-(cx - box.left - g.cx) * (real - 1), -(cy - box.top - g.cy) * (real - 1));
+  }
   const pointers = new Map();
-  const free = (e) => explore && tab !== 'chrono' ? !e.target.closest('.gnav, .gtools, .gepoques, .glegend') : !e.target.closest('.gtxt, .gnav, .gtools, .gpanel, .gfrise, .gepoques, .glegend, a, button');
+  const free = (e) => !e.target.closest('.gtools, .gpanel, .gfrise, .gepoques, .glegend, a, button');
   let down = null;
   wrap.addEventListener('pointerdown', (e) => {
     if (!free(e) || (e.pointerType === 'mouse' && e.button !== 0)) return;
@@ -644,20 +727,21 @@
     if (e.pointerType === 'mouse') { e.preventDefault(); wrap.classList.add('grabbing'); }
   });
   wrap.addEventListener('pointermove', (e) => {
-    if (tab !== 'chrono' || e.pointerType !== 'mouse' || pointers.size) return;
-    C.hover = free(e) ? hit(e.clientX, e.clientY, 12) : -1;
-    wrap.style.cursor = C.hover >= 0 ? 'pointer' : '';
+    if (e.pointerType !== 'mouse' || pointers.size) return;
+    const on = free(e);
+    if (tab === 'chrono') C.hover = on ? hit(e.clientX, e.clientY, 12) : -1;
+    else if (active < 0 && on) hoverStep = badgeAt(e.clientX, e.clientY, 20);
+    wrap.style.cursor = on && (tab === 'chrono' ? C.hover >= 0 : hoverStep >= 0 && active < 0) ? 'pointer' : '';
+    kick();
   });
-  wrap.addEventListener('dblclick', (e) => { if (free(e)) zoomBy(1.8); });
+  wrap.addEventListener('dblclick', (e) => { if (free(e)) zoomAt(1.8, e.clientX, e.clientY); });
   addEventListener('pointermove', (e) => {
     const p = pointers.get(e.pointerId); if (!p) return;
     const dx = e.clientX - p[0], dy = e.clientY - p[1];
     if (pointers.size === 1) {
-      // hors exploration, un doigt qui monte ou descend fait défiler la page
-      const all = explore || tab === 'chrono' || e.pointerType === 'mouse';
       if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 6) return; // un simple clic ne déplace rien
       down = null;
-      if (all || Math.abs(dx) > Math.abs(dy)) panBy(dx, all ? dy : 0);
+      panBy(dx, dy);
     } else {
       const other = [...pointers].find(([id]) => id !== e.pointerId)[1];
       const before = Math.hypot(p[0] - other[0], p[1] - other[1]), after = Math.hypot(e.clientX - other[0], e.clientY - other[1]);
@@ -668,36 +752,39 @@
   });
   const lift = (e) => { pointers.delete(e.pointerId); if (!pointers.size) wrap.classList.remove('grabbing'); };
   addEventListener('pointerup', (e) => {
-    if (tab === 'chrono' && down && pointers.has(e.pointerId) && !scene?.zoomId) {
-      const i = hit(e.clientX, e.clientY, e.pointerType === 'mouse' ? 14 : 24);
-      if (i >= 0) select(i);
+    if (down && pointers.has(e.pointerId) && !scene?.zoomId) {
+      const far = e.pointerType === 'mouse' ? 16 : 26;
+      if (tab === 'chrono') { const i = hit(e.clientX, e.clientY, far); if (i >= 0) select(i); }
+      else if (active < 0) { const i = badgeAt(e.clientX, e.clientY, far + 4); if (i >= 0) open(i); }
     }
     down = null; lift(e);
   });
   addEventListener('pointercancel', lift);
+  // deux doigts sur le globe : il suit dans tous les sens ; pincer (ou Ctrl + molette) zoome.
+  // Sur le panneau et les légendes, deux doigts font défiler leur contenu, comme d'habitude.
   wrap.addEventListener('wheel', (e) => {
-    if (e.target.closest('.gepoques, .glegend')) return;
-    if (e.ctrlKey || e.metaKey) { e.preventDefault(); zoomBy(Math.exp(-e.deltaY * 0.012)); }
-    else if (explore) { e.preventDefault(); panBy(-e.deltaX, -e.deltaY); }
-    else if (Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.5 && free(e)) { e.preventDefault(); panBy(-e.deltaX, 0); }
+    if (e.ctrlKey || e.metaKey) { e.preventDefault(); zoomAt(Math.exp(-e.deltaY * 0.012), e.clientX, e.clientY); return; }
+    if (e.target.closest('.gpanel, .gepoques, .glegend')) return;
+    e.preventDefault();
+    const k = e.deltaMode === 1 ? 16 : 1;
+    panBy(-e.deltaX * k, -e.deltaY * k);
   }, { passive: false });
   wrap.addEventListener('gesturestart', (e) => e.preventDefault()); // Safari : le pincement zoome le globe, pas la page
   let pinch = 1;
-  wrap.addEventListener('gesturechange', (e) => { e.preventDefault(); if (!pointers.size) zoomBy(e.scale / pinch); pinch = e.scale; });
+  wrap.addEventListener('gesturechange', (e) => { e.preventDefault(); if (!pointers.size) zoomAt(e.scale / pinch, e.clientX, e.clientY); pinch = e.scale; });
   wrap.addEventListener('gestureend', () => { pinch = 1; });
   function setExplore(on) {
     explore = on; wrap.classList.toggle('explore', on); document.documentElement.classList.toggle('glock', on);
-    explorer.textContent = on ? 'Fermer' : 'Explorer';
+    explorer.textContent = on ? 'Fermer' : 'Plein écran';
     layout();
-    if (tab === 'chrono') { if (C.sel >= 0) select(C.sel); if (!on) scrollTo({ top: Math.max(0, scrollY + wrap.getBoundingClientRect().top - topH), behavior: 'instant' }); return; }
-    if (!on && active >= 0) jump(active, true);
+    if (tab === 'chrono' && C.sel >= 0) select(C.sel);
   }
   explorer.addEventListener('click', () => setExplore(!explore));
   $('.gtools').addEventListener('click', (e) => { const b = e.target.closest('[data-zm]'); if (b) zoomBy(+b.dataset.zm); });
   addEventListener('keydown', (e) => {
-    if (tab === 'chrono' && !e.target.closest?.('input, select') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); stopPlay(); step(e.key === 'ArrowRight' ? 1 : -1); return; }
+    if (!e.target.closest?.('input, select') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft') && (tab === 'chrono' || active >= 0)) { e.preventDefault(); stopPlay(); step(e.key === 'ArrowRight' ? 1 : -1); return; }
     if (e.key !== 'Escape') return;
-    if (tab === 'chrono' && C.sel >= 0) { select(-1); flyTo(view.lat, view.lon, 1); } else if (explore) setExplore(false);
+    if (tab === 'chrono' && C.sel >= 0) { select(-1); flyTo(view.lat, view.lon, 1); } else if (tab !== 'chrono' && active >= 0) open(-1); else if (explore) setExplore(false);
   });
 
   /* ---------- les flèches datées (événements et zooms) : numérotées comme dans la liste ---------- */
@@ -738,7 +825,7 @@
   const arrowList = (fl) => (fl?.length ? `<ol class="garrows">${fl.map(([t, d, k]) => `<li class="${k}"><div><b>${esc(d)}</b><span>${esc(t)}</span></div></li>`).join('')}</ol>` : '');
 
   /* ---------- la chronologie : tous les événements, filtres, fiche et frise ---------- */
-  const panel = $('.gpanel'), card = $('.gcard'), listEl = $('.glist'), frise = $('.gfrise'), bar = $('.gbar'), ticks = $('.gticks'), cursor = $('.gcur'), play = $('.gplay');
+  const panel = $('.gpanel'), card = $('.gcard'), listEl = $('.glist'), listBox = $('.gliste'), frise = $('.gfrise'), bar = $('.gbar'), ticks = $('.gticks'), cursor = $('.gcur'), play = $('.gplay');
   const C = { era: '', chap: '', arrows: false, q: '', sel: -1, hover: -1, list: [], play: 0, x: new Map() };
   const plain = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
@@ -749,7 +836,12 @@
     const q = plain(C.q);
     const ep = epoque();
     C.list = D.events.map((e, i) => i).filter((i) => { const e = D.events[i]; return (!ep || (e.y <= ep.fin && (e.fin || e.y) >= ep.debut)) && (!C.chap || e.c === C.chap) && (!C.arrows || e.fl) && (!q || plain(`${e.t} ${e.x} ${e.d}`).includes(q)); });
-    listEl.innerHTML = C.list.map((i) => { const e = D.events[i]; return `<li><button type="button" data-ev="${i}"${e.fl ? ' class="fl"' : ''}><b>${e.y}</b><span>${esc(e.t)}</span></button></li>`; }).join('') || '<li class="gvide">Aucun événement avec ces filtres.</li>';
+    let part = '';
+    listEl.innerHTML = C.list.map((i) => {
+      const e = D.events[i], p = e.y < 1914 ? 'Avant 1914' : e.y < 1945 ? '1914 à 1945' : e.y < 1991 ? '1945 à 1991' : 'Depuis 1991';
+      const head = p === part ? '' : `<li class="gpart">${(part = p)}</li>`;
+      return `${head}<li><button type="button" data-ev="${i}"${e.fl ? ' class="fl"' : ''}><b>${e.y}</b><span>${esc(e.t)}</span></button></li>`;
+    }).join('') || '<li class="gvide">Aucun événement avec ces filtres.</li>';
     const ys = C.list.map((i) => when(D.events[i])), lo = Math.min(...ys), hi = Math.max(...ys);
     const at = !C.era && !C.chap && !C.q ? scaleAll : (y) => (hi > lo ? (y - lo) / (hi - lo) : 0.5);
     C.x = new Map(C.list.map((i) => [i, 0.01 + 0.98 * at(when(D.events[i]))]));
@@ -773,10 +865,11 @@
     for (const [la, lo] of pts) { X += Math.cos(la * RAD) * Math.cos(lo * RAD); Y += Math.cos(la * RAD) * Math.sin(lo * RAD); Z += Math.sin(la * RAD); }
     const lat = Math.atan2(Z, Math.hypot(X, Y)) / RAD, lon = Math.atan2(Y, X) / RAD;
     const theta = Math.max(...pts.map(([la, lo]) => angle({ lat, lon }, { lat: la, lon: lo })));
-    if (!e.fl) return { lat: e.p[0], lon: e.p[1], theta: 0, z: phone() ? 2 : 2.3 };
-    const g = geom(), room = Math.min(g.sw, g.sh) * 0.86;
-    const z = theta > 72 ? 1 : clamp(room / (g.base * Math.sin(Math.max(0.3, theta) * RAD)), 0.95, theta < 1 ? 40 : 14);
-    return { lat, lon, theta, z };
+    // assez près pour reconnaître la région (environ 2 500 km de haut), jamais plus
+    const g = geom(), room = Math.min(g.sw, g.sh) * 0.9;
+    const half = e.fl ? Math.max(8, theta * 1.1) : 9;
+    const z = e.fl && theta > 72 ? 1 : clamp(room / (g.base * Math.sin(half * RAD)), 0.95, 9);
+    return e.fl ? { lat, lon, theta, z } : { lat: e.p[0], lon: e.p[1], theta: 0, z };
   }
   function select(i, keepPlay) {
     if (!keepPlay) stopPlay();
@@ -792,33 +885,12 @@
       <div class="gnp"><button type="button" data-step="-1">Précédent</button><button type="button" data-step="1">Suivant</button></div>`;
     card.scrollTop = 0;
     const row = listEl.querySelector(`[data-ev="${i}"]`);
-    if (row) listEl.scrollTop = row.offsetTop - listEl.clientHeight / 2;
-    const f = fit(e), bat = e.b && D.batailles.find((q) => q.id === e.b);
-    if (bat?.img) { // la carte de relief de la bataille sert aussi à l'événement
-      const [w, s, ea, n] = bat.bbox, z = zoomFor(bat.bbox) * (bat.zoomk || 1);
-      scene = { fig: bat.id, max: z * 2.6 };
-      loadFigure(bat.img, bat.bbox, () => scene?.fig === bat.id);
-      flyTo((s + n) / 2, (w + ea) / 2, z);
-      return;
-    }
-    if (e.k || (e.fl && f.theta < 12)) eventMap(i, e, f);
+    if (row) listBox.scrollTop = row.offsetTop - listBox.clientHeight / 2;
+    const f = fit(e);
     flyTo(f.lat, f.lon, f.z);
   }
-  // la carte d'un événement : relief autour, et seulement les fleuves qui ont compté
-  const eventMaps = new Map();
-  function eventMap(i, e, f) {
-    const key = `${i}-${C.era}`;
-    if (!eventMaps.has(key)) {
-      const half = Math.max(e.k ? 4.5 : 3, f.theta * 2.6), halfLon = half / Math.max(0.35, Math.cos(f.lat * RAD));
-      const bbox = [f.lon - halfLon, Math.max(-85, f.lat - half), f.lon + halfLon, Math.min(85, f.lat + half)];
-      eventMaps.set(key, { bbox, p: RELIEF.paint({ bbox, W: 1600, H: 1600, px: 1.3, fleuves: 0, cles: (e.k || []).map(([k]) => k), ...paintEra() }) });
-      if (eventMaps.size > 6) eventMaps.delete(eventMaps.keys().next().value);
-    }
-    const m = eventMaps.get(key);
-    scene = { fig: key, max: f.z * 2.6 };
-    m.p.then((cv) => { if (cv && scene?.fig === key) putTexture(cv, m.bbox); });
-  }
   function step(d) {
+    if (tab !== 'chrono') { if (active >= 0) open((active + d + D[tab].length) % D[tab].length); return; }
     if (!C.list.length) return;
     const at = C.list.indexOf(C.sel);
     select(C.list[at < 0 ? (d > 0 ? 0 : C.list.length - 1) : (at + d + C.list.length) % C.list.length], !!C.play);
@@ -830,6 +902,21 @@
     C.play = setInterval(() => { if (!document.hidden) step(1); }, 6200);
     step(1);
   });
+  function keyRivers(c, list, lat, lon) {
+    const geo = RELIEF.geo; if (!geo) return;
+    c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
+    for (const [k] of list) for (const { p } of geo.cles[k]?.l || []) {
+      c.beginPath(); let pen = false;
+      for (let i = 0; i < p.length; i += 2) {
+        const [x, y, z] = project(p[i + 1], p[i], lat, lon);
+        if (z <= 0.05) { pen = false; continue; }
+        if (pen) c.lineTo(x, y); else c.moveTo(x, y);
+        pen = true;
+      }
+      c.lineWidth = 5.5; c.strokeStyle = 'rgba(6,14,24,.75)'; c.stroke(); c.lineWidth = 2.8; c.strokeStyle = '#7cc0f4'; c.stroke();
+    }
+    c.restore();
+  }
   function drawChrono(c, now, lat, lon) {
     const sel = C.sel >= 0 ? D.events[C.sel] : null, taken = sel ? [] : [...named], ph = phone(), ep = epoque();
     if (ep && view.z < 2.6) { // le nom des grandes puissances de l'époque
@@ -848,7 +935,7 @@
       if (grow > 0) for (const i of C.list) for (const [, , type, pts] of D.events[i].fl || []) arrow(c, pts, type, lat, lon, grow, i === C.hover ? k * 1.5 : k, i === C.hover ? now : 0);
     }
     if (sel?.fl) drawArrows(c, sel.fl, now, lat, lon);
-    if (sel?.k) riverNames(c, sel.k, sel.p, lat, lon, taken);
+    if (sel?.k) { keyRivers(c, sel.k, lat, lon); riverNames(c, sel.k, sel.p, lat, lon, taken); }
     if (sel?.n && !flight) { // villes et fleuves autour d'un événement local
       c.textBaseline = 'middle';
       for (const [name, a, b] of sel.n) {
@@ -925,17 +1012,27 @@
   perBox.addEventListener('click', (e) => { const b = e.target.closest('[data-era]'); if (b) { setEra(b.dataset.era); flyTo(view.lat, view.lon, Math.min(view.z, 1.4)); } });
   const chapSel = $('.gchap');
   chapSel.innerHTML = '<option value="">Tous les chapitres</option>' + D.chapitres.map(([c, l]) => `<option value="${esc(c)}">${esc(l)}</option>`).join('');
-  chapSel.addEventListener('change', () => { C.chap = chapSel.value; stopPlay(); select(-1); filterList(); listEl.scrollTop = 0; });
+  chapSel.addEventListener('change', () => { C.chap = chapSel.value; stopPlay(); select(-1); filterList(); listBox.scrollTop = 0; });
   $('.gfonly').addEventListener('change', (e) => { C.arrows = e.target.checked; stopPlay(); filterList(); });
   $('.gq').addEventListener('input', (e) => { C.q = e.target.value.trim(); stopPlay(); filterList(); });
-  listEl.addEventListener('click', (e) => { const b = e.target.closest('[data-ev]'); if (b) select(+b.dataset.ev); });
+  listEl.addEventListener('click', (e) => {
+    const ev = e.target.closest('[data-ev]'); if (ev) return select(+ev.dataset.ev);
+    const b = e.target.closest('[data-open]'); if (b) open(+b.dataset.open);
+  });
+  listEl.addEventListener('pointerover', (e) => { const b = e.target.closest('[data-open]'); hoverStep = b ? +b.dataset.open : -1; kick(); });
+  listEl.addEventListener('pointerleave', () => { hoverStep = -1; kick(); });
   card.addEventListener('click', (e) => {
-    if (e.target.closest('.gback')) { select(-1); flyTo(view.lat, view.lon, 1); return; }
+    if (e.target.closest('.gback')) {
+      if (tab === 'chrono') { select(-1); flyTo(view.lat, view.lon, 1); } else open(-1);
+      return;
+    }
     const st = e.target.closest('[data-step]'); if (st) { stopPlay(); step(+st.dataset.step); return; }
     const zb = e.target.closest('[data-zoom]');
     if (zb) { stopPlay(); openZoom(card.querySelector('.gzoomtxt'), zb.dataset.zoom); return; }
+    const ph = e.target.closest('[data-ph]');
+    if (ph) { clearInterval(auto); setPhase(+ph.dataset.ph); return; }
     const bt = e.target.closest('[data-bat]');
-    if (bt) { stopPlay(); if (explore) setExplore(false); history.replaceState(null, '', '#' + bt.dataset.bat); build('batailles'); jump(D.batailles.findIndex((b) => b.id === bt.dataset.bat)); }
+    if (bt) { stopPlay(); build('batailles'); open(D.batailles.findIndex((b) => b.id === bt.dataset.bat)); }
   });
   // glisser sur la frise : on passe d'un événement à l'autre
   function seek(e) {
@@ -950,61 +1047,23 @@
   bar.addEventListener('pointerup', (e) => { if (seeking) seek(e); seeking = false; });
   bar.addEventListener('pointercancel', () => { seeking = false; });
 
-  /* ---------- défilement ---------- */
-  function onScroll() {
-    if (lock || explore || !steps.length) return;
-    const limit = innerHeight * (phone() ? 0.7 : 0.55);
-    let i = 0; steps.forEach((s, k) => { if (s.getBoundingClientRect().top <= limit) i = k; });
-    setActive(i);
-  }
-  // clic dans la barre : un seul mouvement vers l'étape, sans s'arrêter aux étapes traversées
-  function jump(i, instant) {
-    const y1 = Math.max(0, scrollY + steps[i].getBoundingClientRect().top - topH);
-    setActive(i);
-    if (reduce || instant) { scrollTo({ top: y1, behavior: 'instant' }); return; }
-    const y0 = scrollY, t0 = performance.now(), dur = Math.min(1600, 600 + Math.abs(y1 - y0) / 6), me = (lock = {});
-    const go = (now) => {
-      if (lock !== me) return;
-      const k = clamp((now - t0) / dur);
-      scrollTo({ top: lerp(y0, y1, inOut(k)), behavior: 'instant' });
-      if (k < 1) requestAnimationFrame(go); else lock = null;
-    };
-    requestAnimationFrame(go);
-  }
-  const release = () => { lock = null; };
-  for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, release, { passive: true });
-  addEventListener('scroll', () => { onScroll(); kick(); }, { passive: true });
+  /* ---------- la page : onglets, taille, départ ---------- */
   addEventListener('resize', () => layout());
-  document.addEventListener('visibilitychange', kick);
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) kick(); }).observe(wrap);
-  nav.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-go]'); if (!b) return;
-    if (explore) { if (+b.dataset.go === active) active = -1; setActive(+b.dataset.go); } else jump(+b.dataset.go);
-  });
-  stepsEl.addEventListener('click', (e) => {
-    const zb = e.target.closest('[data-zoom]');
-    if (zb) {
-      const i = +zb.closest('.gstep').dataset.i; if (i !== active) setActive(i);
-      openZoom(steps[i].querySelector('.gzoomtxt'), zb.dataset.zoom); return;
-    }
-    const b = e.target.closest('[data-ph]'); if (!b) return;
-    const i = +b.closest('.gstep').dataset.i;
-    if (i !== active) setActive(i);
-    clearInterval(auto); setPhase(+b.dataset.ph);
-  });
-  const toGlobe = () => scrollTo({ top: Math.max(0, scrollY + wrap.getBoundingClientRect().top - topH), behavior: reduce ? 'instant' : 'smooth' });
+  addEventListener('scroll', () => kick(), { passive: true });
+  document.addEventListener('visibilitychange', () => { lastNow = 0; kick(); });
   $('.gtabs').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-tab]'); if (!b || b.dataset.tab === tab) return;
+    const b = e.target.closest('[data-tab]'); if (!b) return;
+    if (b.dataset.tab === tab) { if (tab === 'chrono') { if (C.sel >= 0) { select(-1); flyTo(view.lat, view.lon, 1); } } else if (active >= 0) open(-1); return; }
     history.replaceState(null, '', '#' + (b.dataset.tab === 'chrono' ? 'chronologie' : b.dataset.tab));
     build(b.dataset.tab);
-    if (tab === 'chrono') toGlobe(); else jump(0);
   });
 
-  /* ---------- départ : #axes, #batailles, #chronologie ou l'identifiant d'une étape ---------- */
+  /* ---------- départ : #axes, #batailles, #chronologie ou l'identifiant d'un axe ou d'une bataille ---------- */
   const h = decodeURIComponent(location.hash.slice(1));
   const which = h === 'chronologie' ? 'chrono' : h === 'batailles' || D.batailles.some((b) => b.id === h) ? 'batailles' : 'axes';
   const at = which === 'chrono' ? -1 : D[which].findIndex((s) => s.id === h);
   RELIEF.load().then(() => kick());
-  layout(); build(which, at > 0 ? at : null);
-  if (which === 'chrono') addEventListener('load', () => setTimeout(toGlobe, 250));
+  layout(); build(which);
+  if (at >= 0) open(at);
+  addEventListener('load', () => layout());
 })();
