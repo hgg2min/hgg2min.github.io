@@ -66,16 +66,16 @@ const RELIEF = (() => {
       im.src = `${TUILES}/${key}.png`;
     });
     tiles.set(key, t);
-    if (tiles.size > 220) tiles.delete(tiles.keys().next().value);
+    if (tiles.size > 420) tiles.delete(tiles.keys().next().value);
     return t;
   }
   // altitude de chaque pixel de l'image demandée (null si aucune tuile n'est disponible)
   async function altitudes([w, s, e, n], W, H) {
-    const z = Math.max(1, Math.min(12, Math.floor(Math.log2((W / (e - w)) * 360 / 256) + 0.45)));
+    const z = Math.max(1, Math.min(12, Math.floor(Math.log2((W / (e - w)) * 360 / 256) + 0.15)));
     const N = 2 ** z, mx = (lon) => ((lon + 180) / 360) * N * 256;
     const my = (lat) => ((1 - Math.asinh(Math.tan(Math.max(-85, Math.min(85, lat)) * RAD)) / Math.PI) / 2) * N * 256;
     const x0 = Math.floor(mx(w) / 256), x1 = Math.floor(mx(e) / 256), y0 = Math.floor(my(n) / 256), y1 = Math.min(N - 1, Math.floor(my(s) / 256));
-    if ((x1 - x0 + 1) * (y1 - y0 + 1) > 90) return null;
+    if ((x1 - x0 + 1) * (y1 - y0 + 1) > 220) return null;
     const grid = new Map(), jobs = [];
     for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) jobs.push(tile(z, ((x % N) + N) % N, y).then((a) => grid.set(`${x},${y}`, a)));
     await Promise.all(jobs);

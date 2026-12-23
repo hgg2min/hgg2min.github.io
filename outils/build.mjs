@@ -723,6 +723,46 @@ for (const n of fs.readdirSync(path.join(ASSETS, 'drapeaux'))) fs.copyFileSync(p
     }
     G.events.push(e);
   }
+  // le résumé affiché sous un événement : les puces de son article ; sans article désigné, celui de la fiche qui
+  // porte la même date et les mêmes mots (sinon pas de résumé, plutôt qu'un résumé à côté)
+  const sans = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const vides = new Set('insurrection debarquement bataille attaque envahit russie discours liban vietnam phnom revolution creation fondation conference accord accords declaration independance proclamation proclame president lance signe debut nouvelle nouveau grande armee gouvernement guerre premiere premier seconde second monde mondial mondiale etats traite crise politique puissance annees entre contre apres avant depuis leurs cette francais francaise'.split(' '));
+  const motsDe = (s) => [...new Set(sans(s).split(/[^a-z0-9]+/).filter((m) => m.length > 4 && !vides.has(m)))];
+  const articles = new Map();
+  const lire = (f) => articles.get(f.file) || articles.set(f.file, f.html.split('<div class="entry" id="').slice(1).map((b) => {
+    const id = b.slice(0, b.indexOf('"')), corps = b.slice(0, b.search(/<div class="divider">|<\/section>/) >>> 0 || undefined);
+    const puces = [...corps.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => decode(m[1].replace(/<span class="(?:date|term|chiffre)">([\s\S]*?)<\/span>/g, (_, v) => `⟦${text(v)}⟧`).replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim()).filter((x) => x.length > 12 && x.length < 420);
+    return { id, titre: f.entries[id]?.titre, puces, tout: sans(`${f.entries[id]?.titre || ''} ${text(corps)}`) };
+  }).filter((a) => a.titre && a.puces.length)).get(f.file);
+  G.resumes = {};
+  for (const e of G.events) {
+    const f = ordered.find((q) => q.file.startsWith(e.c + '-')), id = e.f[1].split('#')[1];
+    let art = id && lire(f).find((a) => a.id === id);
+    if (!id) {
+      const titre = motsDe(e.t), tout = motsDe(`${e.t} ${e.x}`);
+      let top = 0;
+      for (const a of lire(f)) {
+        const an = a.tout.includes(String(e.y)), dans = titre.filter((m) => a.tout.includes(m)).length, note = (an ? 3 : 0) + 2 * dans + tout.filter((m) => a.tout.includes(m)).length;
+        const nom = titre.filter((m) => sans(a.titre).includes(m)).length; // un mot de l'événement doit être dans le titre de l'article
+        if (((nom && (an || dans >= 2)) || (an && dans >= 2 && dans >= titre.length * 0.6)) && note > top) { top = note; art = a; }
+      }
+    }
+    if (!art) continue;
+    const cle = `${f.file}#${art.id}`;
+    // les puces qui parlent de l'année de l'événement passent devant
+    G.resumes[cle] = G.resumes[cle] || [art.titre, art.puces];
+    e.r = cle;
+    e.f = [art.titre, `cours/${cle}`];
+  }
+  // sans article précis, le début de l'introduction de la fiche : ce que le chapitre raconte
+  G.intros = {};
+  for (const e of G.events) {
+    if (e.r) continue;
+    const f = ordered.find((q) => q.file.startsWith(e.c + '-'));
+    let debut = '';
+    for (const phrase of f.intro.split(/(?<=[.!?»])\s+(?=[A-ZÀÉ«])/)) { if (debut && debut.length + phrase.length > 340) break; debut += (debut ? ' ' : '') + phrase; }
+    if (debut) G.intros[e.c] = [f.court, debut];
+  }
   const mois = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   const quand = (e) => e.y + Math.max(0, mois.findIndex((m) => e.d.includes(m))) / 12;
   G.events.sort((a, b) => quand(a) - quand(b));

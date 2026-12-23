@@ -299,13 +299,16 @@ Page **Khôlles & annales** (Outils de révision) :
 - **Mes annales** : recopie les vrais sujets (BCE, Ecricome, khôlles, DS) avec l'année, le chapitre et tes notes. Chacun se travaille ensuite en khôlle ou en plan de dissertation d'une heure. Le site n'invente pas de sujets officiels.
 - **Historique** : toutes tes khôlles avec la note, le plan et la moyenne par chapitre. Tout suit ton compte si tu es connecté.
 
-## Le globe (grands axes, grandes batailles et chronologie)
+## Le globe (chronologie, batailles et grands axes)
 
-Page **Globe** (menu ☰, ou Outils de révision → « Se repérer » → « Le globe »). La page tient sur un seul écran : à gauche (en bas sur téléphone) un **panneau**, à droite la **Terre**.
+Page **Globe** (menu ☰, ou Outils de révision → « Se repérer » → « Le globe »). La page tient sur un seul écran : à gauche (en bas sur téléphone) le panneau **Chronologie**, à droite la **Terre**.
 
-### Le panneau : trois onglets rangés de la même façon
+### Le panneau
 
-**Axes**, **Batailles**, **Chronologie**. Chaque onglet montre d'abord une **liste**. On choisit dans la liste (ou sur le globe, où les axes et les batailles portent le même numéro) : la **fiche** s'ouvre à la place de la liste, avec « ← Tous les axes » (ou batailles, ou événements) pour revenir, et « Précédent » / « Suivant ». La liste de la chronologie est découpée en quatre périodes : avant 1914, 1914 à 1945, 1945 à 1991, depuis 1991.
+- Il contient les filtres (époque, chapitre, « Avec flèches », recherche) et la liste des événements. Toucher un événement ouvre sa fiche à la place de la liste, avec « ← Tous les événements », « Précédent » et « Suivant ».
+- **Le replier** : le bouton ‹ en haut du panneau ; il reste un bouton « Chronologie » pour le rouvrir. Le choix est retenu d'une visite à l'autre.
+- Sous chaque événement, un **résumé de la fiche** (« Dans la fiche : … ») avec un lien « Ouvrir la fiche entière ». Quand aucun article précis ne correspond, c'est « Le chapitre en bref » (le début de l'introduction).
+- Les **batailles** s'ouvrent depuis leur événement (« Voir la bataille phase par phase »). Les **grands axes** ne sont plus dans le panneau : ils restent à l'adresse `globe.html#axes` (les batailles à `globe.html#batailles`).
 
 ### Se déplacer sur le globe
 
@@ -324,7 +327,10 @@ Page **Globe** (menu ☰, ou Outils de révision → « Se repérer » → « Le
 
 Comme dans un jeu vidéo, le globe n'affiche que ce qui est à l'écran et utile à cette distance.
 
-- **Chronologie** : de loin, seuls les grands repères (événements avec des mouvements, un zoom ou une bataille) ; les autres points apparaissent en zoomant, sans se chevaucher. Quand un événement est ouvert, les autres points disparaissent (ils reviennent, petits, en zoomant).
+- **Chronologie** : de loin, seuls les grands repères (événements avec des mouvements, un zoom ou une bataille) ; les autres points apparaissent en zoomant, sans se chevaucher. Quand un événement est ouvert, les autres restent sur le globe : on peut en toucher un pour passer à lui.
+- **Surfaces colorées** : un événement ouvert montre « Qui tient quoi » à son époque (pays coloriés par camp, avec la légende), sauf sur la carte d'un canal ou d'un détroit, pour garder la géographie lisible.
+- **Tout est légendé** : points, routes, couleurs du relief, camps, flèches.
+- La carte est dessinée à la finesse de l'écran (Retina comprise).
 - **Canaux et détroits** : dès qu'on est assez près (Suez, Panama, Gibraltar, Malacca, Bab el-Mandeb, Ormuz, détroits turcs, Taïwan), la carte du passage s'affiche toute seule avec **sa propre légende** : ce qu'on voit (canal, ports, lacs, fleuve, rives) expliqué en une ligne. À Suez, le canal est tracé précisément et le **Nil** est nommé à côté. Sur téléphone, la légende ne garde que les noms ; les explications sont dans la fiche.
 - Ouvrir un événement qui porte sur un canal ou un détroit (« Ouverture du canal de Suez ») mène directement à cette carte ; **« Voir sa route dans le monde »** montre le trajet complet. Les routes maritimes passent par la mer et par les canaux.
 - Les traits animés s'arrêtent après dix secondes sans rien toucher, et la carte ne se redessine que quand quelque chose change : l'ordinateur chauffe moins et le globe reste fluide.
