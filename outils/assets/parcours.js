@@ -21,8 +21,10 @@
         <span class="mod-img${m.photo ? '' : ' sans'}">${m.photo ? `<img src="assets/parcours/${m.photo}" alt="" loading="lazy" draggable="false">` : ''}<span class="mod-annee">${esc(m.annee)}</span>
           <span class="mod-ev">${esc(m.evenement)}</span></span>
         <small>Module ${m.n}</small><b>${esc(m.titre)}</b><i>${m.nb ? pl(m.nb, 'fiche') : 'Bientôt'}</i>
-      </a>`).join('')}</div>`;
+      </a>`).join('')}</div>${credits(D.modules)}`;
   }
+  // les photos libres gardent le nom de leur auteur (recadrées, en noir et blanc)
+  const credits = (mods) => { const c = mods.map((m) => m.credit).filter(Boolean); return c.length ? `<p class="mod-credits">Photos recadrées en noir et blanc. ${esc(c.join(' · '))}.</p>` : ''; };
 
   /* ---------- 2. les thèmes d'un module : sur une frise quand ils sont datés ---------- */
   function themes(m) {

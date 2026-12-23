@@ -448,7 +448,7 @@ const pcModules = programme.modules.map((mod) => {
   });
   const nb = fiches.filter((f) => f.mod === mod.num).length;
   const ev = parcours.modules[mod.num] || {};
-  return { n: mod.num, titre: mod.titre, nb, evenement: ev.evenement || '', annee: ev.annee || '', photo: ev.photo || '', themes };
+  return { n: mod.num, titre: mod.titre, nb, evenement: ev.evenement || '', annee: ev.annee || '', photo: ev.photo || '', credit: ev.credit || '', themes };
 });
 const apercuModules = `<section class="pc" id="parcours" data-vue="modules">
   <div class="pc-tete wrap"><nav class="pc-fil" aria-label="Où tu es dans le programme"></nav><h2>Le programme</h2><p class="pc-sous"></p></div>

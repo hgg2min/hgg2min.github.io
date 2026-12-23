@@ -134,6 +134,7 @@ body.ciel footer{border-top:1px solid var(--line);color:var(--sub)}
 .mod small{margin-top:16px;font:600 11.5px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--sub)}
 .mod b{flex:1;margin:6px 0;font:700 clamp(16px,1.5vw,22px)/1.25 "Source Serif 4",Georgia,serif;text-wrap:balance}
 .mod i{font-style:normal;font-size:13.5px;color:var(--sub)}
+.mod-credits{margin:10px var(--bord) 0;font-size:10.5px;line-height:1.5;color:var(--sub);opacity:.75}
 @media(max-width:700px){
   .mods{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}
   .mod-img{border-radius:16px}
