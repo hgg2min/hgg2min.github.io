@@ -125,7 +125,8 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 - le progrès scientifique et technique desserre les contraintes du milieu (polders néerlandais, Japon sans matières premières)
 
 @Critiques de la Geopolitik
-- refus du {t:déterminisme} géographique
+- une géopolitique française bâtie à la fin du XIX^{e} siècle dans le rejet du {t:pangermanisme}
+- refus du {t:déterminisme} géographique : approche « possibiliste » face à la géographie allemande « matérialiste »
 - l'étendue de l'espace n'est plus une condition de puissance
 - dénonciation d'une géopolitique au service de l'expansionnisme
   @« Une littérature qui donne la nausée »
@@ -325,6 +326,12 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 - communauté humaine qui a conscience de former un peuple et veut un destin commun
 - conception élective, à la française : « un plébiscite de tous les jours » (*Qu'est-ce qu'une nation ?*, {d:1882})
 - conception ethnoculturelle, à l'allemande : la langue, la culture, l'ascendance ({p:Herder}, {p:Fichte}, *Discours à la nation allemande*, {d:1807-1808})
+  @La définition française de la nation || une réponse à {d:1870-1871} {#nation-francaise}
+  - contexte : défaite face à la Prusse ({d:1870-1871}), {l:Alsace-Moselle} annexée → projet de reconstruction nationale inspiré de {p:Ernest Renan}
+  - la nation = un sentiment d'appartenance et une volonté de vivre ensemble sur un même territoire
+  - et non des critères dits « objectifs » (langue, origine, « race ») comme la définition ethno-raciale allemande ({p:Fichte}, {p:Herder}, {p:Theodor Mommsen})
+  - enjeu concret : l'Alsace-Moselle reste française par la volonté de ses habitants, même si l'on y parle un dialecte germanique
+  - le sentiment national est entretenu par l'école : *Le Tour de la France par deux enfants* ({p:G. Bruno}, {d:1877}), {c:8 millions} d'exemplaires vendus
 - « communauté politique imaginée » ({p:Benedict Anderson}, *L'Imaginaire national*, {d:1983})
 
 @État-nation
