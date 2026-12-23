@@ -5,6 +5,9 @@
   const box = document.getElementById('parcours');
   if (!box) return;
   const D = JSON.parse(document.getElementById('parcours-data').textContent);
+  // ponctuation française : jamais de « : » ni de « ? » tout seul au début d'une ligne
+  const fr = (x) => { x.titre = x.titre.replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'); };
+  for (const m of D.modules) { fr(m); for (const t of m.themes) { fr(t); (t.chapitres || []).forEach(fr); } }
   const view = box.querySelector('.pc-view'), fil = box.querySelector('.pc-fil');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -24,6 +27,9 @@
       </a>`).join('')}</div>`;
   }
 
+  /* la légende d'une carte : une pastille de couleur et son sens */
+  const legende = (L) => (L || []).map(([col, tx]) => `<span><i style="background:${col}"></i>${esc(tx)}</span>`).join('');
+
   /* ---------- 2. les thèmes d'un module : sur une frise quand ils sont datés ---------- */
   function themes(m) {
     // frise schématique : les périodes les plus étudiées ont plus de place que l'échelle stricte ne leur en donnerait
@@ -38,6 +44,7 @@
         ${t.visuel ? `<img src="${img(t.visuel, true)}" alt="" width="720" height="720">` : ''}
         <span class="th-tx"><small>Thème ${t.n}${t.periode ? ` · ${esc(t.periode)}` : ''}</small><b>${esc(t.titre)}</b>
         <i>${t.nb ? `${pl(t.nb, 'fiche')} →` : 'À venir'}</i></span>
+        ${t.visuel ? `<span class="th-leg">${legende(t.chapitres.find((c) => c.visuel === t.visuel)?.legende)}</span>` : ''}
       </${t.nb ? 'a' : 'div'}>`;
     const officiel = m.themes.some((t) => t.points.length) ? `<details class="pc-prog"><summary>Au programme officiel</summary>${m.themes.map((t) => `<h4>${t.eco ? '' : `Thème ${t.n} · `}${esc(t.titre)}</h4><ul>${t.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>`).join('')}</details>` : '';
     const eco = m.themes.filter((t) => t.eco);
@@ -143,8 +150,8 @@
   function voyage(m, t, depart) {
     const C = t.chapitres;
     const bouton = (c) => c.todo ? '<p class="voy-att">La fiche apparaîtra ici dès qu\'elle sera prête.</p>' : `
-      <div class="voy-act"><a class="voy-lire rev" href="${c.href}">Lire la fiche</a>${c.ess ? `<a class="voy-ess rev" href="${c.ess.href}">L'essentiel <b>${c.ess.n}</b></a>` : ''}</div>
-      <p class="voy-dl">${c.pdf ? `<a href="${c.pdf}" download title="Prête à imprimer">⬇ PDF</a>` : ''}<a href="${c.html}" download title="Interactive, s'ouvre dans le navigateur">⬇ HTML</a></p>
+      <div class="voy-act"><a class="voy-lire rev" href="${c.href}">Lire la fiche<svg viewBox="0 0 24 10" aria-hidden="true"><path d="M0 5h23M18.8 1 23 5l-4.2 4"/></svg></a>${c.ess ? `<a class="voy-ess rev" href="${c.ess.href}">L'essentiel <b>${c.ess.n}</b></a>` : ''}</div>
+      <p class="voy-dl">${c.pdf ? `<a href="${c.pdf}" download title="Prête à imprimer">↓ PDF</a>` : ''}<a href="${c.html}" download title="Interactive, s'ouvre dans le navigateur">↓ HTML</a></p>
       ${c.liens.length ? `<p class="voy-liens">${c.liens.map((l) => `<a href="#${l.h}">${esc(l.t)}</a>`).join('')}</p>` : ''}`;
     view.innerHTML = `<div class="voy">
       <div class="voy-stage">
@@ -155,21 +162,19 @@
           <div class="voy-noms" aria-hidden="true"></div>
           <figure class="voy-courbe"></figure>
         </div>
+        ${C.map((c) => `<article class="voy-tx${c.todo ? ' todo' : ''}">
+          <small>${t.eco ? 'Éco · ' : ''}Chapitre ${c.n}${t.total ? ` sur ${t.total}` : ''}</small>
+          ${c.epoque ? `<p class="voy-ep">${esc(c.epoque)}</p>` : ''}
+          <h3>${c.todo ? esc(c.titre) : `<a class="rev" href="${c.href}">${esc(c.titre)}</a>`}</h3>
+          ${c.stats ? `<p class="voy-st">${esc(c.stats)}</p>` : ''}
+          ${bouton(c)}
+        </article>`).join('')}
         <div class="voy-leg"></div>
         <nav class="voy-rail" aria-label="Aller à un chapitre">${C.map((c, i) => `<button type="button" data-i="${i}" aria-label="Chapitre ${c.n} : ${esc(c.titre)}"><i></i><span>${esc(c.court)}</span></button>`).join('')}</nav>
       </div>
-      <div class="voy-pas">${C.map((c) => `
-        <article class="voy-step${c.todo ? ' todo' : ''}" data-c="${c.n}">
-          <div class="voy-tx">
-            <small>${t.eco ? 'Éco · ' : ''}Chapitre ${c.n}${t.total ? ` sur ${t.total}` : ''}</small>
-            ${c.epoque ? `<p class="voy-ep">${esc(c.epoque)}</p>` : ''}
-            <h3>${c.todo ? esc(c.titre) : `<a class="rev" href="${c.href}">${esc(c.titre)}</a>`}</h3>
-            ${c.stats ? `<p class="voy-st">${esc(c.stats)}</p>` : ''}
-            ${bouton(c)}
-          </div>
-        </article>`).join('')}</div>
+      <div class="voy-pas" aria-hidden="true">${'<div class="voy-step"></div>'.repeat(C.length)}</div>
     </div>`;
-    const voy = view.firstElementChild, steps = [...voy.querySelectorAll('.voy-step')], scene = voy.querySelector('.voy-scene');
+    const voy = view.firstElementChild, steps = [...voy.querySelectorAll('.voy-step')], textes = [...voy.querySelectorAll('.voy-tx')], scene = voy.querySelector('.voy-scene');
     const canvas = voy.querySelector('canvas'), fixe = voy.querySelector('.voy-fixe'), noms = voy.querySelector('.voy-noms');
     const courbe = voy.querySelector('.voy-courbe'), leg = voy.querySelector('.voy-leg'), rail = [...voy.querySelectorAll('.voy-rail button')];
     const G = globe(canvas);
@@ -187,8 +192,9 @@
       actif = i;
       const c = C[i];
       rail.forEach((b, k) => b.setAttribute('aria-current', k === i));
-      steps.forEach((s, k) => s.classList.toggle('on', k === i));
-      leg.innerHTML = c.courbe ? '' : `${c.legende.map(([col, tx]) => `<span><i style="background:${col}"></i>${esc(tx)}</span>`).join('')}${c.note ? `<p>${esc(c.note)}</p>` : ''}`;
+      // le texte du chapitre prend la place du précédent, toujours à hauteur du globe
+      textes.forEach((x, k) => { x.classList.toggle('on', k === i); x.classList.toggle('avant', k < i); });
+      leg.innerHTML = c.courbe ? '' : `${legende(c.legende)}${c.note ? `<p>${esc(c.note)}</p>` : ''}`;
       noms.innerHTML = c.courbe ? '' : c.lieux.map(([n, , , cote]) => `<span class="${cote || ''}"><b>${esc(n)}</b></span>`).join('');
       courbe.innerHTML = c.courbe ? COURBES[c.visuel]() : '';
       scene.classList.toggle('courbe', !!c.courbe);
@@ -207,7 +213,7 @@
       const pres = Math.round(p);
       if (pres !== actif) choisir(pres);
       // on reste un moment sur chaque chapitre, puis le globe tourne vers le suivant
-      let f = clamp((p - i - 0.08) / 0.84, 0, 1); f = f * f * (3 - 2 * f);
+      let f = clamp((p - i - 0.2) / 0.6, 0, 1); f = f * f * (3 - 2 * f);
       const [la, lo] = C[i].vue, [lb, lp] = C[j].vue;
       const dl = ((lp - lo + 540) % 360) - 180;
       if (visee === null || Math.abs(vise - visee) > 0.04) { if (libre) { libre = false; dLon -= Math.round(dLon / (2 * Math.PI)) * 2 * Math.PI; } visee = vise; }
@@ -224,7 +230,7 @@
       if (!calm) scene.style.setProperty('--vol', `${1 - Math.sin(f * Math.PI) * 0.16}`);
       if (G) G.dessine(carte(i), carte(j), f, lat, lon);
       // les noms de lieux suivent la rotation
-      const S = canvas.clientWidth || scene.clientWidth, cs = Math.cos(lat), sn = Math.sin(lat), stable = f < 0.08 || f > 0.92;
+      const S = canvas.clientWidth || scene.clientWidth, cs = Math.cos(lat), sn = Math.sin(lat), stable = f < 0.06 || f > 0.94;
       C[actif].lieux.forEach(([, a, b], k) => {
         const e = noms.children[k]; if (!e) return;
         const d = b * rad - (G ? lon : C[actif].vue[1] * rad);
@@ -306,7 +312,7 @@
     stop(); ou = cle;
     box.dataset.vue = t ? 'voyage' : m ? 'themes' : 'modules';
     // « Programme » : le vrai bouton du fil, pour revenir d'un clic au choix des modules
-    const miettes = [m || t ? '<a class="pc-prog-b" href="#parcours"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></i>Programme</a>' : '', m ? (t ? `<a href="#m${m.n}">Module ${m.n}</a>` : `<span>Module ${m.n}</span>`) : '', t ? `<span>${t.eco ? 'Éco' : `Thème ${t.n}`}</span>` : ''].filter(Boolean);
+    const miettes = [m || t ? '<a class="pc-prog-b" href="#parcours"><svg viewBox="0 0 28 10" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M28 5H1M5.2 1 1 5l4.2 4"/></svg>Programme</a>' : '', m ? (t ? `<a href="#m${m.n}">Module ${m.n}</a>` : `<span>Module ${m.n}</span>`) : '', t ? `<span>${t.eco ? 'Éco' : `Thème ${t.n}`}</span>` : ''].filter(Boolean);
     fil.innerHTML = miettes.join('<em>›</em>');
     box.querySelector('h2').textContent = t ? t.titre : m ? m.titre : 'Le programme';
     box.querySelector('.pc-sous').textContent = t ? 'Fais défiler pour passer d\'un chapitre à l\'autre.' : m ? 'Choisis un thème sur la frise du temps.' : 'Choisis un module.';
