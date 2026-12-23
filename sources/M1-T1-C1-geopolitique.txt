@@ -121,7 +121,7 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 @Possibilisme || ({p:Vidal de la Blache})
 - le milieu offre des possibilités et des limites, mais l'homme choisit ce qu'il en fait
 - contre le déterminisme : les sociétés ont une marge d'action sur leur territoire
-- le mot est de l'historien {p:Lucien Febvre} (*La Terre et l'évolution humaine*, {d:1922}) : « Des nécessités, nulle part. Des possibilités, partout. »
+- terme forgé par {p:Lucien Febvre} ({d:1922}), qui systématise la pensée de Vidal
 - le progrès scientifique et technique desserre les contraintes du milieu (polders néerlandais, Japon sans matières premières)
 
 @Critiques de la Geopolitik
