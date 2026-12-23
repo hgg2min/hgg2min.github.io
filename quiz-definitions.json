@@ -26,7 +26,10 @@
   {"a": "fin-de-l-histoire", "fam": "these", "q": "Qu'est-ce que la « fin de l'histoire » selon Fukuyama ?", "r": "L'idée qu'après la chute du communisme, la démocratie libérale et l'économie de marché n'ont plus de rival idéologique"},
   {"a": "choc-des-civilisations", "fam": "these", "q": "Qu'est-ce que le « choc des civilisations » selon Huntington ?", "r": "L'idée qu'après la Guerre froide, les conflits opposeront surtout de grandes aires culturelles et religieuses"},
   {"a": "coming-anarchy", "fam": "these", "q": "Qu'est-ce que la « coming anarchy » selon Robert Kaplan ?", "r": "L'idée que l'avenir sera marqué par l'effondrement d'États, les guerres civiles, la pénurie et le chaos"},
-  {"a": "grand-echiquier", "fam": "these", "q": "Qu'est-ce que le « grand échiquier » selon Brzezinski ?", "r": "L'Eurasie, cœur du jeu mondial, où les États-Unis doivent empêcher l'émergence d'une puissance rivale"}
+  {"a": "grand-echiquier", "fam": "these", "q": "Qu'est-ce que le « grand échiquier » selon Brzezinski ?", "r": "L'Eurasie, cœur du jeu mondial, où les États-Unis doivent empêcher l'émergence d'une puissance rivale"},
+  {"a": "deux-traditions", "fam": "ecole", "q": "Qu'est-ce que la tradition « matérialiste » de la géopolitique ?", "r": "L'idée, née en Allemagne au XIXe siècle, que la géographie impose ses lois à la politique des États"},
+  {"a": "nation", "fam": "concept", "q": "Qu'est-ce que la nation dans la conception française ?", "r": "Un sentiment d'appartenance et une volonté de vivre ensemble sur un même territoire"},
+  {"a": "renouveau-de-la-geopolitique", "fam": "concept", "q": "Qu'est-ce que la géopolitique dans la définition de Lacoste (1976) ?", "r": "L'étude des liens entre une politique de puissance et le cadre géographique où elle s'exerce"}
  ],
  "M1-T1-C2-monde-1913.html": [
   {"a": "pacte-colonial", "fam": "eco", "q": "Qu'est-ce que le pacte colonial ?", "r": "La colonie fournit des matières premières à la métropole et lui achète ses produits fabriqués, sans pouvoir s'industrialiser"},

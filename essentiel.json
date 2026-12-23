@@ -51,6 +51,26 @@
      "« L'anarchie est ce que les institutions en font »",
      "« L'État est ce que l'anarchie en fait »"
     ]
+   },
+   {
+    "id": "renouveau-de-la-geopolitique",
+    "q": "Le territoire, « source de conflits en tant qu'enjeu nourricier, de sécurité et de pouvoir » : qui ?",
+    "r": "Pierre-Marie Gallois (1990)",
+    "pieges": [
+     "Yves Lacoste (1976)",
+     "Michel Foucher (1988)",
+     "François Thual (1999)"
+    ]
+   },
+   {
+    "id": "nation",
+    "q": "La nation, « un plébiscite de tous les jours » : qui ?",
+    "r": "Ernest Renan (1882)",
+    "pieges": [
+     "Jules Michelet (1846)",
+     "Fustel de Coulanges (1870)",
+     "Johann Gottlieb Fichte (1808)"
+    ]
    }
   ],
   "definitions": [
@@ -68,6 +88,11 @@
     "id": "critiques-de-la-geopolitik",
     "q": "Le possibilisme (Vidal de la Blache)",
     "r": "La nature offre des possibilités et des limites, mais l'homme choisit son mode d'action (≠ déterminisme)"
+   },
+   {
+    "id": "renouveau-de-la-geopolitique",
+    "q": "Définition de la géopolitique nouvelle selon Yves Lacoste (1976)",
+    "r": "« Étude des relations qui existent entre la conduite d'une politique de puissance portée par une nation ou un groupe social et le cadre géographique dans lequel cette politique s'exerce »"
    }
   ],
   "oeuvres": [
@@ -165,6 +190,11 @@
     "id": "premier-usage-du-mot",
     "q": "Qui emploie le premier le mot « géopolitique », et quand ?",
     "r": "Leibniz, 1679"
+   },
+   {
+    "id": "sea-power",
+    "q": "Horizon fixé par la stratégie navale chinoise (Liu Huaqing) pour une capacité d'intervention mondiale",
+    "r": "2049, centenaire de la République populaire de Chine"
    }
   ],
   "echelles": [

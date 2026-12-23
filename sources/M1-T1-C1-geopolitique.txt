@@ -257,6 +257,12 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 - trois géographies : « des professeurs », « spectacle », « des états-majors »
   @Digues du fleuve Rouge || ({d:1972})
   - Lacoste démontre que les bombardements américains visent les digues du Nord-Vietnam pour provoquer des inondations
+  @Le tournant épistémologique || (années {d:1980})
+  - épistémologique : qui touche à la manière dont une discipline définit son objet et construit ses connaissances
+  - la géopolitique redéfinie par {p:Yves Lacoste} et {p:Béatrice Giblin} (revue *Hérodote*) ne se limite plus au lien entre milieu géographique et politique des États, comme chez {p:Ratzel} ou {p:Haushofer}
+  - définition de Lacoste : « étude des relations qui existent entre la conduite d'une politique de puissance portée par une nation ou un groupe social et le cadre géographique dans lequel cette politique s'exerce » ({d:1976} ; {d:2003} ; {d:2006})
+  - au cœur de l'analyse, le territoire : « source de conflits en tant qu'enjeu nourricier, de sécurité et de pouvoir » ({p:Pierre-Marie Gallois}, {d:1990})
+  - étudié à toutes les échelles, du mondial au local ({p:Philippe Subra}, {d:2016})
 
 @Démarche géopolitique
 - identifier les acteurs, leurs rivalités, leurs représentations et leurs stratégies sur un territoire
@@ -567,6 +573,7 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 ! Paul Vidal de la Blache | possibilisme | fondateur de la géographie académique française ; possibilisme.
 ! Jacques Ancel | frontiere-isobare-politique | géographe des frontières, la frontière comme « isobare politique ».
 ! Élisée Reclus | histoire-et-geographie | géographe anarchiste ; la géographie, « histoire dans l'espace ».
+! Béatrice Giblin | renouveau-de-la-geopolitique | géographe, avec Lacoste à la revue *Hérodote* et à l'Institut français de géopolitique (Paris-VIII).
 ! Yves Lacoste | renouveau-de-la-geopolitique | géographe ({d:1929-2026}), fondateur de la revue *Hérodote* ({d:1976}).
 ! Michel Foucher | frontiere | géographe et diplomate, spécialiste des frontières.
 ! François Thual | desir-de-territoire | géopolitologue ; frontières identitaires et religieuses.
