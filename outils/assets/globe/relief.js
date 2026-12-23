@@ -37,6 +37,10 @@ const RELIEF = (() => {
     return o.p;
   })();
 
+  // le calcul se fait par petits morceaux : entre deux, la page répond aux gestes (le globe ne se fige pas)
+  let slice = 0;
+  const breathe = () => (performance.now() - slice < 7 ? null : new Promise((done) => { const m = new MessageChannel(); m.port1.onmessage = () => { m.port1.close(); slice = performance.now(); done(); }; m.port2.postMessage(0); }));
+
   /* ---------- le relief : tuiles « terrarium », gardées décodées en mémoire ---------- */
   const tiles = new Map();
   const reader = document.createElement('canvas'); reader.width = reader.height = 256;
@@ -84,6 +88,7 @@ const RELIEF = (() => {
     for (let i = 0; i < W; i++) xs[i] = mx(w + ((i + 0.5) / W) * (e - w)) - 0.5;
     const maxY = N * 256 - 1;
     for (let j = 0; j < H; j++) {
+      const wait = !(j & 15) && breathe(); if (wait) await wait;
       const py = Math.max(0, Math.min(maxY, my(n - ((j + 0.5) / H) * (n - s)) - 0.5)), y = Math.floor(py), v = py - y, yb = Math.min(maxY, y + 1);
       for (let i = 0; i < W; i++) {
         const px = xs[i], x = Math.floor(px), u = px - x;
@@ -132,6 +137,7 @@ const RELIEF = (() => {
     const land = m.getImageData(0, 0, W, H).data, img = g.createImageData(W, H), d = img.data;
     const flatT = [66, 63, 48], flatM = [20, 48, 78];
     for (let i = 0, k = 0; i < W * H; i++, k += 4) {
+      if (!(i & 32767)) { const wait = breathe(); if (wait) await wait; }
       const isLand = land[k + 3] > 127;
       let c = isLand ? flatT : flatM;
       if (alt) {

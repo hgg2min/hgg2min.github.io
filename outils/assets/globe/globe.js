@@ -18,9 +18,9 @@
 
   /* ---------- la sphère ---------- */
   const gl = glc.getContext('webgl', { premultipliedAlpha: true, antialias: false });
-  let U = null, texReady = false, baseReady = false;
+  let U = null, texReady = false, baseReady = false, texV = 0, drawn = '';
   const texture = (unit, src, fmt = gl.RGBA, tex = gl.createTexture()) => {
-    gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex); texV++;
     gl.texImage2D(gl.TEXTURE_2D, 0, fmt, fmt, gl.UNSIGNED_BYTE, src);
     const pot = (n) => (n & (n - 1)) === 0, wrapS = pot(src.width) && pot(src.height) ? gl.REPEAT : gl.CLAMP_TO_EDGE;
     for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, wrapS], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
@@ -94,7 +94,7 @@
     image(`assets/relief-monde${grand ? '' : '-4k'}.webp`, (im) => {
       const tex = texture(4, im, gl.RGB); // vu de loin, des réductions toutes prêtes évitent le scintillement
       gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, tex); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.activeTexture(gl.TEXTURE0);
-      baseReady = true;
+      baseReady = true; texV++;
     });
   }
   /* ---------- la vue : centre (lat, lon), zoom, et le vol d'une étape à l'autre ---------- */
@@ -112,7 +112,7 @@
   }
 
   /* ---------- projection orthographique (la même que celle de la sphère) ---------- */
-  let W = 0, H = 0, R = 0, CX = 0, CY = 0, DPR = 1;
+  let W = 0, H = 0, R = 0, CX = 0, CY = 0, DPR = 1, GDPR = 1;
   // où se place le globe (centre, rayon, place libre pour zoomer) selon l'écran, le panneau et la frise
   function geom() {
     const pn = $('.gpanel'), fr = $('.gfrise'), fh = fr.hidden ? 0 : fr.offsetHeight || 52;
@@ -127,7 +127,8 @@
     const top = Math.max(header?.offsetHeight || 0, Math.round(wrap.getBoundingClientRect().top + scrollY));
     wrap.style.setProperty('--top', (explore ? 0 : top) + 'px');
     W = stage.clientWidth; H = stage.clientHeight; DPR = Math.min(devicePixelRatio || 1, 2);
-    for (const c of [glc, ov]) { c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); }
+    GDPR = Math.min(DPR, 1.5); // la Terre n'a pas besoin de la finesse du texte : près de moitié moins de points à calculer
+    glc.width = Math.round(W * GDPR); glc.height = Math.round(H * GDPR); ov.width = Math.round(W * DPR); ov.height = Math.round(H * DPR); drawn = '';
     if (gl) gl.viewport(0, 0, glc.width, glc.height);
     kick();
   }
@@ -282,8 +283,7 @@
   }
   function showZoom(id) {
     const z = D.zooms[id];
-    scene = { zoomId: id, z, max: 1e9 }; sceneAt = performance.now(); figTo = 0; legend.hidden = false; legend.className = 'glegend zoom';
-    legend.innerHTML = `<b>${esc(z.titre)}</b>${z.legende.map(([c, l]) => `<i style="--c:${esc(c)}">${esc(l)}</i>`).join('')}<span class="zb">Riposte</span><span class="r">Offensive</span><span class="o">Flux ou aide</span>`;
+    scene = { zoomId: id, z, max: 1e9 }; sceneAt = performance.now(); figTo = 0; placeLegend(id, true);
     flyTo(z.vue[0], z.vue[1], zoomFor(z.bbox) * (z.vue[2] || 1)); kick();
   }
 
@@ -299,15 +299,33 @@
     }
     return out;
   }
-  function trace(c, pts, lat, lon, part = 1) { // trace la ligne sur la sphère ; renvoie les deux derniers points dessinés
+  // comme dans un jeu : un trait hors de l'écran n'est pas dessiné. Chaque trait garde son centre, son étendue et sa longueur.
+  const extents = new WeakMap();
+  function extent(pts) {
+    let x = extents.get(pts);
+    if (x) return x;
+    let X = 0, Y = 0, Z = 0, len = 0;
+    for (const [la, lo] of pts) { X += Math.cos(la * RAD) * Math.cos(lo * RAD); Y += Math.cos(la * RAD) * Math.sin(lo * RAD); Z += Math.sin(la * RAD); }
+    const c = { lat: Math.atan2(Z, Math.hypot(X, Y)) / RAD, lon: Math.atan2(Y, X) / RAD };
+    let r = 0;
+    pts.forEach(([la, lo], i) => { r = Math.max(r, angle(c, { lat: la, lon: lo })); if (i) len += angle({ lat: pts[i - 1][0], lon: pts[i - 1][1] }, { lat: la, lon: lo }); });
+    extents.set(pts, (x = { c, r, len }));
+    return x;
+  }
+  let cap = 90; // l'angle de la Terre visible à l'écran, en degrés
+  const inView = (pts, lat, lon) => { const x = extent(pts); return angle({ lat, lon }, x.c) <= cap + x.r + 1; };
+  // trace la ligne sur la sphère ; renvoie les deux derniers points. « cut » : sauter les morceaux hors écran (jamais pour une surface)
+  function trace(c, pts, lat, lon, part = 1, cut = false) {
     const n = Math.max(2, Math.ceil(pts.length * part));
-    let prev = null, last = null, pen = false;
+    let prev = null, last = null, q = null, qo = 0, down = false;
     c.beginPath();
+    if (cut && !inView(pts, lat, lon)) return [null, null];
     for (let i = 0; i < n && i < pts.length; i++) {
       const [x, y, z] = project(pts[i][0], pts[i][1], lat, lon);
-      if (z <= 0.02) { pen = false; continue; }
-      if (pen) c.lineTo(x, y); else c.moveTo(x, y);
-      pen = true;
+      if (z <= 0.02) { q = null; down = false; continue; }
+      const o = cut ? (x < -40 ? 1 : x > W + 40 ? 2 : 0) | (y < -40 ? 4 : y > H + 40 ? 8 : 0) : 0;
+      if (q && !(o & qo)) { if (!down) { c.moveTo(q[0], q[1]); down = true; } c.lineTo(x, y); } else down = false;
+      q = [x, y]; qo = o;
       if (!last || Math.hypot(x - last[0], y - last[1]) > 3) { prev = last; last = [x, y]; }
     }
     return [prev, last];
@@ -381,20 +399,34 @@
     riverNames(c, b.fleuves, [(scene.core[1] + scene.core[3]) / 2, (scene.core[0] + scene.core[2]) / 2], lat, lon, taken);
   }
   function drawZoom(c, now, lat, lon) {
-    const z = scene.z, rel = view.z / zoomFor(z.bbox), taken = [];
-    c.lineCap = 'round'; c.lineJoin = 'round';
+    drawPlace(c, now, scene.z, lat, lon);
+    drawArrows(c, scene.z.fleches || [], now, lat, lon);
+  }
+  // un passage (canal ou détroit) : son tracé exact, ses ports, ses eaux ; plus on zoome, plus il y en a
+  function drawPlace(c, now, z, lat, lon) {
+    const rel = view.z / zoomFor(z.bbox), taken = [], grow = reduce || !scene ? 1 : inOut(clamp((now - sceneAt - 800) / 2200));
+    c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
+    if (z.fleuves) keyRivers(c, z.fleuves, lat, lon);
     for (const r of z.routes) {
-      trace(c, smooth(r), lat, lon, reduce ? 1 : inOut(clamp((now - sceneAt - 800) / 2200)));
-      c.strokeStyle = 'rgba(255,186,73,.3)'; c.lineWidth = 8; c.stroke(); c.strokeStyle = '#ffc45e'; c.lineWidth = 2.2; c.stroke();
-      if (!reduce) { c.setLineDash([1, 17]); c.lineDashOffset = -now / 38; c.strokeStyle = '#fff6dd'; c.lineWidth = 4.2; c.stroke(); c.setLineDash([]); }
+      trace(c, curve(r), lat, lon, grow, true);
+      c.strokeStyle = 'rgba(255,186,73,.26)'; c.lineWidth = 7; c.stroke(); c.strokeStyle = '#ffc45e'; c.lineWidth = 2; c.stroke();
+      if (!reduce) { flowing = true; c.setLineDash([1, 17]); c.lineDashOffset = -now / 38; c.strokeStyle = '#fff6dd'; c.lineWidth = 4; c.stroke(); c.setLineDash([]); }
     }
-    for (const l of z.lignes || []) { trace(c, curve(l), lat, lon); c.setLineDash([7, 6]); c.lineWidth = 1.6; c.strokeStyle = 'rgba(244,238,220,.7)'; c.stroke(); c.setLineDash([]); }
-    drawArrows(c, z.fleches || [], now, lat, lon);
+    if (z.canal && RELIEF.geo) { // le canal lui-même, d'après la carte, par-dessus la route
+      c.beginPath();
+      for (const { nom, p } of RELIEF.geo.canaux) {
+        if (nom !== z.canal) continue;
+        for (let i = 0; i < p.length; i += 2) { const [x, y] = project(p[i + 1], p[i], lat, lon); if (i) c.lineTo(x, y); else c.moveTo(x, y); }
+      }
+      c.strokeStyle = 'rgba(6,14,24,.85)'; c.lineWidth = 9; c.stroke(); c.strokeStyle = '#8fe0ff'; c.lineWidth = 4.5; c.stroke();
+      if (!reduce) { flowing = true; c.setLineDash([1, 14]); c.lineDashOffset = -now / 40; c.strokeStyle = '#fff'; c.lineWidth = 3; c.stroke(); c.setLineDash([]); }
+    }
+    for (const l of z.lignes || []) { trace(c, curve(l), lat, lon, 1, true); c.setLineDash([7, 6]); c.lineWidth = 1.6; c.strokeStyle = 'rgba(244,238,220,.7)'; c.stroke(); c.setLineDash([]); }
     c.textBaseline = 'middle';
     // niveau 1 : les grands repères ; les suivants apparaissent quand on zoome
     for (const [name, a, b, level] of z.points) {
-      if (level === 2 && rel < 1.35) continue;
-      if (level === 3 && rel < 2.6) continue;
+      if (level === 2 && rel < 1.1) continue;
+      if (level === 3 && rel < 2.2) continue;
       const [x, y, v] = project(a, b, lat, lon);
       if (v <= 0.05) continue;
       c.font = `600 ${phone() ? 11.5 : 13}px Inter, system-ui, sans-serif`;
@@ -407,11 +439,39 @@
       c.font = kind === 'z' ? `600 11px Inter, system-ui, sans-serif` : `italic 400 ${phone() ? 12 : 14}px "Source Serif 4", Georgia, serif`;
       label(c, taken, kind === 'z' ? name.toUpperCase() : name, x, y, { center: true, color: kind === 'z' ? '#d8cfae' : '#a9cdf0' });
     }
+    if (z.fleuves) riverNames(c, z.fleuves.map((k) => [k]), [(z.bbox[1] + z.bbox[3]) / 2, (z.bbox[0] + z.bbox[2]) / 2], lat, lon, taken);
+    c.restore();
+  }
+  // le passage qui est sous nos yeux quand on zoome assez près, sans avoir rien à cliquer
+  const PLACES = Object.entries(D.zooms);
+  let local = null;
+  function localPlace() {
+    if (scene || tab === 'batailles') return null;
+    for (const [id, z] of PLACES) {
+      const [w, s, e, n] = z.bbox, mx = (e - w) * 0.25, my = (n - s) * 0.25, lo = ((view.lon - w + 540) % 360) - 180 + w;
+      if (view.lat >= s - my && view.lat <= n + my && lo >= w - mx && lo <= e + mx && view.z >= zoomFor(z.bbox) * 0.5) return id;
+    }
+    return null;
+  }
+  // la légende du passage : ce qu'on voit à l'écran, expliqué
+  const reperes = (z) => `<ul class="grep">${(z.reperes || []).map(([k, n, t]) => `<li class="${esc(k)}"><strong>${esc(n)}</strong> <span>${esc(t)}</span></li>`).join('')}</ul>`;
+  function placeLegend(id, arrows) {
+    const z = D.zooms[id], types = arrows ? [...new Set((z.fleches || []).map((a) => a[2]))] : [];
+    legend.hidden = false; legend.className = 'glegend lieu'; legend.dataset.lieu = id;
+    legend.innerHTML = `<b>${esc(z.titre)}</b>${reperes(z)}${types.length ? `<p>${[['r', 'Offensive'], ['b', 'Riposte'], ['o', 'Flux ou aide']].filter(([k]) => types.includes(k)).map(([k, l]) => `<span class="${k}">${l}</span>`).join('')}</p>` : ''}`;
+  }
+  function localLegend(id) {
+    wrap.classList.toggle('lieu', !!(id || scene?.zoomId));
+    if (scene) return;
+    if (id) { if (legend.hidden || legend.dataset.lieu !== id) placeLegend(id); }
+    else if (legend.dataset.lieu) { delete legend.dataset.lieu; legend.hidden = true; if (C.era) eraLegend(); }
   }
 
   /* ---------- dessin ---------- */
   let raf = 0, held = false, explore = false;
-  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  // « liveUntil » : les traits animés s'arrêtent après 10 s sans rien toucher ; ensuite plus aucun dessin
+  let liveUntil = 0, busyDraw = true, flowing = false, lastPaint = 0;
+  const kick = () => { liveUntil = performance.now() + 10000; if (!raf) raf = requestAnimationFrame(frame); };
   // des zones ou des flèches à l'écran : plus de photo (floue de près), même vu de loin, seulement le relief
   const figured = () => !!(C.era || scene
     || (tab !== 'chrono' && (tab === 'axes' || active >= 0))
@@ -421,6 +481,8 @@
   function frame(now) {
     raf = 0;
     if (!W || document.hidden) return;
+    if (!busyDraw && now - lastPaint < 30) { raf = requestAnimationFrame(frame); return; } // seuls les traits bougent : 30 images par seconde suffisent
+    lastPaint = now;
     const dt = Math.min(64, lastNow ? now - lastNow : 16); lastNow = now;
     const ease = (ms) => 1 - Math.exp(-dt / ms);
     if (flight) {
@@ -431,9 +493,9 @@
     }
     if (scene?.ready) figTo = view.z > scene.max ? 0 : 1; // zoomé bien au-delà de la carte : la vue détaillée prend le relais
     figA += (figTo - figA) * ease(220);
-    const drift = reduce || flight || scene || held || active >= 0 || C.sel >= 0 || view.z > 1.2 ? 0 : Math.sin(now / 9000) * 2.5 / view.z;
-    const lat = view.lat, lon = view.lon + drift;
+    const lat = view.lat, lon = view.lon;
     const g = geom(); R = g.base * view.z; CX = g.cx; CY = g.cy;
+    const far = Math.hypot(Math.max(CX, W - CX), Math.max(CY, H - CY)) + 40; cap = far >= R ? 90 : Math.asin(far / R) / RAD;
     follow(now);
     // la photo laisse place à la carte dès que la Terre commence à remplir l'écran, ou qu'il y a des figurés
     const near = smoothZ(view.z);
@@ -441,15 +503,24 @@
     ERA.a += ((C.era && ERA.id === C.era ? 1 : 0) - ERA.a) * ease(170);
     DET.a = DET.cur && DET.cur.key === C.era && DET.on ? DET.a + (1 - DET.a) * ease(90) : 0;
     DET.mix = Math.min(1, DET.mix + dt / 200);
-    if (gl && texReady) {
-      gl.uniform2f(U.c, CX * DPR, (H - CY) * DPR); gl.uniform1f(U.r, R * DPR);
+    // les fondus finis sont calés net : sinon la carte se redessinerait sans fin pour rien
+    let fading = DET.mix < 1;
+    const snap = (v, to) => { if (Math.abs(to - v) < 0.004) return to; fading = true; return v; };
+    figA = snap(figA, figTo); baseA = snap(baseA, baseReady ? (figured() ? 1 : near) : 0); ERA.a = snap(ERA.a, C.era && ERA.id === C.era ? 1 : 0);
+    if (DET.a) DET.a = snap(DET.a, 1);
+    const state = [CX, CY, R, lat, lon, figA, baseA, near, ERA.a, DET.a, DET.mix, ...boxRad, ...DET.box, ...DET.pbox, texV, GDPR, glc.width, glc.height].join();
+    if (gl && texReady && state !== drawn) {
+      drawn = state;
+      gl.uniform2f(U.c, CX * GDPR, (H - CY) * GDPR); gl.uniform1f(U.r, R * GDPR);
       gl.uniform1f(U.lat0, lat * RAD); gl.uniform1f(U.lon0, lon * RAD); gl.uniform1f(U.dim, 1); gl.uniform1f(U.figA, figA); gl.uniform4fv(U.box, boxRad);
       gl.uniform1f(U.baseA, baseA); gl.uniform1f(U.near, near); gl.uniform1f(U.eraA, ERA.a);
       gl.uniform1f(U.detA, DET.a); gl.uniform4fv(U.dbox, DET.box); gl.uniform4fv(U.pbox, DET.pbox); gl.uniform1f(U.mixA, DET.mix);
       gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
+    flowing = false;
     drawRoutes(now, lat, lon);
-    if (!reduce || flight || DET.mix < 1 || Math.abs(figTo - figA) > 0.01) kick();
+    busyDraw = !!flight || fading || now - sceneAt < 5000 || now - shownAt < 4000 || now - DET.moved < 250;
+    if (!raf && (busyDraw || (flowing && !reduce && now < liveUntil))) raf = requestAnimationFrame(frame);
   }
   const cache = new Map();
   const dense = (r) => cache.get(r) || (cache.set(r, densify(r)), cache.get(r));
@@ -467,8 +538,14 @@
       hidden = (x, y) => before(x, y) || (x > l && y > t && y < b);
     }
     badges = [];
-    if (!scene) drawNames(c, lat, lon);
+    local = localPlace();
+    localLegend(local);
+    if (!scene && !local) drawNames(c, lat, lon); else named = [];
     drawScale(c);
+    drawContent(c, now, lat, lon);
+    if (local) drawPlace(c, now, D.zooms[local], lat, lon);
+  }
+  function drawContent(c, now, lat, lon) {
     if (tab === 'chrono') { (scene?.zoomId ? drawZoom : drawChrono)(c, now, lat, lon); return; }
     if (scene) { (scene.zoomId ? drawZoom : drawBattle)(c, now, lat, lon); return; }
     c.lineCap = 'round'; c.lineJoin = 'round';
@@ -493,17 +570,10 @@
   }
 
   function drawRoute(c, now, r, lat, lon, grow, strength) {
-    const pts = dense(r), n = Math.ceil(pts.length * grow);
-    c.beginPath(); let pen = false;
-    for (let i = 0; i < n; i++) {
-      const [x, y, z] = project(pts[i][0], pts[i][1], lat, lon);
-      if (z <= 0.02) { pen = false; continue; }
-      if (pen) c.lineTo(x, y); else c.moveTo(x, y);
-      pen = true;
-    }
+    trace(c, dense(r), lat, lon, grow, true);
     c.setLineDash([]); c.strokeStyle = `rgba(255,186,73,${0.28 * strength})`; c.lineWidth = 7; c.stroke();
     c.strokeStyle = `rgba(255,196,94,${0.35 + 0.65 * strength})`; c.lineWidth = 2.2; c.stroke();
-    if (!reduce && strength > 0.7) { c.setLineDash([1, 17]); c.lineDashOffset = -now / 38; c.strokeStyle = '#fff6dd'; c.lineWidth = 4.2; c.stroke(); c.setLineDash([]); }
+    if (!reduce && strength > 0.7) { flowing = true; c.setLineDash([1, 17]); c.lineDashOffset = -now / 38; c.strokeStyle = '#fff6dd'; c.lineWidth = 4.2; c.stroke(); c.setLineDash([]); }
   }
   // la vue d'ensemble : tous les axes (ou toutes les batailles), numérotés comme dans la liste, et qu'on peut toucher
   let badges = [];
@@ -567,12 +637,12 @@
     const shift = Math.round((b[0] + b[2] - v[0] - v[2]) / 720) * 360;
     return v[1] >= b[1] && v[3] <= b[3] && (b[2] - b[0] >= 359 || (v[0] + shift >= b[0] && v[2] + shift <= b[2]));
   };
-  let placesAt = 0;
+  let placesAt = 0, placesLater = 0;
   // deux temps : un brouillon presque immédiat (même en plein mouvement ou vers la destination d'un vol),
   // puis la version nette dès que la main s'arrête ; l'ancienne reste dessous et fond dans la nouvelle
   function follow(now) {
     const moving = !!flight || pointers.size > 0 || now - DET.moved < 130;
-    if (!moving && now - placesAt > 240) { placesAt = now; updatePlaces(); }
+    if (!moving) { if (now - placesAt > 240) { placesAt = now; updatePlaces(); } else { clearTimeout(placesLater); placesLater = setTimeout(kick, 260); } }
     const at = flight ? { lat: flight.from.lat + flight.dlat, lon: flight.from.lon + flight.dlon, z: flight.z } : view;
     DET.on = view.z >= 1.45;
     if (at.z < 1.45 || (DET.busy && now - DET.busy < 2500)) return;
@@ -659,7 +729,7 @@
   function eraLegend() {
     const p = epoque();
     if (!p) { if (legend.classList.contains('epoque')) legend.hidden = true; return; }
-    legend.hidden = false; legend.className = 'glegend epoque';
+    legend.hidden = false; legend.className = 'glegend epoque'; delete legend.dataset.lieu;
     legend.innerHTML = `<b>${esc(p.court)} : ${esc(p.titre)}</b><small>${esc(p.resume)}</small>${p.camps.map((c) => `<i style="--c:${esc(c.couleur)}">${esc(c.nom)}</i>`).join('')}<div class="gepb"><button type="button" data-era="monde">Voir le monde</button><button type="button" data-era="">Revenir à aujourd'hui</button></div>`;
   }
   function setEra(id) {
@@ -793,9 +863,11 @@
   const curves = new Map();
   const curve = (pts) => curves.get(pts) || (curves.set(pts, smooth(unwrap(pts))), curves.get(pts));
   function arrow(c, pts, type, lat, lon, grow, k, now) {
-    const [prev, last] = trace(c, curve(pts), lat, lon, grow);
+    const [prev, last] = trace(c, curve(pts), lat, lon, grow, true);
+    if (!last) return;
+    if (view.z > 6) k *= 0.62; // de près, la flèche s'affine pour laisser voir la carte
     c.lineWidth = 7.5 * k; c.strokeStyle = 'rgba(6,10,18,.65)'; c.stroke(); c.lineWidth = 3.8 * k; c.strokeStyle = TYPE[type]; c.stroke();
-    if (!reduce && now) { c.setLineDash([2, 16]); c.lineDashOffset = -now / 42; c.lineWidth = 3.8 * k; c.strokeStyle = 'rgba(255,255,255,.7)'; c.stroke(); c.setLineDash([]); }
+    if (!reduce && now) { flowing = true; c.setLineDash([2, 16]); c.lineDashOffset = -now / 42; c.lineWidth = 3.8 * k; c.strokeStyle = 'rgba(255,255,255,.7)'; c.stroke(); c.setLineDash([]); }
     if (!prev) return;
     const a = Math.atan2(last[1] - prev[1], last[0] - prev[0]), h = 12 * k;
     c.beginPath(); c.moveTo(last[0] + Math.cos(a) * h * 0.8, last[1] + Math.sin(a) * h * 0.8);
@@ -827,6 +899,8 @@
   /* ---------- la chronologie : tous les événements, filtres, fiche et frise ---------- */
   const panel = $('.gpanel'), card = $('.gcard'), listEl = $('.glist'), listBox = $('.gliste'), frise = $('.gfrise'), bar = $('.gbar'), ticks = $('.gticks'), cursor = $('.gcur'), play = $('.gplay');
   const C = { era: '', chap: '', arrows: false, q: '', sel: -1, hover: -1, list: [], play: 0, x: new Map() };
+  const RANK = D.events.map((e) => (e.z || e.b ? 3 : e.fl ? 2 : 1));
+  let shown = []; // les points réellement à l'écran
   const plain = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   const when = (e) => e.y + Math.max(0, MOIS.findIndex((m) => e.d.includes(m))) / 12;
@@ -861,6 +935,12 @@
   // le centre et le zoom qui montrent l'événement et toutes ses flèches
   function fit(e) {
     const pts = [e.p, ...(e.fl || []).flatMap((a) => a[3])];
+    const place = e.z && D.zooms[e.z];
+    if (place) {
+      const [w, s, x, n] = place.bbox, mx = (x - w) / 2, my = (n - s) / 2;
+      const inside = pts.every(([la, lo]) => la >= s - my && la <= n + my && lo >= w - mx && lo <= x + mx);
+      if (inside || /canal|détroit/i.test(e.t)) return { lat: place.vue[0], lon: place.vue[1], theta: 0, z: zoomFor(place.bbox) * 0.85, place: true };
+    }
     let X = 0, Y = 0, Z = 0;
     for (const [la, lo] of pts) { X += Math.cos(la * RAD) * Math.cos(lo * RAD); Y += Math.cos(la * RAD) * Math.sin(lo * RAD); Z += Math.sin(la * RAD); }
     const lat = Math.atan2(Z, Math.hypot(X, Y)) / RAD, lon = Math.atan2(Y, X) / RAD;
@@ -887,6 +967,9 @@
     const row = listEl.querySelector(`[data-ev="${i}"]`);
     if (row) listBox.scrollTop = row.offsetTop - listBox.clientHeight / 2;
     const f = fit(e);
+    // sur téléphone, la carte est petite : sa légende n'y garde que les noms, les explications sont dans la fiche
+    if (f.place && phone()) card.querySelector('.gnoms').insertAdjacentHTML('beforebegin', reperes(D.zooms[e.z]));
+    if (f.place && e.fl) card.querySelector('.gnoms').insertAdjacentHTML('beforebegin', '<p class="gzooms"><button type="button" data-world>Voir sa route dans le monde</button></p>');
     flyTo(f.lat, f.lon, f.z);
   }
   function step(d) {
@@ -932,9 +1015,11 @@
     if (ep && !sel) { // à une époque : toutes les offensives en même temps
       const grow = reduce ? 1 : inOut(clamp((now - sceneAt - 250) / 1500)), k = view.z < 2 ? 0.62 : view.z < 6 ? 0.8 : 1;
       c.lineCap = 'round'; c.lineJoin = 'round';
-      if (grow > 0) for (const i of C.list) for (const [, , type, pts] of D.events[i].fl || []) arrow(c, pts, type, lat, lon, grow, i === C.hover ? k * 1.5 : k, i === C.hover ? now : 0);
+      // vues de loin, les toutes petites flèches attendent qu'on zoome
+      if (grow > 0) for (const i of C.list) for (const [, , type, pts] of D.events[i].fl || []) if (extent(curve(pts)).len * RAD * R > (ph ? 22 : 30)) arrow(c, pts, type, lat, lon, grow, i === C.hover ? k * 1.5 : k, i === C.hover ? now : 0);
     }
-    if (sel?.fl) drawArrows(c, sel.fl, now, lat, lon);
+    // sur la carte d'un passage, son tracé exact remplace les grandes flèches de commerce venues du monde entier
+    if (sel?.fl) drawArrows(c, local ? sel.fl.filter((a) => a[2] !== 'o') : sel.fl, now, lat, lon);
     if (sel?.k) { keyRivers(c, sel.k, lat, lon); riverNames(c, sel.k, sel.p, lat, lon, taken); }
     if (sel?.n && !flight) { // villes et fleuves autour d'un événement local
       c.textBaseline = 'middle';
@@ -947,20 +1032,35 @@
         else if (name !== sel.t) { c.fillStyle = '#e6dfc8'; c.fillRect(x - 3, y - 3, 6, 6); label(c, taken, name, x, y, { color: '#e6dfc8' }); }
       }
     }
-    c.textBaseline = 'middle'; c.font = `600 ${ph ? 11 : 12}px Inter, system-ui, sans-serif`;
-    let labels = 0;
-    for (const i of C.list) {
+    // comme des points d'intérêt dans un jeu : les grands repères d'abord, jamais les uns sur les autres ;
+    // les autres apparaissent en zoomant. Un événement ouvert laisse la place à ses seuls figurés.
+    const near = local ? 46 : sel ? 40 : (view.z < 1.6 ? 58 : view.z < 3 ? 46 : view.z < 8 ? 34 : 22) - (ph ? 6 : 0);
+    const main = !sel && !ep && !C.chap && !C.q && !C.arrows && view.z < 1.6;
+    const cand = [];
+    if (!sel || view.z >= 3) for (const i of C.list) {
       if (i === C.sel) continue;
-      const e = D.events[i], [x, y, z] = project(e.p[0], e.p[1], lat, lon);
-      if (z <= 0.05 || x < 0 || x > W || y < 0 || y > H) continue;
+      const e = D.events[i];
+      if (main && RANK[i] < 2) continue;
+      const [x, y, z] = project(e.p[0], e.p[1], lat, lon);
+      if (z <= (view.z < 1.6 ? 0.2 : 0.05) || x < 0 || x > W || y < 0 || y > H || hidden(x, y)) continue;
       const war = ep && !sel && e.fl?.some((a) => a[2] === 'r');
+      cand.push({ i, e, x, y, war, w: (i === C.hover ? 100 : 0) + (war ? 10 : 0) + RANK[i] });
+    }
+    cand.sort((p, q) => q.w - p.w || p.i - q.i);
+    shown = sel ? [C.sel] : [];
+    c.textBaseline = 'middle'; c.font = `600 ${ph ? 11 : 12}px Inter, system-ui, sans-serif`;
+    const kept = [];
+    let labels = 0;
+    for (const { i, e, x, y, war } of cand) {
+      if (kept.some(([a, b]) => (a - x) ** 2 + (b - y) ** 2 < near * near)) continue;
+      kept.push([x, y]); shown.push(i);
       if (war) { // un combat : pastille rouge barrée
         const r = ph ? 5.5 : 7;
         c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.fillStyle = '#d8483c'; c.fill(); c.lineWidth = 1.6; c.strokeStyle = '#fff6dd'; c.stroke();
         c.beginPath(); c.moveTo(x - r * 0.45, y - r * 0.45); c.lineTo(x + r * 0.45, y + r * 0.45); c.moveTo(x + r * 0.45, y - r * 0.45); c.lineTo(x - r * 0.45, y + r * 0.45); c.stroke();
-      } else { c.beginPath(); c.arc(x, y, sel ? 2.4 : ph ? 3 : 3.6, 0, 6.2832); c.fillStyle = sel ? 'rgba(255,214,140,.5)' : '#ffd58a'; c.fill(); c.lineWidth = 1.2; c.strokeStyle = 'rgba(40,24,0,.85)'; c.stroke(); }
+      } else { c.beginPath(); c.arc(x, y, sel ? 2.8 : ph ? 3 : RANK[i] > 1 ? 4.2 : 3, 0, 6.2832); c.fillStyle = sel ? 'rgba(255,214,140,.7)' : '#ffd58a'; c.fill(); c.lineWidth = 1.2; c.strokeStyle = 'rgba(40,24,0,.85)'; c.stroke(); }
       // les noms apparaissent en zoomant (à une époque : ceux des combats tout de suite), là où il reste de la place
-      if (!sel && (war ? !ph || view.z > 2 : view.z > 3) && labels < (ph ? 9 : ep ? 24 : 30)) {
+      if (!sel && !local && (war ? !ph || view.z > 2 : view.z > 3) && labels < (ph ? 9 : ep ? 24 : 30)) {
         const w = c.measureText(e.t).width;
         const tx = x + 9 + w > W - 6 ? x - 9 - w : x + 9;
         if (!taken.some((t) => Math.abs(t[1] - y) < 16 && tx < t[0] + t[2] && tx + w > t[0])) { label(c, taken, e.t, x, y); labels++; }
@@ -969,11 +1069,11 @@
     if (sel) {
       const [x, y, z] = project(sel.p[0], sel.p[1], lat, lon);
       if (z > 0.02) {
-        const pulse = reduce ? 0 : (now % 1800) / 1800;
+        const pulse = reduce ? 0 : (now % 1800) / 1800; flowing = flowing || !reduce;
         c.beginPath(); c.arc(x, y, 7 + pulse * 16, 0, 6.2832); c.lineWidth = 2; c.strokeStyle = `rgba(255,236,190,${0.8 * (1 - pulse)})`; c.stroke();
         c.beginPath(); c.arc(x, y, 6, 0, 6.2832); c.fillStyle = '#fff6dd'; c.fill(); c.lineWidth = 2.5; c.strokeStyle = '#8a4b00'; c.stroke();
         c.font = `700 ${ph ? 12.5 : 14}px Inter, system-ui, sans-serif`;
-        label(c, taken, sel.t, x, y - 18, { center: true });
+        if (!local) label(c, taken, sel.t, x, y - 18, { center: true }); // sur un passage, la fiche à gauche dit déjà le titre
       }
     }
     if (C.hover >= 0 && C.hover !== C.sel) {
@@ -985,7 +1085,7 @@
   function hit(cx, cy, far) {
     const box = stage.getBoundingClientRect(), x = cx - box.left, y = cy - box.top;
     let best = -1, d = far;
-    for (const i of C.list) {
+    for (const i of shown) {
       const e = D.events[i], [px, py, pz] = project(e.p[0], e.p[1], view.lat, view.lon);
       if (pz <= 0.05) continue;
       const h = Math.hypot(px - x, py - y) - (i === C.sel ? 4 : 0);
@@ -1027,6 +1127,7 @@
       return;
     }
     const st = e.target.closest('[data-step]'); if (st) { stopPlay(); step(+st.dataset.step); return; }
+    if (e.target.closest('[data-world]')) { const ev = D.events[C.sel]; const f = fit({ ...ev, z: '' }); flyTo(f.lat, f.lon, f.z); return; }
     const zb = e.target.closest('[data-zoom]');
     if (zb) { stopPlay(); openZoom(card.querySelector('.gzoomtxt'), zb.dataset.zoom); return; }
     const ph = e.target.closest('[data-ph]');
@@ -1063,6 +1164,7 @@
   const which = h === 'chronologie' ? 'chrono' : h === 'batailles' || D.batailles.some((b) => b.id === h) ? 'batailles' : 'axes';
   const at = which === 'chrono' ? -1 : D[which].findIndex((s) => s.id === h);
   RELIEF.load().then(() => kick());
+  document.fonts?.ready.then(() => kick());
   layout(); build(which);
   if (at >= 0) open(at);
   addEventListener('load', () => layout());

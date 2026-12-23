@@ -320,6 +320,15 @@ Page **Globe** (menu ☰, ou Outils de révision → « Se repérer » → « Le
 - **De près** : plus de photo, une carte en **aplats nets** avec le **relief** et les profondeurs de la mer. Le monde entier en relief est prêt d'avance ; la zone regardée est ensuite repeinte en plus fin, d'abord en brouillon pendant le mouvement, puis nette. Côtes, lacs, fleuves, canaux, noms des pays, villes, mers, déserts et montagnes, et **échelle en kilomètres**.
 - **Dès qu'il y a des zones ou des flèches** (axes, batailles, époque, événement avec mouvements, zoom sur un détroit) : la photo de la Terre disparaît, **même de loin**. Il reste la carte avec son relief, pour que les figurés se lisent bien.
 
+### Plus on zoome, plus on voit
+
+Comme dans un jeu vidéo, le globe n'affiche que ce qui est à l'écran et utile à cette distance.
+
+- **Chronologie** : de loin, seuls les grands repères (événements avec des mouvements, un zoom ou une bataille) ; les autres points apparaissent en zoomant, sans se chevaucher. Quand un événement est ouvert, les autres points disparaissent (ils reviennent, petits, en zoomant).
+- **Canaux et détroits** : dès qu'on est assez près (Suez, Panama, Gibraltar, Malacca, Bab el-Mandeb, Ormuz, détroits turcs, Taïwan), la carte du passage s'affiche toute seule avec **sa propre légende** : ce qu'on voit (canal, ports, lacs, fleuve, rives) expliqué en une ligne. À Suez, le canal est tracé précisément et le **Nil** est nommé à côté. Sur téléphone, la légende ne garde que les noms ; les explications sont dans la fiche.
+- Ouvrir un événement qui porte sur un canal ou un détroit (« Ouverture du canal de Suez ») mène directement à cette carte ; **« Voir sa route dans le monde »** montre le trajet complet. Les routes maritimes passent par la mer et par les canaux.
+- Les traits animés s'arrêtent après dix secondes sans rien toucher, et la carte ne se redessine que quand quelque chose change : l'ordinateur chauffe moins et le globe reste fluide.
+
 ### Les époques d'un lieu
 
 Quand on a assez zoomé sur un lieu (moins de 2 700 km de large à l'écran), des **boutons apparaissent à droite** : les époques qui ont marqué ce lieu (pour Suez : 1869, 1917, 1942, 1948, 1956, 1973…). Toucher un bouton passe **tout le globe** à cette époque :
@@ -350,7 +359,7 @@ Les frontières des époques sont **approximatives** (elles servent à voir les 
 - un événement de la chronologie = une ligne dans **`globe-evenements.txt`** (le format est expliqué en tête du fichier, avec `>année` pour la fin d'un conflit et `&fleuve` pour les fleuves qui ont compté) ;
 - les époques (dates, camps, couleurs, pays de chaque camp) sont dans **`globe-epoques.json`** ;
 - les axes, les batailles et la liste des noms de code (`codes`) sont dans **`globe.json`** ;
-- les zooms détaillés (boîte, ports, flèches datées, textes) sont dans **`globe-zooms.json`** ; il n'y a plus d'image à fabriquer, le relief est peint sur place (seule la cuvette de Diên Biên Phu a une image, `outils/assets/globe/dbp.png`) ;
+- les zooms détaillés (boîte, ports, flèches datées, textes, `reperes` pour la légende du passage, `canal` et `fleuves` à mettre en avant) sont dans **`globe-zooms.json`** ; il n'y a plus d'image à fabriquer, le relief est peint sur place (seule la cuvette de Diên Biên Phu a une image, `outils/assets/globe/dbp.png`) ;
 - le monde en relief vu de près (`relief-monde.webp`) est fabriqué par `outils/carte/generer-relief-monde.mjs`, à relancer seulement si les couleurs du relief changent ;
 - les côtes, fleuves, villes et noms viennent de `outils/carte/generer-detail.py` (données Natural Earth, domaine public), les frontières des époques de `outils/carte/generer-frontieres.py` (historical-basemaps, licence GPL-3.0, voir `outils/carte/LICENCE-frontieres.txt`) ; le relief vient des tuiles d'altitude AWS Open Data ; la photo de la Terre est celle de la NASA (Blue Marble).
 
