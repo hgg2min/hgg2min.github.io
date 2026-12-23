@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>{{TITRE}}</title>
+<script>
+// Aperçu réservé au compte administrateur : les autres retrouvent l'accueil habituel.
+(function () { function sortir() { try { if (localStorage.getItem('apercu') !== '1') location.replace('index.html' + location.hash); } catch (e) { location.replace('index.html'); } } sortir(); addEventListener('apercu', sortir); })();
+</script>
+<meta name="description" content="{{SOUSTITRE}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Stardos+Stencil:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* bouton vers les outils de révision : grand bandeau sous l'accueil */
+.rev-btn{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:22px;padding:clamp(22px,2.6vw,30px);
+  border-radius:20px;color:#fff;text-decoration:none;overflow:hidden;background:radial-gradient(110% 140% at 100% 0%,#2D4466 0%,#1A2536 45%,#121820 100%);
+  box-shadow:0 14px 34px rgba(18,24,32,.28);transition:transform .18s,box-shadow .18s}
+.rev-btn:hover{transform:translateY(-2px);box-shadow:0 20px 44px rgba(18,24,32,.36)}
+.rev-btn small{font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#F2C94C}
+.rev-btn h2{color:#fff;font-size:clamp(28px,3.6vw,42px);margin:4px 0 6px}
+.rev-btn p{margin:0;font-size:15.5px;opacity:.82;max-width:34em}
+.rev-btn .tiles{display:flex;gap:10px}
+.rev-btn .tile{display:flex;flex-direction:column;align-items:center;gap:8px;width:104px;padding:14px 8px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:13px;font-weight:600}
+.rev-btn .tile svg{width:32px;height:32px;fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rev-btn .arrow{justify-self:start;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:#F2C94C;color:#1C1C1A;font-weight:700;font-size:14.5px}
+.rev-btn .tile{flex:1;width:auto;text-align:center}
+
+/* accueil « bento » (inspiré d'Apple, Linear, Duolingo) : en-tête centré + grande recherche,
+   puis « Aujourd'hui » en tuiles de tailles différentes, puis programme et calendrier côte à côte */
+body .hero>.wrap,body main.wrap,body footer.wrap{max-width:min(1880px,100%);padding-left:max(3vw,16px,env(safe-area-inset-left,0px));padding-right:max(3vw,16px,env(safe-area-inset-right,0px))}
+.hero .wrap{display:block}
+.mast{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(22px,3vw,40px);align-items:center;margin:0 0 clamp(26px,3.5vw,40px)}
+.mast .mark{width:clamp(110px,12vw,160px);height:auto;border-radius:clamp(26px,2.8vw,36px);box-shadow:0 18px 40px rgba(0,0,0,.32),0 0 0 1px rgba(242,201,76,.22)}
+.mast h1{font-size:clamp(40px,5vw,68px);line-height:1.02;letter-spacing:-.015em;margin:0}
+.mast p.lead{margin:12px 0 18px;max-width:52em;font-size:16px}
+.mast .search{max-width:560px;margin:0}
+.mast .search input{font-size:16px;padding:12px 18px;border-radius:999px}
+.mast .search .btn{border-radius:999px;padding-inline:20px}
+.search .sw{position:relative;flex:1;display:flex;min-width:0}.search .sw input{flex:1;min-width:0}
+.sugg{position:absolute;z-index:40;top:calc(100% + 6px);left:0;right:0;display:flex;flex-direction:column;padding:6px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 18px 40px rgba(0,0,0,.28);text-align:left}
+.sugg[hidden]{display:none}
+.sugg .sh{padding:4px 12px 2px;font:700 11px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--sub)}
+.sugg a{padding:9px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sugg a:hover,.sugg a[aria-selected=true]{background:var(--bg2)}
+.sugg a.gg{margin-top:2px;border-top:1px solid var(--line);border-radius:0 0 10px 10px;color:var(--sub);font-size:14px}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;grid-auto-flow:row dense}
+.bento>*{margin:0!important;min-width:0}
+.bento .rev-btn{grid-column:span 8;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 22px}
+.bento .rev-btn p{display:none}.bento .rev-btn .tiles{display:none}
+.bento .rev-btn h2{font-size:clamp(22px,2vw,28px);margin:2px 0 0}.bento .rev-btn .arrow{justify-self:end}
+.bento .rev-btn:has(+.defi-btn[hidden]){grid-column:span 12}
+.bento .defi-btn{grid-column:span 4;flex-wrap:nowrap;align-items:center;gap:12px;padding:12px 18px;box-shadow:none}
+.bento .defi-btn .tx{flex:1 1 auto}.bento .defi-btn b{font-size:19px}.bento .defi-btn small{font-size:12.5px}
+.duo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px;align-items:start}
+.duo>*{margin:0!important}
+.b2{display:flex;flex-direction:column;gap:16px}
+.b2 .short .sc a{padding:10px 4px 8px}
+@media(max-width:1100px){
+  .bento .rev-btn{grid-column:span 7}.bento .defi-btn{grid-column:span 5}
+  .duo{grid-template-columns:repeat(2,minmax(0,1fr))}.duo .b2{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.duo .b2 .me-card{grid-column:1/-1}
+}
+/* Mes cours : chaque fiche à lire ou télécharger, dès le haut de l'accueil */
+.cours,.short,.me-card{display:block;margin-top:18px;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+.pocket{display:none}
+/* ordinateur : le haut de page occupe tout l'écran, le module 1 n'apparaît qu'en descendant */
+@media(min-width:861px){.hero{min-height:calc(100svh - var(--top-h,52px));display:flex;flex-direction:column;box-sizing:border-box}.hero>.wrap{width:100%}.hero .scroll-hint{margin-top:auto;padding-top:16px}}
+.scroll-hint{display:flex;justify-content:center;margin:6px 0 0}.scroll-hint a{display:inline-flex;flex-direction:column;align-items:center;gap:2px;color:var(--sub);text-decoration:none;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.4px;text-transform:uppercase;transition:opacity .3s}.scroll-hint a:hover{color:var(--ink)}.scroll-hint svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;animation:sh-bob 1.8s ease-in-out infinite}.scroll-hint.gone a{opacity:0;pointer-events:none}
+@keyframes sh-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}@media (prefers-reduced-motion:reduce){.scroll-hint svg{animation:none}}
+.cours .ch,.short .ch{display:flex;align-items:baseline;gap:10px;padding:12px 16px 8px}
+.cours h2,.short h2{margin:0;font:700 15px Inter,system-ui,sans-serif}
+.cours .ch a,.short .ch a{margin-left:auto;font-size:13px;font-weight:600;color:var(--sub);text-decoration:none}.cours .ch a:hover,.short .ch a:hover{color:var(--ink)}
+.cours ul{list-style:none;margin:0;padding:0 8px 8px}
+.cours li{display:flex;align-items:center;gap:6px;padding:3px 0;border-top:1px solid var(--line)}.cours li:first-child{border-top:0}
+.cours .cl{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:10px;text-decoration:none}
+.cours .cl:hover{background:var(--bg2)}
+.cours .cl .n{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--hgg-grad);--c:var(--c);color:#fff;font:700 13px Inter,system-ui,sans-serif}
+.cours .cl .t{font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cours .dl{flex:none;padding:5px 9px;border:1px solid var(--line);border-radius:8px;font:700 11.5px Inter,system-ui,sans-serif;color:var(--sub);text-decoration:none}
+.cours .dl::before{content:"⬇ "}.cours .dl:hover{color:var(--ink);border-color:var(--ink)}
+/* mon grade + rang */
+.me-card{display:flex;align-items:center;gap:14px;padding:14px 16px;text-decoration:none;background:linear-gradient(110deg,color-mix(in srgb,var(--g,#7A8A99) 22%,var(--card)),var(--card) 70%)}
+.me-card:hover{border-color:var(--g)}
+.me-card .med{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 32% 28%,color-mix(in srgb,var(--g) 55%,#fff),var(--g) 62%,color-mix(in srgb,var(--g) 70%,#000));box-shadow:0 0 0 3px var(--card),0 0 0 5px color-mix(in srgb,var(--g) 50%,transparent)}
+.me-card .med svg{width:54%;height:54%;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.me-card .tx{flex:1;min-width:0}.me-card small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sub)}
+.me-card b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:19px;line-height:1.2}
+.me-card .bar{height:5px;border-radius:9px;background:var(--line);margin-top:7px;overflow:hidden}.me-card .bar i{display:block;height:100%;background:var(--g)}
+.me-card .rk{flex:none;text-align:right;font:800 26px Inter,system-ui,sans-serif;line-height:1}.me-card .rk small{font-size:10.5px;letter-spacing:.04em}
+/* raccourcis vers les exercices les plus utilisés */
+.short .sc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:2px 12px 12px}
+.short .sc a{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px 10px;border-radius:12px;text-decoration:none;color:#fff;font:600 12px/1.2 Inter,system-ui,sans-serif;text-align:center;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 82%,#000),color-mix(in srgb,var(--c) 70%,#fff));transition:transform .15s}
+.short .sc a:hover{transform:translateY(-2px)}
+.short .sc svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.short .sc a.star{background:linear-gradient(150deg,#8A6410,#E0B21F)}
+.short .sc .bd{position:absolute;top:4px;right:5px;min-width:16px;padding:0 4px;border-radius:9px;background:#fff;color:#B3372C;font:800 10px/16px Inter,sans-serif}
+
+/* calendrier de la prépa : une case par jour, une colonne par semaine */
+.cal{margin-top:16px}
+.cal h2{font-size:18px;margin-bottom:12px}
+/* bouton du défi du jour : visible tant que le défi du jour n'est pas fait */
+.resume{margin:0 0 22px;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+.resume h2{margin:0;padding:12px 16px 4px;font:700 11.5px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--sub)}
+.resume a{display:flex;align-items:center;gap:12px;padding:10px 16px;text-decoration:none;border-top:1px solid var(--line)}
+.resume a:first-of-type{border-top:0}
+.resume a:hover{background:var(--bg2)}
+.resume a i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#fff;font-style:normal;font-weight:700;--c:var(--ink);background:var(--hgg-grad)}
+.resume a span{flex:1;min-width:0}
+.resume a b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.resume a small{display:block;color:var(--sub);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.resume a em{font-style:normal;font-weight:700;font-size:13px;color:var(--sub)}
+.resume a.main b{font-size:16px}
+.defi-btn{display:flex;align-items:center;gap:14px;margin:0 0 22px;padding:14px 16px 14px 18px;border-radius:16px;color:#fff;text-decoration:none;
+  background:linear-gradient(110deg,#B3372C,#D9622B);box-shadow:0 10px 26px rgba(179,55,44,.3);transition:transform .15s}
+.defi-btn[hidden]{display:none}
+.defi-btn:hover{transform:translateY(-2px)}
+.defi-btn .tx{flex:1;min-width:0}
+.defi-btn b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:21px;line-height:1.15}
+.defi-btn small{font-size:13.5px;opacity:.9}
+.defi-btn .ar{flex:none;padding:8px 14px;border-radius:999px;background:#fff;color:#B3372C;font-weight:700;font-size:14px}
+.defi-btn .pulse{flex:none;width:12px;height:12px;border-radius:50%;background:#FFE08A;box-shadow:0 0 0 0 rgba(255,224,138,.7);animation:dpulse 1.6s infinite}
+@keyframes dpulse{70%{box-shadow:0 0 0 12px rgba(255,224,138,0)}100%{box-shadow:0 0 0 0 rgba(255,224,138,0)}}
+@media (prefers-reduced-motion:reduce){.defi-btn .pulse{animation:none}}
+/* téléphone : pas de présentation ; défi du jour → dictionnaire de poche → espace révision → le reste */
+@media(max-width:860px){
+  .hero{padding-top:18px}
+  .hero .wrap{display:flex;flex-direction:column;align-items:stretch;gap:14px}
+  .mast,.bento,.duo{display:contents}
+  .mtx{display:contents}
+  .mast .mark,.mast h1,.mast p.lead{display:none}
+  .bento .defi-btn{order:1;padding:14px 16px 14px 18px}.bento .defi-btn b{font-size:21px}
+  .pocket{order:2;display:block;margin:6px 0 -6px;text-align:left;font:700 13px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.7px;color:var(--sub)}
+  .mast .search{order:3;max-width:none;margin:0}
+  .search .sw{flex:1 1 100%}
+  .bento .rev-btn{order:4;padding:18px 20px}.bento .rev-btn p{display:none}
+  .bento .resume{order:5}.bento .short{order:6}.bento .me-card{order:7}
+  .duo .cal{order:8}.duo .map:not(.cal){order:9}
+  .bento .defi-btn{box-shadow:0 10px 26px rgba(179,55,44,.3)}
+  .b2,.duo .b2{display:contents;margin:0}
+  .bento .short .sc{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.cal .stats{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 12px;font-size:13px;color:var(--sub)}
+.cal .stats b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:26px;line-height:1.05;color:var(--ink);font-variant-numeric:tabular-nums}
+.cal .yr{margin:12px 0 4px;font-size:12px;font-weight:700;color:var(--sub)}
+.cal .grid{display:grid;grid-auto-flow:column;grid-template-rows:auto repeat(7,auto);gap:2px}
+.cal .grid i{aspect-ratio:1;border-radius:2px;background:var(--empty);min-width:0}
+.cal .grid i.x{background:none}
+.cal .grid i.done{background:#1E7A4C}
+.cal .grid i.week{background:#6BBF8E}
+.cal .grid i.today{background:#B3372C;box-shadow:0 0 0 2px color-mix(in srgb,#B3372C 30%,transparent)}
+.cal .grid i.end{background:#F2C94C}
+.cal .weeks{display:grid;grid-template-columns:repeat(auto-fill,minmax(13px,1fr));gap:3px}
+.cal .weeks i{aspect-ratio:1;border-radius:3px;background:var(--empty)}
+.cal .weeks i.ds{box-shadow:inset 0 0 0 2px #F2C94C}.cal .maplegend i.lg-ds{background:transparent;box-shadow:inset 0 0 0 2px #F2C94C}
+.cal .nds{margin:4px 0 6px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,#F2C94C 14%,transparent);font-size:13.5px}
+.cal .weeks i.done{background:#1E7A4C}.cal .weeks i.today{background:#B3372C}.cal .weeks i.end{background:#F2C94C}
+.cal .grid span{font-size:10px;color:var(--sub);white-space:nowrap;overflow:visible;height:13px;line-height:13px}
+.cal .bar{height:7px;border-radius:4px;background:var(--empty);margin-top:12px;overflow:hidden}
+.cal .bar i{display:block;height:100%;background:linear-gradient(90deg,#1E7A4C,#6BBF8E)}
+
+/* écran d'entrée : titre, avion, glissière */
+#splash{position:fixed;inset:0;z-index:30000;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,4vh,40px);
+  padding:max(24px,env(safe-area-inset-top,0px)) max(5vw,20px) max(28px,env(safe-area-inset-bottom,0px));
+  background:radial-gradient(120% 90% at 70% 40%,#22324A 0%,#141C28 55%,#0D1118 100%);color:#fff;overflow:hidden}
+#splash[hidden]{display:none}
+#splash.out{animation:splashOut .7s ease forwards}
+@keyframes splashOut{to{opacity:0;transform:scale(1.04)}}
+.sp-title{font-family:"Source Serif 4",Georgia,serif;font-weight:700;letter-spacing:-.02em;line-height:.95;margin:0;font-size:clamp(54px,11vw,150px)}
+.sp-title em{font-style:normal;color:#F2C94C}
+.sp-title span{display:block;color:#fff;opacity:.92;font-size:.42em;letter-spacing:-.01em;margin-top:.2em}
+.sp-sub{margin:0;font-size:clamp(16px,1.8vw,20px);line-height:1.7;color:rgba(255,255,255,.82);max-width:36em}
+.sp-sub b{color:#F2C94C}
+.sp-sub .chip{display:inline-flex;align-items:center;gap:6px;padding:1px 10px 1px 7px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;font-weight:600;white-space:nowrap}
+.sp-sub .ic{width:1.05em;height:1.05em;fill:none;stroke:#F2C94C;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sp-sky{position:relative;height:clamp(120px,22vh,220px)}
+.sp-jet{position:absolute;left:0;top:50%;width:clamp(180px,26vw,340px);transform:translate(0,-50%);filter:drop-shadow(0 14px 18px rgba(0,0,0,.45));will-change:transform}
+.sp-jet svg{display:block;width:100%;height:auto}
+.sp-goal{position:absolute;right:0;top:50%;width:clamp(90px,12vw,150px);aspect-ratio:1;transform:translateY(-50%)}
+.sp-goal circle{fill:none;stroke:#E5484D;stroke-width:6}
+.sp-goal circle.c{fill:#E5484D;stroke:none}
+.sp-goal{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:translateY(-50%) scale(1.06)}}
+.sp-trace{position:absolute;top:50%;height:4px;width:26px;margin-top:2px;border-radius:2px;background:#FF5A4F;box-shadow:0 0 10px #FF5A4F;animation:shot .4s linear forwards}
+@keyframes shot{to{transform:translateX(220px);opacity:0}}
+.sp-bar{position:relative;height:64px;max-width:640px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);touch-action:none;user-select:none;cursor:grab;outline-offset:4px}
+.sp-bar:active{cursor:grabbing}
+.sp-bar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:600;letter-spacing:.3px;opacity:.85;pointer-events:none}
+.sp-knob{position:absolute;left:6px;top:6px;width:52px;height:52px;border-radius:50%;background:#E5484D;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 4px 14px rgba(229,72,77,.5);pointer-events:none}
+.sp-hint{margin:-10px 0 0;font-size:13px;opacity:.55}
+.sp-boom{position:fixed;z-index:30001;pointer-events:none;border-radius:50%}
+.sp-wave{position:fixed;z-index:30001;pointer-events:none;border-radius:50%;border:6px solid #FF5A4F;width:20px;height:20px;transform:translate(-50%,-50%)}
+@media (prefers-reduced-motion:reduce){.sp-goal{animation:none}.sp-trace{display:none}}
+/* mini-jeu (ordinateur) */
+#splash.game .sp-sky{height:clamp(260px,44vh,480px);border-radius:20px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);overflow:hidden}
+#splash.game .sp-jet{top:0;left:0;width:150px;transform:none;transition:none}
+#splash.game .sp-goal{top:0;left:0;right:auto;width:92px;animation:none;transition:transform .05s}
+#splash.game .sp-goal.hit circle{stroke:#F2C94C}#splash.game .sp-goal.hit circle.c{fill:#F2C94C}
+.sp-flame{position:absolute;right:calc(100% - 6px);top:51%;height:calc(16px + max(0px,(var(--p,0) - 1) * 14px));width:calc(var(--p,0) * 70px);transform:translateY(-50%);pointer-events:none;opacity:min(1,calc(var(--p,0) * 3))}
+.sp-flame i{position:absolute;inset:0;border-radius:60% 40% 40% 60% / 50%;background:radial-gradient(ellipse at 100% 50%,#FFF6C2 0%,#FFC83D 30%,#FF7A1A 60%,rgba(229,72,77,0) 100%);animation:flick .09s infinite alternate}
+.sp-flame i+i{inset:3px 0 3px 30%;background:radial-gradient(ellipse at 100% 50%,#fff 0%,#9FE3FF 45%,rgba(159,227,255,0) 100%);animation-duration:.07s}
+@keyframes flick{from{transform:scaleX(.82) scaleY(.9)}to{transform:scaleX(1.08) scaleY(1.06)}}
+.sp-score .ul{margin-left:14px;position:relative;isolation:isolate;overflow:hidden;padding:2px 9px;border-radius:999px;border:1.5px solid rgba(159,227,255,.45);font-size:11px;letter-spacing:.8px;color:rgba(255,255,255,.5)}
+.sp-score .ul em{position:absolute;inset:0;right:auto;width:calc(var(--r,1) * 100%);background:rgba(159,227,255,.3);z-index:-1}
+.sp-score .ul.ok{color:#fff;border-color:#9FE3FF;box-shadow:0 0 12px rgba(159,227,255,.6)}
+#splash.game .sp-sky.shake{animation:shake .45s}
+@keyframes shake{20%{transform:translate(-8px,4px)}40%{transform:translate(7px,-5px)}60%{transform:translate(-5px,3px)}80%{transform:translate(3px,-2px)}}
+.sp-bullet{position:absolute;left:0;top:0;width:22px;height:4px;margin:-2px 0 0 -11px;border-radius:2px;background:#FF5A4F;box-shadow:0 0 10px #FF5A4F}
+.sp-score{position:absolute;left:14px;top:12px;display:flex;align-items:center;gap:6px;font:700 13px Inter,system-ui,sans-serif;color:rgba(255,255,255,.75)}
+.sp-score i{width:14px;height:14px;border-radius:50%;border:2px solid #E5484D}
+.sp-score i.on{background:#E5484D}
+.sp-score span{margin-left:4px}
+#splash.game .sp-hint{margin:0;font-size:15px;opacity:.85}
+.sp-hint kbd{display:inline-block;min-width:26px;padding:2px 7px;margin:0 1px;border-radius:6px;border:1px solid rgba(255,255,255,.35);border-bottom-width:3px;font:700 13px Inter,system-ui,sans-serif;text-align:center;color:#fff}
+</style>
+<style>
+{{PARCOURS_CSS}}</style>
+</head>
+<body class="ciel">
+<div class="ciel-fond" aria-hidden="true"><i class="halo"></i><i class="rayons"></i><i class="topo"></i><i class="v1"></i><i class="v2"></i><i class="n3"></i><i class="n4"></i><i class="tg"></i><i class="n1"></i><i class="n2"></i></div>
+<div id="splash" hidden role="dialog" aria-label="Entrée du site">
+  <h1 class="sp-title">L'<em>HGG</em><span>en un peu plus de 2 min</span></h1>
+  <p class="sp-sub">Tu es sur la mine d'or des ECG en <b>HGG</b> : ici, <span class="chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/></svg>lexique</span>, <span class="chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>cours</span> et <span class="chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg>exercices</span>. Fouine et apprends.</p>
+  <div class="sp-sky" id="sp-sky">
+    <div class="sp-goal" id="sp-goal" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="28"/><circle class="c" cx="50" cy="50" r="10"/></svg></div>
+    <div class="sp-jet" id="sp-jet" aria-hidden="true"><svg viewBox="0 0 240 90">
+      <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9CED4"/><stop offset="1" stop-color="#7D858E"/></linearGradient>
+      <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9FD4FF"/><stop offset="1" stop-color="#3B6E99"/></linearGradient></defs>
+      <path d="M232 46c-10-5-30-9-52-10l-30-2-34-28h-14l14 28-48-2L48 12H36l8 24-20 1-10-8H6l4 15-6 3 6 3-4 15h8l10-8 20 1-8 24h12l20-20 48-2-14 28h14l34-28 30-2c22-1 42-5 52-10z" fill="url(#g1)"/>
+      <path d="M176 37c10 0 22 3 30 7-9 1-20 1-30 0-6-2-6-6 0-7z" fill="url(#g2)"/>
+      <path d="M100 47h66M60 47h24" stroke="#5E666F" stroke-width="2" stroke-linecap="round"/>
+      <path d="M2 41h10v10H2z" fill="#FF8A3D"/>
+    </svg></div>
+  </div>
+  <div class="sp-bar" id="sp-bar" role="slider" tabindex="0" aria-label="Glisser pour entrer sur le site" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <span id="sp-txt">Glisse pour entrer →</span><div class="sp-knob" id="sp-knob">✈</div>
+  </div>
+  <p class="sp-hint">Fais glisser le curseur jusqu'au bout, ou maintiens la barre espace, pour tirer sur la cible.</p>
+</div>
+<script>
+{
+  const sp = document.getElementById('splash');
+  let seen = false;
+  try { seen = sessionStorage.getItem('hgg-in') === '1'; } catch (e) {}
+  if (!seen) {
+    sp.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    const bar = document.getElementById('sp-bar'), knob = document.getElementById('sp-knob'), txt = document.getElementById('sp-txt');
+    const jet = document.getElementById('sp-jet'), sky = document.getElementById('sp-sky'), goal = document.getElementById('sp-goal');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // ordinateur (clavier + souris) : mini-jeu obligatoire ; téléphone et tablette : glissière
+    const game = matchMedia('(hover: hover) and (pointer: fine)').matches && innerWidth >= 900;
+    let x = 0, start = 0, drag = false, done = false, last = 0;
+    const max = () => bar.clientWidth - knob.offsetWidth - 12;
+    const fly = () => sky.clientWidth - goal.offsetWidth - jet.offsetWidth * 0.75;
+    function set(v) {
+      x = Math.max(0, Math.min(max(), v));
+      const p = x / max();
+      knob.style.transform = `translateX(${x}px)`;
+      txt.style.opacity = Math.max(0, .85 - p * 2.2);
+      jet.style.transform = `translate(${p * fly()}px,-50%) rotate(${Math.sin(p * 6) * 2}deg)`;
+      bar.setAttribute('aria-valuenow', Math.round(p * 100));
+    }
+    function fire() {
+      const now = performance.now();
+      if (calm || now - last < 80) return;
+      last = now;
+      const t = document.createElement('div');
+      t.className = 'sp-trace';
+      const jr = jet.getBoundingClientRect(), sr = sky.getBoundingClientRect();
+      t.style.left = (jr.right - sr.left - 10) + 'px';
+      sky.appendChild(t);
+      setTimeout(() => t.remove(), 450);
+    }
+    function enter() {
+      done = true;
+      if (!game) set(max());
+      try { sessionStorage.setItem('hgg-in', '1'); } catch (e) {}
+      const r = goal.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      if (!calm) {
+        goal.style.visibility = 'hidden';
+        for (let i = 0; i < 70; i++) {
+          const b = document.createElement('span');
+          b.className = 'sp-boom';
+          const sz = 5 + Math.random() * 16, a = Math.random() * Math.PI * 2, d = 80 + Math.random() * 320;
+          b.style.cssText = `left:${cx}px;top:${cy}px;width:${sz}px;height:${sz}px;background:${['#FF5A4F', '#E5484D', '#F2C94C', '#FF8A3D', '#C9CED4'][i % 5]}`;
+          document.body.appendChild(b);
+          b.animate([{ transform: 'translate(-50%,-50%)', opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(a) * d}px), calc(-50% + ${Math.sin(a) * d}px)) scale(.2)`, opacity: 0 }],
+            { duration: 700 + Math.random() * 500, easing: 'cubic-bezier(.15,.8,.3,1)', fill: 'forwards' }).onfinish = () => b.remove();
+        }
+        const w = document.createElement('div');
+        w.className = 'sp-wave';
+        w.style.left = cx + 'px'; w.style.top = cy + 'px';
+        document.body.appendChild(w);
+        w.animate([{ width: '20px', height: '20px', opacity: 1 }, { width: '180vmax', height: '180vmax', opacity: 0 }], { duration: 900, easing: 'ease-out', fill: 'forwards' }).onfinish = () => w.remove();
+        jet.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' });
+      }
+      // après l'explosion, les nuages s'écartent sur la lumière et l'accueil apparaît
+      const ferme = () => { sp.hidden = true; document.documentElement.style.overflow = ''; };
+      setTimeout(() => (window.HGG_ARRIVEE ? window.HGG_ARRIVEE(ferme) : ferme()), calm ? 0 : 500);
+    }
+    if (game) playGame();
+    else {
+      bar.addEventListener('pointerdown', (e) => { if (done) return; drag = true; start = e.clientX - x; bar.setPointerCapture(e.pointerId); });
+      bar.addEventListener('pointermove', (e) => { if (!drag) return; const o = x; set(e.clientX - start); if (x > o) fire(); if (x >= max() - 2) { drag = false; enter(); } });
+      const up = () => { if (!drag) return; drag = false; if (x > max() * 0.92) enter(); else { knob.style.transition = jet.style.transition = 'transform .35s'; set(0); setTimeout(() => (knob.style.transition = jet.style.transition = ''), 350); } };
+      bar.addEventListener('pointerup', up);
+      bar.addEventListener('pointercancel', up);
+      // clavier : maintenir espace (ou →) fait avancer l'avion en tirant ; Entrée entre directement
+      addEventListener('keydown', (e) => {
+        if (done || sp.hidden) return;
+        if (e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); set(x + max() / 14); fire(); if (x >= max() - 2) enter(); }
+        else if (e.key === 'Enter') { e.preventDefault(); enter(); }
+      });
+      addEventListener('resize', () => !done && set(x));
+      bar.focus({ preventScroll: true });
+    }
+
+    // ---------- mini-jeu : piloter l'avion (Z Q S D ou flèches), tirer (espace), toucher 3 fois la cible ----------
+    function playGame() {
+      sp.classList.add('game');
+      bar.hidden = true;
+      document.querySelector('.sp-hint').innerHTML = 'Pilote avec <kbd>Z</kbd> <kbd>Q</kbd> <kbd>S</kbd> <kbd>D</kbd> (ou les flèches), tire avec <kbd>Espace</kbd>, boost avec <kbd>Maj ⇧</kbd> : touche 3 fois la cible pour entrer.';
+      const score = document.createElement('div');
+      score.className = 'sp-score';
+      sky.appendChild(score);
+      const keys = {}, bullets = [];
+      const KEY = { z: 'up', w: 'up', arrowup: 'up', s: 'down', arrowdown: 'down', q: 'left', a: 'left', arrowleft: 'left', d: 'right', arrowright: 'right' };
+      let px = 20, py = 0, vx = 0, vy = 0, hits = 0, t = 0, lastShot = 0, gx = 0, gy = 0, flash = 0, face = 1, thrust = 0;
+      // flammes du réacteur, à l'arrière de l'avion (elles se retournent avec lui)
+      const fire_ = document.createElement('div');
+      fire_.className = 'sp-flame';
+      fire_.innerHTML = '<i></i><i></i>';
+      jet.appendChild(fire_);
+      const NEED = 3;
+      let boostAt = -1e9;   // boost : 1 seconde de pleine vitesse, puis 3 secondes de rechargement
+      const BOOST_ON = 1000, BOOST_MS = 4000;
+      const draw = () => { score.innerHTML = Array.from({ length: NEED }, (_, i) => `<i class="${i < hits ? 'on' : ''}"></i>`).join('') + `<span>${hits}/${NEED}</span><b class="ul"><em></em>BOOST</b>`; };
+      draw();
+      py = sky.clientHeight / 2 - jet.offsetHeight / 2;
+      addEventListener('keydown', (e) => {
+        if (done) return;
+        const k = KEY[e.key.toLowerCase()];
+        if (k) { keys[k] = true; e.preventDefault(); }
+        if (e.key === ' ') { e.preventDefault(); shoot(); }
+        if (e.key === 'Shift' && !e.repeat) { e.preventDefault(); boost(); }
+      });
+      addEventListener('keyup', (e) => { const k = KEY[e.key.toLowerCase()]; if (k) keys[k] = false; });
+      addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
+      function shoot() {
+        const now = performance.now();
+        if (now - lastShot < 160) return;
+        lastShot = now;
+        const b = document.createElement('div');
+        b.className = 'sp-bullet';
+        sky.appendChild(b);
+        bullets.push({ el: b, x: face > 0 ? px + jet.offsetWidth - 8 : px + 8, y: py + jet.offsetHeight * 0.52, v: 15 * face });
+      }
+      // boost : l'avion fonce dans le sens où il regarde, avec de grandes flammes
+      function boost() {
+        const now = performance.now();
+        if (now - boostAt < BOOST_MS) return;
+        boostAt = now;
+      }
+      function hit() {
+        hits = Math.min(NEED, hits + 1);
+        sky.classList.remove('shake'); void sky.offsetWidth; sky.classList.add('shake');
+        draw();
+        flash = 1;
+        if (hits >= NEED) enter();
+      }
+      function frame() {
+        if (done) { bullets.forEach((b) => b.el.remove()); return; }
+        const W = sky.clientWidth, H = sky.clientHeight, jw = jet.offsetWidth, jh = jet.offsetHeight, gs = goal.offsetWidth;
+        t += 1 / 60;
+        // avion : accélération, frottement, bords
+        const boosting = performance.now() - boostAt < BOOST_ON;
+        const acc = 0.9;
+        if (boosting) vx += 2.6 * face;
+        if (keys.up) vy -= acc; if (keys.down) vy += acc; if (keys.left) vx -= acc; if (keys.right) vx += acc;
+        vx *= 0.9; vy *= 0.9;
+        if (keys.left && !keys.right) face = -1;          // l'avion se retourne dans le sens où il va
+        else if (keys.right && !keys.left) face = 1;
+        const goes = (face > 0 && keys.right) || (face < 0 && keys.left);
+        thrust += ((boosting ? 2.2 : goes ? 1 : (keys.up || keys.down) ? 0.35 : 0) - thrust) * 0.2;
+        fire_.style.setProperty('--p', thrust.toFixed(3));
+        px = Math.max(0, Math.min(W - jw, px + vx));
+        py = Math.max(-jh * 0.2, Math.min(H - jh * 0.8, py + vy));
+        jet.style.transform = `translate(${px}px,${py}px) scaleX(${face}) rotate(${Math.max(-14, Math.min(14, vy * 1.6)) * face}deg)`;
+        // cible : se déplace dans la moitié droite, de plus en plus vite à chaque touche
+        const sp_ = 1 + hits * 0.45;
+        gx = W * 0.74 + Math.sin(t * 0.7 * sp_) * W * 0.17 - gs / 2;
+        gy = H / 2 + Math.sin(t * 1.15 * sp_ + 1) * (H / 2 - gs / 2 - 6) - gs / 2;
+        goal.style.transform = `translate(${gx}px,${gy}px) scale(${1 + flash * 0.25})`;
+        goal.classList.toggle('hit', flash > 0.4);
+        flash = Math.max(0, flash - 0.06);
+        const ul = score.querySelector('.ul'), ready = Math.min(1, (performance.now() - boostAt) / BOOST_MS);
+        ul.style.setProperty('--r', ready.toFixed(3));
+        ul.classList.toggle('ok', ready >= 1);
+        const cx = gx + gs / 2, cy = gy + gs / 2, R = gs / 2;
+        // balles
+        for (let i = bullets.length - 1; i >= 0; i--) {
+          const b = bullets[i];
+          b.x += b.v;
+          b.el.style.transform = `translate(${b.x}px,${b.y}px)`;
+          if (Math.hypot(b.x - cx, b.y - cy) < R * 0.9) { b.el.remove(); bullets.splice(i, 1); hit(); continue; }
+          if (b.x > W + 60 || b.x < -60) { b.el.remove(); bullets.splice(i, 1); }
+        }
+        // l'avion percute la cible
+        if (!done && Math.hypot((face > 0 ? px + jw - 10 : px + 10) - cx, py + jh / 2 - cy) < R * 0.8 && flash === 0) hit();
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+  }
+}
+</script>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html">L'HGG <span>en un peu plus de 2 min</span></a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="mast">
+      <img class="mark lg-d" src="assets/logo.svg" alt="" width="150" height="150"><img class="mark lg-l" src="assets/logo-inverse.svg" alt="" width="150" height="150">
+      <div class="mtx">
+        <h1>{{TITRE}}</h1>
+        <p class="lead">{{SOUSTITRE}}. Toutes les fiches à lire en ligne ou à télécharger, reliées par un lexique commun.</p>
+        <p class="pocket">Dictionnaire de poche</p>
+        <form class="search" action="lexique.html" method="get" role="search">
+        <label for="q" hidden>Chercher dans le lexique</label>
+        <span class="sw"><input id="q" name="q" type="search" placeholder="Une notion, un acteur, un lieu…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="sugg" aria-expanded="false"><span class="sugg" id="sugg" role="listbox" hidden></span></span>
+        <button class="btn primary" type="submit">Chercher</button>
+      </form>
+      </div>
+    </div>
+    <div class="bento">
+      <a class="rev-btn" href="reviser.html">
+        <div>
+          <small>Espace révision</small>
+          <h2>Outils de révision</h2>
+          <p>Séances de cours, quiz en 3 niveaux, flashcards façon Anki, mode 2 minutes, dissertations d'annales, khôlles, frises et cartes.</p>
+        </div>
+        <div class="tiles" aria-hidden="true">
+          <span class="tile" style="--c:#7FB3F5"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg>Texte</span>
+          <span class="tile" style="--c:#FF6B61"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>Flashcards</span>
+          <span class="tile" style="--c:#5FD0C6"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5.5" r="2"/><circle cx="19.5" cy="5.5" r="2"/><circle cx="4.5" cy="18.5" r="2"/><circle cx="19.5" cy="18.5" r="2"/><path d="M6 7l3.6 3M18 7l-3.6 3M6 17l3.6-3M18 17l-3.6-3"/></svg>Carte mentale</span>
+        </div>
+        <span class="arrow">Choisir un exercice →</span>
+      </a>
+      <a class="defi-btn" id="defi-btn" href="exercices.html#defi" hidden>
+        <span class="pulse" aria-hidden="true"></span>
+        <span class="tx"><b>Défi du jour</b><small id="defi-sub">10 questions, pas encore fait aujourd'hui</small></span>
+        <span class="ar" aria-hidden="true">Jouer →</span>
+      </a>
+    </div>
+    <div class="duo">
+    <div class="map cal" id="cal" data-debut="{{DEBUT}}" data-concours="{{CONCOURS}}"></div>
+    <div class="map">
+      <h2>Avancement du programme</h2>
+      {{PROGRESS}}
+      <div class="maplegend"><span><i class="full"></i>fiche prête (cliquer pour l'ouvrir)</span><span><i></i>à venir</span></div>
+    </div>
+    <div class="bento b2">
+      <div class="resume" id="resume" hidden></div>
+      <section class="short"><div class="ch"><h2>⚡ Tes exercices les plus utilisés</h2></div><div class="sc" id="short"></div></section>
+      <a class="me-card" id="me-card" href="progression.html#rank"></a>
+    </div>
+    </div>
+  </div>
+<script id="termes" type="application/json">{{TERMES}}</script>
+<script>
+// barre de recherche : suggestions pendant la frappe (même avec des fautes) ; rien dans le lexique → Google
+(function () {
+  var form = document.querySelector('.mast .search'), q = document.getElementById('q'), box = document.getElementById('sugg');
+  if (!form || !q || !box || !window.HGG_FUZZY) return;
+  var T = []; try { T = JSON.parse(document.getElementById('termes').textContent).map(function (x) { return { t: x[0], h: x[1], c: x[2] }; }); } catch (e) {}
+  var res = [], sel = -1;
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  function close() { box.hidden = true; q.setAttribute('aria-expanded', 'false'); sel = -1; }
+  function draw() {
+    var v = q.value.trim();
+    if (v.length < 2) { res = []; close(); return; }
+    res = HGG_FUZZY.find(v, T, 6);
+    var fz = res.length && res.every(function (e) { return e.fuzzy; });
+    box.innerHTML = (fz ? '<span class="sh">Tu voulais dire…</span>' : '') +
+      res.map(function (e, i) { return '<a role="option" href="' + esc(e.h) + '" data-i="' + i + '"' + (i === sel ? ' aria-selected="true"' : '') + '>' + esc(e.t) + '</a>'; }).join('') +
+      '<a class="gg" role="option" href="' + HGG_FUZZY.google(v) + '" target="_blank" rel="noopener" data-i="' + res.length + '"' + (sel === res.length ? ' aria-selected="true"' : '') + '>' + (res.length ? 'Chercher « ' + esc(v) + ' » sur Google ↗' : 'Rien dans le lexique · chercher « ' + esc(v) + ' » sur Google ↗') + '</a>';
+    box.hidden = false; q.setAttribute('aria-expanded', 'true');
+  }
+  q.addEventListener('input', function () { sel = -1; draw(); });
+  q.addEventListener('focus', draw);
+  q.addEventListener('keydown', function (e) {
+    if (box.hidden) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); var n = res.length + 1; sel = (sel + (e.key === 'ArrowDown' ? 1 : n - 1) + (sel < 0 && e.key === 'ArrowUp' ? 1 : 0)) % n; draw(); }
+    else if (e.key === 'Escape') close();
+    else if (e.key === 'Enter' && sel >= 0) { e.preventDefault(); var a = box.querySelector('[data-i="' + sel + '"]'); if (a) a.click(); }
+  });
+  document.addEventListener('pointerdown', function (e) { if (!form.contains(e.target)) close(); });
+  // Entrée : s'il y a des résultats → le lexique ; s'il n'y a vraiment rien → Google directement
+  form.addEventListener('submit', function (e) {
+    var v = q.value.trim(); if (!v) { e.preventDefault(); return; }
+    if (!HGG_FUZZY.find(v, T, 1).length) { e.preventDefault(); window.open(HGG_FUZZY.google(v), '_blank', 'noopener'); close(); }
+  });
+})();
+</script>
+<div class="scroll-hint" id="scroll-hint"><a href="#parcours" aria-label="Descendre vers le programme"><span>Le programme</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a></div>
+<script>addEventListener('scroll', function () { var h = document.getElementById('scroll-hint'); if (h) h.classList.toggle('gone', scrollY > 120); }, { passive: true });</script>
+</section>
+
+<script>
+{
+  // « Reprendre où j'en étais » + carnet d'erreurs : ce qu'il y a à faire en ouvrant le site
+  const box = document.getElementById('resume');
+  const COL = { 'revision.html': '#7A1F2B', 'exercices.html': '#1F3A5F', 'kholles.html': '#4A2E4F', 'frises.html': '#4B5320', 'placer.html': '#2E5A57', 'carte-mentale.html': '#3E4A2F', 'globe.html': '#1F4E6B', 'essentiel.html': '#7A6420', 'quiz.html': '#5B2A86', 'progression.html': '#1C5FA8', 'lexique.html': '#1C5FA8', 'reviser.html': '#1C5FA8' };
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const ago = (t) => { const m = Math.round((Date.now() - t) / 60000); return m < 2 ? "à l'instant" : m < 60 ? `il y a ${m} min` : m < 1440 ? `il y a ${Math.round(m / 60)} h` : `il y a ${Math.round(m / 1440)} j`; };
+  function resume() {
+    let L = [];
+    try { L = JSON.parse(localStorage.getItem('hgg-last')) || []; } catch (e) {}
+    const errs = window.HGG_ERR ? HGG_ERR.due().length : 0;
+    let h = '';
+    if (errs) h += `<a href="revision.html#erreurs" style="--c:#B3372C"><i style="--c:#B3372C">⚠</i><span><b>Mes erreurs</b><small>${errs} erreur${errs > 1 ? 's' : ''} à revoir aujourd'hui</small></span><em>Revoir →</em></a>`;
+    try { const P = JSON.parse(localStorage.getItem('hgg-plan')); if (P) { const j = Math.max(1, Math.ceil((new Date(P.date + 'T23:59:00') - Date.now()) / 86400000)); h += `<a href="progression.html#plan"><i style="--c:#0E2A4D">🗓</i><span><b>Mon plan : ${esc(P.label)}</b><small>J-${j} · la dose du jour t'attend</small></span><em>Voir →</em></a>`; } } catch (e) {}
+    h += L.slice(0, 1).map((x, i) => {
+      const page = x.u.split('#')[0], c = page.startsWith('cours/') ? '#1E7A4C' : COL[page] || '#1C1C1A';
+      return `<a class="${i ? '' : 'main'}" href="${esc(x.u)}"><i style="--c:${c}">${i ? '↺' : '▶'}</i><span><b>${esc(x.t)}</b><small>${esc(x.s ? x.s + ' · ' : '')}${ago(x.at)}</small></span><em>${i ? '' : 'Reprendre →'}</em></a>`;
+    }).join('');
+    box.innerHTML = h ? '<h2>Reprendre où j\'en étais</h2>' + h : '';
+    box.hidden = !h;
+  }
+  resume();
+  addEventListener('hgg-sync', resume);
+  addEventListener('pageshow', resume);
+}
+{
+  // Défi du jour : le bouton reste affiché tant que le défi d'aujourd'hui n'est pas fait (aussi sur les autres appareils, une fois connecté)
+  const btn = document.getElementById('defi-btn');
+  function check() {
+    const d = new Date(), k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    let hist = {};
+    try { hist = JSON.parse(localStorage.getItem('hgg-defi')) || {}; } catch (e) {}
+    btn.hidden = hist[k] != null;
+    // série en cours (jusqu'à hier) pour motiver
+    let n = 0; const y = new Date(); y.setDate(y.getDate() - 1);
+    for (;;) { const kk = `${y.getFullYear()}-${String(y.getMonth() + 1).padStart(2, '0')}-${String(y.getDate()).padStart(2, '0')}`; if (hist[kk] == null) break; n++; y.setDate(y.getDate() - 1); }
+    document.getElementById('defi-sub').textContent = n ? `10 questions · garde ta série de ${n} jour${n > 1 ? 's' : ''} !` : '10 questions, pas encore fait aujourd\'hui';
+  }
+  check();
+  addEventListener('hgg-sync', check);
+  addEventListener('pageshow', check);
+}
+</script>
+<script>
+{
+  // Calendrier de la prépa : du début de la prépa (1re année) jusqu'au concours (2e année).
+  // Dates dans programme.json (« debutPrepa », « concours »). Il se met à jour tout seul chaque jour.
+  const box = document.getElementById('cal');
+  const ymd = (t) => { const [y, m, d] = t.split('-').map(Number); return new Date(y, m - 1, d); };
+  const now = new Date(); now.setHours(0, 0, 0, 0);
+  const start = ymd(box.dataset.debut), end = ymd(box.dataset.concours);
+  const DAY = 864e5, days = (a, b) => Math.round((b - a) / DAY);
+  const mondayOf = (d) => { const m = new Date(d); m.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return m; };
+  const thisMonday = mondayOf(now);
+  const DS = window.HGG_DS ? HGG_DS.hgg : [];
+  const WEEKS = () => true; // vue « semaines » partout (la vue jour par jour reste disponible en mettant false)
+  const MONTHS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+  // une grille par année : une colonne par semaine (lundi → dimanche), une case par jour
+  function grid(from, to) {
+    const monday = mondayOf(from), nbWeeks = Math.ceil((days(monday, to) + 1) / 7);
+    if (WEEKS()) {
+      // vue par semaines (préférée partout) : une case par semaine
+      let cells = '';
+      for (let w = 0; w < nbWeeks; w++) {
+        const first = new Date(monday); first.setDate(monday.getDate() + w * 7);
+        const last = new Date(first); last.setDate(first.getDate() + 6);
+        const c = last >= end && first <= end ? 'end' : +first === +thisMonday ? 'today' : first < thisMonday ? 'done' : '';
+        const ds = DS.find((x) => { const d = ymd(x.d); return d >= first && d <= last; });
+        cells += `<i class="${c}${ds ? ' ds' : ''}" title="semaine du ${first.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}${ds ? ' · ' + ds.t : ''}"></i>`;
+      }
+      return `<div class="weeks">${cells}</div>`;
+    }
+    let cells = '', lastMonth = -1;
+    for (let w = 0; w < nbWeeks; w++) {
+      const first = new Date(monday); first.setDate(monday.getDate() + w * 7);
+      const m = new Date(Math.max(first, from)).getMonth();
+      cells += `<span>${m !== lastMonth ? MONTHS[m] : ''}</span>`;   // nom du mois au-dessus de sa première semaine
+      lastMonth = m;
+      for (let d = 0; d < 7; d++) {
+        const day = new Date(first); day.setDate(first.getDate() + d);
+        let c = 'x';
+        if (day >= from && day <= to) {
+          if (+day === +end) c = 'end';
+          else if (+day === +now) c = 'today';
+          else if (day < now) c = first < thisMonday ? 'done' : 'week';   // semaines finies en vert foncé, semaine en cours en vert clair
+          else c = '';
+        }
+        cells += `<i class="${c}" title="${day.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}${c === 'end' ? ' : concours' : ''}"></i>`;
+      }
+    }
+    return `<div class="grid" style="grid-template-columns:repeat(${nbWeeks},minmax(0,1fr))">${cells}</div>`;
+  }
+  const y2 = new Date(start.getFullYear() + 1, start.getMonth(), start.getDate());   // rentrée de 2e année
+  const endY1 = new Date(y2); endY1.setDate(y2.getDate() - 1);
+  const total = days(start, end), done = Math.min(total, Math.max(0, days(start, now)));
+  const allWeeks = Math.ceil((days(mondayOf(start), end) + 1) / 7);
+  const weeksDone = Math.max(0, Math.min(allWeeks, Math.floor(days(mondayOf(start), thisMonday) / 7)));
+  const year = now < y2 ? 1 : 2, left = Math.max(0, days(now, end));
+  function nextDs() {
+    const n = window.HGG_DS && HGG_DS.next(); if (!n) return '';
+    const k = days(now, ymd(n.d)), when = k === 0 ? "aujourd'hui" : k === 1 ? 'demain' : `dans ${k} jours`;
+    return `<p class="nds">📝 Prochain DS d'HGG : <b>${ymd(n.d).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).replace(/^./, (c) => c.toUpperCase())}</b> · ${when}</p>`;
+  }
+  const draw = () => box.innerHTML = `<h2>Ma prépa, semaine après semaine</h2>
+    <div class="stats"><div><b>${year === 1 ? '1re' : '2e'}</b>année</div><div><b>${weeksDone}</b>semaine${weeksDone > 1 ? 's' : ''} faite${weeksDone > 1 ? 's' : ''}</div><div><b>${allWeeks - weeksDone}</b>semaines restantes</div><div><b>J-${left}</b>avant le concours (${end.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })})</div></div>
+    ${nextDs()}
+    <p class="yr">1re année · ${start.getFullYear()}-${start.getFullYear() + 1}</p>${grid(start, endY1)}
+    <p class="yr">2e année · ${y2.getFullYear()}-${y2.getFullYear() + 1} · concours</p>${grid(y2, end)}
+    <div class="bar" title="${Math.round(done / total * 100)} % du chemin"><i style="width:${done / total * 100}%"></i></div>
+    <div class="maplegend"><span><i style="background:#1E7A4C"></i>semaine faite</span>${WEEKS() ? '<span><i style="background:#B3372C"></i>cette semaine</span>' : `<span><i style="background:#6BBF8E"></i>semaine en cours</span><span><i style="background:#B3372C"></i>aujourd'hui</span>`}${DS.length ? '<span><i class="lg-ds"></i>DS d\'HGG</span>' : ''}<span><i style="background:#F2C94C"></i>concours</span></div>`;
+  draw();
+
+}
+</script>
+
+<script>
+{
+  // ---------- mon grade, mon rang ----------
+  const card = document.getElementById('me-card'), fmt = (n) => Math.round(n).toLocaleString('fr-FR');
+  let rank = null;
+  function drawMe() {
+    if (!window.HGG_RANK) { card.hidden = true; return; }
+    const R = HGG_RANK.now(), G = HGG_RANK.GRADES, g = G[R.k], nx = G[R.k + 1];
+    const pc = nx ? Math.min(100, Math.round(Math.min((R.pts - g.xp) / (nx.xp - g.xp), nx.m > g.m ? (R.m.share - g.m) / (nx.m - g.m) : 1) * 100)) : 100;
+    card.style.setProperty('--g', g.c);
+    card.innerHTML = `<span class="med"><svg viewBox="0 0 24 24"><path d="${g.d}"/></svg></span><span class="tx"><small>Mon grade · ${fmt(R.pts)} pts${window.HGG_PTS && HGG_PTS.onDay(HGG_PTS.day()) ? ` · +${fmt(HGG_PTS.onDay(HGG_PTS.day()))} aujourd'hui` : ''}</small><b>${g.t}</b><span class="bar"><i style="width:${Math.max(3, pc)}%"></i></span></span>` +
+      `<span class="rk">${rank ? `${rank.i}<sup style="font-size:.5em">${rank.i > 1 ? 'e' : 'er'}</sup><small>sur ${rank.n}</small>` : '🏆<small>classement</small>'}</span>`;
+  }
+  async function loadRank() {
+    try {
+      if (navigator.onLine === false || !window.HGG_CLOUD || !HGG_CLOUD.user || !HGG_CLOUD.user() || !HGG_CLOUD.topXp) return;
+      await HGG_CLOUD.pushXp(); const B = await HGG_CLOUD.topXp(), me = HGG_CLOUD.user().uid, i = B.findIndex((x) => x.id === me);
+      rank = i >= 0 ? { i: i + 1, n: B.length } : null; drawMe();
+    } catch (e) {}
+  }
+  drawMe(); addEventListener('hgg-sync', drawMe); addEventListener('hgg-cloud', () => setTimeout(loadRank, 400)); setTimeout(loadRank, 1500);
+
+  // ---------- raccourcis : tes exercices les plus utilisés (+ ★ L'essentiel et Mes erreurs) ----------
+  const TOOLS = [{"u": "exercices.html#seance", "c": "#2F4858", "t": "Séance de cours", "s": "<path d=\"M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6\"/>"}, {"u": "exercices.html#deux-minutes", "c": "#B8860B", "t": "Mode 2 minutes", "s": "<path d=\"M13 2 4 14h7l-1 8 9-12h-7z\"/>"}, {"u": "revision.html", "c": "#7A1F2B", "t": "Flashcards", "s": "<path d=\"M3.5 15.5h17M5.5 15.5C5.5 10.5 8.5 7 12 7s6.5 3.5 6.5 8.5M12 7V4.5M8.5 9.5 12 4.5l3.5 5M2 17.5c3 1.2 17 1.2 20 0\"/>"}, {"u": "quiz.html", "c": "#5B2A86", "t": "Quiz", "s": "<path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.2v.1\"/>"}, {"u": "exercices.html#defi", "c": "#8B4A1C", "t": "Défi du jour", "s": "<path d=\"M8 3l4 6 4-6M12 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM12 12.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z\"/>"}, {"u": "exercices.html#page-blanche", "c": "#1F3A5F", "t": "Page blanche", "s": "<path d=\"M20 4C12 4 7 9 5.5 16L4 20l4-1.5C15 17 20 12 20 4zM5.5 16 13 9\"/>"}, {"u": "exercices.html#plan-dissertation", "c": "#5A3A12", "t": "Dissertation", "s": "<path d=\"M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M2 10h20L12 3z\"/>"}, {"u": "kholles.html", "c": "#4A2E4F", "t": "Khôlles", "s": "<path d=\"M9 3h6v11H9zM5 11a7 7 0 0 0 14 0M12 18v3M8 21h8\"/>"}, {"u": "placer.html", "c": "#2E5A57", "t": "Placer", "s": "<path d=\"M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM15.5 8.5l-2 5-5 2 2-5z\"/>"}, {"u": "frises.html", "c": "#4B5320", "t": "Frises", "s": "<path d=\"M4 17h15a2 2 0 0 1 0 4H5a2 2 0 0 1-1-4zM6 17v-3.5h10V17M8.5 13.5V11h5v2.5M13.5 12h8M7 19h.01M10.5 19h.01M14 19h.01M17.5 19h.01\"/>"}, {"u": "exercices.html#ordres-de-grandeur", "c": "#0E6E6A", "t": "Ordres de grandeur", "s": "<path d=\"M3 17 17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2\"/>"}, {"u": "globe.html", "c": "#1F4E6B", "t": "Globe", "s": "<path d=\"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 2.5 3 15.5 0 18M12 3c-3 2.5-3 15.5 0 18\"/>"}, {"u": "carte-mentale.html", "c": "#3E4A2F", "t": "Cartes mentales", "s": "<path d=\"M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14\"/>"}, {"u": "essentiel.html", "c": "#7A6420", "t": "L'essentiel", "s": "<path d=\"m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z\"/>"}, {"u": "revision.html#erreurs", "c": "#B3372C", "t": "Mes erreurs", "s": "<path d=\"M12 3 2 20h20zM12 10v4M12 17v.1\"/>"}];
+  const box = document.getElementById('short');
+  function drawShort() {
+    let U = {}; try { U = JSON.parse(localStorage.getItem('hgg-usage')) || {}; } catch (e) {}
+    const score = (t) => { const u = U[t.u]; return u ? u.n + Math.max(0, 7 - (Date.now() - u.at) / 864e5) : 0; };
+    const def = ['revision.html', 'quiz.html', 'exercices.html#seance', 'exercices.html#defi', 'placer.html', 'exercices.html#page-blanche'];
+    const pool = TOOLS.filter((t) => t.u !== 'revision.html#erreurs' && t.u !== 'essentiel.html');
+    const top = pool.map((t) => ({ t, s: score(t), d: def.indexOf(t.u) })).sort((a, b) => b.s - a.s || (a.d < 0 ? 99 : a.d) - (b.d < 0 ? 99 : b.d)).slice(0, 3).map((o) => o.t);
+    const errs = window.HGG_ERR ? HGG_ERR.due().length : 0;
+    const tile = (t, cls = '', bd = '') => `<a class="${cls}" href="${t.u}" style="--c:${t.c}">${bd}<svg viewBox="0 0 24 24">${t.s}</svg>${t.t.replace('Séance de cours', 'Séance').replace('Mode 2 minutes', '2 minutes').replace('Défi du jour', 'Défi').replace('Ordres de grandeur', 'Ordres de grand.')}</a>`;
+    const er = TOOLS.find((t) => t.u === 'revision.html#erreurs');
+    // 3 raccourcis seulement (+ « Mes erreurs » s'il y en a à revoir) : le reste est dans l'espace révision
+    if (errs && er) top[2] = er;
+    box.innerHTML = top.map((t) => tile(t, '', t === er ? `<span class="bd">${errs}</span>` : '')).join('');
+  }
+  drawShort(); addEventListener('pageshow', drawShort); addEventListener('hgg-sync', drawShort);
+}
+</script>
+
+<main>
+{{MODULES}}
+</main>
+<script>
+{{PARCOURS_JS}}</script>
+
+<footer class="wrap">
+  <img class="lg-d" src="assets/logo.svg" alt="" width="22" height="22" style="vertical-align:-6px;border-radius:6px;margin-right:6px"><img class="lg-l" src="assets/logo-inverse.svg" alt="" width="22" height="22" style="vertical-align:-6px;border-radius:6px;margin-right:6px">Site conçu par <b>Matéo</b> · Programme officiel de géopolitique (HGG, ECG). Fiches rédigées pour les révisions personnelles. <a href="lexique.html">Encyclopédie (lexique et dates)</a>
+</footer>
+
+</body>
+</html>

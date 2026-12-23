@@ -82,10 +82,10 @@
     const carte = (t, style = '') => `
       <${t.nb ? `a href="#m${m.n}-t${t.n}"` : 'div'} class="th${t.eco ? ' eco' : ''}${t.nb ? '' : ' todo'}" style="${style}">
         ${t.visuel ? `<img src="${img(t.visuel, true)}" alt="" width="720" height="720" loading="lazy">` : ''}
-        <span class="th-tx"><small>${t.eco ? 'Économie · ' : ''}Thème ${t.n}${t.periode ? ` · ${esc(t.periode)}` : ''}</small><b>${esc(t.titre)}</b>
+        <span class="th-tx"><small>${t.eco ? 'En parallèle de tous les thèmes' : `Thème ${t.n}`}${t.periode ? ` · ${esc(t.periode)}` : ''}</small><b>${esc(t.titre)}</b>
         <i>${t.nb ? `${pl(t.nb, 'fiche')} →` : 'À venir'}</i></span>
       </${t.nb ? 'a' : 'div'}>`;
-    const officiel = m.themes.some((t) => t.points.length) ? `<details class="pc-prog"><summary>Au programme officiel</summary>${m.themes.map((t) => `<h4>Thème ${t.n} · ${esc(t.titre)}</h4><ul>${t.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>`).join('')}</details>` : '';
+    const officiel = m.themes.some((t) => t.points.length) ? `<details class="pc-prog"><summary>Au programme officiel</summary>${m.themes.map((t) => `<h4>${t.eco ? '' : `Thème ${t.n} · `}${esc(t.titre)}</h4><ul>${t.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>`).join('')}</details>` : '';
     let corps;
     if (dates.length) {
       const hgg = dates.filter((t) => !t.eco), eco = dates.filter((t) => t.eco);
@@ -309,7 +309,7 @@
     if (cle === ou) return;
     stop(); ou = cle;
     box.dataset.vue = t ? 'voyage' : m ? 'themes' : 'modules';
-    const miettes = [m || t ? '<a href="#parcours">Modules</a>' : '', m ? (t ? `<a href="#m${m.n}">Module ${m.n}</a>` : `<span>Module ${m.n}</span>`) : '', t ? `<span>Thème ${t.n}</span>` : ''].filter(Boolean);
+    const miettes = [m || t ? '<a href="#parcours">Modules</a>' : '', m ? (t ? `<a href="#m${m.n}">Module ${m.n}</a>` : `<span>Module ${m.n}</span>`) : '', t ? `<span>${t.eco ? esc(t.titre) : `Thème ${t.n}`}</span>` : ''].filter(Boolean);
     fil.innerHTML = miettes.join('<em>›</em>');
     box.querySelector('h2').textContent = t ? t.titre : m ? m.titre : 'Le programme';
     box.querySelector('.pc-sous').textContent = t ? 'Fais défiler pour passer d\'un chapitre à l\'autre.' : m ? 'Choisis un thème sur la frise du temps.' : 'Choisis un module.';

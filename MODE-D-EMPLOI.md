@@ -91,11 +91,11 @@ Première fiche du thème 2 : **« Fin de l'histoire, choc des civilisations ou 
 - **Plan** : Introduction (chute du mur, fin du XX^e siècle, victoire de l'Ouest, Fukuyama et Huntington, nouveaux acteurs, mondialisation révélée) ; **I.A** la suprématie américaine (hyperpuissance, exceptionnalisme, unilatéralisme, refus des traités, limites internes et externes) ; **I.B** les pôles émergents (Japon, Chine, Inde, Russie, Afrique, Amérique latine, Europe) ; **I.C** réalités et limites de la mondialisation (processus ancien, phénomène radicalement nouveau). La partie I.C.3 « Les contemporains : opportunité ou malédiction ? » et la suite du cours seront ajoutées quand les notes arriveront.
 - 44 articles, index acteurs / chiffres / lieux, explications derrière le chevron ⌄ pour les articles principaux (`explications/M1-T2-C1-monde-annees-1990.json`), 45 éléments dans L'essentiel, 43 questions de quiz (au moins une par article), 10 questions « Qu'est-ce que… ? », 5 questions de cours, et ses dates et lieux dans Placer (frise, carte, Mercosur, série « Le monde des années 1990 »).
 - Les chiffres ou attributions douteux des notes sont corrigés dans la fiche avec la mention « chiffre du cours » quand l'écart compte (ex. pauvreté aux États-Unis, IDH de la Chine, participation électorale de 2000) ; la transcription brute et la liste des corrections sont gardées hors du site.
-- Sur l'accueil, le thème 2 n'est plus « À venir » : il a sa propre carte sur la frise des thèmes, sans nombre total de chapitres tant que le découpage du thème n'est pas connu (à régler avec `"nbChapitres"` dans `programme.json`).
+- Sur l'accueil, le thème 2 n'est plus « À venir » : il a sa propre rangée de fiches, sans nombre total de chapitres tant que le découpage du thème n'est pas connu (à régler avec `"nbChapitres"` dans `programme.json`).
 
 ## Cours d'économie (en parallèle des cours d'HGG)
 
-Le cours d'économie (1 h par semaine) correspond au **thème 3 du module 1**, « L'économie mondiale d'un siècle à l'autre ». Sur l'accueil, il apparaît dans la frise des thèmes du module 1, **sous la ligne du temps** (libellés en bleu-vert), et il a son propre voyage entre ses chapitres.
+Le cours d'économie (1 h par semaine) correspond au **thème 3 du module 1**, « L'économie mondiale d'un siècle à l'autre ». Il n'est pas affiché comme un grand thème à part : sur l'accueil, il forme une **petite bande « Éco »** (couleur bleu-vert) rangée **juste sous les fiches d'HGG du thème 1**, au-dessus de « À venir dans ce module ».
 
 **Les chapitres, rangés par époque** (chacun relié au chapitre d'HGG de la même période) :
 
@@ -106,12 +106,14 @@ Le cours d'économie (1 h par semaine) correspond au **thème 3 du module 1**, �
 | Éco 3 · 1914-1939 : économie de guerre, années 1920 et grande crise | 1914-1939 | `M1-T3-C3-guerre-crise-1914-1939` | 3. Le monde en 1939 |
 | Éco 4 · Les modèles de croissance de 1945 à nos jours, et la finance internationale | 1945 → aujourd'hui | *à venir* | 4, 5 et 6 |
 
-- Chaque chapitre d'éco indique son époque, propose **Lire la fiche**, **L'essentiel**, **PDF** et **HTML**, et porte des pastilles « ↔ HGG … » vers le ou les chapitres d'HGG de la même époque.
-- Dans l'autre sens, chaque chapitre d'HGG porte une pastille **« Éco 3 · 1914-1939 »** (par exemple) qui mène au cours d'éco correspondant.
-- Ces fiches sont des fiches comme les autres : lexique, encyclopédie, recherche, PDF, hors ligne, « Me tester »…
-- **Éco 3 réunit en une seule fiche** la Grande Guerre, les années 1920 et la crise de 1929 (parties I à V), pour avoir un seul chapitre en face de « Le monde en 1939 ».
+- Chaque carte « Éco » de la bande indique son époque, le ou les chapitres d'HGG correspondants (liens), et les boutons **Lire** et **PDF**.
+- **Alignement vertical (écran d'ordinateur, à partir de 1180 px de large)** : les fiches d'HGG du thème 1 se rangent sur une seule ligne de 6 colonnes, et chaque cours d'éco se place **exactement sous le chapitre d'HGG de la même époque** : Éco 1 sous la fiche 1, Éco 2 sous la fiche 2, Éco 3 (1914-1939) sous la fiche 3, Éco 4 sous les fiches 4 à 6. On lit ainsi les époques en suivant chaque colonne de haut en bas. Sur un écran plus étroit (et au téléphone), les cartes d'éco s'empilent simplement et rappellent sous leur titre « ↔ HGG … » le chapitre correspondant. Réglage : `--col` (colonne), `--row` (rangée) et `--span` (largeur) calculés par `build.mjs` à partir de `"hgg"` dans `programme.json`.
+- Dans l'autre sens, chaque carte d'HGG porte une petite pastille **« Éco 3 · 1914-1939 »** (par exemple) qui fait descendre jusqu'au cours d'éco de la même époque.
+- Ces fiches sont des fiches comme les autres : lexique, encyclopédie, recherche, PDF, hors ligne, « Me tester »… Dans « Mes cours » (haut de l'accueil), leur numéro est précédé de **É** et leur nom court de « Éco · ».
+- Le module 1 affiche le nombre de fiches d'HGG puis « · 3 en éco ».
+- **Éco 3 réunit en une seule fiche** la Grande Guerre, les années 1920 et la crise de 1929 (parties I à V), pour avoir une seule carte sous « Le monde en 1939 ».
 
-**Où c'est réglé.** Dans `programme.json`, le thème 3 du module 1 porte `"matiere": "eco"` et un bloc `"parallele"` : le thème d'HGG qu'il accompagne (`"theme": 1`) et, pour chaque chapitre d'éco, son époque (`"epoque"`) et les chapitres d'HGG correspondants (`"hgg": [3]`). Un chapitre sans fiche s'affiche « À venir » avec son titre (`"titre"`). Pour ajouter l'Éco 4 (1945 à nos jours), il suffit d'écrire `sources/M1-T3-C4-….txt` puis `node outils/fiche.mjs sources/M1-T3-C4-….txt`.
+**Où c'est réglé.** Dans `programme.json`, le thème 3 du module 1 porte `"matiere": "eco"` et un bloc `"parallele"` : le thème d'HGG qu'il accompagne (`"theme": 1`) et, pour chaque chapitre d'éco, son époque (`"epoque"`) et les chapitres d'HGG correspondants (`"hgg": [3]`). Un chapitre sans fiche s'affiche en pointillés « À venir » avec son titre (`"titre"`). Pour ajouter l'Éco 4 (1945 à nos jours), il suffit d'écrire `sources/M1-T3-C4-….txt` puis `node outils/fiche.mjs sources/M1-T3-C4-….txt`.
 
 **Graphiques et schémas.** Les graphiques et schémas du cours (TCAM, frise de la croissance, Rostow, Kuznets, découplage PIB/CO₂, donut, Easterlin, cercle fordiste, travail à la chaîne, circuit des réparations, bulle financière, offre et demande, krach, cycle de Minsky, schéma de Keynes, enchaînement de la crise de 1929, Aghion) ont été **redessinés** à partir des photos : ils sont nets, s'adaptent au téléphone, au mode sombre et à l'impression. Chacun est un fichier `outils/figures/<nom>.svg`. Dans une source, on place un graphique sous une carte avec une ligne `[fig:nom | légende]`, au même retrait que la carte (ou que l'encadré) qu'il illustre.
 
@@ -369,24 +371,17 @@ En haut à gauche : ☰ menu, accueil, lexique, et la toque **Outils de révisio
 Du début de la prépa (1re année) jusqu'au concours (2e année), une grille par année : une case par jour sur ordinateur, une case par semaine sur téléphone. Semaines faites en vert foncé, semaine en cours en vert clair, aujourd'hui en rouge, concours en jaune. Il avance tout seul. Les dates sont dans **`programme.json`** : `"debutPrepa": "2026-09-01"` et `"concours": "2028-04-12"` (année-mois-jour). Change la date du concours quand la date officielle est connue. Si la case du calendrier est étroite (petite fenêtre, zoom du navigateur, téléphone), il passe automatiquement à une case par semaine au lieu d'une case par jour.
 
 ## Accueil sur téléphone
-Sur téléphone, l'accueil va droit au but (l'explication est sur l'écran de l'avion) : le **dictionnaire de poche** (recherche dans le lexique), les outils de révision, le calendrier, l'avancement du programme, puis « Le programme » (modules, thèmes, chapitres).
+Sur téléphone, l'accueil va droit au but (l'explication est sur l'écran de l'avion) : le **dictionnaire de poche** (recherche dans le lexique), les outils de révision, le calendrier, l'avancement du programme, puis tous les chapitres.
 
-## Le nouvel accueil (décembre 2026)
+## Aperçu des nouveautés (réservé au compte administrateur)
 
-**Le décor.** Un ciel clair de fin de journée (bleu, lilas, rose, pêche) : la lumière descend d'en haut, des cumulus et des voiles roses dérivent lentement, et des courbes de niveau dorées dessinent le relief en bas de page. Les cartes sont nacrées, les titres bleu nuit et or. En **mode nuit**, c'est le même ciel au clair de lune. Ce décor ne concerne pour l'instant que l'accueil.
+Le nouveau design de l'accueil est **en essai** : seul le **compte administrateur** le voit. Tous les autres gardent l'accueil habituel. La page Globe, elle, reste la même pour tout le monde.
 
-**Accéder aux fiches, en trois temps** (partie « Le programme », sous le haut de page) :
-1. **Les modules** : une galerie de cartes, chacune avec son globe. On fait glisser (souris, doigt, deux doigts sur le pavé tactile, flèches du clavier ou ← →) puis on clique sur la carte du milieu.
-2. **Les thèmes** : posés sur une **frise du temps** (de 1870 à aujourd'hui, les périodes les plus étudiées prenant plus de place) ; l'éco est sous la ligne. Au téléphone, ils s'empilent. « Au programme officiel » déplie les points du programme.
-3. **Les chapitres** : un **voyage**. On fait défiler et le globe tourne d'un chapitre à l'autre : Heartland et Rimland, les empires de 1913, le monde de 1939, l'ONU de 1945, les deux blocs de la Guerre froide, les non-alignés, les civilisations de Huntington… Les chapitres d'éco « notions » et « 1914-1939 » montrent une courbe (croissance, Dow Jones). Les points à droite sautent à un chapitre ; on peut tourner le globe à la souris ou au doigt. Chaque chapitre garde **Lire la fiche**, **L'essentiel**, **PDF** et **HTML**.
-
-L'adresse retient l'endroit (`#m1`, `#m1-t1`, `#m1-t1-c5`) : en revenant d'une fiche, on retombe sur son chapitre. Les cases « Avancement du programme » ouvrent toujours directement les fiches.
-
-**L'arrivée** (inspirée d'un réel Instagram). Après la cible touchée (ou la glissière au téléphone) : une page blanche avec « L'HGG. » et un compteur de 0 à 100 %, des images du programme (les globes et leurs dates) qui s'ouvrent en arche, puis le ciel apparaît et on passe à travers l'arche pour arriver sur l'accueil. Environ 3 secondes et demie ; un clic, Entrée ou Échap la passe.
-
-**Effets.** Au clic sur un élément de révision (fiche, L'essentiel, outils, défi, exercices, thème, module), une lumière s'ouvre depuis le doigt avant d'afficher la page. Ces animations sont coupées si l'appareil demande à réduire les animations.
-
-**Régler les images** : `parcours.json` (pour chaque chapitre : image, époque, point de vue du globe, légende, villes). Les images des globes sont dans `outils/assets/parcours/` et se refont avec `outils/parcours/generer.mjs` (globes) et `outils/parcours/ciel.mjs` (nuages et relief). Un nouveau chapitre sans réglage reçoit un globe simple. Code : `outils/assets/parcours.js` et `parcours.css`.
+- Quand le compte administrateur est reconnu (il faut être connecté une fois avec internet sur l'appareil), l'accueil ouvre tout seul la page `apercu.html`. Si ton compte est bien administrateur, tu vois **⚑ Signalements** dans le menu ☰ → Compte.
+- Dans l'aperçu : « Le programme » s'ouvre en trois temps (modules, thèmes sur une frise du temps, chapitres en voyage autour d'un globe). Le **cours d'économie** n'est pas un thème : il est présenté à part, **en parallèle de tous les thèmes**.
+- Réglages des images et des repères : `parcours.json`. Code : `outils/assets/parcours.js` et `parcours.css`, gabarit `outils/gabarits/apercu.html`.
+- Le site étant sur un dépôt public, quelqu'un qui s'y connaît peut quand même trouver ces nouveautés : ce n'est pas un coffre-fort.
+- Pour les montrer à tout le monde plus tard : remplacer l'accueil (`accueil.html`) par l'aperçu.
 
 ## Écran d'entrée
 - **Sur ordinateur** : mini-jeu obligatoire. Pilote l'avion avec **Z Q S D** (ou W A S D, ou les flèches) : il se retourne quand il recule et crache des flammes quand il avance. **Espace** tire, **Maj** donne un boost (1 seconde, rechargement de 4 secondes, jauge BOOST en haut à gauche). Touche **3 fois** la cible, qui accélère à chaque touche. Pas d'accès au site sans réussir.
