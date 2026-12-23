@@ -32,8 +32,10 @@
   if (gl) {
     const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
     const prog = gl.createProgram();
+    gl.getExtension('OES_standard_derivatives');
     gl.attachShader(prog, sh(gl.VERTEX_SHADER, 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }'));
     gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, `
+      #extension GL_OES_standard_derivatives : enable
       precision highp float;
       uniform sampler2D tex; uniform sampler2D base; uniform float baseA; uniform float near;
       uniform sampler2D fig; uniform vec4 box; uniform float figA;
@@ -52,14 +54,17 @@
         float edge = clamp((1.0 - d) * r + 0.5, 0.0, 1.0);
         float halo = d > 0.985 ? exp(-max(d - 1.0, 0.0) * 22.0) * 0.55 : 0.0;
         vec4 col = vec4(vec3(0.30, 0.55, 1.0) * halo, halo);
+        // lu aussi juste à l'extérieur du disque : la carte graphique compare les points voisins pour choisir la bonne finesse
+        vec2 q = d > 1.0 ? p / d : p; float z = sqrt(max(0.0, 1.0 - dot(q, q)));
+        float lat = asin(clamp(z * sin(lat0) + q.y * cos(lat0), -1.0, 1.0));
+        float lon = lon0 + atan(q.x, z * cos(lat0) - q.y * sin(lat0));
+        vec2 eq = vec2(fract(lon / (2.0 * PI) + 0.5), 0.5 - lat / PI), uv0 = eq;
+        #ifdef GL_OES_standard_derivatives
+        float u2 = fract(eq.x + 0.5) - 0.5; if (fwidth(u2) < fwidth(eq.x)) uv0.x = u2; // au 180e méridien et derrière le pôle : pas de couture
+        #endif
+        vec3 t = texture2D(tex, uv0).rgb, relief = texture2D(base, uv0).rgb;
         if (edge > 0.0) {
-          vec2 q = d > 1.0 ? p / d : p; float z = sqrt(max(0.0, 1.0 - dot(q, q)));
-          float lat = asin(clamp(z * sin(lat0) + q.y * cos(lat0), -1.0, 1.0));
-          float lon = lon0 + atan(q.x, z * cos(lat0) - q.y * sin(lat0));
-          vec2 eq = vec2(fract(lon / (2.0 * PI) + 0.5), 0.5 - lat / PI);
-          vec3 t = texture2D(tex, eq).rgb;
           float light = 0.62 + 0.55 * max(dot(vec3(q, z), normalize(vec3(-0.45, 0.5, 0.75))), 0.0);
-          vec3 relief = texture2D(base, vec2(lon / (2.0 * PI) + 0.5, eq.y)).rgb;
           if (baseA > 0.0) t = mix(t, relief * mix(1.3, 1.0, near), baseA); // la carte en relief remplace la photo
           // les camps d'une époque gardent le relief : leur couleur suit les hauteurs
           if (eraA > 0.0) t = mix(t, texture2D(era, eq).rgb * (baseA > 0.0 ? 0.78 + 0.8 * dot(relief, vec3(0.3, 0.55, 0.15)) : 1.0), eraA);
@@ -90,13 +95,21 @@
     U = Object.fromEntries(['c', 'r', 'lat0', 'lon0', 'dim', 'tex', 'base', 'baseA', 'near', 'fig', 'box', 'figA', 'det', 'dbox', 'prv', 'pbox', 'mixA', 'detA', 'era', 'eraA'].map((n) => [n, gl.getUniformLocation(prog, n)]));
     gl.uniform1i(U.tex, 0); gl.uniform1i(U.fig, 1); gl.uniform1i(U.det, 2); gl.uniform1i(U.era, 3); gl.uniform1i(U.base, 4); gl.uniform1i(U.prv, 5);
     const image = (src, then) => { const im = new Image(); im.onload = () => { then(im); kick(); }; im.src = src; };
-    image('assets/terre.jpg', (im) => { texture(0, im, gl.RGB); texReady = true; });
+    // vu de loin ou de biais, des réductions toutes prêtes : l'image reste nette au bord et ne scintille pas
+    const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
+    const reduire = (unit, tex) => {
+      gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+      gl.activeTexture(gl.TEXTURE0);
+    };
+    // la Terre vue de l'espace : deux fois plus fine sur ordinateur
+    const large = innerWidth >= 900;
+    image(large ? 'assets/terre-4k.webp' : 'assets/terre.jpg', (im) => { reduire(0, texture(0, im, gl.RGB)); texReady = true; });
     // le monde en relief, tout prêt : en petit sur téléphone ou si la carte graphique ne prend pas plus grand
-    const grand = innerWidth >= 900 && gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 8192;
+    const grand = large && gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 8192;
     image(`assets/relief-monde${grand ? '' : '-4k'}.webp`, (im) => {
       mondeIm = im;
-      const tex = texture(4, im, gl.RGB); // vu de loin, des réductions toutes prêtes évitent le scintillement
-      gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, tex); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.activeTexture(gl.TEXTURE0);
+      reduire(4, texture(4, im, gl.RGB));
       baseReady = true; texV++;
     });
   }

@@ -371,6 +371,7 @@ Les frontières des époques sont **approximatives** (elles servent à voir les 
 - les époques (dates, camps, couleurs, pays de chaque camp) sont dans **`globe-epoques.json`** ;
 - les axes, les batailles et la liste des noms de code (`codes`) sont dans **`globe.json`** ;
 - les zooms détaillés (boîte, ports, flèches datées, textes, `reperes` pour la légende du passage, `canal` et `fleuves` à mettre en avant) sont dans **`globe-zooms.json`** ; il n'y a plus d'image à fabriquer, le relief est peint sur place (seule la cuvette de Diên Biên Phu a une image, `outils/assets/globe/dbp.png`) ;
+- la Terre vue de loin est une photo de la NASA rehaussée par le relief, en 4096 pixels de large sur ordinateur (`terre-4k.webp`, faite par `outils/carte/generer-terre.py`) et en plus léger sur téléphone (`terre.jpg`) ;
 - le monde en relief vu de près (`relief-monde.webp`) est fabriqué par `outils/carte/generer-relief-monde.mjs`, à relancer seulement si les couleurs du relief changent ;
 - les côtes, fleuves, villes et noms viennent de `outils/carte/generer-detail.py` (données Natural Earth, domaine public), les frontières des époques de `outils/carte/generer-frontieres.py` (historical-basemaps, licence GPL-3.0, voir `outils/carte/LICENCE-frontieres.txt`) ; le relief vient des tuiles d'altitude AWS Open Data ; la photo de la Terre est celle de la NASA (Blue Marble).
 
