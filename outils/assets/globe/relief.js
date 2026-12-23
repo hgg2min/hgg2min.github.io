@@ -6,6 +6,8 @@ const RELIEF = (() => {
   const MER = [[-200, [13, 30, 52]], [-50, [19, 47, 78]], [Infinity, [31, 72, 108]]]; // du plus profond au moins profond
   const TERRE = [[100, [66, 63, 48]], [500, [92, 82, 55]], [1500, [122, 104, 68]], [3000, [158, 138, 94]], [Infinity, [182, 166, 126]]];
   const EAU = '#1f486c', COTE = 'rgba(206,194,156,.95)', FLEUVE = '#5a92c4';
+  // de très près (vue de moins de 500 km), des paliers plus serrés : une vallée se détache de ses collines
+  const PRES = [[150, [52, 56, 44]], [300, [64, 63, 47]], [500, [79, 73, 51]], [700, [94, 84, 57]], [900, [109, 95, 62]], [1200, [125, 107, 70]], [1600, [142, 122, 81]], [2200, [158, 138, 94]], [3000, [171, 153, 109]], [Infinity, [190, 176, 138]]];
   const RAD = Math.PI / 180;
 
   /* ---------- les tracés (Natural Earth, frontières historiques) ---------- */
@@ -121,33 +123,92 @@ const RELIEF = (() => {
     }
   }
   const canvas = (W, H) => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
-  /* opts : bbox [ouest, sud, est, nord] ; W, H ; relief (tuiles) ; fleuves (rang maximum, 0 = aucun) ;
-     canaux ; cles (identifiants de fleuves mis en avant) ; front (année des frontières) ;
-     camps (fonction nom de pays -> couleur) ; zones ([couleur, [[lat, lon]…]]) ; px (échelle des traits) */
+  /* ---------- le fond : deux calques (terres, mers), le trait de côte les départage ensuite ---------- */
+  const rgba = ([r, g, b]) => (0xff000000 | (b << 16) | (g << 8) | r) >>> 0;
+  const toCanvas = (img) => { const c = canvas(img.width, img.height); c.getContext('2d').putImageData(img, 0, 0); return c; };
+  async function bands(alt, w, h, fin, fond = alt) {
+    const paliers = fin ? PRES : TERRE, cT = paliers.map(([, c]) => rgba(c)), cM = MER.map(([, c]) => rgba(c));
+    const land = new ImageData(w, h), sea = new ImageData(w, h), l = new Uint32Array(land.data.buffer), m = new Uint32Array(sea.data.buffer);
+    for (let i = 0; i < w * h; i++) {
+      if (!(i & 65535)) { const wait = breathe(); if (wait) await wait; }
+      const a = alt[i], b = fond[i];
+      let t = 0; while (a >= paliers[t][0]) t++; l[i] = cT[t];
+      let u = 0; while (b >= MER[u][0]) u++; m[i] = cM[u];
+    }
+    return { land: toCanvas(land), sea: toCanvas(sea) };
+  }
+  // les mêmes altitudes, retrouvées d'après les couleurs du monde en relief déjà sur place (immédiat, rien à
+  // télécharger) : on repère le palier de chaque point, on bouche les fleuves et les traits dessinés sur
+  // l'image avec le palier voisin, puis on agrandit, ce qui garde des bords nets
+  const HAUT = [50, 300, 1000, 2250, 3600], PROFOND = [-1000, -120, -20];
+  const nearest = (list, r, g, b) => { let best = 0, d = 1e9; for (let k = 0; k < list.length; k++) { const c = list[k][1], e = (c[0] - r) ** 2 + (c[1] - g) ** 2 + (c[2] - b) ** 2; if (e < d) { d = e; best = k; } } return best; };
+  function spread(v, w, h) {
+    let holes = [];
+    for (let i = 0; i < w * h; i++) if (v[i] !== v[i]) holes.push(i);
+    for (let pass = 0; pass < 8 && holes.length; pass++) {
+      const found = [], left = [];
+      for (const i of holes) {
+        const x = i % w, j = x > 0 && v[i - 1] === v[i - 1] ? i - 1 : x < w - 1 && v[i + 1] === v[i + 1] ? i + 1 : i >= w && v[i - w] === v[i - w] ? i - w : i < w * (h - 1) && v[i + w] === v[i + w] ? i + w : -1;
+        if (j < 0) left.push(i); else found.push(i, v[j]);
+      }
+      for (let k = 0; k < found.length; k += 2) v[found[k]] = found[k + 1];
+      holes = left;
+    }
+    return holes;
+  }
+  function fromWorld(world, [w, s, e, n], W, H) {
+    const sx = world.width / 360, sy = world.height / 180;
+    const tw = Math.round(Math.max(16, Math.min(1024, (e - w) * sx))), th = Math.round(Math.max(16, Math.min(1024, (n - s) * sy)));
+    const cv = canvas(tw, th), g = cv.getContext('2d', { willReadFrequently: true });
+    g.imageSmoothingEnabled = false;
+    for (const shift of [-360, 0, 360]) {
+      const a = Math.max(w, shift - 180), b = Math.min(e, shift + 180);
+      if (b > a) g.drawImage(world, (a - shift + 180) * sx, (90 - n) * sy, (b - a) * sx, (n - s) * sy, ((a - w) / (e - w)) * tw, 0, ((b - a) / (e - w)) * tw, th);
+    }
+    const d = g.getImageData(0, 0, tw, th).data, hi = new Float32Array(tw * th).fill(NaN), lo = new Float32Array(tw * th).fill(NaN);
+    for (let i = 0; i < tw * th; i++) {
+      const r = d[4 * i], gr = d[4 * i + 1], b = d[4 * i + 2];
+      if (r > 188 && b > 130) continue; // le trait de côte
+      if (b > r + 10) { if (b < 130) lo[i] = PROFOND[nearest(MER, r, gr, b)]; } // la mer ; plus clair : un fleuve
+      else hi[i] = HAUT[nearest(TERRE, r, gr, b)];
+    }
+    for (const i of spread(hi, tw, th)) hi[i] = HAUT[1];
+    for (const i of spread(lo, tw, th)) lo[i] = PROFOND[2];
+    const alt = new Int16Array(W * H), sea = new Int16Array(W * H);
+    for (let j = 0; j < H; j++) {
+      const py = Math.max(0, Math.min(th - 1, ((j + 0.5) / H) * th - 0.5)), y = py | 0, v = py - y, yb = Math.min(th - 1, y + 1);
+      for (let i = 0; i < W; i++) {
+        const px = Math.max(0, Math.min(tw - 1, ((i + 0.5) / W) * tw - 0.5)), x = px | 0, u = px - x, xr = Math.min(tw - 1, x + 1);
+        const p = y * tw + x, q = y * tw + xr, r = yb * tw + x, t = yb * tw + xr, k = j * W + i;
+        alt[k] = (hi[p] * (1 - u) + hi[q] * u) * (1 - v) + (hi[r] * (1 - u) + hi[t] * u) * v;
+        sea[k] = (lo[p] * (1 - u) + lo[q] * u) * (1 - v) + (lo[r] * (1 - u) + lo[t] * u) * v;
+      }
+    }
+    return { alt, sea };
+  }
+
+  /* opts : bbox [ouest, sud, est, nord] ; W, H ; relief (false = aplats) ; monde (image du monde en relief) ;
+     quick (tout de suite, sans les tuiles) ; precis (relief aussi fin que l'image) ; fin (paliers serrés) ;
+     fleuves (rang maximum, 0 = aucun) ; canaux ; cles (identifiants de fleuves mis en avant) ;
+     front (année des frontières) ; camps (fonction nom de pays -> couleur) ;
+     zones ([couleur, [[lat, lon]…]]) ; px (échelle des traits) */
   async function paint(opts) {
     const { bbox, W, H, px = 1 } = opts;
     await load();
     if (!geo) return null;
-    const [alt, frontiers] = await Promise.all([opts.relief === false ? null : altitudes(bbox, W, H), opts.front ? front(opts.front) : null]);
-    const cv = canvas(W, H), g = cv.getContext('2d', { willReadFrequently: true });
+    // le relief n'a pas besoin d'être aussi fin que les traits : deux fois moins, soit quatre fois moins à télécharger et à calculer
+    const div = opts.precis ? 1 : opts.quick ? 3 : 2, rw = Math.max(2, Math.round(W / div)), rh = Math.max(2, Math.round(H / div));
+    const [fine, frontiers] = await Promise.all([opts.relief === false || opts.quick ? null : altitudes(bbox, rw, rh), opts.front ? front(opts.front) : null]);
+    const ready = !fine && opts.monde && opts.relief !== false ? fromWorld(opts.monde, bbox, rw, rh) : null;
+    const layers = fine ? await bands(fine, rw, rh, opts.fin) : ready ? await bands(ready.alt, rw, rh, opts.fin, ready.sea) : null;
+    const cv = canvas(W, H), g = cv.getContext('2d');
     g.lineJoin = 'round'; g.lineCap = 'round';
-    // 1. terre ou mer, d'après le trait de côte
-    const mask = canvas(W, H), m = mask.getContext('2d', { willReadFrequently: true });
-    m.beginPath(); path(m, geo.terres, bbox, W, H, true); m.fill('evenodd');
-    const land = m.getImageData(0, 0, W, H).data, img = g.createImageData(W, H), d = img.data;
-    const flatT = [66, 63, 48], flatM = [20, 48, 78];
-    for (let i = 0, k = 0; i < W * H; i++, k += 4) {
-      if (!(i & 32767)) { const wait = breathe(); if (wait) await wait; }
-      const isLand = land[k + 3] > 127;
-      let c = isLand ? flatT : flatM;
-      if (alt) {
-        const a = alt[i];
-        if (isLand) { let t = 0; while (a >= TERRE[t][0]) t++; c = TERRE[t][1]; }
-        else { let t = 0; while (a >= MER[t][0]) t++; c = MER[t][1]; }
-      }
-      d[k] = c[0]; d[k + 1] = c[1]; d[k + 2] = c[2]; d[k + 3] = 255;
-    }
-    g.putImageData(img, 0, 0);
+    // 1. la mer, puis les terres découpées au trait de côte
+    const terre = new Path2D(); path(terre, geo.terres, bbox, W, H, true);
+    const fill = (img, flat) => { if (img) g.drawImage(img, 0, 0, W, H); else { g.fillStyle = flat; g.fillRect(0, 0, W, H); } };
+    fill(layers?.sea, 'rgb(20,48,78)');
+    g.save(); g.clip(terre, 'evenodd');
+    fill(layers?.land, 'rgb(66,63,48)');
     // 2. les camps de l'époque, en aplats, seulement sur les terres
     if (frontiers && opts.camps) {
       const over = canvas(W, H), o = over.getContext('2d');
@@ -160,10 +221,9 @@ const RELIEF = (() => {
         const flat = new Float32Array(pts.flatMap(([la, lo]) => [lo, la]));
         o.beginPath(); path(o, [{ p: flat, w: Math.min(...pts.map((q) => q[1])), e: Math.max(...pts.map((q) => q[1])), s: Math.min(...pts.map((q) => q[0])), n: Math.max(...pts.map((q) => q[0])) }], bbox, W, H, true); o.fillStyle = col; o.fill();
       }
-      o.globalCompositeOperation = 'destination-in';
-      o.drawImage(mask, 0, 0);
       g.globalAlpha = 0.74; g.drawImage(over, 0, 0); g.globalAlpha = 1;
     }
+    g.restore();
     // 3. frontières
     if (frontiers) {
       g.beginPath();
@@ -172,7 +232,7 @@ const RELIEF = (() => {
     }
     // 4. eaux intérieures, côtes, fleuves, canaux
     g.beginPath(); path(g, geo.lacs, bbox, W, H, true); g.fillStyle = EAU; g.fill('evenodd');
-    g.beginPath(); path(g, geo.terres, bbox, W, H, true); path(g, geo.lacs, bbox, W, H, true); g.strokeStyle = COTE; g.lineWidth = 1.15 * px; g.stroke();
+    g.strokeStyle = COTE; g.lineWidth = 1.15 * px; g.stroke(); g.stroke(terre);
     if (opts.fleuves) {
       g.strokeStyle = FLEUVE;
       for (const [min, max, width] of [[0, 3, 2.1], [3, 5, 1.6], [5, 7, 1.1]]) {

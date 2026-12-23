@@ -321,7 +321,7 @@ Page **Globe** (menu ☰, ou Outils de révision → « Se repérer » → « Le
 ### La carte, selon la distance
 
 - **De loin** (on voit l'espace autour) : la photo de la Terre.
-- **De près** : plus de photo, une carte en **aplats nets** avec le **relief** et les profondeurs de la mer. Le monde entier en relief est prêt d'avance ; la zone regardée est ensuite repeinte en plus fin, d'abord en brouillon pendant le mouvement, puis nette. Côtes, lacs, fleuves, canaux, noms des pays, villes, mers, déserts et montagnes, et **échelle en kilomètres**.
+- **De près** : plus de photo, une carte en **aplats nets** avec le **relief** et les profondeurs de la mer. Le monde entier en relief est prêt d'avance : côtes, fleuves et grandes lignes du relief sont **nets tout de suite**, sans rien télécharger, puis le relief fin vient s'y ajouter une ou quelques secondes après. Côtes, lacs, fleuves, canaux, noms des pays, villes, mers, déserts et montagnes, et **échelle en kilomètres**.
 - **Dès qu'il y a des zones ou des flèches** (axes, batailles, époque, événement avec mouvements, zoom sur un détroit) : la photo de la Terre disparaît, **même de loin**. Il reste la carte avec son relief, pour que les figurés se lisent bien.
 
 ### Plus on zoome, plus on voit
@@ -329,7 +329,8 @@ Page **Globe** (menu ☰, ou Outils de révision → « Se repérer » → « Le
 Comme dans un jeu vidéo, le globe n'affiche que ce qui est à l'écran et utile à cette distance.
 
 - **Chronologie** : de loin, seuls les grands repères (événements avec des mouvements, un zoom ou une bataille) ; les autres points apparaissent en zoomant, sans se chevaucher. **Un événement ouvert est seul sur la carte** (avec ses flèches), pour ne pas s'y perdre : on passe aux autres par « En lien avec cet événement », « Précédent / Suivant » ou « ← Tous les événements ».
-- **Surfaces colorées** (« qui tient quoi ») : seulement quand on regarde une **époque** (boutons du panneau), jamais sur un événement ouvert.
+- **Surfaces colorées** (« qui tient quoi »), **de loin seulement** : à une époque choisie ou sur un événement ouvert, les pays sont coloriés par camp uniquement quand on est dézoomé, à partir de l'échelle de 500 km, et jamais sur la carte d'un canal ou d'un détroit.
+- **De près, le terrain et la légende de l'événement** : sous l'échelle de 500 km, les couleurs des camps disparaissent au profit du **relief**, et une légende propre à l'événement s'affiche (celui qui est ouvert, ou à une époque celui qui est au centre de l'écran) : ses flèches numérotées et expliquées, les fleuves qui ont compté, le sens des couleurs du sol. Pour un combat sur une petite zone, le bouton **« Voir de près »** descend sur le terrain (à Diên Biên Phu, on voit la cuvette).
 - **Tout est légendé** : points, routes, couleurs du relief, camps, flèches.
 - La carte est dessinée à la finesse de l'écran (Retina comprise).
 - **Canaux et détroits** : dès qu'on est assez près (Suez, Panama, Gibraltar, Malacca, Bab el-Mandeb, Ormuz, détroits turcs, Taïwan), la carte du passage s'affiche toute seule avec **sa propre légende** : ce qu'on voit (canal, ports, lacs, fleuve, rives) expliqué en une ligne. À Suez, le canal est tracé précisément et le **Nil** est nommé à côté. Sur téléphone, la légende ne garde que les noms ; les explications sont dans la fiche.
@@ -343,7 +344,7 @@ Quand on a assez zoomé sur un lieu (moins de 2 700 km de large à l'écran), de
 - les pays sont coloriés en **aplats par camp** (empires coloniaux avant 1914, Entente et Empires centraux, Axe et Alliés, blocs Est et Ouest et non-alignés, OTAN et Russie aujourd'hui…), avec les frontières de l'époque et une légende en haut ;
 - **toutes les offensives et tous les conflits du monde** de cette époque sont dessinés en même temps (flèches et pastilles rouges barrées) ;
 - toucher une flèche ou une pastille ouvre le conflit : carte rapprochée, mouvements numérotés, expliqués et datés ;
-- « Voir le monde » dézoome ; « Revenir à aujourd'hui » quitte l'époque.
+- « Voir le monde » (ou « Voir les camps » quand on est de près) dézoome ; « Revenir à aujourd'hui » quitte l'époque.
 
 On peut aussi choisir une époque directement dans la Chronologie (boutons en haut de la liste) : Avant 1914, 1914-1918, 1919-1938, 1939-1945, 1946-1955, 1956-1962, 1963-1975, 1976-1991, 1992-2021, Depuis 2022.
 
@@ -359,7 +360,7 @@ Les frontières des époques sont **approximatives** (elles servent à voir les 
 - **Zooms détaillés** : détroits de Malacca, Bab el-Mandeb, Ormuz, Gibraltar, Taïwan, détroits turcs, canaux de Suez et de Panama. Relief et profondeur de la mer, routes des navires, ports (d'autres noms apparaissent quand on zoome davantage), et des flèches datées qui racontent l'histoire du lieu.
 - **Noms de code** : quand un nom de code ou un surnom apparaît (points d'appui de Diên Biên Phu, plages de Normandie, opérations Castor, Uranus, Barbarossa…), un encadré **« Que veulent dire ces noms ? »** l'explique.
 - Liens directs : `globe.html#axes`, `globe.html#batailles`, `globe.html#chronologie`, `globe.html#dien-bien-phu`…
-- La page marche hors ligne (le globe, le monde en relief, les côtes, les frontières sont téléchargés avec le site). Le **relief très fin** vient d'internet : sans connexion, on garde le relief du monde, un peu moins détaillé de très près.
+- La page marche hors ligne (le globe, le monde en relief, les côtes, les frontières sont téléchargés avec le site). Le **relief très fin** vient d'internet : sans connexion, on garde le relief du monde, moins détaillé de très près.
 - Les chiffres et l'actualité datent de **décembre 2026** : à mettre à jour si la situation change (surtout Ormuz et la mer Rouge).
 
 **Modifier le contenu** :

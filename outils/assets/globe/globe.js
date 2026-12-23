@@ -94,6 +94,7 @@
     // le monde en relief, tout prêt : en petit sur téléphone ou si la carte graphique ne prend pas plus grand
     const grand = innerWidth >= 900 && gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 8192;
     image(`assets/relief-monde${grand ? '' : '-4k'}.webp`, (im) => {
+      mondeIm = im;
       const tex = texture(4, im, gl.RGB); // vu de loin, des réductions toutes prêtes évitent le scintillement
       gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, tex); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.activeTexture(gl.TEXTURE0);
       baseReady = true; texV++;
@@ -101,6 +102,7 @@
   }
   /* ---------- la vue : centre (lat, lon), zoom, et le vol d'une étape à l'autre ---------- */
   const view = { lat: 20, lon: 40, z: 1 };
+  let mondeIm = null;
   let flight = null;
   const angle = (a, b) => Math.acos(clamp(Math.sin(a.lat * RAD) * Math.sin(b.lat * RAD) + Math.cos(a.lat * RAD) * Math.cos(b.lat * RAD) * Math.cos((a.lon - b.lon) * RAD), -1, 1)) / RAD;
   function flyTo(lat, lon, z) {
@@ -189,7 +191,7 @@
     $('.gfrise').hidden = !chrono;
   }
   function build(which, keep) {
-    tab = which; active = -1; hoverStep = -1; C.era = ''; C.sel = -1; C.hover = -1; placesKey = null; $('.gepoques').hidden = true;
+    tab = which; active = -1; hoverStep = -1; C.era = ''; evEra = ''; C.sel = -1; C.hover = -1; placesKey = null; $('.gepoques').hidden = true;
     $('.gtitle').textContent = unfold.firstChild.textContent = { chrono: 'Chronologie', axes: 'Grands axes', batailles: 'Grandes batailles' }[which];
     clearInterval(auto); stopPlay(); scene = null; figTo = 0; legend.hidden = true; held = false;
     setMode(which === 'chrono');
@@ -239,7 +241,7 @@
     if (!battleMaps.has(b.id)) {
       const [w, s, e, n] = b.bbox, mx = (e - w) * 0.5, my = (n - s) * 0.5, bbox = [w - mx, s - my, e + mx, n + my];
       const Wt = 1600, Ht = Math.min(2048, Math.round((Wt * (bbox[3] - bbox[1])) / (bbox[2] - bbox[0]) / Math.cos(((s + n) / 2) * RAD)));
-      battleMaps.set(b.id, { bbox, p: RELIEF.paint({ bbox, W: Wt, H: Ht, px: 1.5, fleuves: 0, cles: (b.fleuves || []).map(([k]) => k) }) });
+      battleMaps.set(b.id, { bbox, p: RELIEF.paint({ bbox, W: Wt, H: Ht, px: 1.5, precis: true, monde: mondeIm, fleuves: 0, cles: (b.fleuves || []).map(([k]) => k) }) });
     }
     return battleMaps.get(b.id);
   }
@@ -470,15 +472,55 @@
     ];
     legend.innerHTML = `<b>${esc(z.titre)}</b>${reperes({ reperes: auto })}${types.length ? `<p>${[['r', 'Offensive'], ['b', 'Riposte'], ['o', 'Flux ou aide']].filter(([k]) => types.includes(k)).map(([k, l]) => `<span class="${k}">${l}</span>`).join('')}</p>` : ''}`;
   }
+  // de près : l'événement ouvert, ou à une époque celui qui est au centre de l'écran
+  let focusI = -1;
+  function focusEvent() {
+    if (tab !== 'chrono' || scene || wide()) return -1;
+    if (C.sel >= 0) return C.sel;
+    if (!C.era) return -1;
+    const g = geom(), seen = Math.asin(Math.min(1, Math.min(g.sw, g.sh) / 2 / (g.base * view.z))) / RAD;
+    let best = -1, d = seen;
+    for (const i of C.list) { const e = D.events[i], a = angle(view, { lat: e.p[0], lon: e.p[1] }) - (e.fl ? seen * 0.3 : 0); if (a < d) { d = a; best = i; } }
+    return best;
+  }
+  // de quoi cadrer au plus près les figurés d'un événement : son centre et son rayon, en degrés
+  function extentOf(e) {
+    const pts = [e.p, ...(e.fl || []).flatMap((a) => a[3])];
+    const lat = pts.reduce((t, p) => t + p[0], 0) / pts.length, lon = pts.reduce((t, p) => t + p[1], 0) / pts.length;
+    return { lat, lon, theta: Math.max(...pts.map((p) => angle({ lat, lon }, { lat: p[0], lon: p[1] }))) };
+  }
+  function eventLegend(i) {
+    const e = D.events[i], close = 6371 / R < 0.1, key = `${i}|${C.era}|${C.sel}|${close}`;
+    if (!legend.hidden && legend.dataset.ev === key && legend.classList.contains('ev')) return;
+    legend.hidden = false; legend.className = C.sel >= 0 ? 'glegend ev sel' : 'glegend ev'; legend.dataset.ev = key; delete legend.dataset.lieu; delete legend.dataset.cle;
+    const rivers = (e?.k || []).map(([k]) => RELIEF.geo?.cles[k]?.nom).filter(Boolean);
+    const items = [
+      ...(!close && C.era && C.sel < 0 && e?.fl?.some((a) => a[2] === 'r') ? [['combat', 'Croix rouge', 'un combat.']] : []),
+      ...(rivers.length ? [['fleuve', rivers.join(', '), 'trait bleu épais, le cours d\'eau qui a compté.']] : []),
+      ['terre', 'Couleurs du sol', 'plus la terre est claire, plus elle est haute.'],
+    ];
+    const tight = e?.fl && extentOf(e).theta < 3 ? `<button type="button" data-close="${i}">Voir de près</button>` : ''; // un combat dans une petite zone
+    legend.innerHTML = `${e ? `<small>${esc(e.d)}</small><b>${esc(e.t)}</b>${e.fl ? arrowList(e.fl) : `<p class="gx">${esc(e.x)}</p>`}` : '<b>Le terrain</b>'}${reperes({ reperes: items })}<div class="gepb">${tight}${C.era
+      ? `${e && C.sel < 0 ? `<button type="button" data-open="${i}">Ouvrir la fiche</button>` : ''}<button type="button" data-era="monde">Voir les camps</button></div>`
+      : '</div><p class="gloin">Les camps de l\'époque reviennent en dézoomant (échelle de 500 km).</p>'}`;
+  }
   function localLegend(id) {
     wrap.classList.toggle('lieu', !!(id || scene?.zoomId));
-    if (scene) return;
+    if (scene) { focusI = -1; wrap.classList.remove('evl'); return; }
+    focusI = focusEvent();
+    // sur la carte d'un passage, sa propre légende reste, sauf pour un événement qui a des flèches à expliquer
+    const ev = tab === 'chrono' && !wide() && (C.era || focusI >= 0) && !(id && !D.events[focusI]?.fl);
+    wrap.classList.toggle('evl', ev);
+    if (ev) { eventLegend(focusI); return; }
+    if (legend.classList.contains('ev')) { legend.hidden = true; legend.className = 'glegend'; delete legend.dataset.ev; if (C.era) eraLegend(); }
     if (id) { if (legend.hidden || legend.dataset.lieu !== id) placeLegend(id); return; }
     if (legend.dataset.lieu) { delete legend.dataset.lieu; legend.hidden = true; if (C.era) eraLegend(); }
     // vue d'ensemble : une petite clé dit ce que sont les points et les lignes
-    const cle = C.era ? '' : tab === 'chrono' && C.sel < 0 ? '<span class="pt">Événement : touche un point pour l\'ouvrir</span>' : tab === 'axes' ? '<span class="o">Route commerciale : les petits points qui avancent suivent le trajet</span>' : '';
+    const surf = tab === 'chrono' && C.sel >= 0 && paintId() ? EPOQUES.find((q) => q.id === paintId()) : null; // un événement ouvert, vu de loin
+    const cle = surf ? `<b>Qui tient quoi (carte vers ${surf.fond})</b>${surf.camps.map((k) => `<i style="--c:${esc(k.couleur)}">${esc(k.nom)}</i>`).join('')}` : C.era ? '' : tab === 'chrono' && C.sel < 0 ? '<span class="pt">Événement : touche un point pour l\'ouvrir</span>' : tab === 'axes' ? '<span class="o">Route commerciale : les petits points qui avancent suivent le trajet</span>' : '';
     const has = legend.classList.contains('cle') && !legend.hidden;
-    if (cle && (!has || legend.dataset.cle !== tab)) { legend.hidden = false; legend.className = 'glegend cle'; legend.dataset.cle = tab; legend.innerHTML = cle; }
+    const nom = surf ? surf.id : tab;
+    if (cle && (!has || legend.dataset.cle !== nom)) { legend.hidden = false; legend.className = 'glegend cle'; legend.dataset.cle = nom; legend.innerHTML = cle; }
     else if (!cle && has) legend.hidden = true;
   }
 
@@ -549,8 +591,13 @@
     }
     if (!placesBox.hidden) { // pas de nom sous les boutons d'époques
       const a = placesBox.getBoundingClientRect(), o = stage.getBoundingClientRect(), before = hidden;
-      const l = a.left - o.left - 8, t = a.top - o.top - 4, b = a.bottom - o.top + 4;
-      hidden = (x, y) => before(x, y) || (x > l && y > t && y < b);
+      const l = a.left - o.left - 8, r = a.right - o.left + 8, t = a.top - o.top - 4, b = a.bottom - o.top + 4;
+      hidden = (x, y) => before(x, y) || (x > l && x < r && y > t && y < b);
+    }
+    if (!legend.hidden && !phone()) { // ni sous la légende
+      const a = legend.getBoundingClientRect(), o = stage.getBoundingClientRect(), before = hidden;
+      const l = a.left - o.left - 4, r = a.right - o.left + 4, t = a.top - o.top - 4, b = a.bottom - o.top + 4;
+      hidden = (x, y) => before(x, y) || (x > l && x < r && y > t && y < b);
     }
     badges = [];
     local = localPlace();
@@ -629,7 +676,7 @@
   };
 
   /* ---------- la zone visible repeinte en détail, sans attendre la fin du mouvement ---------- */
-  const DET = { tex: null, ptex: null, box: [0, 0, 0, 0], pbox: [0, 0, 0, 0], cur: null, a: 0, mix: 1, on: false, moved: 0, busy: 0, job: 0, done: 0 };
+  const DET = { tex: null, ptex: null, box: [0, 0, 0, 0], pbox: [0, 0, 0, 0], cur: null, a: 0, mix: 1, on: false, moved: 0, busy: 0, job: 0, done: 0, quickAt: 0, fine: null, fineAt: 0 };
   const ERA = { tex: null, id: '', want: '', a: 0, job: 0 };
   function upload(holder, unit, src) { if (gl) holder.tex = texture(unit, src, gl.RGBA, holder.tex || gl.createTexture()); }
   // la partie de la Terre qui est à l'écran : [ouest, sud, est, nord]
@@ -654,30 +701,34 @@
     return v[1] >= b[1] && v[3] <= b[3] && (b[2] - b[0] >= 359 || (v[0] + shift >= b[0] && v[2] + shift <= b[2]));
   };
   let placesAt = 0, placesLater = 0;
-  // deux temps : un brouillon presque immédiat (même en plein mouvement ou vers la destination d'un vol),
-  // puis la version nette dès que la main s'arrête ; l'ancienne reste dessous et fond dans la nouvelle
+  // deux temps : d'abord, sans rien télécharger, côtes et fleuves nets sur le relief déjà là (même en mouvement
+  // ou vers la destination d'un vol) ; puis le relief fin des tuiles dès qu'on sait où l'on s'arrête
   function follow(now) {
     const moving = !!flight || pointers.size > 0 || now - DET.moved < 130;
     if (!moving) { if (now - placesAt > 240) { placesAt = now; updatePlaces(); } else { clearTimeout(placesLater); placesLater = setTimeout(kick, 260); } }
     const at = flight ? { lat: flight.from.lat + flight.dlat, lon: flight.from.lon + flight.dlon, z: flight.z } : view;
     DET.on = view.z >= 1.45;
-    if (at.z < 1.45 || (DET.busy && now - DET.busy < 2500)) return;
-    const vis = visibleBox(at), r = geom().base * at.z, ppd = r * RAD * DPR, key = paintId(); // un point de la carte pour un point de l'écran
+    if (at.z < 1.45) return;
+    const vis = visibleBox(at), r = geom().base * at.z, ppd = r * RAD * DPR, key = paintId(at.z); // un point de la carte pour un point de l'écran
     const need = [vis[0], Math.max(-88, vis[1]), vis[2], Math.min(88, vis[3])];
-    const sharp = DET.cur && DET.cur.key === key && covers(DET.cur.deg, need) ? DET.cur.ppd / ppd : 0;
-    if (sharp > 0.9 && sharp < 2.3) return;
-    const draft = sharp < 0.4 || sharp > 3.4;
-    if (!draft && moving) return;
-    const k = draft ? 0.42 : 1, max = draft ? 900 : Math.min(phone() ? 2048 : 4096, maxTex);
-    const mx = (vis[2] - vis[0]) * 0.12, my = (vis[3] - vis[1]) * 0.12;
+    const ok = (m, min = 0.9, max = 2.3) => !!m && m.key === key && covers(m.deg, need) && m.ppd / ppd > min && m.ppd / ppd < max;
+    const drag = moving && !flight; // la main tient la carte : un brouillon un peu moins fin suffit
+    if (!ok(DET.cur, drag ? 0.45 : 0.9, drag ? 3.4 : 2.3) && !(DET.busy && now - DET.busy < 1500) && !(drag && now - DET.quickAt < 140)) paintDet(now, at, vis, ppd, key, true, drag);
+    if (!drag && !(ok(DET.cur) && !DET.cur.quick) && !(ok(DET.fine) && now - DET.fineAt < 9000)) paintDet(now, at, vis, ppd, key, false, false);
+  }
+  function paintDet(now, at, vis, ppd, key, quick, drag) {
+    const k = drag ? 0.6 : 1, max = phone() ? Math.min(2048, maxTex) : Math.min(4096, maxTex), more = drag ? 0.22 : 0.12;
+    const mx = (vis[2] - vis[0]) * more, my = (vis[3] - vis[1]) * more;
     let [w, s, e, n] = [vis[0] - mx, Math.max(-88, vis[1] - my), vis[2] + mx, Math.min(88, vis[3] + my)];
     if (e - w >= 360) { w = at.lon - 180; e = at.lon + 180; }
-    const Wt = Math.round(clamp((e - w) * ppd * k * Math.max(0.3, Math.cos(((s + n) / 2) * RAD)), 320, max)), Ht = Math.round(clamp((n - s) * ppd * k, 320, max));
-    const kmpp = 6371 / r, era = paintId(), job = ++DET.job, meta = { key, deg: [w, s, e, n], ppd: ppd * k };
-    DET.busy = now;
-    RELIEF.paint({ bbox: meta.deg, W: Wt, H: Ht, px: Ht / (n - s) / (r * RAD), fleuves: kmpp > 5 ? 3 : kmpp > 1.5 ? 4 : 6, canaux: kmpp < 2.5, ...(era ? paintEra() : {}) }).then((cv) => {
-      if (job === DET.job) DET.busy = 0;
-      if (!cv || job < DET.done || era !== paintId() || !gl) return;
+    const shrink = Math.max(0.3, Math.cos(((s + n) / 2) * RAD));
+    const Wt = Math.round(clamp((e - w) * ppd * k * shrink, 320, max)), Ht = Math.round(clamp((n - s) * ppd * k, 320, max));
+    const r = geom().base * at.z, kmpp = 6371 / r, job = ++DET.job, meta = { key, deg: [w, s, e, n], ppd: ppd * k, quick };
+    if (quick) { DET.busy = now; DET.quickAt = now; } else { DET.fine = meta; DET.fineAt = now; }
+    RELIEF.paint({ bbox: meta.deg, W: Wt, H: Ht, quick, monde: mondeIm, fin: (e - w) * 111 * shrink < 500, px: Ht / (n - s) / (r * RAD), fleuves: kmpp > 5 ? 3 : kmpp > 1.5 ? 4 : 6, canaux: kmpp < 2.5, ...(key ? paintEra(key) : {}) }).then((cv) => {
+      if (quick) DET.busy = 0;
+      // dépassée : une image d'une vue plus récente est déjà à l'écran, ou l'on n'est plus à la même époque
+      if (!cv || job < DET.done || meta.key !== paintId(flight ? flight.z : view.z) || !gl) return;
       DET.done = job;
       [DET.tex, DET.ptex] = [DET.ptex, DET.tex];
       DET.pbox = DET.box; DET.mix = DET.cur && DET.cur.key === key ? 0 : 1;
@@ -721,7 +772,7 @@
     const kmpp = 6371 / R, nice = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].filter((v) => v <= 120 * kmpp).pop() || 1, len = nice / kmpp;
     const pn = $('.gpanel'), fr = $('.gfrise'), fh = fr.hidden ? 0 : fr.offsetHeight + 8;
     const x = phone() || explore || folded ? 12 : pn.offsetLeft + pn.offsetWidth + 16;
-    const y = H - fh - (phone() && !explore ? (folded ? 56 : pn.offsetHeight) + 16 : 30);
+    const y = H - fh - (phone() && !explore ? (folded ? 56 : pn.offsetHeight) + 62 : 30); // sur téléphone, au-dessus des boutons de zoom
     c.save(); c.lineWidth = 2; c.strokeStyle = '#f3ead0'; c.beginPath(); c.moveTo(x, y - 6); c.lineTo(x, y); c.lineTo(x + len, y); c.lineTo(x + len, y - 6); c.stroke();
     c.font = '600 11.5px Inter, system-ui, sans-serif'; c.textBaseline = 'bottom'; c.lineWidth = 3; c.strokeStyle = 'rgba(6,10,18,.8)';
     c.strokeText(`${nice} km`, x + 5, y - 3); c.fillStyle = '#f3ead0'; c.fillText(`${nice} km`, x + 5, y - 3); c.restore();
@@ -730,10 +781,14 @@
   /* ---------- les époques : la carte du monde par camps, et les boutons d'un lieu ---------- */
   const EPOQUES = D.epoques || [];
   const epoque = () => EPOQUES.find((p) => p.id === C.era) || null;
-  // les surfaces (qui tient quoi) ne servent qu'à la vue d'une époque : un événement ouvert est montré seul
-  const paintId = () => (tab === 'chrono' && C.sel >= 0 ? '' : C.era);
-  function paintEra() {
-    const p = EPOQUES.find((q) => q.id === paintId()); if (!p) return {};
+  // les surfaces (qui tient quoi) : celles de l'époque choisie, sinon celles de l'année de l'événement ouvert ;
+  // pas sur la carte d'un passage, et seulement vues de loin (échelle de 500 km et plus) : de près, le relief
+  // et la légende de l'événement
+  let evEra = '';
+  const wide = (z = view.z) => (6371 / (geom().base * z)) * 120 >= 500;
+  const paintId = (z) => (wide(z) ? C.era || (local || tab !== 'chrono' ? '' : evEra) : '');
+  function paintEra(id = paintId()) {
+    const p = EPOQUES.find((q) => q.id === id); if (!p) return {};
     p.map = p.map || new Map(p.camps.flatMap((c) => c.pays.map((n) => [n, c.couleur])));
     return { front: p.fond, camps: (n) => p.map.get(n), zones: (p.zones || []).map(([i, pts]) => [p.camps[i].couleur, pts]) };
   }
@@ -790,6 +845,13 @@
   }
   placesBox.addEventListener('click', (e) => { const b = e.target.closest('[data-ep]'); if (b) setEra(b.dataset.ep === C.era ? '' : b.dataset.ep); });
   legend.addEventListener('click', (e) => {
+    const near = e.target.closest('[data-close]');
+    if (near) {
+      const x = extentOf(D.events[Number(near.dataset.close)]), g = geom(), half = Math.max(0.06, x.theta * 1.5);
+      flyTo(x.lat, x.lon, clamp(Math.min(g.sw, g.sh) * 0.45 / (g.base * Math.sin(half * RAD)), 1.5, 2500)); return;
+    }
+    const o = e.target.closest('[data-open]');
+    if (o) { const keep = { ...view }; select(Number(o.dataset.open)); flight = null; Object.assign(view, keep); kick(); return; } // la fiche s'ouvre sans bouger la carte
     const b = e.target.closest('[data-era]'); if (!b) return;
     if (b.dataset.era === 'monde') { if (C.sel >= 0) select(-1); flyTo(view.lat, view.lon, 1); } else setEra('');
   });
@@ -990,6 +1052,7 @@
   function select(i, keepPlay) {
     if (!keepPlay) stopPlay();
     if (i >= 0 && folded && !C.play && !keepPlay) fold(false);
+    evEra = i >= 0 ? EPOQUES.find((q) => D.events[i].y >= q.debut && D.events[i].y <= q.fin)?.id || '' : '';
     C.sel = i; sceneAt = performance.now(); scene = null; figTo = 0; legend.hidden = true; held = false; eraLegend();
     panel.classList.toggle('open', i >= 0); card.hidden = i < 0; card.classList.remove('zooming');
     markCurrent();
@@ -1050,7 +1113,9 @@
       }
       c.restore();
     }
-    if (ep && !sel) { // à une époque : toutes les offensives en même temps
+    const det = sel || (ep && focusI >= 0 ? D.events[focusI] : null); // l'événement dont on montre le détail
+    if (ep && !sel && !wide()) { if (det?.fl) drawArrows(c, det.fl, now, lat, lon); }
+    else if (ep && !sel) { // à une époque, vue de loin : toutes les offensives en même temps
       const grow = reduce ? 1 : inOut(clamp((now - sceneAt - 250) / 1500)), k = view.z < 2 ? 0.62 : view.z < 6 ? 0.8 : 1;
       c.lineCap = 'round'; c.lineJoin = 'round';
       // vues de loin, les toutes petites flèches attendent qu'on zoome
@@ -1058,16 +1123,16 @@
     }
     // sur la carte d'un passage, son tracé exact remplace les grandes flèches de commerce venues du monde entier
     if (sel?.fl) drawArrows(c, local ? sel.fl.filter((a) => a[2] !== 'o') : sel.fl, now, lat, lon);
-    if (sel?.k) { keyRivers(c, sel.k, lat, lon); riverNames(c, sel.k, sel.p, lat, lon, taken); }
-    if (sel?.n && !flight) { // villes et fleuves autour d'un événement local
+    if (det?.k) { keyRivers(c, det.k, lat, lon); riverNames(c, det.k, det.p, lat, lon, taken); }
+    if (det?.n && !flight) { // villes et fleuves autour d'un événement local
       c.textBaseline = 'middle';
-      for (const [name, a, b] of sel.n) {
+      for (const [name, a, b] of det.n) {
         const [x, y, z] = project(a, b, lat, lon);
         if (z <= 0.05) continue;
         const water = name[0] === '*';
         c.font = water ? `italic 400 ${ph ? 12.5 : 14}px "Source Serif 4", Georgia, serif` : `500 ${ph ? 11 : 12}px Inter, system-ui, sans-serif`;
         if (water) label(c, taken, name.slice(1), x, y, { center: true, color: '#a9cdf0' });
-        else if (name !== sel.t) { c.fillStyle = '#e6dfc8'; c.fillRect(x - 3, y - 3, 6, 6); label(c, taken, name, x, y, { color: '#e6dfc8' }); }
+        else if (name !== det.t) { c.fillStyle = '#e6dfc8'; c.fillRect(x - 3, y - 3, 6, 6); label(c, taken, name, x, y, { color: '#e6dfc8' }); }
       }
     }
     // comme des points d'intérêt dans un jeu : les grands repères d'abord, jamais les uns sur les autres ;
@@ -1076,6 +1141,7 @@
     const main = !sel && !ep && !C.chap && !C.q && !C.arrows && view.z < 1.6;
     const cand = [];
     for (const i of sel ? [] : C.list) {   // un événement ouvert est seul sur la carte : ses liens sont à gauche
+      if (i === focusI && D.events[i].n && 6371 / R < 0.1) continue; // de très près, ses repères suffisent
       const e = D.events[i];
       if (main && RANK[i] < 2) continue;
       const [x, y, z] = project(e.p[0], e.p[1], lat, lon);
@@ -1128,7 +1194,7 @@
       const h = Math.hypot(px - x, py - y) - (i === C.sel ? 4 : 0);
       if (h < d) { d = h; best = i; }
     }
-    if (best >= 0 || !C.era || C.sel >= 0) return best;
+    if (best >= 0 || !C.era || C.sel >= 0 || !wide()) return best;
     for (const i of C.list) for (const a of D.events[i].fl || []) {
       let prev = null;
       for (const [la, lo] of curve(a[3]).filter((_, k, all) => k % 4 === 0 || k === all.length - 1)) {
