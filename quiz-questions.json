@@ -1,6 +1,8 @@
 {
  "_aide": "Questions à choix multiples du quiz, rédigées article par article (elles remplacent les « vrai ou faux »). a = article (id après # dans la fiche), q = la question, r = la bonne réponse, p = trois pièges [proposition, pourquoi c'est faux].",
  "M1-T1-C1-geopolitique.html": [
+  {"a": "deux-traditions", "q": "Que soutient la tradition « matérialiste » de la géopolitique, née en Allemagne au XIXe siècle ?", "r": "La géographie impose ses lois à la politique : la politique d'un État est « dans sa géographie »", "p": [["Les sociétés se libèrent des contraintes du milieu grâce au progrès technique", "c'est la tradition possibiliste (Vidal de la Blache, Febvre)"], ["Les représentations des acteurs comptent plus que le territoire", "c'est l'approche constructiviste, bien plus tardive"], ["La coopération entre États l'emporte sur la puissance", "c'est l'approche libérale des relations internationales"]]},
+  {"a": "deux-traditions", "q": "Quels auteurs incarnent la tradition « possibiliste » ?", "r": "Paul Vidal de la Blache et Lucien Febvre", "p": [["Friedrich Ratzel et Karl Haushofer", "ce sont des figures de la tradition matérialiste allemande"], ["Halford Mackinder et Alfred Mahan", "ce sont les théoriciens anglo-saxons du Heartland et du sea power"], ["Yves Lacoste et Jacques Ancel", "Lacoste refonde la géopolitique après 1970 ; Ancel pense la frontière"]]},
   {
    "a": "ecole-vidalienne",
    "q": "Quel géographe fonde l'école française de géographie et les Annales de géographie ?",

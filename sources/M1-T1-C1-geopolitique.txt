@@ -13,6 +13,22 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
   - « Quand vous tenez un marteau, tous les problèmes ressemblent à des clous » ({p:Anthony Giddens})
   - « Au commencement était la violence… la guerre, règle introduite dans le désordre » ({p:Pierre Chaunu})
 
+@Deux traditions || matérialistes et possibilistes {#deux-traditions}
+- le lien entre géographie et géopolitique n'est pas discuté ; mais dès l'origine, deux traditions s'opposent
+- ce qui les sépare : le poids donné au milieu géographique face à l'action politique
+  @Tradition matérialiste || (Allemagne, XIX^{e} siècle) {#materialiste}
+  - née dans le sillage de {p:Friedrich Ratzel} (partie II A)
+  - la géographie impose ses lois à la politique : la politique d'un État est « dans sa géographie » (formule prêtée à {p:Napoléon I^{er}})
+  - mène au {t:déterminisme géographique}
+  @Tradition possibiliste || (France, début du XX^{e} siècle) {#possibiliste}
+  - {p:Paul Vidal de la Blache}, {p:Lucien Febvre} (partie II B)
+  - les sociétés peuvent se libérer d'une partie des contraintes du milieu en maîtrisant les progrès scientifiques et techniques
+  @La géopolitique aujourd'hui || une synthèse {#synthese-geopolitique}
+  - au croisement des deux traditions et de plusieurs sciences sociales (géographie, histoire, science politique, économie)
+  - à la fois une grille d'analyse et une méthode d'action
+  - objet principal : le pouvoir, avec ses enjeux, ses acteurs et ses territoires
+  - aide à comprendre les recompositions profondes du monde au début du XXI^{e} siècle
+
 @Relations internationales
 - étude des rapports entre États et entre tous les acteurs qui agissent par-delà les frontières
 - discipline qui « reprend la main » après {d:1945}, quand le mot géopolitique est discrédité
@@ -94,7 +110,7 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 
 @Déterminisme géographique
 - le milieu naturel décide, presque mécaniquement, du destin et de la puissance des peuples
-- fondement de la géopolitique allemande ; critiqué par l'école française
+- fondement de la géopolitique allemande (tradition « matérialiste ») ; critiqué par l'école française
 
 ## B. L'école de géographie politique française | Une géographie qui rejette la *Geopolitik*.
 
@@ -105,6 +121,8 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 @Possibilisme || ({p:Vidal de la Blache})
 - le milieu offre des possibilités et des limites, mais l'homme choisit ce qu'il en fait
 - contre le déterminisme : les sociétés ont une marge d'action sur leur territoire
+- le mot est de l'historien {p:Lucien Febvre} (*La Terre et l'évolution humaine*, {d:1922}) : « Des nécessités, nulle part. Des possibilités, partout. »
+- le progrès scientifique et technique desserre les contraintes du milieu (polders néerlandais, Japon sans matières premières)
 
 @Critiques de la Geopolitik
 - refus du {t:déterminisme} géographique
@@ -532,6 +550,7 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 ! Rudolf Kjellén | kjellen | politiste suédois ; fait de la géopolitique une science de l'État-organisme ({d:1899}).
 ! Karl Haushofer | geopolitik | géographe et général allemand ; inspire la notion d'espace vital à Hitler.
 %% École française | France
+! Lucien Febvre | possibilisme | historien, cofondateur des *Annales* ; invente le mot « possibilisme » ({d:1922}).
 ! Paul Vidal de la Blache | possibilisme | fondateur de la géographie académique française ; possibilisme.
 ! Jacques Ancel | frontiere-isobare-politique | géographe des frontières, la frontière comme « isobare politique ».
 ! Élisée Reclus | histoire-et-geographie | géographe anarchiste ; la géographie, « histoire dans l'espace ».
