@@ -110,15 +110,23 @@ body.ciel footer{border-top:1px solid var(--line);color:var(--sub)}
 /* ---------- le programme ---------- */
 .pc{position:relative;scroll-margin-top:0;padding:clamp(48px,8vh,96px) 0 40px}
 .pc-tete{text-align:center;max-width:1100px}
-/* où tu es : « Programme » est un vrai bouton (retour aux quatre modules) ; le fil reste en haut de l'écran pendant tout le voyage */
-.pc-fil{position:sticky;top:max(21px,env(safe-area-inset-top,0px));z-index:6;display:flex;align-items:center;gap:9px;width:max-content;max-width:calc(100% - 24px);margin:0 auto 14px;padding:4px 18px 4px 4px;border-radius:999px;box-sizing:border-box;
-  font:600 14px Inter,system-ui,sans-serif;white-space:nowrap;color:var(--ink);background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:var(--ombre)}
+/* où tu es : une fine capsule de verre ; « Programme », avec sa pastille, est le bouton de retour aux quatre modules.
+   Elle reste en haut de l'écran pendant tout le voyage */
+.pc-fil{position:sticky;top:max(21px,env(safe-area-inset-top,0px));z-index:6;display:flex;align-items:center;width:max-content;max-width:calc(100% - 24px);height:44px;margin:0 auto 14px;padding:0 20px 0 5px;border-radius:999px;box-sizing:border-box;
+  font:500 14px Inter,system-ui,sans-serif;letter-spacing:-.005em;white-space:nowrap;color:var(--ink);background:light-dark(rgba(255,255,255,.62),rgba(18,24,38,.5));-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+  border:1px solid light-dark(rgba(15,27,51,.08),rgba(255,255,255,.12));box-shadow:inset 0 1px 0 light-dark(rgba(255,255,255,.9),rgba(255,255,255,.14)),0 1px 2px rgba(15,27,51,.04),0 10px 30px light-dark(rgba(15,27,51,.09),rgba(0,0,0,.35))}
 .pc[data-vue=modules] .pc-fil{display:none}
-.pc-fil a{text-decoration:none;color:var(--sub);padding:6px 2px}.pc-fil a:hover{color:var(--ink);text-decoration:underline}
-.pc-fil em{font-style:normal;color:var(--sub);opacity:.6}
-.pc-fil .pc-prog-b{display:inline-flex;align-items:center;gap:8px;padding:9px 18px 9px 14px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:15px;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
-.pc-fil .pc-prog-b:hover{color:var(--bg);text-decoration:none;transform:scale(1.03);box-shadow:0 8px 22px light-dark(rgba(15,27,51,.28),rgba(0,0,0,.5))}
-.pc-prog-b svg{width:17px;height:17px;fill:currentColor}
+.pc-fil a{text-decoration:none;color:var(--sub);transition:color .2s}
+.pc-fil a:hover{color:var(--ink)}
+.pc-fil em{flex:none;width:5px;height:5px;margin:0 13px 0 9px;font-size:0;border:solid currentColor;border-width:1.3px 1.3px 0 0;transform:rotate(45deg);opacity:.35}
+.pc-fil .pc-prog-b{display:inline-flex;align-items:center;gap:11px;font-weight:600;font-size:15px;color:var(--ink)}
+.pc-prog-b i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:var(--bg);background:linear-gradient(180deg,light-dark(#2b3d66,#ffffff),light-dark(#0f1b33,#d5dbe8));box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 3px 10px light-dark(rgba(15,27,51,.28),rgba(0,0,0,.4));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.pc-prog-b svg{width:16px;height:16px;fill:currentColor;overflow:visible}
+.pc-prog-b rect{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+/* au survol, les quatre modules s'écartent un peu */
+.pc-prog-b:hover i{transform:scale(1.07)}
+.pc-prog-b:hover rect:nth-child(1){transform:translate(-1.4px,-1.4px)}.pc-prog-b:hover rect:nth-child(2){transform:translate(1.4px,-1.4px)}
+.pc-prog-b:hover rect:nth-child(3){transform:translate(-1.4px,1.4px)}.pc-prog-b:hover rect:nth-child(4){transform:translate(1.4px,1.4px)}
 .pc h2{font-size:clamp(30px,3.6vw,48px);line-height:1.08;margin:4px auto 0;max-width:22em;text-wrap:balance}
 .pc-sous{margin:10px 0 0;color:var(--sub);font-size:15px}
 .pc-view{margin-top:clamp(24px,4vh,40px)}
@@ -263,8 +271,8 @@ a.th:hover{transform:translateY(-4px);border-color:var(--ink)}
   .voy{--d:min(90vw,calc(var(--h) * .42 - 18px))}
   .voy-scene{left:calc(50% - var(--d) / 2);top:54px}
   .voy-leg{left:12px;width:calc(100% - 24px);bottom:auto;top:calc(var(--d) + 60px);font-size:11.5px;gap:3px 10px}
-  .pc-fil{font-size:13px;gap:7px;padding-right:14px}
-  .pc-fil .pc-prog-b{font-size:14px;padding:8px 14px 8px 11px}
+  .pc-fil{font-size:13.5px;padding-right:17px}
+  .pc-fil em{margin:0 11px 0 7px}
   .voy-leg p{display:none}
   .voy-rail{right:auto;left:2px;top:66px;transform:none}
   .voy-rail button{padding:5px 6px}.voy-rail span{display:none}.voy-rail i{width:7px;height:7px}
@@ -295,6 +303,7 @@ a.th:hover{transform:translateY(-4px);border-color:var(--ink)}
 
 @media (prefers-reduced-motion:reduce){
   .pc-view,.voy-courbe .trait{animation:none!important}
+  .pc-prog-b i,.pc-prog-b rect{transition:none}
   .voy-tx,.mod-img img{transition:none}
 }
 @media print{.ciel3d,.arrivee{display:none}}
