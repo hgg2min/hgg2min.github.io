@@ -4,7 +4,7 @@
     "1": { "evenement": "La chute du mur de Berlin", "annee": 1989, "photo": "module-1.webp", "credit": "Mur de Berlin : Lear 21, CC BY-SA 3.0" },
     "2": { "evenement": "Un porte-conteneurs bloque le canal de Suez", "annee": 2021, "photo": "module-2.webp", "credit": "Suez : NASA" },
     "3": { "evenement": "La poignée de main entre Rabin et Arafat", "annee": 1993, "photo": "module-3.webp", "credit": "Rabin et Arafat : Vince Musi, Maison-Blanche" },
-    "4": { "evenement": "La rencontre entre Nixon et Mao", "annee": 1972 }
+    "4": { "evenement": "La rencontre entre Nixon et Mao", "annee": 1972, "photo": "module-4.webp", "credit": "Nixon et Mao : Archives nationales des États-Unis" }
   },
   "themes": {
     "1-1": { "de": 1913, "a": 1991, "periode": "1913 – 1991", "visuel": "guerre-froide" },
