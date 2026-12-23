@@ -421,7 +421,7 @@ function render() {
       (admin ? '<div class="live" title="Navigateurs ayant le site ouvert dans les 2 dernières minutes (visible seulement par toi)"></div><div class="who" hidden></div>' +
         `<button type="button" class="accbtn" data-net="La gestion des comptes demande une connexion internet." aria-expanded="${accOpen}">👥 Comptes et exclusions <em>${accOpen ? '▴' : '▾'}</em></button><div class="accl"${accOpen ? '' : ' hidden'}></div>` +
         `<button type="button" class="accbtn sigbtn" data-net="Les signalements demandent une connexion internet." aria-expanded="${sigOpen}">⚑ Signalements${sigs && sigs.list ? ' (' + sigs.list.length + ')' : ''} <em>${sigOpen ? '▴' : '▾'}</em></button><div class="sigl"${sigOpen ? '' : ' hidden'}></div>` : '') +
-      '<p class="why">Quand tu es connecté, ton nom apparaît dans la liste des personnes en ligne, avec ton pays et ta région (estimés d\'après ta connexion, l\'adresse IP n\'est pas gardée). Seul l\'administrateur du site les voit.</p>'
+      '<details class="why"><summary style="cursor:pointer;text-decoration:underline">Confidentialité</summary>Quand tu es connecté, ton nom apparaît dans la liste des personnes en ligne, avec ton pays et ta région (estimés d\'après ta connexion, l\'adresse IP n\'est pas gardée). Seul l\'administrateur du site les voit.</details>'
     : '<p class="lab">Compte</p><button type="button" class="in" data-net="La connexion au compte demande internet.">Se connecter avec Google</button>' +
       '<p class="why">Pour retrouver tes cibles « par cœur » et ta progression des flashcards sur tous tes appareils. Données de révision stockées dans Firebase (Google), supprimables sur demande.</p>';
   showLive(); showAccounts(); showSigs();

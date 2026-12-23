@@ -905,6 +905,9 @@ window.addEventListener('pagereveal', function (e) {
     '.hgg-gatebox .gb svg{width:18px;height:18px;background:#fff;border-radius:50%;padding:2px}' +
     '.hgg-gatebox small{display:block;margin-top:14px;font:400 12.5px/1.45 Inter,system-ui,sans-serif;color:var(--sub,#6B6456)}' +
     '.hgg-gatebox .ge{color:#C62828;font-weight:600}' +
+    '.hgg-gatebox .conf{margin-top:10px;font:400 11.5px/1.5 Inter,system-ui,sans-serif;color:var(--sub,#6B6456)}' +
+    '.hgg-gatebox .conf summary{cursor:pointer;list-style:none;opacity:.7;text-decoration:underline}.hgg-gatebox .conf summary::-webkit-details-marker{display:none}' +
+    '.hgg-gatebox .conf[open] summary{margin-bottom:4px}' +
     '[data-theme=dark] .hgg-gatebox .gb{background:linear-gradient(100deg,#fff,#EDEBE6 55%,#bdbab3);color:#141413}';
   document.head.appendChild(css);
   var G = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.8 6.1C12.3 13.6 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.4 0-11.7-4.1-13.6-9.8l-7.8 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
@@ -915,7 +918,8 @@ window.addEventListener('pagereveal', function (e) {
     box.innerHTML = '<div class="gc"><img src="' + (window.HGG_BASE || '') + 'assets/icone-192.png" alt=""><h1>' + (banned ? 'Accès retiré' : 'Connecte-toi pour réviser') + '</h1>' +
       '<p>' + (banned ? 'L\'administrateur du site a retiré l\'accès à ce compte.' : 'Le site est réservé aux élèves inscrits. Connecte-toi avec ton compte Google : ta progression te suivra aussi sur tous tes appareils.') + '</p>' +
       '<button type="button" class="gb">' + G + (banned ? 'Utiliser un autre compte' : 'Se connecter avec Google') + '</button>' +
-      '<small class="gm">' + (navigator.onLine === false && !banned ? '<span class="ge">Pas de connexion internet. La première connexion en demande une ; ensuite, l\'appli marche aussi hors ligne.</span>' : msg && !banned ? '<span class="ge">' + msg + '</span>' : 'Ton nom et ta région approximative (estimée d\'après ta connexion) sont visibles seulement par l\'administrateur du site.') + '</small></div>';
+      '<small class="gm">' + (navigator.onLine === false && !banned ? '<span class="ge">Pas de connexion internet. La première connexion en demande une ; ensuite, l\'appli marche aussi hors ligne.</span>' : msg && !banned ? '<span class="ge">' + msg + '</span>' : '') + '</small>' +
+      '<details class="conf"><summary>Confidentialité</summary>Ton nom et ta région approximative (estimée d\'après ta connexion) sont visibles seulement par l\'administrateur du site.</details></div>';
     if (navigator.onLine === false && !banned) box.querySelector('.gb').disabled = true;
     window.addEventListener('online', function () { if (box) draw(msg); }, { once: true });
     box.querySelector('.gb').addEventListener('click', function () {

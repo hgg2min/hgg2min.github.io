@@ -467,7 +467,7 @@ Onglet « Statistiques » des flashcards : tout tient sur un seul écran, sans d
 Chaque navigateur ouvert sur le site envoie un signal anonyme toutes les minutes. Ce signal ne contient que l'heure, aucune donnée personnelle.
 Seuls les comptes déclarés administrateurs voient, dans le menu ☰ (section Compte), le nombre de personnes en ligne et le nombre de visiteurs du jour.
 
-**Pays et région des comptes.** Sous chaque nom (liste « en ligne » et « 👥 Comptes et exclusions »), l'administrateur voit le pays et la région **approximatifs** de la personne, par exemple « Île-de-France, France ». Ils sont estimés par le service ipwho.is d'après sa connexion ; l'adresse IP n'est ni gardée ni enregistrée. Chacun en est informé sur l'écran de connexion et dans la section Compte.
+**Pays et région des comptes.** Sous chaque nom (liste « en ligne » et « 👥 Comptes et exclusions »), l'administrateur voit le pays et la région **approximatifs** de la personne, par exemple « Île-de-France, France ». Ils sont estimés par le service ipwho.is d'après sa connexion ; l'adresse IP n'est ni gardée ni enregistrée. Chacun peut le lire : sur l'écran de connexion et dans la section Compte, une petite ligne « Confidentialité » ouvre l'explication.
 - ⚠ **À faire une fois** : publier les nouvelles règles (copier tout le fichier **`firestore.rules`** dans la console Firebase → Firestore Database → Règles → Publier). Tant que ce n'est pas fait, rien ne change dans la liste.
 - Le lieu d'une personne n'apparaît qu'à **sa prochaine visite** (avant : « lieu pas encore connu »).
 - C'est une estimation : en 4G, on voit souvent la région parisienne ; avec un VPN, on voit le lieu du VPN.
