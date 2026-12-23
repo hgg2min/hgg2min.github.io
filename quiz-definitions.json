@@ -29,7 +29,12 @@
   {"a": "grand-echiquier", "fam": "these", "q": "Qu'est-ce que le « grand échiquier » selon Brzezinski ?", "r": "L'Eurasie, cœur du jeu mondial, où les États-Unis doivent empêcher l'émergence d'une puissance rivale"},
   {"a": "deux-traditions", "fam": "ecole", "q": "Qu'est-ce que la tradition « matérialiste » de la géopolitique ?", "r": "L'idée, née en Allemagne au XIXe siècle, que la géographie impose ses lois à la politique des États"},
   {"a": "nation", "fam": "concept", "q": "Qu'est-ce que la nation dans la conception française ?", "r": "Un sentiment d'appartenance et une volonté de vivre ensemble sur un même territoire"},
-  {"a": "renouveau-de-la-geopolitique", "fam": "concept", "q": "Qu'est-ce que la géopolitique dans la définition de Lacoste (1976) ?", "r": "L'étude des liens entre une politique de puissance et le cadre géographique où elle s'exerce"}
+  {"a": "renouveau-de-la-geopolitique", "fam": "concept", "q": "Qu'est-ce que la géopolitique dans la définition de Lacoste (1976) ?", "r": "L'étude des liens entre une politique de puissance et le cadre géographique où elle s'exerce"},
+  {"a": "siecle-des-humiliations", "fam": "idee", "q": "Qu'est-ce que le « siècle des humiliations » ?", "r": "Le récit chinois d'un siècle de domination étrangère, des guerres de l'opium à 1949"},
+  {"a": "complot-occidental", "fam": "idee", "q": "Qu'est-ce que le récit du « complot occidental » ?", "r": "L'idée que l'Occident chercherait à affaiblir, encercler ou diviser un pays rival"},
+  {"a": "geostrategie", "fam": "concept", "q": "Qu'est-ce que la géostratégie ?", "r": "L'étude du poids de la géographie (océans, détroits, bases) dans les stratégies militaires des États"},
+  {"a": "strategie", "fam": "concept", "q": "Qu'est-ce que la tactique ?", "r": "La manière de mener l'action sur le terrain, pendant le combat ou la négociation"},
+  {"a": "strategie", "fam": "concept", "q": "Qu'est-ce qu'un stratagème ?", "r": "Une ruse pour tromper l'adversaire et gagner un avantage sans l'affronter de face"}
  ],
  "M1-T1-C2-monde-1913.html": [
   {"a": "pacte-colonial", "fam": "eco", "q": "Qu'est-ce que le pacte colonial ?", "r": "La colonie fournit des matières premières à la métropole et lui achète ses produits fabriqués, sans pouvoir s'industrialiser"},

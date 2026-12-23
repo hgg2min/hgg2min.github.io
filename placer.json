@@ -602,6 +602,28 @@
    "t": "Social Security Act",
    "y": 1935,
    "a": "M1-T3-C3#eco-new-deal"
+  },
+  {
+   "c": "M1-T1-C1",
+   "t": "Première guerre de l'opium : début du « siècle des humiliations » chinois",
+   "y": 1839,
+   "a": "M1-T1-C1#siecle-des-humiliations"
+  },
+  {
+   "c": "M1-T1-C1",
+   "t": "Traité de Nankin, premier « traité inégal » : Hong Kong cédé au Royaume-Uni",
+   "y": 1842,
+   "m": 8,
+   "d": 29,
+   "a": "M1-T1-C1#siecle-des-humiliations"
+  },
+  {
+   "c": "M1-T1-C1",
+   "t": "Discours de Poutine à Munich contre l'élargissement de l'OTAN",
+   "y": 2007,
+   "m": 2,
+   "d": 10,
+   "a": "M1-T1-C1#complot-occidental"
   }
  ],
  "points": [
@@ -898,6 +920,14 @@
    "lon": 8.93,
    "r": 300,
    "a": "M1-T3-C3#eco-gold-exchange"
+  },
+  {
+   "c": "M1-T1-C1",
+   "t": "Hong Kong, cédé aux Britanniques au traité de Nankin (1842)",
+   "lat": 22.3,
+   "lon": 114.17,
+   "r": 300,
+   "a": "M1-T1-C1#siecle-des-humiliations"
   }
  ],
  "organisations": [

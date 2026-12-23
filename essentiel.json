@@ -71,6 +71,26 @@
      "Fustel de Coulanges (1870)",
      "Johann Gottlieb Fichte (1808)"
     ]
+   },
+   {
+    "id": "siecle-des-humiliations",
+    "q": "« Le peuple chinois s'est levé » : qui, et quand ?",
+    "r": "Mao Zedong (1949)",
+    "pieges": [
+     "Sun Yat-sen (1912)",
+     "Deng Xiaoping (1978)",
+     "Xi Jinping (2012)"
+    ]
+   },
+   {
+    "id": "strategie",
+    "q": "« Tout l'art de la guerre est fondé sur la duperie » : qui ?",
+    "r": "Sun Tzu, L'Art de la guerre (vers le Ve siècle av. J.-C.)",
+    "pieges": [
+     "Clausewitz, De la guerre (1832)",
+     "Machiavel, Le Prince (1532)",
+     "Thucydide, La Guerre du Péloponnèse (Ve siècle av. J.-C.)"
+    ]
    }
   ],
   "definitions": [
@@ -93,6 +113,11 @@
     "id": "renouveau-de-la-geopolitique",
     "q": "Définition de la géopolitique nouvelle selon Yves Lacoste (1976)",
     "r": "« Étude des relations qui existent entre la conduite d'une politique de puissance portée par une nation ou un groupe social et le cadre géographique dans lequel cette politique s'exerce »"
+   },
+   {
+    "id": "strategie",
+    "q": "Stratégie, tactique : quelle différence ?",
+    "r": "Stratégie = avant et sur la durée (le but, les moyens) ; tactique = pendant l'action, sur le terrain"
    }
   ],
   "oeuvres": [
@@ -157,6 +182,15 @@
    },
    {
     "id": "demarche-geopolitique"
+   },
+   {
+    "id": "geostrategie"
+   },
+   {
+    "id": "siecle-des-humiliations"
+   },
+   {
+    "id": "complot-occidental"
    }
   ],
   "acteurs": [
@@ -195,6 +229,11 @@
     "id": "sea-power",
     "q": "Horizon fixé par la stratégie navale chinoise (Liu Huaqing) pour une capacité d'intervention mondiale",
     "r": "2049, centenaire de la République populaire de Chine"
+   },
+   {
+    "id": "siecle-des-humiliations",
+    "q": "Bornes du « siècle des humiliations » dans le récit chinois",
+    "r": "1839 (première guerre de l'opium) – 1949 (victoire de Mao)"
    }
   ],
   "echelles": [

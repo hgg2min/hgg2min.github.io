@@ -44,6 +44,21 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 
 @Stratégie
 - ensemble cohérent de moyens (militaires, économiques, diplomatiques, culturels) au service d'un objectif de puissance ou de sécurité
+  @Stratégie ≠ tactique || avant / pendant
+  - stratégie = *avant* et sur la durée : fixer le but, choisir où, quand et avec quels moyens agir ; décidée au sommet (chefs d'État, états-majors)
+  - tactique = *pendant* l'action, sur le terrain : manière de mener un combat ou une négociation précise (disposition des troupes, manœuvres)
+  - une victoire tactique peut être une défaite stratégique : l'attaque japonaise de {l:Pearl Harbor} ({d:1941}) réussit, mais fait entrer les {p:États-Unis} dans la guerre
+  @Stratagème
+  - ruse destinée à tromper l'adversaire pour obtenir un avantage sans affrontement direct
+  - « Tout l'art de la guerre est fondé sur la duperie » ({p:Sun Tzu}, *L'Art de la guerre*, vers le V^{e} siècle av. J.-C.)
+  - exemples : le cheval de Troie ; l'opération Fortitude ({d:1944}), qui fait croire aux Allemands à un débarquement dans le Pas-de-Calais plutôt qu'en {l:Normandie}
+
+@Géostratégie
+- étude de la dimension stratégique, surtout militaire, de l'espace : comment la géographie (océans, détroits, reliefs, distances) pèse sur les stratégies des États
+- se distingue de la géopolitique : elle se concentre sur la force armée et ses points d'appui (bases, flottes, routes), le plus souvent à l'échelle mondiale ou régionale
+- exemples : contrôle des {t:détroits} ({l:Ormuz}, {l:Malacca}), réseau de bases américaines (environ {c:750} bases à l'étranger), stratégie chinoise des chaînes d'îles
+- *Le Grand Échiquier* de {p:Zbigniew Brzezinski} ({d:1997}) a pour sous-titre « la primauté américaine et ses impératifs géostratégiques »
+-> M1-T1-C1#detroits-et-points-de-passage-strategiques
 
 @Guerre || ({p:Clausewitz})
 - conflit armé ouvert : « la continuation de la politique par d'autres moyens »
@@ -277,6 +292,23 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 - {p:Lacoste} : confronter l'espace apparent (tel que les acteurs le décrivent et le vivent) et l'espace réel (les rapports de force)
 - la carte, instrument de propagande : Crimée, Sahara occidental, frontière sino-indienne selon les versions de Google Maps
 - perception d'encerclement de la {p:Russie} ; « Europe from Moscow » (*Time*, {d:1952})
+
+@« Siècle des humiliations » || (Chine, {d:1839-1949}) {#siecle-des-humiliations}
+- récit officiel chinois : un siècle où la Chine, ancienne grande puissance, est dominée par les Occidentaux et le Japon
+- étapes : guerres de l'opium ({d:1839-1842}, {d:1856-1860}) ; « traités inégaux » (Nankin, {d:1842} : {l:Hong Kong} cédé aux Britanniques) ; sac du Palais d'été ({d:1860}) ; défaite face au Japon ({d:1895}) ; Pékin occupé après la révolte des {p:Boxers} ({d:1900}) ; invasion japonaise ({d:1937})
+- prend fin quand {p:Mao} proclame la République populaire ({d:1949}) : « le peuple chinois s'est levé »
+- aujourd'hui, le {t:Parti communiste chinois} s'en sert pour se légitimer : {p:Xi Jinping} promet le « grand renouveau de la nation chinoise » pour {d:2049}, et la réunification avec {l:Taïwan} effacerait la dernière trace de cette époque
+-> M1-T1-C2#statut-semi-colonial-de-la-chine
+-> M1-T1-C1#representations-geopolitiques
+
+@« Complot occidental » {#complot-occidental}
+- représentation selon laquelle l'Occident (États-Unis, OTAN, UE) chercherait à affaiblir, encercler ou diviser un pays
+- en {p:Russie} : élargissements de l'{t:OTAN} vers l'Est vécus comme une trahison ; « révolutions de couleur » ({l:Géorgie} {d:2003}, {l:Ukraine} {d:2004} et {d:2014}) présentées comme montées par la CIA ; discours de {p:Vladimir Poutine} à Munich ({d:2007})
+- en Chine : manifestations de {l:Hong Kong} ({d:2019}) et critiques sur le Xinjiang dénoncées comme des « ingérences étrangères »
+- fonction : souder la population contre un ennemi extérieur, faire taire les opposants (« agents de l'étranger ») et justifier la guerre ({l:Ukraine}, {d:2022})
+- un récit qui porte aussi dans une partie du « Sud global », nourri par le souvenir de la colonisation et par des interventions occidentales contestées ({l:Irak}, {d:2003} ; {l:Libye}, {d:2011})
+-> M1-T2-C1#humiliation-russe
+-> M1-T1-C1#representations-geopolitiques
 
 @Frontière || ({p:Michel Foucher}) {#frontiere}
 - « structures spatiales élémentaires, de forme linéaire, à fonction de discontinuité géopolitique » (*Fronts et frontières*, {d:1988})

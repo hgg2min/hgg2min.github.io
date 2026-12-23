@@ -94,6 +94,22 @@
 - Dans les années 1980, Lacoste et Hérodote opèrent un tournant épistémologique : la géopolitique étudie une politique de puissance d'une nation ou d'un groupe social dans son cadre géographique. [lacoste|herodote|giblin ; epistemolog|1980|1976 ; puissance|groupe social|cadre geographique]
 - Le territoire est au cœur de l'analyse, enjeu nourricier, de sécurité et de pouvoir, étudié du mondial au local. [territoire ; nourricier|securite|pouvoir|gallois ; echelle|local|mondial|multiscalaire]
 
+? En quoi le « siècle des humiliations » et le récit d'un « complot occidental » sont-ils des représentations géopolitiques ?
+@ representations-geopolitiques siecle-des-humiliations complot-occidental
+- Une représentation géopolitique est la vision qu'un acteur a d'un territoire et de ses rivaux ; elle compte autant que les rapports de force réels (Lacoste). [representation|vision|percep ; lacoste|apparent|reel ; acteur|territoire]
+- Le « siècle des humiliations » (1839-1949) va des guerres de l'opium et des traités inégaux à la victoire de Mao. [humiliation ; opium|traites inegaux|nankin|1839 ; mao|1949]
+- Le Parti communiste s'en sert pour se légitimer et justifier le « grand renouveau » de la Chine, jusqu'à Taïwan. [parti|pcc|xi ; renouveau|2049|legitim ; taiwan|reunification]
+- Le « complot occidental » présente l'OTAN et les révolutions de couleur comme des manœuvres pour affaiblir la Russie (ou la Chine). [complot|occident ; otan|elargissement|revolutions de couleur|maidan ; russie|poutine|chine]
+- Ces récits soudent la population, font taire les opposants et justifient la guerre en Ukraine ; ils trouvent un écho dans une partie du Sud global. [souder|nationalis|opposant|agent ; ukraine|guerre|2022 ; sud global|colonisation|irak|libye]
+
+? Stratégie, tactique, stratagème, géostratégie : définissez ces notions et montrez ce qui les distingue.
+@ strategie geostrategie guerre
+- La stratégie se décide avant et sur la durée : fixer le but et choisir les moyens, au niveau des dirigeants. [strategi ; avant|duree|long terme|but|objectif ; moyen|dirigeant|etat-major]
+- La tactique se joue pendant l'action, sur le terrain : la manière de mener un combat précis. [tactique ; pendant|terrain|action ; combat|manoeuvre|troupe]
+- Une victoire tactique peut être une défaite stratégique, comme Pearl Harbor en 1941. [pearl harbor|1941 ; tactique ; strategi]
+- Le stratagème est une ruse pour tromper l'adversaire, comme l'opération Fortitude en 1944 ou le cheval de Troie ; Sun Tzu fonde la guerre sur la duperie. [stratageme|ruse|tromp|duperie ; fortitude|troie|1944 ; sun tzu]
+- La géostratégie étudie le poids de la géographie dans les stratégies militaires : détroits, bases, routes maritimes. [geostrategi ; detroit|base|ormuz|malacca|route ; militaire|force armee]
+
 == 2
 ? En quoi l'Europe domine-t-elle le monde en 1913 ?
 @ poids-demographique-de-l-europe second-age-colonial europe-coeur-du-commerce-mondial exportation-de-capitaux gold-standard suprematie-scientifique rayonnement-culturel-europeen
