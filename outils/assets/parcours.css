@@ -247,6 +247,7 @@ a.th:hover{transform:translateY(-4px);border-color:var(--ink)}
 .voy-courbe text{fill:var(--ink);font:700 15px Inter,system-ui,sans-serif;text-anchor:middle}
 .voy-courbe text.an{fill:var(--sub);font-weight:600;font-size:13px}
 .voy-leg{position:absolute;top:calc((var(--c) + var(--d) * .44 + 34px) / var(--ts,1));left:calc(66% - (var(--d) / 2 + 40px) / var(--ts,1));width:calc((var(--d) + 80px) / var(--ts,1));display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:13.5px;font-weight:600}
+.voy-leg>*{will-change:transform,opacity}
 .voy-leg span{display:inline-flex;align-items:center;gap:6px}
 .voy-leg i{width:10px;height:10px;border-radius:50%}
 .voy-leg p{flex-basis:100%;margin:2px 0 0;text-align:center;font-weight:400;font-size:12.5px;color:var(--sub)}

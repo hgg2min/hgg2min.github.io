@@ -74,22 +74,31 @@
   const chargerTerre = () => images ||= Promise.all(['relief.webp', 'pays.png', 'bords.webp'].map(async (f) => {
     const i = new Image(); i.fetchPriority = 'low'; i.src = `assets/parcours/terre-${f}`; await i.decode(); return i;
   })).catch((e) => { images = null; throw e; });
+  /* Le globe tourne tout le temps, très lentement : le moindre détail plus fin qu'un point d'écran se mettrait à scintiller.
+     Chaque point est donc la moyenne de plusieurs mesures prises à l'intérieur (8 sur ordinateur, 4 sur téléphone), et les
+     frontières ont une épaisseur calculée d'après la sphère, toujours la même. */
+  const MESURES = matchMedia('(pointer: fine)').matches ? 8 : 4;
   const FRAGMENT = `#extension GL_OES_standard_derivatives : enable
     precision highp float;varying vec2 v;uniform sampler2D relief,pays,bords,teintes;uniform float mixe,lat0,lon0,px,la,lb,trait;
-    const vec2 T=vec2(4096.,2048.);
+    const vec2 T=vec2(4096.,2048.),K=1./T;
     vec4 teinte(vec2 c){float n=(floor(texture2D(pays,c).r*255./${TERRE.pas}.+.5)+.5)/128.;return mix(texture2D(teintes,vec2(n,la)),texture2D(teintes,vec2(n,lb)),mixe);}
+    vec4 douce(vec2 p){vec2 t=p-.5,f=fract(t),b=(floor(t)+.5)*K;return mix(mix(teinte(b),teinte(b+vec2(K.x,0.)),f.x),mix(teinte(b+vec2(0.,K.y)),teinte(b+K),f.x),f.y);}
+    float bord(vec2 p){return texture2D(bords,p*K).r*${TERRE.portee}.;}
     void main(){vec2 q=v/.88;float d=dot(q,q);
       if(d>1.){float h=sqrt(d)-1.;float a=max(0.,1.-h/.135);a*=a*.55;gl_FragColor=vec4(vec3(.45,.66,1.)*a,a);return;}
       float z=sqrt(1.-d),c=cos(lat0),s=sin(lat0),y=q.y*c+z*s,z1=-q.y*s+z*c;
       vec2 uv=vec2(fract((lon0+atan(q.x,z1))/6.2831853+.5),.5-asin(clamp(y,-1.,1.))/3.14159265);
-      float u2=fract(uv.x+.5)-.5;if(fwidth(u2)<fwidth(uv.x))uv.x=u2;
-      vec2 p=uv*T,g=fwidth(p),t=p-.5,f=fract(t),b=(floor(t)+.5)/T,k=1./T;
-      float r=texture2D(relief,uv).r,e=texture2D(bords,uv).r*${TERRE.portee}.;
-      vec4 m=teinte(b);
-      if(e<1.6)m=mix(mix(m,teinte(b+vec2(k.x,0.)),f.x),mix(teinte(b+vec2(0.,k.y)),teinte(b+k),f.x),f.y);
-      vec3 col=m.rgb*mix(2.05*r,.36+1.2*r,m.a);
-      float ligne=clamp(trait+.5-e/max(.8*fwidth(e),.7*min(g.x,g.y)),0.,1.);
-      col=mix(col,vec3(1.),ligne*mix(.2,.72,m.a));
+      float u2=fract(uv.x+.5)-.5;vec2 gu=vec2(dFdx(uv.x),dFdy(uv.x)),g2=vec2(dFdx(u2),dFdy(u2));if(dot(g2,g2)<dot(gu,gu)){uv.x=u2;gu=g2;}
+      vec2 p=uv*T,dx=vec2(gu.x,dFdx(uv.y))*T,dy=vec2(gu.y,dFdy(uv.y))*T;
+      vec2 G=vec2(bord(p+vec2(1.5,0.))-bord(p-vec2(1.5,0.)),bord(p+vec2(0.,1.5))-bord(p-vec2(0.,1.5)))/3.;
+      float gg=min(1.,dot(G,G)),pas=sqrt(dot(G,dx)*dot(G,dx)+dot(G,dy)*dot(G,dy)+(1.-gg)*abs(dx.x*dy.y-dx.y*dy.x));
+      bool pres=bord(p)<3.;vec4 m=teinte((floor(p)+.5)*K);vec3 col=vec3(0.);
+      for(int i=0;i<${MESURES};i++){
+        float k=float(i);vec2 o=(vec2(k+.5,fract(k*.375+.0625)*${MESURES}.)/${MESURES}.-.5)*1.4,w=p+dx*o.x+dy*o.y;
+        if(pres)m=douce(w);
+        float r=texture2D(relief,w*K,.3).r,l=smoothstep(1.,0.,clamp((bord(w)/pas-trait+.75)/1.5,0.,1.));
+        col+=mix(m.rgb*mix(2.05*r,.36+1.2*r,m.a),vec3(1.),l*mix(.2,.66,m.a));}
+      col/=${MESURES}.;
       vec3 n=vec3(q,z);float l=.6+.7*max(0.,dot(n,vec3(-.45,.45,.77)));
       col=col*l+vec3(.36,.6,1.)*pow(1.-z,2.4);
       float a=clamp((1.-sqrt(d))/px,0.,1.);gl_FragColor=vec4(col*a,a);}`;
@@ -208,7 +217,7 @@
           <div class="voy-noms" aria-hidden="true"></div>
           <figure class="voy-courbe"></figure>
         </div>
-        <div class="voy-leg"></div>
+        <div class="voy-legs">${C.map((c) => `<div class="voy-leg">${c.courbe ? '' : `${legende(c.legende)}${c.note ? `<p>${esc(c.note)}</p>` : ''}`}</div>`).join('')}</div>
         <nav class="voy-rail" aria-label="Aller à un chapitre">${C.map((c, i) => `<button type="button" data-i="${i}" aria-label="Chapitre ${c.n} : ${esc(c.titre)}"><i></i><span>${esc(c.court)}</span></button>`).join('')}</nav>
       </div>
       <div class="voy-pas">${C.map((c) => `<div class="voy-step"><div class="voy-pose"><article class="voy-tx${c.todo ? ' todo' : ''}">
@@ -221,7 +230,7 @@
     </div>`;
     const voy = view.firstElementChild, steps = [...voy.querySelectorAll('.voy-step')], textes = [...voy.querySelectorAll('.voy-tx')], scene = voy.querySelector('.voy-scene');
     const canvas = voy.querySelector('canvas'), fixe = voy.querySelector('.voy-fixe'), noms = voy.querySelector('.voy-noms');
-    const courbe = voy.querySelector('.voy-courbe'), leg = voy.querySelector('.voy-leg'), rail = [...voy.querySelectorAll('.voy-rail button')];
+    const courbe = voy.querySelector('.voy-courbe'), legs = [...voy.querySelectorAll('.voy-leg')], rail = [...voy.querySelectorAll('.voy-rail button')];
     const G = globe(canvas, voy.querySelector('.voy-traits'));
     // le temps que la Terre arrive (et sur un appareil sans 3D), l'image fixe de la carte tient sa place
     voy.classList.add(G ? 'attend' : 'sans3d');
@@ -238,7 +247,7 @@
       const c = C[i];
       rail.forEach((b, k) => b.setAttribute('aria-current', k === i));
       textes.forEach((x, k) => x.classList.toggle('on', k === i));
-      leg.innerHTML = c.courbe ? '' : `${legende(c.legende)}${c.note ? `<p>${esc(c.note)}</p>` : ''}`;
+      legs.forEach((x, k) => x.setAttribute('aria-hidden', k !== i));
       noms.innerHTML = c.courbe ? '' : c.lieux.map(([n, , , cote]) => `<span class="${cote || ''}"><b>${esc(n)}</b></span>`).join('');
       courbe.innerHTML = c.courbe ? COURBES[c.visuel]() : '';
       scene.classList.toggle('courbe', !!c.courbe);
@@ -255,6 +264,13 @@
       const p = lisse;
       // le texte défile avec la page, à la vitesse des doigts ; il s'estompe seulement en s'éloignant du globe
       textes.forEach((x, k) => { x.style.opacity = clamp(1 - (Math.abs(k - vise) - 0.2) / 0.4, 0, 1); });
+      // la légende change avec le globe : l'ancienne s'efface en montant, la nouvelle arrive par en dessous, élément après élément
+      legs.forEach((x, k) => {
+        const e = k - p, o = clamp(1 - (Math.abs(e) - 0.1) / 0.36, 0, 1);
+        if (o === 0 && x.dataset.o === '0') return;
+        x.dataset.o = o; x.style.visibility = o ? 'visible' : 'hidden';
+        [...x.children].forEach((y, n) => { const r = clamp(o * (1 + n * 0.22) - n * 0.22, 0, 1); y.style.opacity = r; y.style.transform = calm ? '' : `translateY(${(Math.sign(e) * (1 - r) * 16).toFixed(1)}px)`; });
+      });
       const i = Math.min(Math.floor(p), C.length - 1), j = Math.min(i + 1, C.length - 1);
       const pres = Math.round(p);
       if (pres !== actif) choisir(pres);
