@@ -14,31 +14,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Stardos+Stencil:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <style>
-/* bouton vers les outils de révision : grand bandeau sous l'accueil */
-.rev-btn{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:22px;padding:clamp(22px,2.6vw,30px);
-  border-radius:20px;color:#fff;text-decoration:none;overflow:hidden;background:radial-gradient(110% 140% at 100% 0%,#2D4466 0%,#1A2536 45%,#121820 100%);
-  box-shadow:0 14px 34px rgba(18,24,32,.28);transition:transform .18s,box-shadow .18s}
-.rev-btn:hover{transform:translateY(-2px);box-shadow:0 20px 44px rgba(18,24,32,.36)}
-.rev-btn small{font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#F2C94C}
-.rev-btn h2{color:#fff;font-size:clamp(28px,3.6vw,42px);margin:4px 0 6px}
-.rev-btn p{margin:0;font-size:15.5px;opacity:.82;max-width:34em}
-.rev-btn .tiles{display:flex;gap:10px}
-.rev-btn .tile{display:flex;flex-direction:column;align-items:center;gap:8px;width:104px;padding:14px 8px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:13px;font-weight:600}
-.rev-btn .tile svg{width:32px;height:32px;fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.rev-btn .arrow{justify-self:start;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:#F2C94C;color:#1C1C1A;font-weight:700;font-size:14.5px}
-.rev-btn .tile{flex:1;width:auto;text-align:center}
-
 /* accueil « bento » (inspiré d'Apple, Linear, Duolingo) : en-tête centré + grande recherche,
    puis « Aujourd'hui » en tuiles de tailles différentes, puis programme et calendrier côte à côte */
 body .hero>.wrap,body main.wrap,body footer.wrap{max-width:min(1880px,100%);padding-left:max(3vw,16px,env(safe-area-inset-left,0px));padding-right:max(3vw,16px,env(safe-area-inset-right,0px))}
-.hero .wrap{display:block}
-.mast{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(22px,3vw,40px);align-items:center;margin:0 0 clamp(26px,3.5vw,40px)}
-.mast .mark{width:clamp(110px,12vw,160px);height:auto;border-radius:clamp(26px,2.8vw,36px);box-shadow:0 18px 40px rgba(0,0,0,.32),0 0 0 1px rgba(242,201,76,.22)}
-.mast h1{font-size:clamp(40px,5vw,68px);line-height:1.02;letter-spacing:-.015em;margin:0}
-.mast p.lead{margin:12px 0 18px;max-width:52em;font-size:16px}
-.mast .search{max-width:560px;margin:0}
-.mast .search input{font-size:16px;padding:12px 18px;border-radius:999px}
-.mast .search .btn{border-radius:999px;padding-inline:20px}
 .search .sw{position:relative;flex:1;display:flex;min-width:0}.search .sw input{flex:1;min-width:0}
 .sugg{position:absolute;z-index:40;top:calc(100% + 6px);left:0;right:0;display:flex;flex-direction:column;padding:6px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 18px 40px rgba(0,0,0,.28);text-align:left}
 .sugg[hidden]{display:none}
@@ -46,22 +24,6 @@ body .hero>.wrap,body main.wrap,body footer.wrap{max-width:min(1880px,100%);padd
 .sugg a{padding:9px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sugg a:hover,.sugg a[aria-selected=true]{background:var(--bg2)}
 .sugg a.gg{margin-top:2px;border-top:1px solid var(--line);border-radius:0 0 10px 10px;color:var(--sub);font-size:14px}
-.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;grid-auto-flow:row dense}
-.bento>*{margin:0!important;min-width:0}
-.bento .rev-btn{grid-column:span 8;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 22px}
-.bento .rev-btn p{display:none}.bento .rev-btn .tiles{display:none}
-.bento .rev-btn h2{font-size:clamp(22px,2vw,28px);margin:2px 0 0}.bento .rev-btn .arrow{justify-self:end}
-.bento .rev-btn:has(+.defi-btn[hidden]){grid-column:span 12}
-.bento .defi-btn{grid-column:span 4;flex-wrap:nowrap;align-items:center;gap:12px;padding:12px 18px;box-shadow:none}
-.bento .defi-btn .tx{flex:1 1 auto}.bento .defi-btn b{font-size:19px}.bento .defi-btn small{font-size:12.5px}
-.duo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px;align-items:start}
-.duo>*{margin:0!important}
-.b2{display:flex;flex-direction:column;gap:16px}
-.b2 .short .sc a{padding:10px 4px 8px}
-@media(max-width:1100px){
-  .bento .rev-btn{grid-column:span 7}.bento .defi-btn{grid-column:span 5}
-  .duo{grid-template-columns:repeat(2,minmax(0,1fr))}.duo .b2{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.duo .b2 .me-card{grid-column:1/-1}
-}
 /* Mes cours : chaque fiche à lire ou télécharger, dès le haut de l'accueil */
 .cours,.short,.me-card{display:block;margin-top:18px;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
 .pocket{display:none}
@@ -112,35 +74,6 @@ body .hero>.wrap,body main.wrap,body footer.wrap{max-width:min(1880px,100%);padd
 .resume a small{display:block;color:var(--sub);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .resume a em{font-style:normal;font-weight:700;font-size:13px;color:var(--sub)}
 .resume a.main b{font-size:16px}
-.defi-btn{display:flex;align-items:center;gap:14px;margin:0 0 22px;padding:14px 16px 14px 18px;border-radius:16px;color:#fff;text-decoration:none;
-  background:linear-gradient(110deg,#B3372C,#D9622B);box-shadow:0 10px 26px rgba(179,55,44,.3);transition:transform .15s}
-.defi-btn[hidden]{display:none}
-.defi-btn:hover{transform:translateY(-2px)}
-.defi-btn .tx{flex:1;min-width:0}
-.defi-btn b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:21px;line-height:1.15}
-.defi-btn small{font-size:13.5px;opacity:.9}
-.defi-btn .ar{flex:none;padding:8px 14px;border-radius:999px;background:#fff;color:#B3372C;font-weight:700;font-size:14px}
-.defi-btn .pulse{flex:none;width:12px;height:12px;border-radius:50%;background:#FFE08A;box-shadow:0 0 0 0 rgba(255,224,138,.7);animation:dpulse 1.6s infinite}
-@keyframes dpulse{70%{box-shadow:0 0 0 12px rgba(255,224,138,0)}100%{box-shadow:0 0 0 0 rgba(255,224,138,0)}}
-@media (prefers-reduced-motion:reduce){.defi-btn .pulse{animation:none}}
-/* téléphone : pas de présentation ; défi du jour → dictionnaire de poche → espace révision → le reste */
-@media(max-width:860px){
-  .hero{padding-top:18px}
-  .hero .wrap{display:flex;flex-direction:column;align-items:stretch;gap:14px}
-  .mast,.bento,.duo{display:contents}
-  .mtx{display:contents}
-  .mast .mark,.mast h1,.mast p.lead{display:none}
-  .bento .defi-btn{order:1;padding:14px 16px 14px 18px}.bento .defi-btn b{font-size:21px}
-  .pocket{order:2;display:block;margin:6px 0 -6px;text-align:left;font:700 13px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.7px;color:var(--sub)}
-  .mast .search{order:3;max-width:none;margin:0}
-  .search .sw{flex:1 1 100%}
-  .bento .rev-btn{order:4;padding:18px 20px}.bento .rev-btn p{display:none}
-  .bento .resume{order:5}.bento .short{order:6}.bento .me-card{order:7}
-  .duo .cal{order:8}.duo .map:not(.cal){order:9}
-  .bento .defi-btn{box-shadow:0 10px 26px rgba(179,55,44,.3)}
-  .b2,.duo .b2{display:contents;margin:0}
-  .bento .short .sc{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
 .cal .stats{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 12px;font-size:13px;color:var(--sub)}
 .cal .stats b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:26px;line-height:1.05;color:var(--ink);font-variant-numeric:tabular-nums}
 .cal .yr{margin:12px 0 4px;font-size:12px;font-weight:700;color:var(--sub)}
@@ -218,7 +151,6 @@ body .hero>.wrap,body main.wrap,body footer.wrap{max-width:min(1880px,100%);padd
 {{PARCOURS_CSS}}</style>
 </head>
 <body class="ciel">
-<div class="ciel-fond" aria-hidden="true"><i class="halo"></i><i class="rayons"></i><i class="topo"></i><i class="v1"></i><i class="v2"></i><i class="n3"></i><i class="n4"></i><i class="tg"></i><i class="n1"></i><i class="n2"></i></div>
 <div id="splash" hidden role="dialog" aria-label="Entrée du site">
   <h1 class="sp-title">L'<em>HGG</em><span>en un peu plus de 2 min</span></h1>
   <p class="sp-sub">Tu es sur la mine d'or des ECG en <b>HGG</b> : ici, <span class="chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/></svg>lexique</span>, <span class="chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>cours</span> et <span class="chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg>exercices</span>. Fouine et apprends.</p>
@@ -424,59 +356,31 @@ body .hero>.wrap,body main.wrap,body footer.wrap{max-width:min(1880px,100%);padd
 </header>
 
 <section class="hero">
-  <div class="wrap">
-    <div class="mast">
-      <img class="mark lg-d" src="assets/logo.svg" alt="" width="150" height="150"><img class="mark lg-l" src="assets/logo-inverse.svg" alt="" width="150" height="150">
-      <div class="mtx">
-        <h1>{{TITRE}}</h1>
-        <p class="lead">{{SOUSTITRE}}. Toutes les fiches à lire en ligne ou à télécharger, reliées par un lexique commun.</p>
-        <p class="pocket">Dictionnaire de poche</p>
-        <form class="search" action="lexique.html" method="get" role="search">
-        <label for="q" hidden>Chercher dans le lexique</label>
-        <span class="sw"><input id="q" name="q" type="search" placeholder="Une notion, un acteur, un lieu…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="sugg" aria-expanded="false"><span class="sugg" id="sugg" role="listbox" hidden></span></span>
-        <button class="btn primary" type="submit">Chercher</button>
-      </form>
-      </div>
-    </div>
-    <div class="bento">
-      <a class="rev-btn" href="reviser.html">
-        <div>
-          <small>Espace révision</small>
-          <h2>Outils de révision</h2>
-          <p>Séances de cours, quiz en 3 niveaux, flashcards façon Anki, mode 2 minutes, dissertations d'annales, khôlles, frises et cartes.</p>
-        </div>
-        <div class="tiles" aria-hidden="true">
-          <span class="tile" style="--c:#7FB3F5"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg>Texte</span>
-          <span class="tile" style="--c:#FF6B61"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>Flashcards</span>
-          <span class="tile" style="--c:#5FD0C6"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5.5" r="2"/><circle cx="19.5" cy="5.5" r="2"/><circle cx="4.5" cy="18.5" r="2"/><circle cx="19.5" cy="18.5" r="2"/><path d="M6 7l3.6 3M18 7l-3.6 3M6 17l3.6-3M18 17l-3.6-3"/></svg>Carte mentale</span>
-        </div>
-        <span class="arrow">Choisir un exercice →</span>
-      </a>
-      <a class="defi-btn" id="defi-btn" href="exercices.html#defi" hidden>
-        <span class="pulse" aria-hidden="true"></span>
-        <span class="tx"><b>Défi du jour</b><small id="defi-sub">10 questions, pas encore fait aujourd'hui</small></span>
-        <span class="ar" aria-hidden="true">Jouer →</span>
-      </a>
-    </div>
-    <div class="duo">
-    <div class="map cal" id="cal" data-debut="{{DEBUT}}" data-concours="{{CONCOURS}}"></div>
-    <div class="map">
-      <h2>Avancement du programme</h2>
-      {{PROGRESS}}
-      <div class="maplegend"><span><i class="full"></i>fiche prête (cliquer pour l'ouvrir)</span><span><i></i>à venir</span></div>
-    </div>
-    <div class="bento b2">
-      <div class="resume" id="resume" hidden></div>
-      <section class="short"><div class="ch"><h2>⚡ Tes exercices les plus utilisés</h2></div><div class="sc" id="short"></div></section>
-      <a class="me-card" id="me-card" href="progression.html#rank"></a>
-    </div>
+  <div class="ciel3d" aria-hidden="true">
+    <img class="c-loin" src="assets/parcours/nuage-3.webp" alt="" data-p="0.3">
+    <img class="c-droite" src="assets/parcours/nuage-1.webp" alt="" data-p="0.55">
+    <img class="c-mer" src="assets/parcours/nuage-5.webp" alt="" data-p="0.2">
+    <img class="c-gauche" src="assets/parcours/nuage-4.webp" alt="" data-p="0.8">
+    <img class="c-penche" src="assets/parcours/nuage-2.webp" alt="" data-p="1">
+  </div>
+  <div class="wrap haut">
+    <h1>{{TITRE}}</h1>
+    <p class="lead">{{SOUSTITRE}}. Les fiches, le lexique et les exercices au même endroit.</p>
+    <form class="search" action="lexique.html" method="get" role="search">
+      <label for="q" hidden>Chercher dans le lexique</label>
+      <span class="sw"><input id="q" name="q" type="search" placeholder="Une notion, un acteur, un lieu…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="sugg" aria-expanded="false"><span class="sugg" id="sugg" role="listbox" hidden></span></span>
+      <button class="btn primary" type="submit">Chercher</button>
+    </form>
+    <div class="actions-haut">
+      <a href="reviser.html"><i class="pt"></i>Outils de révision <em>→</em></a>
+      <a id="defi-btn" href="exercices.html#defi" hidden><i class="pt"></i>Défi du jour <small id="defi-sub"></small><em>→</em></a>
     </div>
   </div>
 <script id="termes" type="application/json">{{TERMES}}</script>
 <script>
 // barre de recherche : suggestions pendant la frappe (même avec des fautes) ; rien dans le lexique → Google
 (function () {
-  var form = document.querySelector('.mast .search'), q = document.getElementById('q'), box = document.getElementById('sugg');
+  var form = document.querySelector('.haut .search'), q = document.getElementById('q'), box = document.getElementById('sugg');
   if (!form || !q || !box || !window.HGG_FUZZY) return;
   var T = []; try { T = JSON.parse(document.getElementById('termes').textContent).map(function (x) { return { t: x[0], h: x[1], c: x[2] }; }); } catch (e) {}
   var res = [], sel = -1;
@@ -511,6 +415,31 @@ body .hero>.wrap,body main.wrap,body footer.wrap{max-width:min(1880px,100%);padd
 <div class="scroll-hint" id="scroll-hint"><a href="#parcours" aria-label="Descendre vers le programme"><span>Le programme</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a></div>
 <script>addEventListener('scroll', function () { var h = document.getElementById('scroll-hint'); if (h) h.classList.toggle('gone', scrollY > 120); }, { passive: true });</script>
 </section>
+
+<main>
+{{MODULES}}
+</main>
+<script>
+{{PARCOURS_JS}}</script>
+
+<section class="suivi wrap">
+  <h2 class="titre-s">Aujourd'hui</h2>
+  <div class="b2">
+    <div class="resume" id="resume" hidden></div>
+      <section class="short"><div class="ch"><h2>⚡ Tes exercices les plus utilisés</h2></div><div class="sc" id="short"></div></section>
+      <a class="me-card" id="me-card" href="progression.html#rank"></a>
+  </div>
+  <h2 class="titre-s">Ta prépa</h2>
+  <div class="duo">
+    <div class="map cal" id="cal" data-debut="{{DEBUT}}" data-concours="{{CONCOURS}}"></div>
+    <div class="map">
+      <h2>Avancement du programme</h2>
+      {{PROGRESS}}
+      <div class="maplegend"><span><i class="full"></i>fiche prête (cliquer pour l'ouvrir)</span><span><i></i>à venir</span></div>
+    </div>
+  </div>
+</section>
+
 
 <script>
 {
@@ -621,7 +550,7 @@ body .hero>.wrap,body main.wrap,body footer.wrap{max-width:min(1880px,100%);padd
     <p class="yr">1re année · ${start.getFullYear()}-${start.getFullYear() + 1}</p>${grid(start, endY1)}
     <p class="yr">2e année · ${y2.getFullYear()}-${y2.getFullYear() + 1} · concours</p>${grid(y2, end)}
     <div class="bar" title="${Math.round(done / total * 100)} % du chemin"><i style="width:${done / total * 100}%"></i></div>
-    <div class="maplegend"><span><i style="background:#1E7A4C"></i>semaine faite</span>${WEEKS() ? '<span><i style="background:#B3372C"></i>cette semaine</span>' : `<span><i style="background:#6BBF8E"></i>semaine en cours</span><span><i style="background:#B3372C"></i>aujourd'hui</span>`}${DS.length ? '<span><i class="lg-ds"></i>DS d\'HGG</span>' : ''}<span><i style="background:#F2C94C"></i>concours</span></div>`;
+    <div class="maplegend"><span><i style="background:var(--ink)"></i>semaine faite</span>${WEEKS() ? '<span><i style="background:var(--or)"></i>cette semaine</span>' : `<span><i style="background:var(--sub)"></i>semaine en cours</span><span><i style="background:var(--or)"></i>aujourd'hui</span>`}${DS.length ? '<span><i class="lg-ds"></i>DS d\'HGG</span>' : ''}<span><i style="background:var(--or)"></i>concours</span></div>`;
   draw();
 
 }
@@ -668,12 +597,6 @@ body .hero>.wrap,body main.wrap,body footer.wrap{max-width:min(1880px,100%);padd
   drawShort(); addEventListener('pageshow', drawShort); addEventListener('hgg-sync', drawShort);
 }
 </script>
-
-<main>
-{{MODULES}}
-</main>
-<script>
-{{PARCOURS_JS}}</script>
 
 <footer class="wrap">
   <img class="lg-d" src="assets/logo.svg" alt="" width="22" height="22" style="vertical-align:-6px;border-radius:6px;margin-right:6px"><img class="lg-l" src="assets/logo-inverse.svg" alt="" width="22" height="22" style="vertical-align:-6px;border-radius:6px;margin-right:6px">Site conçu par <b>Matéo</b> · Programme officiel de géopolitique (HGG, ECG). Fiches rédigées pour les révisions personnelles. <a href="lexique.html">Encyclopédie (lexique et dates)</a>

@@ -70,19 +70,6 @@ const CARTES = {
     routes: [[[-3, 53], [-30, 46], [-74, 40]], [[-1, 50], [-10, 43], [-5.6, 36], [15, 35], [32.5, 31], [33, 28], [43, 12.6], [58, 14], [72.8, 19], [80, 6], [103.8, 1.3], [114, 22], [122, 31]],
       [[-1, 50], [-17, 28], [-18, 10], [4, -8], [18.4, -35], [60, -40], [115, -35], [151, -34]], [[-74, 40], [-75, 25], [-79.6, 9], [-95, 14], [-118, 30], [-122.4, 37.8]], [[-1, 50], [-18, 28], [-30, 0], [-43, -23], [-58, -35]], [[-122.4, 37.8], [-157, 21], [180, 27], [139.7, 35]]],
   },
-  m1: { vue: [30, 5], sepia: true, groupes: [['#d9a23a', [...UK, ...FR, 'Egypt']], ['#b56a3a', URSS], ['#8c5a3c', liste('Germany|Austria|Hungary|Czechia|Italy|Turkey')]] },
-  m2: { vue: [22, 55], nuit: true, routes: [[[-74, 40], [-1, 51]], [[-1, 51], [55, 25]], [[55, 25], [103.8, 1.3]], [[103.8, 1.3], [121, 31]], [[121, 31], [140, 36]], [[-74, 40], [-99, 19]], [[121, 31], [-118, 34]], [[-1, 51], [37, 56]], [[37, 56], [121, 31]], [[55, 25], [28, -26]], [[-1, 51], [-46, -23]], [[72.8, 19], [-1, 51]], [[103.8, 1.3], [151, -34]], [[3, 6.5], [-1, 51]]] },
-  m3: {
-    vue: [24, 20],
-    groupes: [[BLEU, liste('France|Germany|Italy|Spain|Portugal|Netherlands|Belgium|Luxembourg|Austria|Denmark|Sweden|Finland|Ireland|Greece|Poland|Czechia|Slovakia|Hungary|Romania|Bulgaria|Slovenia|Croatia|Estonia|Latvia|Lithuania|Cyprus')],
-      ['#e89b3a', liste('Turkey|Syria|Lebanon|Israel|Palestine|Jordan|Iraq|Iran|Saudi Arabia|Yemen|Oman|United Arab Emirates|Qatar|Kuwait')],
-      [OR, liste("Morocco|W. Sahara|Algeria|Tunisia|Libya|Egypt|Sudan|S. Sudan|Mauritania|Mali|Niger|Chad|Senegal|Gambia|Guinea|Guinea-Bissau|Sierra Leone|Liberia|Côte d'Ivoire|Ghana|Togo|Benin|Nigeria|Burkina Faso|Cameroon|Central African Rep.|Eq. Guinea|Gabon|Congo|Dem. Rep. Congo|Uganda|Kenya|Tanzania|Rwanda|Burundi|Angola|Zambia|Malawi|Mozambique|Zimbabwe|Botswana|Namibia|South Africa|Lesotho|eSwatini|Madagascar|Ethiopia|Eritrea|Somalia|Somaliland|Djibouti")]],
-  },
-  m4: {
-    vue: [18, -175],
-    groupes: [['#35c3b0', liste('United States of America|Canada|Mexico|Guatemala|Honduras|El Salvador|Nicaragua|Costa Rica|Panama|Cuba|Haiti|Dominican Rep.|Colombia|Venezuela|Ecuador|Peru|Bolivia|Brazil|Paraguay|Uruguay|Argentina|Chile|Guyana|Suriname|Belize')],
-      ['#ff7a62', liste('China|Japan|South Korea|North Korea|Taiwan|Vietnam|Laos|Cambodia|Thailand|Myanmar|Malaysia|Indonesia|Philippines|India|Pakistan|Bangladesh|Nepal|Bhutan|Sri Lanka|Mongolia|Kazakhstan|Uzbekistan|Turkmenistan|Tajikistan|Kyrgyzstan|Afghanistan')]],
-  },
 };
 
 const only = process.argv.slice(2);

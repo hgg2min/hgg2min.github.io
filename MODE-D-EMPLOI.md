@@ -400,8 +400,11 @@ Sur téléphone, l'accueil va droit au but (l'explication est sur l'écran de l'
 Le nouveau design de l'accueil est **en essai** : seul le **compte administrateur** le voit. Tous les autres gardent l'accueil habituel. La page Globe, elle, reste la même pour tout le monde.
 
 - Quand le compte administrateur est reconnu (il faut être connecté une fois avec internet sur l'appareil), l'accueil ouvre tout seul la page `apercu.html`. Si ton compte est bien administrateur, tu vois **⚑ Signalements** dans le menu ☰ → Compte.
-- Dans l'aperçu : « Le programme » s'ouvre en trois temps (modules, thèmes sur une frise du temps, chapitres en voyage autour d'un globe). Le **cours d'économie** n'est pas un thème : il est présenté à part, **en parallèle de tous les thèmes**.
-- Réglages des images et des repères : `parcours.json`. Code : `outils/assets/parcours.js` et `parcours.css`, gabarit `outils/gabarits/apercu.html`.
+- L'aperçu est **clair et sobre** : blanc, bleu du ciel, un seul bleu d'accent. En haut, un ciel avec des **nuages en 3D** fabriqués pour le site, la recherche, « Outils de révision » et « Défi du jour ». Puis « Le programme », « Aujourd'hui » et « Ta prépa ».
+- À l'entrée, on **traverse les nuages** (2,5 secondes ; un clic, Échap ou Entrée pour passer ; rien ne bouge si l'ordinateur demande moins d'animations).
+- « Le programme » s'ouvre en trois temps : les modules en **grandes cartes qu'on fait défiler** (chacune porte l'événement qui la résume : 1989 chute du mur de Berlin, 2021 porte-conteneurs bloqué à Suez, 1993 poignée de main Rabin-Arafat, 1972 rencontre Nixon-Mao), les thèmes sur une frise du temps, puis les chapitres en voyage autour d'un globe. Le **cours d'économie** n'est pas un thème : il est présenté à part, **en parallèle de tous les thèmes**.
+- Les cartes des modules montrent pour l'instant **l'année en grand** : les vraies photos viendront quand les sites de photos seront autorisés.
+- Réglages des événements et des repères : `parcours.json` (`evenement`, `annee`, `photo` facultative pour un module). Code : `outils/assets/parcours.js` et `parcours.css`, gabarit `outils/gabarits/apercu.html`. Nuages : `outils/parcours/nuages.cpp` puis `nuages.py` (images `nuage-1` à `nuage-5`), à relancer seulement pour changer leur forme.
 - Le site étant sur un dépôt public, quelqu'un qui s'y connaît peut quand même trouver ces nouveautés : ce n'est pas un coffre-fort.
 - Pour les montrer à tout le monde plus tard : remplacer l'accueil (`accueil.html`) par l'aperçu.
 

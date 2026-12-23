@@ -1,15 +1,15 @@
 {
-  "aide": "Réglages de l'accueil : images des modules, des thèmes et des chapitres. Clé d'un chapitre : module-thème-chapitre. « visuel » = nom d'une image de outils/assets/parcours/ (créées par outils/parcours/generer.mjs) ou « courbe-croissance » / « courbe-1929 ». Un chapitre absent d'ici reçoit un globe simple.",
+  "aide": "Réglages de l'accueil : événement de chaque module (« photo » : fichier de outils/assets/parcours/, à ajouter quand on l'a), images des thèmes et des chapitres. Clé d'un chapitre : module-thème-chapitre. « visuel » = nom d'une image de outils/assets/parcours/ (créées par outils/parcours/generer.mjs) ou « courbe-croissance » / « courbe-1929 ». Un chapitre absent d'ici reçoit un globe simple.",
   "modules": {
-    "1": { "visuel": "m1" },
-    "2": { "visuel": "m2" },
-    "3": { "visuel": "m3" },
-    "4": { "visuel": "m4" }
+    "1": { "evenement": "La chute du mur de Berlin", "annee": 1989 },
+    "2": { "evenement": "Un porte-conteneurs bloque le canal de Suez", "annee": 2021 },
+    "3": { "evenement": "La poignée de main entre Rabin et Arafat", "annee": 1993 },
+    "4": { "evenement": "La rencontre entre Nixon et Mao", "annee": 1972 }
   },
   "themes": {
     "1-1": { "de": 1913, "a": 1991, "periode": "1913 – 1991", "visuel": "guerre-froide" },
     "1-2": { "de": 1990, "a": 2027, "periode": "Depuis 1990", "visuel": "civilisations" },
-    "1-3": { "de": 1870, "a": 2027, "periode": "De 1870 à nos jours", "visuel": "mondialisation-1914" }
+    "1-3": { "de": 1870, "a": 2027, "periode": "De 1870 à nos jours" }
   },
   "chapitres": {
     "1-1-1": {
