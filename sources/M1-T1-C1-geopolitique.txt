@@ -69,10 +69,24 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 - toujours relative : elle se mesure face à un autre acteur, dans une situation donnée ({p:Serge Sur})
 - multidimensionnelle : militaire, économique, culturelle, diplomatique
 
-@Hard power, soft power, smart power || ({p:Joseph Nye})
+@Hard power, soft power, smart power || ({p:Joseph Nye}) {#hard-power-soft-power-smart-power}
 - *hard power* : contraindre (armée, sanctions)
 - *soft power* : séduire (culture, valeurs, modèle de société) — *Bound to Lead* ({d:1990})
 - *smart power* : combiner les deux selon les situations ({p:Suzanne Nossel}, {d:2004})
+
+@Hard power || (puissance de contrainte) {#hard-power}
+- obtenir ce que l'on veut d'un autre acteur par la force ou la menace : on le contraint, on ne le convainc pas
+- moyens : armée et dissuasion nucléaire, bases à l'étranger, sanctions et pressions économiques
+- les {p:États-Unis} assurent près de {c:40 %} des dépenses militaires mondiales (≈ {c:900 milliards de dollars} en {d:2023})
+- exemples : guerre d'{l:Irak} ({d:2003}), invasion de l'{l:Ukraine} par la {p:Russie} ({d:2022})
+- limites : coûte cher, suscite le rejet et ne suffit pas à gagner la paix (retrait d'{l:Afghanistan} en {d:2021} après vingt ans de guerre)
+
+@Soft power || (puissance d'attraction, {p:Joseph Nye}) {#soft-power}
+- obtenir ce que l'on veut en donnant envie : les autres adoptent vos choix parce que votre modèle les attire
+- leviers : culture (cinéma, musique, sport), langue, universités, marques et réseaux numériques, valeurs politiques, image internationale
+- exemples : Hollywood et les GAFAM américains ; la vague coréenne (K-pop, séries) ; francophonie et Jeux olympiques de {l:Paris} ({d:2024}) ; Coupe du monde au {l:Qatar} ({d:2022})
+- la {p:Chine} tente de rattraper son retard : Instituts Confucius, médias internationaux, diplomatie des « pandas »
+- limites : il ne se décrète pas et se perd vite quand les actes contredisent les valeurs affichées
 
 @Hyperpuissance || ({p:Hubert Védrine}, {d:1998})
 - les {p:États-Unis} après {d:1991} : dominent dans tous les domaines à la fois, sans rival
@@ -83,6 +97,11 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 - usage d'armes économiques (commerce, monnaie, sanctions, technologies) à des fins de puissance
 - après la Guerre froide, « la logique du conflit dans la grammaire du commerce »
 - en France : revue *Géoéconomie* de {p:Pascal Lorot} ({d:1997}), qui distingue trois leviers : technologies et savoirs clés, parts de marché des firmes nationales, équilibres monétaires et financiers
+- l'interdépendance devient une arme : contrôler un « nœud » des échanges (dollar, câbles, puces, gaz) permet de faire pression sur les autres
+- exemples : guerre commerciale entre {p:États-Unis} et {p:Chine} (hausse des droits de douane à partir de {d:2018}) ; « nouvelles routes de la soie » chinoises ({d:2013}) ; arrêt des livraisons de gaz russe à l'Europe ({d:2022})
+- l'{t:Union européenne} répond par l'« autonomie stratégique » : filtrage des investissements étrangers, relocalisation de productions sensibles (semi-conducteurs, médicaments)
+-> M1-T1-C1#sanctions-et-embargo
+-> M1-T1-C1#ressources-strategiques
 
 @Acteurs des relations internationales
 - les {t:États} : acteurs centraux, seuls pleinement souverains

@@ -191,6 +191,12 @@
    },
    {
     "id": "complot-occidental"
+   },
+   {
+    "id": "hard-power"
+   },
+   {
+    "id": "soft-power"
    }
   ],
   "acteurs": [
@@ -245,6 +251,13 @@
    },
    {
     "id": "esp-crimee"
+   }
+  ],
+  "chiffres": [
+   {
+    "id": "hard-power",
+    "q": "Part des États-Unis dans les dépenses militaires mondiales en 2023",
+    "r": "Près de 40 % (environ 900 milliards de dollars)"
    }
   ]
  },

@@ -50,7 +50,7 @@
 - Le constructivisme : intérêts et identités sont construits par les idées, les normes et les représentations ; « l'anarchie est ce que les États en font » (Wendt). [constructiv ; idee|norme|representation|identit|wendt|construit|onuf]
 
 ? Qu'est-ce que la puissance, et comment peut-elle s'exercer ?
-@ puissance hard-power-soft-power-smart-power hyperpuissance geoeconomie
+@ puissance hard-power-soft-power-smart-power hard-power soft-power hyperpuissance geoeconomie
 - C'est la capacité d'un acteur à imposer sa volonté aux autres (Raymond Aron). [imposer|volonte|aron|capacite]
 - Elle est toujours relative (face à un autre acteur, dans une situation donnée) et multidimensionnelle (militaire, économique, culturelle, diplomatique). [relativ|situation|serge sur ; multidimension|militaire|economi|cultur|diplomat]
 - Joseph Nye distingue le hard power (contraindre), le soft power (séduire) et le smart power (combiner les deux). [hard power|contrain|coerci ; soft power|seduire|seduction|attract]

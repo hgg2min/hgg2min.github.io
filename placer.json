@@ -624,6 +624,26 @@
    "m": 2,
    "d": 10,
    "a": "M1-T1-C1#complot-occidental"
+  },
+  {
+   "c": "M1-T1-C1",
+   "t": "Lancement des « nouvelles routes de la soie » par la Chine",
+   "y": 2013,
+   "a": "M1-T1-C1#geoeconomie"
+  },
+  {
+   "c": "M1-T1-C1",
+   "t": "Début de la guerre commerciale sino-américaine (hausse des droits de douane)",
+   "y": 2018,
+   "a": "M1-T1-C1#geoeconomie"
+  },
+  {
+   "c": "M1-T1-C1",
+   "t": "Retrait américain d'Afghanistan après vingt ans de guerre",
+   "y": 2021,
+   "m": 8,
+   "d": 30,
+   "a": "M1-T1-C1#hard-power"
   }
  ],
  "points": [

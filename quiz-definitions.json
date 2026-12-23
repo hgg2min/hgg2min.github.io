@@ -16,8 +16,8 @@
   {"a": "liberalisme", "fam": "ecole", "q": "Qu'est-ce que le libéralisme en relations internationales ?", "r": "Une école qui pense que la coopération, le commerce, le droit et les institutions internationales peuvent pacifier les relations entre États"},
   {"a": "interdependance-complexe", "fam": "ecole", "q": "Qu'est-ce que l'interdépendance complexe (Keohane et Nye) ?", "r": "Des liens multiples (économiques, sociaux, transnationaux) entre sociétés rendent la force militaire moins utile entre partenaires"},
   {"a": "constructivisme", "fam": "ecole", "q": "Qu'est-ce que le constructivisme en relations internationales ?", "r": "Une école pour qui les intérêts et les rivalités des États dépendent des idées, des identités et des normes qu'ils partagent"},
-  {"a": "hard-power-soft-power-smart-power", "fam": "concept", "q": "Qu'est-ce que le soft power (Joseph Nye) ?", "r": "La capacité à séduire et à convaincre par la culture, les valeurs et le modèle de société, sans contrainte"},
-  {"a": "hard-power-soft-power-smart-power", "fam": "concept", "q": "Qu'est-ce que le hard power ?", "r": "La capacité à contraindre par la force militaire ou par la pression économique (sanctions, embargo)"},
+  {"a": "soft-power", "fam": "concept", "q": "Qu'est-ce que le soft power (Joseph Nye) ?", "r": "La capacité à séduire et à convaincre par la culture, les valeurs et le modèle de société, sans contrainte"},
+  {"a": "hard-power", "fam": "concept", "q": "Qu'est-ce que le hard power ?", "r": "La capacité à contraindre par la force militaire ou par la pression économique (sanctions, embargo)"},
   {"a": "geopolitique-reticulaire", "fam": "ecole", "q": "Qu'est-ce que la géopolitique réticulaire (Jean Gottmann) ?", "r": "Une géopolitique qui pense les réseaux et les flux (échanges, circulations) et non plus seulement les territoires"},
   {"a": "representations-geopolitiques", "fam": "concept", "q": "Que sont les représentations géopolitiques (Yves Lacoste) ?", "r": "Les visions, souvent opposées, que chaque acteur se fait d'un même territoire et qui guident ses choix"},
   {"a": "raisonnement-multiscalaire", "fam": "concept", "q": "Qu'est-ce que le raisonnement multiscalaire ?", "r": "Analyser une situation en croisant plusieurs échelles, du local au mondial, pour en comprendre tous les enjeux"},
@@ -34,7 +34,8 @@
   {"a": "complot-occidental", "fam": "idee", "q": "Qu'est-ce que le récit du « complot occidental » ?", "r": "L'idée que l'Occident chercherait à affaiblir, encercler ou diviser un pays rival"},
   {"a": "geostrategie", "fam": "concept", "q": "Qu'est-ce que la géostratégie ?", "r": "L'étude du poids de la géographie (océans, détroits, bases) dans les stratégies militaires des États"},
   {"a": "strategie", "fam": "concept", "q": "Qu'est-ce que la tactique ?", "r": "La manière de mener l'action sur le terrain, pendant le combat ou la négociation"},
-  {"a": "strategie", "fam": "concept", "q": "Qu'est-ce qu'un stratagème ?", "r": "Une ruse pour tromper l'adversaire et gagner un avantage sans l'affronter de face"}
+  {"a": "strategie", "fam": "concept", "q": "Qu'est-ce qu'un stratagème ?", "r": "Une ruse pour tromper l'adversaire et gagner un avantage sans l'affronter de face"},
+  {"a": "hard-power-soft-power-smart-power", "fam": "concept", "q": "Qu'est-ce que le smart power ?", "r": "L'art de combiner contrainte et séduction selon les situations"}
  ],
  "M1-T1-C2-monde-1913.html": [
   {"a": "pacte-colonial", "fam": "eco", "q": "Qu'est-ce que le pacte colonial ?", "r": "La colonie fournit des matières premières à la métropole et lui achète ses produits fabriqués, sans pouvoir s'industrialiser"},
