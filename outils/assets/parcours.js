@@ -39,9 +39,10 @@
       const [x0, y0] = REPERES[i - 1], [x1, y1] = REPERES[i];
       return y0 + ((a - x0) / (x1 - x0)) * (y1 - y0);
     };
+    if (m.themes.some((t) => t.visuel && t.nb)) setTimeout(() => chargerTerre().catch(() => {}), 600);   // la Terre est prête avant qu'on choisisse un thème
     const carte = (t, style = '') => `
       <${t.nb ? `a href="#m${m.n}-t${t.n}"` : 'div'} class="th${t.nb ? '' : ' todo'}" style="${style}">
-        ${t.visuel ? `<img src="${img(t.visuel, true)}" alt="" width="720" height="720">` : ''}
+        ${t.visuel ? `<img src="${img(t.visuel, true)}" alt="" width="1000" height="1000">` : ''}
         <span class="th-tx"><small>Thème ${t.n}${t.periode ? ` · ${esc(t.periode)}` : ''}</small><b>${esc(t.titre)}</b>
         <i>${t.nb ? `${pl(t.nb, 'fiche')} →` : 'À venir'}</i></span>
         ${t.visuel ? `<span class="th-leg">${legende(t.chapitres.find((c) => c.visuel === t.visuel)?.legende)}</span>` : ''}
@@ -65,62 +66,106 @@
     stop = () => {};
   }
 
-  /* ---------- 3. le globe : une sphère dessinée par la carte graphique ---------- */
-  function globe(canvas) {
-    const gl = !window.HGG_SANS_3D && canvas.getContext('webgl', { premultipliedAlpha: true, antialias: true });
-    if (!gl) return null;
+  /* ---------- 3. le globe : une sphère dessinée par la carte graphique ----------
+     Trois images pour toute la Terre (outils/parcours/terre.py) : le relief, le numéro des pays, la distance aux frontières.
+     Une carte n'est qu'une liste de couleurs, une par numéro : pays et frontières restent nets à toutes les tailles d'écran. */
+  const TERRE = D.terre, CARTES = Object.keys(TERRE.cartes);
+  let images = null;
+  const chargerTerre = () => images ||= Promise.all(['relief.webp', 'pays.png', 'bords.webp'].map(async (f) => {
+    const i = new Image(); i.fetchPriority = 'low'; i.src = `assets/parcours/terre-${f}`; await i.decode(); return i;
+  })).catch((e) => { images = null; throw e; });
+  const FRAGMENT = `#extension GL_OES_standard_derivatives : enable
+    precision highp float;varying vec2 v;uniform sampler2D relief,pays,bords,teintes;uniform float mixe,lat0,lon0,px,la,lb,trait;
+    const vec2 T=vec2(4096.,2048.);
+    vec4 teinte(vec2 c){float n=(floor(texture2D(pays,c).r*255./${TERRE.pas}.+.5)+.5)/128.;return mix(texture2D(teintes,vec2(n,la)),texture2D(teintes,vec2(n,lb)),mixe);}
+    void main(){vec2 q=v/.88;float d=dot(q,q);
+      if(d>1.){float h=sqrt(d)-1.;float a=max(0.,1.-h/.135);a*=a*.55;gl_FragColor=vec4(vec3(.45,.66,1.)*a,a);return;}
+      float z=sqrt(1.-d),c=cos(lat0),s=sin(lat0),y=q.y*c+z*s,z1=-q.y*s+z*c;
+      vec2 uv=vec2(fract((lon0+atan(q.x,z1))/6.2831853+.5),.5-asin(clamp(y,-1.,1.))/3.14159265);
+      float u2=fract(uv.x+.5)-.5;if(fwidth(u2)<fwidth(uv.x))uv.x=u2;
+      vec2 p=uv*T,g=fwidth(p),t=p-.5,f=fract(t),b=(floor(t)+.5)/T,k=1./T;
+      float r=texture2D(relief,uv).r,e=texture2D(bords,uv).r*${TERRE.portee}.;
+      vec4 m=teinte(b);
+      if(e<1.6)m=mix(mix(m,teinte(b+vec2(k.x,0.)),f.x),mix(teinte(b+vec2(0.,k.y)),teinte(b+k),f.x),f.y);
+      vec3 col=m.rgb*mix(2.05*r,.36+1.2*r,m.a);
+      float ligne=clamp(trait+.5-e/max(.8*fwidth(e),.7*min(g.x,g.y)),0.,1.);
+      col=mix(col,vec3(1.),ligne*mix(.2,.72,m.a));
+      vec3 n=vec3(q,z);float l=.6+.7*max(0.,dot(n,vec3(-.45,.45,.77)));
+      col=col*l+vec3(.36,.6,1.)*pow(1.-z,2.4);
+      float a=clamp((1.-sqrt(d))/px,0.,1.);gl_FragColor=vec4(col*a,a);}`;
+  function globe(canvas, calque) {
+    const gl = !window.HGG_SANS_3D && canvas.getContext('webgl', { premultipliedAlpha: true, antialias: false });
+    if (!gl || !gl.getExtension('OES_standard_derivatives') || gl.getParameter(gl.MAX_TEXTURE_SIZE) < 4096) return null;
     const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
     const prog = gl.createProgram();
     gl.attachShader(prog, sh(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}'));
-    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, `precision highp float;varying vec2 v;uniform sampler2D A,B;uniform float mixe,lat0,lon0,px;
-      void main(){vec2 q=v/.88;float d=dot(q,q);
-        if(d>1.){float h=sqrt(d)-1.;float a=max(0.,1.-h/.135);a*=a*.55;gl_FragColor=vec4(vec3(.45,.66,1.)*a,a);return;}
-        float z=sqrt(1.-d),c=cos(lat0),s=sin(lat0);float y=q.y*c+z*s,z1=-q.y*s+z*c;
-        vec2 uv=vec2((lon0+atan(q.x,z1))/6.2831853+.5,.5-asin(clamp(y,-1.,1.))/3.14159265);
-        vec3 col=mix(texture2D(A,uv).rgb,texture2D(B,uv).rgb,mixe);
-        float l=.62+.66*max(0.,dot(vec3(q,z),vec3(-.45,.45,.77)));
-        col=col*l+vec3(.36,.6,1.)*pow(1.-z,2.4);
-        float a=clamp((1.-sqrt(d))/px,0.,1.);gl_FragColor=vec4(col*a,a);}`));
+    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FRAGMENT));
     gl.linkProgram(prog);
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
     gl.useProgram(prog);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const U = {}; for (const k of ['A', 'B', 'mixe', 'lat0', 'lon0', 'px']) U[k] = gl.getUniformLocation(prog, k);
-    gl.uniform1i(U.A, 0); gl.uniform1i(U.B, 1);
-    const TEX = {};
-    const texture = (nom) => {
-      if (TEX[nom]) return TEX[nom];
-      const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, t);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([20, 34, 66, 255]));
-      const o = TEX[nom] = { t, ok: false };
-      const i = new Image();
-      i.src = img(nom);
-      // l'image est décodée à part avant d'être posée : pas d'à-coup pendant le défilement
-      i.decode().then(() => {
-        gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, t);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, i);
-        gl.generateMipmap(gl.TEXTURE_2D);
-        for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.REPEAT], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
-        o.ok = true; o.pret?.();
-      }).catch(() => {});
-      return o;
+    const U = {}; for (const k of ['relief', 'pays', 'bords', 'teintes', 'mixe', 'lat0', 'lon0', 'px', 'la', 'lb', 'trait']) U[k] = gl.getUniformLocation(prog, k);
+    const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
+    const texture = (unite, nom, lisse, source) => {
+      gl.activeTexture(gl.TEXTURE0 + unite); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.uniform1i(U[nom], unite);
+      gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+      if (source instanceof Uint8Array) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 128, 32, 0, gl.RGBA, gl.UNSIGNED_BYTE, source);
+      else gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, gl.LUMINANCE, gl.UNSIGNED_BYTE, source);
+      const filtre = lisse ? gl.LINEAR : gl.NEAREST;
+      for (const [k, x] of [[gl.TEXTURE_WRAP_S, gl.REPEAT], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, lisse ? gl.LINEAR_MIPMAP_LINEAR : filtre], [gl.TEXTURE_MAG_FILTER, filtre]]) gl.texParameteri(gl.TEXTURE_2D, k, x);
+      if (lisse) { gl.generateMipmap(gl.TEXTURE_2D); if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT))); }
     };
-    return {
-      charge: texture,
+    // une ligne par carte : la couleur de chaque numéro ; la mer et les pays sans couleur gardent leur teinte naturelle, sombre
+    const rvb = (h) => [0, 2, 4].map((k) => parseInt(h.slice(k, k + 2), 16)), couleurs = new Uint8Array(128 * 32 * 4);
+    CARTES.forEach((nom, l) => { const T = TERRE.cartes[nom].teintes.split(','); for (let n = 0; n < 128; n++) couleurs.set(T[n] ? [...rvb(T[n]), 255] : TERRE.mer.includes(n) ? [22, 44, 92, 0] : [88, 77, 62, 0], (l * 128 + n) * 4); });
+    const G = {
+      pret: false,
+      attend: chargerTerre().then((I) => { if (gl.isContextLost()) return; texture(0, 'relief', true, I[0]); texture(1, 'pays', false, I[1]); texture(2, 'bords', true, I[2]); texture(3, 'teintes', false, couleurs); G.pret = true; }),
       dessine(a, b, m, lat, lon) {
-        const S = Math.round(canvas.clientWidth * Math.min(devicePixelRatio || 1, 2));
-        if (!S) return;
+        const ppp = Math.min(devicePixelRatio || 1, 2), S = Math.round(canvas.clientWidth * ppp);
+        if (!S || !G.pret) return;
         if (canvas.width !== S) { canvas.width = canvas.height = S; gl.viewport(0, 0, S, S); }
-        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texture(a).t);
-        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, texture(b).t);
-        gl.uniform1f(U.mixe, m); gl.uniform1f(U.lat0, lat); gl.uniform1f(U.lon0, lon); gl.uniform1f(U.px, 3 / S);
+        const u = { mixe: m, lat0: lat, lon0: lon, px: 3 / S, la: (CARTES.indexOf(a) + 0.5) / 32, lb: (CARTES.indexOf(b) + 0.5) / 32, trait: 0.45 * ppp };
+        for (const k in u) gl.uniform1f(U[k], u[k]);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
+        if (calque) tracer(calque, S, ppp, [[a, a === b ? 1 : 1 - m], ...(a === b ? [] : [[b, m]])], lat, lon);
       },
       fin() { gl.getExtension('WEBGL_lose_context')?.loseContext(); },
     };
+    return G;
   }
+  /* les traits d'une carte (rideau de fer, routes maritimes, contour du Heartland), posés sur la sphère et coupés à l'horizon */
+  function tracer(calque, S, ppp, cartes, lat, lon) {
+    const utiles = cartes.filter(([n, o]) => o > 0.01 && ['regions', 'traits', 'routes'].some((k) => TERRE.cartes[n]?.[k]));
+    if (!utiles.length && !calque.plein) return;
+    const g = calque.getContext('2d'), R = S * 0.44, rad = Math.PI / 180, cs = Math.cos(lat), sn = Math.sin(lat);
+    if (calque.width !== S) calque.width = calque.height = S; else g.clearRect(0, 0, S, S);
+    calque.plein = utiles.length > 0;
+    g.lineCap = g.lineJoin = 'round';
+    const pt = ([a, b]) => { const c = Math.cos(b * rad), s = Math.sin(b * rad), d = a * rad - lon, z = c * Math.cos(d); return [S / 2 + R * c * Math.sin(d), S / 2 - R * (s * cs - z * sn), s * sn + z * cs]; };
+    const ligne = (pts) => {
+      g.beginPath(); let av = null;
+      for (const q of pts) {
+        const p = pt(q);
+        if (av && av[2] > 0 !== p[2] > 0) { const t = av[2] / (av[2] - p[2]), x = av[0] + (p[0] - av[0]) * t, y = av[1] + (p[1] - av[1]) * t; if (p[2] > 0) { g.moveTo(x, y); g.lineTo(p[0], p[1]); } else g.lineTo(x, y); } else if (p[2] > 0) g[av ? 'lineTo' : 'moveTo'](p[0], p[1]);
+        av = p;
+      }
+    };
+    const trait = (couleur, l, pointille) => { g.strokeStyle = couleur; g.lineWidth = l * ppp; g.setLineDash((pointille || []).map((x) => x * ppp)); g.stroke(); };
+    for (const [nom, o] of utiles) {
+      const c = TERRE.cartes[nom]; g.globalAlpha = o;
+      for (const t of c.regions || []) { ligne(t); trait('#ffe9a8', 2.2); }
+      for (const t of c.traits || []) { ligne(t); trait('rgba(10,18,40,.5)', 4); g.lineCap = 'butt'; trait('#fff', 2.2, [7, 4]); g.lineCap = 'round'; }
+      for (const t of c.routes || []) {
+        ligne(t); trait('rgba(255,201,74,.22)', 8); trait('rgba(255,201,74,.45)', 4); trait('#ffedb5', 1.7);
+        for (const q of [t[0], t[t.length - 1]]) { const [x, y, z] = pt(q); if (z > 0.02) { g.beginPath(); g.arc(x, y, 4 * ppp, 0, 7); g.fillStyle = '#ffedb5'; g.fill(); } }
+      }
+    }
+    g.globalAlpha = 1;
+  }
+  window.HGG_GLOBE = globe;   // sert aussi à fabriquer les vignettes (outils/parcours/generer.mjs)
 
   /* les deux chapitres sans carte : des courbes */
   const axe = (pts) => pts.map((p, i) => `${i ? 'L' : 'M'}${p[0]} ${p[1]}`).join('');
@@ -157,8 +202,9 @@
       <div class="voy-stage">
         <div class="voy-scene">
           <span class="voy-orbite" aria-hidden="true"></span>
-          <canvas class="voy-globe" aria-hidden="true"></canvas>
           <img class="voy-fixe" alt="" draggable="false">
+          <canvas class="voy-globe" aria-hidden="true"></canvas>
+          <canvas class="voy-traits" aria-hidden="true"></canvas>
           <div class="voy-noms" aria-hidden="true"></div>
           <figure class="voy-courbe"></figure>
         </div>
@@ -176,12 +222,12 @@
     const voy = view.firstElementChild, steps = [...voy.querySelectorAll('.voy-step')], textes = [...voy.querySelectorAll('.voy-tx')], scene = voy.querySelector('.voy-scene');
     const canvas = voy.querySelector('canvas'), fixe = voy.querySelector('.voy-fixe'), noms = voy.querySelector('.voy-noms');
     const courbe = voy.querySelector('.voy-courbe'), leg = voy.querySelector('.voy-leg'), rail = [...voy.querySelectorAll('.voy-rail button')];
-    const G = globe(canvas);
-    if (!G) voy.classList.add('sans3d');
+    const G = globe(canvas, voy.querySelector('.voy-traits'));
+    // le temps que la Terre arrive (et sur un appareil sans 3D), l'image fixe de la carte tient sa place
+    voy.classList.add(G ? 'attend' : 'sans3d');
+    G?.attend.then(() => { t0 = performance.now(); relance(); requestAnimationFrame(() => voy.classList.replace('attend', 'net')); }, () => voy.classList.replace('attend', 'sans3d'));
     // un chapitre « courbe » garde le globe du voisin derrière lui, en transparence
     const carte = (i) => C[i].courbe ? (C[i - 1] && !C[i - 1].courbe ? C[i - 1].visuel : C[i + 1] && !C[i + 1].courbe ? C[i + 1].visuel : 'globe') : C[i].visuel;
-    // toutes les cartes du thème sont préparées dès l'arrivée
-    if (G) C.forEach((c, k) => { const o = G.charge(carte(k)); if (!o.ok) o.pret = () => relance(); });
     const rad = Math.PI / 180;
     let actif = -1, raf = 0, vu = true, tour = 0, tire = null, dLat = 0, dLon = 0, t0 = performance.now(), lisse = null, avant = 0;
     // libre : l'élève tourne le globe lui-même ; il reste où on l'a mis jusqu'à ce que la page défile vers un autre chapitre
@@ -196,7 +242,7 @@
       noms.innerHTML = c.courbe ? '' : c.lieux.map(([n, , , cote]) => `<span class="${cote || ''}"><b>${esc(n)}</b></span>`).join('');
       courbe.innerHTML = c.courbe ? COURBES[c.visuel]() : '';
       scene.classList.toggle('courbe', !!c.courbe);
-      if (!G) fixe.src = img(carte(i), true);
+      if (!G?.pret) fixe.src = img(carte(i), true);
       // l'adresse suit le chapitre affiché, sans écraser un lien qu'on vient de cliquer vers un autre endroit
       if (location.hash.startsWith(`#m${m.n}-t${t.n}`)) history.replaceState(history.state, '', `#m${m.n}-t${t.n}-c${c.n}`);
     }

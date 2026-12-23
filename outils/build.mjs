@@ -315,6 +315,8 @@ const nbTermes = lexique.filter((e) => e.c !== 'chiffre').length;
 // L'accès aux fiches (outils/assets/parcours.js) : modules → frise des thèmes → voyage entre les chapitres.
 // Les images et les repères viennent de parcours.json.
 const parcours = JSON.parse(fs.readFileSync(path.join(ROOT, 'parcours.json'), 'utf8'));
+// les cartes des globes : une couleur par pays (créées par outils/parcours/terre.py)
+const terre = JSON.parse(fs.readFileSync(path.join(ROOT, 'outils', 'parcours', 'terre-cartes.json'), 'utf8'));
 const pcModules = programme.modules.map((mod) => {
   const de = (th) => fiches.filter((f) => f.mod === mod.num && f.th === th).sort((a, b) => a.ch - b.ch);
   // Thèmes « en parallèle » (cours d'économie) : leurs chapitres renvoient à ceux d'HGG de la même époque, et inversement
@@ -361,7 +363,7 @@ const accueilModules = `<section class="pc" id="parcours" data-vue="modules">
   <div class="pc-view"></div>
   <noscript><ul>${fiches.map((f) => `<li><a href="cours/${f.file}">${esc(f.titre)}</a></li>`).join('')}</ul></noscript>
 </section>
-<script id="parcours-data" type="application/json">${JSON.stringify({ modules: pcModules }).replace(/</g, '\\u003c')}</script>`;
+<script id="parcours-data" type="application/json">${JSON.stringify({ modules: pcModules, terre }).replace(/</g, '\\u003c')}</script>`;
 fs.writeFileSync(path.join(OUT, 'index.html'), tpl('accueil.html', {
   TITRE: esc(site.titre), SOUSTITRE: esc(site.sousTitre), SOUSTITRE_COURT: 'Histoire, géographie et géopolitique du monde contemporain.',
   CREDITS: esc(pcModules.map((m) => m.credit).filter(Boolean).join(' · ')), MODULES: accueilModules, PARCOURS_CSS: asset('parcours.css'), PARCOURS_JS: asset('parcours.js'), PROGRESS: progress,

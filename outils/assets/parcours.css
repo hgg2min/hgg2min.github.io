@@ -221,7 +221,12 @@ a.th:hover{transform:translateY(-4px);border-color:var(--ink)}
 .voy-scene canvas.dessus{cursor:grab}
 .voy-scene canvas.tenu{cursor:grabbing}
 .voy-fixe{display:none;object-fit:contain}
-.sans3d .voy-fixe{display:block}.sans3d .voy-globe{display:none}
+/* l'image fixe de la carte : pendant que la Terre se charge, puis le globe apparaît par-dessus ; et à sa place sur un appareil sans 3D */
+.voy:not(.net) .voy-fixe{display:block}
+.attend :is(.voy-globe,.voy-traits){opacity:0}
+.net .voy-fixe{display:block;opacity:0;transition:opacity .1s .6s}
+.sans3d :is(.voy-globe,.voy-traits){display:none}
+.voy-scene .voy-traits{pointer-events:none}
 .voy-noms{position:absolute;inset:0;pointer-events:none}
 .voy-noms span{position:absolute;left:0;top:0;width:0;height:0;opacity:0;transition:opacity .35s}
 .voy-noms span::before{content:"";position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #152243}
@@ -230,7 +235,7 @@ a.th:hover{transform:translateY(-4px);border-color:var(--ink)}
 .voy-noms .g b{left:auto;right:8px}.voy-noms .d b{left:-14px;top:6px}
 .voy-courbe{position:absolute;left:-4%;right:-4%;top:50%;margin:0;transform:translateY(-50%);padding:18px 20px 14px;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:var(--ombre)}
 .voy-courbe:empty{display:none}
-.voy-scene.courbe canvas,.voy-scene.courbe .voy-fixe{opacity:.16}
+.voy-scene.courbe canvas,.voy:not(.net) .voy-scene.courbe .voy-fixe{opacity:.16}
 .voy-courbe figcaption{font:700 17px "Source Serif 4",Georgia,serif;text-align:center}
 .voy-courbe svg{display:block;width:100%;height:auto}
 .voy-courbe p{margin:2px 0 0;font-size:12px;text-align:center;color:var(--sub)}
@@ -295,7 +300,7 @@ a.th:hover{transform:translateY(-4px);border-color:var(--ink)}
   .voy-rail button{padding:5px 6px}.voy-rail span{display:none}.voy-rail i{width:7px;height:7px}
   /* téléphone : le texte passe sous le globe et sa légende, comme sous un en-tête */
   .voy-stage{z-index:1;pointer-events:none;background:linear-gradient(var(--bg) calc(var(--d) + 58px + 40px * var(--ts,1)),transparent calc(var(--d) + 74px + 40px * var(--ts,1)))}
-  .voy-stage :is(canvas,button){pointer-events:auto}
+  .voy-stage :is(.voy-globe,button){pointer-events:auto}
   .pc[data-vue=voyage] .pc-fil::before{display:none}
   .voy-step{padding:0 20px max(18px,env(safe-area-inset-bottom,0px))}
   .voy-pose{position:static;height:100%;justify-content:flex-end}
