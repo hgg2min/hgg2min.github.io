@@ -221,6 +221,7 @@ const NAV_DATA = {
     { href: 'frises.html', t: 'Frises chronologiques', i: 'timeline' },
     { href: 'placer.html', t: 'Placer (frise et carte)', i: 'globe' },
     { href: 'carte-mentale.html', t: 'Cartes mentales', i: 'map' },
+    { href: 'globe.html', t: 'Globe (axes et batailles)', i: 'globe' },
     { href: 'essentiel.html', t: "L'essentiel", i: 'star' },
   ],
   outils: [{ href: 'verification.html', t: 'Vérification des fiches', i: 'check' }],
@@ -609,6 +610,22 @@ for (const n of fs.readdirSync(path.join(ASSETS, 'drapeaux'))) fs.copyFileSync(p
       seen.set(k, [...(seen.get(k) || []), [f, id]]);
     }
   }
+}
+
+// Le globe : grands axes d'échange et grandes batailles, avec un renvoi vers les fiches
+{
+  const G = JSON.parse(fs.readFileSync(path.join(ROOT, 'globe.json'), 'utf8'));
+  const renvoi = ([label, ref]) => {
+    const [code, id] = ref.split('#'), f = ordered.find((x) => x.file.startsWith(code));
+    if (!f || !f.html.includes(`id="${id}"`)) { console.warn(`⚠ globe.json : renvoi introuvable ${ref}`); return null; }
+    return [label, `cours/${f.file}#${id}`];
+  };
+  for (const a of G.axes) a.fiches = a.fiches.map(renvoi).filter(Boolean);
+  for (const b of G.batailles) b.fiche = renvoi(b.fiche) || [b.titre, 'lexique.html'];
+  delete G._aide;
+  fs.copyFileSync(path.join(ASSETS, 'globe', 'terre.jpg'), path.join(OUT, 'assets', 'terre.jpg'));
+  fs.copyFileSync(path.join(ROOT, 'outils', 'carte', 'batailles-fond.json'), path.join(OUT, 'batailles.json'));
+  fs.writeFileSync(path.join(OUT, 'globe.html'), tpl('globe.html', { TITRE: esc(site.titre), DATA: JSON.stringify(G).replace(/</g, '\\u003c'), SCRIPT: asset('globe/globe.js') }));
 }
 
 // Outils de révision : page de choix

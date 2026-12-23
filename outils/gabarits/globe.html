@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Le globe — {{TITRE}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Stardos+Stencil:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* page toujours de nuit : la Terre se lit mieux sur fond sombre */
+:root:has(body.gpage){color-scheme:dark}
+body.gpage{background:#080b12;color:#ece8dc}
+.ghead{max-width:1180px;margin:0 auto;padding:30px 20px 8px}
+.ghead h1{margin:0 0 8px;font:700 clamp(38px,6vw,68px)/1 "Stardos Stencil","Source Serif 4",Georgia,serif;text-transform:uppercase;letter-spacing:.03em;color:#f4eedc}
+.ghead p{margin:0;max-width:56ch;font-size:16.5px;color:#b9b5a8}
+.gtabs{display:flex;gap:26px;margin-top:22px;border-bottom:1px solid rgba(255,255,255,.14)}
+.gtabs button{border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;padding:10px 0;cursor:pointer;font:700 19px "Stardos Stencil",Inter,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:#8f8b80}
+.gtabs button[aria-selected="true"]{color:#f4eedc;border-bottom-color:#ffc45e}
+.gwrap{position:relative}
+.gwrap{--top:52px}
+.gstage{position:sticky;top:var(--top);height:calc(100vh - var(--top));height:calc(100svh - var(--top));overflow:hidden;pointer-events:none}
+.gstage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* barre des étapes : la seule surface en verre de la page */
+.gnav{position:sticky;top:calc(var(--top) + 8px);z-index:6;display:flex;gap:2px;width:max-content;max-width:calc(100% - 20px);margin:calc(var(--top) - 100vh) auto -52px;margin:calc(var(--top) - 100svh) auto -52px;padding:4px;overflow-x:auto;scrollbar-width:none;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);box-shadow:inset 1px 1px 0 -.5px rgba(255,255,255,.55),inset -1px -1px 0 -.5px rgba(255,255,255,.3),0 10px 28px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%)}
+.gnav button{flex:none;min-height:36px;padding:8px 14px;border:0;border-radius:99px;background:none;cursor:pointer;font:600 13px Inter,system-ui,sans-serif;color:#b9b5a8}
+.gnav button[aria-current="true"]{background:#f4eedc;color:#12141c}
+.gsteps{position:relative;z-index:2}
+.gstep{display:flex;align-items:center;min-height:calc(100vh - var(--top));min-height:calc(100svh - var(--top));padding:84px clamp(20px,6vw,100px) 60px;box-sizing:border-box}
+.gtxt{max-width:440px;text-shadow:0 1px 12px #080b12,0 0 4px #080b12;transition:opacity .4s}
+.gstep:not(.on) .gtxt{opacity:.28}
+.gtxt h2{margin:0;font:700 clamp(30px,3.4vw,46px)/1.06 "Stardos Stencil","Source Serif 4",Georgia,serif;text-transform:uppercase;letter-spacing:.02em;color:#f4eedc}
+.gtxt .gsous{margin:8px 0 16px;font:400 19px/1.35 "Source Serif 4",Georgia,serif;color:#ffcf7d}
+.gtxt p{margin:0 0 14px;font-size:15.5px;line-height:1.6;color:#d6d2c5}
+.gtxt dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 22px;margin:18px 0;padding:14px 0;border-block:1px solid rgba(255,255,255,.14)}
+.gtxt dt{font:600 30px/1.1 "Source Serif 4",Georgia,serif;color:#f4eedc;font-variant-numeric:tabular-nums}
+.gtxt dd{margin:3px 0 0;font-size:13px;line-height:1.4;color:#a9a598}
+.gtxt .gactu{font-size:14px;color:#b9b5a8}
+.glinks{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.gfiche{font:600 14px Inter,system-ui,sans-serif;color:#f4eedc;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3);padding:4px 0}
+.gfiche:hover{border-bottom-color:#ffc45e}
+.gphases{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.14)}
+.gphases li{border-bottom:1px solid rgba(255,255,255,.14)}
+.gphases button{display:block;width:100%;padding:10px 0;border:0;background:none;text-align:left;cursor:pointer;color:#8f8b80;font:inherit;text-shadow:inherit}
+.gphases b{display:block;font:600 17px/1.3 "Source Serif 4",Georgia,serif}
+.gphases span{display:none;margin-top:4px;font-size:14px;line-height:1.55;color:#d6d2c5}
+.gphases button[aria-pressed="true"]{color:#ffcf7d}
+.gphases button[aria-pressed="true"] span{display:block}
+/* carte de bataille */
+.gmap{position:absolute;right:clamp(12px,3vw,48px);top:78px;margin:0;opacity:0;transform:scale(.94);transition:opacity .5s,transform .7s}
+.gmap.on{opacity:1;transform:none;transition-delay:.35s}
+.gmap[hidden]{display:none}
+.gmap svg{display:block;width:100%;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+.gmap .mer{fill:#0f2036}.gmap .terre{fill:#35332b}
+.gmap path.terre{stroke:#8d8567;stroke-width:1;vector-effect:non-scaling-stroke}
+.gmap .fleuve{fill:none;stroke:#4d7fae;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.gmap .fleuve.large{stroke-width:5}
+.gmap .relief{fill:rgba(160,145,105,.07);stroke:rgba(190,175,130,.28);stroke-width:1;vector-effect:non-scaling-stroke}
+.gmap .piste{fill:#8d8874}
+.gmap .parallele{stroke:#f4eedc;stroke-opacity:.45;stroke-width:1.2;stroke-dasharray:7 6;vector-effect:non-scaling-stroke}
+.gmap .ville{fill:#f4eedc}
+.gmap .point{fill:#1d3a66;stroke:#9cc3ff;stroke-width:4}
+.gmap text{font:600 var(--fs,24px) Inter,system-ui,sans-serif;fill:#f7f1e2;paint-order:stroke;stroke:#10141d;stroke-width:calc(var(--fs,24px)*.28);stroke-linejoin:round}
+.gmap text.petit{font-weight:500;fill:#c9c4b4}
+.gmap .fleche{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.gmap .fleche.a{stroke:#7db4ff}.gmap .fleche.b{stroke:#ef5b4c}
+.gmap .pointe.a{fill:#7db4ff}.gmap .pointe.b{fill:#ef5b4c}
+.gmap .front{fill:none;stroke:#f4eedc;stroke-width:2.5;stroke-dasharray:2 5;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.gmap .poche{fill:rgba(239,91,76,.26);stroke:#ef5b4c;stroke-width:1.5;stroke-dasharray:6 5;vector-effect:non-scaling-stroke}
+.gmap .choc{stroke:#ffd27a;fill:none;stroke-linecap:round}
+.gmap figcaption{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13px;color:#d6d2c5}
+.gmap figcaption span::before{content:"";display:inline-block;width:16px;height:4px;margin-right:8px;vertical-align:middle;background:#7db4ff}
+.gmap figcaption span.b::before{background:#ef5b4c}
+.gmap figcaption small{flex-basis:100%;color:#8f8b80}
+.gmap figcaption b{flex-basis:100%;font:600 16px/1.3 "Source Serif 4",Georgia,serif;color:#ffcf7d}
+.gmap text.eau{font-weight:400;font-style:italic;fill:#8fb4da;stroke:none}
+.gmap text.region{font-weight:600;letter-spacing:.06em;fill:#b9b29c;stroke:none;text-transform:uppercase}
+.gsources{max-width:1180px;margin:0 auto;padding:30px 20px 90px;font-size:12.5px;color:#7f7b72}
+@media (max-width:899px){
+  .gstep{align-items:flex-end;padding:0 0 24px}
+  .gtxt{width:100%;max-width:none;box-sizing:border-box;padding:26px 20px 8px;text-shadow:none;margin-top:50svh;background:linear-gradient(transparent,rgba(8,11,18,.93) 34px,#080b12 90px)}
+  .gmap{left:0;right:0;margin-inline:auto;top:64px}
+  .gmap svg{margin-inline:auto}
+  .gmap figcaption{justify-content:center;margin-top:5px;font-size:12px;text-align:center}
+  .gmap figcaption small{text-align:center}
+}
+@media (prefers-reduced-motion:reduce){.gmap{transition:none}.gtxt{transition:none}}
+</style>
+</head>
+<body class="gpage">
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html">L'HGG <span>en un peu plus de 2 min</span></a>
+  </div>
+</header>
+
+<main>
+  <div class="ghead">
+    <h1>Le globe</h1>
+    <p>Les grandes routes du commerce mondial et les batailles qui ont compté. Plus de 80 % des marchandises échangées dans le monde, en volume, passent par la mer.</p>
+    <div class="gtabs" role="tablist">
+      <button type="button" role="tab" data-tab="axes" aria-selected="true">Grands axes</button>
+      <button type="button" role="tab" data-tab="batailles" aria-selected="false">Grandes batailles</button>
+    </div>
+  </div>
+  <section class="gwrap" aria-label="Le globe">
+    <div class="gstage" aria-hidden="true">
+      <canvas class="gl"></canvas><canvas class="ov"></canvas>
+      <figure class="gmap" hidden><svg></svg><figcaption></figcaption></figure>
+    </div>
+    <nav class="gnav" aria-label="Aller à une étape"></nav>
+    <div class="gsteps"></div>
+  </section>
+  <p class="gsources">Chiffres : EIA (mars 2026), CNUCED, Lloyd's List, Rosatom, Commission nationale du développement et de la réforme (Chine). Image de la Terre : NASA (Blue Marble). Fonds des cartes : Natural Earth.</p>
+</main>
+
+<script type="application/json" id="gdata">{{DATA}}</script>
+<script>
+{{SCRIPT}}</script>
+</body>
+</html>

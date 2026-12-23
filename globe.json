@@ -1,0 +1,210 @@
+{
+  "_aide": "Données de la page Globe (globe.html). Coordonnées [latitude, longitude]. Renvois « fiche » : code de fiche#identifiant d'article, vérifiés à la construction. Fonds de carte des batailles : outils/carte/batailles-fond.json (carte 'dbp' : schéma dessiné à la main, coordonnées [x, y] sur 1000 × 1150).",
+  "axes": [
+    {
+      "id": "asie-europe",
+      "titre": "De l'Asie à l'Europe",
+      "sous": "La grande route des conteneurs, par Suez",
+      "vue": [24, 62, 1],
+      "texte": "Les porte-conteneurs partent de Chine, franchissent le détroit de Malacca, contournent l'Inde, remontent la mer Rouge par Bab el-Mandeb et passent le canal de Suez. C'est le chemin le plus court entre les usines d'Asie et les marchés européens.",
+      "chiffres": [["23,2 Mb/j", "de pétrole par Malacca, début 2025"], ["+9 %", "de conteneurs d'Extrême-Orient vers l'Europe en 2025"]],
+      "actu": "Après les attaques des Houthis à partir de fin 2023, beaucoup de navires sont passés par le sud de l'Afrique. En novembre 2026, Suez retrouve 1 380 passages, son meilleur mois depuis décembre 2023.",
+      "routes": [[[31.2, 122.3], [22, 118.5], [10, 111], [1.2, 104.2], [2.6, 101], [6, 95], [5.6, 80.5], [12, 62], [12.3, 47], [12.6, 43.3], [20, 38.6], [27.5, 34], [29.9, 32.55], [31.5, 32.3], [34, 24], [37.3, 11.4], [37.5, 2], [35.95, -5.6], [37, -10], [43.5, -10.5], [49, -6], [50.2, -0.5], [51.95, 3.8]]],
+      "points": [["Shanghai", 31.2, 122.3], ["Malacca", 2.6, 101], ["Bab el-Mandeb", 12.6, 43.3], ["Suez", 29.9, 32.55], ["Rotterdam", 51.95, 3.8]],
+      "fiches": [["Détroits et points de passage", "M1-T1-C1#detroits-et-points-de-passage-strategiques"], ["Crise de Suez", "M1-T1-C5#suez"]]
+    },
+    {
+      "id": "golfe",
+      "titre": "Le pétrole du Golfe",
+      "sous": "La sortie par Ormuz",
+      "vue": [18, 70, 1.05],
+      "texte": "Les pétroliers chargent en Arabie saoudite, en Irak, au Koweït, aux Émirats et au Qatar, puis sortent par le détroit d'Ormuz. La plus grande partie part vers l'Asie : Chine, Inde, Japon, Corée du Sud.",
+      "chiffres": [["20,9 Mb/j", "par Ormuz début 2025, environ un cinquième du pétrole consommé"], ["1/5", "du gaz naturel liquéfié échangé dans le monde"]],
+      "actu": "La guerre de 2026 (frappes américaines et israéliennes sur l'Iran le 28 février) a fermé le détroit début mars. Cessez-le-feu en avril, accord en juin, rompu en juillet : à la mi-décembre 2026, le trafic reste environ 80 % sous son niveau d'avant-guerre.",
+      "routes": [[[26.8, 50.3], [26.6, 52.5], [26.1, 55.2], [26.6, 56.6], [24.5, 59], [18, 65], [8, 74], [5.6, 80.5], [6, 95], [2.6, 101], [1.2, 104.2], [10, 111], [22, 118.5], [31.2, 122.3]], [[22, 118.5], [28, 128], [33, 137], [35, 139.8]], [[24.5, 59], [22, 66], [19, 72.6]]],
+      "points": [["Ras Tanura", 26.8, 50.3], ["Ormuz", 26.6, 56.6], ["Mumbai", 19, 72.6], ["Shanghai", 31.2, 122.3], ["Tokyo", 35, 139.8]],
+      "fiches": [["L'arme pétrolière", "M1-T1-C5#arme-petroliere"], ["Détroits et points de passage", "M1-T1-C1#detroits-et-points-de-passage-strategiques"]]
+    },
+    {
+      "id": "cap",
+      "titre": "Le détour par le Cap",
+      "sous": "Quand la mer Rouge devient dangereuse",
+      "vue": [-6, 26, 1],
+      "texte": "Les navires contournent alors toute l'Afrique par le cap de Bonne-Espérance. Le voyage entre l'Asie et l'Europe s'allonge d'environ dix jours, et coûte plus cher en carburant et en assurance.",
+      "chiffres": [["9,1 Mb/j", "de pétrole par le Cap, début 2025"], ["6,2 Mb/j", "en 2023, avant le détournement"]],
+      "routes": [[[5.6, 80.5], [-8, 68], [-24, 52], [-35, 30], [-36.5, 20], [-33, 14], [-18, 5], [-2, -10], [10, -19], [17, -19.5], [28, -16], [38, -12], [44, -10.5], [49, -6], [50.2, -0.5], [51.95, 3.8]]],
+      "points": [["Cap de Bonne-Espérance", -34.4, 18.5], ["Rotterdam", 51.95, 3.8]],
+      "fiches": [["Espaces maritimes", "M1-T1-C1#espaces-maritimes"]]
+    },
+    {
+      "id": "pacifique",
+      "titre": "Le Pacifique et Panama",
+      "sous": "De l'Asie aux États-Unis",
+      "vue": [26, -138, 1],
+      "texte": "La traversée du Pacifique relie l'Asie à la côte ouest américaine. Le canal de Panama ouvre la route vers la côte est sans contourner l'Amérique du Sud. La sécheresse de 2023 et 2024 a rappelé qu'il dépend de l'eau de ses lacs.",
+      "chiffres": [["2,3 Mb/j", "de pétrole par Panama en 2025"]],
+      "actu": "En janvier 2026, la Cour suprême du Panama a annulé la concession des ports du groupe hongkongais CK Hutchison, sur fond de pression de Washington.",
+      "routes": [[[31.2, 122.3], [34, 140], [42, 165], [46, -175], [44, -150], [38, -130], [33.7, -118.4]], [[31.2, 122.3], [27, 145], [20, -170], [14, -130], [10, -100], [6.8, -81], [9.1, -79.7], [12, -78], [19.8, -73.8], [28, -72], [40.4, -73.8]]],
+      "points": [["Shanghai", 31.2, 122.3], ["Los Angeles", 33.7, -118.4], ["Panama", 9.1, -79.7], ["New York", 40.4, -73.8]],
+      "fiches": [["Détroits et points de passage", "M1-T1-C1#detroits-et-points-de-passage-strategiques"]]
+    },
+    {
+      "id": "arctique",
+      "titre": "La route du Nord",
+      "sous": "Le raccourci arctique, sous contrôle russe",
+      "vue": [72, 90, 1.05],
+      "texte": "Le long de la Sibérie, le recul de la banquise ouvre pendant l'été un passage entre l'Asie et l'Europe. La Russie y fournit les brise-glaces et les autorisations.",
+      "chiffres": [["≈ 30 %", "plus court que par Suez"], ["7 Mt", "de marchandises en transit en 2026, un record"]],
+      "actu": "En 2026, environ 46 voyages de porte-conteneurs, contre 23 en 2025 (Rosatom). C'est encore très peu face à Suez.",
+      "routes": [[[31.2, 122.3], [34, 128], [40, 134], [46, 142.5], [50, 156], [58, 172], [66, -169], [71, 180], [74, 160], [76, 140], [78, 105], [76, 80], [70.6, 58], [72, 40], [72, 24], [65, 8], [58, 3], [51.95, 3.8]]],
+      "points": [["Shanghai", 31.2, 122.3], ["Détroit de Béring", 66, -169], ["Porte de Kara", 70.6, 58], ["Rotterdam", 51.95, 3.8]],
+      "fiches": [["Espaces maritimes", "M1-T1-C1#espaces-maritimes"]]
+    },
+    {
+      "id": "trains",
+      "titre": "Les trains Chine-Europe",
+      "sous": "Les nouvelles routes de la soie par la terre",
+      "vue": [46, 62, 1.1],
+      "texte": "Des trains relient des villes chinoises à l'Europe par le Kazakhstan, la Russie et la Biélorussie. Ils vont plus vite que les navires mais transportent beaucoup moins, pour plus cher.",
+      "chiffres": [["20 022", "trains en 2025"], ["140 000", "trains et plus depuis le lancement"]],
+      "routes": [[[34.3, 108.9], [40, 100], [43.8, 87.6], [44.2, 80.4], [47, 76], [51.1, 71.4], [55, 61], [55.8, 49], [55.75, 37.6], [53.9, 27.6], [52.2, 21], [52.4, 13.4], [51.4, 6.8]]],
+      "points": [["Xi'an", 34.3, 108.9], ["Khorgos", 44.2, 80.4], ["Moscou", 55.75, 37.6], ["Duisbourg", 51.4, 6.8]],
+      "fiches": [["La mondialisation", "M1-T2-C1#mondialisation"]]
+    }
+  ],
+  "batailles": [
+    {
+      "id": "tsushima",
+      "titre": "Tsushima",
+      "date": "27 et 28 mai 1905",
+      "sous": "Guerre russo-japonaise",
+      "vue": [20, 70, 1],
+      "lieu": [34.4, 129.7],
+      "texte": "La flotte russe de la Baltique part de Libau en octobre 1904 et fait environ 33 000 km, en partie autour de l'Afrique, pour sauver l'Extrême-Orient. L'amiral japonais Tōgō l'attend dans le détroit de Corée.",
+      "chiffres": [["21", "navires russes coulés"], ["3", "seulement atteignent Vladivostok"]],
+      "bilan": "Première grande victoire moderne d'un pays asiatique sur une puissance européenne. La paix est signée à Portsmouth en septembre 1905.",
+      "trajets": [[[56.5, 21], [57.8, 10.6], [51, 1.5], [48.5, -6], [36, -7], [28, -15], [14.7, -18], [0, 8], [-26, 14], [-36, 20], [-28, 40], [-13.4, 48.2], [-6, 70], [1.2, 104.2], [11.9, 109.4], [25, 123], [34.2, 129.8]], [[36, -7], [37.3, 11.4], [31.5, 32.3], [20, 38.6], [12.6, 43.3], [-13.4, 48.2]]],
+      "carte": "tsushima",
+      "camps": {"a": "Japon", "b": "Russie"},
+      "lieux": [["Pusan", 35.18, 129.07, "o"], ["Tsushima", 34.45, 129.33, "o"], ["Fukuoka", 33.59, 130.4, "e"], ["Masan", 35.2, 128.6, "n"]],
+      "eaux": [["Détroit de Corée", 33.55, 127.9], ["Mer du Japon", 35.9, 131.1]],
+      "phases": [
+        {"t": "27 mai, matin", "d": "L'escadre russe de Rojestvenski remonte le détroit en direction de Vladivostok. Les Japonais la repèrent à l'aube.", "f": [["b", [[33.05, 128.6], [33.6, 129.4], [34.2, 129.95]]]]},
+        {"t": "27 mai, 14 h", "d": "Tōgō coupe la route de la colonne russe et la tient sous son feu : il « barre le T ». Tous ses canons tirent sur les navires de tête.", "f": [["b", [[33.05, 128.6], [33.6, 129.4], [34.25, 130]]], ["a", [[35.05, 128.75], [34.85, 129.6], [34.75, 130.15], [34.55, 130.6]]]], "x": [[34.45, 130.15]]},
+        {"t": "Nuit du 27 au 28", "d": "Des torpilleurs japonais harcèlent les navires russes dispersés.", "f": [["b", [[34.45, 130.15], [35.2, 130.7], [36, 131.4]]], ["a", [[34.55, 129.45], [35, 130.2], [35.4, 130.7]]], ["a", [[34.1, 130.9], [34.7, 131], [35.3, 130.95]]]], "x": [[34.9, 130.45], [35.25, 130.85]]},
+        {"t": "28 mai", "d": "Le reste de l'escadre se rend ou fuit. La Russie n'a plus de flotte en Extrême-Orient.", "f": [["a", [[35.6, 130.2], [36.2, 131], [36.3, 131.9]]]], "x": [[34.45, 130.15], [35.25, 130.85], [36.05, 131.5]]}
+      ],
+      "fiche": ["Guerre russo-japonaise", "M1-T1-C2#guerre-russo-japonaise"]
+    },
+    {
+      "id": "stalingrad",
+      "titre": "Stalingrad",
+      "date": "août 1942 à février 1943",
+      "sous": "Seconde Guerre mondiale, front de l'Est",
+      "vue": [48, 44, 1],
+      "lieu": [48.71, 44.51],
+      "texte": "Hitler veut la Volga et le pétrole du Caucase. La 6e armée allemande entre dans Stalingrad, où l'on se bat rue par rue, puis les Soviétiques l'encerclent par ses flancs mal défendus.",
+      "chiffres": [["≈ 90 000", "Allemands et alliés faits prisonniers"]],
+      "bilan": "Première grande capitulation d'une armée allemande. L'initiative passe à l'Armée rouge.",
+      "carte": "stalingrad",
+      "camps": {"a": "Armée rouge", "b": "Allemagne et alliés"},
+      "lieux": [["Stalingrad", 48.71, 44.5, "e"], ["Kalach", 48.69, 43.53, "o"], ["Serafimovitch", 49.57, 42.73, "o"], ["Kotelnikovo", 47.63, 43.14, "o"]],
+      "eaux": [["Volga", 48.2, 45.2], ["Don", 49.33, 43.6]],
+      "phases": [
+        {"t": "Août à novembre 1942", "d": "La 6e armée de Paulus atteint la Volga le 23 août. La ville devient un champ de ruines, disputé maison par maison.", "f": [["b", [[48.8, 42.2], [48.72, 43.5], [48.8, 44.42]]], ["b", [[47.75, 43.3], [48.2, 44], [48.55, 44.35]]]]},
+        {"t": "19 au 23 novembre", "d": "Opération Uranus : deux tenailles soviétiques percent au nord et au sud et se rejoignent près de Kalach. Environ 300 000 hommes sont encerclés.", "f": [["a", [[49.55, 42.75], [49.1, 43.1], [48.72, 43.55]]], ["a", [[48.3, 44.62], [48.3, 44.05], [48.66, 43.62]]]], "z": [[[48.95, 43.75], [49, 44.35], [48.75, 44.5], [48.52, 44.4], [48.45, 43.9], [48.68, 43.65]]]},
+        {"t": "12 au 23 décembre", "d": "Manstein tente de dégager la poche depuis Kotelnikovo. Il s'arrête à une cinquantaine de kilomètres.", "f": [["b", [[47.65, 43.15], [47.95, 43.55], [48.3, 43.85]]]], "z": [[[48.95, 43.75], [49, 44.35], [48.75, 44.5], [48.52, 44.4], [48.45, 43.9], [48.68, 43.65]]]},
+        {"t": "31 janvier et 2 février 1943", "d": "La poche, affamée et gelée, est réduite. Paulus se rend.", "f": [["a", [[49.25, 44.15], [48.95, 44.2]]], ["a", [[48.7, 43.3], [48.72, 43.9]]], ["a", [[48.25, 44.2], [48.55, 44.3]]]], "x": [[48.72, 44.35]]}
+      ],
+      "fiche": ["Bataille de Stalingrad", "M1-T1-C4#bataille-de-stalingrad"]
+    },
+    {
+      "id": "normandie",
+      "titre": "Normandie",
+      "date": "6 juin au 25 août 1944",
+      "sous": "Seconde Guerre mondiale, ouverture du second front",
+      "vue": [49, -1, 1],
+      "lieu": [49.3, -0.8],
+      "texte": "Les Alliés traversent la Manche, débarquent sur cinq plages, puis mettent près de deux mois à sortir du bocage avant de libérer Paris.",
+      "chiffres": [["≈ 156 000", "soldats débarqués ou parachutés le 6 juin"], ["5", "plages : Utah, Omaha, Gold, Juno, Sword"]],
+      "bilan": "Le second front réclamé par Staline est ouvert. L'Europe de l'Ouest sera libérée par les Anglo-Américains.",
+      "carte": "normandie",
+      "camps": {"a": "Alliés", "b": "Allemagne"},
+      "lieux": [["Cherbourg", 49.64, -1.62, "e"], ["Caen", 49.18, -0.37, "s"], ["Saint-Lô", 49.115, -1.09, "e"], ["Avranches", 48.685, -1.36, "o"], ["Falaise", 48.89, -0.2, "e"], ["Utah", 49.43, -1.17, "n"], ["Omaha", 49.375, -0.87, "n"], ["Gold", 49.345, -0.56, "n"], ["Juno", 49.34, -0.4, "s"], ["Sword", 49.3, -0.25, "e"]],
+      "eaux": [["Manche", 49.68, -0.55]],
+      "phases": [
+        {"t": "Nuit du 5 au 6 juin", "d": "Les parachutistes sont largués aux deux ailes pour tenir les ponts et les routes.", "f": [["a", [[49.83, -1.7], [49.55, -1.5], [49.4, -1.33]]], ["a", [[49.83, 0.1], [49.5, -0.1], [49.25, -0.24]]]]},
+        {"t": "6 juin, à l'aube", "d": "Débarquement sur les cinq plages. Omaha est la plus meurtrière.", "f": [["a", [[49.62, -1.0], [49.43, -1.19]]], ["a", [[49.65, -0.83], [49.39, -0.87]]], ["a", [[49.66, -0.58], [49.36, -0.56]]], ["a", [[49.65, -0.34], [49.36, -0.4]]], ["a", [[49.62, -0.1], [49.31, -0.25]]], ["b", [[49.19, -0.36], [49.29, -0.33]]]]},
+        {"t": "Juin et juillet", "d": "Les Américains prennent le port de Cherbourg. Caen, attendu dès le premier jour, ne tombe entièrement qu'en juillet.", "f": [["a", [[49.4, -1.25], [49.52, -1.5], [49.62, -1.6]]], ["a", [[49.32, -0.45], [49.2, -0.38]]]]},
+        {"t": "25 juillet au 25 août", "d": "Opération Cobra : percée près de Saint-Lô jusqu'à Avranches, puis les armées allemandes sont prises dans la poche de Falaise. Paris est libéré le 25 août.", "f": [["a", [[49.12, -1.15], [48.9, -1.3], [48.69, -1.36]]], ["a", [[48.69, -1.36], [48.55, -0.8], [48.72, -0.1]]], ["a", [[49.15, -0.35], [48.92, -0.15]]], ["b", [[48.66, -0.65], [48.66, -1.12]]]], "x": [[48.82, -0.06]]}
+      ],
+      "fiche": ["Débarquement de Normandie", "M1-T1-C4#debarquement-de-normandie"]
+    },
+    {
+      "id": "coree",
+      "titre": "Corée",
+      "date": "1950 à 1953",
+      "sous": "Premier grand conflit armé de la Guerre froide",
+      "vue": [37, 127, 1],
+      "lieu": [37.9, 127.5],
+      "texte": "La guerre est d'abord un mouvement de balancier : le Nord descend jusqu'au bout de la péninsule, l'ONU remonte presque jusqu'à la Chine, la Chine repousse à son tour.",
+      "chiffres": [["38e", "parallèle : la frontière de départ, et presque celle d'arrivée"]],
+      "bilan": "Armistice le 27 juillet 1953, sans traité de paix. La péninsule reste coupée en deux.",
+      "carte": "coree",
+      "camps": {"a": "ONU et Corée du Sud", "b": "Corée du Nord et Chine"},
+      "lieux": [["Séoul", 37.57, 126.98, "e"], ["Pusan", 35.17, 129.05, "o"], ["Inchon", 37.46, 126.63, "o"], ["Pyongyang", 39.03, 125.75, "o"]],
+      "eaux": [["Mer Jaune", 36.4, 125.0], ["Mer du Japon", 38.9, 129.8], ["Chine", 41.85, 125.0, "z"]],
+      "parallele": 38,
+      "phases": [
+        {"t": "Juin à septembre 1950", "d": "Le Nord envahit le Sud le 25 juin. Les forces de l'ONU s'accrochent autour du port de Pusan.", "f": [["b", [[38.3, 126.9], [37.0, 127.2], [35.8, 128.3]]], ["b", [[38.4, 128.2], [37.2, 128.7], [36.1, 129.2]]], ["b", [[37.9, 126.6], [36.3, 126.9], [35.0, 127.8]]]], "l": [[[36.2, 129.45], [36.05, 128.4], [35.1, 128.35]]]},
+        {"t": "Septembre et octobre 1950", "d": "MacArthur débarque à Inchon le 15 septembre, dans le dos de l'adversaire, puis remonte jusqu'aux abords de la frontière chinoise.", "f": [["a", [[37.2, 124.4], [37.42, 126.55]]], ["a", [[35.5, 128.9], [36.6, 128], [37.6, 127.3]]], ["a", [[37.7, 126.9], [39.1, 125.8], [40.2, 124.9]]], ["a", [[38.3, 128.3], [39.9, 127.6], [41.4, 128.4]]]]},
+        {"t": "Fin 1950 à début 1951", "d": "La Chine intervient en masse et repousse l'ONU. Séoul est reprise le 4 janvier 1951.", "f": [["b", [[40.6, 124.6], [39.2, 125.9], [37.3, 127]]], ["b", [[41.2, 126.4], [39.8, 127.3], [37.8, 127.9]]]]},
+        {"t": "1951 à 1953", "d": "Le front se fige près du 38e parallèle pendant les négociations.", "f": [], "l": [[[37.75, 126.2], [38.05, 126.85], [38.3, 127.4], [38.35, 127.95], [38.62, 128.35]]]}
+      ],
+      "fiche": ["Guerre de Corée", "M1-T1-C5#guerre-coree"]
+    },
+    {
+      "id": "dien-bien-phu",
+      "titre": "Diên Biên Phu",
+      "date": "13 mars au 7 mai 1954",
+      "sous": "Guerre d'Indochine",
+      "vue": [21, 103, 1],
+      "lieu": [21.39, 103.02],
+      "texte": "Le commandement français installe un camp retranché au fond d'une cuvette, ravitaillé par avion. Le Viet Minh de Giap hisse son artillerie sur les hauteurs qui l'entourent.",
+      "chiffres": [["56", "jours de siège"], ["≈ 10 000", "prisonniers"]],
+      "bilan": "Première défaite en bataille rangée d'une armée coloniale européenne face à un peuple colonisé. Les accords de Genève suivent en juillet 1954.",
+      "carte": "dbp",
+      "camps": {"a": "France", "b": "Viet Minh"},
+      "note": "Schéma simplifié, sans échelle.",
+      "lieux": [["Gabrielle", 505, 215, "e"], ["Anne-Marie", 355, 330, "o"], ["Béatrice", 685, 330, "e"], ["Huguette", 420, 470, "o"], ["Dominique", 610, 470, "e"], ["Éliane", 630, 575, "e"], ["Claudine", 430, 590, "o"], ["PC", 510, 530, "s"], ["Isabelle", 500, 940, "e"]],
+      "phases": [
+        {"t": "13 au 15 mars", "d": "L'artillerie ouvre le feu depuis les collines. Béatrice puis Gabrielle tombent. La piste d'aviation devient inutilisable.", "f": [["b", [[900, 180], [800, 250], [705, 320]]], ["b", [[500, 40], [505, 120], [505, 195]]]], "x": [[685, 330], [505, 215]]},
+        {"t": "30 mars au 30 avril", "d": "La bataille des collines à l'est. Le Viet Minh creuse des tranchées qui resserrent l'étau jour après jour.", "f": [["b", [[900, 420], [760, 470], [650, 475]]], ["b", [[900, 660], [760, 620], [665, 578]]], ["b", [[120, 560], [260, 500], [385, 470]]]], "x": [[685, 330], [505, 215], [355, 330], [610, 470]]},
+        {"t": "1er au 7 mai", "d": "Assaut général. Le poste de commandement est pris le 7 mai, Isabelle dans la nuit.", "f": [["b", [[900, 560], [720, 555], [545, 532]]], ["b", [[130, 640], [300, 600], [475, 540]]], ["b", [[840, 930], [680, 940], [535, 940]]]], "x": [[685, 330], [505, 215], [355, 330], [610, 470], [630, 575], [420, 470], [430, 590], [510, 530], [500, 940]]}
+      ],
+      "fiche": ["Diên Biên Phu", "M1-T1-C6#dien-bien-phu"]
+    },
+    {
+      "id": "six-jours",
+      "titre": "Six Jours",
+      "date": "5 au 10 juin 1967",
+      "sous": "Guerre israélo-arabe",
+      "vue": [30, 34, 1],
+      "lieu": [31, 34.5],
+      "texte": "Après la fermeture du détroit de Tiran par l'Égypte, Israël attaque le premier. La maîtrise du ciel, obtenue en quelques heures, décide de la suite au sol.",
+      "chiffres": [["6", "jours"], ["5 fois", "plus de territoire contrôlé : de 20 000 à plus de 102 000 km²"]],
+      "bilan": "Israël occupe le Sinaï, Gaza, la Cisjordanie, Jérusalem-Est et le Golan. La résolution 242 de l'ONU pose le principe « la paix contre les territoires ».",
+      "carte": "sixjours",
+      "camps": {"a": "Israël", "b": "Égypte, Jordanie, Syrie"},
+      "lieux": [["Le Caire", 30.05, 31.24, "s"], ["Canal de Suez", 30.6, 32.32, "n"], ["Charm el-Cheikh", 27.91, 34.33, "e"], ["Gaza", 31.5, 34.46, "o"], ["Jérusalem", 31.78, 35.22, "s"], ["Amman", 31.95, 35.93, "s"], ["Damas", 33.51, 36.29, "o"]],
+      "eaux": [["Méditerranée", 32.7, 32.5], ["Mer Rouge", 27.85, 33.45], ["Sinaï", 29.55, 33.85, "z"], ["Cisjordanie", 32.2, 35.3, "z"], ["Golan", 33.0, 35.95, "z"]],
+      "phases": [
+        {"t": "5 juin au matin", "d": "L'aviation israélienne passe au ras de la mer et détruit au sol l'essentiel de l'aviation égyptienne.", "f": [["a", [[32, 34.6], [32.2, 32.6], [30.9, 31.4]]], ["a", [[31.6, 34.7], [31.1, 33.4], [30.35, 32.4]]]], "x": [[30.1, 31.4], [30.3, 32.3], [30.95, 33.6]]},
+        {"t": "5 au 8 juin", "d": "Les blindés traversent le Sinaï et atteignent le canal de Suez. Charm el-Cheikh est prise.", "f": [["a", [[31.3, 34.35], [31.1, 33.6], [30.95, 32.45]]], ["a", [[30.85, 34.4], [30.4, 33.4], [30.05, 32.65]]], ["a", [[29.6, 34.85], [28.8, 34.55], [27.95, 34.33]]]]},
+        {"t": "5 au 7 juin", "d": "Contre la Jordanie : Jérusalem-Est est prise le 7 juin, puis la Cisjordanie.", "f": [["a", [[31.85, 34.9], [31.8, 35.2]]], ["a", [[32.3, 35], [32.1, 35.45]]], ["a", [[31.45, 34.95], [31.45, 35.4]]]]},
+        {"t": "9 et 10 juin", "d": "Assaut sur le plateau du Golan face à la Syrie, puis cessez-le-feu.", "f": [["a", [[32.75, 35.5], [32.95, 35.75], [33.1, 36]]], ["a", [[33.2, 35.6], [33.15, 35.85]]]]}
+      ],
+      "fiche": ["Guerre des Six-Jours", "M1-T1-C5#guerre-six-jours"]
+    }
+  ]
+}

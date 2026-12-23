@@ -299,6 +299,20 @@ Page **Khôlles & annales** (Outils de révision) :
 - **Mes annales** : recopie les vrais sujets (BCE, Ecricome, khôlles, DS) avec l'année, le chapitre et tes notes. Chacun se travaille ensuite en khôlle ou en plan de dissertation d'une heure. Le site n'invente pas de sujets officiels.
 - **Historique** : toutes tes khôlles avec la note, le plan et la moyenne par chapitre. Tout suit ton compte si tu es connecté.
 
+## Le globe (grands axes et grandes batailles)
+
+Page **Globe** (menu ☰, ou Outils de révision → « Se repérer » → « Le globe »). Deux onglets en haut.
+
+- **Grands axes** : six routes du commerce mondial (Asie-Europe par Suez, pétrole du Golfe par Ormuz, détour par le Cap, Pacifique et Panama, route du Nord, trains Chine-Europe). Un globe en 3D tourne vers la route choisie, qui se dessine avec ses points de passage. À côté : une explication courte, des chiffres clés, l'actualité, et le lien « Voir la fiche ».
+- **Grandes batailles** : Tsushima, Stalingrad, Normandie, Corée, Diên Biên Phu, guerre des Six-Jours. Le globe vole jusqu'au lieu, puis une carte du champ de bataille apparaît avec les mouvements des deux camps (flèches bleues et rouges). Les phases défilent toutes seules ; toucher une phase l'affiche et arrête le défilement.
+- La pastille de verre en haut passe d'un axe ou d'une bataille à l'autre ; on peut aussi simplement faire défiler la page.
+- Liens directs : `globe.html#axes`, `globe.html#batailles`, `globe.html#stalingrad`…
+- La page marche hors ligne (le globe et les cartes sont téléchargés avec le site).
+- La carte de Diên Biên Phu est un **schéma simplifié, sans échelle**.
+- Les chiffres et l'actualité datent de **décembre 2026** : à mettre à jour si la situation change (surtout Ormuz et la mer Rouge).
+
+**Modifier le contenu** : tout est dans `globe.json` (textes, chiffres, tracés des routes, phases des batailles, liens vers les fiches). Les fonds de carte des batailles viennent de `outils/carte/generer-batailles.py` (données Natural Earth, domaine public) ; la photo de la Terre est celle de la NASA (Blue Marble). Les tracés et les mouvements sont volontairement simplifiés.
+
 ## Frises chronologiques
 Page **Frises chronologiques** (Outils de révision) :
 - **Frises du cours** : une frise par chapitre (ou tout le programme), construite à partir des fiches et de Placer. Les périodes sont en barres, les événements en repères. Molette ou boutons − / + pour zoomer, glisser pour se déplacer, clic sur un élément pour ouvrir sa carte, 🖨 pour imprimer.
@@ -430,7 +444,7 @@ La page « Outils de révision » range les exercices en 4 sections de grandes c
 |---|---|
 | Chaque jour | Séance de cours (grande carte), Mode 2 minutes, Flashcards, Quiz, Défi du jour |
 | Rédiger et passer l'oral | Méthode de la dissertation (grande carte), Page blanche, Questions de cours, Dissertation, Khôlles |
-| Se repérer | Placer, Frises, Ordres de grandeur |
+| Se repérer | Placer, Frises, Le globe, Ordres de grandeur |
 | Relire et organiser | Cartes mentales, L'essentiel, Mes erreurs |
 
 Des pastilles blanches s'affichent sur certaines cartes :
