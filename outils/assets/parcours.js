@@ -180,6 +180,8 @@
     if (G) C.forEach((c, k) => { const o = G.charge(carte(k)); if (!o.ok) o.pret = () => relance(); });
     const rad = Math.PI / 180;
     let actif = -1, raf = 0, vu = true, tour = 0, tire = null, dLat = 0, dLon = 0, t0 = performance.now(), lisse = null, avant = 0;
+    // libre : l'élève tourne le globe lui-même ; il reste où on l'a mis jusqu'à ce que la page défile vers un autre chapitre
+    let libre = false, balance = 1, vLat = 0, vLon = 0, latBase = 0, visee = null;
 
     function choisir(i) {
       actif = i;
@@ -208,9 +210,16 @@
       let f = clamp((p - i - 0.08) / 0.84, 0, 1); f = f * f * (3 - 2 * f);
       const [la, lo] = C[i].vue, [lb, lp] = C[j].vue;
       const dl = ((lp - lo + 540) % 360) - 180;
-      if (!tire) { dLat *= 0.94; dLon *= 0.94; }
-      tour = calm || tire ? tour : Math.sin((now - t0) / 4200) * 0.14;
-      const lat = clamp((la + (lb - la) * f) * rad + dLat, -1.3, 1.3);
+      if (visee === null || Math.abs(vise - visee) > 0.04) { if (libre) { libre = false; dLon -= Math.round(dLon / (2 * Math.PI)) * 2 * Math.PI; } visee = vise; }
+      if (libre) {
+        // l'élan continue un peu après le geste
+        if (!tire) { dLat += vLat * dt; dLon += vLon * dt; const k = Math.exp(-dt / 260); vLat *= k; vLon *= k; }
+      } else { const k = Math.exp(-dt / 270); dLat *= k; dLon *= k; vLat = vLon = 0; }
+      balance += ((libre ? 0 : 1) - balance) * (1 - Math.exp(-dt / 500));
+      tour = calm ? 0 : Math.sin((now - t0) / 4200) * 0.14 * balance;
+      latBase = (la + (lb - la) * f) * rad;
+      dLat = clamp(latBase + dLat, -1.3, 1.3) - latBase;
+      const lat = latBase + dLat;
       const lon = (lo + dl * f) * rad + dLon + tour;
       if (!calm) scene.style.setProperty('--vol', `${1 - Math.sin(f * Math.PI) * 0.16}`);
       if (G) G.dessine(carte(i), carte(j), f, lat, lon);
@@ -225,7 +234,7 @@
         e.style.transform = `translate(${(0.5 + x * 0.44) * S}px,${(0.5 - y * 0.44) * S}px)`;
         e.style.opacity = stable && z > 0.3 ? 1 : 0;
       });
-      if (vu && !document.hidden && (!calm || Math.abs(vise - lisse) > 0.001)) raf = requestAnimationFrame(image);
+      if (vu && !document.hidden && (!calm || Math.abs(vise - lisse) > 0.001 || Math.abs(vLat) + Math.abs(vLon) > 1e-6 || (!libre && Math.abs(dLat) + Math.abs(dLon) > 0.001))) raf = requestAnimationFrame(image);
     }
     const relance = () => { if (!raf) raf = requestAnimationFrame(image); };
     const oeil = new IntersectionObserver((e) => { vu = e[0].isIntersecting; if (vu) relance(); });
@@ -233,11 +242,38 @@
     addEventListener('scroll', relance, { passive: true });
     addEventListener('resize', relance);
     document.addEventListener('visibilitychange', relance);
-    // tourner le globe à la souris ou au doigt
-    canvas.addEventListener('pointerdown', (e) => { tire = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); });
-    canvas.addEventListener('pointermove', (e) => { if (!tire) return; dLon -= (e.clientX - tire[0]) * 0.006; dLat += (e.clientY - tire[1]) * 0.006; tire = [e.clientX, e.clientY]; relance(); });
-    canvas.addEventListener('pointerup', () => { tire = null; });
-    canvas.addEventListener('pointercancel', () => { tire = null; });
+    /* Tourner le globe : deux doigts sur le pavé tactile (ou la molette) quand la souris est sur le disque, ou en le
+       tirant. À côté, au-dessus, en dessous, dans les coins : la page défile normalement. */
+    const surLeGlobe = (e) => { const r = canvas.getBoundingClientRect(), R = r.width * 0.44; return Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2) <= R ? R : 0; };
+    const tourner = (dx, dy, R) => { dLon -= dx / R; dLat += dy / R; libre = true; relance(); };   // la surface suit les doigts
+    canvas.addEventListener('pointerdown', (e) => {
+      if (!surLeGlobe(e)) return;
+      tire = [e.clientX, e.clientY, performance.now()]; vLat = vLon = 0; canvas.setPointerCapture(e.pointerId); canvas.classList.add('tenu');
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!tire) { if (e.pointerType === 'mouse') canvas.classList.toggle('dessus', !!surLeGlobe(e)); return; }
+      const R = canvas.clientWidth * 0.44, dx = e.clientX - tire[0], dy = e.clientY - tire[1], t1 = performance.now(), dt = Math.max(8, t1 - tire[2]);
+      vLon = vLon * 0.5 - (dx / R / dt) * 0.5; vLat = vLat * 0.5 + (dy / R / dt) * 0.5;
+      tire = [e.clientX, e.clientY, t1]; tourner(dx, dy, R);
+    });
+    const lacher = () => { if (tire && performance.now() - tire[2] > 80) vLat = vLon = 0; tire = null; canvas.classList.remove('tenu'); relance(); };
+    canvas.addEventListener('pointerup', lacher);
+    canvas.addEventListener('pointercancel', lacher);
+    // Un même geste garde son rôle jusqu'au bout : commencé à côté, il continue de faire défiler la page même si le globe
+    // arrive sous la souris ; commencé sur le globe, il le fait tourner jusqu'à la fin de l'élan.
+    let geste = null, dernier = 0, ici = [0, 0];
+    canvas.addEventListener('wheel', (e) => {
+      const R = surLeGlobe(e), bouge = Math.hypot(e.clientX - ici[0], e.clientY - ici[1]) > 4;
+      if (performance.now() - dernier > 160 || (bouge && geste === 'page')) geste = null;
+      if (!geste) geste = R && e.cancelable ? 'globe' : 'page';
+      if (geste !== 'globe') return;
+      if (e.cancelable) e.preventDefault();
+      if (e.ctrlKey) return;   // écarter les doigts : ne pas agrandir toute la page
+      const u = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1;
+      vLat = vLon = 0; tourner(-e.deltaX * u, -e.deltaY * u, R || canvas.clientWidth * 0.44);
+    }, { passive: false });
+    const suivreGeste = (e) => { if (e.target !== canvas) geste = 'page'; dernier = performance.now(); ici = [e.clientX, e.clientY]; };
+    addEventListener('wheel', suivreGeste, { passive: true });
     const aller = (i, doux = true) => {
       const barre = parseFloat(getComputedStyle(voy.querySelector('.voy-stage')).top) || 0;
       scrollTo({ top: scrollY + voy.getBoundingClientRect().top - barre + i * steps[0].offsetHeight, behavior: doux && !calm ? 'smooth' : 'instant' });
@@ -248,7 +284,7 @@
     relance();
     stop = () => {
       cancelAnimationFrame(raf); raf = 1; vu = false; oeil.disconnect(); G?.fin();
-      removeEventListener('scroll', relance); removeEventListener('resize', relance); document.removeEventListener('visibilitychange', relance);
+      removeEventListener('scroll', relance); removeEventListener('resize', relance); removeEventListener('wheel', suivreGeste); document.removeEventListener('visibilitychange', relance);
     };
   }
 
@@ -269,7 +305,8 @@
     if (cle === ou) return;
     stop(); ou = cle;
     box.dataset.vue = t ? 'voyage' : m ? 'themes' : 'modules';
-    const miettes = [m || t ? '<a href="#parcours">Modules</a>' : '', m ? (t ? `<a href="#m${m.n}">Module ${m.n}</a>` : `<span>Module ${m.n}</span>`) : '', t ? `<span>${t.eco ? esc(t.titre) : `Thème ${t.n}`}</span>` : ''].filter(Boolean);
+    // « Programme » : le vrai bouton du fil, pour revenir d'un clic au choix des modules
+    const miettes = [m || t ? '<a class="pc-prog-b" href="#parcours"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg>Programme</a>' : '', m ? (t ? `<a href="#m${m.n}">Module ${m.n}</a>` : `<span>Module ${m.n}</span>`) : '', t ? `<span>${t.eco ? 'Éco' : `Thème ${t.n}`}</span>` : ''].filter(Boolean);
     fil.innerHTML = miettes.join('<em>›</em>');
     box.querySelector('h2').textContent = t ? t.titre : m ? m.titre : 'Le programme';
     box.querySelector('.pc-sous').textContent = t ? 'Fais défiler pour passer d\'un chapitre à l\'autre.' : m ? 'Choisis un thème sur la frise du temps.' : 'Choisis un module.';

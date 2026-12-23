@@ -356,7 +356,8 @@ const pcModules = programme.modules.map((mod) => {
   return { n: mod.num, titre: mod.titre, nb, evenement: ev.evenement || '', annee: ev.annee || '', photo: ev.photo || '', credit: ev.credit || '', themes };
 });
 const accueilModules = `<section class="pc" id="parcours" data-vue="modules">
-  <div class="pc-tete wrap"><nav class="pc-fil" aria-label="Où tu es dans le programme"></nav><h2>Le programme</h2><p class="pc-sous"></p></div>
+  <nav class="pc-fil" aria-label="Où tu es dans le programme"></nav>
+  <div class="pc-tete wrap"><h2>Le programme</h2><p class="pc-sous"></p></div>
   <div class="pc-view"></div>
   <noscript><ul>${fiches.map((f) => `<li><a href="cours/${f.file}">${esc(f.titre)}</a></li>`).join('')}</ul></noscript>
 </section>
