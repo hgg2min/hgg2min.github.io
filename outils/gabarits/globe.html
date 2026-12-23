@@ -65,6 +65,10 @@ html.hgg-verre .gunfold{left:12px}
 .gfilters{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.1)}
 .gfilters[hidden]{display:none}
 .gliste{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;position:relative}
+.gpays{margin:12px 16px 6px}.gpays[hidden]{display:none}
+.gpays h2{margin:0;font:700 22px/1.2 "Source Serif 4",Georgia,serif;color:#ffcf7d}
+.gpays p{margin:4px 0 10px;font-size:13px;line-height:1.5;color:#a9a598}
+.gpays button{font:600 12.5px Inter,system-ui,sans-serif;color:#f4eedc;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:7px 12px;cursor:pointer}
 .gintro{margin:12px 16px 4px;font-size:13.5px;line-height:1.5;color:#a9a598}
 .gintro[hidden]{display:none}
 .glist{list-style:none;margin:0;padding:4px 0}
@@ -313,6 +317,7 @@ html.glock{overflow:hidden}
         <input type="search" class="gq" placeholder="Chercher un événement" aria-label="Chercher un événement">
       </div>
       <div class="gliste">
+        <div class="gpays" hidden></div>
         <p class="gintro"></p>
         <ol class="glist"></ol>
         <details class="gsources"><summary>Sources des cartes et des chiffres</summary><p>Chiffres : EIA (mars 2026), CNUCED, Lloyd's List, Rosatom, Commission nationale du développement et de la réforme (Chine). Image de la Terre : NASA (Blue Marble). Événements : fiches du site. Côtes, fleuves, villes et noms : Natural Earth. Relief : données SRTM, GMTED2010 et ETOPO1 (tuiles AWS Open Data). Frontières des époques : <a href="https://github.com/aourednik/historical-basemaps">historical-basemaps</a> d'André Ourednik et contributeurs (licence GPL-3.0), approximatives.</p></details>

@@ -179,7 +179,7 @@
   const INTRO = {
     axes: 'Les six grandes routes du commerce mondial. Choisis-en une, dans la liste ou sur le globe.',
     batailles: 'Six batailles, de 1905 à 1967, phase par phase.',
-    chrono: 'Les grands repères sont sur le globe. Zoome pour voir les autres.',
+    chrono: 'Les grands repères sont sur le globe. Zoome pour voir les autres, ou touche un pays pour avoir tous ses événements.',
   };
   const annee = (b) => (String(b.date).match(/\d{4}/) || [''])[0];
   function renderList() {
@@ -195,7 +195,7 @@
     $('.gfrise').hidden = !chrono;
   }
   function build(which, keep) {
-    tab = which; active = -1; hoverStep = -1; C.era = ''; evEra = ''; C.sel = -1; C.hover = -1; placesKey = null; $('.gepoques').hidden = true;
+    tab = which; active = -1; hoverStep = -1; C.era = ''; evEra = ''; C.pays = null; $('.gpays').hidden = true; C.sel = -1; C.hover = -1; placesKey = null; $('.gepoques').hidden = true;
     $('.gtitle').textContent = unfold.firstChild.textContent = { chrono: 'Chronologie', axes: 'Grands axes', batailles: 'Grandes batailles' }[which];
     clearInterval(auto); stopPlay(); scene = null; figTo = 0; legend.hidden = true; held = false;
     setMode(which === 'chrono');
@@ -827,7 +827,7 @@
   function updatePlaces() {
     const kmpp = 6371 / (geom().base * view.z), near = kmpp * geom().sw * 2.2 <= 2700; // on voit moins de 2 700 km de large
     legend.classList.toggle('near', near);
-    const show = tab !== 'batailles' && near && !(tab === 'chrono' && C.sel >= 0) && !(phone() && active >= 0);
+    const show = tab !== 'batailles' && near && !(tab === 'chrono' && (C.sel >= 0 || C.pays)) && !(phone() && active >= 0);
     let list = [];
     if (show) {
       const here = { lat: view.lat, lon: view.lon }, radius = clamp((geom().sw * 1.2 * kmpp) / 111, 4, 9), best = new Map();
@@ -908,8 +908,9 @@
   const lift = (e) => { pointers.delete(e.pointerId); if (!pointers.size) wrap.classList.remove('grabbing'); };
   addEventListener('pointerup', (e) => {
     if (down && pointers.has(e.pointerId) && !scene?.zoomId) {
-      const far = e.pointerType === 'mouse' ? 16 : 26;
-      if (tab === 'chrono') { const i = hit(e.clientX, e.clientY, far); if (i >= 0) select(i); }
+      const loin = view.z < 2.5; // vu de loin, on vise le point ; à côté, c'est le pays
+      const far = e.pointerType === 'mouse' ? (loin ? 10 : 16) : loin ? 15 : 26;
+      if (tab === 'chrono') { const i = hit(e.clientX, e.clientY, far); if (i >= 0) select(i); else if (C.sel < 0 && view.z < 12) toucherPays(e.clientX, e.clientY); }
       else if (active < 0) { const i = badgeAt(e.clientX, e.clientY, far + 4); if (i >= 0) open(i); }
     }
     down = null; lift(e);
@@ -939,7 +940,8 @@
   addEventListener('keydown', (e) => {
     if (!e.target.closest?.('input, select') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft') && (tab === 'chrono' || active >= 0)) { e.preventDefault(); stopPlay(); step(e.key === 'ArrowRight' ? 1 : -1); return; }
     if (e.key !== 'Escape') return;
-    if (tab === 'chrono' && C.sel >= 0) { select(-1); flyTo(view.lat, view.lon, 1); } else if (tab !== 'chrono' && active >= 0) open(-1); else if (explore) setExplore(false);
+    if (tab === 'chrono' && C.sel >= 0) { select(-1); if (C.pays) allerPays(); else flyTo(view.lat, view.lon, 1); }
+    else if (C.pays && tab === 'chrono') { quitterPays(); flyTo(view.lat, view.lon, 1); } else if (tab !== 'chrono' && active >= 0) open(-1); else if (explore) setExplore(false);
   });
 
   /* ---------- les flèches datées (événements et zooms) : numérotées comme dans la liste ---------- */
@@ -983,7 +985,7 @@
 
   /* ---------- la chronologie : tous les événements, filtres, fiche et frise ---------- */
   const panel = $('.gpanel'), card = $('.gcard'), listEl = $('.glist'), listBox = $('.gliste'), frise = $('.gfrise'), bar = $('.gbar'), ticks = $('.gticks'), cursor = $('.gcur'), play = $('.gplay');
-  const C = { era: '', chap: '', arrows: false, q: '', sel: -1, hover: -1, list: [], play: 0, x: new Map() };
+  const C = { era: '', chap: '', arrows: false, q: '', sel: -1, hover: -1, list: [], play: 0, x: new Map(), pays: null };
   // le résumé de la fiche : les puces de l'article, celles de l'année de l'événement d'abord
   function resume(e) {
     const art = e.r && D.resumes[e.r];
@@ -1005,7 +1007,7 @@
   function filterList() {
     const q = plain(C.q);
     const ep = epoque();
-    C.list = D.events.map((e, i) => i).filter((i) => { const e = D.events[i]; return (!ep || (e.y <= ep.fin && (e.fin || e.y) >= ep.debut)) && (!C.chap || e.c === C.chap) && (!C.arrows || e.fl) && (!q || plain(`${e.t} ${e.x} ${e.d}`).includes(q)); });
+    C.list = D.events.map((e, i) => i).filter((i) => { const e = D.events[i]; return (!ep || (e.y <= ep.fin && (e.fin || e.y) >= ep.debut)) && (!C.chap || e.c === C.chap) && (!C.arrows || e.fl) && (!C.pays || C.pays.ids.has(i)) && (!q || plain(`${e.t} ${e.x} ${e.d}`).includes(q)); });
     let part = '';
     listEl.innerHTML = C.list.map((i) => {
       const e = D.events[i], p = e.y < 1914 ? 'Avant 1914' : e.y < 1945 ? '1914 à 1945' : e.y < 1991 ? '1945 à 1991' : 'Depuis 1991';
@@ -1018,6 +1020,7 @@
     const marks = at === scaleAll ? [1850, 1914, 1945, 1991] : C.list.length ? [...new Set([Math.floor(lo), Math.floor((lo + hi) / 2), Math.floor(hi)])] : [];
     ticks.innerHTML = C.list.map((i) => `<i style="left:${(C.x.get(i) * 100).toFixed(2)}%"></i>`).join('') + marks.map((y) => `<em style="left:${(clamp(0.01 + 0.98 * at(y), 0.03, 0.97) * 100).toFixed(1)}%">${y}</em>`).join('');
     if (C.sel >= 0 && !C.list.includes(C.sel)) select(-1); else markCurrent();
+    if (C.pays) montrerPays();
     kick();
   }
   function markCurrent() {
@@ -1050,6 +1053,10 @@
       const far = Math.max(0, ...e.n.map(([, la, lo]) => angle({ lat, lon }, { lat: la, lon: lo })));
       if (far) least = clamp(far * 1.35, 1.6, 7);
     }
+    return { ...cadre(pts, lat, lon, least, 0.4, C.sel >= 0), theta, place };
+  }
+  // le centre et le zoom qui font tenir ces points dans la place libre ; marge : part de cette place de chaque côté
+  function cadre(pts, lat, lon, least, marge, avecLegende) {
     // l'emprise vue de face, en rayons de globe (x vers la droite, y vers le haut)
     const o = lat * RAD, xs = [], ys = [];
     for (const [la, lo] of pts) {
@@ -1065,21 +1072,112 @@
       let l = 0, r = W, t = barre, b = H - low;
       if (!explore && phone()) { b = H - (folded ? 56 : pn.offsetHeight) - low; if (legende) t = barre + (C.sel >= 0 ? 72 : h * 0.22); if (b - t < 120) t = barre; }
       else if (!explore) { l = folded ? 0 : pn.offsetLeft + pn.offsetWidth + 8; if (legende && W - l > 640) r = W - 306; }
-      const R = Math.min((r - l) * 0.4 / hx, Math.max(60, b - t) * 0.4 / hy);
+      const R = Math.min((r - l) * marge / hx, Math.max(60, b - t) * marge / hy);
       return { R, x: (l + r) / 2, y: (t + b) / 2 };
     };
-    let f = frame(true);
-    if (wide(f.R / g.base)) f = frame(false);
+    let f = frame(avecLegende);
+    if (avecLegende && wide(f.R / g.base)) f = frame(false);
     const z = clamp(f.R / g.base, 0.95, 600), R = g.base * z;
     // le point à mettre au centre du globe pour que l'emprise tombe au milieu de la place libre
     const ux = mx + (g.cx - f.x) / R, uy = my - (g.cy - f.y) / R, rho = Math.hypot(ux, uy);
-    if (rho < 1e-9 || rho > 0.9) return { lat, lon, theta, z, place };
+    if (rho < 1e-9 || rho > 0.9) return { lat, lon, z };
     const c = Math.asin(rho);
     return {
       lat: Math.asin(Math.cos(c) * Math.sin(o) + uy * Math.sin(c) * Math.cos(o) / rho) / RAD,
       lon: lon + Math.atan2(ux * Math.sin(c), rho * Math.cos(o) * Math.cos(c) - uy * Math.sin(o) * Math.sin(c)) / RAD,
-      theta, z, place,
+      z,
     };
+  }
+
+  /* ---------- un pays : on le touche, la carte s'en approche et la liste ne garde que ses événements ---------- */
+  // frontières d'aujourd'hui ; noms français pris sur la carte, complétés ici
+  const NOMS = { Somalia: 'Somalie', Sudan: 'Soudan', Israel: 'Israël', Indonesia: 'Indonésie', Netherlands: 'Pays-Bas', 'New Zealand': 'Nouvelle-Zélande', 'Equatorial Guinea': 'Guinée équatoriale', 'Western Sahara': 'Sahara occidental', 'French Guiana': 'Guyane', Guadeloupe: 'Guadeloupe', Martinique: 'Martinique', Trinidad: 'Trinité-et-Tobago', 'Antigua and Barbuda': 'Antigua-et-Barbuda', 'Saint Vincent and the Grenadines': 'Saint-Vincent-et-les-Grenadines' };
+  let carte = null, proprietaire = null;
+  const chargerPays = () => Promise.all([RELIEF.load(), RELIEF.front(2010), RELIEF.front(1960)]).then(([geo, front, avant]) => {
+    if (!geo || !front) return (carte = null);
+    // la Suisse manque dans les frontières récentes : on la reprend de celles de 1960
+    const manque = (avant || []).filter((f) => f.nom === 'Switzerland' && !front.some((q) => q.nom === f.nom));
+    return (carte = { geo, front: [...manque, ...front] });
+  });
+  function dedans(lat, lon, rings) {
+    let c = false;
+    for (const r of rings) {
+      if (lat < r.s || lat > r.n || lon > r.e) continue;
+      const p = r.p;
+      for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) {
+        if ((p[i + 1] > lat) !== (p[j + 1] > lat) && lon < (p[j] - p[i]) * (lat - p[i + 1]) / (p[j + 1] - p[i + 1]) + p[i]) c = !c;
+      }
+    }
+    return c;
+  }
+  // à quel pays appartient chaque événement (un port ou une côte juste hors du trait : le pays le plus proche)
+  function proprietaires() {
+    return proprietaire || (proprietaire = D.events.map((e) => {
+      const [la, lo] = e.p, ici = carte.front.find((f) => dedans(la, lo, f.l));
+      if (ici) return ici.nom;
+      let nom = '', d = 0.8 * 0.8;
+      const k = Math.cos(la * RAD);
+      for (const f of carte.front) for (const r of f.l) {
+        if (la < r.s - 1 || la > r.n + 1 || lo < r.w - 1 || lo > r.e + 1) continue;
+        for (let i = 0; i < r.p.length; i += 2) { const dx = (r.p[i] - lo) * k, dy = r.p[i + 1] - la, v = dx * dx + dy * dy; if (v < d) { d = v; nom = f.nom; } }
+      }
+      return nom;
+    }));
+  }
+  const aire = (r) => { let a = 0; const p = r.p; for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) a += p[j] * p[i + 1] - p[i] * p[j + 1]; return Math.abs(a) * Math.cos(((r.s + r.n) / 2) * RAD); };
+  // le point de la Terre sous la souris (rien dans le ciel)
+  function sous(cx, cy) {
+    const box = stage.getBoundingClientRect(), g = geom(), r = g.base * view.z, x = (cx - box.left - g.cx) / r, y = (g.cy - (cy - box.top)) / r;
+    if (Math.hypot(x, y) > 0.995) return null;
+    const z = Math.sqrt(1 - x * x - y * y), so = Math.sin(view.lat * RAD), co = Math.cos(view.lat * RAD);
+    return [Math.asin(clamp(z * so + y * co, -1, 1)) / RAD, ((view.lon + Math.atan2(x, z * co - y * so) / RAD + 540) % 360) - 180];
+  }
+  function toucherPays(cx, cy) {
+    const p = sous(cx, cy); if (!p) return;
+    chargerPays().then(() => {
+      if (!carte || tab !== 'chrono' || C.sel >= 0) return;
+      const f = carte.front.find((q) => dedans(p[0], p[1], q.l)); if (!f) return;
+      const grand = f.l.reduce((a, b) => (aire(b) > aire(a) ? b : a)), touche = f.l.find((r) => dedans(p[0], p[1], [r]));
+      const ring = touche && aire(touche) > aire(grand) * 0.1 ? touche : grand;
+      const label = carte.geo.pays.filter(([, a, b]) => dedans(a, b, f.l)).sort((a, b) => a[3] - b[3])[0];
+      const ids = new Set(proprietaires().flatMap((n, i) => (n === f.nom ? [i] : [])));
+      C.pays = { nom: NOMS[f.nom] || (label ? label[0] : f.nom), rings: f.l, ring, ids };
+      stopPlay(); C.hover = -1; if (folded) fold(false);
+      filterList(); listBox.scrollTop = 0; montrerPays(); allerPays();
+    });
+  }
+  function montrerPays() {
+    const box = $('.gpays'), p = C.pays;
+    box.hidden = !p; $('.gintro').hidden = !!p || !INTRO[tab];
+    if (!p) return;
+    const n = C.list.length;
+    box.innerHTML = `<h2>${esc(p.nom)}</h2><p>${n ? `${n} événement${n > 1 ? 's' : ''} ici, sur les frontières d'aujourd'hui.` : 'Aucun événement placé ici avec ces filtres.'}</p><button type="button">Tous les pays</button>`;
+  }
+  // on s'approche en douceur, en gardant un peu des voisins autour
+  function allerPays() {
+    const r = C.pays.ring, pts = [];
+    for (let i = 0; i < r.p.length; i += 2) pts.push([r.p[i + 1], r.p[i]]);
+    const lat = (r.s + r.n) / 2, lon = (r.w + r.e) / 2, big = Math.max(...pts.map(([la, lo]) => angle({ lat, lon }, { lat: la, lon: lo })));
+    const f = big > 60 ? { lat, lon, z: 1.1 } : cadre(pts, lat, lon, 4, 0.3, false);
+    flyTo(f.lat, f.lon, f.z);
+    if (flight) flight.dur = Math.max(flight.dur, 1900);
+  }
+  function quitterPays() { C.pays = null; filterList(); montrerPays(); }
+  // le contour du pays choisi, en or
+  function contourPays(c, lat, lon) {
+    c.save(); c.lineJoin = 'round'; c.lineWidth = 2; c.strokeStyle = '#ffcf7d'; c.fillStyle = 'rgba(255,207,125,.1)';
+    for (const r of C.pays.rings) {
+      let pen = false, whole = true;
+      c.beginPath();
+      for (let i = 0; i < r.p.length; i += 2) {
+        const [x, y, z] = project(r.p[i + 1], r.p[i], lat, lon);
+        if (z <= 0) { pen = false; whole = false; continue; }
+        if (pen) c.lineTo(x, y); else { c.moveTo(x, y); pen = true; }
+      }
+      if (whole) { c.closePath(); c.fill(); }
+      c.stroke();
+    }
+    c.restore();
   }
   // en lien avec l'événement ouvert : les clés d'analyse et les autres événements qui comptent (globe-liens.txt)
   function liens(e) {
@@ -1141,6 +1239,7 @@
   }
   function drawChrono(c, now, lat, lon) {
     const sel = C.sel >= 0 ? D.events[C.sel] : null, taken = sel ? [] : [...named], ph = phone(), ep = sel ? null : epoque();
+    if (C.pays && !sel) contourPays(c, lat, lon);
     if (ep && view.z < 2.6) { // le nom des grandes puissances de l'époque
       c.save(); c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `700 ${ph ? 12 : 15}px "Stardos Stencil", Inter, sans-serif`;
       for (const [name, a, b] of ep.etiquettes) {
@@ -1176,7 +1275,7 @@
     // comme des points d'intérêt dans un jeu : les grands repères d'abord, jamais les uns sur les autres ;
     // les autres apparaissent en zoomant. Un événement ouvert laisse la place à ses seuls figurés.
     const near = local ? 46 : sel ? 32 : (view.z < 1.6 ? 58 : view.z < 3 ? 46 : view.z < 8 ? 34 : 22) - (ph ? 6 : 0);
-    const main = !sel && !ep && !C.chap && !C.q && !C.arrows && view.z < 1.6;
+    const main = !sel && !ep && !C.chap && !C.q && !C.arrows && !C.pays && view.z < 1.6;
     const cand = [];
     for (const i of sel ? [] : C.list) {   // un événement ouvert est seul sur la carte : ses liens sont à gauche
       if (i === focusI && D.events[i].n && 6371 / R < 0.1) continue; // de très près, ses repères suffisent
@@ -1201,7 +1300,7 @@
         c.beginPath(); c.moveTo(x - r * 0.45, y - r * 0.45); c.lineTo(x + r * 0.45, y + r * 0.45); c.moveTo(x + r * 0.45, y - r * 0.45); c.lineTo(x - r * 0.45, y + r * 0.45); c.stroke();
       } else { c.beginPath(); c.arc(x, y, ph ? 3 : RANK[i] > 1 ? 4.2 : 3, 0, 6.2832); c.fillStyle = '#ffd58a'; c.fill(); c.lineWidth = 1.2; c.strokeStyle = 'rgba(40,24,0,.85)'; c.stroke(); }
       // les noms apparaissent en zoomant (à une époque : ceux des combats tout de suite), là où il reste de la place
-      if (!sel && !local && (war ? !ph || view.z > 2 : view.z > 3) && labels < (ph ? 9 : ep ? 24 : 30)) {
+      if (!sel && !local && (war ? !ph || view.z > 2 : view.z > (C.pays ? 1.2 : 3)) && labels < (ph ? 9 : ep ? 24 : 30)) {
         const w = c.measureText(e.t).width;
         const tx = x + 9 + w > W - 6 ? x - 9 - w : x + 9;
         if (!taken.some((t) => Math.abs(t[1] - y) < 16 && tx < t[0] + t[2] && tx + w > t[0])) { label(c, taken, e.t, x, y); labels++; }
@@ -1256,6 +1355,7 @@
   chapSel.addEventListener('change', () => { C.chap = chapSel.value; stopPlay(); select(-1); filterList(); listBox.scrollTop = 0; });
   $('.gfonly').addEventListener('change', (e) => { C.arrows = e.target.checked; stopPlay(); filterList(); });
   $('.gq').addEventListener('input', (e) => { C.q = e.target.value.trim(); stopPlay(); filterList(); });
+  $('.gpays').addEventListener('click', (e) => { if (e.target.closest('button')) { select(-1); quitterPays(); flyTo(view.lat, view.lon, 1); } });
   listEl.addEventListener('click', (e) => {
     const ev = e.target.closest('[data-ev]'); if (ev) return select(+ev.dataset.ev);
     const b = e.target.closest('[data-open]'); if (b) open(+b.dataset.open);
@@ -1267,14 +1367,14 @@
   card.addEventListener('pointerleave', () => { if (tab === 'chrono' && C.hover >= 0) { C.hover = -1; kick(); } });
   card.addEventListener('click', (e) => {
     if (e.target.closest('.gback')) {
-      if (tab === 'chrono') { select(-1); flyTo(view.lat, view.lon, 1); } else toChrono();
+      if (tab === 'chrono') { select(-1); if (C.pays) allerPays(); else flyTo(view.lat, view.lon, 1); } else toChrono();
       return;
     }
     const st = e.target.closest('[data-step]'); if (st) { stopPlay(); step(+st.dataset.step); return; }
     const li = e.target.closest('[data-lien]');
     if (li) {   // un événement lié : on l'ouvre, en levant les filtres s'il n'est pas dans la liste
       const i = +li.dataset.lien; stopPlay(); C.hover = -1;
-      if (!C.list.includes(i)) { C.q = ''; C.chap = ''; C.era = ''; C.arrows = false; $('.gq').value = ''; $('.gchap').value = ''; $('.gfonly').checked = false; perBox.querySelectorAll('[data-era]').forEach((b) => b.setAttribute('aria-pressed', String(!b.dataset.era))); C.sel = -1; filterList(); }
+      if (!C.list.includes(i)) { C.q = ''; C.chap = ''; C.era = ''; C.arrows = false; C.pays = null; $('.gpays').hidden = true; $('.gq').value = ''; $('.gchap').value = ''; $('.gfonly').checked = false; perBox.querySelectorAll('[data-era]').forEach((b) => b.setAttribute('aria-pressed', String(!b.dataset.era))); C.sel = -1; filterList(); }
       select(i); return;
     }
     if (e.target.closest('[data-world]')) { const ev = D.events[C.sel]; const f = fit({ ...ev, z: '' }); flyTo(f.lat, f.lon, f.z); return; }
@@ -1320,6 +1420,7 @@
   RELIEF.load().then(() => kick());
   document.fonts?.ready.then(() => kick());
   layout(); build(which);
+  setTimeout(chargerPays, 2500); // les frontières prêtes avant le premier toucher
   if (at >= 0) open(at);
   addEventListener('load', () => layout());
 })();
