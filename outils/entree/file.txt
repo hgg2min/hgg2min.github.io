@@ -1,0 +1,11 @@
+# plan largeur hauteur première dernière dossier
+S 1920 1200 0 27 /tmp/rendu/film/S
+A 1920 1200 0 51 /tmp/rendu/film/A
+B 1920 1200 0 69 /tmp/rendu/film/B
+C 1920 1200 0 107 /tmp/rendu/film/C
+D 1920 1200 0 206 /tmp/rendu/film/D
+S 640 1386 0 27 /tmp/rendu/film_t/S
+A 640 1386 0 51 /tmp/rendu/film_t/A
+B 640 1386 0 69 /tmp/rendu/film_t/B
+C 640 1386 0 107 /tmp/rendu/film_t/C
+D 640 1386 0 206 /tmp/rendu/film_t/D

@@ -425,14 +425,19 @@ Sur téléphone, l'accueil est le même que sur ordinateur, en une ou deux colon
 - L'ancienne adresse `apercu.html` renvoie à l'accueil.
 
 ## Écran d'entrée
-À la première visite (une fois par session) : un site de lancement au crépuscule et un **gros buzzer LANCER** (clic, doigt, Espace ou Entrée).
+À la première visite (une fois par session) : un **gros bouton rouge « LANCER »** en 3D, posé sur son pupitre devant la fusée dans son silo. Il s'enfonce vraiment sous le clic ou sous le doigt (Espace ou Entrée marchent aussi), puis le **film du lancement** part (15 secondes) :
 
-1. Les **gyrophares** s'allument, les deux battants du **silo** se soulèvent et coulissent.
-2. Mise à feu, fumée, la **fusée** sort du sol et la caméra la suit jusque dans les nuages.
-3. On traverse les nuages et l'accueil apparaît.
+1. Les projecteurs s'éteignent, l'alarme orange se met à tourner.
+2. Dehors, à l'aube : un **gyrophare** en gros plan, la vapeur sort, les portes du **silo** se soulèvent.
+3. Vue depuis le fond du puits : les portes s'ouvrent au-dessus de la fusée.
+4. **Décollage** filmé au ras du sol ; la fumée avale la caméra.
+5. **Caméra accrochée à la fusée**, tournée vers le sol (la vraie côte de Cap Canaveral, vue par satellite).
+6. La fusée **largue la caméra**, qui bascule, la regarde partir, puis découvre **HGG** en lettres de verre géantes, posées dans les nuages.
+7. Fondu vers l'accueil.
 
-Environ 10 secondes ; **un clic pendant le vol passe directement à l'accueil**. Si l'ordinateur demande moins d'animations, ou ne sait pas dessiner en 3D, le bouton ouvre le site tout de suite.
-Technique : scène dessinée en direct dans `outils/assets/entree.js` avec la bibliothèque three.js (`outils/assets/vendor/`, licence MIT), chargée seulement pour l'entrée et disponible hors ligne.
+Un clic (ou Échap) pendant le film passe directement à l'accueil. Si le film n'est pas encore arrivé (connexion lente), la lumière d'un gyrophare balaie le pupitre en attendant ; au bout de 10 secondes, on entre sans lui. Avec le réglage « réduire les animations » de l'appareil ou en mode « économie de données », le bouton mène tout de suite à l'accueil.
+
+Technique : rien n'est dessiné en direct, donc pas de ralentissement. Les images et les films sont calculés à l'avance et rangés dans `outils/assets/entree/` : une version pour ordinateur (`ordinateur-…`) et une pour téléphone tenu droit (`telephone-…`), avec chacune le fond (`silo`), le pupitre détouré (`pupitre`), les 11 positions du bouton (`bouton`) et le `film`. La page les assemble avec `outils/assets/entree.js`. Le film n'est pas compris dans le téléchargement « hors ligne » du site : chaque appareil garde le sien la première fois qu'il le lit (sans lui, le bouton mène directement à l'accueil). Pour refaire le film ou changer un plan : `outils/entree/LISEZMOI.md`.
 
 ## Placer : frise et carte
 Page **Placer** (dans Outils de révision), séries de 10 notées sur 20, filtrables par chapitre :

@@ -89,111 +89,65 @@ body .hero>.wrap,body main.wrap,body footer.wrap{max-width:min(1880px,100%);padd
 .cal .bar{height:7px;border-radius:4px;background:var(--empty);margin-top:12px;overflow:hidden}
 .cal .bar i{display:block;height:100%;background:linear-gradient(90deg,#1E7A4C,#6BBF8E)}
 
-/* écran d'entrée : un gros bouton, le silo, la fusée */
-#splash{position:fixed;inset:0;z-index:30000;overflow:hidden;background:linear-gradient(180deg,#070d22 0%,#1b2a52 48%,#8a4a36 68%,#14100f 100%);color:#fff;user-select:none;-webkit-user-select:none}
+/* écran d'entrée : le bouton rouge devant la fusée, puis le film du lancement (outils/assets/entree.js) */
+#splash{--r:1.6;--l:max(101vw,101vh * var(--r));--h:calc(var(--l) / var(--r));position:fixed;inset:0;z-index:30000;overflow:hidden;background:#0a0908;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#splash[data-format=telephone]{--r:.46209}
+@supports (height:100dvh){#splash{--l:max(101vw,101dvh * var(--r))}}
 #splash[hidden]{display:none}
-#sp-c{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .8s}
-#sp-c.pret{opacity:1}
-#splash::before{content:"";position:absolute;left:0;right:0;top:0;height:34%;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(7,13,34,.7),transparent);transition:opacity .8s}
-#splash.parti::before{opacity:0}
-.sp-title{z-index:2;position:absolute;left:0;right:0;top:max(26px,env(safe-area-inset-top,0px),5vh);margin:0;text-align:center;pointer-events:none;
-  font:700 clamp(40px,5.4vw,78px)/1 "Source Serif 4",Georgia,serif;letter-spacing:-.03em;text-shadow:0 2px 30px rgba(0,0,0,.55);transition:opacity .6s,transform .9s cubic-bezier(.2,.8,.2,1)}
-.sp-title span{display:block;margin-top:8px;font-size:.3em;font-weight:600;letter-spacing:.34em;text-transform:uppercase;opacity:.78}
-#splash.parti .sp-title{opacity:0;transform:translateY(-30px)}
-.sp-buzzer{--t:clamp(150px,17vw,212px);z-index:2;position:absolute;left:50%;bottom:max(24px,env(safe-area-inset-bottom,0px),5vh);width:var(--t);height:var(--t);margin-left:calc(var(--t) / -2);padding:0;border:0;border-radius:50%;cursor:pointer;
-  background:repeating-conic-gradient(#e3ab12 0 15deg,#15140f 15deg 30deg);box-shadow:0 26px 50px rgba(0,0,0,.6),0 0 0 6px #23252a,0 0 0 8px #55585f;
-  transition:transform .8s cubic-bezier(.5,0,.8,.4) .35s,opacity .4s .7s;outline-offset:14px}
-.sp-buzzer i{position:absolute;border-radius:50%}
-.sp-buzzer .bague{inset:11%;background:conic-gradient(from 20deg,#f4f5f7,#6b6f77,#d9dce1,#474a51,#eef0f3,#7b7f87,#f4f5f7);box-shadow:inset 0 0 0 3px rgba(0,0,0,.35),0 4px 10px rgba(0,0,0,.55)}
-.sp-buzzer .dome{inset:20%;display:grid;place-items:center;font:700 calc(var(--t) * .1)/1 "Stardos Stencil",Inter,sans-serif;letter-spacing:.14em;text-indent:.14em;font-style:normal;color:#fff;
-  text-shadow:0 -1px 1px rgba(60,0,0,.7);background:radial-gradient(circle at 36% 26%,#ffb0a6 0%,#ff4433 16%,#d3150c 46%,#8a0703 82%,#5c0301 100%);
-  box-shadow:0 calc(var(--t) * .06) 0 #4a0402,0 calc(var(--t) * .08) 14px rgba(0,0,0,.55),inset 0 -8px 18px rgba(0,0,0,.35);transform:translateY(calc(var(--t) * -.045));transition:transform .09s,box-shadow .09s,filter .2s}
-.sp-buzzer::after{content:"";position:absolute;inset:-10%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,60,40,.45),transparent 68%);animation:sp-appel 1.8s ease-in-out infinite}
-@keyframes sp-appel{0%,100%{opacity:.15;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
-.sp-buzzer:hover .dome{filter:brightness(1.12)}
-.sp-buzzer:active .dome,.sp-buzzer.enfonce .dome{transform:translateY(calc(var(--t) * .005));box-shadow:0 calc(var(--t) * .012) 0 #4a0402,0 2px 6px rgba(0,0,0,.5),inset 0 -6px 14px rgba(0,0,0,.4),0 0 40px #ff3b22}
-#splash.parti .sp-buzzer{transform:translateY(160%);opacity:0;pointer-events:none}
-#splash.parti .sp-buzzer::after{display:none}
-.sp-voile{z-index:3;position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(180deg,#4f8fdc 0%,#8fbdef 50%,#e8f2fd 100%)}
-#splash.parti{cursor:pointer}
-@media (prefers-reduced-motion:reduce){.sp-buzzer::after{animation:none}}
+.sp-cadre{position:absolute;left:calc((100% - var(--l)) / 2);top:calc((100% - var(--h)) * .72);width:var(--l);height:var(--h);transform-origin:50% 45%}
+.sp-cadre img,.sp-cadre canvas,.sp-cadre video{position:absolute;display:block;pointer-events:none;-webkit-user-drag:none}
+.sp-scene{position:absolute;inset:0;opacity:0;transition:opacity .7s}
+#splash.pret .sp-scene{opacity:1}
+#sp-fond{left:-1%;top:-1%;width:102%;height:102%;will-change:transform}
+.sp-pupitre{position:absolute;inset:0;will-change:transform}
+#sp-image{left:0;bottom:0;width:100%;height:auto}
+#sp-poses{left:38.281%;top:60.625%;width:23.398%;height:31.312%}
+#splash[data-format=telephone] #sp-poses{left:18.547%;top:58.215%;width:62.821%;height:24.21%}
+.sp-buzzer{position:absolute;left:40.6%;top:62%;width:18.8%;height:21.5%;margin:0;padding:0;border:0;border-radius:50%;background:none;color:transparent;font-size:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;outline-offset:6px}
+#splash[data-format=telephone] .sp-buzzer{left:24.8%;top:59.2%;width:50.4%;height:16.8%}
+.sp-buzzer:focus:not(:focus-visible),.sp-buzzer.discret{outline:0}
+#splash.appuye .sp-buzzer{pointer-events:none;outline:0}
+/* le film se fait attendre : la lumière d'un gyrophare balaie le pupitre */
+.sp-scene::after{content:"";position:absolute;inset:0;opacity:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(60% 70% at 88% 30%,rgba(255,138,30,.55),rgba(255,110,10,.18) 45%,transparent 75%)}
+#splash.attend .sp-scene::after{animation:sp-alarme 1.1s linear infinite}
+@keyframes sp-alarme{0%,55%,100%{opacity:0}22%{opacity:1}}
+#splash.nu .sp-scene{opacity:1}
+#splash.nu .sp-buzzer{background:radial-gradient(circle at 40% 30%,#ff4433,#a80d06);font:700 20px/1 Inter,sans-serif;color:#fff}
+#sp-film{inset:0;width:100%;height:100%;opacity:0;transition:opacity .08s linear}
+#splash.film #sp-film{opacity:1}
+#splash.film{cursor:pointer}
+body.sp-arrive .hero .wrap.haut>*{animation:sp-monte 1s cubic-bezier(.2,.7,.2,1) backwards}
+body.sp-arrive .hero .wrap.haut>*:nth-child(2){animation-delay:.08s}
+body.sp-arrive .hero .wrap.haut>*:nth-child(n+3){animation-delay:.16s}
+@keyframes sp-monte{from{opacity:0;transform:translateY(28px)}}
+@media (prefers-reduced-motion:reduce){body.sp-arrive .hero .wrap.haut>*{animation:none}.sp-scene{transition:none}.sp-scene::after{display:none}}
 </style>
 <style>
 {{PARCOURS_CSS}}</style>
 </head>
 <body class="ciel">
 <div id="splash" hidden role="dialog" aria-label="Entrée du site">
-  <canvas id="sp-c" aria-hidden="true"></canvas>
-  <h1 class="sp-title">L'HGG <span>en un peu plus de 2 min</span></h1>
-  <button type="button" class="sp-buzzer" id="sp-buzzer" aria-label="Lancer la fusée et entrer sur le site"><i class="bague"></i><i class="dome">LANCER</i></button>
-  <div class="sp-voile" id="sp-voile"></div>
+  <div class="sp-cadre" id="sp-cadre">
+    <div class="sp-scene">
+      <img id="sp-fond" alt="" draggable="false">
+      <div class="sp-pupitre" id="sp-pupitre">
+        <img id="sp-image" alt="" draggable="false">
+        <canvas id="sp-poses" aria-hidden="true"></canvas>
+        <button type="button" class="sp-buzzer" id="sp-buzzer" aria-label="Lancer la fusée et entrer sur le site">LANCER</button>
+      </div>
+    </div>
+    <video id="sp-film" muted playsinline disablepictureinpicture preload="auto" tabindex="-1" aria-hidden="true"></video>
+  </div>
 </div>
 <script>
+// montré tout de suite, avant même le reste de la page, une seule fois par session
 {
-  const sp = document.getElementById('splash');
-  let seen = false;
-  try { seen = sessionStorage.getItem('hgg-in') === '1'; } catch (e) {}
-  if (!seen) {
-    sp.hidden = false;
-    document.documentElement.style.overflow = 'hidden';
-    const toile = document.getElementById('sp-c'), buzzer = document.getElementById('sp-buzzer'), voile = document.getElementById('sp-voile');
-    const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let silo = null, depart = 0, appui = false, fini = false, boucle = 0;
-    const debut = performance.now();
-    // la scène en volume n'est chargée que pour l'entrée
-    const charger = (src) => new Promise((ok, non) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = non; document.head.appendChild(s); });
-    const prete = charger('assets/vendor/three.min.js').then(() => charger('assets/entree.js')).then(() => {
-      if (fini) return;
-      silo = window.HGG_SILO(toile);
-      if (!silo) return;
-      window.HGG_SILO_SCENE = silo;
-      toile.classList.add('pret');
-      if (!window.HGG_SILO_FIGE) boucle = requestAnimationFrame(tourne);
-    }).catch(() => {});
-    function tourne(now) {
-      if (fini) return;
-      const t = depart ? Math.max(0, (now - depart) / 1000) : -1 - (now - debut) / 1000;
-      silo.image(t);
-      voile.style.opacity = t > 0 ? silo.voile(t) : 0;
-      if (t >= silo.DUREE) return arriver();
-      boucle = requestAnimationFrame(tourne);
-    }
-    function arriver() {
-      if (fini) return;
-      fini = true;
-      cancelAnimationFrame(boucle);
-      voile.style.transition = 'opacity .25s';
-      voile.style.opacity = 1;
-      const ferme = () => { sp.hidden = true; document.documentElement.style.overflow = ''; if (silo) silo.fin(); };
-      // on traverse les nuages, et l'accueil apparaît
-      setTimeout(() => (window.HGG_ARRIVEE ? window.HGG_ARRIVEE(ferme) : ferme()), calme ? 0 : 250);
-    }
-    function lancer() {
-      if (appui) return;
-      appui = true;
-      buzzer.classList.add('enfonce');
-      try { sessionStorage.setItem('hgg-in', '1'); } catch (e) {}
-      if (calme) return arriver();
-      // si la scène n'est pas encore arrivée, on l'attend un instant ; sinon on entre directement
-      Promise.race([prete, new Promise((ok) => setTimeout(ok, 3000))]).then(() => {
-        if (!silo) return arriver();
-        sp.classList.add('parti');
-        depart = performance.now();
-      });
-    }
-    buzzer.addEventListener('click', (e) => { e.stopPropagation(); lancer(); });
-    // un clic pendant le vol passe directement à l'accueil
-    sp.addEventListener('click', () => { if (depart && performance.now() - depart > 900) arriver(); });
-    addEventListener('keydown', (e) => {
-      if (sp.hidden || (e.key !== ' ' && e.key !== 'Enter')) return;
-      e.preventDefault();
-      if (depart && performance.now() - depart > 900) arriver(); else lancer();
-    });
-    addEventListener('resize', () => { if (silo && !fini) silo.taille(); });
-    buzzer.focus({ preventScroll: true });
-  }
+  let vu = false;
+  try { vu = sessionStorage.getItem('hgg-in') === '1'; } catch (e) {}
+  if (!vu) { document.getElementById('splash').hidden = false; document.documentElement.style.overflow = 'hidden'; }
 }
 </script>
+<script src="assets/entree.js"></script>
 
 <!-- pas de barre en haut sur cet accueil : trois points discrets ouvrent le menu du côté (la barre reste là, cachée, pour le menu) -->
 <button type="button" class="points" id="points" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
@@ -449,7 +403,7 @@ body .hero>.wrap,body main.wrap,body footer.wrap{max-width:min(1880px,100%);padd
 </script>
 
 <footer class="wrap">
-  <img src="assets/logo.svg" alt="" width="22" height="22" style="vertical-align:-6px;border-radius:6px;margin-right:6px;filter:grayscale(1) brightness(1.2)">Site conçu par <b>Matéo</b> · <a href="lexique.html">Encyclopédie</a> · <details class="credits"><summary>Crédits photos</summary><p>Photos recadrées en noir et blanc. {{CREDITS}}. Globes : relief SRTM, GMTED2010 et ETOPO1 (tuiles AWS Open Data), pays Natural Earth.</p></details>
+  <img src="assets/logo.svg" alt="" width="22" height="22" style="vertical-align:-6px;border-radius:6px;margin-right:6px;filter:grayscale(1) brightness(1.2)">Site conçu par <b>Matéo</b> · <a href="lexique.html">Encyclopédie</a> · <details class="credits"><summary>Crédits photos</summary><p>Photos recadrées en noir et blanc. {{CREDITS}}. Film d'entrée : images de synthèse ; côte de Cap Canaveral : contient des données Copernicus Sentinel modifiées (2024). Globes : relief SRTM, GMTED2010 et ETOPO1 (tuiles AWS Open Data), pays Natural Earth.</p></details>
 </footer>
 <script>
 {

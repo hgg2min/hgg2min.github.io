@@ -192,9 +192,10 @@ fs.copyFileSync(path.join(ASSETS, 'site.css'), path.join(OUT, 'assets', 'site.cs
 for (const n of ['icone-192.png', 'icone-512.png', 'icone-180.png', 'icone-32.png', 'icone-64.png', 'icone.svg', 'logo.svg', 'logo-inverse.svg', 'logo-cercle.svg']) fs.copyFileSync(path.join(ASSETS, n), path.join(OUT, 'assets', n));
 
 for (const n of fs.readdirSync(path.join(ASSETS, 'parcours'))) fs.copyFileSync(path.join(ASSETS, 'parcours', n), path.join(OUT, 'assets', 'parcours', n));
-// l'entrée en volume : la scène et la bibliothèque 3D (three.js, licence MIT)
-fs.mkdirSync(path.join(OUT, 'assets', 'vendor'), { recursive: true });
-for (const n of ['entree.js', 'vendor/three.min.js', 'vendor/LICENCE-three.txt']) fs.copyFileSync(path.join(ASSETS, n), path.join(OUT, 'assets', n));
+// l'écran d'entrée : images, positions du bouton et films calculés à l'avance (outils/entree/)
+fs.mkdirSync(path.join(OUT, 'assets', 'entree'), { recursive: true });
+fs.copyFileSync(path.join(ASSETS, 'entree.js'), path.join(OUT, 'assets', 'entree.js'));
+for (const n of fs.readdirSync(path.join(ASSETS, 'entree'))) fs.copyFileSync(path.join(ASSETS, 'entree', n), path.join(OUT, 'assets', 'entree', n));
 
 const site = programme.site;
 // Numéro de version de la feuille de style : force les navigateurs à recharger la nouvelle version
@@ -1240,8 +1241,9 @@ fs.writeFileSync(path.join(OUT, 'manifest.webmanifest'), JSON.stringify({
 }, null, 2));
 {
   // tous les fichiers du site, chacun avec l'empreinte de son contenu (le service worker ne retélécharge que ceux qui changent)
+  // sauf les films de l'entrée : chaque appareil ne garde que le sien, la première fois qu'il le lit
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
-  const files = walk(OUT).map((f) => path.relative(OUT, f).split(path.sep).join('/')).filter((f) => f !== 'sw.js' && !f.startsWith('.')).sort()
+  const files = walk(OUT).map((f) => path.relative(OUT, f).split(path.sep).join('/')).filter((f) => f !== 'sw.js' && !f.startsWith('.') && !/^assets\/entree\/.*\.mp4$/.test(f)).sort()
     .map((f) => {
       let b = fs.readFileSync(path.join(OUT, f));
       // un PDF porte sa date de fabrication : on l'ignore, sinon il serait retéléchargé à chaque publication
