@@ -8,7 +8,11 @@ const V = '__V__';
 const FILES = __FILES__;
 const FONT_CSS = __FONTS__;
 const EXT = __EXT__;   // bibliothèques chargées depuis un autre site (connexion), gardées pour le hors ligne
-const CACHE = 'hgg-files', XC = 'hgg-ext', HASHES = '/__hgg-hashes';
+const CACHE = 'hgg-files', XC = 'hgg-ext', TC = 'hgg-tuiles', HASHES = '/__hgg-hashes';
+// tuiles de relief du globe : gardées une fois vues (les 900 dernières), pour les revoir sans connexion
+const TUILE_RE = /^https:\/\/s3\.amazonaws\.com\/elevation-tiles-prod\/terrarium\//;
+let puts = 0;
+async function trimTiles(c) { const ks = await c.keys(); for (const k of ks.slice(0, Math.max(0, ks.length - 900))) await c.delete(k); }
 const abs = (u) => new URL(u, self.registration.scope).href;
 // les pages sont rangées sans « ?… » ni « #… »
 const key = (u) => { const x = new URL(u); return /\.html$|\/$/.test(x.pathname) ? x.origin + x.pathname : x.href; };
@@ -72,7 +76,7 @@ async function doFill(onlyCore) {
 self.addEventListener('install', (e) => { e.waitUntil(fillCache(true).catch(() => {}).then(() => self.skipWaiting())); });
 // activation immédiate (aucune attente pour les pages) ; la suite du téléchargement est demandée par la page
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('hgg-') && ![CACHE, XC, 'hgg-meta'].includes(k)).map((k) => caches.delete(k))))
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('hgg-') && ![CACHE, XC, TC, 'hgg-meta'].includes(k)).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 self.addEventListener('message', (e) => {
@@ -87,6 +91,13 @@ self.addEventListener('fetch', (e) => {
   const u = new URL(r.url);
   const same = u.origin === location.origin;
   if (!same) {
+    if (TUILE_RE.test(r.url)) {
+      e.respondWith(caches.open(TC).then((c) => c.match(r).then((m) => m || fetch(r).then((res) => {
+        if (res.ok) { c.put(r, res.clone()); if (++puts % 60 === 0) trimTiles(c); }
+        return res;
+      }))));
+      return;
+    }
     if (!EXT_RE.test(r.url)) return;   // Firebase, Wikipédia, Google… : réseau seulement
     e.respondWith(caches.open(XC).then((x) => x.match(r).then((m) => {
       const net = fetch(r).then((res) => { if (res.ok || res.type === 'opaque') x.put(r, res.clone()); return res; });

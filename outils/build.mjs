@@ -590,6 +590,16 @@ for (const n of fs.readdirSync(path.join(ASSETS, 'drapeaux'))) fs.copyFileSync(p
   for (const b of G.batailles) b.fiche = renvoi(b.fiche) || [b.titre, 'lexique.html'];
   delete G._aide;
   G.zooms = JSON.parse(fs.readFileSync(path.join(ROOT, 'globe-zooms.json'), 'utf8'));
+  // les fleuves qui peuvent être mis en avant (cartes de bataille et d'événement) et les frontières de chaque époque
+  const carte = path.join(ROOT, 'outils', 'carte');
+  const CLES = JSON.parse(fs.readFileSync(path.join(carte, 'globe-detail.json'), 'utf8')).cles;
+  for (const b of G.batailles) for (const [k] of b.fleuves || []) if (!CLES[k]) console.warn(`⚠ globe.json : fleuve inconnu « ${k} » (${b.id})`);
+  G.epoques = JSON.parse(fs.readFileSync(path.join(ROOT, 'globe-epoques.json'), 'utf8')).epoques;
+  for (const ep of G.epoques) {
+    const noms = new Set(JSON.parse(fs.readFileSync(path.join(carte, `globe-front-${ep.fond}.json`), 'utf8')).map(([n]) => n));
+    const absents = ep.camps.flatMap((c) => c.pays.filter((n) => !noms.has(n)));
+    if (absents.length) console.warn(`⚠ globe-epoques.json (${ep.id}) : pays absents de la carte ${ep.fond} : ${absents.join(', ')}`);
+  }
   // les événements de la chronologie : une ligne par événement dans globe-evenements.txt
   G.events = [];
   for (const [n, line] of fs.readFileSync(path.join(ROOT, 'globe-evenements.txt'), 'utf8').split('\n').entries()) {
@@ -612,6 +622,8 @@ for (const n of fs.readdirSync(path.join(ASSETS, 'drapeaux'))) fs.copyFileSync(p
         if (!'rbo'.includes(type) || points.length < 2 || points.some((p) => p.length !== 2 || !p.every(Number.isFinite))) faute(`flèche mal formée « ${texte} »`);
         return [texte, date, type, points];
       });
+      else if (q[0] === '>') { e.fin = +q.slice(1); if (!(e.fin >= e.y)) faute(`année de fin fausse « ${q} »`); }
+      else if (q[0] === '&') e.k = q.slice(1).split(',').map((v) => { const [k, note] = v.split(':'); if (!CLES[k]) faute(`fleuve inconnu « ${k} »`); return note ? [k, note] : [k]; });
       else if (q[0] === '=') e.n = q.slice(1).split(';').map((v) => { const [nom, a, b] = v.split(','); if (!Number.isFinite(+a) || !Number.isFinite(+b)) faute(`lieu mal formé « ${v} »`); return [nom, +a, +b]; });
       else faute(`champ non compris « ${q} »`);
     }
@@ -629,9 +641,9 @@ for (const n of fs.readdirSync(path.join(ASSETS, 'drapeaux'))) fs.copyFileSync(p
   }
   fs.copyFileSync(path.join(ASSETS, 'globe', 'terre.jpg'), path.join(OUT, 'assets', 'terre.jpg'));
   for (const f of fs.readdirSync(path.join(ASSETS, 'globe'))) if (f.endsWith('.png')) fs.copyFileSync(path.join(ASSETS, 'globe', f), path.join(OUT, 'assets', f));
-  fs.copyFileSync(path.join(ROOT, 'outils', 'carte', 'globe-traits.json'), path.join(OUT, 'globe-traits.json'));
-  fs.copyFileSync(path.join(ROOT, 'outils', 'carte', 'batailles-fond.json'), path.join(OUT, 'batailles.json'));
-  fs.writeFileSync(path.join(OUT, 'globe.html'), tpl('globe.html', { TITRE: esc(site.titre), DATA: JSON.stringify(G).replace(/</g, '\\u003c'), SCRIPT: asset('globe/globe.js') }));
+  // la géographie détaillée et les frontières, chargées par la page quand on en a besoin
+  for (const f of fs.readdirSync(carte)) if (/^globe-(detail|front-\d+)\.json$/.test(f)) fs.copyFileSync(path.join(carte, f), path.join(OUT, f));
+  fs.writeFileSync(path.join(OUT, 'globe.html'), tpl('globe.html', { TITRE: esc(site.titre), DATA: JSON.stringify(G).replace(/</g, '\\u003c'), SCRIPT: asset('globe/relief.js') + asset('globe/globe.js') }));
 }
 
 // Outils de révision : page de choix

@@ -1,7 +1,8 @@
 // Page « Globe » : une Terre qui tourne vers chaque grand axe d'échange ou chaque bataille au fil du défilement.
-// Aucune bibliothèque : la sphère est dessinée par un petit programme WebGL, les routes par un canvas posé dessus,
-// les batailles directement sur la sphère : la zone devient un aplat (fonds Natural Earth ou relief en couleurs unies),
-// les flèches et les noms sont tracés par-dessus. On peut tourner et zoomer librement. Données : globe.json.
+// Aucune bibliothèque : la sphère est dessinée par un petit programme WebGL, les routes par un canvas posé dessus.
+// Quand on zoome, relief.js repeint la zone visible (relief, côtes, fleuves, frontières de l'époque choisie) et la
+// plaque sur la sphère ; les batailles et les événements ont leur carte, avec les seuls fleuves qui ont compté.
+// Données : globe.json, globe-epoques.json, globe-evenements.txt, globe-zooms.json.
 (() => {
   const D = JSON.parse(document.getElementById('gdata').textContent);
   const $ = (s, el = document) => el.querySelector(s);
@@ -24,7 +25,7 @@
     gl.attachShader(prog, sh(gl.VERTEX_SHADER, 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }'));
     gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, `
       precision highp float;
-      uniform sampler2D tex; uniform sampler2D fig; uniform vec4 box; uniform float figA; uniform vec2 c; uniform float r; uniform float lat0; uniform float lon0; uniform float dim;
+      uniform sampler2D tex; uniform sampler2D fig; uniform vec4 box; uniform float figA; uniform sampler2D det; uniform vec4 dbox; uniform float detA; uniform sampler2D era; uniform float eraA; uniform vec2 c; uniform float r; uniform float lat0; uniform float lon0; uniform float dim;
       const float PI = 3.14159265358979;
       void main(){
         vec2 p = (gl_FragCoord.xy - c) / r; float d = length(p);
@@ -35,11 +36,20 @@
           vec2 q = d > 1.0 ? p / d : p; float z = sqrt(max(0.0, 1.0 - dot(q, q)));
           float lat = asin(clamp(z * sin(lat0) + q.y * cos(lat0), -1.0, 1.0));
           float lon = lon0 + atan(q.x, z * cos(lat0) - q.y * sin(lat0));
-          vec3 t = texture2D(tex, vec2(fract(lon / (2.0 * PI) + 0.5), 0.5 - lat / PI)).rgb;
+          vec2 eq = vec2(fract(lon / (2.0 * PI) + 0.5), 0.5 - lat / PI);
+          vec3 t = texture2D(tex, eq).rgb;
           float light = 0.62 + 0.55 * max(dot(vec3(q, z), normalize(vec3(-0.45, 0.5, 0.75))), 0.0);
-          t = t * light + vec3(0.22, 0.45, 0.95) * pow(1.0 - z, 2.6) * 0.75;
+          if (eraA > 0.0) t = mix(t, texture2D(era, eq).rgb, eraA);
+          t = t * mix(light, 0.82 + 0.25 * light, eraA) + vec3(0.22, 0.45, 0.95) * pow(1.0 - z, 2.6) * 0.75;
+          if (detA > 0.0) { // la zone repeinte en détail
+            vec2 dv = vec2(mod(lon - dbox.x, 2.0 * PI) / (dbox.z - dbox.x), (dbox.w - lat) / (dbox.w - dbox.y));
+            if (dv.x > 0.0 && dv.x < 1.0 && dv.y > 0.0 && dv.y < 1.0) {
+              float soft = smoothstep(0.0, 0.03, min(min(dv.x, 1.0 - dv.x), min(dv.y, 1.0 - dv.y)));
+              t = mix(t, texture2D(det, dv).rgb, detA * soft);
+            }
+          }
           if (figA > 0.0) {
-            vec2 uv = vec2((mod(lon - box.x + PI, 2.0 * PI) - PI) / (box.z - box.x), (box.w - lat) / (box.w - box.y));
+            vec2 uv = vec2(mod(lon - box.x, 2.0 * PI) / (box.z - box.x), (box.w - lat) / (box.w - box.y));
             float grey = dot(t, vec3(0.3, 0.55, 0.15));
             t = mix(t, vec3(grey) * 0.34, figA * 0.85); // autour de la zone : la Terre s'éteint
             if (uv.x > 0.0 && uv.x < 1.0 && uv.y > 0.0 && uv.y < 1.0) {
@@ -56,8 +66,8 @@
     const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const a = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    U = Object.fromEntries(['c', 'r', 'lat0', 'lon0', 'dim', 'tex', 'fig', 'box', 'figA'].map((n) => [n, gl.getUniformLocation(prog, n)]));
-    gl.uniform1i(U.tex, 0); gl.uniform1i(U.fig, 1);
+    U = Object.fromEntries(['c', 'r', 'lat0', 'lon0', 'dim', 'tex', 'fig', 'box', 'figA', 'det', 'dbox', 'detA', 'era', 'eraA'].map((n) => [n, gl.getUniformLocation(prog, n)]));
+    gl.uniform1i(U.tex, 0); gl.uniform1i(U.fig, 1); gl.uniform1i(U.det, 2); gl.uniform1i(U.era, 3);
     const im = new Image();
     im.onload = () => {
       const tex = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -92,8 +102,8 @@
       const fh = $('.gfrise').offsetHeight || 52;
       if (phone()) { const free = Math.max(160, H - $('.gpanel').offsetHeight - fh - 8); return { cx: W / 2, cy: free / 2 + 4, base: Math.min(W * 0.45, free * 0.47), sw: W * 0.44, sh: free * 0.44 }; }
       const left = $('.gpanel').offsetLeft + $('.gpanel').offsetWidth + 16, aw = W - left, ah = H - fh - 24;
-      const under = scene?.zoomId ? 56 : 0; // la légende d'un zoom occupe le haut
-      return { cx: left + aw / 2, cy: (ah + under) / 2 + 8, base: Math.min(aw * 0.42, ah * 0.45), sw: aw * 0.42, sh: (ah - under) * 0.44 };
+      const under = scene?.zoomId ? 56 : C.era ? 92 : 0; // la légende d'un zoom ou d'une époque occupe le haut
+      return { cx: left + aw / 2, cy: (ah + under) / 2 + 8, base: Math.min(aw * 0.42, ah * 0.45, (ah - under) * 0.485), sw: aw * 0.42, sh: (ah - under) * 0.44 };
     }
     return { cx: explore || phone() ? W * 0.5 : W * 0.66, cy: explore ? H * 0.5 : phone() ? H * 0.31 : seen * 0.53,
       base: phone() ? Math.min(W * 0.44, H * 0.23) : Math.min(W * 0.27, (seen || H) * 0.4), sw: phone() ? W * 0.47 : W * 0.25, sh: phone() ? H * 0.19 : (seen || H) * 0.37 };
@@ -146,14 +156,17 @@
     wrap.classList.toggle('chrono', chrono);
     for (const el of [$('.gpanel'), $('.gfrise')]) el.hidden = !chrono;
   }
-  function build(which, at) {
-    tab = which; active = -1; lock = null;
+  function build(which, at, keep) {
+    tab = which; active = -1; lock = null; C.era = ''; placesKey = null; $('.gepoques').hidden = true;
     for (const t of document.querySelectorAll('.gtabs button')) t.setAttribute('aria-selected', String(t.dataset.tab === which));
     clearInterval(auto); stopPlay(); scene = null; figTo = 0; legend.hidden = true;
     setMode(which === 'chrono');
     if (which === 'chrono') {
       steps = []; stepsEl.innerHTML = ''; nav.innerHTML = '';
-      layout(); filterList(); select(-1); flyTo(30, 20, 1); return;
+      for (const b of $('.gper').children) b.setAttribute('aria-pressed', String(b.dataset.era === ''));
+      layout(); filterList(); select(-1);
+      if (keep) { Object.assign(view, keep); flight = null; kick(); } else flyTo(30, 20, 1);
+      return;
     }
     const list = D[which];
     stepsEl.innerHTML = list.map((s, i) => which === 'axes'
@@ -192,26 +205,16 @@
   }
 
   /* ---------- la zone en aplat : une image par champ de bataille ou par zoom, plaquée sur la sphère ---------- */
-  let FONDS = null, scene = null, sceneAt = 0, figTo = 0, figA = 0, figTex = null, boxRad = [0, 0, 1, 1];
-  fetch('batailles.json').then((r) => r.json()).then((j) => { FONDS = j; if (tab === 'batailles' && active >= 0 && !scene) setPhase(phase); }).catch(() => {});
-  const COL = { mer: '#14304e', terre: '#4a4636', cote: '#b0a578', fleuve: '#5a92c4' };
-  const figures_ = new Map();
-  function figure(b) { // renvoie { canvas, bbox: [ouest, sud, est, nord] }
-    if (figures_.has(b.id)) return figures_.get(b.id);
-    const f = FONDS?.[b.carte];
-    if (!f) return null;
-    const [w, s, e, n] = f.bbox, mx = (e - w) * 0.5, my = (n - s) * 0.5;
-    const bbox = [w - mx, s - my, e + mx, n + my];
-    const c = document.createElement('canvas'); c.width = 2048; c.height = 2048;
-    const g = c.getContext('2d');
-    g.fillStyle = COL.mer; g.fillRect(0, 0, 2048, 2048);
-    g.setTransform(1024 / f.w, 0, 0, 1024 / f.h, 512, 512); // la boîte du champ de bataille au centre, sa marge autour
-    const land = new Path2D(f.land); g.fillStyle = COL.terre; g.fill(land); g.strokeStyle = COL.cote; g.lineWidth = f.w / 560; g.stroke(land);
-    g.fillStyle = COL.mer; g.fill(new Path2D(f.lacs));
-    g.strokeStyle = COL.fleuve; g.lineWidth = f.w / 480; g.stroke(new Path2D(f.fleuves));
-    const out = { canvas: c, bbox, core: [w, s, e, n] };
-    figures_.set(b.id, out);
-    return out;
+  let scene = null, sceneAt = 0, figTo = 0, figA = 0, figTex = null, boxRad = [0, 0, 1, 1];
+  // la carte d'un champ de bataille, peinte une fois : sa boîte au centre, autant de marge autour
+  const battleMaps = new Map();
+  function battleMap(b) {
+    if (!battleMaps.has(b.id)) {
+      const [w, s, e, n] = b.bbox, mx = (e - w) * 0.5, my = (n - s) * 0.5, bbox = [w - mx, s - my, e + mx, n + my];
+      const Wt = 1600, Ht = Math.min(2048, Math.round((Wt * (bbox[3] - bbox[1])) / (bbox[2] - bbox[0]) / Math.cos(((s + n) / 2) * RAD)));
+      battleMaps.set(b.id, { bbox, p: RELIEF.paint({ bbox, W: Wt, H: Ht, px: 1.5, fleuves: 0, cles: (b.fleuves || []).map(([k]) => k) }) });
+    }
+    return battleMaps.get(b.id);
   }
   const images = new Map();
   // une carte de relief (zoom détaillé ou bataille) : chargée une fois, posée si la scène est toujours la même
@@ -228,7 +231,7 @@
     return found.length ? `<div class="gcodes"><h3>Que veulent dire ces noms ?</h3>${found.map((c) => `<p><b>${esc(c.titre)}</b>${esc(c.texte)}</p>`).join('')}</div>` : '';
   }
   function putTexture(src, [w, s, e, n]) {
-    boxRad = [w * RAD, s * RAD, e * RAD, n * RAD]; figTo = 1;
+    boxRad = [w * RAD, s * RAD, e * RAD, n * RAD]; figTo = 1; if (scene) scene.ready = true;
     if (!gl) return;
     figTex = figTex || gl.createTexture(); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, figTex);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
@@ -243,14 +246,14 @@
   }
   function showMap(b, k) {
     if (!b) { scene = null; figTo = 0; legend.hidden = true; return; }
-    const fg = b.img ? { core: b.bbox } : figure(b);
-    if (!fg) return;
-    const same = scene?.id === b.id;
-    scene = { id: b.id, b, P: b.phases[k], core: fg.core }; sceneAt = performance.now();
-    const [w, s, e, n] = fg.core;
+    const same = scene?.id === b.id, ready = same && scene.ready;
+    const [w, s, e, n] = b.bbox, z = zoomFor(b.bbox) * (b.zoomk || 1);
+    scene = { id: b.id, b, P: b.phases[k], core: b.bbox, max: z * 2.6, ready }; sceneAt = performance.now();
     if (!same) {
-      if (b.img) loadFigure(b.img, b.bbox, () => scene?.id === b.id); else putTexture(fg.canvas, fg.bbox);
-      flyTo((s + n) / 2, (w + e) / 2, zoomFor(fg.core) * (b.zoomk || 1));
+      figTo = 0;
+      if (b.img) loadFigure(b.img, b.bbox, () => scene?.id === b.id);
+      else { const m = battleMap(b); m.p.then((cv) => { if (cv && scene?.id === b.id) putTexture(cv, m.bbox); }); }
+      flyTo((s + n) / 2, (w + e) / 2, z);
     }
     legend.hidden = false; legend.className = 'glegend bataille';
     legend.innerHTML = `<b>${esc(scene.P.t)}</b><span class="a">${esc(b.camps.a)}</span><span class="b">${esc(b.camps.b)}</span>${(b.legende || []).map(([c, l]) => `<i style="--c:${esc(c)}">${esc(l)}</i>`).join('')}${b.note ? `<small>${esc(b.note)}</small>` : ''}`;
@@ -258,7 +261,7 @@
   }
   function showZoom(id) {
     const z = D.zooms[id], [w, s, e, n] = z.bbox;
-    scene = { zoomId: id, z }; sceneAt = performance.now(); legend.hidden = false; legend.className = 'glegend zoom';
+    scene = { zoomId: id, z, max: zoomFor(z.bbox) * (z.vue[2] || 1) * 2.6 }; sceneAt = performance.now(); legend.hidden = false; legend.className = 'glegend zoom';
     legend.innerHTML = `<b>${esc(z.titre)}</b>${z.legende.map(([c, l]) => `<i style="--c:${esc(c)}">${esc(l)}</i>`).join('')}<span class="zb">Riposte</span><span class="r">Offensive</span><span class="o">Flux ou aide</span>`;
     loadFigure(z.img, z.bbox, () => scene?.zoomId === id); flyTo(z.vue[0], z.vue[1], zoomFor(z.bbox) * (z.vue[2] || 1)); kick();
   }
@@ -288,13 +291,34 @@
     }
     return [prev, last];
   }
+  let hidden = () => false; // vrai pour un point caché par la liste ou la frise de la chronologie
   function label(c, taken, text, x, y, o = {}) {
     const w = c.measureText(text).width;
+    if (hidden(x, y) || hidden(o.center ? x + w / 2 : o.left ? x : x + 9 + w, y)) return;
     let tx = o.center ? x - w / 2 : o.left ? x - 9 - w : x + 9, ty = y;
     if (!o.center && !o.left && tx + w > W - 6) tx = x - 9 - w;
     for (let k = 0; k < 4 && taken.some((t) => Math.abs(t[1] - ty) < 15 && tx < t[0] + t[2] && tx + w > t[0]); k++) ty += 15;
     taken.push([tx, ty, w]);
     c.lineJoin = 'round'; c.lineWidth = 3.5; c.strokeStyle = 'rgba(6,10,18,.85)'; c.strokeText(text, tx, ty); c.fillStyle = o.color || '#f7f1e2'; c.fillText(text, tx, ty);
+  }
+  function riverNames(c, list, at, lat, lon, taken) {
+    const geo = RELIEF.geo; if (!geo) return;
+    c.textBaseline = 'middle';
+    const apart = ((55 * 6371) / R / 111) ** 2; // pas sur le repère lui-même
+    for (const [k, note] of list || []) {
+      const f = geo.cles[k]; if (!f) continue;
+      let best = null, d = Infinity; // le point du fleuve le plus proche de l'endroit regardé
+      for (const { p } of f.l) for (let i = 0; i < p.length; i += 2) {
+        const dd = (p[i + 1] - at[0]) ** 2 + ((p[i] - at[1]) * Math.cos(at[0] * RAD)) ** 2;
+        if (dd < d && dd > apart) { d = dd; best = [p[i + 1], p[i]]; }
+      }
+      if (!best) continue;
+      const [x, y, z] = project(best[0], best[1], lat, lon);
+      if (z <= 0.05 || x < 0 || x > W || y < 0 || y > H) continue;
+      c.font = `italic 600 ${phone() ? 13 : 15}px "Source Serif 4", Georgia, serif`;
+      label(c, taken, f.nom, x, y, { center: true, color: '#cfe9ff' });
+      if (note && !phone()) { c.font = '500 11.5px Inter, system-ui, sans-serif'; label(c, taken, note, x, y + 16, { center: true, color: '#a9cdf0' }); }
+    }
   }
   function drawBattle(c, now, lat, lon) {
     const { b, P } = scene, ll = (p) => p;
@@ -333,6 +357,7 @@
       c.font = kind === 'z' ? `600 11px Inter, system-ui, sans-serif` : `italic 400 ${phone() ? 12 : 13.5}px "Source Serif 4", Georgia, serif`;
       label(c, taken, kind === 'z' ? name.toUpperCase() : name, x, y, { center: true, color: kind === 'z' ? '#c9c2a8' : '#9cc3ea' });
     }
+    riverNames(c, b.fleuves, [(scene.core[1] + scene.core[3]) / 2, (scene.core[0] + scene.core[2]) / 2], lat, lon, taken);
   }
   function drawZoom(c, now, lat, lon) {
     const z = scene.z, rel = view.z / zoomFor(z.bbox), taken = [];
@@ -375,14 +400,19 @@
       view.z = Math.exp(lerp(Math.log(f.from.z), Math.log(f.z), e) - f.dip * Math.sin(Math.PI * e)) * (1 - 0.16 * Math.sin(Math.PI * e) * Math.min(1, f.dist / 70));
       if (k >= 1) flight = null;
     }
+    if (scene?.ready) figTo = view.z > scene.max ? 0 : 1; // zoomé bien au-delà de la carte : la vue détaillée prend le relais
     figA += (figTo - figA) * 0.07;
     const drift = reduce || flight || scene || held || (tab === 'chrono' && C.sel >= 0) ? 0 : Math.sin(now / 9000) * 2.5 / view.z;
     const lat = view.lat, lon = view.lon + drift;
     measure();
     const g = geom(); R = g.base * view.z; CX = g.cx; CY = g.cy;
+    follow(now);
+    ERA.a += ((C.era && ERA.id === C.era ? 1 : 0) - ERA.a) * 0.09;
+    DET.a += ((DET.on && DET.deg && DET.key === C.era ? 1 : 0) - DET.a) * 0.14;
     if (gl && texReady) {
       gl.uniform2f(U.c, CX * DPR, (H - CY) * DPR); gl.uniform1f(U.r, R * DPR);
       gl.uniform1f(U.lat0, lat * RAD); gl.uniform1f(U.lon0, lon * RAD); gl.uniform1f(U.dim, 1); gl.uniform1f(U.figA, figA); gl.uniform4fv(U.box, boxRad);
+      gl.uniform1f(U.eraA, ERA.a); gl.uniform1f(U.detA, DET.a); gl.uniform4fv(U.dbox, DET.box);
       gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
     drawRoutes(now, lat, lon);
@@ -392,7 +422,19 @@
   const dense = (r) => cache.get(r) || (cache.set(r, densify(r)), cache.get(r));
   function drawRoutes(now, lat, lon) {
     const c = ov.getContext('2d'); c.setTransform(DPR, 0, 0, DPR, 0, 0); c.clearRect(0, 0, W, H);
-    drawCoasts(c, lat, lon);
+    hidden = () => false;
+    if (tab === 'chrono') {
+      const pn = $('.gpanel'), fh = $('.gfrise').offsetHeight + 24;
+      const left = phone() ? 0 : pn.offsetLeft + pn.offsetWidth + 4, low = phone() ? H - pn.offsetHeight - fh + 18 : H - fh;
+      hidden = (x, y) => x < left || y > low;
+    }
+    if (!placesBox.hidden) { // pas de nom sous les boutons d'époques
+      const a = placesBox.getBoundingClientRect(), o = stage.getBoundingClientRect(), before = hidden;
+      const l = a.left - o.left - 8, t = a.top - o.top - 4, b = a.bottom - o.top + 4;
+      hidden = (x, y) => before(x, y) || (x > l && y > t && y < b);
+    }
+    if (!scene || figTo === 0) drawNames(c, lat, lon);
+    drawScale(c);
     if (tab === 'chrono') { (scene?.zoomId ? drawZoom : drawChrono)(c, now, lat, lon); return; }
     if (active < 0) return;
     if (scene) { (scene.zoomId ? drawZoom : drawBattle)(c, now, lat, lon); return; }
@@ -428,12 +470,172 @@
     }
   }
 
+  /* ---------- la zone visible repeinte en détail dès qu'on s'arrête ---------- */
+  const DET = { tex: null, box: [0, 0, 1, 1], deg: null, key: '', a: 0, on: false, moved: 0, job: 0, wait: null };
+  const ERA = { tex: null, id: '', a: 0, job: 0 };
+  function upload(holder, unit, src) {
+    if (!gl) return;
+    holder.tex = holder.tex || gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, holder.tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    gl.activeTexture(gl.TEXTURE0);
+  }
+  // la partie de la Terre qui est à l'écran : [ouest, sud, est, nord]
+  function visibleBox() {
+    const g = geom(), r = g.base * view.z, so = Math.sin(view.lat * RAD), co = Math.cos(view.lat * RAD);
+    let w = 0, e = 0, s = 90, n = -90;
+    for (let i = 0; i <= 20; i++) for (let j = 0; j <= 20; j++) {
+      let x = ((i / 20) * W - g.cx) / r, y = (g.cy - (j / 20) * H) / r;
+      const d = Math.hypot(x, y); if (d > 1) { x /= d; y /= d; }
+      const z = Math.sqrt(Math.max(0, 1 - x * x - y * y));
+      const la = Math.asin(clamp(z * so + y * co, -1, 1)) / RAD, lo = Math.atan2(x, z * co - y * so) / RAD;
+      w = Math.min(w, lo); e = Math.max(e, lo); s = Math.min(s, la); n = Math.max(n, la);
+    }
+    for (const pole of [1, -1]) { // un pôle à l'écran : toutes les longitudes
+      const y = co * pole, z = so * pole, py = g.cy - y * r;
+      if (z > 0 && py > 0 && py < H) { w = -180; e = 180; if (pole > 0) n = 90; else s = -90; }
+    }
+    return [view.lon + w, s, view.lon + e, n];
+  }
+  const covers = (b, v) => {
+    const shift = Math.round((b[0] + b[2] - v[0] - v[2]) / 720) * 360;
+    return v[1] >= b[1] && v[3] <= b[3] && (b[2] - b[0] >= 359 || (v[0] + shift >= b[0] && v[2] + shift <= b[2]));
+  };
+  let placesAt = 0;
+  function follow(now) {
+    const still = !flight && !pointers.size && now - DET.moved > 180;
+    if (still && now - placesAt > 260) { placesAt = now; updatePlaces(); }
+    DET.on = view.z >= 1.7;
+    if (!DET.on || !still) return;
+    const vis = visibleBox(), r = geom().base * view.z, ppd = r * RAD * Math.min(DPR, 1.5), era = C.era;
+    const fits = (d) => d && d.key === era && covers(d.deg, [vis[0], Math.max(-88, vis[1]), vis[2], Math.min(88, vis[3])]) && ppd < d.ppd * 1.45 && ppd > d.ppd / 2.2;
+    if (fits(DET.cur) || fits(DET.wait)) return;
+    const mx = (vis[2] - vis[0]) * 0.18, my = (vis[3] - vis[1]) * 0.18;
+    let [w, s, e, n] = [vis[0] - mx, Math.max(-88, vis[1] - my), vis[2] + mx, Math.min(88, vis[3] + my)];
+    if (e - w >= 360) { w = view.lon - 180; e = view.lon + 180; }
+    const Wt = Math.round(clamp((e - w) * ppd * Math.max(0.3, Math.cos(((s + n) / 2) * RAD)), 384, 2048)), Ht = Math.round(clamp((n - s) * ppd, 384, 2048));
+    const kmpp = 6371 / r, job = ++DET.job, meta = { key: era, deg: [w, s, e, n], ppd };
+    DET.wait = meta;
+    RELIEF.paint({ bbox: meta.deg, W: Wt, H: Ht, px: Ht / (n - s) / (r * RAD), fleuves: kmpp > 5 ? 3 : kmpp > 1.5 ? 4 : 6, limites: !era, ...paintEra() }).then((cv) => {
+      if (job !== DET.job) return;
+      DET.wait = null;
+      if (!cv) return;
+      upload(DET, 2, cv); DET.cur = meta; DET.deg = meta.deg; DET.key = meta.key; DET.box = meta.deg.map((v) => v * RAD); kick();
+    });
+  }
+
+  /* ---------- les noms de la géographie, l'échelle ---------- */
+  let named = []; // places prises par les noms de la géographie
+  function drawNames(c, lat, lon) {
+    named = [];
+    const geo = RELIEF.geo;
+    if (!geo || view.z < 1.7 || DET.a < 0.3) return;
+    const kmpp = 6371 / R, taken = named, era = C.era, ph = phone();
+    c.save(); c.textBaseline = 'middle'; c.lineJoin = 'round';
+    let shown = 0;
+    const put = (name, la, lo, font, color, dot) => {
+      if (shown > (ph ? 40 : 90)) return;
+      const [x, y, z] = project(la, lo, lat, lon);
+      if (z <= 0.15 || x < 0 || x > W || y < 0 || y > H || hidden(x, y)) return;
+      c.font = font;
+      const w = c.measureText(name).width, tx = dot ? x + 7 : x - w / 2;
+      if (taken.some((t) => Math.abs(t[1] - y) < 14 && tx < t[0] + t[2] + 6 && tx + w + 6 > t[0])) return;
+      taken.push([tx, y, w]); shown++;
+      if (dot) { c.beginPath(); c.arc(x, y, 2.7, 0, 6.2832); c.fillStyle = '#f3ead0'; c.fill(); }
+      c.lineWidth = 3; c.strokeStyle = 'rgba(6,10,18,.78)'; c.strokeText(name, tx, y); c.fillStyle = color; c.fillText(name, tx, y);
+    };
+    const serif = (px, it = 'italic ') => `${it}400 ${px}px "Source Serif 4", Georgia, serif`;
+    if (kmpp < 4) { const done = new Set(); for (const { nom, p } of geo.canaux) { if (nom && !done.has(nom)) { done.add(nom); const k = p.length >> 2 << 1; put(nom, p[k + 1], p[k], `600 ${ph ? 11.5 : 12.5}px Inter, system-ui, sans-serif`, '#d9efff'); } } }
+    if (!era || kmpp < 3) { const max = kmpp > 6 ? 2 : kmpp > 3 ? 3 : kmpp > 2 ? 4 : 6; if (kmpp > 0.6) for (const [name, a, b, rank] of geo.pays) { if (rank > max) break; put(name.toUpperCase(), a, b, `700 ${ph ? 11 : 12.5}px Inter, system-ui, sans-serif`, 'rgba(244,236,212,.8)'); } }
+    const cities = kmpp > 6 ? -1 : kmpp > 3 ? 1 : kmpp > 1.6 ? 2 : kmpp > 0.8 ? 4 : kmpp > 0.35 ? 5 : 6;
+    if (!era || kmpp < 1.6) for (const [name, a, b, rank] of geo.villes) { if (rank > cities) break; put(name, a, b, `500 ${ph ? 11 : 12}px Inter, system-ui, sans-serif`, '#efe6c8', true); }
+    const seas = kmpp > 6 ? 1 : kmpp > 3 ? 3 : kmpp > 1.5 ? 5 : 9, land = kmpp > 6 ? 1 : kmpp > 3 ? 2 : kmpp > 1.5 ? 3 : 6;
+    for (const [name, a, b, rank] of geo.mers) if (rank <= seas) put(name, a, b, serif(ph ? 12 : 13.5), '#a9cdf0');
+    for (const [name, a, b, rank] of geo.reliefs) if (rank <= land) put(name, a, b, serif(ph ? 11.5 : 12.5), '#d3c69c');
+    c.restore();
+  }
+  function drawScale(c) {
+    if (view.z < 1.7) return;
+    const kmpp = 6371 / R, nice = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].filter((v) => v <= 120 * kmpp).pop() || 1, len = nice / kmpp;
+    const chrono = tab === 'chrono', fh = chrono ? $('.gfrise').offsetHeight + 8 : 0;
+    const x = chrono ? (phone() ? 12 : $('.gpanel').offsetLeft + $('.gpanel').offsetWidth + 16) : phone() ? 12 : W * 0.5;
+    const y = chrono ? (phone() ? H - $('.gpanel').offsetHeight - fh - 52 : H - fh - 30) : phone() ? H * 0.5 - 62 : H - 26;
+    c.save(); c.lineWidth = 2; c.strokeStyle = '#f3ead0'; c.beginPath(); c.moveTo(x, y - 6); c.lineTo(x, y); c.lineTo(x + len, y); c.lineTo(x + len, y - 6); c.stroke();
+    c.font = '600 11.5px Inter, system-ui, sans-serif'; c.textBaseline = 'bottom'; c.lineWidth = 3; c.strokeStyle = 'rgba(6,10,18,.8)';
+    c.strokeText(`${nice} km`, x + 5, y - 3); c.fillStyle = '#f3ead0'; c.fillText(`${nice} km`, x + 5, y - 3); c.restore();
+  }
+
+  /* ---------- les époques : la carte du monde par camps, et les boutons d'un lieu ---------- */
+  const EPOQUES = D.epoques || [];
+  const epoque = () => EPOQUES.find((p) => p.id === C.era) || null;
+  function paintEra() {
+    const p = epoque(); if (!p) return {};
+    p.map = p.map || new Map(p.camps.flatMap((c) => c.pays.map((n) => [n, c.couleur])));
+    return { front: p.fond, camps: (n) => p.map.get(n), zones: (p.zones || []).map(([i, pts]) => [p.camps[i].couleur, pts]) };
+  }
+  function paintWorld() {
+    const id = C.era, job = ++ERA.job;
+    if (!id || ERA.id === id) return;
+    const wide = phone() ? 2048 : 4096;
+    RELIEF.paint({ bbox: [-180, -90, 180, 90], W: wide, H: wide / 2, px: wide / 2048, relief: false, fleuves: 2, canaux: false, ...paintEra() })
+      .then((cv) => { if (job === ERA.job && cv) { upload(ERA, 3, cv); ERA.id = id; kick(); } });
+  }
+  function eraLegend() {
+    const p = epoque();
+    if (!p) { if (legend.classList.contains('epoque')) legend.hidden = true; return; }
+    legend.hidden = false; legend.className = 'glegend epoque';
+    legend.innerHTML = `<b>${esc(p.court)} : ${esc(p.titre)}</b><small>${esc(p.resume)}</small>${p.camps.map((c) => `<i style="--c:${esc(c.couleur)}">${esc(c.nom)}</i>`).join('')}<div class="gepb"><button type="button" data-era="monde">Voir le monde</button><button type="button" data-era="">Revenir à aujourd'hui</button></div>`;
+  }
+  function setEra(id) {
+    if (tab !== 'chrono') {
+      const keep = { ...view };
+      if (explore) setExplore(false);
+      history.replaceState(null, '', '#chronologie'); build('chrono', null, keep); toGlobe();
+    }
+    stopPlay(); if (C.sel >= 0) select(-1);
+    C.era = id; C.hover = -1; sceneAt = performance.now(); placesKey = null;
+    for (const b of $('.gper').children) b.setAttribute('aria-pressed', String(b.dataset.era === id));
+    paintWorld(); filterList(); listEl.scrollTop = 0; eraLegend(); placesAt = 0; kick();
+  }
+  const placesBox = $('.gepoques');
+  let placesKey = '';
+  // en zoomant sur un lieu : les époques qui l'ont marqué, d'après les événements situés tout près
+  function updatePlaces() {
+    const kmpp = 6371 / (geom().base * view.z), near = kmpp * geom().sw * 2.2 <= 2700; // on voit moins de 2 700 km de large
+    legend.classList.toggle('near', near);
+    const show = tab !== 'batailles' && near && !(tab === 'chrono' && C.sel >= 0);
+    let list = [];
+    if (show) {
+      const here = { lat: view.lat, lon: view.lon }, radius = clamp((geom().sw * 1.2 * kmpp) / 111, 4, 9), best = new Map();
+      D.events.forEach((e, i) => {
+        const ends = [e.p, ...(e.fl || []).flatMap((a) => [a[3][0], a[3][a[3].length - 1]])];
+        const near = Math.min(...ends.map(([la, lo]) => angle(here, { lat: la, lon: lo })));
+        if (near > radius || angle(here, { lat: e.p[0], lon: e.p[1] }) > radius * 1.8) return;
+        const p = EPOQUES.find((q) => e.y >= q.debut && e.y <= q.fin); if (!p) return;
+        const score = (e.z ? 3 : 0) + (e.fl ? 2 : 0) - (angle(here, { lat: e.p[0], lon: e.p[1] }) + near) / radius;
+        if (!best.has(p.id) || score > best.get(p.id).score) best.set(p.id, { score, i, p });
+      });
+      list = EPOQUES.filter((p) => best.has(p.id)).map((p) => best.get(p.id));
+      if (list.length > 7) list = list.sort((a, b) => b.score - a.score).slice(0, 7).sort((a, b) => D.events[a.i].y - D.events[b.i].y);
+    }
+    const key = `${list.map((q) => q.i).join()}|${C.era}`;
+    if (key === placesKey) return;
+    placesKey = key; placesBox.hidden = !list.length;
+    placesBox.innerHTML = `<p>Les époques de ce lieu</p>${list.map((q) => `<button type="button" data-ep="${q.p.id}" aria-pressed="${q.p.id === C.era}"><b>${D.events[q.i].y}</b><span>${esc(D.events[q.i].t)}</span></button>`).join('')}`;
+  }
+  placesBox.addEventListener('click', (e) => { const b = e.target.closest('[data-ep]'); if (b) setEra(b.dataset.ep === C.era ? '' : b.dataset.ep); });
+  legend.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-era]'); if (!b) return;
+    if (b.dataset.era === 'monde') { if (C.sel >= 0) select(-1); flyTo(view.lat, view.lon, 1); } else setEra('');
+  });
+
   /* ---------- tourner et zoomer à la main (souris, pavé tactile, doigts) ---------- */
-  const grab = () => { flight = null; held = true; stopPlay(); };
-  function zoomBy(k) { grab(); view.z = clamp(view.z * k, 0.7, 6000); kick(); }
+  let settle = 0;
+  const grab = () => { flight = null; held = true; stopPlay(); DET.moved = performance.now(); clearTimeout(settle); settle = setTimeout(kick, 220); };
+  function zoomBy(k) { grab(); view.z = clamp(view.z * k, 0.7, 2500); kick(); }
   function panBy(dx, dy) { grab(); view.lon -= (dx / R) / RAD / Math.max(0.3, Math.cos(view.lat * RAD)); view.lat = clamp(view.lat + (dy / R) / RAD, -85, 85); kick(); }
   const pointers = new Map();
-  const free = (e) => explore && tab !== 'chrono' ? !e.target.closest('.gnav, .gtools') : !e.target.closest('.gtxt, .gnav, .gtools, .gpanel, .gfrise, a, button');
+  const free = (e) => explore && tab !== 'chrono' ? !e.target.closest('.gnav, .gtools, .gepoques, .glegend') : !e.target.closest('.gtxt, .gnav, .gtools, .gpanel, .gfrise, .gepoques, .glegend, a, button');
   let down = null;
   wrap.addEventListener('pointerdown', (e) => {
     if (!free(e) || (e.pointerType === 'mouse' && e.button !== 0)) return;
@@ -474,6 +676,7 @@
   });
   addEventListener('pointercancel', lift);
   wrap.addEventListener('wheel', (e) => {
+    if (e.target.closest('.gepoques, .glegend')) return;
     if (e.ctrlKey || e.metaKey) { e.preventDefault(); zoomBy(Math.exp(-e.deltaY * 0.012)); }
     else if (explore) { e.preventDefault(); panBy(-e.deltaX, -e.deltaY); }
     else if (Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.5 && free(e)) { e.preventDefault(); panBy(-e.deltaX, 0); }
@@ -497,87 +700,27 @@
     if (tab === 'chrono' && C.sel >= 0) { select(-1); flyTo(view.lat, view.lon, 1); } else if (explore) setExplore(false);
   });
 
-  /* ---------- le monde en traits : côtes nettes quand on zoome, fonds en aplats des événements locaux ---------- */
-  let MONDE = null;
-  const decode = (flat) => { const pts = []; let x = 0, y = 0; for (let i = 0; i < flat.length; i += 2) { x += flat[i]; y += flat[i + 1]; pts.push([y / 100, x / 100]); } return pts; };
-  fetch('globe-traits.json').then((r) => r.json()).then((j) => {
-    const prep = (rings) => rings.map((flat) => {
-      const p = decode(flat); let w = 180, e = -180, s = 90, n = -90;
-      const v = new Float32Array(p.length * 3);
-      p.forEach(([la, lo], i) => {
-        w = Math.min(w, lo); e = Math.max(e, lo); s = Math.min(s, la); n = Math.max(n, la);
-        const a = la * RAD, b = lo * RAD; v[i * 3] = Math.cos(a) * Math.cos(b); v[i * 3 + 1] = Math.cos(a) * Math.sin(b); v[i * 3 + 2] = Math.sin(a);
-      });
-      return { p, v, box: [w, s, e, n] };
-    });
-    MONDE = { terres: prep(j.terres), lacs: prep(j.lacs), fleuves: prep(j.fleuves), rivieres: prep(j.rivieres || []) };
-    if (tab === 'chrono' && C.sel >= 0) select(C.sel); else kick();
-  }).catch(() => {});
-  function drawCoasts(c, lat, lon) {
-    const alpha = clamp((view.z - 1.5) / 1.2) * clamp(1 - figA * 2.5) * (view.z > 60 ? 0 : 1);
-    if (!MONDE || alpha <= 0.02) return;
-    const sl = Math.sin(lon * RAD), cl = Math.cos(lon * RAD), so = Math.sin(lat * RAD), co = Math.cos(lat * RAD);
-    c.beginPath();
-    for (const group of [MONDE.terres, MONDE.lacs]) for (const { v } of group) {
-      let pen = false, px = 0, py = 0;
-      for (let i = 0; i < v.length; i += 3) {
-        const X = v[i], Y = v[i + 1], Z = v[i + 2], xl = X * cl + Y * sl;
-        if (Z * so + xl * co <= 0.02) { pen = false; continue; }
-        const x = CX + R * (Y * cl - X * sl), y = CY - R * (Z * co - xl * so);
-        if (pen && ((x > 0 && x < W && y > 0 && y < H) || (px > 0 && px < W && py > 0 && py < H))) { c.moveTo(px, py); c.lineTo(x, y); }
-        pen = true; px = x; py = y;
-      }
-    }
-    c.strokeStyle = `rgba(232,222,190,${(0.55 * alpha).toFixed(3)})`; c.lineWidth = 1; c.stroke();
-  }
-  // aplat autour d'un événement local : mer, terres, fleuves et lacs en couleurs unies
-  const eventFigs = new Map();
-  function eventFigure(key, clat, clon, theta) {
-    if (eventFigs.has(key)) return eventFigs.get(key);
-    if (!MONDE) return null;
-    const half = Math.max(3, theta * 2.6), halfLon = half / Math.max(0.35, Math.cos(clat * RAD));
-    const bbox = [clon - halfLon, Math.max(-85, clat - half), clon + halfLon, Math.min(85, clat + half)], [w, s, e, n] = bbox, S = 1536;
-    const cv = document.createElement('canvas'); cv.width = S; cv.height = S;
-    const g = cv.getContext('2d');
-    g.fillStyle = COL.mer; g.fillRect(0, 0, S, S); g.lineJoin = 'round';
-    const rings = (list, close, after) => {
-      g.beginPath();
-      for (const { p, box } of list) {
-        const shift = Math.round((clon - (box[0] + box[2]) / 2) / 360) * 360;
-        if (box[2] + shift < w || box[0] + shift > e || box[3] < s || box[1] > n) continue;
-        p.forEach(([la, lo], i) => { const x = ((lo + shift - w) / (e - w)) * S, y = ((n - la) / (n - s)) * S; if (i) g.lineTo(x, y); else g.moveTo(x, y); });
-        if (close) g.closePath();
-      }
-      after();
-    };
-    rings(MONDE.terres, true, () => { g.fillStyle = COL.terre; g.fill('evenodd'); g.strokeStyle = COL.cote; g.lineWidth = 3; g.stroke(); });
-    rings(MONDE.lacs, true, () => { g.fillStyle = COL.mer; g.fill(); });
-    rings(MONDE.fleuves, false, () => { g.strokeStyle = COL.fleuve; g.lineWidth = 3.5; g.stroke(); });
-    if (theta < 2.5) rings(MONDE.rivieres, false, () => { g.strokeStyle = COL.fleuve; g.lineWidth = 2.2; g.stroke(); }); // petites rivières des champs de bataille
-    const out = { canvas: cv, bbox };
-    eventFigs.set(key, out);
-    return out;
-  }
-
   /* ---------- les flèches datées (événements et zooms) : numérotées comme dans la liste ---------- */
   const TYPE = { r: '#ff6a58', b: '#7db4ff', o: '#ffc45e' };
   const unwrap = (pts) => pts.reduce((out, [la, lo]) => { if (out.length) lo += Math.round((out[out.length - 1][1] - lo) / 360) * 360; out.push([la, lo]); return out; }, []);
   const curves = new Map();
   const curve = (pts) => curves.get(pts) || (curves.set(pts, smooth(unwrap(pts))), curves.get(pts));
+  function arrow(c, pts, type, lat, lon, grow, k, now) {
+    const [prev, last] = trace(c, curve(pts), lat, lon, grow);
+    c.lineWidth = 7.5 * k; c.strokeStyle = 'rgba(6,10,18,.65)'; c.stroke(); c.lineWidth = 3.8 * k; c.strokeStyle = TYPE[type]; c.stroke();
+    if (!reduce && now) { c.setLineDash([2, 16]); c.lineDashOffset = -now / 42; c.lineWidth = 3.8 * k; c.strokeStyle = 'rgba(255,255,255,.7)'; c.stroke(); c.setLineDash([]); }
+    if (!prev) return;
+    const a = Math.atan2(last[1] - prev[1], last[0] - prev[0]), h = 12 * k;
+    c.beginPath(); c.moveTo(last[0] + Math.cos(a) * h * 0.8, last[1] + Math.sin(a) * h * 0.8);
+    for (const d of [2.45, -2.45]) c.lineTo(last[0] + Math.cos(a + d) * h, last[1] + Math.sin(a + d) * h);
+    c.closePath(); c.fillStyle = TYPE[type]; c.fill(); c.lineWidth = 1.2; c.strokeStyle = 'rgba(6,10,18,.8)'; c.stroke();
+  }
   function drawArrows(c, fl, now, lat, lon) {
     const since = now - sceneAt, badges = [];
     fl.forEach(([, , type, pts], i) => {
       const grow = reduce ? 1 : inOut(clamp((since - 600 - i * 380) / 1300));
       if (grow <= 0) return;
-      const [prev, last] = trace(c, curve(pts), lat, lon, grow);
-      c.lineWidth = 7.5; c.strokeStyle = 'rgba(6,10,18,.65)'; c.stroke(); c.lineWidth = 3.8; c.strokeStyle = TYPE[type]; c.stroke();
-      if (!reduce) { c.setLineDash([2, 16]); c.lineDashOffset = -now / 42; c.lineWidth = 3.8; c.strokeStyle = 'rgba(255,255,255,.7)'; c.stroke(); c.setLineDash([]); }
-      if (prev) {
-        const a = Math.atan2(last[1] - prev[1], last[0] - prev[0]), k = 12;
-        c.beginPath(); c.moveTo(last[0] + Math.cos(a) * k * 0.8, last[1] + Math.sin(a) * k * 0.8);
-        for (const d of [2.45, -2.45]) c.lineTo(last[0] + Math.cos(a + d) * k, last[1] + Math.sin(a + d) * k);
-        c.closePath(); c.fillStyle = TYPE[type]; c.fill(); c.lineWidth = 1.2; c.strokeStyle = 'rgba(6,10,18,.8)'; c.stroke();
-      }
+      arrow(c, pts, type, lat, lon, grow, 1, now);
       badges.push([i, type, pts[0]]);
     });
     c.save(); c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '700 11px Inter, system-ui, sans-serif';
@@ -596,19 +739,19 @@
 
   /* ---------- la chronologie : tous les événements, filtres, fiche et frise ---------- */
   const panel = $('.gpanel'), card = $('.gcard'), listEl = $('.glist'), frise = $('.gfrise'), bar = $('.gbar'), ticks = $('.gticks'), cursor = $('.gcur'), play = $('.gplay');
-  const C = { per: '', chap: '', arrows: false, q: '', sel: -1, hover: -1, list: [], play: 0, x: new Map() };
+  const C = { era: '', chap: '', arrows: false, q: '', sel: -1, hover: -1, list: [], play: 0, x: new Map() };
   const plain = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-  const inPeriod = (y, p) => p === '' || (p === '0' ? y < 1914 : p === '1' ? y >= 1914 && y <= 1945 : p === '2' ? y >= 1945 && y <= 1991 : y >= 1991);
   const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   const when = (e) => e.y + Math.max(0, MOIS.findIndex((m) => e.d.includes(m))) / 12;
   const SCALE = [[1670, 0], [1850, 0.05], [1914, 0.22], [1946, 0.57], [1992, 0.87], [2027, 1]];
   const scaleAll = (y) => { for (let i = 1; i < SCALE.length; i++) if (y <= SCALE[i][0]) { const [a, p] = SCALE[i - 1], [b, q] = SCALE[i]; return lerp(p, q, clamp((y - a) / (b - a))); } return 1; };
   function filterList() {
     const q = plain(C.q);
-    C.list = D.events.map((e, i) => i).filter((i) => { const e = D.events[i]; return inPeriod(e.y, C.per) && (!C.chap || e.c === C.chap) && (!C.arrows || e.fl) && (!q || plain(`${e.t} ${e.x} ${e.d}`).includes(q)); });
+    const ep = epoque();
+    C.list = D.events.map((e, i) => i).filter((i) => { const e = D.events[i]; return (!ep || (e.y <= ep.fin && (e.fin || e.y) >= ep.debut)) && (!C.chap || e.c === C.chap) && (!C.arrows || e.fl) && (!q || plain(`${e.t} ${e.x} ${e.d}`).includes(q)); });
     listEl.innerHTML = C.list.map((i) => { const e = D.events[i]; return `<li><button type="button" data-ev="${i}"${e.fl ? ' class="fl"' : ''}><b>${e.y}</b><span>${esc(e.t)}</span></button></li>`; }).join('') || '<li class="gvide">Aucun événement avec ces filtres.</li>';
     const ys = C.list.map((i) => when(D.events[i])), lo = Math.min(...ys), hi = Math.max(...ys);
-    const at = C.per === '' && !C.chap && !C.q ? scaleAll : (y) => (hi > lo ? (y - lo) / (hi - lo) : 0.5);
+    const at = !C.era && !C.chap && !C.q ? scaleAll : (y) => (hi > lo ? (y - lo) / (hi - lo) : 0.5);
     C.x = new Map(C.list.map((i) => [i, 0.01 + 0.98 * at(when(D.events[i]))]));
     const marks = at === scaleAll ? [1850, 1914, 1945, 1991] : C.list.length ? [...new Set([Math.floor(lo), Math.floor((lo + hi) / 2), Math.floor(hi)])] : [];
     ticks.innerHTML = C.list.map((i) => `<i style="left:${(C.x.get(i) * 100).toFixed(2)}%"></i>`).join('') + marks.map((y) => `<em style="left:${(clamp(0.01 + 0.98 * at(y), 0.03, 0.97) * 100).toFixed(1)}%">${y}</em>`).join('');
@@ -637,7 +780,7 @@
   }
   function select(i, keepPlay) {
     if (!keepPlay) stopPlay();
-    C.sel = i; sceneAt = performance.now(); scene = null; figTo = 0; legend.hidden = true; held = false;
+    C.sel = i; sceneAt = performance.now(); scene = null; figTo = 0; legend.hidden = true; held = false; eraLegend();
     panel.classList.toggle('open', i >= 0); card.hidden = i < 0; card.classList.remove('zooming');
     markCurrent();
     if (i < 0) { kick(); return; }
@@ -652,14 +795,28 @@
     if (row) listEl.scrollTop = row.offsetTop - listEl.clientHeight / 2;
     const f = fit(e), bat = e.b && D.batailles.find((q) => q.id === e.b);
     if (bat?.img) { // la carte de relief de la bataille sert aussi à l'événement
-      const [w, s, ea, n] = bat.bbox;
-      scene = { fig: bat.id };
+      const [w, s, ea, n] = bat.bbox, z = zoomFor(bat.bbox) * (bat.zoomk || 1);
+      scene = { fig: bat.id, max: z * 2.6 };
       loadFigure(bat.img, bat.bbox, () => scene?.fig === bat.id);
-      flyTo((s + n) / 2, (w + ea) / 2, zoomFor(bat.bbox) * (bat.zoomk || 1));
+      flyTo((s + n) / 2, (w + ea) / 2, z);
       return;
     }
-    if (e.fl && f.theta < 12) { const fig = eventFigure(i, f.lat, f.lon, f.theta); if (fig) putTexture(fig.canvas, fig.bbox); }
+    if (e.k || (e.fl && f.theta < 12)) eventMap(i, e, f);
     flyTo(f.lat, f.lon, f.z);
+  }
+  // la carte d'un événement : relief autour, et seulement les fleuves qui ont compté
+  const eventMaps = new Map();
+  function eventMap(i, e, f) {
+    const key = `${i}-${C.era}`;
+    if (!eventMaps.has(key)) {
+      const half = Math.max(e.k ? 4.5 : 3, f.theta * 2.6), halfLon = half / Math.max(0.35, Math.cos(f.lat * RAD));
+      const bbox = [f.lon - halfLon, Math.max(-85, f.lat - half), f.lon + halfLon, Math.min(85, f.lat + half)];
+      eventMaps.set(key, { bbox, p: RELIEF.paint({ bbox, W: 1600, H: 1600, px: 1.3, fleuves: 0, cles: (e.k || []).map(([k]) => k), ...paintEra() }) });
+      if (eventMaps.size > 6) eventMaps.delete(eventMaps.keys().next().value);
+    }
+    const m = eventMaps.get(key);
+    scene = { fig: key, max: f.z * 2.6 };
+    m.p.then((cv) => { if (cv && scene?.fig === key) putTexture(cv, m.bbox); });
   }
   function step(d) {
     if (!C.list.length) return;
@@ -674,8 +831,24 @@
     step(1);
   });
   function drawChrono(c, now, lat, lon) {
-    const sel = C.sel >= 0 ? D.events[C.sel] : null, taken = [], ph = phone();
+    const sel = C.sel >= 0 ? D.events[C.sel] : null, taken = sel ? [] : [...named], ph = phone(), ep = epoque();
+    if (ep && view.z < 2.6) { // le nom des grandes puissances de l'époque
+      c.save(); c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `700 ${ph ? 12 : 15}px "Stardos Stencil", Inter, sans-serif`;
+      for (const [name, a, b] of ep.etiquettes) {
+        const [x, y, z] = project(a, b, lat, lon);
+        if (z <= 0.3) continue;
+        const tw = c.measureText(name.toUpperCase()).width; taken.push([x - tw / 2, y, tw]);
+        c.globalAlpha = clamp((z - 0.3) * 2); c.lineJoin = 'round'; c.lineWidth = 3; c.strokeStyle = 'rgba(6,10,18,.6)'; c.strokeText(name.toUpperCase(), x, y); c.fillStyle = '#fbf5e4'; c.fillText(name.toUpperCase(), x, y);
+      }
+      c.restore();
+    }
+    if (ep && !sel) { // à une époque : toutes les offensives en même temps
+      const grow = reduce ? 1 : inOut(clamp((now - sceneAt - 250) / 1500)), k = view.z < 2 ? 0.62 : view.z < 6 ? 0.8 : 1;
+      c.lineCap = 'round'; c.lineJoin = 'round';
+      if (grow > 0) for (const i of C.list) for (const [, , type, pts] of D.events[i].fl || []) arrow(c, pts, type, lat, lon, grow, i === C.hover ? k * 1.5 : k, i === C.hover ? now : 0);
+    }
     if (sel?.fl) drawArrows(c, sel.fl, now, lat, lon);
+    if (sel?.k) riverNames(c, sel.k, sel.p, lat, lon, taken);
     if (sel?.n && !flight) { // villes et fleuves autour d'un événement local
       c.textBaseline = 'middle';
       for (const [name, a, b] of sel.n) {
@@ -693,11 +866,17 @@
       if (i === C.sel) continue;
       const e = D.events[i], [x, y, z] = project(e.p[0], e.p[1], lat, lon);
       if (z <= 0.05 || x < 0 || x > W || y < 0 || y > H) continue;
-      c.beginPath(); c.arc(x, y, sel ? 2.4 : ph ? 3 : 3.6, 0, 6.2832); c.fillStyle = sel ? 'rgba(255,214,140,.5)' : '#ffd58a'; c.fill(); c.lineWidth = 1.2; c.strokeStyle = 'rgba(40,24,0,.85)'; c.stroke();
-      // les noms apparaissent en zoomant, seulement là où il reste de la place
-      if (!sel && view.z > 3 && labels < 40) {
+      const war = ep && !sel && e.fl?.some((a) => a[2] === 'r');
+      if (war) { // un combat : pastille rouge barrée
+        const r = ph ? 5.5 : 7;
+        c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.fillStyle = '#d8483c'; c.fill(); c.lineWidth = 1.6; c.strokeStyle = '#fff6dd'; c.stroke();
+        c.beginPath(); c.moveTo(x - r * 0.45, y - r * 0.45); c.lineTo(x + r * 0.45, y + r * 0.45); c.moveTo(x + r * 0.45, y - r * 0.45); c.lineTo(x - r * 0.45, y + r * 0.45); c.stroke();
+      } else { c.beginPath(); c.arc(x, y, sel ? 2.4 : ph ? 3 : 3.6, 0, 6.2832); c.fillStyle = sel ? 'rgba(255,214,140,.5)' : '#ffd58a'; c.fill(); c.lineWidth = 1.2; c.strokeStyle = 'rgba(40,24,0,.85)'; c.stroke(); }
+      // les noms apparaissent en zoomant (à une époque : ceux des combats tout de suite), là où il reste de la place
+      if (!sel && (war ? !ph || view.z > 2 : view.z > 3) && labels < (ph ? 9 : ep ? 24 : 30)) {
         const w = c.measureText(e.t).width;
-        if (!taken.some((t) => Math.abs(t[1] - y) < 15 && x + 9 < t[0] + t[2] && x + 9 + w > t[0])) { label(c, taken, e.t, x, y); labels++; }
+        const tx = x + 9 + w > W - 6 ? x - 9 - w : x + 9;
+        if (!taken.some((t) => Math.abs(t[1] - y) < 16 && tx < t[0] + t[2] && tx + w > t[0])) { label(c, taken, e.t, x, y); labels++; }
       }
     }
     if (sel) {
@@ -725,14 +904,25 @@
       const h = Math.hypot(px - x, py - y) - (i === C.sel ? 4 : 0);
       if (h < d) { d = h; best = i; }
     }
+    if (best >= 0 || !C.era || C.sel >= 0) return best;
+    for (const i of C.list) for (const a of D.events[i].fl || []) {
+      let prev = null;
+      for (const [la, lo] of curve(a[3]).filter((_, k, all) => k % 4 === 0 || k === all.length - 1)) {
+        const [px, py, pz] = project(la, lo, view.lat, view.lon);
+        if (pz <= 0.05) { prev = null; continue; }
+        if (prev) {
+          const vx = px - prev[0], vy = py - prev[1], t = clamp(((x - prev[0]) * vx + (y - prev[1]) * vy) / (vx * vx + vy * vy || 1));
+          const h = Math.hypot(prev[0] + t * vx - x, prev[1] + t * vy - y);
+          if (h < d) { d = h; best = i; }
+        }
+        prev = [px, py];
+      }
+    }
     return best;
   }
-  $('.gper').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-per]'); if (!b) return;
-    C.per = b.dataset.per;
-    for (const o of $('.gper').children) o.setAttribute('aria-pressed', String(o === b));
-    stopPlay(); select(-1); filterList(); listEl.scrollTop = 0;
-  });
+  const perBox = $('.gper');
+  perBox.innerHTML = '<button type="button" data-era="" aria-pressed="true">Tout</button>' + EPOQUES.map((p) => `<button type="button" data-era="${p.id}" aria-pressed="false">${esc(p.court)}</button>`).join('');
+  perBox.addEventListener('click', (e) => { const b = e.target.closest('[data-era]'); if (b) { setEra(b.dataset.era); flyTo(view.lat, view.lon, Math.min(view.z, 1.4)); } });
   const chapSel = $('.gchap');
   chapSel.innerHTML = '<option value="">Tous les chapitres</option>' + D.chapitres.map(([c, l]) => `<option value="${esc(c)}">${esc(l)}</option>`).join('');
   chapSel.addEventListener('change', () => { C.chap = chapSel.value; stopPlay(); select(-1); filterList(); listEl.scrollTop = 0; });
@@ -814,6 +1004,7 @@
   const h = decodeURIComponent(location.hash.slice(1));
   const which = h === 'chronologie' ? 'chrono' : h === 'batailles' || D.batailles.some((b) => b.id === h) ? 'batailles' : 'axes';
   const at = which === 'chrono' ? -1 : D[which].findIndex((s) => s.id === h);
+  RELIEF.load().then(() => kick());
   layout(); build(which, at > 0 ? at : null);
   if (which === 'chrono') addEventListener('load', () => setTimeout(toGlobe, 250));
 })();

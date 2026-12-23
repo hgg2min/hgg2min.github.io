@@ -1,0 +1,132 @@
+{
+  "epoques": [
+    {
+      "id": "empires", "court": "Avant 1914", "titre": "L'âge des empires coloniaux", "debut": 0, "fin": 1913, "fond": 1914,
+      "resume": "L'Europe partage l'Afrique et l'Asie. La Royal Navy domine les mers, l'Allemagne veut sa place.",
+      "camps": [
+        {"nom": "Empire britannique", "couleur": "#c4606a", "pays": ["United Kingdom of Great Britain and Ireland", "Canada", "Australia", "New Zealand", "British Raj", "Ceylon", "Anglo-Egyptian Sudan", "Egypt", "British East Africa", "British Protectorate", "British Somaliland", "Botswana", "Gambia, The", "Gold Coast", "Hong Kong", "Malawi", "Malaya", "Malta", "Nigeria", "Rhodesia", "Sierra Leone", "South Africa", "Uganda", "Dominion of Newfoundland", "Guyana", "Belize", "Brunei", "Lesotho", "Swaziland", "Fiji", "Kuwait", "Qatar", "Papua New Guinea", "Barbados"]},
+        {"nom": "Empire français", "couleur": "#5b7fd1", "pays": ["France", "Algeria", "Tunisia", "Morocco", "French Equatorial Africa", "French West Africa", "French Indochina", "Madagascar (France)", "Djibouti", "French Guiana", "Martinique", "Guadeloupe"]},
+        {"nom": "Empire russe", "couleur": "#6b9a66", "pays": ["Russian Empire", "Grand Duchy of Finland", "Sakhalin (RU)"]},
+        {"nom": "Empire allemand", "couleur": "#a8906a", "pays": ["German Empire", "German E. Africa (Tanganyika)", "German South-West Africa", "Kamerun", "Togoland", "Samoa"]},
+        {"nom": "Empire ottoman", "couleur": "#a582bd", "pays": ["Ottoman Empire"]},
+        {"nom": "Autriche-Hongrie", "couleur": "#cf9b45", "pays": ["Austro-Hungarian Empire"]},
+        {"nom": "Chine impériale", "couleur": "#c2b25e", "pays": ["Manchu Empire", "Mongolia", "Tibet", "Xinjiang"]},
+        {"nom": "Japon", "couleur": "#e0854e", "pays": ["Empire of Japan"]},
+        {"nom": "États-Unis", "couleur": "#45a99f", "pays": ["United States", "Philippines", "Puerto Rico"]},
+        {"nom": "Autres empires (Pays-Bas, Portugal, Belgique, Italie, Espagne)", "couleur": "#8796ab", "pays": ["Netherlands", "Netherlands Indies", "Netherlands Antilles", "Portugal", "Angola", "Mozambique", "Portuguese Guinea", "Belgium", "Belgian Congo", "Kingdom of Italy", "Libya", "Eritrea", "Italian Somaliland", "Spain", "Spanish Guinea", "Spanish Morocco", "Spanish Sahara", "Rio De Oro"]}
+      ],
+      "etiquettes": [["Empire britannique", 23, 79], ["Empire russe", 61, 80], ["Empire français", 17, 2], ["Empire ottoman", 37, 38], ["Chine", 33, 103], ["États-Unis", 40, -100], ["Canada", 58, -105], ["Australie", -25, 134]]
+    },
+    {
+      "id": "gm1", "court": "1914-1918", "titre": "La Première Guerre mondiale", "debut": 1914, "fin": 1918, "fond": 1914,
+      "resume": "Deux blocs s'affrontent. L'Europe est le front principal, les colonies fournissent hommes et matières premières.",
+      "camps": [
+        {"nom": "Entente et alliés (empires compris)", "couleur": "#5b84d0", "pays": ["United Kingdom of Great Britain and Ireland", "Canada", "Australia", "New Zealand", "British Raj", "Ceylon", "Anglo-Egyptian Sudan", "Egypt", "British East Africa", "British Protectorate", "British Somaliland", "Botswana", "Gambia, The", "Gold Coast", "Malawi", "Malaya", "Malta", "Nigeria", "Rhodesia", "Sierra Leone", "South Africa", "Uganda", "Dominion of Newfoundland", "Guyana", "Belize", "Lesotho", "Swaziland", "Fiji", "Papua New Guinea", "France", "Algeria", "Tunisia", "Morocco", "French Equatorial Africa", "French West Africa", "French Indochina", "Madagascar (France)", "Djibouti", "French Guiana", "Russian Empire", "Grand Duchy of Finland", "Sakhalin (RU)", "Belgium", "Belgian Congo", "Serbia", "Montenegro", "Empire of Japan"]},
+        {"nom": "Entrés en guerre ensuite (Italie 1915, Roumanie 1916, États-Unis 1917…)", "couleur": "#8fb3ea", "pays": ["Kingdom of Italy", "Libya", "Eritrea", "Italian Somaliland", "Portugal", "Angola", "Mozambique", "Portuguese Guinea", "Romania", "United States", "Philippines", "Puerto Rico", "Greece", "Manchu Empire", "Brazil", "Rattanakosin Kingdom", "Liberia", "Cuba", "Panama"]},
+        {"nom": "Empires centraux", "couleur": "#d2704a", "pays": ["German Empire", "German E. Africa (Tanganyika)", "German South-West Africa", "Kamerun", "Togoland", "Austro-Hungarian Empire", "Ottoman Empire", "Bulgaria"]}
+      ],
+      "etiquettes": [["Allemagne", 51.5, 10], ["Autriche-Hongrie", 47, 18.5], ["Empire ottoman", 38, 35], ["Russie", 57, 45], ["France", 46.6, 2.4], ["Royaume-Uni", 53.5, -2], ["États-Unis", 40, -100]]
+    },
+    {
+      "id": "entredeux", "court": "1919-1938", "titre": "L'entre-deux-guerres", "debut": 1919, "fin": 1938, "fond": 1938,
+      "resume": "La SDN doit garantir la paix, mais la crise de 1929 et les régimes totalitaires la brisent.",
+      "camps": [
+        {"nom": "Royaume-Uni et empire", "couleur": "#c4606a", "pays": ["United Kingdom", "Canada", "Australia", "New Zealand", "British Raj", "Ceylon", "India", "Egypt", "Sudan", "Kenya", "Uganda", "Nigeria", "Gold Coast", "Sierra Leone", "Gambia, The", "British Somaliland", "Tanzania, United Republic of", "Northern Rhodesia", "Southern Rhodesia", "Botswana", "Lesotho", "Swaziland", "Union of South Africa", "Malaysia", "Brunei", "Hong Kong", "Mandatory Palestine (GB)", "Israel", "Mesopotamia (GB)", "Yemen (UK)", "Trucial Oman", "Muscat and Oman", "Oman (British Raj)", "Qatar", "Guyana", "Jamaica", "Dominion of Newfoundland", "Walbis Bay", "Fiji", "Barbados", "Trinidad", "Ireland"]},
+        {"nom": "France et empire", "couleur": "#5b7fd1", "pays": ["France", "Algeria (France)", "Tunisia", "Morocco (France)", "French West Africa", "French Equatorial Africa", "French Cameroons", "French Indo-China", "Cambodia", "Cochin China", "Laos", "French Somaliland", "Madagascar (France)", "Syria (France)", "New Caledonia", "French Guiana", "Congo (France)", "Martinique", "Guadeloupe"]},
+        {"nom": "URSS", "couleur": "#b0463f", "pays": ["USSR", "Armenia", "Mongolia"]},
+        {"nom": "Dictatures qui menacent la paix (Italie, Allemagne, Japon)", "couleur": "#8a63b8", "pays": ["Germany", "Italy", "Libya", "Eritrea (Italy)", "Ethiopia (Italy)", "Italian Somaliland", "Empire of Japan"]},
+        {"nom": "États-Unis", "couleur": "#45a99f", "pays": ["United States", "Philippines", "Puerto Rico", "Guam"]}
+      ],
+      "etiquettes": [["URSS", 60, 80], ["États-Unis", 40, -100], ["Allemagne", 51, 10], ["Japon", 37, 138], ["Chine", 33, 103], ["France", 46.6, 2.4], ["Empire britannique", 23, 79]]
+    },
+    {
+      "id": "gm2", "court": "1939-1945", "titre": "La Seconde Guerre mondiale", "debut": 1939, "fin": 1945, "fond": 1938,
+      "resume": "La carte montre 1942, l'apogée de l'Axe, avant Stalingrad et El-Alamein.",
+      "camps": [
+        {"nom": "Axe et alliés de l'Axe", "couleur": "#8a63b8", "pays": ["Germany", "Italy", "Libya", "Empire of Japan", "Hungary", "Romania", "Bulgaria", "Finland", "Siam"]},
+        {"nom": "Occupé par l'Axe en 1942", "couleur": "#b79ad6", "pays": ["France", "Belgium", "Netherlands", "Luxembourg", "Denmark", "Norway", "Poland", "Czechoslovakia", "Yugoslavia", "Albania", "Greece", "Estonia", "Latvia", "Lithuania", "Dutch East Indies", "French Indo-China", "Cambodia", "Cochin China", "Laos", "Philippines", "Malaysia", "Brunei", "Hong Kong", "Guam"]},
+        {"nom": "Alliés", "couleur": "#5b84d0", "pays": ["United Kingdom", "Canada", "Australia", "New Zealand", "British Raj", "India", "Ceylon", "Egypt", "Sudan", "Kenya", "Uganda", "Nigeria", "Gold Coast", "Sierra Leone", "Gambia, The", "British Somaliland", "Tanzania, United Republic of", "Northern Rhodesia", "Southern Rhodesia", "Botswana", "Union of South Africa", "Belgian Congo", "Ethiopia (Italy)", "Eritrea (Italy)", "Italian Somaliland", "Mandatory Palestine (GB)", "Israel", "Mesopotamia (GB)", "Iran", "United States", "Puerto Rico", "Brazil", "Mexico", "Cuba", "USSR", "Armenia", "Mongolia", "Chinese warlords", "French Equatorial Africa", "French West Africa", "French Cameroons", "Algeria (France)", "Tunisia", "Morocco (France)", "Madagascar (France)", "Syria (France)", "French Somaliland"]}
+      ],
+      "zones": [
+        [1, [[59.9, 29.5], [59.0, 31.5], [57.4, 31.8], [56.3, 34.3], [55.0, 34.2], [53.2, 36.5], [51.7, 39.2], [49.8, 40.6], [48.7, 44.4], [46.5, 44.0], [43.4, 44.8], [43.1, 42.0], [44.6, 38.0], [45.3, 36.6], [46.2, 33.0], [46.5, 30.7], [46.6, 28.3], [48.2, 26.0], [50.5, 24.0], [52.2, 23.2], [54.0, 23.5], [55.3, 21.0], [57.5, 21.6], [59.4, 24.6]]],
+        [1, [[41.0, 121.5], [40.0, 113.0], [37.8, 110.8], [34.6, 110.5], [34.0, 113.5], [30.4, 112.0], [28.5, 113.0], [28.0, 116.0], [30.0, 119.5], [31.0, 122.0], [35.0, 119.6], [37.5, 122.5], [39.2, 118.0]]],
+        [1, [[53.3, 121.0], [50.0, 127.5], [48.4, 134.8], [45.0, 133.0], [42.6, 130.5], [40.0, 124.4], [41.0, 119.5], [45.0, 116.5], [49.5, 117.0]]],
+        [1, [[24.0, 112.0], [23.8, 114.5], [22.4, 114.6], [22.3, 112.8]]]
+      ],
+      "etiquettes": [["Reich", 51, 10], ["URSS", 60, 75], ["États-Unis", 40, -100], ["Royaume-Uni", 53.5, -2], ["Japon", 37, 138], ["Chine", 30, 104], ["Indes néerlandaises", -3, 114]]
+    },
+    {
+      "id": "gf1", "court": "1946-1955", "titre": "La Guerre froide commence", "debut": 1946, "fin": 1955, "fond": 1945,
+      "resume": "Deux blocs se forment autour des États-Unis et de l'URSS. L'Asie se décolonise.",
+      "camps": [
+        {"nom": "Bloc de l'Ouest", "couleur": "#4f7fd0", "pays": ["United States", "Puerto Rico", "Canada", "United Kingdom", "France", "Italy", "Belgium", "Netherlands", "Luxembourg", "Denmark", "Norway", "Iceland", "Portugal", "Greece", "Turkey", "Germany (USA)", "Germany (UK)", "Germany (France)", "Saar Protectorate", "Japan (USA)", "Korea (USA)", "Taiwan", "Australia", "New Zealand", "Philippines", "Thailand", "Pakistan", "Mexico", "Brazil", "Argentina", "Chile", "Colombia", "Peru", "Venezuela", "Ecuador", "Bolivia", "Paraguay", "Uruguay", "Cuba", "Dominican Republic", "Haiti", "Honduras", "Nicaragua", "Costa Rica", "Panama", "Guatemala"]},
+        {"nom": "Bloc de l'Est", "couleur": "#c8504a", "pays": ["USSR", "Germany (Soviet)", "Poland", "Czechoslovakia", "Hungary", "Romania", "Bulgaria", "Albania", "China", "Manchuria", "Mongolia", "Korea (USSR)", "Tonkin"]},
+        {"nom": "Encore colonies", "couleur": "#b08d55", "pays": ["Algeria", "Tunisia", "Morocco", "Annam", "Cochin China", "Cambodia", "Laos", "Madagascar (France)", "Senegal", "Mali", "Niger", "Chad", "Mauritania", "Ivory Coast", "Guinea", "Angola (Portugal)", "Mozambique (Portugal)", "Guinea-Bissau (Portugal)", "Kenya", "Uganda", "Nigeria", "Gold Coast", "Sierra Leone", "Gambia, The", "Tanzania, United Republic of", "Northern Rhodesia", "Rhodesia", "Nyasaland", "Botswana", "Somalia", "British Somaliland", "Sudan", "Eritrea", "Zaire", "Congo", "Dutch Guinea", "Hong Kong", "Malaysia", "Brunei", "Southern Cameroon"]}
+      ],
+      "zones": [[1, [[23.4, 102.2], [22.8, 105.3], [22.0, 108.0], [20.0, 106.7], [17.0, 107.4], [17.0, 106.4], [18.8, 105.0], [20.5, 104.4], [21.6, 102.8]]]],
+      "etiquettes": [["États-Unis", 40, -100], ["URSS", 60, 80], ["Chine", 33, 103], ["Inde", 22, 79], ["Europe de l'Ouest", 49, 1], ["Afrique coloniale", 5, 20]]
+    },
+    {
+      "id": "coex", "court": "1956-1962", "titre": "Décolonisation et crises : Suez, Budapest, Cuba", "debut": 1956, "fin": 1962, "fond": 1960,
+      "resume": "Les blocs coexistent mais s'affrontent par crises. L'Afrique devient indépendante et un tiers-monde non aligné apparaît.",
+      "camps": [
+        {"nom": "Bloc de l'Ouest et alliés", "couleur": "#4f7fd0", "pays": ["United States", "Puerto Rico", "Canada", "United Kingdom", "France", "Italy", "Belgium", "Netherlands", "Luxembourg", "Denmark", "Norway", "Iceland", "Portugal", "Spain", "Greece", "Turkey", "West Germany", "Japan", "Korea, Republic of", "Taiwan", "Australia", "New Zealand", "Philippines", "Thailand", "Pakistan", "Iran", "Israel", "Vietnam"]},
+        {"nom": "Bloc de l'Est", "couleur": "#c8504a", "pays": ["USSR", "East Germany", "Poland", "Czechoslovakia", "Hungary", "Romania", "Bulgaria", "Albania", "China", "Mongolia", "Korea, Democratic People's Republic of", "Cuba"]},
+        {"nom": "Non-alignés (Bandung, Belgrade)", "couleur": "#c9a44e", "pays": ["Egypt", "Syria", "Iraq", "India", "Indonesia", "Yugoslavia", "Ghana", "Guinea", "Mali", "Burma", "Cambodia", "Sri Lanka", "Afghanistan", "Ethiopia", "Saudi Arabia", "Yemen", "Sudan", "Morocco", "Tunisia", "Somalia", "Nepal", "Lebanon", "Cyprus"]},
+        {"nom": "Encore colonies", "couleur": "#8c7860", "pays": ["Algeria", "Angola", "Mozambique", "Guinea-Bissau", "Kenya", "Uganda", "Tanzania, United Republic of", "Zambia", "Zimbabwe", "Malawi", "Botswana", "Namibia", "Spanish Sahara", "Spanish Guinea", "Spanish Morocco", "Hong Kong", "Brunei", "Djibouti", "French Guiana"]}
+      ],
+      "zones": [[1, [[23.4, 102.2], [22.8, 105.3], [22.0, 108.0], [20.0, 106.7], [17.0, 107.4], [17.0, 106.4], [18.8, 105.0], [20.5, 104.4], [21.6, 102.8]]]],
+      "etiquettes": [["États-Unis", 40, -100], ["URSS", 60, 80], ["Chine", 33, 103], ["Inde", 22, 79], ["Égypte", 26, 30], ["Yougoslavie", 44, 19]]
+    },
+    {
+      "id": "detente", "court": "1963-1975", "titre": "La Détente et ses guerres", "debut": 1963, "fin": 1975, "fond": 1960,
+      "resume": "Les deux Grands négocient, mais la guerre fait rage au Vietnam et au Proche-Orient. La Chine rompt avec l'URSS.",
+      "camps": [
+        {"nom": "Bloc de l'Ouest et alliés", "couleur": "#4f7fd0", "pays": ["United States", "Puerto Rico", "Canada", "United Kingdom", "France", "Italy", "Belgium", "Netherlands", "Luxembourg", "Denmark", "Norway", "Iceland", "Portugal", "Spain", "Greece", "Turkey", "West Germany", "Japan", "Korea, Republic of", "Taiwan", "Australia", "New Zealand", "Philippines", "Thailand", "Iran", "Israel", "Vietnam", "Saudi Arabia", "Pakistan"]},
+        {"nom": "Bloc de l'Est", "couleur": "#c8504a", "pays": ["USSR", "East Germany", "Poland", "Czechoslovakia", "Hungary", "Romania", "Bulgaria", "Mongolia", "Korea, Democratic People's Republic of", "Cuba"]},
+        {"nom": "Chine (rupture avec l'URSS)", "couleur": "#dd8246", "pays": ["China", "Albania"]},
+        {"nom": "Non-alignés", "couleur": "#c9a44e", "pays": ["Egypt", "Syria", "Iraq", "India", "Indonesia", "Yugoslavia", "Algeria", "Libya", "Tanzania, United Republic of", "Zambia", "Ghana", "Guinea", "Mali", "Burma", "Cambodia", "Sri Lanka", "Afghanistan", "Yemen", "Sudan", "Somalia", "Nepal", "Lebanon", "Cyprus"]},
+        {"nom": "Encore colonies ou pouvoir blanc", "couleur": "#8c7860", "pays": ["Angola", "Mozambique", "Guinea-Bissau", "Zimbabwe", "Namibia", "South Africa", "Spanish Sahara", "Hong Kong", "Djibouti"]}
+      ],
+      "zones": [[1, [[23.4, 102.2], [22.8, 105.3], [22.0, 108.0], [20.0, 106.7], [17.0, 107.4], [17.0, 106.4], [18.8, 105.0], [20.5, 104.4], [21.6, 102.8]]]],
+      "etiquettes": [["États-Unis", 40, -100], ["URSS", 60, 80], ["Chine", 33, 103], ["Inde", 22, 79], ["Vietnam", 14, 108]]
+    },
+    {
+      "id": "finGF", "court": "1976-1991", "titre": "La fin de la Guerre froide", "debut": 1976, "fin": 1991, "fond": 1960,
+      "resume": "L'URSS avance en Afrique et envahit l'Afghanistan, puis s'épuise. Le mur tombe en 1989, l'URSS disparaît en 1991.",
+      "camps": [
+        {"nom": "Bloc de l'Ouest et alliés", "couleur": "#4f7fd0", "pays": ["United States", "Puerto Rico", "Canada", "United Kingdom", "France", "Italy", "Belgium", "Netherlands", "Luxembourg", "Denmark", "Norway", "Iceland", "Portugal", "Spain", "Greece", "Turkey", "West Germany", "Japan", "Korea, Republic of", "Taiwan", "Australia", "New Zealand", "Philippines", "Thailand", "Israel", "Egypt", "Saudi Arabia", "Pakistan", "South Africa", "Zaire"]},
+        {"nom": "Bloc de l'Est et régimes proches", "couleur": "#c8504a", "pays": ["USSR", "East Germany", "Poland", "Czechoslovakia", "Hungary", "Romania", "Bulgaria", "Mongolia", "Korea, Democratic People's Republic of", "Cuba", "Vietnam", "Laos", "Cambodia", "Angola", "Mozambique", "Ethiopia", "Afghanistan", "Nicaragua"]},
+        {"nom": "Chine", "couleur": "#dd8246", "pays": ["China"]},
+        {"nom": "Révolution islamique (Iran)", "couleur": "#4f9a6a", "pays": ["Iran"]},
+        {"nom": "Non-alignés", "couleur": "#c9a44e", "pays": ["India", "Indonesia", "Yugoslavia", "Algeria", "Libya", "Iraq", "Syria", "Tanzania, United Republic of", "Zambia", "Zimbabwe", "Burma"]}
+      ],
+      "etiquettes": [["États-Unis", 40, -100], ["URSS", 60, 80], ["Chine", 33, 103], ["Inde", 22, 79], ["Iran", 32, 54]]
+    },
+    {
+      "id": "apres", "court": "1992-2021", "titre": "Le monde après la Guerre froide", "debut": 1992, "fin": 2021, "fond": 2000,
+      "resume": "Les États-Unis dominent, l'OTAN s'élargit, la mondialisation s'accélère et la Chine monte.",
+      "camps": [
+        {"nom": "OTAN", "couleur": "#4f7fd0", "pays": ["United States", "Puerto Rico", "Canada", "United Kingdom", "France", "Germany", "Italy", "Belgium", "Netherlands", "Luxembourg", "Denmark", "Greenland", "Norway", "Iceland", "Portugal", "Spain", "Greece", "Turkey", "Poland", "Czech Republic", "Hungary", "Bulgaria", "Romania", "Slovakia", "Slovenia", "Estonia", "Latvia", "Lithuania", "Albania", "Croatia"]},
+        {"nom": "Alliés des États-Unis", "couleur": "#86b0e6", "pays": ["Japan", "Korea, Republic of", "Australia", "New Zealand", "Israel", "Taiwan", "Philippines", "Saudi Arabia"]},
+        {"nom": "Russie et proches", "couleur": "#c8504a", "pays": ["Russia", "Byelarus", "Armenia", "Kazakhstan", "Kyrgyzstan", "Tajikistan"]},
+        {"nom": "Chine", "couleur": "#dd8246", "pays": ["China", "Hong Kong"]},
+        {"nom": "Grands émergents", "couleur": "#c9a44e", "pays": ["India", "Brazil", "South Africa", "Indonesia", "Mexico"]}
+      ],
+      "etiquettes": [["États-Unis", 40, -100], ["Russie", 61, 90], ["Chine", 33, 103], ["Union européenne", 49, 8], ["Inde", 22, 79], ["Brésil", -10, -52]]
+    },
+    {
+      "id": "auj", "court": "Depuis 2022", "titre": "Le retour des blocs", "debut": 2022, "fin": 3000, "fond": 2010,
+      "resume": "Depuis l'invasion de l'Ukraine, l'Occident, la Russie et ses partenaires et un « Sud global » se distinguent.",
+      "camps": [
+        {"nom": "OTAN (32 membres)", "couleur": "#4f7fd0", "pays": ["United States", "Puerto Rico", "Canada", "United Kingdom", "France", "Germany", "Italy", "Belgium", "Netherlands", "Luxembourg", "Denmark", "Greenland", "Norway", "Iceland", "Portugal", "Spain", "Greece", "Turkey", "Poland", "Czech Republic", "Hungary", "Bulgaria", "Romania", "Slovakia", "Slovenia", "Estonia", "Latvia", "Lithuania", "Albania", "Croatia", "Montenegro", "Macedonia", "Finland", "Sweden"]},
+        {"nom": "Alliés des États-Unis", "couleur": "#86b0e6", "pays": ["Japan", "Korea, Republic of", "Australia", "New Zealand", "Israel", "Taiwan", "Philippines"]},
+        {"nom": "Ukraine (envahie)", "couleur": "#e8c845", "pays": ["Ukraine"]},
+        {"nom": "Russie et partenaires", "couleur": "#c8504a", "pays": ["Russia", "Byelarus", "Iran", "Korea, Democratic People's Republic of"]},
+        {"nom": "Chine", "couleur": "#dd8246", "pays": ["China", "Hong Kong"]},
+        {"nom": "Autres membres des BRICS élargis", "couleur": "#c9a44e", "pays": ["India", "Brazil", "South Africa", "Egypt", "Ethiopia", "United Arab Emirates", "Indonesia"]}
+      ],
+      "etiquettes": [["États-Unis", 40, -100], ["Russie", 61, 90], ["Chine", 33, 103], ["Union européenne", 49, 8], ["Inde", 22, 79], ["Iran", 32, 54], ["Ukraine", 49, 32]]
+    }
+  ]
+}

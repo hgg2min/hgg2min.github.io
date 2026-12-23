@@ -1,0 +1,11 @@
+Les fichiers globe-front-<année>.json de ce dossier sont des versions simplifiées des cartes
+« historical-basemaps » d'André Ourednik et contributeurs :
+https://github.com/aourednik/historical-basemaps
+
+Ils sont distribués sous la même licence que l'original, la GNU General Public License version 3
+(GPL-3.0) : https://www.gnu.org/licenses/gpl-3.0.txt
+La source complète est le dépôt ci-dessus ; la seule modification est la simplification des tracés,
+faite par outils/carte/generer-frontieres.py.
+
+Ces frontières sont approximatives (elles servent à montrer des camps à l'échelle du monde, pas des
+tracés précis).
