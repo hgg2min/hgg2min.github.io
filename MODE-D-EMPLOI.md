@@ -307,6 +307,7 @@ Page **Globe** (menu ☰, ou Outils de révision → « Se repérer » → « Le
 
 - Il contient les filtres (époque, chapitre, « Avec flèches », recherche) et la liste des événements. Toucher un événement ouvre sa fiche à la place de la liste, avec « ← Tous les événements », « Précédent » et « Suivant ».
 - **Le replier** : le bouton ‹ en haut du panneau ; il reste un bouton « Chronologie » pour le rouvrir. Le choix est retenu d'une visite à l'autre.
+- **En lien avec cet événement** : sous chaque événement, des clés d'analyse (acteurs, frontière, passage stratégique…) et les autres événements à rapprocher, chacun avec la raison en une ligne. Survoler un événement lié le montre sur la carte ; le toucher l'ouvre.
 - Sous chaque événement, un **résumé de la fiche** (« Dans la fiche : … ») avec un lien « Ouvrir la fiche entière ». Quand aucun article précis ne correspond, c'est « Le chapitre en bref » (le début de l'introduction).
 - Les **batailles** s'ouvrent depuis leur événement (« Voir la bataille phase par phase »). Les **grands axes** ne sont plus dans le panneau : ils restent à l'adresse `globe.html#axes` (les batailles à `globe.html#batailles`).
 
@@ -327,8 +328,8 @@ Page **Globe** (menu ☰, ou Outils de révision → « Se repérer » → « Le
 
 Comme dans un jeu vidéo, le globe n'affiche que ce qui est à l'écran et utile à cette distance.
 
-- **Chronologie** : de loin, seuls les grands repères (événements avec des mouvements, un zoom ou une bataille) ; les autres points apparaissent en zoomant, sans se chevaucher. Quand un événement est ouvert, les autres restent sur le globe : on peut en toucher un pour passer à lui.
-- **Surfaces colorées** : un événement ouvert montre « Qui tient quoi » à son époque (pays coloriés par camp, avec la légende), sauf sur la carte d'un canal ou d'un détroit, pour garder la géographie lisible.
+- **Chronologie** : de loin, seuls les grands repères (événements avec des mouvements, un zoom ou une bataille) ; les autres points apparaissent en zoomant, sans se chevaucher. **Un événement ouvert est seul sur la carte** (avec ses flèches), pour ne pas s'y perdre : on passe aux autres par « En lien avec cet événement », « Précédent / Suivant » ou « ← Tous les événements ».
+- **Surfaces colorées** (« qui tient quoi ») : seulement quand on regarde une **époque** (boutons du panneau), jamais sur un événement ouvert.
 - **Tout est légendé** : points, routes, couleurs du relief, camps, flèches.
 - La carte est dessinée à la finesse de l'écran (Retina comprise).
 - **Canaux et détroits** : dès qu'on est assez près (Suez, Panama, Gibraltar, Malacca, Bab el-Mandeb, Ormuz, détroits turcs, Taïwan), la carte du passage s'affiche toute seule avec **sa propre légende** : ce qu'on voit (canal, ports, lacs, fleuve, rives) expliqué en une ligne. À Suez, le canal est tracé précisément et le **Nil** est nommé à côté. Sur téléphone, la légende ne garde que les noms ; les explications sont dans la fiche.
@@ -406,10 +407,13 @@ Sur téléphone, l'accueil va droit au but (l'explication est sur l'écran de l'
 Le nouveau design de l'accueil est **en essai** : seul le **compte administrateur** le voit. Tous les autres gardent l'accueil habituel. La page Globe, elle, reste la même pour tout le monde.
 
 - Quand le compte administrateur est reconnu (il faut être connecté une fois avec internet sur l'appareil), l'accueil ouvre tout seul la page `apercu.html`. Si ton compte est bien administrateur, tu vois **⚑ Signalements** dans le menu ☰ → Compte.
-- L'aperçu est **clair et sobre** : blanc, bleu du ciel, un seul bleu d'accent. En haut, un ciel avec des **nuages en 3D** fabriqués pour le site, la recherche, « Outils de révision » et « Défi du jour ». Puis « Le programme », « Aujourd'hui » et « Ta prépa ».
+- L'aperçu est **clair et sobre** : blanc, bleu du ciel, une seule encre bleu nuit. En haut, un ciel avec des **nuages en 3D** fabriqués pour le site, le titre, la recherche et un seul bouton. Puis « Le programme », « Aujourd'hui » et « Ta prépa ».
+- **Pas de barre en haut** : trois petits points discrets en haut à gauche ouvrent le menu. Le menu de côté a un nouveau dessin (panneau détaché du bord, grands titres, une seule couleur), sur toutes les pages du compte administrateur.
+- **Un seul bouton** : tant que le défi du jour n'est pas fait, il s'appelle **S'entraîner** ; il lance le défi tout de suite puis ouvre la page des outils de révision. Une fois le défi fait, il devient **Outils de révision**. Les raccourcis de « Aujourd'hui » suivent la même règle (défi d'abord, puis l'exercice choisi). Lire une fiche reste libre, et le menu donne toujours accès à tout.
 - À l'entrée, on **traverse les nuages** (2,5 secondes ; un clic, Échap ou Entrée pour passer ; rien ne bouge si l'ordinateur demande moins d'animations).
-- « Le programme » s'ouvre en trois temps : les modules en **grandes cartes qu'on fait défiler** (chacune porte l'événement qui la résume : 1989 chute du mur de Berlin, 2021 porte-conteneurs bloqué à Suez, 1993 poignée de main Rabin-Arafat, 1972 rencontre Nixon-Mao), les thèmes sur une frise du temps, puis les chapitres en voyage autour d'un globe. Le **cours d'économie** n'est pas un thème : il est présenté à part, **en parallèle de tous les thèmes**.
-- Les cartes des modules montrent pour l'instant **l'année en grand** : les vraies photos viendront quand les sites de photos seront autorisés.
+- « Le programme » s'ouvre en trois temps : les **4 modules en carrés** sur toute la largeur, sans défilement (2 par 2 sur téléphone ; chacun porte l'événement qui le résume, et les chiffres de l'année s'écartent au survol : 1989 chute du mur de Berlin, 2021 porte-conteneurs bloqué à Suez, 1993 poignée de main Rabin-Arafat, 1972 rencontre Nixon-Mao), les thèmes sur une frise du temps, puis les chapitres en voyage autour d'un globe. Le **cours d'économie** n'est pas un thème : il est présenté à part, **en parallèle de tous les thèmes**.
+- « Aujourd'hui » : **Reprendre** (seulement la dernière page ouverte), **3 exercices recommandés** et ton **classement**, alignés sur les mêmes colonnes que les modules. « Ta prépa » : le calendrier et l'avancement, deux blocs de même taille.
+- Les cartes des modules montrent pour l'instant **l'année en grand** : les photos en noir et blanc viendront quand les sites de photos seront autorisés.
 - Réglages des événements et des repères : `parcours.json` (`evenement`, `annee`, `photo` facultative pour un module). Code : `outils/assets/parcours.js` et `parcours.css`, gabarit `outils/gabarits/apercu.html`. Nuages : `outils/parcours/nuages.cpp` puis `nuages.py` (images `nuage-1` à `nuage-5`), à relancer seulement pour changer leur forme.
 - Le site étant sur un dépôt public, quelqu'un qui s'y connaît peut quand même trouver ces nouveautés : ce n'est pas un coffre-fort.
 - Pour les montrer à tout le monde plus tard : remplacer l'accueil (`accueil.html`) par l'aperçu.
@@ -459,6 +463,11 @@ Onglet « Statistiques » des flashcards : tout tient sur un seul écran, sans d
 
 Chaque navigateur ouvert sur le site envoie un signal anonyme toutes les minutes. Ce signal ne contient que l'heure, aucune donnée personnelle.
 Seuls les comptes déclarés administrateurs voient, dans le menu ☰ (section Compte), le nombre de personnes en ligne et le nombre de visiteurs du jour.
+
+**Pays et région des comptes.** Sous chaque nom (liste « en ligne » et « 👥 Comptes et exclusions »), l'administrateur voit le pays et la région **approximatifs** de la personne, par exemple « Île-de-France, France ». Ils sont estimés par le service ipwho.is d'après sa connexion ; l'adresse IP n'est ni gardée ni enregistrée. Chacun en est informé sur l'écran de connexion et dans la section Compte.
+- ⚠ **À faire une fois** : publier les nouvelles règles (copier tout le fichier **`firestore.rules`** dans la console Firebase → Firestore Database → Règles → Publier). Tant que ce n'est pas fait, rien ne change dans la liste.
+- Le lieu d'une personne n'apparaît qu'à **sa prochaine visite** (avant : « lieu pas encore connu »).
+- C'est une estimation : en 4G, on voit souvent la région parisienne ; avec un VPN, on voit le lieu du VPN.
 
 Mise en place (une seule fois, dans la console Firebase, projet hgg-cb0c6) :
 1. **Firestore → Règles** : coller le contenu du fichier `firestore.rules` puis « Publier ».

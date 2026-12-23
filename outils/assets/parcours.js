@@ -14,27 +14,14 @@
   let stop = () => {};
 
   /* ---------- 1. les modules : de grandes cartes, un événement par module, qu'on fait défiler naturellement ---------- */
-  let place = 0;
+  
   function modules() {
     view.innerHTML = `<div class="mods">${D.modules.map((m) => `
       <a class="mod" href="#m${m.n}">
-        <span class="mod-img${m.photo ? '' : ' sans'}">${m.photo ? `<img src="assets/parcours/${m.photo}" alt="" loading="lazy" draggable="false">` : `<span class="mod-annee">${esc(m.annee)}</span>`}
-          <span class="mod-ev">${esc(m.evenement)}${m.photo ? `, ${esc(m.annee)}` : ''}</span></span>
+        <span class="mod-img${m.photo ? '' : ' sans'}">${m.photo ? `<img src="assets/parcours/${m.photo}" alt="" loading="lazy" draggable="false">` : ''}<span class="mod-annee">${esc(m.annee)}</span>
+          <span class="mod-ev">${esc(m.evenement)}</span></span>
         <small>Module ${m.n}</small><b>${esc(m.titre)}</b><i>${m.nb ? pl(m.nb, 'fiche') : 'Bientôt'}</i>
-      </a>`).join('')}</div>
-      <div class="mods-nav"><button type="button" data-d="-1" aria-label="Modules précédents">←</button><button type="button" data-d="1" aria-label="Modules suivants">→</button></div>`;
-    const bande = view.querySelector('.mods'), nav = view.querySelector('.mods-nav'), [g, d] = nav.children;
-    const etat = () => {
-      place = bande.scrollLeft;
-      nav.hidden = bande.scrollWidth <= bande.clientWidth + 8;
-      g.disabled = bande.scrollLeft < 8; d.disabled = bande.scrollLeft > bande.scrollWidth - bande.clientWidth - 8;
-    };
-    nav.addEventListener('click', (e) => { const b = e.target.closest('[data-d]'); if (b) bande.scrollBy({ left: +b.dataset.d * (bande.firstElementChild.offsetWidth + 18), behavior: calm ? 'instant' : 'smooth' }); });
-    bande.scrollLeft = place;
-    bande.addEventListener('scroll', etat, { passive: true });
-    addEventListener('resize', etat);
-    etat();
-    stop = () => removeEventListener('resize', etat);
+      </a>`).join('')}</div>`;
   }
 
   /* ---------- 2. les thèmes d'un module : sur une frise quand ils sont datés ---------- */

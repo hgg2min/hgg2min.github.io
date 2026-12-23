@@ -750,6 +750,9 @@ mark.cw.plus{background:color-mix(in srgb,#1C5FA8 18%,transparent)}
       `<div class="days" title="14 derniers jours">${days.map(([k, v]) => `<i title="${k}${v != null ? ' : ' + v + '/10' : ''}" style="${v != null ? `background:${v >= 8 ? '#1E7A4C' : v >= 5 ? '#C2410C' : '#C62828'}` : ''}">${v ?? ''}</i>`).join('')}</div>`;
   }
   let Q = [], idx = 0, score = 0;
+  // Venu du bouton « S'entraîner » de l'accueil : le défi démarre tout de suite, puis on arrive sur la page demandée.
+  let suite = null, auto = false;
+  try { const s = sessionStorage.getItem('defi-suite'); sessionStorage.removeItem('defi-suite'); if (location.hash === '#defi' && /^[\w-]+\.html(#[\w-]+)?$/.test(s || '')) { suite = s; auto = true; } } catch (e) {}
   // défi interrompu : on le reprend à la question où on s'était arrêté (le jour même : les questions changent chaque jour)
   const dfRun = () => { const R = window.HGG_RUN && HGG_RUN.get('defi'); return R && R.d === today() && R.idx < 10 ? R : null; };
   function dfResume(R) {
@@ -758,6 +761,12 @@ mark.cw.plus{background:color-mix(in srgb,#1C5FA8 18%,transparent)}
   }
   function startDefi() {
     const hist = load('hgg-defi', {}), R = dfRun();
+    if (suite && hist[today()] != null && !startDefi.replay) { location.replace(suite); return; }
+    if (auto) {   // une seule fois : quitter le défi ramène ensuite à son écran habituel
+      auto = false;
+      if (R) return dfResume(R);
+      Q = questions(); idx = 0; score = 0; dfKeep(0); show(); if (window.HGG_REVEAL) HGG_REVEAL(pane.querySelector('.qcard')); scrollTo(0, 0); return;
+    }
     if (R && HGG_RUN.live('defi')) return dfResume(R);
     if (hist[today()] != null && !startDefi.replay && !R) {
       pane.innerHTML = head(hist) + `<div class="qcard end"><b>${hist[today()]}/10</b><p>Défi du jour déjà fait. Reviens demain pour une nouvelle série et allonger ta série de jours !</p><button class="btn" type="button" id="replay">Rejouer pour s'entraîner</button></div>`;
@@ -783,6 +792,12 @@ mark.cw.plus{background:color-mix(in srgb,#1C5FA8 18%,transparent)}
       if (window.HGG_RUN) HGG_RUN.del('defi');
       if (hist[today()] == null) { hist[today()] = score; save('hgg-defi', hist); if (score === Q.length && window.HGG_PTS) setTimeout(() => HGG_PTS.add('defi', 30, { at: pane.querySelector('.qcard.end b') }), 300); }   // défi parfait : +30
       pane.innerHTML = head(load('hgg-defi', {})) + `<div class="qcard end"><b>${score}/10</b><p>${score >= 8 ? 'Excellent !' : score >= 5 ? 'Pas mal, continue demain !' : 'Révise les flashcards et retente demain.'}</p><a class="btn" href="revision.html">Réviser les flashcards</a></div>`;
+      if (suite) {
+        const vers = suite; suite = null;
+        const a = pane.querySelector('.qcard.end .btn'); a.href = vers; a.textContent = 'Continuer →';
+        a.insertAdjacentHTML('beforebegin', '<p>Direction les révisions…</p>');
+        setTimeout(() => location.assign(vers), 3200);
+      }
       return;
     }
     const { c, opts } = Q[idx], g = DATA.groups[c.type], f = fiche[c.f];

@@ -200,6 +200,37 @@ window.HGG_CLOUD.calendarToken = async () => {
 };
 window.dispatchEvent(new Event('hgg-cloud'));
 
+// ---------- lieu approximatif d'un compte (pays et région), pour que l'administrateur sache d'où viennent les comptes ----------
+// Estimé par le service public ipwho.is d'après la connexion de l'appareil (il ne reçoit rien d'autre). L'adresse IP
+// n'est ni gardée ni enregistrée. Le résultat est retenu 12 h sur l'appareil (clé sans « hgg- » : non synchronisée).
+async function lieu() {
+  try {
+    const c = JSON.parse(localStorage.getItem('lieu') || 'null');
+    if (c && Date.now() - c.at < 12 * 3600e3) return c;
+    const stop = new AbortController(); setTimeout(() => stop.abort(), 6000);
+    const x = await (await fetch('https://ipwho.is/?lang=fr', { signal: stop.signal, referrerPolicy: 'no-referrer' })).json();
+    if (!x || x.success === false || !x.country_code) return null;
+    const L = { pays: String(x.country_code).slice(0, 2), region: String(x.region || '').slice(0, 60), at: Date.now() };
+    localStorage.setItem('lieu', JSON.stringify(L));
+    return L;
+  } catch (e) { return null; }
+}
+// fiche du compte (nom, dernière visite, lieu) pour la liste de l'administrateur
+async function ficheCompte(u) {
+  const ref_ = doc(db, 'comptes', u.uid), base = { nom: String(u.displayName || pseudo()).slice(0, 60), vu: serverTimestamp() };
+  const L = await lieu();
+  if (user !== u) return;
+  // tant que les nouvelles règles Firestore ne sont pas publiées, le lieu est refusé : on enregistre alors sans lui
+  if (L) await setDoc(ref_, { ...base, pays: L.pays, region: L.region }).catch(() => setDoc(ref_, base));
+  else await setDoc(ref_, base, { merge: true });
+}
+function ouEst(x) {
+  if (!x || !x.pays) return '';
+  let pays = x.pays;
+  try { pays = new Intl.DisplayNames(['fr'], { type: 'region' }).of(x.pays); } catch (e) {}
+  return (x.region ? x.region + ', ' : '') + pays;
+}
+
 // ---------- présence : chaque navigateur ouvert sur le site signale « je suis là » toutes les minutes ----------
 // Document anonyme presence/<identifiant aléatoire> = { at: heure du serveur }. Aucune donnée personnelle.
 // Seuls les comptes administrateurs (document admins/<uid> créé à la main dans la console Firebase) peuvent compter.
@@ -250,6 +281,7 @@ async function loadWho() {
       if (!p || p.t < t) people.set(x.uid, { nom: x.nom || 'Sans nom', t, on: on || (p && p.on) });
       else if (on) p.on = true;
     });
+    try { (await getDocs(query(collection(db, 'comptes'), orderBy('vu', 'desc'), limit(500)))).forEach((d) => { const p = people.get(d.id); if (p) p.ou = ouEst(d.data()); }); } catch (e) {}
     who = { list: [...people.values()].sort((a, b) => (b.on - a.on) || (b.t - a.t)), anonOn, anonDay };
   } catch (e) { who = { err: e.code || e.message }; }
   showLive();
@@ -260,7 +292,7 @@ async function loadAccounts() {
   try {
     const [cs, bs] = await Promise.all([getDocs(query(collection(db, 'comptes'), orderBy('vu', 'desc'), limit(500))), getDocs(collection(db, 'bannis'))]);
     const banned = new Map(bs.docs.map((d) => [d.id, d.data()]));
-    const list = cs.docs.map((d) => ({ id: d.id, nom: d.data().nom || 'Sans nom', vu: d.data().vu ? d.data().vu.toMillis() : 0, ban: banned.has(d.id) }));
+    const list = cs.docs.map((d) => ({ id: d.id, ou: ouEst(d.data()), nom: d.data().nom || 'Sans nom', vu: d.data().vu ? d.data().vu.toMillis() : 0, ban: banned.has(d.id) }));
     for (const [id, x] of banned) if (!list.some((p) => p.id === id)) list.push({ id, nom: x.nom || 'Sans nom', vu: 0, ban: true });
     accs = { list };
   } catch (e) { accs = { err: e.code || e.message }; }
@@ -275,7 +307,7 @@ function showAccounts() {
   if (accs.err) { el.innerHTML = 'Liste impossible (' + e(accs.err) + ') : publie les nouvelles règles Firestore (fichier firestore.rules).'; return; }
   const n = accs.list.filter((p) => !p.ban).length, nb = accs.list.length - n;
   el.innerHTML = `<p class="anon">${n} compte${n > 1 ? 's' : ''} actif${n > 1 ? 's' : ''}${nb ? ` · ${nb} exclu${nb > 1 ? 's' : ''}` : ''}</p><ul>` + accs.list.sort((a, b) => (a.ban - b.ban) || (b.vu - a.vu)).map((p) =>
-    `<li class="${p.ban ? 'ban' : ''}"><span>${e(p.nom)}</span><small>${p.ban ? 'exclu' : when(p.vu)}</small>${p.id === (user && user.uid) ? '<small>toi</small>' : `<button type="button" data-ban="${e(p.id)}" data-nom="${e(p.nom)}" data-on="${p.ban ? 1 : 0}">${p.ban ? 'Réintégrer' : 'Exclure'}</button>`}</li>`).join('') + '</ul>';
+    `<li class="${p.ban ? 'ban' : ''}"><span>${e(p.nom)}${p.ban ? '' : `<i class="ou">${p.ou ? e(p.ou) : 'lieu pas encore connu'}</i>`}</span><small>${p.ban ? 'exclu' : when(p.vu)}</small>${p.id === (user && user.uid) ? '<small>toi</small>' : `<button type="button" data-ban="${e(p.id)}" data-nom="${e(p.nom)}" data-on="${p.ban ? 1 : 0}">${p.ban ? 'Réintégrer' : 'Exclure'}</button>`}</li>`).join('') + '</ul>';
 }
 async function toggleBan(id, nom, isBanned) {
   if (!admin || !user || id === user.uid) return;
@@ -324,7 +356,7 @@ function showLive() {
   const hm = (t) => new Date(t).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
   const e = (x) => String(x).replace(/[<>&"]/g, '');
   w.innerHTML = !who ? 'Chargement…' : who.err ? 'Liste impossible (' + e(who.err) + ') : republie les règles Firestore.'
-    : (who.list.length ? '<ul>' + who.list.map((p) => `<li class="${p.on ? 'on' : ''}"><i></i><span>${e(p.nom)}</span><small>${p.on ? 'en ligne' : 'vu à ' + hm(p.t)}</small></li>`).join('') + '</ul>' : '<p>Aucun compte connecté aujourd\'hui.</p>') +
+    : (who.list.length ? '<ul>' + who.list.map((p) => `<li class="${p.on ? 'on' : ''}"><i></i><span>${e(p.nom)}${p.ou ? `<i class="ou">${e(p.ou)}</i>` : ''}</span><small>${p.on ? 'en ligne' : 'vu à ' + hm(p.t)}</small></li>`).join('') + '</ul>' : '<p>Aucun compte connecté aujourd\'hui.</p>') +
       `<p class="anon">+ ${who.anonOn} visiteur${who.anonOn > 1 ? 's' : ''} sans compte en ligne · ${who.anonDay} aujourd'hui</p>`;
 }
 
@@ -357,8 +389,7 @@ onAuthStateChanged(auth, async (u) => {
   if (window.HGG_GATE) window.HGG_GATE.open();
   // exclusion pendant qu'on est sur le site : on sort tout de suite
   try { unBan = onSnapshot(banRef, (d) => { if (d.exists() && user === u) { kicked = true; signOut(auth); } }, () => {}); } catch (e) {}
-  // fiche du compte (nom + dernière visite) pour la liste de l'administrateur
-  setDoc(doc(db, 'comptes', u.uid), { nom: String(u.displayName || pseudo()).slice(0, 60), vu: serverTimestamp() }).catch(() => {});
+  ficheCompte(u).catch(() => {});
   ref = doc(db, 'users', u.uid);
   beat(true);   // la présence porte maintenant le nom du compte
   diag = 'vérification…'; render();
@@ -390,7 +421,7 @@ function render() {
       (admin ? '<div class="live" title="Navigateurs ayant le site ouvert dans les 2 dernières minutes (visible seulement par toi)"></div><div class="who" hidden></div>' +
         `<button type="button" class="accbtn" data-net="La gestion des comptes demande une connexion internet." aria-expanded="${accOpen}">👥 Comptes et exclusions <em>${accOpen ? '▴' : '▾'}</em></button><div class="accl"${accOpen ? '' : ' hidden'}></div>` +
         `<button type="button" class="accbtn sigbtn" data-net="Les signalements demandent une connexion internet." aria-expanded="${sigOpen}">⚑ Signalements${sigs && sigs.list ? ' (' + sigs.list.length + ')' : ''} <em>${sigOpen ? '▴' : '▾'}</em></button><div class="sigl"${sigOpen ? '' : ' hidden'}></div>` : '') +
-      '<p class="why">Quand tu es connecté, ton nom apparaît dans la liste des personnes en ligne, visible seulement par l\'administrateur du site.</p>'
+      '<p class="why">Quand tu es connecté, ton nom apparaît dans la liste des personnes en ligne, avec ton pays et ta région (estimés d\'après ta connexion, l\'adresse IP n\'est pas gardée). Seul l\'administrateur du site les voit.</p>'
     : '<p class="lab">Compte</p><button type="button" class="in" data-net="La connexion au compte demande internet.">Se connecter avec Google</button>' +
       '<p class="why">Pour retrouver tes cibles « par cœur » et ta progression des flashcards sur tous tes appareils. Données de révision stockées dans Firebase (Google), supprimables sur demande.</p>';
   showLive(); showAccounts(); showSigs();
@@ -414,7 +445,9 @@ function mount() {
     '.hgg-account .who{margin:0 4px 8px;padding:4px 10px 8px;border-left:2px solid rgba(30,122,76,.35);font-size:13px}' +
     '.hgg-account .who ul{list-style:none;margin:0;padding:0;max-height:260px;overflow:auto}' +
     '.hgg-account .who li{display:flex;align-items:center;gap:8px;padding:4px 0}' +
-    '.hgg-account .who li i{width:7px;height:7px;border-radius:50%;background:#B8B2A6;flex:none}.hgg-account .who li.on i{background:#1E9A5C}' +
+    '.hgg-account .accl .ou,.hgg-account .who .ou{display:block;width:auto;height:auto;border-radius:0;background:none!important;font-style:normal;font-size:11.5px;color:#6B6456;overflow:hidden;text-overflow:ellipsis}' +
+    '[data-theme=dark] .hgg-account .accl .ou,[data-theme=dark] .hgg-account .who .ou{color:#A8A297}' +
+    '.hgg-account .who li>i{width:7px;height:7px;border-radius:50%;background:#B8B2A6;flex:none}.hgg-account .who li.on i{background:#1E9A5C}' +
     '.hgg-account .who li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
     '.hgg-account .who small,.hgg-account .who .anon{color:#6B6456;font-size:12px}.hgg-account .who .anon{margin:6px 0 0}' +
     '.hgg-account .live i{width:8px;height:8px;border-radius:50%;background:#1E9A5C;box-shadow:0 0 0 3px rgba(30,154,92,.22);flex:none}' +

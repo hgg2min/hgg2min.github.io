@@ -723,6 +723,22 @@ for (const n of fs.readdirSync(path.join(ASSETS, 'drapeaux'))) fs.copyFileSync(p
     }
     G.events.push(e);
   }
+  // les liens d'analyse de chaque événement (globe-liens.txt) : « année|titre|Clé : explication~…|année titre → pourquoi~… »
+  {
+    const cle = (y, t) => `${y} ${t}`, rang = new Map(G.events.map((e, i) => [cle(e.y, e.t), i]));
+    for (const [n, line] of fs.readFileSync(path.join(ROOT, 'globe-liens.txt'), 'utf8').split('\n').entries()) {
+      if (!line.trim() || line.startsWith('#')) continue;
+      const [y, t, cles, vers] = line.split('|');
+      const faute = (quoi) => console.warn(`⚠ globe-liens.txt, ligne ${n + 1} (« ${t} ») : ${quoi}`);
+      const i = rang.get(cle(y, t));
+      if (i === undefined) { faute('événement introuvable dans globe-evenements.txt'); continue; }
+      const couper = (sep) => (v) => { const k = v.indexOf(sep); return k < 0 ? (faute(`« ${sep.trim()} » manquant dans « ${v} »`), [v, '']) : [v.slice(0, k), v.slice(k + sep.length)]; };
+      G.events[i].l = [(cles || '').split('~').filter(Boolean).map(couper(' : ')),
+        (vers || '').split('~').filter(Boolean).map(couper(' → ')).flatMap(([a, x]) => { const j = rang.get(a); if (j === undefined) faute(`lien inconnu « ${a} »`); return j === undefined || j === i ? [] : [[G.events[j], x]]; })];
+    }
+    const sans_liens = G.events.filter((e) => !e.l);
+    if (sans_liens.length) console.warn(`⚠ ${sans_liens.length} événement(s) du globe sans liens d'analyse (globe-liens.txt) : ${sans_liens.slice(0, 5).map((e) => cle(e.y, e.t)).join(' ; ')}`);
+  }
   // le résumé affiché sous un événement : les puces de son article ; sans article désigné, celui de la fiche qui
   // porte la même date et les mêmes mots (sinon pas de résumé, plutôt qu'un résumé à côté)
   const sans = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -766,6 +782,8 @@ for (const n of fs.readdirSync(path.join(ASSETS, 'drapeaux'))) fs.copyFileSync(p
   const mois = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   const quand = (e) => e.y + Math.max(0, mois.findIndex((m) => e.d.includes(m))) / 12;
   G.events.sort((a, b) => quand(a) - quand(b));
+  // les liens désignent les événements par leur place : à fixer après le tri
+  { const place = new Map(G.events.map((e, i) => [e, i])); for (const e of G.events) if (e.l) e.l[1] = e.l[1].map(([o, x]) => [place.get(o), x]); }
   G.chapitres = ordered.filter((f) => G.events.some((e) => f.file.startsWith(e.c + '-'))).map((f) => [f.file.split('-').slice(0, 3).join('-'), f.court]);
   // règle : toute date placée dans les jeux (placer.json) doit aussi être sur le globe
   {

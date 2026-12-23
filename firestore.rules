@@ -25,10 +25,12 @@ service cloud.firestore {
         && (!('nom' in request.resource.data) || (request.resource.data.nom is string && request.resource.data.nom.size() <= 40));
       allow read: if isAdmin();
     }
-    // liste des comptes (nom + dernière visite) : chacun écrit la sienne, seul l'administrateur la lit
+    // liste des comptes (nom, dernière visite, pays et région approximatifs) : chacun écrit la sienne, seul l'administrateur la lit
     match /comptes/{uid} {
       allow create, update: if allowed() && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['nom', 'vu'])
+        && request.resource.data.keys().hasOnly(['nom', 'vu', 'pays', 'region'])
+        && (!('pays' in request.resource.data) || (request.resource.data.pays is string && request.resource.data.pays.size() <= 2))
+        && (!('region' in request.resource.data) || (request.resource.data.region is string && request.resource.data.region.size() <= 60))
         && request.resource.data.nom is string && request.resource.data.nom.size() <= 60
         && request.resource.data.vu == request.time;
       allow read: if isAdmin();

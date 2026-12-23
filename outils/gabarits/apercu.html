@@ -349,6 +349,8 @@ body .hero>.wrap,body main.wrap,body footer.wrap{max-width:min(1880px,100%);padd
 }
 </script>
 
+<!-- pas de barre en haut sur cet accueil : trois points discrets ouvrent le menu du côté (la barre reste là, cachée, pour le menu) -->
+<button type="button" class="points" id="points" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
 <header class="top">
   <div class="wrap">
     <a class="logo" href="index.html">L'HGG <span>en un peu plus de 2 min</span></a>
@@ -368,12 +370,12 @@ body .hero>.wrap,body main.wrap,body footer.wrap{max-width:min(1880px,100%);padd
     <p class="lead">{{SOUSTITRE}}. Les fiches, le lexique et les exercices au même endroit.</p>
     <form class="search" action="lexique.html" method="get" role="search">
       <label for="q" hidden>Chercher dans le lexique</label>
-      <span class="sw"><input id="q" name="q" type="search" placeholder="Une notion, un acteur, un lieu…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="sugg" aria-expanded="false"><span class="sugg" id="sugg" role="listbox" hidden></span></span>
+      <span class="sw"><input id="q" name="q" type="search" placeholder="Notion, acteur, lieu…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="sugg" aria-expanded="false"><span class="sugg" id="sugg" role="listbox" hidden></span></span>
       <button class="btn primary" type="submit">Chercher</button>
     </form>
     <div class="actions-haut">
-      <a href="reviser.html"><i class="pt"></i>Outils de révision <em>→</em></a>
-      <a id="defi-btn" href="exercices.html#defi" hidden><i class="pt"></i>Défi du jour <small id="defi-sub"></small><em>→</em></a>
+      <a id="entrainer" href="reviser.html"><span id="entrainer-t">S'entraîner</span> <em>→</em></a>
+      <p id="entrainer-s"></p>
     </div>
   </div>
 <script id="termes" type="application/json">{{TERMES}}</script>
@@ -425,9 +427,9 @@ body .hero>.wrap,body main.wrap,body footer.wrap{max-width:min(1880px,100%);padd
 <section class="suivi wrap">
   <h2 class="titre-s">Aujourd'hui</h2>
   <div class="b2">
-    <div class="resume" id="resume" hidden></div>
-      <section class="short"><div class="ch"><h2>⚡ Tes exercices les plus utilisés</h2></div><div class="sc" id="short"></div></section>
-      <a class="me-card" id="me-card" href="progression.html#rank"></a>
+    <section class="bloc resume" id="resume"></section>
+    <section class="bloc short"><h3>Recommandés</h3><div class="sc" id="short"></div></section>
+    <a class="bloc me-card" id="me-card" href="progression.html#rank"></a>
   </div>
   <h2 class="titre-s">Ta prépa</h2>
   <div class="duo">
@@ -443,45 +445,51 @@ body .hero>.wrap,body main.wrap,body footer.wrap{max-width:min(1880px,100%);padd
 
 <script>
 {
-  // « Reprendre où j'en étais » + carnet d'erreurs : ce qu'il y a à faire en ouvrant le site
+  // « Reprendre » : seulement le dernier élément ouvert
   const box = document.getElementById('resume');
-  const COL = { 'revision.html': '#7A1F2B', 'exercices.html': '#1F3A5F', 'kholles.html': '#4A2E4F', 'frises.html': '#4B5320', 'placer.html': '#2E5A57', 'carte-mentale.html': '#3E4A2F', 'globe.html': '#1F4E6B', 'essentiel.html': '#7A6420', 'quiz.html': '#5B2A86', 'progression.html': '#1C5FA8', 'lexique.html': '#1C5FA8', 'reviser.html': '#1C5FA8' };
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const ago = (t) => { const m = Math.round((Date.now() - t) / 60000); return m < 2 ? "à l'instant" : m < 60 ? `il y a ${m} min` : m < 1440 ? `il y a ${Math.round(m / 60)} h` : `il y a ${Math.round(m / 1440)} j`; };
   function resume() {
-    let L = [];
-    try { L = JSON.parse(localStorage.getItem('hgg-last')) || []; } catch (e) {}
-    const errs = window.HGG_ERR ? HGG_ERR.due().length : 0;
-    let h = '';
-    if (errs) h += `<a href="revision.html#erreurs" style="--c:#B3372C"><i style="--c:#B3372C">⚠</i><span><b>Mes erreurs</b><small>${errs} erreur${errs > 1 ? 's' : ''} à revoir aujourd'hui</small></span><em>Revoir →</em></a>`;
-    try { const P = JSON.parse(localStorage.getItem('hgg-plan')); if (P) { const j = Math.max(1, Math.ceil((new Date(P.date + 'T23:59:00') - Date.now()) / 86400000)); h += `<a href="progression.html#plan"><i style="--c:#0E2A4D">🗓</i><span><b>Mon plan : ${esc(P.label)}</b><small>J-${j} · la dose du jour t'attend</small></span><em>Voir →</em></a>`; } } catch (e) {}
-    h += L.slice(0, 1).map((x, i) => {
-      const page = x.u.split('#')[0], c = page.startsWith('cours/') ? '#1E7A4C' : COL[page] || '#1C1C1A';
-      return `<a class="${i ? '' : 'main'}" href="${esc(x.u)}"><i style="--c:${c}">${i ? '↺' : '▶'}</i><span><b>${esc(x.t)}</b><small>${esc(x.s ? x.s + ' · ' : '')}${ago(x.at)}</small></span><em>${i ? '' : 'Reprendre →'}</em></a>`;
-    }).join('');
-    box.innerHTML = h ? '<h2>Reprendre où j\'en étais</h2>' + h : '';
-    box.hidden = !h;
+    let x = null;
+    try { x = (JSON.parse(localStorage.getItem('hgg-last')) || [])[0]; } catch (e) {}
+    box.innerHTML = '<h3>Reprendre</h3>' + (x && x.u
+      ? `<a href="${esc(x.u)}"><b>${esc(x.t)}</b><small>${esc(x.s ? x.s + ' · ' : '')}${ago(x.at)}</small><em>Continuer →</em></a>`
+      : '<a href="#parcours"><b>Rien à reprendre</b><small>Ta dernière page apparaîtra ici.</small><em>Voir le programme →</em></a>');
   }
   resume();
   addEventListener('hgg-sync', resume);
   addEventListener('pageshow', resume);
 }
 {
-  // Défi du jour : le bouton reste affiché tant que le défi d'aujourd'hui n'est pas fait (aussi sur les autres appareils, une fois connecté)
-  const btn = document.getElementById('defi-btn');
-  function check() {
-    const d = new Date(), k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    let hist = {};
-    try { hist = JSON.parse(localStorage.getItem('hgg-defi')) || {}; } catch (e) {}
-    btn.hidden = hist[k] != null;
-    // série en cours (jusqu'à hier) pour motiver
+  // Un seul bouton : tant que le défi du jour n'est pas fait, « S'entraîner » le lance puis ouvre les révisions ;
+  // une fois fait, le bouton devient l'accès aux outils de révision. Les raccourcis de l'accueil suivent la même règle.
+  const a = document.getElementById('entrainer'), t = document.getElementById('entrainer-t'), sous = document.getElementById('entrainer-s');
+  const cle = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const hist = () => { try { return JSON.parse(localStorage.getItem('hgg-defi')) || {}; } catch (e) { return {}; } };
+  const fait = () => hist()[cle(new Date())] != null;
+  function maj() {
+    const H = hist(), f = fait();
     let n = 0; const y = new Date(); y.setDate(y.getDate() - 1);
-    for (;;) { const kk = `${y.getFullYear()}-${String(y.getMonth() + 1).padStart(2, '0')}-${String(y.getDate()).padStart(2, '0')}`; if (hist[kk] == null) break; n++; y.setDate(y.getDate() - 1); }
-    document.getElementById('defi-sub').textContent = n ? `10 questions · garde ta série de ${n} jour${n > 1 ? 's' : ''} !` : '10 questions, pas encore fait aujourd\'hui';
+    while (H[cle(y)] != null) { n++; y.setDate(y.getDate() - 1); }
+    a.href = f ? 'reviser.html' : 'exercices.html#defi';
+    t.textContent = f ? 'Outils de révision' : "S'entraîner";
+    sous.textContent = f ? "Défi du jour fait, tout est ouvert." : "D'abord le défi du jour, puis les révisions" + (n ? ` · série de ${n} jour${n > 1 ? 's' : ''}` : '') + '.';
   }
-  check();
-  addEventListener('hgg-sync', check);
-  addEventListener('pageshow', check);
+  maj(); addEventListener('hgg-sync', maj); addEventListener('pageshow', maj);
+  document.addEventListener('click', (e) => {
+    const l = e.target.closest('#entrainer, #short a, #resume a');
+    if (!l || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const h = l.getAttribute('href');
+    if (fait() || h.startsWith('cours/') || h.startsWith('#')) return;   // lire une fiche reste libre
+    e.preventDefault();
+    try { sessionStorage.setItem('defi-suite', l === a || h === 'exercices.html#defi' ? 'reviser.html' : h); } catch (x) {}
+    location.href = 'exercices.html#defi';
+  });
+  // les trois points : discrets sur le ciel, sombres sur le blanc
+  const pts = document.getElementById('points'), ciel = document.querySelector('.hero');
+  pts.addEventListener('click', (e) => { e.stopPropagation(); const b = document.querySelector('.hgg-burger'); if (b) b.click(); });
+  const teinte = () => pts.classList.toggle('sombre', ciel.getBoundingClientRect().bottom < 60);
+  teinte(); addEventListener('scroll', teinte, { passive: true });
 }
 </script>
 <script>
@@ -566,8 +574,8 @@ body .hero>.wrap,body main.wrap,body footer.wrap{max-width:min(1880px,100%);padd
     const R = HGG_RANK.now(), G = HGG_RANK.GRADES, g = G[R.k], nx = G[R.k + 1];
     const pc = nx ? Math.min(100, Math.round(Math.min((R.pts - g.xp) / (nx.xp - g.xp), nx.m > g.m ? (R.m.share - g.m) / (nx.m - g.m) : 1) * 100)) : 100;
     card.style.setProperty('--g', g.c);
-    card.innerHTML = `<span class="med"><svg viewBox="0 0 24 24"><path d="${g.d}"/></svg></span><span class="tx"><small>Mon grade · ${fmt(R.pts)} pts${window.HGG_PTS && HGG_PTS.onDay(HGG_PTS.day()) ? ` · +${fmt(HGG_PTS.onDay(HGG_PTS.day()))} aujourd'hui` : ''}</small><b>${g.t}</b><span class="bar"><i style="width:${Math.max(3, pc)}%"></i></span></span>` +
-      `<span class="rk">${rank ? `${rank.i}<sup style="font-size:.5em">${rank.i > 1 ? 'e' : 'er'}</sup><small>sur ${rank.n}</small>` : '🏆<small>classement</small>'}</span>`;
+    card.innerHTML = `<h3>Classement</h3><span class="med"><svg viewBox="0 0 24 24"><path d="${g.d}"/></svg></span><span class="tx"><small>Mon grade · ${fmt(R.pts)} pts${window.HGG_PTS && HGG_PTS.onDay(HGG_PTS.day()) ? ` · +${fmt(HGG_PTS.onDay(HGG_PTS.day()))} aujourd'hui` : ''}</small><b>${g.t}</b><span class="bar"><i style="width:${Math.max(3, pc)}%"></i></span></span>` +
+      (rank ? `<span class="rk">${rank.i}<sup>${rank.i > 1 ? 'e' : 'er'}</sup><small>sur ${rank.n} au classement</small></span>` : '<span class="voir">Voir le classement →</span>');
   }
   async function loadRank() {
     try {

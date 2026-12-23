@@ -189,7 +189,7 @@
     $('.gfrise').hidden = !chrono;
   }
   function build(which, keep) {
-    tab = which; active = -1; hoverStep = -1; C.era = ''; evEra = ''; C.sel = -1; C.hover = -1; placesKey = null; $('.gepoques').hidden = true;
+    tab = which; active = -1; hoverStep = -1; C.era = ''; C.sel = -1; C.hover = -1; placesKey = null; $('.gepoques').hidden = true;
     $('.gtitle').textContent = unfold.firstChild.textContent = { chrono: 'Chronologie', axes: 'Grands axes', batailles: 'Grandes batailles' }[which];
     clearInterval(auto); stopPlay(); scene = null; figTo = 0; legend.hidden = true; held = false;
     setMode(which === 'chrono');
@@ -476,11 +476,9 @@
     if (id) { if (legend.hidden || legend.dataset.lieu !== id) placeLegend(id); return; }
     if (legend.dataset.lieu) { delete legend.dataset.lieu; legend.hidden = true; if (C.era) eraLegend(); }
     // vue d'ensemble : une petite clé dit ce que sont les points et les lignes
-    const surf = !C.era && paintId() ? EPOQUES.find((q) => q.id === paintId()) : null;
-    const cle = C.era ? '' : surf ? `<b>Qui tient quoi (carte vers ${surf.fond})</b>${surf.camps.map((k) => `<i style="--c:${esc(k.couleur)}">${esc(k.nom)}</i>`).join('')}` : tab === 'chrono' && C.sel < 0 ? '<span class="pt">Événement : touche un point pour l\'ouvrir</span>' : tab === 'axes' ? '<span class="o">Route commerciale : les petits points qui avancent suivent le trajet</span>' : '';
+    const cle = C.era ? '' : tab === 'chrono' && C.sel < 0 ? '<span class="pt">Événement : touche un point pour l\'ouvrir</span>' : tab === 'axes' ? '<span class="o">Route commerciale : les petits points qui avancent suivent le trajet</span>' : '';
     const has = legend.classList.contains('cle') && !legend.hidden;
-    const nom = surf ? surf.id : tab;
-    if (cle && (!has || legend.dataset.cle !== nom)) { legend.hidden = false; legend.className = 'glegend cle'; legend.dataset.cle = nom; legend.innerHTML = cle; }
+    if (cle && (!has || legend.dataset.cle !== tab)) { legend.hidden = false; legend.className = 'glegend cle'; legend.dataset.cle = tab; legend.innerHTML = cle; }
     else if (!cle && has) legend.hidden = true;
   }
 
@@ -732,10 +730,8 @@
   /* ---------- les époques : la carte du monde par camps, et les boutons d'un lieu ---------- */
   const EPOQUES = D.epoques || [];
   const epoque = () => EPOQUES.find((p) => p.id === C.era) || null;
-  // les surfaces (qui tient quoi) : celles de l'époque choisie, sinon celles de l'année de l'événement ouvert ;
-  // pas sur la carte d'un passage, où l'on apprend la géographie
-  let evEra = '';
-  const paintId = () => C.era || (local || tab !== 'chrono' ? '' : evEra);
+  // les surfaces (qui tient quoi) ne servent qu'à la vue d'une époque : un événement ouvert est montré seul
+  const paintId = () => (tab === 'chrono' && C.sel >= 0 ? '' : C.era);
   function paintEra() {
     const p = EPOQUES.find((q) => q.id === paintId()); if (!p) return {};
     p.map = p.map || new Map(p.camps.flatMap((c) => c.pays.map((n) => [n, c.couleur])));
@@ -750,7 +746,7 @@
       .then((cv) => { if (job === ERA.job && cv) { upload(ERA, 3, cv); ERA.id = id; kick(); } });
   }
   function eraLegend() {
-    const p = epoque();
+    const p = C.sel >= 0 ? null : epoque();
     if (!p) { if (legend.classList.contains('epoque')) legend.hidden = true; return; }
     legend.hidden = false; legend.className = 'glegend epoque'; delete legend.dataset.lieu;
     legend.innerHTML = `<b>${esc(p.court)} : ${esc(p.titre)}</b><small>${esc(p.resume)}</small>${p.camps.map((c) => `<i style="--c:${esc(c.couleur)}">${esc(c.nom)}</i>`).join('')}<p class="gkey"><span class="r">Offensive</span><span class="zb">Riposte</span><span class="o">Flux ou aide</span><span class="x">Combat</span></p><div class="gepb"><button type="button" data-era="monde">Voir le monde</button><button type="button" data-era="">Revenir à aujourd'hui</button></div>`;
@@ -985,10 +981,15 @@
     const z = e.fl && theta > 72 ? 1 : clamp(room / (g.base * Math.sin(half * RAD)), 0.95, 9);
     return e.fl ? { lat, lon, theta, z } : { lat: e.p[0], lon: e.p[1], theta: 0, z };
   }
+  // en lien avec l'événement ouvert : les clés d'analyse et les autres événements qui comptent (globe-liens.txt)
+  function liens(e) {
+    if (!e.l) return '';
+    const [cles, vers] = e.l;
+    return `<section class="gliens"><h3>En lien avec cet événement</h3>${cles.map(([k, x]) => `<p><b>${esc(k)}</b> ${esc(x)}</p>`).join('')}${vers.length ? `<ul>${vers.map(([i, x]) => `<li><button type="button" data-lien="${i}"><i>${D.events[i].y}</i><span><b>${esc(D.events[i].t)}</b><small>${esc(x)}</small></span></button></li>`).join('')}</ul>` : ''}</section>`;
+  }
   function select(i, keepPlay) {
     if (!keepPlay) stopPlay();
     if (i >= 0 && folded && !C.play && !keepPlay) fold(false);
-    evEra = i >= 0 ? EPOQUES.find((q) => D.events[i].y >= q.debut && D.events[i].y <= q.fin)?.id || '' : '';
     C.sel = i; sceneAt = performance.now(); scene = null; figTo = 0; legend.hidden = true; held = false; eraLegend();
     panel.classList.toggle('open', i >= 0); card.hidden = i < 0; card.classList.remove('zooming');
     markCurrent();
@@ -996,6 +997,7 @@
     const e = D.events[i], pos = C.list.indexOf(i);
     card.innerHTML = `<div class="gtop"><button type="button" class="gback">Tous les événements</button><span>${pos + 1} sur ${C.list.length}</span></div>
       <p class="gdate">${esc(e.d)}</p><h2>${esc(e.t)}</h2><p>${esc(e.x)}</p>${arrowList(e.fl)}<div class="gnoms">${codesFor([e.t, e.x, e.fl, e.n])}</div>
+      ${liens(e)}
       ${e.z || e.b ? `<p class="gzooms">${e.z ? `<button type="button" data-zoom="${esc(e.z)}">${esc(D.zooms[e.z].bouton)}</button>` : ''}${e.b ? `<button type="button" data-bat="${esc(e.b)}">Voir la bataille phase par phase</button>` : ''}</p>` : ''}
       <div class="gzoomtxt" hidden></div>${resume(e)}
       <div class="gnp"><button type="button" data-step="-1">Précédent</button><button type="button" data-step="1">Suivant</button></div>`;
@@ -1037,7 +1039,7 @@
     c.restore();
   }
   function drawChrono(c, now, lat, lon) {
-    const sel = C.sel >= 0 ? D.events[C.sel] : null, taken = sel ? [] : [...named], ph = phone(), ep = epoque();
+    const sel = C.sel >= 0 ? D.events[C.sel] : null, taken = sel ? [] : [...named], ph = phone(), ep = sel ? null : epoque();
     if (ep && view.z < 2.6) { // le nom des grandes puissances de l'époque
       c.save(); c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `700 ${ph ? 12 : 15}px "Stardos Stencil", Inter, sans-serif`;
       for (const [name, a, b] of ep.etiquettes) {
@@ -1073,8 +1075,7 @@
     const near = local ? 46 : sel ? 32 : (view.z < 1.6 ? 58 : view.z < 3 ? 46 : view.z < 8 ? 34 : 22) - (ph ? 6 : 0);
     const main = !sel && !ep && !C.chap && !C.q && !C.arrows && view.z < 1.6;
     const cand = [];
-    for (const i of C.list) {
-      if (i === C.sel) continue;
+    for (const i of sel ? [] : C.list) {   // un événement ouvert est seul sur la carte : ses liens sont à gauche
       const e = D.events[i];
       if (main && RANK[i] < 2) continue;
       const [x, y, z] = project(e.p[0], e.p[1], lat, lon);
@@ -1157,12 +1158,21 @@
   });
   listEl.addEventListener('pointerover', (e) => { const b = e.target.closest('[data-open]'); hoverStep = b ? +b.dataset.open : -1; kick(); });
   listEl.addEventListener('pointerleave', () => { hoverStep = -1; kick(); });
+  // survoler un événement lié le montre sur la carte (un cercle et son nom)
+  card.addEventListener('pointerover', (e) => { const li = e.target.closest('[data-lien]'), h = li ? +li.dataset.lien : -1; if (tab === 'chrono' && h !== C.hover) { C.hover = h; kick(); } });
+  card.addEventListener('pointerleave', () => { if (tab === 'chrono' && C.hover >= 0) { C.hover = -1; kick(); } });
   card.addEventListener('click', (e) => {
     if (e.target.closest('.gback')) {
       if (tab === 'chrono') { select(-1); flyTo(view.lat, view.lon, 1); } else toChrono();
       return;
     }
     const st = e.target.closest('[data-step]'); if (st) { stopPlay(); step(+st.dataset.step); return; }
+    const li = e.target.closest('[data-lien]');
+    if (li) {   // un événement lié : on l'ouvre, en levant les filtres s'il n'est pas dans la liste
+      const i = +li.dataset.lien; stopPlay(); C.hover = -1;
+      if (!C.list.includes(i)) { C.q = ''; C.chap = ''; C.era = ''; C.arrows = false; $('.gq').value = ''; $('.gchap').value = ''; $('.gfonly').checked = false; perBox.querySelectorAll('[data-era]').forEach((b) => b.setAttribute('aria-pressed', String(!b.dataset.era))); C.sel = -1; filterList(); }
+      select(i); return;
+    }
     if (e.target.closest('[data-world]')) { const ev = D.events[C.sel]; const f = fit({ ...ev, z: '' }); flyTo(f.lat, f.lon, f.z); return; }
     const zb = e.target.closest('[data-zoom]');
     if (zb) { stopPlay(); openZoom(card.querySelector('.gzoomtxt'), zb.dataset.zoom); return; }

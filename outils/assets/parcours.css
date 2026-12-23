@@ -7,18 +7,17 @@ body.ciel{--ink:light-dark(#0f1b33,#eef1f8);--sub:light-dark(#5a6478,#9ea7bd);--
   --hgg-top:light-dark(#ffffff,#0a0f1c);
   --m1:var(--ink);--m2:var(--ink);--m3:var(--ink);--m4:var(--ink);background:var(--bg);color:var(--ink)}
 
-/* la barre du haut : blanche, discrète */
-body.ciel .top{color:var(--ink);border-bottom:1px solid var(--line)}
-body.ciel .top .logo span{color:inherit;opacity:.55}
-body.ciel .top nav{border-color:var(--line)}
-body.ciel .top nav a:hover{background:var(--bg2)}
-/* la barre est claire ici : ses icônes passent en sombre */
-body.ciel .top .hgg-nav,body.ciel .top .hgg-set{border-color:var(--line)}
-body.ciel .top .hgg-nav a,body.ciel .top .hgg-nav button,body.ciel .top .hgg-set button{color:var(--ink)!important}
-body.ciel .top .hgg-nav a:hover,body.ciel .top .hgg-nav button:hover,body.ciel .top .hgg-nav a.here,body.ciel .top .hgg-set button:hover{background:var(--bg2)!important}
+/* pas de barre en haut : trois points discrets sur le ciel ouvrent le menu du côté */
+body.ciel{--top-h:0px;--bord:clamp(14px,3vw,56px);--gap:clamp(12px,1.4vw,22px)}
+body.ciel .top{display:none}
+.points{position:fixed;z-index:9000;left:max(14px,env(safe-area-inset-left,0px));top:max(14px,env(safe-area-inset-top,0px));display:flex;align-items:center;justify-content:center;gap:4px;width:42px;height:42px;padding:0;border:0;border-radius:50%;cursor:pointer;
+  color:#fff;background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:.6;transition:opacity .25s,background .25s,color .25s}
+.points i{width:4px;height:4px;border-radius:50%;background:currentColor}
+.points:hover,.points:focus-visible{opacity:1;background:rgba(255,255,255,.24)}
+.points.sombre{color:var(--ink);background:color-mix(in srgb,var(--card) 72%,transparent);box-shadow:var(--ombre)}
 
 /* ---------- le haut de page : le ciel et les nuages ---------- */
-body.ciel .hero{position:relative;overflow:hidden;min-height:calc(100svh - 52px);display:flex;flex-direction:column;align-items:center;padding:0;border:0;
+body.ciel .hero{position:relative;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:0;border:0;
   background:linear-gradient(180deg,light-dark(#4f91dd,#050a17) 0%,light-dark(#86b6ee,#0d1a33) 36%,light-dark(#cfe3f9,#1a2c4d) 68%,var(--bg) 100%)}
 .ciel3d{position:absolute;inset:0;pointer-events:none}
 .ciel3d img{position:absolute;display:block;height:auto;will-change:transform;transform:translate3d(var(--x,0px),var(--y,0px),0)}
@@ -37,31 +36,67 @@ body.ciel .haut .search{width:min(560px,100%);max-width:none;margin:28px 0 0;gap
 body.ciel .haut .search input{border:0;background:transparent;box-shadow:none;padding:10px 18px;font-size:16px;color:var(--ink)}
 body.ciel .haut .search .btn{border:0;border-radius:999px;padding:10px 22px;background:var(--ink);color:var(--bg)}
 body.ciel .sugg{background:var(--card);text-align:left}
-.actions-haut{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
-.actions-haut a{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;background:light-dark(rgba(255,255,255,.92),rgba(17,24,41,.9));color:var(--ink);
-  font-weight:600;font-size:14.5px;text-decoration:none;box-shadow:0 10px 30px rgba(16,44,92,.18);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.actions-haut a:hover{transform:translateY(-2px)}
-.actions-haut a[hidden]{display:none}
-.actions-haut .pt{width:7px;height:7px;border-radius:50%;background:var(--or)}
-.actions-haut small{display:none}
-.actions-haut em{font-style:normal;color:var(--sub)}
+.actions-haut{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:18px}
+.actions-haut a{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-width:min(320px,80vw);box-sizing:border-box;padding:16px 34px;border-radius:999px;background:var(--ink);color:var(--bg);
+  font:600 17px Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 18px 44px rgba(16,44,92,.28);transition:transform .2s,box-shadow .2s}
+.actions-haut a:hover{transform:translateY(-2px);box-shadow:0 24px 54px rgba(16,44,92,.34)}
+.actions-haut em{font-style:normal;opacity:.65;transition:transform .2s}
+.actions-haut a:hover em{transform:translateX(4px)}
+.actions-haut p{margin:0;min-height:1.4em;font:500 13.5px Inter,system-ui,sans-serif;color:#fff;text-shadow:0 1px 10px rgba(16,44,92,.75)}
 body.ciel .hero .scroll-hint{position:absolute;left:0;right:0;bottom:14px;z-index:2;margin:0;padding:0}
 body.ciel .scroll-hint a{color:var(--sub)}
 
-/* ---------- aujourd'hui et ta prépa : des cartes blanches, une seule couleur ---------- */
-.suivi{padding-top:clamp(40px,7vh,80px);padding-bottom:60px}
-.titre-s{font-size:clamp(24px,2.6vw,34px);margin:0 0 20px;text-align:center}
-.suivi .b2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px;align-items:start;max-width:1200px;margin:0 auto 70px}
-.suivi .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:16px;align-items:start;max-width:1200px;margin:0 auto}
-.suivi .b2>*,.suivi .duo>*{margin:0;min-width:0}
-body.ciel .suivi .map,body.ciel .suivi .resume,body.ciel .suivi .short,body.ciel .suivi .me-card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--ombre)}
-body.ciel .resume a i{background:var(--ink)!important;color:var(--bg)}
-body.ciel .short .sc a,body.ciel .short .sc a.star{background:var(--bg2);color:var(--ink);border:1px solid var(--line)}
-body.ciel .short .sc .bd{background:var(--ink);color:var(--bg)}
-body.ciel .me-card:hover{border-color:var(--ink)}
-body.ciel .me-card .med{background:var(--ink);box-shadow:none}
-body.ciel .me-card .med svg{stroke:var(--bg)}
-body.ciel .me-card .bar i{background:var(--ink)}
+/* ---------- aujourd'hui et ta prépa : mêmes bords et mêmes colonnes que les quatre modules ---------- */
+.suivi.wrap{max-width:none!important;padding:clamp(40px,7vh,80px) var(--bord) 60px!important}
+.titre-s{font-size:clamp(24px,2.6vw,34px);margin:0 0 22px;text-align:center}
+.suivi .b2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);align-items:stretch;margin:0 0 clamp(48px,8vh,84px)}
+.suivi .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:stretch;margin:0}
+.suivi .b2>*,.suivi .duo>*{margin:0;min-width:0;box-sizing:border-box}
+body.ciel .suivi .map,body.ciel .suivi .bloc{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--ombre)}
+.suivi .bloc{display:flex;flex-direction:column;min-height:236px;padding:20px;overflow:hidden}
+.suivi .short{grid-column:span 2}
+.suivi .bloc h3,.suivi .map h2{margin:0 0 16px;font:600 11.5px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--sub)}
+.suivi .map{padding:20px}
+/* reprendre : le dernier élément seulement */
+.suivi .resume a{flex:1;display:flex;flex-direction:column;align-items:flex-start;text-decoration:none;color:var(--ink)}
+.suivi .resume b{font:700 clamp(19px,1.6vw,23px)/1.25 "Source Serif 4",Georgia,serif;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.suivi .resume small{margin-top:8px;font-size:13px;color:var(--sub)}
+.suivi .resume em{margin-top:auto;padding-top:14px;font-style:normal;font-weight:600;font-size:14px}
+.suivi .resume a:hover em{text-decoration:underline}
+/* exercices recommandés : trois grandes tuiles, une seule encre */
+.suivi .short .sc{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0}
+body.ciel .suivi .short .sc a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:14px 8px;border-radius:14px;border:1px solid var(--line);
+  background:var(--bg2);color:var(--ink);font:600 15px/1.25 Inter,system-ui,sans-serif;text-align:center;text-decoration:none;transition:border-color .2s,transform .2s,background .2s}
+body.ciel .suivi .short .sc a:hover{border-color:var(--ink);background:var(--card);transform:translateY(-2px)}
+.suivi .short .sc svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.suivi .short .sc .bd{position:absolute;top:8px;right:8px;min-width:20px;border-radius:10px;font:700 11.5px/20px Inter,sans-serif;background:var(--ink);color:var(--bg)}
+/* classement */
+body.ciel .suivi .me-card{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr auto;column-gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card)}
+.suivi .me-card h3{grid-column:1/-1}
+body.ciel .suivi .me-card:hover{border-color:var(--ink)}
+.suivi .me-card .med{width:52px;height:52px;background:var(--ink);box-shadow:none}
+.suivi .me-card .med svg{stroke:var(--bg)}
+.suivi .me-card .tx b{font-size:clamp(17px,1.4vw,21px)}
+body.ciel .suivi .me-card .bar i{background:var(--ink)}
+.suivi .me-card .rk{grid-column:1/-1;text-align:left;align-self:end;display:flex;align-items:baseline;gap:8px;font:700 40px/1 "Source Serif 4",Georgia,serif}
+.suivi .me-card .rk small{font:500 13px Inter,system-ui,sans-serif;letter-spacing:0;color:var(--sub)}
+.suivi .me-card .rk sup{font-size:.45em;margin-left:-6px}
+.suivi .me-card .voir{grid-column:1/-1;align-self:end;font-weight:600;font-size:14px}
+/* ta prépa : deux blocs de même taille */
+.suivi .duo .map{display:flex;flex-direction:column}
+.suivi .duo .cal{margin:0}
+.suivi .duo .maplegend{margin-top:auto;padding-top:14px}
+@media(max-width:1000px){
+  .suivi .b2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .suivi .short{grid-column:1/-1;grid-row:1}
+  .suivi .duo{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+  .suivi .b2{grid-template-columns:minmax(0,1fr)}
+  .suivi .short{grid-row:auto}
+  .suivi .bloc{min-height:0}
+  .suivi .short .sc a{min-height:104px}
+}
 body.ciel .cal .grid i.done,body.ciel .cal .weeks i.done{background:var(--ink)}
 body.ciel .cal .grid i.week{background:var(--sub)}
 body.ciel .cal .grid i.today,body.ciel .cal .weeks i.today{background:var(--or);box-shadow:0 0 0 2px color-mix(in srgb,var(--or) 30%,transparent)}
@@ -73,7 +108,7 @@ body.ciel .cells a,body.ciel .maplegend i.full{background:var(--ink)}
 body.ciel footer{border-top:1px solid var(--line);color:var(--sub)}
 
 /* ---------- le programme ---------- */
-.pc{position:relative;scroll-margin-top:52px;padding:clamp(48px,8vh,96px) 0 40px}
+.pc{position:relative;scroll-margin-top:0;padding:clamp(48px,8vh,96px) 0 40px}
 .pc-tete{text-align:center;max-width:1100px}
 .pc-fil{display:flex;justify-content:center;align-items:center;gap:8px;min-height:30px;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--sub)}
 .pc-fil a{text-decoration:none;color:var(--or);padding:5px 4px}.pc-fil a:hover{text-decoration:underline}
@@ -84,26 +119,27 @@ body.ciel footer{border-top:1px solid var(--line);color:var(--sub)}
 .pc[data-vue=modules] .pc-view,.pc[data-vue=themes] .pc-view{animation:arrive .7s cubic-bezier(.2,.8,.2,1)}
 @keyframes arrive{from{opacity:0;transform:translateY(20px)}}
 
-/* 1. les modules : de grandes cartes qu'on fait défiler naturellement, sans à-coups */
-.mods{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:20px;padding:6px max(20px,calc(50vw - 700px)) 26px;scrollbar-width:none;overscroll-behavior-x:contain}
-.mods::-webkit-scrollbar{display:none}
-.mod{flex:0 0 clamp(270px,29vw,420px);scroll-snap-align:start;display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}
-.mod-img{position:relative;display:block;height:min(48svh,430px);width:100%;border-radius:22px;overflow:hidden;background:var(--bg2)}
-.mod-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:transform 1.1s cubic-bezier(.2,.8,.2,1),filter .6s}
-.mod:hover .mod-img img,.mod:focus-visible .mod-img img{transform:scale(1.045);filter:none}
-.mod-annee{position:absolute;inset:0;display:grid;place-items:center;font:700 clamp(64px,7vw,108px)/1 "Source Serif 4",Georgia,serif;letter-spacing:-.04em;color:var(--ink);
-  background:linear-gradient(180deg,light-dark(#dbe9fb,#14213d),light-dark(#f6f9fd,#0f1729));transition:letter-spacing .8s cubic-bezier(.2,.8,.2,1)}
-.mod:hover .mod-annee{letter-spacing:-.02em}
-.mod-ev{position:absolute;left:16px;bottom:14px;right:16px;font-size:13px;font-weight:600;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.65)}
-.mod-img.sans .mod-ev{color:var(--sub);text-shadow:none;text-align:center}
+/* 1. les modules : quatre carrés sur toute la largeur, sans défilement ; au survol, les chiffres de l'année s'écartent */
+.mods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);padding:6px var(--bord) 0}
+.mod{display:flex;flex-direction:column;min-width:0;text-decoration:none;color:var(--ink)}
+.mod-img{position:relative;display:block;aspect-ratio:1;width:100%;border-radius:20px;overflow:hidden;background:var(--bg2)}
+.mod-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.mod-img:not(.sans)::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,28,.18),rgba(8,14,28,.12) 55%,rgba(8,14,28,.68))}
+.mod:hover .mod-img img,.mod:focus-visible .mod-img img{transform:scale(1.045)}
+.mod-annee{position:absolute;inset:0;z-index:1;display:grid;place-items:center;font:700 clamp(46px,6vw,112px)/1 "Source Serif 4",Georgia,serif;letter-spacing:-.04em;color:var(--ink);transition:letter-spacing .6s cubic-bezier(.2,.8,.2,1)}
+.mod-img:not(.sans) .mod-annee{color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.mod:hover .mod-annee,.mod:focus-visible .mod-annee{letter-spacing:.04em}
+.mod-ev{position:absolute;z-index:1;left:16px;bottom:14px;right:16px;font-size:13px;font-weight:600;line-height:1.35;color:#fff;text-align:center;text-shadow:0 1px 10px rgba(0,0,0,.65)}
+.mod-img.sans .mod-ev{color:var(--sub);text-shadow:none}
 .mod small{margin-top:16px;font:600 11.5px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--sub)}
-.mod b{margin:6px 0 4px;font:700 clamp(18px,1.6vw,22px)/1.25 "Source Serif 4",Georgia,serif;text-wrap:balance}
+.mod b{flex:1;margin:6px 0;font:700 clamp(16px,1.5vw,22px)/1.25 "Source Serif 4",Georgia,serif;text-wrap:balance}
 .mod i{font-style:normal;font-size:13.5px;color:var(--sub)}
-.mods-nav{display:flex;justify-content:center;gap:10px}
-.mods-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:17px;cursor:pointer;transition:border-color .2s,opacity .2s}
-.mods-nav button:hover{border-color:var(--ink)}
-.mods-nav button:disabled{opacity:.3;cursor:default}
-.mods-nav[hidden]{display:none}
+@media(max-width:700px){
+  .mods{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}
+  .mod-img{border-radius:16px}
+  .mod-ev{left:10px;right:10px;bottom:10px;font-size:11.5px}
+  .mod small{margin-top:10px}
+}
 
 /* 2. la frise des thèmes */
 .frise{max-width:1320px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
@@ -143,7 +179,7 @@ a.th:hover{transform:translateY(-4px);border-color:var(--ink)}
 .pc[data-vue=voyage] .pc-sous{display:none}
 .pc[data-vue=voyage] .pc-view{margin-top:6px}
 .pc[data-vue=voyage] .pc-fil{min-height:26px}
-.voy{--haut:52px;--h:calc(100svh - var(--haut));--d:min(52vw,calc(var(--h) * .86));position:relative}
+.voy{--haut:0px;--h:calc(100svh - var(--haut));--d:min(52vw,calc(var(--h) * .86));position:relative}
 .voy-stage{position:sticky;top:var(--haut);height:var(--h);overflow:hidden}
 .voy-scene{position:absolute;width:var(--d);height:var(--d);left:calc(66% - var(--d) / 2);top:calc(48% - var(--d) / 2)}
 .voy-scene canvas,.voy-fixe{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
@@ -231,7 +267,6 @@ a.th:hover{transform:translateY(-4px);border-color:var(--ink)}
   body.ciel .haut .search{margin-top:20px;flex-wrap:nowrap}
   body.ciel .haut .search input{flex:1 1 0;min-width:0;padding:10px 12px}
   body.ciel .haut .search .btn{flex:none;width:auto;padding:10px 16px}
-  .mod{flex-basis:78vw}
 }
 
 /* ---------- écran d'entrée : le même ciel ---------- */

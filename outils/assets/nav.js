@@ -56,6 +56,10 @@ window.addEventListener('pagereveal', function (e) {
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function txt(el) { return el.textContent.replace(/\s+/g, ' ').trim(); }
 
+  // nouveautés à l'essai (compte administrateur) : le menu prend son nouveau dessin
+  function neuf() { try { document.documentElement.classList.toggle('hgg-neuf', localStorage.getItem('apercu') === '1'); } catch (e) {} }
+  neuf(); window.addEventListener('apercu', neuf);
+
   var CSS =
     // raccourcis de la barre du haut
     '.hgg-nav{display:inline-flex;align-items:center;gap:2px;flex:none;margin-right:8px;padding-right:8px;border-right:1px solid rgba(255,255,255,.18)}' +
@@ -140,7 +144,32 @@ window.addEventListener('pagereveal', function (e) {
       'padding-bottom:env(safe-area-inset-bottom,0px)}' +
     '@media (max-width:860px){.hgg-credit{position:static;display:block;text-align:center;padding:22px 16px calc(18px + env(safe-area-inset-bottom,0px));opacity:.45}}' +
     '@media print{.hgg-nav,.hgg-drawer,.hgg-veil,.hgg-credit{display:none!important}}' +
-    '@media (prefers-reduced-motion:reduce){.hgg-drawer,.hgg-veil{transition:none}}';
+    '@media (prefers-reduced-motion:reduce){.hgg-drawer,.hgg-veil{transition:none}}' +
+    // nouveau menu (aperçu, compte administrateur) : un panneau de verre détaché du bord, une seule encre, grands titres
+    'html.hgg-neuf{--mi:#0f1b33;--ms:#6b7385;--ml:rgba(15,27,51,.09);--mh:rgba(15,27,51,.055);--mf:rgba(255,255,255,.9)}' +
+    'html.hgg-neuf[data-theme=dark]{--mi:#eef1f8;--ms:#97a0b6;--ml:rgba(255,255,255,.1);--mh:rgba(255,255,255,.07);--mf:rgba(15,21,36,.9)}' +
+    '.hgg-neuf .hgg-veil{background:rgba(10,20,45,.28);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}' +
+    'html.hgg-neuf .hgg-drawer{top:10px;bottom:10px;left:10px;width:min(360px,calc(100vw - 20px));border-radius:26px;overflow:hidden;background:var(--mf);color:var(--mi);' +
+      '-webkit-backdrop-filter:blur(28px) saturate(1.4);backdrop-filter:blur(28px) saturate(1.4);box-shadow:0 30px 80px rgba(10,20,45,.3),inset 0 0 0 1px var(--ml);transform:translateX(calc(-100% - 24px));transition:transform .45s cubic-bezier(.2,.8,.2,1)}' +
+    'html.hgg-neuf .hgg-drawer.on{transform:none}' +
+    'html.hgg-neuf .hgg-drawer .dh{min-height:64px;padding:0 14px 0 24px;background:none!important;color:var(--mi);border-bottom:1px solid var(--ml)}' +
+    'html.hgg-neuf .hgg-drawer .set,html.hgg-neuf .hgg-drawer .x{color:var(--mi);border-radius:999px}' +
+    'html.hgg-neuf .hgg-drawer .set:hover,html.hgg-neuf .hgg-drawer .set[aria-expanded=true],html.hgg-neuf .hgg-drawer .x:hover{background:var(--mh)}' +
+    'html.hgg-neuf .hgg-drawer .sets{background:none;border-color:var(--ml);padding:14px 24px 18px}' +
+    'html.hgg-neuf .hgg-drawer .seg{background:var(--mh);border-radius:999px}html.hgg-neuf .hgg-drawer .seg button{color:var(--mi);border-radius:999px}' +
+    'html.hgg-neuf .hgg-drawer .seg button[aria-pressed=true]{background:var(--mi);color:var(--mf);box-shadow:none}' +
+    'html.hgg-neuf .hgg-drawer .focus{background:none;color:var(--mi);border:1px solid var(--ml);border-radius:999px;padding:10px 16px}' +
+    'html.hgg-neuf .hgg-drawer .db{padding-top:2px;scrollbar-width:thin}' +
+    'html.hgg-neuf .hgg-drawer .sec{padding:16px 14px;border-color:var(--ml)}' +
+    'html.hgg-neuf .hgg-drawer .lab{margin:0 10px 8px;font:600 11px Inter,system-ui,sans-serif;letter-spacing:.16em;color:var(--ms)}' +
+    'html.hgg-neuf .hgg-drawer .pg{gap:14px;padding:9px 12px;border-radius:12px;font:600 17.5px/1.3 "Source Serif 4",Georgia,serif;transition:background .2s,padding .2s}' +
+    'html.hgg-neuf .hgg-drawer .pg svg{width:18px;height:18px;stroke-width:1.4;color:var(--ms)}' +
+    'html.hgg-neuf .hgg-drawer .pg.sub{margin-left:32px;padding-block:6px;font:500 14px/1.35 Inter,system-ui,sans-serif}' +
+    'html.hgg-neuf .hgg-drawer .pg.sub svg{display:none}' +
+    'html.hgg-neuf .hgg-drawer .pg:hover,html.hgg-neuf .hgg-drawer .pt:hover{background:var(--mh);padding-left:16px}' +
+    'html.hgg-neuf .hgg-drawer .here{background:var(--mh);box-shadow:none}html.hgg-neuf .hgg-drawer .here::after{content:"";width:6px;height:6px;margin-left:auto;border-radius:50%;background:var(--mi)}' +
+    'html.hgg-neuf .hgg-drawer .pt{color:var(--mi);border-radius:10px}html.hgg-neuf .hgg-drawer .pt.band{color:#fff}' +
+    'html.hgg-neuf .hgg-drawer .why{color:var(--ms)}';
 
   function link(href, cls, inner) {
     var here = isHere(href);
@@ -861,7 +890,7 @@ window.addEventListener('pagereveal', function (e) {
     box.innerHTML = '<div class="gc"><img src="' + (window.HGG_BASE || '') + 'assets/icone-192.png" alt=""><h1>' + (banned ? 'Accès retiré' : 'Connecte-toi pour réviser') + '</h1>' +
       '<p>' + (banned ? 'L\'administrateur du site a retiré l\'accès à ce compte.' : 'Le site est réservé aux élèves inscrits. Connecte-toi avec ton compte Google : ta progression te suivra aussi sur tous tes appareils.') + '</p>' +
       '<button type="button" class="gb">' + G + (banned ? 'Utiliser un autre compte' : 'Se connecter avec Google') + '</button>' +
-      '<small class="gm">' + (navigator.onLine === false && !banned ? '<span class="ge">Pas de connexion internet. La première connexion en demande une ; ensuite, l\'appli marche aussi hors ligne.</span>' : msg && !banned ? '<span class="ge">' + msg + '</span>' : 'Ton nom est visible seulement par l\'administrateur du site.') + '</small></div>';
+      '<small class="gm">' + (navigator.onLine === false && !banned ? '<span class="ge">Pas de connexion internet. La première connexion en demande une ; ensuite, l\'appli marche aussi hors ligne.</span>' : msg && !banned ? '<span class="ge">' + msg + '</span>' : 'Ton nom et ta région approximative (estimée d\'après ta connexion) sont visibles seulement par l\'administrateur du site.') + '</small></div>';
     if (navigator.onLine === false && !banned) box.querySelector('.gb').disabled = true;
     window.addEventListener('online', function () { if (box) draw(msg); }, { once: true });
     box.querySelector('.gb').addEventListener('click', function () {

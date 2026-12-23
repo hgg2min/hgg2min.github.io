@@ -78,15 +78,21 @@ static inline float distance(const Nuage& n, V p) {   // distance signée à l'a
 }
 static const float BOSSE = .22f;
 static inline float densite(const Nuage& n, V p, bool detail) {
+  // les coordonnées sont d'abord tordues par un bruit large : les bosses cessent de ressembler à des boules
+  V w = {p.x * .9f + n.ox, p.y * .9f, p.z * .9f};
+  p = p + V{lire(FIN, w * .55f) - .5f, lire(FIN, w * .55f + V{.31f, .77f, .13f}) - .5f, lire(FIN, w * .55f + V{.73f, .19f, .57f}) - .5f} * .16f;
   float d = distance(n, p);
   if (d > BOSSE) return 0;
   V q = {p.x * .83f + n.ox, p.y * .83f, p.z * .83f};
-  float forme = -d + (lire(BOSSES, q) - .42f) * BOSSE * 2.1f;
-  if (forme <= -.02f) return 0;
-  if (detail) forme -= (1 - lire(FIN, q * 2.3f)) * .045f * (1 - smooth(0, .14f, forme));
-  // base plate, un peu effilochée
-  float sol = smooth(n.base - .03f, n.base + .11f, p.y + (lire(FIN, q * 1.4f) - .5f) * .09f);
-  return smooth(0.f, .035f, forme) * sol;
+  // trois tailles de « chou-fleur » : grosses bosses, moyennes, petites
+  float forme = -d + (lire(BOSSES, q) - .42f) * BOSSE * 2.0f + (lire(BOSSES, q * 2.7f) - .45f) * .085f;
+  if (forme <= -.03f) return 0;
+  // bords déchiquetés ; en bas le nuage s'effiloche davantage
+  float bord = 1 - smooth(0, .16f, forme), bas = 1 - smooth(n.base, n.base + .34f, p.y);
+  forme -= (1 - lire(FIN, q * 2.3f)) * (.040f + .045f * bas) * bord;
+  if (detail) forme -= (1 - lire(FIN, q * 5.3f)) * .026f * bord + (1 - lire(FIN, q * 11.f)) * .010f * bord;
+  float sol = smooth(n.base - .04f, n.base + .14f, p.y + (lire(FIN, q * 1.4f) - .5f) * .13f);
+  return smooth(0.f, .055f, forme) * (.72f + .28f * lire(BOSSES, q * 1.7f)) * sol;
 }
 
 static Nuage fabriquer(int graine) {
@@ -129,8 +135,8 @@ static void rendre(int graine, int W, const char* fichier) {
   float pas_px = (x1 - x0) / W;
   int H = (int)std::ceil((y1 - y0) / pas_px);
   std::vector<uint8_t> img((size_t)W * H * 4, 0);
-  const V soleil = norm({-.50f, .72f, .48f});
-  const float SIGMA = 34.f, pas = .009f;
+  const V soleil = norm({-.66f, .62f, .34f});
+  const float SIGMA = 38.f, pas = .0075f;
   std::atomic<int> ligne{0};
   auto travail = [&] {
     for (int j; (j = ligne++) < H;) for (int i = 0; i < W; i++) {
@@ -143,12 +149,14 @@ static void rendre(int graine, int W, const char* fichier) {
         if (d0 > BOSSE) { t += std::max(pas, (d0 - BOSSE) * .8f); continue; }   // vide : on saute
         float d = densite(n, p, true);
         if (d > .001f) {
-          float ombre = 0, s = .018f, l = .012f;
-          for (int k = 0; k < 9; k++) { ombre += densite(n, p + soleil * l, false) * s; l += s; s *= 1.33f; }
-          // lumière directe qui s'éteint dans la masse, plus une part diffusée plusieurs fois (les ombres restent claires)
-          float direct = .78f * std::exp(-ombre * SIGMA * .42f) + .22f * std::exp(-ombre * SIGMA * .09f);
-          float haut = clamp01((p.y - n.base) / .8f);
-          float lr = .50f + .24f * haut + direct * .56f, lg = .60f + .21f * haut + direct * .47f, lb = .76f + .15f * haut + direct * .32f;
+          float ombre = 0, h = .016f, l = .010f;
+          for (int k = 0; k < 10; k++) { ombre += densite(n, p + soleil * l, k < 3) * h; l += h; h *= 1.34f; }
+          // soleil : une part directe qui s'éteint vite, deux parts diffusées dans la masse qui vont plus loin
+          float tau = ombre * SIGMA, soleil_ = .60f * std::exp(-tau * .62f) + .27f * std::exp(-tau * .17f) + .13f * std::exp(-tau * .045f);
+          // ciel : la lumière bleue vient d'en haut, elle manque au creux et sous la masse
+          float dessus = densite(n, p + V{0, .07f, 0}, false) + densite(n, p + V{0, .19f, 0}, false);
+          float haut = clamp01((p.y - n.base) / .85f), ciel = (.62f + .38f * haut) * (1 - .17f * dessus);
+          float lr = .50f * ciel + .64f * soleil_ + .08f, lg = .59f * ciel + .58f * soleil_ + .07f, lb = .76f * ciel + .48f * soleil_ + .05f;
           float a = 1 - std::exp(-d * SIGMA * pas);
           r += T * a * std::min(1.f, lr); g += T * a * std::min(1.f, lg); b += T * a * std::min(1.f, lb);
           T *= 1 - a;
