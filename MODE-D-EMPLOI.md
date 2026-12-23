@@ -355,7 +355,7 @@ Les frontières des époques sont **approximatives** (elles servent à voir les 
   - **Diên Biên Phu** montre le **vrai relief de la cuvette** (paliers d'altitude et courbes de niveau), la rivière Nam Youm, la piste d'aviation, les points d'appui français, la zone tenue par les Français qui rétrécit, les tranchées et l'artillerie du Viet Minh sur les hauteurs. Les positions sont approximatives.
 - **Chronologie** : 300 événements, placés et datés (de 1679 à 2026) : ceux des fiches et les grands conflits de chaque époque.
   - En haut du panneau : choix de l'époque et du chapitre, case « Avec flèches » (offensives et mouvements), recherche, liste.
-  - Toucher un événement (dans la liste, sur le globe ou sur la frise) : le globe vole sur sa région, assez près pour la reconnaître (environ 2 500 km de haut), pas plus. S'il y a des mouvements, ils apparaissent en **flèches numérotées**, chacune expliquée et datée (rouge : offensive ; bleu : riposte ; jaune : flux ou aide). Boutons Précédent et Suivant, lien vers la fiche, et zoom ou bataille détaillée quand il y en a.
+  - Toucher un événement (dans la liste, sur le globe ou sur la frise) : la carte se **cadre à sa taille**, pour le voir en entier entre le panneau et la légende. Une petite bataille (Diên Biên Phu) est vue de très près, une guerre sur plusieurs pays de plus loin ; un fait sans flèche montre le pays et ses voisins. Même si tu avais zoomé avant, la carte se recadre. S'il y a des mouvements, ils apparaissent en **flèches numérotées**, chacune expliquée et datée (rouge : offensive ; bleu : riposte ; jaune : flux ou aide). Boutons Précédent et Suivant, lien vers la fiche, et zoom ou bataille détaillée quand il y en a.
   - **Frise** en bas : chaque trait est un événement, glisse dessus pour voyager dans le temps. **Lecture** les fait défiler tout seuls. Les flèches gauche et droite du clavier passent au précédent ou au suivant.
 - **Zooms détaillés** : détroits de Malacca, Bab el-Mandeb, Ormuz, Gibraltar, Taïwan, détroits turcs, canaux de Suez et de Panama. Relief et profondeur de la mer, routes des navires, ports (d'autres noms apparaissent quand on zoome davantage), et des flèches datées qui racontent l'histoire du lieu.
 - **Noms de code** : quand un nom de code ou un surnom apparaît (points d'appui de Diên Biên Phu, plages de Normandie, opérations Castor, Uranus, Barbarossa…), un encadré **« Que veulent dire ces noms ? »** l'explique.
@@ -396,6 +396,8 @@ Dans le menu ⚙ (ou Maj + F) : l'interface disparaît (barres, menus, boutons),
 
 ## Barre du haut et outils de révision
 En haut à gauche : ☰ menu, accueil, lexique, et la toque **Outils de révision**, qui ouvre la page où l'on choisit son exercice : page blanche (texte), flashcards, carte mentale, plus le défi du jour et L'essentiel.
+
+**Barre en verre** (sur la page Globe pour tout le monde ; sur les autres pages pour le compte administrateur, en essai) : la barre est transparente et floute ce qui passe derrière, la **flèche retour** est dedans, tout à gauche, et le titre du site n'y est plus. Restent ☰, accueil, lexique, outils de révision, le fil d'Ariane et la roue des réglages. Sur le globe, la carte continue derrière la barre.
 
 ## Calendrier de la prépa (accueil)
 Du début de la prépa (1re année) jusqu'au concours (2e année), une grille par année : une case par jour sur ordinateur, une case par semaine sur téléphone. Semaines faites en vert foncé, semaine en cours en vert clair, aujourd'hui en rouge, concours en jaune. Il avance tout seul. Les dates sont dans **`programme.json`** : `"debutPrepa": "2026-09-01"` et `"concours": "2028-04-12"` (année-mois-jour). Change la date du concours quand la date officielle est connue. Si la case du calendrier est étroite (petite fenêtre, zoom du navigateur, téléphone), il passe automatiquement à une case par semaine au lieu d'une case par jour.
@@ -879,7 +881,7 @@ On peut importer plusieurs fichiers .ics (Pronote, colloscope, Apple…) ; chacu
 - Le zoom de la taille du texte ne s'applique qu'une fois par branche (il se multipliait sur les blocs imbriqués).
 - Plus de défilement horizontal (html en overflow-x:clip).
 - Les défilements commandés par le site (retour à une position, haut de page) sont immédiats : la page ne « rebondit » plus.
-- La flèche retour se range devant le titre de la page ; sur les fiches, elle reste sous la barre sans sautiller.
+- La flèche retour se range devant le titre de la page ; sur les fiches, elle reste sous la barre sans sautiller. Avec la barre en verre, elle est dans la barre.
 
 ## Accueil : cours, grade, raccourcis, logo
 - **Flèche « Le programme ↓ »** en bas du haut de page : invite à descendre vers les fiches (disparaît dès qu'on fait défiler). Le panneau « Mes cours » a été retiré (jugé inutile).

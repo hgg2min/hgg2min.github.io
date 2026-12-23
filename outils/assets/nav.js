@@ -57,7 +57,12 @@ window.addEventListener('pagereveal', function (e) {
   function txt(el) { return el.textContent.replace(/\s+/g, ' ').trim(); }
 
   // nouveautés à l'essai (compte administrateur) : le menu prend son nouveau dessin
-  function neuf() { try { document.documentElement.classList.toggle('hgg-neuf', localStorage.getItem('apercu') === '1'); } catch (e) {} }
+  // « verre » : barre du haut transparente, flèche retour dedans, sans le titre. Sur le globe pour tous, ailleurs avec les nouveautés.
+  function neuf() {
+    var on = false; try { on = localStorage.getItem('apercu') === '1'; } catch (e) {}
+    document.documentElement.classList.toggle('hgg-neuf', on);
+    document.documentElement.classList.toggle('hgg-verre', on || HERE === 'globe.html');
+  }
   neuf(); window.addEventListener('apercu', neuf);
 
   var CSS =
@@ -69,6 +74,23 @@ window.addEventListener('pagereveal', function (e) {
     '.hgg-nav a:hover,.hgg-nav button:hover{opacity:1;background:rgba(255,255,255,.16)!important}' +
     '.hgg-nav a.here{opacity:1;background:rgba(255,255,255,.12)}' +
     '.hgg-nav svg,.hgg-drawer svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}' +
+    // barre du haut en verre
+    'html.hgg-verre{--vb:rgba(255,255,255,.58);--vi:#1C1C1A;--vl:rgba(28,28,26,.09);--vh:rgba(28,28,26,.08);--vs:rgba(250,249,246,.95)}' +
+    'html.hgg-verre[data-theme=dark],html.hgg-verre body.gpage{--vb:rgba(18,21,30,.46);--vi:#F4F2EC;--vl:rgba(255,255,255,.14);--vh:rgba(255,255,255,.14);--vs:rgba(24,26,32,.94)}' +
+    'html.hgg-verre .top,html.hgg-verre .topbar{background:var(--vb)!important;color:var(--vi)!important;border-bottom:1px solid var(--vl);' +
+      '-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 24px rgba(0,0,0,.08)}' +
+    'html.hgg-verre .top .logo{display:none}' +
+    'html.hgg-verre .top .wrap{flex-wrap:nowrap}' +
+    'html.hgg-verre .hgg-nav{border-right-color:var(--vl)}' +
+    'html.hgg-verre .hgg-nav a,html.hgg-verre .hgg-nav button{color:inherit!important}' +
+    'html.hgg-verre .hgg-nav a:hover,html.hgg-verre .hgg-nav button:hover,html.hgg-verre .hgg-nav a.here,html.hgg-verre .hgg-gear:hover,html.hgg-verre .hgg-gear[aria-expanded=true]{background:var(--vh)!important}' +
+    'html.hgg-verre .hgg-gear svg{stroke:var(--vi)}' +
+    'html.hgg-verre .topbar .hgg-nav,html.hgg-verre .topbar .hgg-set{background:var(--vs)!important;border-color:var(--vl);border-radius:9px}' +
+    'html.hgg-verre .topbar a:hover{background:var(--vh)}' +
+    'html.hgg-verre .hgg-crumb{border-left:0;padding-left:4px;color:var(--vi);overflow:hidden}' +
+    'html.hgg-verre .hgg-crumb a{color:var(--vi);overflow:hidden;text-overflow:ellipsis;min-width:0}' +
+    'html.hgg-verre .hgg-crumb b{color:var(--vi);flex:none}' +
+    '@media(max-width:640px){html.hgg-verre .hgg-crumb{display:inline-flex;gap:5px;flex:1;font-size:12.5px}}' +
     // panneau
     '.hgg-veil{position:fixed;inset:0;z-index:10002;background:rgba(28,28,26,.45);opacity:0;pointer-events:none;transition:opacity .2s}' +
     '.hgg-veil.on{opacity:1;pointer-events:auto}' +
@@ -99,6 +121,7 @@ window.addEventListener('pagereveal', function (e) {
     '@media(min-width:1100px){.hgg-back{position:fixed;left:max(14px,env(safe-area-inset-left,0px));top:64px;margin:0;width:38px;height:38px}}' +
     '.hgg-back.in-slot{position:static!important;margin:0!important;width:34px!important;height:34px!important}' +
     '.hgg-back.in-head{width:30px!important;height:30px!important;margin-right:2px!important}.hgg-back.in-head svg{width:17px;height:17px}' +
+    '.hgg-nav .hgg-back{position:static!important;display:inline-flex!important;width:32px;height:30px;margin:0!important;border-radius:7px;background:none;box-shadow:none;opacity:.85;transform:none}' +
     '@media print{.hgg-back{display:none!important}}' +
     // bouton « Revenir à … » dans une fiche ouverte depuis une autre page
     '.hgg-return{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:9998;display:inline-flex;align-items:center;gap:8px;max-width:calc(100vw - 24px);' +
@@ -630,9 +653,11 @@ window.addEventListener('pagereveal', function (e) {
         if (from) { store.set('hgg-restore', { page: from.href.split('#')[0], y: from.y, a: from.a, i: from.i, off: from.off }); store.set('hgg-from', null); return; }
         if (window.HGG_SUB) { e.preventDefault(); window.HGG_SUB.back(); }
       });
+      var nav = document.documentElement.classList.contains('hgg-verre') && host.querySelector('.hgg-nav');
       var slot = document.querySelector('.hgg-back-slot');   // une page peut lui réserver une place (carte mentale : rien en dessous)
       var headRow = document.querySelector('.lhead > .wrap');   // page avec un titre : la flèche se range devant le titre (elle ne flotte plus par-dessus le contenu)
-      if (slot) { back.classList.add('in-slot'); slot.appendChild(back); }
+      if (nav) nav.insertBefore(back, nav.firstChild);   // barre en verre : la flèche est dans la barre
+      else if (slot) { back.classList.add('in-slot'); slot.appendChild(back); }
       else if (headRow && headRow.querySelector(':scope > h1')) { back.classList.add('in-slot', 'in-head'); headRow.insertBefore(back, headRow.firstChild); }
       else barEl.insertAdjacentElement('afterend', back);   // petit écran : dans la page, juste sous la barre ; grand écran : flottante
       // flottante : collée sous la barre ; bornée pour ne pas sautiller quand la page rebondit (iPhone) ou quand la barre défile

@@ -123,15 +123,19 @@
     const pn = $('.gpanel'), fr = $('.gfrise'), fh = fr.hidden ? 0 : fr.offsetHeight || 52;
     const ph = folded ? 56 : pn.offsetHeight; // en bas sur téléphone : le panneau, ou juste son bouton
     if (explore) { const ah = H - (fh ? fh + 24 : 0); return { cx: W / 2, cy: ah / 2, base: Math.min(W * 0.44, ah * 0.45), sw: W * 0.42, sh: ah * 0.42 }; }
-    if (phone()) { const free = Math.max(160, H - ph - fh - 8); return { cx: W / 2, cy: free / 2 + 4, base: Math.min(W * 0.45, free * 0.47), sw: W * 0.44, sh: free * 0.44 }; }
-    const left = folded ? 0 : pn.offsetLeft + pn.offsetWidth + 8, aw = W - left, ah = H - (fh ? fh + 24 : 0);
+    const h = H - barre; // la place visible sous la barre
+    if (phone()) { const free = Math.max(160, h - ph - fh - 8); return { cx: W / 2, cy: barre + free / 2 + 4, base: Math.min(W * 0.45, free * 0.47), sw: W * 0.44, sh: free * 0.44 }; }
+    const left = folded ? 0 : pn.offsetLeft + pn.offsetWidth + 8, aw = W - left, ah = h - (fh ? fh + 24 : 0);
     const under = scene?.zoomId ? 56 : C.era ? 92 : 0; // la légende d'un zoom ou d'une époque occupe le haut
-    return { cx: left + aw / 2, cy: (ah + under) / 2 + 4, base: Math.min(aw * 0.42, ah * 0.45, (ah - under) * 0.485), sw: aw * 0.42, sh: (ah - under) * 0.44 };
+    return { cx: left + aw / 2, cy: barre + (ah + under) / 2 + 4, base: Math.min(aw * 0.42, ah * 0.45, (ah - under) * 0.485), sw: aw * 0.42, sh: (ah - under) * 0.44 };
   }
   const header = $('header.top');
+  let barre = 0;
   function layout() {
     const top = Math.max(header?.offsetHeight || 0, Math.round(wrap.getBoundingClientRect().top + scrollY));
     wrap.style.setProperty('--top', (explore ? 0 : top) + 'px');
+    barre = explore ? 0 : header?.offsetHeight || 0; // la carte passe aussi derrière la barre en verre
+    wrap.style.setProperty('--barre', barre + 'px');
     W = stage.clientWidth; H = stage.clientHeight; DPR = Math.min(devicePixelRatio || 1, 2);
     GDPR = DPR; // la carte aussi nette que les noms : elle ne se redessine que quand elle change
     glc.width = Math.round(W * GDPR); glc.height = Math.round(H * GDPR); ov.width = Math.round(W * DPR); ov.height = Math.round(H * DPR); drawn = '';
@@ -1025,23 +1029,57 @@
     bar.setAttribute('aria-valuetext', `${D.events[C.sel].d}, ${D.events[C.sel].t}`);
   }
   // le centre et le zoom qui montrent l'événement et toutes ses flèches
+  // cadrer un événement en entier : tous ses figurés dans la place que laissent le panneau, la légende et la
+  // frise, ni trop loin ni trop près
   function fit(e) {
-    const pts = [e.p, ...(e.fl || []).flatMap((a) => a[3])];
-    const place = e.z && D.zooms[e.z];
-    if (place) {
-      const [w, s, x, n] = place.bbox, mx = (x - w) / 2, my = (n - s) / 2;
-      const inside = pts.every(([la, lo]) => la >= s - my && la <= n + my && lo >= w - mx && lo <= x + mx);
-      if (inside || /canal|détroit/i.test(e.t)) return { lat: place.vue[0], lon: place.vue[1], theta: 0, z: zoomFor(place.bbox) * 0.85, place: true };
+    const arrows = (e.fl || []).flatMap((a) => a[3]);
+    const zone = e.z && D.zooms[e.z];
+    let place = false, pts = [e.p, ...arrows], least = arrows.length ? 0.1 : 7; // demi-hauteur minimale, en degrés
+    if (zone) {
+      const [w, s, x, n] = zone.bbox, mx = (x - w) / 2, my = (n - s) / 2;
+      const inside = pts.every(([la, lo]) => la >= s - my * 0.3 && la <= n + my * 0.3 && lo >= w - mx * 0.3 && lo <= x + mx * 0.3); // sinon on cadre les flèches
+      if (inside || /canal|détroit/i.test(e.t)) { place = true; pts = [[s, w], [s, x], [n, w], [n, x]]; least = 0; }
     }
     let X = 0, Y = 0, Z = 0;
     for (const [la, lo] of pts) { X += Math.cos(la * RAD) * Math.cos(lo * RAD); Y += Math.cos(la * RAD) * Math.sin(lo * RAD); Z += Math.sin(la * RAD); }
     const lat = Math.atan2(Z, Math.hypot(X, Y)) / RAD, lon = Math.atan2(Y, X) / RAD;
     const theta = Math.max(...pts.map(([la, lo]) => angle({ lat, lon }, { lat: la, lon: lo })));
-    // assez près pour reconnaître la région (environ 2 500 km de haut), jamais plus
-    const g = geom(), room = Math.min(g.sw, g.sh) * 0.9;
-    const half = e.fl ? Math.max(8, theta * 1.1) : 9;
-    const z = e.fl && theta > 72 ? 1 : clamp(room / (g.base * Math.sin(half * RAD)), 0.95, 9);
-    return e.fl ? { lat, lon, theta, z } : { lat: e.p[0], lon: e.p[1], theta: 0, z };
+    if (theta > 70) return { lat, lon, theta, z: 1, place };
+    // un fait sans flèche mais avec des villes nommées autour : on cadre sur elles
+    if (!arrows.length && !place && e.n) {
+      const far = Math.max(0, ...e.n.map(([, la, lo]) => angle({ lat, lon }, { lat: la, lon: lo })));
+      if (far) least = clamp(far * 1.35, 1.6, 7);
+    }
+    // l'emprise vue de face, en rayons de globe (x vers la droite, y vers le haut)
+    const o = lat * RAD, xs = [], ys = [];
+    for (const [la, lo] of pts) {
+      const a = la * RAD, d = (lo - lon) * RAD;
+      xs.push(Math.cos(a) * Math.sin(d));
+      ys.push(Math.cos(o) * Math.sin(a) - Math.sin(o) * Math.cos(a) * Math.cos(d));
+    }
+    const mx = (Math.max(...xs) + Math.min(...xs)) / 2, my = (Math.max(...ys) + Math.min(...ys)) / 2;
+    const floor = Math.sin(least * RAD), hx = Math.max(1e-4, (Math.max(...xs) - Math.min(...xs)) / 2, floor), hy = Math.max(1e-4, (Math.max(...ys) - Math.min(...ys)) / 2, floor);
+    // la place libre à l'écran ; la légende de l'événement (vue de près) en prend une partie
+    const g = geom(), pn = $('.gpanel'), fr = $('.gfrise'), low = fr.hidden ? 0 : fr.offsetHeight + 24, h = H - barre;
+    const frame = (legende) => {
+      let l = 0, r = W, t = barre, b = H - low;
+      if (!explore && phone()) { b = H - (folded ? 56 : pn.offsetHeight) - low; if (legende) t = barre + (C.sel >= 0 ? 72 : h * 0.22); if (b - t < 120) t = barre; }
+      else if (!explore) { l = folded ? 0 : pn.offsetLeft + pn.offsetWidth + 8; if (legende && W - l > 640) r = W - 306; }
+      const R = Math.min((r - l) * 0.4 / hx, Math.max(60, b - t) * 0.4 / hy);
+      return { R, x: (l + r) / 2, y: (t + b) / 2 };
+    };
+    let f = frame(true);
+    if (wide(f.R / g.base)) f = frame(false);
+    const z = clamp(f.R / g.base, 0.95, 600), R = g.base * z;
+    // le point à mettre au centre du globe pour que l'emprise tombe au milieu de la place libre
+    const ux = mx + (g.cx - f.x) / R, uy = my - (g.cy - f.y) / R, rho = Math.hypot(ux, uy);
+    if (rho < 1e-9 || rho > 0.9) return { lat, lon, theta, z, place };
+    const c = Math.asin(rho);
+    return {
+      lat: Math.asin(Math.cos(c) * Math.sin(o) + uy * Math.sin(c) * Math.cos(o) / rho) / RAD,
+      lon: lon + Math.atan2(ux * Math.sin(c), rho * Math.cos(o) * Math.cos(c) - uy * Math.sin(o) * Math.sin(c)) / RAD,
+      theta, z, place,
+    };
   }
   // en lien avec l'événement ouvert : les clés d'analyse et les autres événements qui comptent (globe-liens.txt)
   function liens(e) {
