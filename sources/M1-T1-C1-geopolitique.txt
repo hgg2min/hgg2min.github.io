@@ -147,6 +147,12 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 @Sea power || ({p:Alfred T. Mahan}, {d:1890})
 - la maîtrise des mers fait la puissance : flotte, bases, routes commerciales
 - *L'Influence de la puissance maritime dans l'histoire* : inspire la marine des {p:États-Unis}
+  @Le « Mahan chinois » || ({p:Liu Huaqing}, 1916-2011)
+  - amiral qui inspire la stratégie de la marine chinoise : étendre sa projection en trois temps
+  - 1) contrôler les mers jusqu'à la première chaîne d'îles ({l:Japon}, {l:Taïwan}, {l:Philippines}) et les archipels voisins
+  - 2) s'étendre jusqu'à la deuxième chaîne d'îles ({l:Guam}, {l:Mariannes}) pour accéder librement au {l:Pacifique}
+  - 3) à l'horizon {d:2049}, centenaire de la République populaire de Chine : une capacité d'intervention mondiale
+  - preuve que la pensée de Mahan reste actuelle : la Chine veut devenir une puissance maritime
 
 @Thalassocratie / tellurocratie
 - {t:thalassocratie} : puissance de la mer ({p:Royaume-Uni}, puis {p:États-Unis})
@@ -568,6 +574,7 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 ! Hubert Védrine | hyperpuissance | ancien ministre des Affaires étrangères ; forge le mot « hyperpuissance ».
 %% Anglo-Saxons | Anglo-Saxons
 ! Alfred T. Mahan | sea-power | officier de marine américain, théoricien du *sea power*.
+! Liu Huaqing | sea-power | amiral chinois, le « Mahan chinois » ; stratégie des chaînes d'îles.
 ! Halford Mackinder | heartland | géographe britannique, théorie du Heartland ({d:1904}).
 ! Nicholas Spykman | rimland | politiste américain, théorie du Rimland.
 ! George Kennan | containment | diplomate américain, inventeur du *containment*.
