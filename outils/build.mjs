@@ -185,11 +185,13 @@ const lexique = [...lexMap.values()].sort((a, b) => norm(a.t).localeCompare(norm
 // ---------- écriture ----------
 const ordered = [...fiches].sort((a, b) => a.mod - b.mod || a.th - b.th || a.ch - b.ch);
 fs.rmSync(OUT, { recursive: true, force: true });
-for (const d of ['cours', 'telechargements', 'assets']) fs.mkdirSync(path.join(OUT, d), { recursive: true });
+for (const d of ['cours', 'telechargements', 'assets', 'assets/parcours']) fs.mkdirSync(path.join(OUT, d), { recursive: true });
 const ASSETS = path.join(ROOT, 'outils', 'assets');
 const asset = (name) => fs.readFileSync(path.join(ASSETS, name), 'utf8');
 fs.copyFileSync(path.join(ASSETS, 'site.css'), path.join(OUT, 'assets', 'site.css'));
 for (const n of ['icone-192.png', 'icone-512.png', 'icone-180.png', 'icone-32.png', 'icone-64.png', 'icone.svg', 'logo.svg', 'logo-inverse.svg', 'logo-cercle.svg']) fs.copyFileSync(path.join(ASSETS, n), path.join(OUT, 'assets', n));
+
+for (const n of fs.readdirSync(path.join(ASSETS, 'parcours'))) fs.copyFileSync(path.join(ASSETS, 'parcours', n), path.join(OUT, 'assets', 'parcours', n));
 
 const site = programme.site;
 // Numéro de version de la feuille de style : force les navigateurs à recharger la nouvelle version
@@ -288,92 +290,56 @@ for (const f of fiches) {
 
 // Accueil
 const lexCount = (f) => f.lex.filter((l) => l.cat !== 'chiffre').length;
-let modulesHtml = '';
+// L'accès aux fiches (outils/assets/parcours.js) : modules → frise des thèmes → voyage entre les chapitres.
+// Les images et les repères viennent de parcours.json.
+const parcours = JSON.parse(fs.readFileSync(path.join(ROOT, 'parcours.json'), 'utf8'));
 let navHtml = '';
-for (const mod of programme.modules) {
+const pcModules = programme.modules.map((mod) => {
   navHtml += `<a href="#m${mod.num}">Module ${mod.num}</a>`;
-  let themesHtml = '';
-  let nbMod = 0;
-  const soon = [];   // thèmes sans aucune fiche : une seule ligne compacte « À venir » au lieu de grands cadres vides
-  // Thèmes « en parallèle » (cours d'économie) : petite bande rangée sous les cartes du thème d'HGG qu'ils accompagnent
-  const paralleles = mod.themes.filter((th) => th.parallele && fiches.some((f) => f.mod === mod.num && f.th === th.num));
+  const de = (th) => fiches.filter((f) => f.mod === mod.num && f.th === th).sort((a, b) => a.ch - b.ch);
+  // Thèmes « en parallèle » (cours d'économie) : leurs chapitres renvoient à ceux d'HGG de la même époque, et inversement
+  const paralleles = mod.themes.filter((th) => th.parallele && de(th.num).length);
   const ecoOf = (hggTh, c) => paralleles.filter((p) => p.parallele.theme === hggTh).flatMap((p) => Object.entries(p.parallele.chapitres)
-    .filter(([, v]) => v.hgg.includes(c)).map(([n]) => ({ p, n: +n, f: fiches.find((f) => f.mod === mod.num && f.th === p.num && f.ch === +n) })));
-  const ecoBand = (hggTh) => paralleles.filter((p) => p.parallele.theme === hggTh).map((p) => {
-    const par = p.parallele;
-    const hggF = (n) => fiches.find((f) => f.mod === mod.num && f.th === hggTh && f.ch === n);
-    const items = Object.entries(par.chapitres).map(([n, v]) => {
-      const f = fiches.find((x) => x.mod === mod.num && x.th === p.num && x.ch === +n);
-      const vis = v.hgg.map((c) => { const h = hggF(c); return h ? `<a href="cours/${h.file}">${c}. ${esc(h.court)}</a>` : `${c}`; }).join(' · ');
-      // position dans la colonne du chapitre d'HGG de la même époque (écran large) : colonne, rangée, largeur
-      const col = Math.min(...v.hgg);
-      const row = Object.entries(par.chapitres).filter(([m, w]) => +m < +n && Math.min(...w.hgg) === col).length + 1;
-      const span = ` style="--col:${col};--row:${row};--span:${v.hgg.length}"`;
-      if (!f) return `
-          <div class="eco-card todo" id="eco-${p.num}-${n}"${span}><div class="eco-top"><span class="eco-n">Éco ${n}</span><span class="eco-ep">${esc(v.epoque)}</span><span class="badge">À venir</span></div>
-            <h5>${esc(v.titre || 'Chapitre ' + n)}</h5><p class="eco-par">↔ HGG ${vis}</p></div>`;
-      return `
-          <article class="eco-card" id="eco-${p.num}-${n}"${span}><div class="eco-top"><span class="eco-n">Éco ${n}</span><span class="eco-ep">${esc(v.epoque)}</span></div>
-            <h5><a href="cours/${f.file}">${esc(f.titre)}</a></h5>
-            <p class="eco-par">↔ HGG ${vis}</p>
-            <div class="eco-act"><a class="btn primary" href="cours/${f.file}">Lire</a>${HAS_PDF ? `<a class="btn" href="telechargements/${pdfName(f.file)}" download title="Prête à imprimer">PDF</a>` : ''}<span class="stats">${f.nbCartes} cartes</span></div>
-          </article>`;
-    }).join('');
-    return `
-        <div class="eco-band" id="m${mod.num}-t${p.num}">
-          <div class="eco-head"><span class="eco-tag">Éco</span><b>${esc(par.titre || p.titre)}</b><span class="eco-th">Thème ${p.num} · ${esc(p.titre)}</span><span class="eco-sub">${esc(par.sousTitre || '')}</span></div>
-          <div class="eco-grid" style="--cols:${Math.max(...fiches.filter((f) => f.mod === mod.num && f.th === hggTh).map((f) => f.ch), 0)}">${items}</div>
-        </div>`;
-  }).join('');
-  for (const th of mod.themes) {
-    if (th.parallele && paralleles.includes(th)) continue;
-    if (!fiches.some((f) => f.mod === mod.num && f.th === th.num)) { soon.push(th); continue; }
-    const fs_ = fiches.filter((f) => f.mod === mod.num && f.th === th.num).sort((a, b) => a.ch - b.ch);
-    nbMod += fs_.length;
-    const max = Math.max(th.nbChapitres || 0, ...fs_.map((f) => f.ch), 0);
-    let cards = '';
-    for (let c = 1; c <= max; c++) {
-      const f = fs_.find((x) => x.ch === c);
-      if (f) {
-        cards += `
-        <article class="card">
-          <div class="card-top"><span class="num">${c}${th.nbChapitres ? ` / ${th.nbChapitres}` : ''}</span><span class="badge ok">Prête</span></div>
-          <h4><a href="cours/${f.file}">${esc(f.titre)}</a></h4>
-          <p class="stats">${f.nbCartes} cartes · ${lexCount(f)} termes au lexique</p>
-          ${f.essCount ? `<a class="ess-link" href="essentiel.html#f-${f.slug}">◎ L'essentiel du chapitre (${f.essCount})</a>` : ''}
-          ${ecoOf(th.num, c).map((e) => `<a class="eco-chip" href="#eco-${e.p.num}-${e.n}" title="Cours d'économie de la même époque">Éco ${e.n} · ${esc(e.p.parallele.chapitres[e.n].epoque)}</a>`).join('')}
-          <div class="actions">
-            <a class="btn primary" href="cours/${f.file}">Lire</a>
-            ${HAS_PDF ? `<a class="btn" href="telechargements/${pdfName(f.file)}" download title="Prête à imprimer">⬇ PDF</a>` : ''}
-            <a class="btn" href="telechargements/${f.file}" download title="Interactive, s'ouvre dans le navigateur">⬇ HTML</a>
-          </div>
-        </article>`;
-      } else {
-        cards += `
-        <div class="card todo">
-          <div class="card-top"><span class="num">${c}${th.nbChapitres ? ` / ${th.nbChapitres}` : ''}</span><span class="badge">À venir</span></div>
-          <h4>Sous-chapitre ${c}</h4>
-          <p class="desc">La fiche apparaîtra ici dès qu'elle sera prête.</p>
-        </div>`;
-      }
+    .filter(([, v]) => v.hgg.includes(c)).map(([n, v]) => ({ h: `m${mod.num}-t${p.num}-c${n}`, t: `Éco ${n} · ${v.epoque}` })));
+  const themes = mod.themes.map((th) => {
+    const par = paralleles.includes(th) ? th.parallele : null;
+    const liste = de(th.num);
+    const r = parcours.themes[`${mod.num}-${th.num}`] || {};
+    const total = par ? Object.keys(par.chapitres).length : Math.max(th.nbChapitres || 0, ...liste.map((f) => f.ch), 0);
+    const chapitres = [];
+    for (let c = 1; liste.length && c <= total; c++) {
+      const f = liste.find((x) => x.ch === c), v = par?.chapitres[c];
+      const vu = parcours.chapitres[`${mod.num}-${th.num}-${c}`] || {};
+      const visuel = vu.visuel || 'globe';
+      const titre = f ? f.titre : v?.titre || `Chapitre ${c}`;
+      const liens = v
+        ? v.hgg.flatMap((n) => { const h = de(par.theme).find((x) => x.ch === n); return h ? [{ h: `m${mod.num}-t${par.theme}-c${n}`, t: `↔ HGG ${n}. ${h.court}` }] : []; })
+        : ecoOf(th.num, c);
+      chapitres.push({
+        n: c, titre, court: f?.court || v?.titre || `Chapitre ${c}`,
+        epoque: vu.epoque || v?.epoque || '', visuel, courbe: visuel.startsWith('courbe-'),
+        vue: vu.vue || [20, 10], legende: vu.legende || [], note: vu.note || '', lieux: vu.lieux || [], liens,
+        ...(f ? {
+          href: `cours/${f.file}`, html: `telechargements/${f.file}`, pdf: HAS_PDF ? `telechargements/${pdfName(f.file)}` : '',
+          stats: par ? `${f.nbCartes} cartes` : `${f.nbCartes} cartes · ${lexCount(f)} termes au lexique`,
+          ess: f.essCount ? { href: `essentiel.html#f-${f.slug}`, n: f.essCount } : null,
+        } : { todo: true }),
+      });
     }
-    if (!max) cards = `<div class="card todo wide"><p class="desc">Aucune fiche pour l'instant.</p></div>`;
-    themesHtml += `
-      <div class="theme" id="m${mod.num}-t${th.num}">
-        <h3><span class="tnum">Thème ${th.num}</span> ${esc(th.titre)}</h3>
-        ${th.points?.length ? `<details class="points"><summary>Au programme officiel</summary><ul>${th.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></details>` : ''}
-        <div class="grid${paralleles.some((p) => p.parallele.theme === th.num) ? ' with-eco' : ''}" style="--cols:${max}">${cards}</div>${ecoBand(th.num)}
-      </div>`;
-  }
-  if (soon.length) themesHtml += `
-      <div class="soon"><span class="lt">${nbMod ? 'À venir dans ce module' : 'À venir'}</span><ul>${soon.map((th) => `<li id="m${mod.num}-t${th.num}"><details><summary><span class="tnum">Thème ${th.num}</span> ${esc(th.titre)}</summary>${th.points?.length ? `<ul>${th.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}</details></li>`).join('')}</ul></div>`;
-  modulesHtml += `
-    <section class="module m${mod.num}${nbMod ? '' : ' empty'}" id="m${mod.num}">
-      <div class="mhead"><span class="mnum">Module ${mod.num}</span><span class="mcount">${nbMod ? `${nbMod} fiche${nbMod > 1 ? 's' : ''}` : 'bientôt'}${(() => { const n = fiches.filter((f) => f.mod === mod.num && f.eco).length; return n ? ` · ${n} en éco` : ''; })()}</span></div>
-      <h2>${esc(mod.titre)}</h2>
-      ${themesHtml}
-    </section>`;
-}
+    return {
+      n: th.num, titre: par?.titre || th.titre, eco: !!par, nb: liste.length, total: par || th.nbChapitres ? total : 0,
+      de: r.de || 0, a: r.a || 0, periode: r.periode || '', visuel: r.visuel || '', points: th.points || [], chapitres,
+    };
+  });
+  const nb = fiches.filter((f) => f.mod === mod.num).length;
+  return { n: mod.num, titre: mod.titre, nb, visuel: parcours.modules[mod.num]?.visuel || 'globe', themes };
+});
+const modulesHtml = `<section class="pc" id="parcours" data-vue="modules">
+  <div class="pc-tete wrap"><nav class="pc-fil" aria-label="Où tu es dans le programme"></nav><h2>Le programme</h2><p class="pc-sous"></p></div>
+  <div class="pc-view"></div>
+  <noscript><ul>${fiches.map((f) => `<li><a href="cours/${f.file}">${esc(f.titre)}</a></li>`).join('')}</ul></noscript>
+</section>
+<script id="parcours-data" type="application/json">${JSON.stringify({ modules: pcModules }).replace(/</g, '\\u003c')}</script>`;
 // Carte d'avancement : une rangée par module, un groupe de cases par thème
 let progress = '';
 for (const mod of programme.modules) {
@@ -397,7 +363,7 @@ const coursHtml = [...fiches].sort((a, b) => a.mod - b.mod || a.th - b.th || a.c
       <li style="--c:var(--m${f.mod})"><a class="cl" href="cours/${f.file}"><span class="n">${f.eco ? 'É' + f.ch : f.ch}</span><span class="t">${esc(f.court || f.titre)}</span></a>` +
   `${HAS_PDF ? `<a class="dl" href="telechargements/${pdfName(f.file)}" download title="Télécharger le PDF (à imprimer)" aria-label="PDF : ${esc(f.court || f.titre)}">PDF</a>` : ''}<a class="dl" href="telechargements/${f.file}" download title="Télécharger la fiche interactive (HTML)" aria-label="HTML : ${esc(f.court || f.titre)}">HTML</a></li>`).join('');
 fs.writeFileSync(path.join(OUT, 'index.html'), tpl('accueil.html', {
-  TITRE: esc(site.titre), SOUSTITRE: esc(site.sousTitre), NAV: navHtml, MODULES: modulesHtml, PROGRESS: progress, COURS: coursHtml,
+  TITRE: esc(site.titre), SOUSTITRE: esc(site.sousTitre), NAV: navHtml, MODULES: modulesHtml, PARCOURS_CSS: asset('parcours.css'), PARCOURS_JS: asset('parcours.js'), PROGRESS: progress, COURS: coursHtml,
   NBFICHES: fiches.length, NBTERMES: nbTermes, NBCHIFFRES: lexique.length - nbTermes,
   DEBUT: esc(site.debutPrepa || ''), CONCOURS: esc(site.concours || ''),
   // termes du lexique pour les suggestions de la barre de recherche (tolérantes aux fautes)

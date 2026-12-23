@@ -1,0 +1,66 @@
+{
+  "aide": "Réglages de l'accueil : images des modules, des thèmes et des chapitres. Clé d'un chapitre : module-thème-chapitre. « visuel » = nom d'une image de outils/assets/parcours/ (créées par outils/parcours/generer.mjs) ou « courbe-croissance » / « courbe-1929 ». Un chapitre absent d'ici reçoit un globe simple.",
+  "modules": {
+    "1": { "visuel": "m1" },
+    "2": { "visuel": "m2" },
+    "3": { "visuel": "m3" },
+    "4": { "visuel": "m4" }
+  },
+  "themes": {
+    "1-1": { "de": 1913, "a": 1991, "periode": "1913 – 1991", "visuel": "guerre-froide" },
+    "1-2": { "de": 1990, "a": 2027, "periode": "Depuis 1990", "visuel": "civilisations" },
+    "1-3": { "de": 1870, "a": 2027, "periode": "De 1870 à nos jours", "visuel": "mondialisation-1914" }
+  },
+  "chapitres": {
+    "1-1-1": {
+      "epoque": "Notions et théories", "visuel": "heartland", "vue": [38, 70],
+      "legende": [["#f2c94c", "Heartland (Mackinder, 1904)"], ["#46b4d8", "Rimland (Spykman, 1944)"]],
+      "lieux": [["Heartland", 58, 78]]
+    },
+    "1-1-2": {
+      "epoque": "1913", "visuel": "empires-1913", "vue": [24, 22],
+      "legende": [["#e0585a", "Britannique"], ["#4a90e2", "Français"], ["#9b7bd8", "Allemand"], ["#4caf7d", "Russe"], ["#c9a24a", "Autres empires"]],
+      "note": "Carte simplifiée, sur les frontières actuelles.",
+      "lieux": [["Londres", 51.5, -0.1, "g"], ["Paris", 48.8, 2.3, "d"], ["Berlin", 52.5, 13.4], ["Saint-Pétersbourg", 59.9, 30.3]]
+    },
+    "1-1-3": {
+      "epoque": "1939", "visuel": "monde-1939", "vue": [34, 45],
+      "legende": [["#e0483d", "Axe et territoires occupés"], ["#4a86f7", "Démocraties et leurs empires"], ["#e89b3a", "URSS (pacte d'août 1939)"], ["#f2c94c", "Chine, en guerre avec le Japon"]],
+      "note": "Septembre 1939. Carte simplifiée, sur les frontières actuelles.",
+      "lieux": [["Berlin", 52.5, 13.4, "g"], ["Rome", 41.9, 12.5, "d"], ["Tokyo", 35.7, 139.7], ["Varsovie", 52.2, 21]]
+    },
+    "1-1-4": {
+      "epoque": "1945", "visuel": "onu-1945", "vue": [28, -30],
+      "legende": [["#f2c94c", "Les 5 membres permanents"], ["#4a9be8", "Les autres des 51 fondateurs"]],
+      "note": "Les membres fondateurs de l'ONU, sur les frontières actuelles.",
+      "lieux": [["San Francisco", 37.8, -122.4], ["New York", 40.7, -74], ["Yalta", 44.5, 34.2]]
+    },
+    "1-1-5": {
+      "epoque": "1945 – 1991", "visuel": "guerre-froide", "vue": [58, -30],
+      "legende": [["#3f7bff", "Bloc de l'Ouest et alliés"], ["#e0443a", "Bloc de l'Est et alliés"], ["#c2487a", "Chine (rupture avec l'URSS vers 1960)"]],
+      "note": "Vers 1962. Pointillés : le rideau de fer.",
+      "lieux": [["Washington", 38.9, -77], ["Moscou", 55.7, 37.6], ["Berlin", 52.5, 13.4], ["La Havane", 23.1, -82.4]]
+    },
+    "1-1-6": {
+      "epoque": "1945 – années 1970", "visuel": "non-alignes", "vue": [18, 45],
+      "legende": [["#f2c94c", "Les 25 pays de la conférence de Belgrade (1961)"]],
+      "note": "Bandung (1955) ouvre la voie au non-alignement.",
+      "lieux": [["Belgrade", 44.8, 20.5], ["Le Caire", 30, 31.2], ["New Delhi", 28.6, 77.2], ["Bandung", -6.9, 107.6]]
+    },
+    "1-2-1": {
+      "epoque": "Années 1990", "visuel": "civilisations", "vue": [25, 55],
+      "legende": [["#4a86f7", "Occidentale"], ["#8fd3ff", "Orthodoxe"], ["#3fae6b", "Islamique"], ["#e0483d", "Chinoise"], ["#ff8fb1", "Japonaise"], ["#e89b3a", "Hindoue"], ["#f2c94c", "Bouddhiste"], ["#9b7bd8", "Latino-américaine"], ["#a5744a", "Africaine"]],
+      "note": "Les « civilisations » selon Huntington (1996), une thèse très discutée.",
+      "lieux": []
+    },
+    "1-3-1": { "epoque": "Les notions", "visuel": "courbe-croissance" },
+    "1-3-2": {
+      "epoque": "1870 – 1914", "visuel": "mondialisation-1914", "vue": [30, -10],
+      "legende": [["#f2c94c", "Grandes routes maritimes"]],
+      "note": "Canal de Suez (1869), canal de Panama (1914).",
+      "lieux": [["Londres", 51.5, -0.1], ["New York", 40.7, -74], ["Suez", 30, 32.5], ["Panama", 9, -79.6], ["Bombay", 19, 72.8], ["Le Cap", -33.9, 18.4]]
+    },
+    "1-3-3": { "epoque": "1914 – 1939", "visuel": "courbe-1929" },
+    "1-3-4": { "epoque": "1945 à nos jours", "visuel": "globe" }
+  }
+}

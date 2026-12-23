@@ -58,56 +58,6 @@ body .hero>.wrap,body main.wrap,body footer.wrap{max-width:min(1880px,100%);padd
   .bento .rev-btn{grid-column:span 7}.bento .defi-btn{grid-column:span 5}
   .duo{grid-template-columns:repeat(2,minmax(0,1fr))}.duo .b2{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.duo .b2 .me-card{grid-column:1/-1}
 }
-/* modules : fiches en grille large, thèmes à venir en une ligne compacte */
-main .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important}
-.module.empty{padding-block:clamp(20px,2.4vw,30px)}
-.module.empty h2{font-size:clamp(20px,2vw,24px)}
-.soon{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline}
-.soon .lt{font:700 11.5px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--sub)}
-.soon>ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.soon>ul>li{border:1px dashed var(--line);border-radius:12px;background:var(--card);font-size:14px}
-.soon summary{cursor:pointer;padding:8px 12px;list-style:none}.soon summary::-webkit-details-marker{display:none}
-.soon summary .tnum{font-size:12px;font-weight:700;color:var(--c,var(--sub));margin-right:4px}
-.soon details[open]{padding-bottom:6px}.soon details ul{margin:0;padding:0 14px 0 30px;font-size:13px;color:var(--sub)}
-
-/* Cours d'économie : petite bande à part, rangée sous les fiches d'HGG de la même époque */
-.eco-band{--eco:light-dark(#0F6E75,#5CC2C9);margin-top:16px;border:1px solid color-mix(in srgb,var(--eco) 35%,var(--line));border-radius:14px;padding:12px 14px 14px;background:color-mix(in srgb,var(--eco) 6%,var(--card));scroll-margin-top:70px}
-.eco-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:15px}
-.eco-head b{font-family:"Source Serif 4",Georgia,serif;font-size:18px}
-.eco-tag{font:800 11px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--eco);padding:3px 8px;border-radius:6px}
-.eco-th{font-size:13px;color:var(--eco);font-weight:600}
-.eco-sub{font-size:13px;color:var(--sub);flex-basis:100%}
-.eco-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:10px}
-.eco-card{border:1px solid var(--line);border-left:4px solid var(--eco);border-radius:10px;background:var(--card);padding:10px 12px;display:flex;flex-direction:column;gap:5px;min-width:0;scroll-margin-top:80px}
-.eco-card.todo{border-style:dashed;border-left-style:solid;border-left-color:var(--empty,var(--line));background:transparent}
-/* écran large : mêmes colonnes que les fiches d'HGG, chaque cours d'éco sous le chapitre de la même époque */
-@media(min-width:1180px){
-  main .grid.with-eco{grid-template-columns:repeat(var(--cols),minmax(0,1fr))!important}
-  .eco-band{margin-inline:-15px;padding-inline:14px}
-  .eco-grid{grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:14px;grid-auto-flow:dense}
-  .eco-card{grid-column:var(--col)/span var(--span);grid-row:var(--row);align-self:start}
-  .eco-card .eco-par{display:none}
-}
-@media(min-width:1180px) and (max-width:1500px){
-  .grid.with-eco .card{padding:14px 14px}.grid.with-eco .card h4{font-size:17px}
-  .grid.with-eco .actions .btn{padding:9px 8px;font-size:13px}
-}
-.eco-card:target{outline:2px solid var(--eco);outline-offset:2px}
-.eco-top{display:flex;align-items:center;gap:8px;font-size:12px}
-.eco-n{font-weight:800;color:var(--eco)}
-.eco-ep{font-weight:600;color:var(--sub)}
-.eco-top .badge{margin-left:auto}
-.eco-card h5{margin:0;font:600 15.5px/1.25 "Source Serif 4",Georgia,serif}
-.eco-card h5 a{text-decoration:none}.eco-card h5 a:hover{text-decoration:underline}
-.eco-card.todo h5{color:var(--sub)}
-.eco-par{margin:0;font-size:12px;color:var(--sub)}
-.eco-par a{color:inherit}
-.eco-act{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:4px}
-.eco-act .btn{padding:5px 10px;font-size:13px}
-.eco-act .stats{margin-left:auto;font-size:12px;color:var(--sub)}
-.eco-chip{align-self:flex-start;font:600 12px Inter,system-ui,sans-serif;color:light-dark(#0F6E75,#5CC2C9);text-decoration:none;border:1px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:999px;padding:2px 9px}
-.eco-chip:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
-
 /* Mes cours : chaque fiche à lire ou télécharger, dès le haut de l'accueil */
 .cours,.short,.me-card{display:block;margin-top:18px;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
 .pocket{display:none}
@@ -260,8 +210,11 @@ main .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important}
 #splash.game .sp-hint{margin:0;font-size:15px;opacity:.85}
 .sp-hint kbd{display:inline-block;min-width:26px;padding:2px 7px;margin:0 1px;border-radius:6px;border:1px solid rgba(255,255,255,.35);border-bottom-width:3px;font:700 13px Inter,system-ui,sans-serif;text-align:center;color:#fff}
 </style>
+<style>
+{{PARCOURS_CSS}}</style>
 </head>
-<body>
+<body class="ciel">
+<div class="ciel-fond" aria-hidden="true"><i class="halo"></i><i class="rayons"></i><i class="topo"></i><i class="v1"></i><i class="v2"></i><i class="n3"></i><i class="n4"></i><i class="tg"></i><i class="n1"></i><i class="n2"></i></div>
 <div id="splash" hidden role="dialog" aria-label="Entrée du site">
   <h1 class="sp-title">L'<em>HGG</em><span>en un peu plus de 2 min</span></h1>
   <p class="sp-sub">Tu es sur la mine d'or des ECG en <b>HGG</b> : ici, <span class="chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/></svg>lexique</span>, <span class="chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>cours</span> et <span class="chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg>exercices</span>. Fouine et apprends.</p>
@@ -339,10 +292,9 @@ main .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important}
         w.animate([{ width: '20px', height: '20px', opacity: 1 }, { width: '180vmax', height: '180vmax', opacity: 0 }], { duration: 900, easing: 'ease-out', fill: 'forwards' }).onfinish = () => w.remove();
         jet.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' });
       }
-      setTimeout(() => {
-        sp.classList.add('out');
-        setTimeout(() => { sp.hidden = true; document.documentElement.style.overflow = ''; }, calm ? 0 : 700);
-      }, calm ? 0 : 550);
+      // après l'explosion, les nuages s'écartent sur la lumière et l'accueil apparaît
+      const ferme = () => { sp.hidden = true; document.documentElement.style.overflow = ''; };
+      setTimeout(() => (window.HGG_ARRIVEE ? window.HGG_ARRIVEE(ferme) : ferme()), calm ? 0 : 500);
     }
     if (game) playGame();
     else {
@@ -552,7 +504,7 @@ main .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important}
   });
 })();
 </script>
-<div class="scroll-hint" id="scroll-hint"><a href="#m1" aria-label="Descendre vers le programme"><span>Le programme</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a></div>
+<div class="scroll-hint" id="scroll-hint"><a href="#parcours" aria-label="Descendre vers le programme"><span>Le programme</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a></div>
 <script>addEventListener('scroll', function () { var h = document.getElementById('scroll-hint'); if (h) h.classList.toggle('gone', scrollY > 120); }, { passive: true });</script>
 </section>
 
@@ -713,9 +665,11 @@ main .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important}
 }
 </script>
 
-<main class="wrap">
+<main>
 {{MODULES}}
 </main>
+<script>
+{{PARCOURS_JS}}</script>
 
 <footer class="wrap">
   <img class="lg-d" src="assets/logo.svg" alt="" width="22" height="22" style="vertical-align:-6px;border-radius:6px;margin-right:6px"><img class="lg-l" src="assets/logo-inverse.svg" alt="" width="22" height="22" style="vertical-align:-6px;border-radius:6px;margin-right:6px">Site conçu par <b>Matéo</b> · Programme officiel de géopolitique (HGG, ECG). Fiches rédigées pour les révisions personnelles. <a href="lexique.html">Encyclopédie (lexique et dates)</a>

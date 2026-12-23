@@ -41,6 +41,7 @@ Publié sur **https://hgg2min.github.io/** (dépôt `hgg2min/hgg2min.github.io`,
 | `frises-themes.json` | Frises thématiques (repères datés, reliés aux articles) |
 | `placer.json` | Jeu Placer (frise et carte) ; `outils/carte/` génère les cartes et `geo.json` |
 | `globe.json`, `globe-zooms.json`, `globe-evenements.txt` | Page Globe : axes, batailles et noms de code ; zooms détaillés ; événements de la chronologie |
+| `parcours.json` | Accueil : image, époque, point de vue et légende de chaque module, thème et chapitre (voyage sur le globe) ; images dans `outils/assets/parcours/` (créées par `outils/parcours/`) ; code `outils/assets/parcours.js/.css`. Ajouter l'entrée d'un nouveau chapitre |
 | `methode.json` | Méthode de la dissertation : étapes, phases, aide-mémoire, phrases types, exercices, grille |
 | `dissertations.json`, `kholles.json` | Annales de dissertation, sujets de khôlles |
 | `firestore.rules` | Règles de sécurité Firebase (synchronisation, classement, exclusions) |
