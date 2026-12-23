@@ -150,7 +150,7 @@
   function voyage(m, t, depart) {
     const C = t.chapitres;
     const bouton = (c) => c.todo ? '<p class="voy-att">La fiche apparaîtra ici dès qu\'elle sera prête.</p>' : `
-      <div class="voy-act"><a class="voy-lire rev" href="${c.href}">Lire la fiche<svg viewBox="0 0 24 10" aria-hidden="true"><path d="M0 5h23M18.8 1 23 5l-4.2 4"/></svg></a>${c.ess ? `<a class="voy-ess rev" href="${c.ess.href}">L'essentiel <b>${c.ess.n}</b></a>` : ''}</div>
+      <div class="voy-act"><a class="voy-lire rev" href="${c.href}">Lire la fiche</a>${c.ess ? `<a class="voy-ess rev" href="${c.ess.href}">L'essentiel</a>` : ''}</div>
       <p class="voy-dl">${c.pdf ? `<a href="${c.pdf}" download title="Prête à imprimer">↓ PDF</a>` : ''}<a href="${c.html}" download title="Interactive, s'ouvre dans le navigateur">↓ HTML</a></p>
       ${c.liens.length ? `<p class="voy-liens">${c.liens.map((l) => `<a href="#${l.h}">${esc(l.t)}</a>`).join('')}</p>` : ''}`;
     view.innerHTML = `<div class="voy">
@@ -162,17 +162,16 @@
           <div class="voy-noms" aria-hidden="true"></div>
           <figure class="voy-courbe"></figure>
         </div>
-        ${C.map((c) => `<article class="voy-tx${c.todo ? ' todo' : ''}">
+        <div class="voy-leg"></div>
+        <nav class="voy-rail" aria-label="Aller à un chapitre">${C.map((c, i) => `<button type="button" data-i="${i}" aria-label="Chapitre ${c.n} : ${esc(c.titre)}"><i></i><span>${esc(c.court)}</span></button>`).join('')}</nav>
+      </div>
+      <div class="voy-pas">${C.map((c) => `<div class="voy-step"><div class="voy-pose"><article class="voy-tx${c.todo ? ' todo' : ''}">
           <small>${t.eco ? 'Éco · ' : ''}Chapitre ${c.n}${t.total ? ` sur ${t.total}` : ''}</small>
           ${c.epoque ? `<p class="voy-ep">${esc(c.epoque)}</p>` : ''}
           <h3>${c.todo ? esc(c.titre) : `<a class="rev" href="${c.href}">${esc(c.titre)}</a>`}</h3>
           ${c.stats ? `<p class="voy-st">${esc(c.stats)}</p>` : ''}
           ${bouton(c)}
-        </article>`).join('')}
-        <div class="voy-leg"></div>
-        <nav class="voy-rail" aria-label="Aller à un chapitre">${C.map((c, i) => `<button type="button" data-i="${i}" aria-label="Chapitre ${c.n} : ${esc(c.titre)}"><i></i><span>${esc(c.court)}</span></button>`).join('')}</nav>
-      </div>
-      <div class="voy-pas" aria-hidden="true">${'<div class="voy-step"></div>'.repeat(C.length)}</div>
+        </article></div></div>`).join('')}</div>
     </div>`;
     const voy = view.firstElementChild, steps = [...voy.querySelectorAll('.voy-step')], textes = [...voy.querySelectorAll('.voy-tx')], scene = voy.querySelector('.voy-scene');
     const canvas = voy.querySelector('canvas'), fixe = voy.querySelector('.voy-fixe'), noms = voy.querySelector('.voy-noms');
@@ -192,8 +191,7 @@
       actif = i;
       const c = C[i];
       rail.forEach((b, k) => b.setAttribute('aria-current', k === i));
-      // le texte du chapitre prend la place du précédent, toujours à hauteur du globe
-      textes.forEach((x, k) => { x.classList.toggle('on', k === i); x.classList.toggle('avant', k < i); });
+      textes.forEach((x, k) => x.classList.toggle('on', k === i));
       leg.innerHTML = c.courbe ? '' : `${legende(c.legende)}${c.note ? `<p>${esc(c.note)}</p>` : ''}`;
       noms.innerHTML = c.courbe ? '' : c.lieux.map(([n, , , cote]) => `<span class="${cote || ''}"><b>${esc(n)}</b></span>`).join('');
       courbe.innerHTML = c.courbe ? COURBES[c.visuel]() : '';
@@ -204,16 +202,18 @@
     }
     function image(now) {
       raf = 0;
-      const h = steps[0].offsetHeight, haut = steps[0].getBoundingClientRect().top;
+      const r0 = steps[0].getBoundingClientRect(), h = r0.height, haut = r0.top;
       const vise = clamp((scene.parentNode.getBoundingClientRect().top - haut) / h, 0, C.length - 1);
       const dt = Math.min(64, avant ? now - avant : 16); avant = now;
       lisse = lisse === null || calm || Math.abs(vise - lisse) > 2.5 ? vise : lisse + (vise - lisse) * (1 - Math.exp(-dt / 140));
       const p = lisse;
+      // le texte défile avec la page, à la vitesse des doigts ; il s'estompe seulement en s'éloignant du globe
+      textes.forEach((x, k) => { x.style.opacity = clamp(1 - (Math.abs(k - vise) - 0.2) / 0.4, 0, 1); });
       const i = Math.min(Math.floor(p), C.length - 1), j = Math.min(i + 1, C.length - 1);
       const pres = Math.round(p);
       if (pres !== actif) choisir(pres);
       // on reste un moment sur chaque chapitre, puis le globe tourne vers le suivant
-      let f = clamp((p - i - 0.2) / 0.6, 0, 1); f = f * f * (3 - 2 * f);
+      let f = clamp((p - i - 0.08) / 0.84, 0, 1); f = f * f * (3 - 2 * f);
       const [la, lo] = C[i].vue, [lb, lp] = C[j].vue;
       const dl = ((lp - lo + 540) % 360) - 180;
       if (visee === null || Math.abs(vise - visee) > 0.04) { if (libre) { libre = false; dLon -= Math.round(dLon / (2 * Math.PI)) * 2 * Math.PI; } visee = vise; }
@@ -230,7 +230,7 @@
       if (!calm) scene.style.setProperty('--vol', `${1 - Math.sin(f * Math.PI) * 0.16}`);
       if (G) G.dessine(carte(i), carte(j), f, lat, lon);
       // les noms de lieux suivent la rotation
-      const S = canvas.clientWidth || scene.clientWidth, cs = Math.cos(lat), sn = Math.sin(lat), stable = f < 0.06 || f > 0.94;
+      const S = canvas.clientWidth || scene.clientWidth, cs = Math.cos(lat), sn = Math.sin(lat), stable = f < 0.08 || f > 0.92;
       C[actif].lieux.forEach(([, a, b], k) => {
         const e = noms.children[k]; if (!e) return;
         const d = b * rad - (G ? lon : C[actif].vue[1] * rad);
@@ -282,7 +282,7 @@
     addEventListener('wheel', suivreGeste, { passive: true });
     const aller = (i, doux = true) => {
       const barre = parseFloat(getComputedStyle(voy.querySelector('.voy-stage')).top) || 0;
-      scrollTo({ top: scrollY + voy.getBoundingClientRect().top - barre + i * steps[0].offsetHeight, behavior: doux && !calm ? 'smooth' : 'instant' });
+      scrollTo({ top: scrollY + voy.getBoundingClientRect().top - barre + i * steps[0].getBoundingClientRect().height, behavior: doux && !calm ? 'smooth' : 'instant' });
     };
     rail.forEach((b) => b.addEventListener('click', () => aller(+b.dataset.i)));
     const i0 = C.findIndex((c) => c.n === depart);
