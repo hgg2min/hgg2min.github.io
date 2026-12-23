@@ -623,7 +623,47 @@ for (const n of fs.readdirSync(path.join(ASSETS, 'drapeaux'))) fs.copyFileSync(p
   for (const a of G.axes) a.fiches = a.fiches.map(renvoi).filter(Boolean);
   for (const b of G.batailles) b.fiche = renvoi(b.fiche) || [b.titre, 'lexique.html'];
   delete G._aide;
+  G.zooms = JSON.parse(fs.readFileSync(path.join(ROOT, 'globe-zooms.json'), 'utf8'));
+  // les événements de la chronologie : une ligne par événement dans globe-evenements.txt
+  G.events = [];
+  for (const [n, line] of fs.readFileSync(path.join(ROOT, 'globe-evenements.txt'), 'utf8').split('\n').entries()) {
+    if (!line.trim() || line.startsWith('#')) continue;
+    const [y, d, t, la, lo, ref, x, ...plus] = line.split('|');
+    const faute = (quoi) => console.warn(`⚠ globe-evenements.txt, ligne ${n + 1} (« ${t} ») : ${quoi}`);
+    if (!x || !Number.isFinite(+y) || !Number.isFinite(+la) || !Number.isFinite(+lo)) { faute('ligne mal formée'); continue; }
+    const [chap, id] = ref.split('#');
+    const code = chap[0] === 't' ? `M1-T2-C${chap.slice(1)}` : chap[0] === 'e' ? `M1-T3-C${chap.slice(1)}` : `M1-T1-C${chap}`;
+    const f = ordered.find((q) => q.file.startsWith(code + '-'));
+    if (!f) { faute(`fiche introuvable ${ref}`); continue; }
+    if (id && !f.html.includes(`id="${id}"`)) faute(`article introuvable ${ref}`);
+    const e = { y: +y, d, t, p: [+la, +lo], x, c: code, f: [id && f.entries[id] ? f.entries[id].titre : f.court, `cours/${f.file}${id ? '#' + id : ''}`] };
+    for (const q of plus.filter(Boolean)) {
+      if (q[0] === '@') { e.z = q.slice(1); if (!G.zooms[e.z]) { faute(`zoom inconnu ${q}`); delete e.z; } }
+      else if (q[0] === '!') { e.b = q.slice(1); if (!G.batailles.some((b) => b.id === e.b)) { faute(`bataille inconnue ${q}`); delete e.b; } }
+      else if (q[0] === '~') e.fl = q.slice(1).split('~').map((a) => {
+        const [texte, date, type, pts] = a.split(';');
+        const points = (pts || '').trim().split(' ').map((p) => p.split(',').map(Number));
+        if (!'rbo'.includes(type) || points.length < 2 || points.some((p) => p.length !== 2 || !p.every(Number.isFinite))) faute(`flèche mal formée « ${texte} »`);
+        return [texte, date, type, points];
+      });
+      else if (q[0] === '=') e.n = q.slice(1).split(';').map((v) => { const [nom, a, b] = v.split(','); if (!Number.isFinite(+a) || !Number.isFinite(+b)) faute(`lieu mal formé « ${v} »`); return [nom, +a, +b]; });
+      else faute(`champ non compris « ${q} »`);
+    }
+    G.events.push(e);
+  }
+  const mois = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  const quand = (e) => e.y + Math.max(0, mois.findIndex((m) => e.d.includes(m))) / 12;
+  G.events.sort((a, b) => quand(a) - quand(b));
+  G.chapitres = ordered.filter((f) => G.events.some((e) => f.file.startsWith(e.c + '-'))).map((f) => [f.file.split('-').slice(0, 3).join('-'), f.court]);
+  // règle : toute date placée dans les jeux (placer.json) doit aussi être sur le globe
+  {
+    const P = JSON.parse(fs.readFileSync(path.join(ROOT, 'placer.json'), 'utf8')), annees = new Set(G.events.map((e) => e.y));
+    const absents = [...P.frise, ...P.points].filter((q) => Number.isFinite(+q.y) && !annees.has(+q.y));
+    if (absents.length) console.warn(`⚠ date(s) de placer.json absente(s) du globe : ${absents.map((q) => `${q.y} ${q.t}`).join(' ; ')}`);
+  }
   fs.copyFileSync(path.join(ASSETS, 'globe', 'terre.jpg'), path.join(OUT, 'assets', 'terre.jpg'));
+  for (const f of fs.readdirSync(path.join(ASSETS, 'globe'))) if (f.endsWith('.png')) fs.copyFileSync(path.join(ASSETS, 'globe', f), path.join(OUT, 'assets', f));
+  fs.copyFileSync(path.join(ROOT, 'outils', 'carte', 'globe-traits.json'), path.join(OUT, 'globe-traits.json'));
   fs.copyFileSync(path.join(ROOT, 'outils', 'carte', 'batailles-fond.json'), path.join(OUT, 'batailles.json'));
   fs.writeFileSync(path.join(OUT, 'globe.html'), tpl('globe.html', { TITRE: esc(site.titre), DATA: JSON.stringify(G).replace(/</g, '\\u003c'), SCRIPT: asset('globe/globe.js') }));
 }

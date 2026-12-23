@@ -47,45 +47,108 @@ body.gpage{background:#080b12;color:#ece8dc}
 .gphases span{display:none;margin-top:4px;font-size:14px;line-height:1.55;color:#d6d2c5}
 .gphases button[aria-pressed="true"]{color:#ffcf7d}
 .gphases button[aria-pressed="true"] span{display:block}
-/* carte de bataille */
-.gmap{position:absolute;right:clamp(12px,3vw,48px);top:78px;margin:0;opacity:0;transform:scale(.94);transition:opacity .5s,transform .7s}
-.gmap.on{opacity:1;transform:none;transition-delay:.35s}
-.gmap[hidden]{display:none}
-.gmap svg{display:block;width:100%;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.55)}
-.gmap .mer{fill:#0f2036}.gmap .terre{fill:#35332b}
-.gmap path.terre{stroke:#8d8567;stroke-width:1;vector-effect:non-scaling-stroke}
-.gmap .fleuve{fill:none;stroke:#4d7fae;stroke-width:1.2;vector-effect:non-scaling-stroke}
-.gmap .fleuve.large{stroke-width:5}
-.gmap .relief{fill:rgba(160,145,105,.07);stroke:rgba(190,175,130,.28);stroke-width:1;vector-effect:non-scaling-stroke}
-.gmap .piste{fill:#8d8874}
-.gmap .parallele{stroke:#f4eedc;stroke-opacity:.45;stroke-width:1.2;stroke-dasharray:7 6;vector-effect:non-scaling-stroke}
-.gmap .ville{fill:#f4eedc}
-.gmap .point{fill:#1d3a66;stroke:#9cc3ff;stroke-width:4}
-.gmap text{font:600 var(--fs,24px) Inter,system-ui,sans-serif;fill:#f7f1e2;paint-order:stroke;stroke:#10141d;stroke-width:calc(var(--fs,24px)*.28);stroke-linejoin:round}
-.gmap text.petit{font-weight:500;fill:#c9c4b4}
-.gmap .fleche{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.gmap .fleche.a{stroke:#7db4ff}.gmap .fleche.b{stroke:#ef5b4c}
-.gmap .pointe.a{fill:#7db4ff}.gmap .pointe.b{fill:#ef5b4c}
-.gmap .front{fill:none;stroke:#f4eedc;stroke-width:2.5;stroke-dasharray:2 5;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.gmap .poche{fill:rgba(239,91,76,.26);stroke:#ef5b4c;stroke-width:1.5;stroke-dasharray:6 5;vector-effect:non-scaling-stroke}
-.gmap .choc{stroke:#ffd27a;fill:none;stroke-linecap:round}
-.gmap figcaption{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13px;color:#d6d2c5}
-.gmap figcaption span::before{content:"";display:inline-block;width:16px;height:4px;margin-right:8px;vertical-align:middle;background:#7db4ff}
-.gmap figcaption span.b::before{background:#ef5b4c}
-.gmap figcaption small{flex-basis:100%;color:#8f8b80}
-.gmap figcaption b{flex-basis:100%;font:600 16px/1.3 "Source Serif 4",Georgia,serif;color:#ffcf7d}
-.gmap text.eau{font-weight:400;font-style:italic;fill:#8fb4da;stroke:none}
-.gmap text.region{font-weight:600;letter-spacing:.06em;fill:#b9b29c;stroke:none;text-transform:uppercase}
+/* légende de la zone, tourner et zoomer */
+.glegend{position:absolute;right:clamp(12px,3vw,48px);bottom:74px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;max-width:min(520px,48vw);margin:0;padding:10px 14px;border-radius:12px;background:rgba(8,11,18,.82);font-size:13px;color:#d6d2c5}
+.glegend[hidden]{display:none}
+.glegend b{flex-basis:100%;font:600 16px/1.3 "Source Serif 4",Georgia,serif;color:#ffcf7d}
+.glegend span::before,.glegend i::before{content:"";display:inline-block;margin-right:8px;vertical-align:middle;background:#7db4ff;width:16px;height:4px}
+.glegend span.b::before{background:#ff6a58}
+.glegend span.r::before{background:#ff6a58}.glegend span.zb::before{background:#7db4ff}
+.gcard.zooming>.garrows,.gcard.zooming>.gnoms{display:none}
+.glegend.bataille{right:16px;max-width:190px;flex-direction:column;align-items:flex-start}
+.glegend.bataille b{flex-basis:auto}
+.gcodes{margin:16px 0;padding:12px 14px;border-radius:12px;background:rgba(255,196,94,.09)}
+.gtxt .gcodes h3,.gcodes h3{margin:0 0 8px;font:600 16px/1.3 "Source Serif 4",Georgia,serif;color:#ffcf7d}
+.gtxt .gcodes p,.gcard .gcodes p{margin:0 0 10px;font-size:13.5px;line-height:1.55}
+.gcodes p:last-child{margin-bottom:0}
+.gcodes b{display:block;color:#f4eedc;font-weight:600}
+.gtxt .gcodes{text-shadow:none}.glegend span.o::before{background:#ffc45e}
+.glegend i{font-style:normal}.glegend i::before{height:12px;background:var(--c);border-radius:2px}
+.glegend small{flex-basis:100%;color:#8f8b80}
+.gtools{position:sticky;top:calc(100vh - 58px);top:calc(100svh - 58px);z-index:7;display:flex;justify-content:flex-end;gap:6px;height:0;padding-right:clamp(12px,3vw,48px);margin-top:0}
+.gtools button{height:40px;min-width:40px;padding:0 14px;border-radius:99px;cursor:pointer;font:600 13px Inter,system-ui,sans-serif;color:#f4eedc;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);box-shadow:inset 1px 1px 0 -.5px rgba(255,255,255,.5),0 8px 22px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%)}
+.gtools button[data-zm]{font-size:19px;padding:0}
+.gzooms button{border:1px solid rgba(255,196,94,.55);background:none;border-radius:8px;padding:9px 14px;cursor:pointer;font:600 14px Inter,system-ui,sans-serif;color:#ffcf7d}
+.gzooms{display:flex;flex-wrap:wrap;gap:8px}
+.gzoomtxt p{font-size:14px}
+.garrows{list-style:none;counter-reset:fl;margin:12px 0;padding:0}
+.garrows li{counter-increment:fl;display:grid;grid-template-columns:22px 1fr;gap:10px;padding:9px 0;border-top:1px solid rgba(255,255,255,.14)}
+.garrows li:last-child{border-bottom:1px solid rgba(255,255,255,.14)}
+.garrows li::before{content:counter(fl);width:21px;height:21px;border-radius:50%;background:var(--k);color:#0a0d16;font:700 12px/21px Inter,system-ui,sans-serif;text-align:center;text-shadow:none}
+.garrows li.r{--k:#ff6a58}.garrows li.b{--k:#7db4ff}.garrows li.o{--k:#ffc45e}
+.garrows b{display:block;font:600 13px/1.5 Inter,system-ui,sans-serif;color:var(--k)}
+.garrows span{display:block;font-size:14px;line-height:1.45;color:#d6d2c5}
+/* chronologie : la liste à gauche, la frise en bas, le globe au milieu */
+.gpanel[hidden],.gfrise[hidden]{display:none}
+.gwrap.chrono{height:calc(100vh - var(--top));height:calc(100svh - var(--top));min-height:520px;overflow:hidden;touch-action:none;cursor:grab}
+.gwrap.chrono .gstage{position:absolute;inset:0;height:auto}
+.gwrap.chrono .gnav,.gwrap.chrono .gsteps{display:none}
+.gpanel{position:absolute;left:64px;top:12px;bottom:82px;z-index:5;width:366px;display:flex;flex-direction:column;box-sizing:border-box;border-radius:16px;background:rgba(10,13,22,.9);border:1px solid rgba(255,255,255,.1);cursor:auto;touch-action:pan-y}
+.gfilters{padding:12px 12px 10px;border-bottom:1px solid rgba(255,255,255,.1)}
+.gpanel.open .gfilters,.gpanel.open .glist{display:none}
+.gper{display:flex;flex-wrap:wrap;gap:4px}
+.gper button{padding:7px 11px;border:0;border-radius:8px;background:rgba(255,255,255,.07);cursor:pointer;font:600 12.5px Inter,system-ui,sans-serif;color:#b9b5a8}
+.gper button[aria-pressed="true"]{background:#f4eedc;color:#12141c}
+.gfil2{display:flex;align-items:center;gap:10px;margin-top:8px;font:500 12.5px Inter,system-ui,sans-serif;color:#b9b5a8}
+.gfil2 label{display:flex;align-items:center;gap:6px;white-space:nowrap;cursor:pointer}
+.gchap,.gq{box-sizing:border-box;height:36px;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:#0f1320;color:#ece8dc;font:500 13px Inter,system-ui,sans-serif;padding:0 10px}
+.gchap{flex:1;min-width:0}.gq{width:100%;margin-top:8px}
+.glist{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;list-style:none;margin:0;padding:4px 0;position:relative}
+.glist button{display:grid;grid-template-columns:44px 1fr;gap:8px;width:100%;padding:8px 14px;border:0;background:none;text-align:left;cursor:pointer;font:400 14px/1.35 Inter,system-ui,sans-serif;color:#d6d2c5}
+.glist button:hover,.glist button[aria-current]{background:rgba(255,255,255,.07)}
+.glist b{font:600 14px/1.35 "Source Serif 4",Georgia,serif;color:#ffcf7d;font-variant-numeric:tabular-nums}
+.glist button.fl b::after{content:"";display:block;width:18px;height:2px;margin-top:3px;background:#ff6a58}
+.gvide{padding:14px;font-size:13.5px;color:#8f8b80}
+.gcard{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 18px 16px}
+.gcard[hidden]{display:none}
+.gtop{display:flex;justify-content:space-between;align-items:center;gap:10px;font:500 12px Inter,system-ui,sans-serif;color:#8f8b80}
+.gback{border:0;background:none;padding:6px 0;cursor:pointer;font:600 13px Inter,system-ui,sans-serif;color:#f4eedc;border-bottom:1px solid rgba(255,255,255,.3)}
+.gdate{margin:16px 0 4px;font:400 17px "Source Serif 4",Georgia,serif;color:#ffcf7d}
+.gcard h2{margin:0 0 10px;font:700 27px/1.12 "Stardos Stencil","Source Serif 4",Georgia,serif;text-transform:uppercase;letter-spacing:.02em;color:#f4eedc}
+.gcard p{margin-block:0 12px;font-size:14.5px;line-height:1.6;color:#d6d2c5}
+.gnp{display:flex;gap:8px;margin-top:14px}
+.gnp button{flex:1;height:40px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:none;cursor:pointer;font:600 13px Inter,system-ui,sans-serif;color:#f4eedc}
+.gfrise{position:absolute;left:16px;right:16px;bottom:20px;z-index:6;display:flex;align-items:center;gap:14px;height:52px;cursor:auto}
+.gplay{flex:none;min-width:84px;height:40px;border-radius:99px;cursor:pointer;font:600 13px Inter,system-ui,sans-serif;color:#f4eedc;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);box-shadow:inset 1px 1px 0 -.5px rgba(255,255,255,.5),0 8px 22px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%)}
+.gbar{position:relative;flex:1;height:52px;cursor:pointer;touch-action:none}
+.gbar::before{content:"";position:absolute;left:0;right:0;top:21px;height:1px;background:rgba(255,255,255,.28)}
+.gticks i{position:absolute;top:14px;width:1px;height:15px;background:rgba(255,207,125,.6)}
+.gticks em{position:absolute;top:34px;transform:translateX(-50%);font:500 11px Inter,system-ui,sans-serif;font-style:normal;color:#8f8b80;font-variant-numeric:tabular-nums}
+.gcur{position:absolute;top:8px;width:3px;height:27px;margin-left:-1.5px;border-radius:2px;background:#f4eedc;box-shadow:0 0 10px rgba(255,236,190,.8);transition:left .35s}
+.gcur[hidden]{display:none}
+.gwrap.chrono .gtools{position:absolute;right:16px;bottom:82px;top:auto;height:auto;padding:0}
+.gwrap.chrono .glegend{top:12px;bottom:auto;right:16px;max-width:min(460px,40vw)}
+.gwrap{touch-action:pan-y}
+.gwrap.grabbing{cursor:grabbing;user-select:none}
+/* exploration : le globe prend tout l'écran, tous les gestes le déplacent */
+html.glock{overflow:hidden}
+.gwrap.explore.chrono{height:auto;min-height:0}
+.gwrap.explore{position:fixed;inset:0;z-index:60;background:#080b12;touch-action:none;cursor:grab}
+.gwrap.explore .gstage{position:absolute;inset:0;height:auto}
+.gwrap.explore .gsteps{display:none}
+.gwrap.explore .gnav{position:absolute;top:12px;left:0;right:0;margin:0 auto}
+.gwrap.explore .gtools{position:absolute;right:0;bottom:16px;top:auto;height:auto}
 .gsources{max-width:1180px;margin:0 auto;padding:30px 20px 90px;font-size:12.5px;color:#7f7b72}
 @media (max-width:899px){
   .gstep{align-items:flex-end;padding:0 0 24px}
   .gtxt{width:100%;max-width:none;box-sizing:border-box;padding:26px 20px 8px;text-shadow:none;margin-top:50svh;background:linear-gradient(transparent,rgba(8,11,18,.93) 34px,#080b12 90px)}
-  .gmap{left:0;right:0;margin-inline:auto;top:64px}
-  .gmap svg{margin-inline:auto}
-  .gmap figcaption{justify-content:center;margin-top:5px;font-size:12px;text-align:center}
-  .gmap figcaption small{text-align:center}
+  .glegend{left:10px;right:10px;max-width:none;bottom:auto;top:calc(50svh - 46px);justify-content:center;gap:3px 14px;padding:7px 10px;font-size:11.5px}
+  .glegend b{font-size:13.5px;text-align:center}.glegend small{text-align:center}
+  .gwrap.explore .glegend{top:auto;bottom:70px}
+  .glegend.zoom i,.glegend small{display:none}
+  .glegend.bataille{right:10px;max-width:none;flex-direction:row;align-items:center}
+  .glegend.bataille b{flex-basis:100%}
+  .gtabs{gap:20px}.gtabs button{font-size:17px}.gtabs span{display:none}
+  .gpanel{left:0;right:0;top:auto;bottom:0;width:auto;height:47%;border-radius:16px 16px 0 0;border-width:1px 0 0}
+  .gfrise{left:10px;right:10px;bottom:47%;gap:10px;height:50px}
+  .gplay{min-width:74px}
+  .gwrap.chrono .gtools{right:10px;bottom:calc(47% + 60px);flex-direction:column}
+  .gwrap.chrono .gtools button{height:36px;min-width:36px}
+  .gwrap.chrono .glegend{top:6px;left:8px;right:8px;bottom:auto;max-width:none}
 }
-@media (prefers-reduced-motion:reduce){.gmap{transition:none}.gtxt{transition:none}}
+/* un voile à gauche pour lire le texte par-dessus les cartes */
+@media (min-width:900px){.gwrap:not(.chrono):not(.explore) .gstage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,11,18,.82),rgba(8,11,18,.62) 30%,rgba(8,11,18,0) 47%)}}
+@media (prefers-reduced-motion:reduce){.gtxt,.gcur{transition:none}}
 </style>
 </head>
 <body class="gpage">
@@ -99,21 +162,36 @@ body.gpage{background:#080b12;color:#ece8dc}
 <main>
   <div class="ghead">
     <h1>Le globe</h1>
-    <p>Les grandes routes du commerce mondial et les batailles qui ont compté. Plus de 80 % des marchandises échangées dans le monde, en volume, passent par la mer.</p>
+    <p>Les grandes routes du commerce mondial, les batailles qui ont compté et les événements de tes fiches, placés et datés sur la Terre.</p>
     <div class="gtabs" role="tablist">
-      <button type="button" role="tab" data-tab="axes" aria-selected="true">Grands axes</button>
-      <button type="button" role="tab" data-tab="batailles" aria-selected="false">Grandes batailles</button>
+      <button type="button" role="tab" data-tab="axes" aria-selected="true"><span>Grands </span>axes</button>
+      <button type="button" role="tab" data-tab="batailles" aria-selected="false"><span>Grandes </span>batailles</button>
+      <button type="button" role="tab" data-tab="chrono" aria-selected="false">Chronologie</button>
     </div>
   </div>
   <section class="gwrap" aria-label="Le globe">
     <div class="gstage" aria-hidden="true">
       <canvas class="gl"></canvas><canvas class="ov"></canvas>
-      <figure class="gmap" hidden><svg></svg><figcaption></figcaption></figure>
+      <div class="glegend" hidden></div>
     </div>
     <nav class="gnav" aria-label="Aller à une étape"></nav>
     <div class="gsteps"></div>
+    <aside class="gpanel" aria-label="Événements" hidden>
+      <div class="gfilters">
+        <div class="gper" role="group" aria-label="Époque"><button type="button" data-per="" aria-pressed="true">Tout</button><button type="button" data-per="0" aria-pressed="false">Avant 1914</button><button type="button" data-per="1" aria-pressed="false">1914-1945</button><button type="button" data-per="2" aria-pressed="false">1945-1991</button><button type="button" data-per="3" aria-pressed="false">Depuis 1991</button></div>
+        <div class="gfil2"><select class="gchap" aria-label="Chapitre"></select><label><input type="checkbox" class="gfonly"> Avec flèches</label></div>
+        <input type="search" class="gq" placeholder="Chercher un événement" aria-label="Chercher un événement">
+      </div>
+      <ol class="glist"></ol>
+      <div class="gcard" hidden></div>
+    </aside>
+    <div class="gfrise" hidden>
+      <button type="button" class="gplay">Lecture</button>
+      <div class="gbar" role="slider" tabindex="0" aria-label="Frise chronologique, flèches gauche et droite pour avancer"><div class="gticks"></div><i class="gcur" hidden></i></div>
+    </div>
+    <div class="gtools"><button type="button" data-zm="0.67" aria-label="Dézoomer">−</button><button type="button" data-zm="1.5" aria-label="Zoomer">+</button><button type="button" class="gexplore">Explorer</button></div>
   </section>
-  <p class="gsources">Chiffres : EIA (mars 2026), CNUCED, Lloyd's List, Rosatom, Commission nationale du développement et de la réforme (Chine). Image de la Terre : NASA (Blue Marble). Fonds des cartes : Natural Earth.</p>
+  <p class="gsources">Chiffres : EIA (mars 2026), CNUCED, Lloyd's List, Rosatom, Commission nationale du développement et de la réforme (Chine). Image de la Terre : NASA (Blue Marble). Événements : fiches du site. Côtes, fleuves et fonds des cartes : Natural Earth. Cartes de relief des zooms : données SRTM, GMTED2010 et ETOPO1 (tuiles AWS Open Data).</p>
 </main>
 
 <script type="application/json" id="gdata">{{DATA}}</script>

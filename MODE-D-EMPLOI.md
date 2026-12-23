@@ -299,19 +299,31 @@ Page **Khôlles & annales** (Outils de révision) :
 - **Mes annales** : recopie les vrais sujets (BCE, Ecricome, khôlles, DS) avec l'année, le chapitre et tes notes. Chacun se travaille ensuite en khôlle ou en plan de dissertation d'une heure. Le site n'invente pas de sujets officiels.
 - **Historique** : toutes tes khôlles avec la note, le plan et la moyenne par chapitre. Tout suit ton compte si tu es connecté.
 
-## Le globe (grands axes et grandes batailles)
+## Le globe (grands axes, grandes batailles et chronologie)
 
-Page **Globe** (menu ☰, ou Outils de révision → « Se repérer » → « Le globe »). Deux onglets en haut.
+Page **Globe** (menu ☰, ou Outils de révision → « Se repérer » → « Le globe »). Trois onglets en haut.
 
-- **Grands axes** : six routes du commerce mondial (Asie-Europe par Suez, pétrole du Golfe par Ormuz, détour par le Cap, Pacifique et Panama, route du Nord, trains Chine-Europe). Un globe en 3D tourne vers la route choisie, qui se dessine avec ses points de passage. À côté : une explication courte, des chiffres clés, l'actualité, et le lien « Voir la fiche ».
-- **Grandes batailles** : Tsushima, Stalingrad, Normandie, Corée, Diên Biên Phu, guerre des Six-Jours. Le globe vole jusqu'au lieu, puis une carte du champ de bataille apparaît avec les mouvements des deux camps (flèches bleues et rouges). Les phases défilent toutes seules ; toucher une phase l'affiche et arrête le défilement.
-- La pastille de verre en haut passe d'un axe ou d'une bataille à l'autre ; on peut aussi simplement faire défiler la page.
-- Liens directs : `globe.html#axes`, `globe.html#batailles`, `globe.html#stalingrad`…
+- **Grands axes** : six routes du commerce mondial (Asie-Europe par Suez, pétrole du Golfe par Ormuz, détour par le Cap, Pacifique et Panama, route du Nord, trains Chine-Europe). Le globe tourne vers la route choisie, avec une explication courte, des chiffres clés, l'actualité, les liens vers les fiches et, sur certaines routes, des boutons **« Zoomer sur… »**.
+- **Grandes batailles** : Tsushima, Stalingrad, Normandie, Corée, Diên Biên Phu, guerre des Six-Jours. Le globe vole jusqu'au lieu, la zone devient une carte en **aplats de couleurs unies** posée sur la sphère (le reste de la Terre s'éteint), avec les mouvements des deux camps (flèches bleues et rouges). Toucher une phase l'affiche et arrête le défilement.
+  - **Diên Biên Phu** montre le **vrai relief de la cuvette** (paliers d'altitude et courbes de niveau), la rivière Nam Youm, la piste d'aviation, les points d'appui français, la zone tenue par les Français qui rétrécit, les tranchées et l'artillerie du Viet Minh sur les hauteurs. Les positions sont approximatives.
+- **Chronologie** : 244 événements des fiches, placés et datés (de 1679 à 2026).
+  - À gauche (en bas sur téléphone) : filtres par époque et par chapitre, case « Avec flèches » (offensives et mouvements), recherche, liste.
+  - Toucher un événement (dans la liste, sur le globe ou sur la frise) : le globe y vole. S'il y a des mouvements, ils apparaissent en **flèches numérotées**, chacune expliquée et datée (rouge : offensive ; bleu : riposte ; jaune : flux ou aide). Boutons Précédent et Suivant, lien vers la fiche, et zoom ou bataille détaillée quand il y en a.
+  - **Frise** en bas : chaque trait est un événement, glisse dessus pour voyager dans le temps. **Lecture** les fait défiler tout seuls. Les flèches gauche et droite du clavier passent au précédent ou au suivant.
+- **Zooms détaillés** : détroits de Malacca, Bab el-Mandeb, Ormuz, Gibraltar, Taïwan, détroits turcs, canaux de Suez et de Panama. Relief et profondeur de la mer, routes des navires, ports (d'autres noms apparaissent quand on zoome davantage), et des flèches datées qui racontent l'histoire du lieu.
+- **Noms de code** : quand un nom de code ou un surnom apparaît (points d'appui de Diên Biên Phu, plages de Normandie, opérations Castor, Uranus, Barbarossa…), un encadré **« Que veulent dire ces noms ? »** l'explique.
+- **Naviguer** : glisser pour tourner, pincer (ou Ctrl + molette, double-clic, boutons − et +) pour zoomer. **Explorer** met le globe en plein écran ; Échap ou « Fermer » pour revenir.
+- Liens directs : `globe.html#axes`, `globe.html#batailles`, `globe.html#chronologie`, `globe.html#dien-bien-phu`…
 - La page marche hors ligne (le globe et les cartes sont téléchargés avec le site).
-- La carte de Diên Biên Phu est un **schéma simplifié, sans échelle**.
 - Les chiffres et l'actualité datent de **décembre 2026** : à mettre à jour si la situation change (surtout Ormuz et la mer Rouge).
 
-**Modifier le contenu** : tout est dans `globe.json` (textes, chiffres, tracés des routes, phases des batailles, liens vers les fiches). Les fonds de carte des batailles viennent de `outils/carte/generer-batailles.py` (données Natural Earth, domaine public) ; la photo de la Terre est celle de la NASA (Blue Marble). Les tracés et les mouvements sont volontairement simplifiés.
+**Modifier le contenu** :
+- un événement de la chronologie = une ligne dans **`globe-evenements.txt`** (le format est expliqué en tête du fichier) ;
+- les axes, les batailles et la liste des noms de code (`codes`) sont dans **`globe.json`** ;
+- les zooms détaillés (ports, flèches datées, textes) sont dans **`globe-zooms.json`** ; leurs cartes de relief sont générées par `outils/carte/generer-relief.py` (ajouter la zone dans `ZONES`) ;
+- les côtes et fleuves viennent de `outils/carte/generer-monde.py`, les fonds des autres batailles de `outils/carte/generer-batailles.py` (données Natural Earth, domaine public) ; la photo de la Terre est celle de la NASA (Blue Marble).
+
+Règle : **toute nouvelle information du site (date, lieu, chiffre d'un passage) va aussi sur le globe**. La construction avertit quand une date de Placer n'y est pas.
 
 ## Frises chronologiques
 Page **Frises chronologiques** (Outils de révision) :

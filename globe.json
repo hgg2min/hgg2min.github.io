@@ -1,20 +1,35 @@
 {
   "_aide": "Données de la page Globe (globe.html). Coordonnées [latitude, longitude]. Renvois « fiche » : code de fiche#identifiant d'article, vérifiés à la construction. Fonds de carte des batailles : outils/carte/batailles-fond.json (carte 'dbp' : schéma dessiné à la main, coordonnées [x, y] sur 1000 × 1150).",
+  "codes": [
+    {"noms": ["Anne-Marie", "Béatrice", "Claudine", "Dominique", "Éliane", "Gabrielle", "Huguette", "Isabelle"], "titre": "Les points d'appui de Diên Biên Phu", "texte": "Ce sont les noms de code de positions fortifiées françaises. Ces prénoms féminins suivent l'alphabet, de A (Anne-Marie) à I (Isabelle). On raconte qu'ils viennent des maîtresses du colonel de Castries, qui commande le camp : c'est sans doute une légende. En vietnamien, Béatrice est Him Lam, Gabrielle est Doc Lap, Isabelle est Hong Cum et Éliane 2 est la colline A1. « PC » veut dire poste de commandement."},
+    {"noms": ["Castor"], "titre": "Opération Castor", "texte": "Le saut des parachutistes français sur la cuvette, à partir du 20 novembre 1953, sur trois zones baptisées Natasha, Octavie et Simone."},
+    {"noms": ["Overlord", "Neptune"], "titre": "Overlord et Neptune", "texte": "Overlord est le nom de code de toute la campagne alliée de Normandie ; Neptune, celui de sa première étape, la traversée et le débarquement."},
+    {"noms": ["Utah", "Omaha", "Gold", "Juno", "Sword"], "titre": "Les cinq plages", "texte": "Des noms de code choisis par les Alliés pour parler des plages sans dire où elles sont. Utah et Omaha reviennent aux Américains, Gold et Sword aux Britanniques, Juno aux Canadiens."},
+    {"noms": ["Cobra"], "titre": "Opération Cobra", "texte": "Nom de code de la percée américaine lancée le 25 juillet 1944 près de Saint-Lô."},
+    {"noms": ["Uranus"], "titre": "Opération Uranus", "texte": "Nom de code de la contre-offensive soviétique du 19 novembre 1942, qui encercle la 6e armée allemande à Stalingrad. L'état-major soviétique donne alors à ses grandes opérations des noms de planètes (Mars, Uranus, Saturne)."},
+    {"noms": ["Barbarossa"], "titre": "Barbarossa", "texte": "Nom de code allemand de l'invasion de l'URSS, d'après l'empereur du XIIe siècle Frédéric Barberousse."},
+    {"noms": ["Torch"], "titre": "Opération Torch", "texte": "Nom de code du débarquement anglo-américain au Maroc et en Algérie, le 8 novembre 1942."},
+    {"noms": ["Tempête du désert"], "titre": "Tempête du désert", "texte": "Nom de code américain (Desert Storm) de l'offensive de janvier et février 1991 contre l'Irak, qui libère le Koweït."},
+    {"noms": ["crochet gauche"], "titre": "Le « crochet gauche »", "texte": "Surnom de la manœuvre terrestre de 1991 : les blindés de la coalition passent loin à l'ouest, par le désert, puis se rabattent sur l'armée irakienne."},
+    {"noms": ["Aspides"], "titre": "Opération Aspides", "texte": "La mission navale de l'Union européenne en mer Rouge, depuis février 2024. « Aspides » veut dire boucliers en grec."},
+    {"noms": ["Voie sacrée"], "titre": "La « Voie sacrée »", "texte": "Surnom donné par l'écrivain Maurice Barrès à la route de Bar-le-Duc à Verdun, par où passent les camions qui ravitaillent le front."},
+    {"noms": ["Toussaint rouge"], "titre": "La « Toussaint rouge »", "texte": "Surnom des attaques lancées par le FLN le 1er novembre 1954, jour de la Toussaint."}
+  ],
   "axes": [
     {
-      "id": "asie-europe",
+      "id": "asie-europe", "zooms": ["malacca", "mandeb", "suez"],
       "titre": "De l'Asie à l'Europe",
       "sous": "La grande route des conteneurs, par Suez",
       "vue": [24, 62, 1],
       "texte": "Les porte-conteneurs partent de Chine, franchissent le détroit de Malacca, contournent l'Inde, remontent la mer Rouge par Bab el-Mandeb et passent le canal de Suez. C'est le chemin le plus court entre les usines d'Asie et les marchés européens.",
       "chiffres": [["23,2 Mb/j", "de pétrole par Malacca, début 2025"], ["+9 %", "de conteneurs d'Extrême-Orient vers l'Europe en 2025"]],
-      "actu": "Après les attaques des Houthis à partir de fin 2023, beaucoup de navires sont passés par le sud de l'Afrique. En novembre 2026, Suez retrouve 1 380 passages, son meilleur mois depuis décembre 2023.",
+      "actu": "Après les attaques des Houthis à partir de fin 2023, beaucoup de navires sont passés par le sud de l'Afrique. En novembre 2026, Bab el-Mandeb retrouve 1 380 passages, son meilleur mois depuis décembre 2023, et le canal de Suez en compte 1 550.",
       "routes": [[[31.2, 122.3], [22, 118.5], [10, 111], [1.2, 104.2], [2.6, 101], [6, 95], [5.6, 80.5], [12, 62], [12.3, 47], [12.6, 43.3], [20, 38.6], [27.5, 34], [29.9, 32.55], [31.5, 32.3], [34, 24], [37.3, 11.4], [37.5, 2], [35.95, -5.6], [37, -10], [43.5, -10.5], [49, -6], [50.2, -0.5], [51.95, 3.8]]],
       "points": [["Shanghai", 31.2, 122.3], ["Malacca", 2.6, 101], ["Bab el-Mandeb", 12.6, 43.3], ["Suez", 29.9, 32.55], ["Rotterdam", 51.95, 3.8]],
       "fiches": [["Détroits et points de passage", "M1-T1-C1#detroits-et-points-de-passage-strategiques"], ["Crise de Suez", "M1-T1-C5#suez"]]
     },
     {
-      "id": "golfe",
+      "id": "golfe", "zooms": ["ormuz"],
       "titre": "Le pétrole du Golfe",
       "sous": "La sortie par Ormuz",
       "vue": [18, 70, 1.05],
@@ -37,7 +52,7 @@
       "fiches": [["Espaces maritimes", "M1-T1-C1#espaces-maritimes"]]
     },
     {
-      "id": "pacifique",
+      "id": "pacifique", "zooms": ["panama", "taiwan"],
       "titre": "Le Pacifique et Panama",
       "sous": "De l'Asie aux États-Unis",
       "vue": [26, -138, 1],
@@ -118,28 +133,7 @@
       ],
       "fiche": ["Bataille de Stalingrad", "M1-T1-C4#bataille-de-stalingrad"]
     },
-    {
-      "id": "normandie",
-      "titre": "Normandie",
-      "date": "6 juin au 25 août 1944",
-      "sous": "Seconde Guerre mondiale, ouverture du second front",
-      "vue": [49, -1, 1],
-      "lieu": [49.3, -0.8],
-      "texte": "Les Alliés traversent la Manche, débarquent sur cinq plages, puis mettent près de deux mois à sortir du bocage avant de libérer Paris.",
-      "chiffres": [["≈ 156 000", "soldats débarqués ou parachutés le 6 juin"], ["5", "plages : Utah, Omaha, Gold, Juno, Sword"]],
-      "bilan": "Le second front réclamé par Staline est ouvert. L'Europe de l'Ouest sera libérée par les Anglo-Américains.",
-      "carte": "normandie",
-      "camps": {"a": "Alliés", "b": "Allemagne"},
-      "lieux": [["Cherbourg", 49.64, -1.62, "e"], ["Caen", 49.18, -0.37, "s"], ["Saint-Lô", 49.115, -1.09, "e"], ["Avranches", 48.685, -1.36, "o"], ["Falaise", 48.89, -0.2, "e"], ["Utah", 49.43, -1.17, "n"], ["Omaha", 49.375, -0.87, "n"], ["Gold", 49.345, -0.56, "n"], ["Juno", 49.34, -0.4, "s"], ["Sword", 49.3, -0.25, "e"]],
-      "eaux": [["Manche", 49.68, -0.55]],
-      "phases": [
-        {"t": "Nuit du 5 au 6 juin", "d": "Les parachutistes sont largués aux deux ailes pour tenir les ponts et les routes.", "f": [["a", [[49.83, -1.7], [49.55, -1.5], [49.4, -1.33]]], ["a", [[49.83, 0.1], [49.5, -0.1], [49.25, -0.24]]]]},
-        {"t": "6 juin, à l'aube", "d": "Débarquement sur les cinq plages. Omaha est la plus meurtrière.", "f": [["a", [[49.62, -1.0], [49.43, -1.19]]], ["a", [[49.65, -0.83], [49.39, -0.87]]], ["a", [[49.66, -0.58], [49.36, -0.56]]], ["a", [[49.65, -0.34], [49.36, -0.4]]], ["a", [[49.62, -0.1], [49.31, -0.25]]], ["b", [[49.19, -0.36], [49.29, -0.33]]]]},
-        {"t": "Juin et juillet", "d": "Les Américains prennent le port de Cherbourg. Caen, attendu dès le premier jour, ne tombe entièrement qu'en juillet.", "f": [["a", [[49.4, -1.25], [49.52, -1.5], [49.62, -1.6]]], ["a", [[49.32, -0.45], [49.2, -0.38]]]]},
-        {"t": "25 juillet au 25 août", "d": "Opération Cobra : percée près de Saint-Lô jusqu'à Avranches, puis les armées allemandes sont prises dans la poche de Falaise. Paris est libéré le 25 août.", "f": [["a", [[49.12, -1.15], [48.9, -1.3], [48.69, -1.36]]], ["a", [[48.69, -1.36], [48.55, -0.8], [48.72, -0.1]]], ["a", [[49.15, -0.35], [48.92, -0.15]]], ["b", [[48.66, -0.65], [48.66, -1.12]]]], "x": [[48.82, -0.06]]}
-      ],
-      "fiche": ["Débarquement de Normandie", "M1-T1-C4#debarquement-de-normandie"]
-    },
+    {"id": "normandie", "titre": "Normandie", "date": "6 juin au 25 août 1944", "sous": "Seconde Guerre mondiale, ouverture du second front", "vue": [49, -1, 1], "lieu": [49.3, -0.8], "texte": "Les Alliés traversent la Manche, débarquent sur cinq plages, puis mettent près de deux mois à sortir du bocage avant de libérer Paris.", "chiffres": [["≈ 156 000", "soldats débarqués ou parachutés le 6 juin"], ["5", "plages : Utah, Omaha, Gold, Juno, Sword"]], "bilan": "Le second front réclamé par Staline est ouvert. L'Europe de l'Ouest sera libérée par les Anglo-Américains.", "carte": "normandie", "camps": {"a": "Alliés", "b": "Allemagne"}, "lieux": [["Cherbourg", 49.64, -1.62, "e"], ["Caen", 49.18, -0.37, "s"], ["Saint-Lô", 49.115, -1.09, "e"], ["Avranches", 48.685, -1.36, "o"], ["Falaise", 48.89, -0.2, "e"], ["Utah", 49.43, -1.17, "n"], ["Omaha", 49.375, -0.87, "n"], ["Gold", 49.345, -0.56, "n"], ["Juno", 49.34, -0.4, "s"], ["Sword", 49.3, -0.25, "e"]], "eaux": [["Manche", 49.68, -0.55]], "phases": [{"t": "Nuit du 5 au 6 juin", "d": "Les parachutistes sont largués aux deux ailes pour tenir les ponts et les routes.", "f": [["a", [[49.83, -1.7], [49.55, -1.5], [49.4, -1.33]]], ["a", [[49.83, 0.1], [49.5, -0.1], [49.25, -0.24]]]]}, {"t": "6 juin, à l'aube", "d": "Débarquement sur les cinq plages (opération Neptune, première étape d'Overlord). Omaha est la plus meurtrière.", "f": [["a", [[49.62, -1.0], [49.43, -1.19]]], ["a", [[49.65, -0.83], [49.39, -0.87]]], ["a", [[49.66, -0.58], [49.36, -0.56]]], ["a", [[49.65, -0.34], [49.36, -0.4]]], ["a", [[49.62, -0.1], [49.31, -0.25]]], ["b", [[49.19, -0.36], [49.29, -0.33]]]]}, {"t": "Juin et juillet", "d": "Les Américains prennent le port de Cherbourg. Caen, attendu dès le premier jour, ne tombe entièrement qu'en juillet.", "f": [["a", [[49.4, -1.25], [49.52, -1.5], [49.62, -1.6]]], ["a", [[49.32, -0.45], [49.2, -0.38]]]]}, {"t": "25 juillet au 25 août", "d": "Opération Cobra : percée près de Saint-Lô jusqu'à Avranches, puis les armées allemandes sont prises dans la poche de Falaise. Paris est libéré le 25 août.", "f": [["a", [[49.12, -1.15], [48.9, -1.3], [48.69, -1.36]]], ["a", [[48.69, -1.36], [48.55, -0.8], [48.72, -0.1]]], ["a", [[49.15, -0.35], [48.92, -0.15]]], ["b", [[48.66, -0.65], [48.66, -1.12]]]], "x": [[48.82, -0.06]]}], "fiche": ["Débarquement de Normandie", "M1-T1-C4#debarquement-de-normandie"]},
     {
       "id": "coree",
       "titre": "Corée",
@@ -163,27 +157,7 @@
       ],
       "fiche": ["Guerre de Corée", "M1-T1-C5#guerre-coree"]
     },
-    {
-      "id": "dien-bien-phu",
-      "titre": "Diên Biên Phu",
-      "date": "13 mars au 7 mai 1954",
-      "sous": "Guerre d'Indochine",
-      "vue": [21, 103, 1],
-      "lieu": [21.39, 103.02],
-      "texte": "Le commandement français installe un camp retranché au fond d'une cuvette, ravitaillé par avion. Le Viet Minh de Giap hisse son artillerie sur les hauteurs qui l'entourent.",
-      "chiffres": [["56", "jours de siège"], ["≈ 10 000", "prisonniers"]],
-      "bilan": "Première défaite en bataille rangée d'une armée coloniale européenne face à un peuple colonisé. Les accords de Genève suivent en juillet 1954.",
-      "carte": "dbp",
-      "camps": {"a": "France", "b": "Viet Minh"},
-      "note": "Schéma simplifié, sans échelle.",
-      "lieux": [["Gabrielle", 505, 215, "e"], ["Anne-Marie", 355, 330, "o"], ["Béatrice", 685, 330, "e"], ["Huguette", 420, 470, "o"], ["Dominique", 610, 470, "e"], ["Éliane", 630, 575, "e"], ["Claudine", 430, 590, "o"], ["PC", 510, 530, "s"], ["Isabelle", 500, 940, "e"]],
-      "phases": [
-        {"t": "13 au 15 mars", "d": "L'artillerie ouvre le feu depuis les collines. Béatrice puis Gabrielle tombent. La piste d'aviation devient inutilisable.", "f": [["b", [[900, 180], [800, 250], [705, 320]]], ["b", [[500, 40], [505, 120], [505, 195]]]], "x": [[685, 330], [505, 215]]},
-        {"t": "30 mars au 30 avril", "d": "La bataille des collines à l'est. Le Viet Minh creuse des tranchées qui resserrent l'étau jour après jour.", "f": [["b", [[900, 420], [760, 470], [650, 475]]], ["b", [[900, 660], [760, 620], [665, 578]]], ["b", [[120, 560], [260, 500], [385, 470]]]], "x": [[685, 330], [505, 215], [355, 330], [610, 470]]},
-        {"t": "1er au 7 mai", "d": "Assaut général. Le poste de commandement est pris le 7 mai, Isabelle dans la nuit.", "f": [["b", [[900, 560], [720, 555], [545, 532]]], ["b", [[130, 640], [300, 600], [475, 540]]], ["b", [[840, 930], [680, 940], [535, 940]]]], "x": [[685, 330], [505, 215], [355, 330], [610, 470], [630, 575], [420, 470], [430, 590], [510, 530], [500, 940]]}
-      ],
-      "fiche": ["Diên Biên Phu", "M1-T1-C6#dien-bien-phu"]
-    },
+    {"id": "dien-bien-phu", "titre": "Diên Biên Phu", "date": "13 mars au 7 mai 1954", "sous": "Guerre d'Indochine", "vue": [21.39, 103.01, 1], "lieu": [21.39, 103.02], "texte": "Le 20 novembre 1953, les parachutistes français prennent une cuvette du Tonkin longue d'environ 16 km et large de 6, près du Laos (opération Castor). Ils y installent un camp retranché ravitaillé par avion, entouré de points d'appui. Le Viet Minh de Giap hisse son artillerie sur les montagnes autour : qui tient les hauteurs tient la cuvette.", "chiffres": [["56", "jours de siège"], ["≈ 10 000", "prisonniers"]], "bilan": "Première défaite en bataille rangée d'une armée coloniale européenne face à un peuple colonisé. Les accords de Genève suivent en juillet 1954.", "carte": "dbp", "camps": {"a": "France", "b": "Viet Minh"}, "note": "Relief réel. Positions approximatives.", "lieux": [["Gabrielle", 21.4465, 103.006, "a"], ["Anne-Marie", 21.421, 102.9945, "a", "l"], ["Béatrice", 21.414, 103.0385, "a"], ["Huguette", 21.3955, 102.999, "a", "l"], ["Claudine", 21.381, 103.002, "a", "l"], ["Dominique", 21.3915, 103.021, "a"], ["Éliane", 21.3808, 103.021, "a"], ["PC", 21.3872, 103.0112, "a"], ["Isabelle", 21.337, 103.001, "a", "l"], ["Artillerie", 21.429, 103.062, "b"], ["Artillerie", 21.366, 103.058, "b"]], "phases": [{"t": "13 au 17 mars", "d": "L'artillerie ouvre le feu depuis les hauteurs. Béatrice tombe dans la nuit du 13 au 14, Gabrielle le 15, Anne-Marie le 17. La piste d'aviation devient inutilisable : le camp ne peut plus être ravitaillé que par parachute.", "f": [["b", [[21.428, 103.06], [21.421, 103.048], [21.416, 103.042]]], ["b", [[21.476, 103.022], [21.46, 103.012], [21.45, 103.008]]], ["b", [[21.392, 103.06], [21.398, 103.03], [21.399, 103.0075]]]], "x": [[21.414, 103.0385], [21.4465, 103.006], [21.3995, 103.0058]], "za": [[[21.427, 102.989], [21.424, 103.008], [21.404, 103.024], [21.394, 103.027], [21.376, 103.026], [21.372, 102.998], [21.386, 102.988], [21.406, 102.988]], [[21.343, 102.996], [21.343, 103.007], [21.33, 103.007], [21.33, 102.996]]]}, {"t": "30 mars au 30 avril", "d": "La bataille des collines à l'est, Dominique et Éliane. Le Viet Minh creuse des tranchées qui resserrent l'étau jour après jour.", "f": [["b", [[21.401, 103.052], [21.397, 103.033], [21.393, 103.0225]]], ["b", [[21.37, 103.046], [21.376, 103.031], [21.3805, 103.0225]]], ["b", [[21.396, 102.97], [21.397, 102.987], [21.396, 102.9975]]]], "l": [[[21.411, 102.99], [21.405, 102.975], [21.386, 102.973], [21.368, 102.985], [21.364, 103.01], [21.369, 103.031], [21.388, 103.036], [21.409, 103.03], [21.415, 103.01], [21.411, 102.99]]], "x": [[21.414, 103.0385], [21.4465, 103.006], [21.421, 102.9945], [21.3915, 103.02]], "za": [[[21.399, 102.996], [21.399, 103.012], [21.39, 103.021], [21.377, 103.023], [21.374, 102.999], [21.386, 102.992]], [[21.343, 102.996], [21.343, 103.007], [21.33, 103.007], [21.33, 102.996]]]}, {"t": "1er au 7 mai", "d": "Assaut général. Dans la nuit du 6 au 7, le Viet Minh fait sauter une mine sous Éliane 2. Le poste de commandement est pris le 7 mai, Isabelle dans la nuit.", "f": [["b", [[21.386, 103.046], [21.387, 103.028], [21.3876, 103.015]]], ["b", [[21.368, 102.968], [21.376, 102.99], [21.386, 103.0065]]], ["b", [[21.416, 102.985], [21.402, 103.0], [21.3915, 103.0095]]], ["b", [[21.316, 103.026], [21.326, 103.012], [21.3345, 103.004]]]], "x": [[21.414, 103.0385], [21.4465, 103.006], [21.421, 102.9945], [21.3915, 103.02], [21.381, 103.02], [21.3955, 102.9995], [21.381, 103.003], [21.3878, 103.0112], [21.337, 103.001]], "za": [[[21.393, 103.004], [21.393, 103.017], [21.383, 103.015], [21.383, 103.003]]]}], "fiche": ["Diên Biên Phu", "M1-T1-C6#dien-bien-phu"], "img": "dbp.png", "zoomk": 1.35, "bbox": [102.9, 21.28, 103.12, 21.5], "legende": [["#a39770", "Moins de 500 m, le fond"], ["#705f42", "600 à 800 m"], ["#4e3f2c", "Plus de 1 000 m"]], "riviere": [[21.478, 103.012], [21.445, 103.017], [21.422, 103.018], [21.402, 103.0165], [21.388, 103.014], [21.372, 103.0105], [21.355, 103.006], [21.335, 103.005], [21.312, 102.996], [21.29, 102.978]], "piste": [[21.406, 103.0025], [21.392, 103.0095]], "eaux": [["Nam Youm", 21.36, 103.014], ["Fond de la cuvette, vers 480 m", 21.3545, 103.001, "z"], ["Montagnes", 21.456, 102.952, "z"], ["Montagnes", 21.32, 103.065, "z"]]},
     {
       "id": "six-jours",
       "titre": "Six Jours",

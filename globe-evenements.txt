@@ -1,0 +1,250 @@
+# Les événements du site placés sur le globe (onglet « Chronologie » de la page Globe).
+# Une ligne : année|date|titre|latitude|longitude|fiche|une phrase|flèches facultatives
+# fiche : 1#article = M1-T1-C1#article ; t1 = M1-T2-C1 ; e3 = M1-T3-C3
+# flèche : ~explication;date;couleur;lat,lon lat,lon …   (r offensive, b réplique, o flux, aide ou influence)
+# puis, facultatif : |@zoom (voir globe-zooms.json), |!bataille (voir globe.json)
+# et |=Ville,lat,lon;*Fleuve,lat,lon (noms affichés quand l'événement est ouvert, * pour l'eau)
+1679|1679|Leibniz emploie le mot « géopolitique »|52.37|9.73|1|Première apparition connue du terme.
+1839|1839-1842|Première guerre de l'opium|23.13|113.26|1#siecle-des-humiliations|Début du « siècle des humiliations » chinois.|~Flotte britannique venue des Indes;1840;r;1.3,103.8 15,112 22.2,113.8
+1841|1841|List théorise le protectionnisme éducateur|48.78|9.18|e2#eco-libre-echange|Protéger les industries naissantes avant d'ouvrir les frontières.
+1842|29 août 1842|Traité de Nankin : Hong Kong cédé|32.06|118.8|1#siecle-des-humiliations|Premier « traité inégal » imposé à la Chine.
+1868|1868|Début de l'ère Meiji|35.68|139.76|2#ere-meiji|Le Japon se modernise à marche forcée.
+1869|17 novembre 1869|Ouverture du canal de Suez|30.6|32.3|2|La route de l'Inde est raccourcie d'environ 7 000 km.|~Nouvelle route Londres-Bombay par la Méditerranée;à partir de 1869;o;36,-6 34,20 31.3,32.3 15,41.5 12.6,43.4 18.9,72.8|@suez
+1871|18 janvier 1871|Proclamation de l'Empire allemand|48.8|2.12|2|À Versailles, après la victoire sur la France.
+1882|20 mai 1882|Formation de la Triplice|48.2|16.37|2#systeme-d-alliances|Allemagne, Autriche-Hongrie et Italie s'allient.
+1884|15 novembre 1884|Conférence de Berlin sur l'Afrique|52.51|13.38|2|Les puissances fixent les règles du partage.
+1885|1885|L'État indépendant du Congo|-4.32|15.31|2#etat-independant-du-congo|Propriété personnelle de Léopold II, exploitée avec violence.
+1885|28 décembre 1885|Fondation du parti du Congrès|18.96|72.82|2|Le mouvement national indien s'organise.
+1889|1889|Naval Defence Act|51.5|-0.12|2|La Royal Navy doit égaler les deux flottes suivantes.
+1890|1890|Mahan : la puissance maritime|41.49|-71.31|1|Qui domine la mer domine le monde.
+1890|vers 1890|Les États-Unis, première industrie mondiale|41.88|-87.63|2|Ils dépassent le Royaume-Uni.
+1892|1892|Convention militaire franco-russe|59.94|30.31|2|La France sort de l'isolement voulu par Bismarck.
+1897|1897|Ratzel : la Géographie politique|51.34|12.37|1|L'État vu comme un organisme qui a besoin d'espace.
+1897|1897|Guillaume II lance la Weltpolitik|52.52|13.41|2|L'Allemagne réclame « sa place au soleil ».
+1898|septembre 1898|Crise de Fachoda|9.9|32.1|2#crise-de-fachoda|Français et Britanniques se font face sur le Nil.|~Mission Marchand, partie du Congo;1896-1898;b;-4.3,15.3 4,22 9.9,32.1~Armée de Kitchener, remontant le Nil;1898;r;24,32.9 15.6,32.5 10.2,32.1
+1898|avril 1898|Guerre hispano-américaine|23.13|-82.38|2|Les États-Unis prennent Cuba sous leur tutelle, Porto Rico et les Philippines.|~Débarquement américain à Cuba;juin 1898;r;25.8,-80.2 20,-75.8~Flotte de Dewey sur Manille;mai 1898;r;22.3,114.2 14.6,121
+1899|1899|Kjellén forge le mot moderne de géopolitique|57.7|11.97|1#kjellen|La science de l'État comme domaine dans l'espace.
+1899|octobre 1899|Guerre des Boers|-25.75|28.19|2|Les Britanniques soumettent les républiques boers, camps de concentration compris.
+1900|1900|Révolte des Boxers|39.9|116.4|2|Huit puissances envoient un corps expéditionnaire à Pékin.|~Corps expéditionnaire des huit puissances;août 1900;r;39,117.7 39.9,116.4|=Pékin,39.9,116.4;Tianjin,39.12,117.2;*Golfe du Bohai,38.6,119.0
+1904|25 janvier 1904|Mackinder : le Heartland|51.51|-0.13|1#heartland|Qui tient le cœur de l'Eurasie pèse sur le monde.
+1904|8 avril 1904|Entente cordiale|48.86|2.35|2#entente-cordiale|Paris et Londres règlent leurs différends coloniaux.
+1904|février 1904|Guerre russo-japonaise : Port-Arthur|38.8|121.26|2#guerre-russo-japonaise|Le Japon attaque la flotte russe par surprise.|~Attaque japonaise sur Port-Arthur;8 février 1904;r;34.4,129.3 36,124.5 38.8,121.3~Renforts russes par le Transsibérien;1904-1905;b;55.75,60 52,104 41.8,123.4
+1905|22 janvier 1905|Dimanche rouge à Saint-Pétersbourg|59.93|30.36|2|L'armée tire sur la foule : la révolution de 1905 commence.
+1905|31 mars 1905|Première crise marocaine|35.77|-5.83|2|Guillaume II débarque à Tanger pour contester la France.|@gibraltar
+1906|février 1906|Lancement du Dreadnought|50.8|-1.1|2|La course navale anglo-allemande s'accélère.
+1907|31 août 1907|Triple-Entente|55.75|37.62|2#systeme-d-alliances|France, Royaume-Uni et Russie face à la Triplice.
+1908|1908|Révolution des Jeunes-Turcs|40.64|22.94|2|Elle part de Salonique.
+1908|octobre 1908|Annexion de la Bosnie-Herzégovine|43.86|18.41|2|L'Autriche-Hongrie heurte la Serbie et la Russie.
+1910|1910|Révolution mexicaine|19.43|-99.13|2|Dix ans de guerre civile.
+1911|1911|Fin de l'empire en Chine|30.59|114.3|2|La révolution part de Wuchang.
+1911|1er juillet 1911|Crise d'Agadir|30.42|-9.6|2|Une canonnière allemande défie la France.
+1912|octobre 1912|Guerres balkaniques|41.0|22.5|2#guerres-balkaniques|Les États balkaniques chassent l'Empire ottoman d'Europe.|~Offensive bulgare vers Constantinople;1912;r;42.7,24.7 41.4,27.4 41.1,28.5~Offensive serbe vers la Macédoine;1912;r;43.3,21.9 42,21.4 41,21.3~Offensive grecque vers Salonique;1912;r;39.6,22.4 40.6,22.9
+1914|28 juin 1914|Attentat de Sarajevo|43.86|18.43|2#crise-de-juillet-1914|L'archiduc François-Ferdinand est assassiné.
+1914|1er août 1914|L'Allemagne déclare la guerre à la Russie|52.5|13.35|2|L'engrenage des alliances se referme.
+1914|15 août 1914|Ouverture du canal de Panama|9.08|-79.68|2|La flotte américaine passe d'un océan à l'autre.|~New York-San Francisco par le canal, au lieu du cap Horn;depuis 1914;o;40,-73.5 24,-75 9.3,-79.9 8.9,-79.5 20,-106 37.7,-123|@panama
+1914|6-12 septembre 1914|Bataille de la Marne|48.9|3.4|3|Le plan allemand échoue devant Paris.|~Ailes allemandes vers Paris;août-septembre 1914;r;50.6,4.4 49.9,3.3 49,3~Contre-attaque de Joffre et des « taxis »;6 septembre 1914;b;48.9,2.4 49,2.9|=Paris,48.86,2.35;Meaux,48.96,2.89;Château-Thierry,49.05,3.4;Reims,49.26,4.03;*Marne,48.9,4.2
+1916|février-décembre 1916|Verdun|49.16|5.38|3|La bataille d'usure par excellence.|~Offensive allemande sur la rive droite de la Meuse;21 février 1916;r;49.35,5.4 49.2,5.42~La « Voie sacrée » ravitaille le front;1916;o;48.77,5.16 49.16,5.38|=Verdun,49.16,5.38;Douaumont,49.22,5.44;Bar-le-Duc,48.77,5.16;Metz,49.12,6.18;*Meuse,49.3,5.22
+1916|mai 1916|Accords Sykes-Picot|36.2|40|3|Londres et Paris se partagent d'avance l'Orient ottoman.|~Zone d'influence française;1916;b;34,35.8 36.3,38 36.5,43~Zone d'influence britannique;1916;r;30,35 32,40 33.3,44.4
+1916|juillet 1916|Offensive de la Somme|50.0|2.7|3|Plus d'un million de victimes pour quelques kilomètres.|~Assaut franco-britannique;1er juillet 1916;b;50,2.45 50.02,2.9|=Albert,50.0,2.65;Amiens,49.89,2.30;Bapaume,50.10,2.85;Péronne,49.93,2.93;*Somme,49.91,2.62
+1917|mars 1917|Révolution de février : le tsar abdique|59.94|30.3|3#revolution-russe|La Russie devient une république.
+1917|7 novembre 1917|Révolution d'octobre|59.95|30.38|3#revolution-russe|Les bolcheviks prennent le pouvoir.
+1917|2 avril 1917|Entrée en guerre des États-Unis|38.9|-77.04|3|La guerre sous-marine allemande les y pousse.|~Convois de troupes vers la France;1917-1918;o;40,-73 45,-40 47.3,-2.5
+1917|2 novembre 1917|Déclaration Balfour|31.77|35.22|3|Londres soutient un « foyer national juif » en Palestine.
+1918|8 janvier 1918|Les Quatorze Points de Wilson|38.89|-77.01|3#quatorze-points|Droit des peuples et Société des nations.
+1918|3 mars 1918|Traité de Brest-Litovsk|52.1|23.7|3|La Russie sort de la guerre en cédant d'immenses territoires.
+1918|11 novembre 1918|Armistice de Rethondes|49.43|2.9|3|Fin des combats à l'Ouest.
+1918|1918-1921|Guerre civile russe|55.75|37.6|3|Rouges contre Blancs, avec des interventions étrangères.|~Armées blanches de Koltchak depuis la Sibérie;1919;b;55,73 55,61 55.8,52~Denikine depuis le sud;1919;b;47.2,39.7 52,36.5~Interventions alliées à Arkhangelsk et Vladivostok;1918-1920;o;70,40 64.5,40.5
+1919|avril 1919|Massacre d'Amritsar|31.62|74.87|3|Les troupes britanniques tirent sur la foule.
+1919|28 juin 1919|Traité de Versailles|48.81|2.13|3#traite-de-versailles|L'Allemagne perd des territoires et doit réparer.
+1919|10 septembre 1919|Traité de Saint-Germain|48.9|2.09|3|L'Autriche-Hongrie est démembrée.
+1919|mars 1919|Fondation du Komintern|55.76|37.6|3|La révolution mondiale pilotée depuis Moscou.
+1919|mars 1919|Les Faisceaux de Mussolini|45.46|9.19|3|Naissance du fascisme à Milan.
+1920|janvier 1920|La SDN se réunit|46.23|6.14|3|Sans les États-Unis, le Sénat ayant refusé le traité.
+1920|10 août 1920|Traité de Sèvres|48.82|2.21|3|L'Empire ottoman est dépecé, la Turquie refuse.|@turcs
+1921|1921|Lénine lance la NEP|55.75|37.62|3|Retour partiel au marché.
+1921|juillet 1921|Fondation du Parti communiste chinois|31.22|121.47|5|À Shanghai.
+1922|avril 1922|Conférence de Gênes : étalon de change-or|44.41|8.93|e3#eco-gold-exchange|La livre et le dollar complètent l'or.
+1922|avril 1922|Traité de Rapallo|44.35|9.23|3|Les deux parias, Allemagne et URSS, se rapprochent.
+1922|octobre 1922|Marche sur Rome|41.9|12.5|3|Mussolini accède au pouvoir.
+1922|30 décembre 1922|Création de l'URSS|55.74|37.65|3|Fédération de républiques soviétiques.
+1923|janvier 1923|Occupation de la Ruhr|51.45|7.0|3|La France et la Belgique se paient sur le charbon.|~Troupes françaises et belges;11 janvier 1923;r;50.8,6 51.45,7|=Essen,51.45,7.01;Dortmund,51.51,7.46;Düsseldorf,51.23,6.78;Cologne,50.94,6.96;*Rhin,51.75,6.3
+1923|juillet 1923|Traité de Lausanne|46.52|6.63|3|La Turquie de Mustafa Kemal est reconnue.|@turcs
+1923|1923|Hyperinflation allemande et putsch de Munich|48.14|11.58|3|Hitler échoue à prendre le pouvoir.
+1924|1924|Plan Dawes|51.49|-0.14|e3#eco-dawes-young|Des capitaux américains financent les réparations.|~Prêts américains vers l'Allemagne;1924-1929;o;40.7,-74 50,-30 52.5,13.4
+1925|octobre 1925|Accords de Locarno|46.17|8.8|3#esprit-de-locarno|L'Allemagne reconnaît sa frontière occidentale.
+1928|août 1928|Pacte Briand-Kellogg|48.87|2.31|3#esprit-de-locarno|La guerre « hors la loi ».
+1929|24 octobre 1929|Krach de Wall Street|40.71|-74.01|3#krach-de-wall-street|La crise se diffuse au monde entier.|~Retrait des capitaux américains d'Europe;1929-1931;r;40.7,-74 52,-20 52.5,13.4
+1929|1929|Staline collectivise les campagnes|50.45|30.52|3|La paysannerie est brisée.
+1929|février 1929|Accords du Latran|41.9|12.45|3|L'État du Vatican naît.
+1930|juin 1930|Tarif Hawley-Smoot|38.89|-77.03|3|Le protectionnisme aggrave la crise.
+1931|septembre 1931|Le Japon envahit la Mandchourie|41.8|123.43|3#invasion-de-la-mandchourie|La SDN condamne, sans effet.|~Armée japonaise du Kwantung;septembre 1931;r;38.9,121.6 41.8,123.4 45.75,126.6
+1931|mai 1931|Faillite du Kreditanstalt|48.21|16.36|e3|La crise bancaire gagne l'Europe.
+1931|septembre 1931|La livre abandonne l'or|51.514|-0.09|e3|Fin de l'étalon de change-or.
+1932|1932-1933|Holodomor|50.0|31.5|3|Famine provoquée en Ukraine.
+1932|août 1932|Conférence d'Ottawa|45.42|-75.7|3|La préférence impériale britannique.
+1933|30 janvier 1933|Hitler chancelier|52.516|13.38|3#nazisme|La dictature s'installe en quelques mois.
+1933|mars 1933|Camp de Dachau|48.27|11.47|4|Premier camp de concentration.
+1933|1933|Roosevelt lance le New Deal|38.897|-77.036|3|L'État fédéral intervient.
+1934|1934|La Longue Marche|34.2|108.9|5|Mao s'impose à la tête des communistes.|~Fuite de l'Armée rouge chinoise, environ 10 000 km;1934-1935;o;25.9,115.9 25,103 30,102 36.6,109
+1935|octobre 1935|L'Italie envahit l'Éthiopie|9.02|38.75|3#guerre-d-ethiopie|La SDN impose des sanctions molles.|~Depuis l'Érythrée;3 octobre 1935;r;15.3,38.9 13.5,39.5 9,38.75~Depuis la Somalie italienne;1935;r;2,45.3 6,44 9,39.5
+1936|mars 1936|Remilitarisation de la Rhénanie|50.94|6.96|3|Première violation armée de Versailles.|~Troupes allemandes au-delà du Rhin;7 mars 1936;r;51,7.6 50.9,6.3|=Cologne,50.94,6.96;Aix-la-Chapelle,50.78,6.08;Coblence,50.36,7.59;*Rhin,50.55,7.35
+1936|juillet 1936|Guerre d'Espagne|40.42|-3.7|3#guerre-d-espagne|Répétition générale de la guerre mondiale.|~Armée de Franco transportée du Maroc par Allemands et Italiens;été 1936;r;35.6,-5.8 37.4,-6 39,-4~Aide soviétique aux républicains;1936-1938;b;44,30 37,15 39.5,-0.4|@gibraltar
+1937|juillet 1937|Guerre sino-japonaise|39.85|116.2|4|L'incident du pont Marco-Polo déclenche la guerre totale.|~Offensive japonaise vers Nankin;août-décembre 1937;r;31.2,121.5 32,118.8~Offensive au nord;juillet 1937;r;39.9,117 38,114.5
+1937|décembre 1937|Massacre de Nankin|32.05|118.78|4|L'armée japonaise massacre civils et prisonniers.
+1938|12 mars 1938|Anschluss|48.2|16.36|3|L'Autriche est annexée au Reich.
+1938|30 septembre 1938|Accords de Munich|48.14|11.57|3#accords-de-munich|Les Sudètes sont livrées pour « sauver la paix ».
+1938|novembre 1938|Nuit de cristal|50.11|8.68|3|Pogroms dans toute l'Allemagne.
+1939|23 août 1939|Pacte germano-soviétique|55.752|37.617|3#pacte-germano-sovietique|Un protocole secret partage l'Europe de l'Est.
+1939|1er septembre 1939|Invasion de la Pologne|52.23|21.01|3|La France et le Royaume-Uni déclarent la guerre.|~Offensive allemande par l'ouest;1er septembre 1939;r;52.4,16.9 52.2,21~Offensive par le nord depuis la Prusse;septembre 1939;r;53.6,21 52.4,21.1~Invasion soviétique par l'est;17 septembre 1939;r;52.5,27.5 52,23.8
+1940|10 mai 1940|Offensive allemande à l'Ouest|50.2|3.5|4|La France s'effondre en six semaines.|~Percée des blindés par les Ardennes;10-15 mai 1940;r;50,6.2 49.7,4.9 50.1,3~Course à la mer;20 mai 1940;r;50.1,3 50.2,1.65~Diversion par la Belgique et les Pays-Bas;mai 1940;r;51.9,6.2 51,4.4|=Bruxelles,50.85,4.35;Sedan,49.70,4.94;Dunkerque,51.03,2.37;Abbeville,50.11,1.83;Paris,48.86,2.35
+1940|18 juin 1940|Appel du 18 juin|51.52|-0.14|4|De Gaulle refuse l'armistice depuis Londres.
+1940|été 1940|Bataille d'Angleterre|51.2|0.5|4|La Luftwaffe échoue à dominer le ciel.|~Raids de la Luftwaffe sur le sud de l'Angleterre;juillet-octobre 1940;r;49.4,2.8 51.4,0~Raids depuis la Norvège;août 1940;r;59,5.7 55,-1.5
+1940|octobre 1940|Fermeture du ghetto de Varsovie|52.25|20.99|4|Environ 400 000 Juifs enfermés.
+1940|septembre 1940|Le Japon entre en Indochine|21.03|105.85|4|Pour couper le ravitaillement de la Chine.|~Entrée japonaise au Tonkin;septembre 1940;r;22.8,108.3 21,105.85|=Hanoï,21.03,105.85;Haiphong,20.86,106.68;Nanning,22.82,108.32;*Golfe du Tonkin,20.0,107.6
+1941|22 juin 1941|Opération Barbarossa|54.0|30.0|4|L'Allemagne attaque l'URSS.|~Groupe d'armées Nord vers Leningrad;juin-septembre 1941;r;54.7,21 56.9,24.1 59.6,30~Groupe Centre vers Moscou;juin-décembre 1941;r;52.2,23.7 53.9,27.6 54.8,32 55.7,37~Groupe Sud vers Kiev et le Don;juin-novembre 1941;r;50.3,23.5 50.45,30.5 47.2,39.7
+1941|14 août 1941|Charte de l'Atlantique|47.3|-54|4|Roosevelt et Churchill dessinent l'après-guerre.
+1941|7 décembre 1941|Pearl Harbor|21.36|-157.95|4#pearl-harbor|Les États-Unis entrent en guerre.|~Porte-avions japonais de Nagumo;26 novembre-7 décembre 1941;r;45,148 42,-170 26,-158
+1942|20 janvier 1942|Conférence de Wannsee|52.43|13.17|4|L'organisation de la « solution finale ».
+1942|15 février 1942|Chute de Singapour|1.33|103.82|4|La forteresse britannique tombe en une semaine.|~Armée de Yamashita par la Malaisie;décembre 1941-février 1942;r;7.2,100.6 3.1,101.7 1.4,103.8|@malacca
+1942|juin 1942|Bataille de Midway|28.2|-177.37|4|Le Japon perd quatre porte-avions : le tournant du Pacifique.|~Flotte japonaise;4 juin 1942;r;34,140 33,170 30,-178~Porte-avions américains;4 juin 1942;b;21.4,-158 30,-172
+1942|août 1942|Guadalcanal|-9.43|160.0|4|Les Américains passent à la contre-offensive.|~Débarquement des marines;7 août 1942;b;-17.7,168.3 -9.4,160
+1942|octobre 1942|El-Alamein|30.83|28.95|4|L'Afrika Korps est arrêté avant Suez.|~Offensive de Montgomery vers l'ouest;23 octobre 1942;b;30.9,29.4 31.2,27.2 32,24~Avancée de Rommel;été 1942;r;32,24 31.1,27.5 30.85,28.9
+1942|8 novembre 1942|Débarquement en Afrique du Nord|36.75|3.06|4|Opération Torch : un second front en Méditerranée.|~Depuis les États-Unis vers le Maroc;novembre 1942;b;37,-75 34,-40 33.6,-7.6~Depuis le Royaume-Uni vers Alger et Oran;novembre 1942;b;55,-7 36,-10 35.7,-0.6 36.8,3
+1943|avril 1943|Insurrection du ghetto de Varsovie|52.248|20.985|4|La première grande révolte urbaine contre les nazis.
+1943|2 février 1943|Capitulation à Stalingrad|48.71|44.51|4|La 6e armée allemande se rend.|~Offensive allemande vers la Volga;été 1942;r;50.5,36.5 49,41 48.7,44.3~Contre-offensive soviétique qui encercle la 6e armée;19 novembre 1942;b;49.8,42.5 48.8,43.4~Seconde pince par le sud;20 novembre 1942;b;47.9,44.6 48.55,43.5|!stalingrad
+1943|juillet 1943|Débarquement en Sicile|37.3|14.2|4|L'Italie fasciste vacille.|~Alliés depuis la Tunisie;10 juillet 1943;b;36.8,10.2 37.1,14.2|=Palerme,38.12,13.36;Syracuse,37.07,15.29;Gela,37.07,14.25;Tunis,36.80,10.18;Messine,38.19,15.55
+1943|novembre 1943|Conférence de Téhéran|35.69|51.39|4|Staline obtient la promesse d'un second front.
+1944|juillet 1944|Bretton Woods|44.26|-71.44|4#bretton-woods|Le dollar au centre du système monétaire.
+1944|6 juin 1944|Débarquement en Normandie|49.35|-0.6|4|Le second front à l'Ouest.|~Traversée de la Manche;6 juin 1944;b;50.75,-1.2 49.35,-0.6|!normandie|=Caen,49.18,-0.37;Bayeux,49.28,-0.70;Cherbourg,49.64,-1.62;Portsmouth,50.80,-1.09;*La Manche,50.1,-0.6
+1944|janvier 1944|Conférence de Brazzaville|-4.27|15.28|6|La France promet des réformes, pas l'indépendance.
+1944|octobre 1944|Bataille du golfe de Leyte|10.9|125.3|4|La flotte japonaise est détruite.|~Flotte américaine vers les Philippines;octobre 1944;b;7,145 10.8,126~Flotte japonaise de Kurita;24 octobre 1944;r;5,115 12,123 11.5,126
+1944|décembre 1944|Bataille des Ardennes|50.0|5.72|4|La dernière offensive allemande à l'Ouest.|~Contre-offensive allemande vers Anvers;16 décembre 1944;r;50.3,6.5 50.1,5.3|=Bastogne,50.0,5.72;Liège,50.63,5.57;Anvers,51.22,4.40;Luxembourg,49.61,6.13;*Meuse,50.45,5.0
+1945|février 1945|Conférence de Yalta|44.47|34.14|4#conference-de-yalta|Les Trois Grands préparent l'après-guerre.
+1945|février 1945|Iwo Jima|24.78|141.32|4|Une île pour bombarder le Japon.
+1945|avril 1945|Okinawa|26.33|127.8|4|La résistance annonce le coût d'un débarquement au Japon.|~Débarquement américain;1er avril 1945;b;15,135 26.3,127.8
+1945|avril-mai 1945|Chute de Berlin et capitulation|52.52|13.4|4|L'Allemagne capitule les 7 et 8 mai.|~Assaut soviétique depuis l'Oder;16 avril 1945;b;52.4,14.6 52.52,13.4~Avancée anglo-américaine jusqu'à l'Elbe;avril 1945;b;51.4,7 52,11.7
+1945|26 juin 1945|Charte de San Francisco|37.77|-122.42|4#onu|Naissance de l'ONU.
+1945|juillet 1945|Conférence de Potsdam|52.4|13.07|4#conference-de-potsdam|L'Allemagne est divisée en zones.
+1945|6 août 1945|Hiroshima|34.39|132.45|4#hiroshima-et-nagasaki|La première bombe atomique.|~Bombardier parti des Mariannes;6 août 1945;r;15,145.6 24,141 34.4,132.45
+1945|9 août 1945|Nagasaki|32.75|129.87|4#hiroshima-et-nagasaki|Le Japon capitule le 2 septembre.
+1945|8 août 1945|L'URSS attaque le Japon|45.0|126.0|4|Offensive en Mandchourie.|~Offensive soviétique;9 août 1945;b;49.6,117.4 45,125~Depuis l'Extrême-Orient;août 1945;b;44,132.5 45,126
+1945|8 mai 1945|Massacres de Sétif et Guelma|36.19|5.41|4|La répression annonce la guerre d'Algérie.
+1945|2 septembre 1945|Indépendance proclamée du Vietnam|21.04|105.83|6|Hô Chi Minh à Hanoï.
+1945|17 août 1945|Indépendance de l'Indonésie|-6.2|106.82|6|Les Pays-Bas la reconnaissent en 1949.
+1946|22 février 1946|Le « long télégramme » de Kennan|55.755|37.58|1|La base de la politique d'endiguement.
+1946|5 mars 1946|Discours de Fulton|38.85|-91.95|4|Churchill dénonce le « rideau de fer ».|~Le « rideau de fer », de Stettin à Trieste;1946;r;53.4,14.55 50.3,12 47.8,16.9 45.65,13.77
+1946|novembre 1946|Bombardement de Haiphong|20.86|106.68|6|La guerre d'Indochine commence.
+1947|12 mars 1947|Doctrine Truman et plan Marshall|38.89|-77.009|5#truman|Endiguer le communisme en aidant l'Europe.|~Aide Marshall à l'Europe de l'Ouest;1948-1952;o;40.7,-74 50,-30 48.9,2.35~Aide à la Grèce et à la Turquie;1947;o;40.7,-74 36,-6 37.98,23.72
+1947|15 août 1947|Partition de l'Inde|28.61|77.21|6#partition-de-l-inde|Indépendance de l'Inde et du Pakistan, exodes et massacres.|~Exode des musulmans vers le Pakistan;1947;o;28.6,77.2 31.5,74.3~Exode des hindous et sikhs vers l'Inde;1947;o;24.9,67 26.9,75.8
+1947|octobre 1947|Première guerre du Cachemire|34.08|74.8|6|L'Inde et le Pakistan se disputent la région.
+1947|29 novembre 1947|Plan de partage de la Palestine|40.75|-73.97|6#plan-de-partage-de-la-palestine|La résolution 181 de l'ONU.
+1947|mars 1947|Insurrection de Madagascar|-18.9|47.5|6|La répression est massive.
+1947|30 octobre 1947|GATT|46.21|6.15|4|La baisse des droits de douane commence.
+1948|24 juin 1948|Blocus de Berlin|52.48|13.39|5#blocus-berlin|Staline coupe les accès à Berlin-Ouest.|~Pont aérien depuis Francfort;juin 1948-mai 1949;o;50.05,8.6 52.47,13.4~Pont aérien depuis Hambourg et Hanovre;1948-1949;o;53.63,10 52.55,13.3
+1948|14 mai 1948|Création de l'État d'Israël|32.08|34.78|6#creation-d-israel|Première guerre israélo-arabe.|~Armées arabes;15 mai 1948;r;30.05,31.24 31.5,34.45~Jordanie et Irak;1948;r;31.95,35.93 31.8,35.3~Syrie et Liban;1948;r;33.5,36.3 32.8,35.6
+1948|février 1948|Coup de Prague|50.09|14.42|5|Les communistes prennent tout le pouvoir.
+1948|janvier 1948|Indépendance de la Birmanie|16.8|96.15|6|Elle refuse le Commonwealth.
+1949|4 avril 1949|Création de l'OTAN|38.895|-77.01|5#otan|L'alliance atlantique.
+1949|1er octobre 1949|Mao proclame la République populaire|39.905|116.39|5#maoisme|Le camp communiste s'étend à un quart de l'humanité.
+1949|29 août 1949|Première bombe soviétique|50.4|77.8|5|À Semipalatinsk : fin du monopole américain.
+1949|mai 1949|Naissance de la RFA|50.73|7.1|5|Capitale Bonn.
+1949|octobre 1949|Naissance de la RDA|52.515|13.39|5|Deux Allemagnes.
+1950|25 juin 1950|Guerre de Corée|37.57|126.98|5#guerre-coree|Premier conflit armé de la Guerre froide.|~Offensive du Nord;25 juin 1950;r;39,125.75 37.5,127 35.4,128.6~Débarquement d'Inchon;15 septembre 1950;b;34,125 37.45,126.6~Contre-attaque chinoise;novembre 1950;r;40.8,126 37.5,127|!coree
+1950|9 mai 1950|Déclaration Schuman|48.86|2.31|5|Charbon et acier mis en commun.
+1951|1er mai 1951|Mossadegh nationalise le pétrole|35.69|51.42|5|Renversé en 1953 avec l'aide de la CIA.
+1952|octobre 1952|Révolte Mau-Mau|-0.4|36.95|6|État d'urgence au Kenya.
+1953|5 mars 1953|Mort de Staline|55.73|37.45|5#destalinisation|La déstalinisation commence.
+1953|17 juin 1953|Insurrection à Berlin-Est|52.51|13.42|5|Écrasée par les chars soviétiques.
+1953|27 juillet 1953|Armistice de Panmunjom|37.95|126.68|5|La Corée reste coupée en deux.
+1954|7 mai 1954|Diên Biên Phu|21.39|103.02|6#dien-bien-phu|La défaite française en Indochine, au fond d'une cuvette tenue par les hauteurs.|~Artillerie du Viet Minh installée sur les hauteurs;13 mars 1954;r;21.428,103.062 21.421,103.048 21.416,103.042~Prise de Gabrielle, au nord;14-15 mars 1954;r;21.476,103.022 21.46,103.012 21.45,103.008~Bataille des collines à l'est;30 mars-30 avril 1954;r;21.37,103.046 21.376,103.031 21.381,103.023~Assaut final sur le poste de commandement;1er-7 mai 1954;r;21.368,102.968 21.376,102.99 21.386,103.0065|!dien-bien-phu|=Béatrice,21.414,103.0385;Gabrielle,21.4465,103.006;Éliane,21.381,103.02;PC français,21.3878,103.0112;Isabelle,21.337,103.001;*Nam Youm,21.36,103.014
+1954|juillet 1954|Accords de Genève|46.205|6.14|6|Le Vietnam coupé au 17e parallèle.
+1954|1er novembre 1954|La guerre d'Algérie commence|35.42|6.0|6#guerre-d-algerie|La « Toussaint rouge » du FLN.
+1955|14 mai 1955|Pacte de Varsovie|52.23|21.0|5#pactomanie|La réponse soviétique à l'OTAN.
+1955|avril 1955|Conférence de Bandung|-6.92|107.6|6#conference-de-bandung|L'affirmation de l'Afrique et de l'Asie.
+1956|février 1956|Rapport Khrouchtchev|55.752|37.62|5|Les crimes de Staline dénoncés.
+1956|octobre 1956|Insurrection de Budapest|47.5|19.04|5#destalinisation|L'armée soviétique écrase la révolte.|~Retour des chars soviétiques;4 novembre 1956;r;48.6,22.3 47.5,19.1|=Budapest,47.50,19.04;Debrecen,47.53,21.63;Vienne,48.21,16.37;*Danube,46.7,18.9
+1956|26 juillet 1956|Crise de Suez|30.6|32.27|5#suez|Nasser nationalise le canal.|~Attaque israélienne dans le Sinaï;29 octobre 1956;r;30.9,34.4 30,32.7~Débarquement franco-britannique à Port-Saïd;5 novembre 1956;r;35,33 31.26,32.3|@suez
+1957|25 mars 1957|Traité de Rome|41.89|12.48|5#marshall|Naissance de la CEE.
+1957|4 octobre 1957|Spoutnik|45.96|63.31|5|Depuis Baïkonour : la course à l'espace.
+1957|1957|Bataille d'Alger|36.77|3.06|6|La torture au service de l'armée française.
+1957|mars 1957|Indépendance du Ghana|5.56|-0.2|6|Nkrumah, figure du panafricanisme.
+1958|1958|Grand Bond en avant|34.75|113.65|5|Des dizaines de millions de morts de faim.
+1958|13 mai 1958|Crise du 13 mai à Alger|36.753|3.058|6|Le retour de De Gaulle.
+1958|septembre 1958|Indépendance de la Guinée|9.64|-13.58|6|Elle dit « non » à la Communauté.
+1960|1960|Année de l'Afrique : 17 indépendances|3.87|11.52|6#afrique-subsaharienne|La décolonisation s'accélère au sud du Sahara.
+1960|14 septembre 1960|Création de l'OPEP|33.31|44.37|5#opep|À Bagdad.
+1960|1960|Rupture sino-soviétique|39.91|116.35|5|Moscou retire ses conseillers.
+1960|30 juin 1960|Indépendance du Congo belge|-4.33|15.32|6|La crise du Katanga suit.
+1961|13 août 1961|Mur de Berlin|52.517|13.378|5#mur-berlin|La RDA ferme la frontière.
+1961|septembre 1961|Mouvement des non-alignés|44.82|20.46|6#non-alignement|Conférence de Belgrade.
+1961|janvier 1961|Assassinat de Lumumba|-11.66|27.48|6|Au Katanga.
+1961|17 octobre 1961|Massacre du 17 octobre à Paris|48.857|2.35|6|Des manifestants algériens tués.
+1962|octobre 1962|Crise des missiles de Cuba|22.5|-80|5#cuba|Le monde au bord de la guerre nucléaire.|~Missiles soviétiques envoyés à Cuba;été 1962;r;59.9,30.3 50,-20 30,-60 22.9,-82.4~Blocus naval américain (« quarantaine »);22 octobre 1962;b;30,-78 23,-72 19,-70
+1962|18 mars 1962|Accords d'Évian|46.4|6.59|6#accords-d-evian|L'Algérie indépendante en juillet.
+1963|mai 1963|Création de l'OUA|9.03|38.74|6#panafricanisme|À Addis-Abeba.
+1963|juin 1963|« Ich bin ein Berliner »|52.485|13.34|5|Kennedy à Berlin-Ouest.
+1963|janvier 1963|Traité de l'Élysée|48.87|2.317|5|La réconciliation franco-allemande.
+1964|1964|Création du Groupe des 77|46.22|6.14|6#organisations-du-tiers-monde|Au sein de la CNUCED.
+1964|octobre 1964|La Chine a la bombe|41.5|88.3|5|Essai au Lop Nor.
+1964|août 1964|Golfe du Tonkin|19.7|107|6|L'incident justifie l'engagement américain.
+1965|mars 1965|Guerre du Vietnam : l'engagement américain|16.07|108.22|6|Les marines débarquent à Da Nang.|~Débarquement à Da Nang;8 mars 1965;b;16,112 16.07,108.3~Piste Hô Chi Minh ravitaillant le Sud;1959-1975;r;19,105.6 17,106.2 14.5,107.5 11.6,106.6
+1966|1966|Révolution culturelle|39.916|116.397|5|Mao mobilise les gardes rouges.
+1967|5-10 juin 1967|Guerre des Six-Jours|31.0|34.0|5#guerre-six-jours|Israël occupe le Sinaï, Gaza, la Cisjordanie et le Golan.|~Vers le Sinaï et le canal;5-8 juin 1967;r;31.3,34.4 30.4,32.6~Vers la Cisjordanie et Jérusalem;5-7 juin 1967;r;32,34.9 31.8,35.4~Vers le Golan;9-10 juin 1967;r;32.8,35.5 33.1,35.9|!six-jours|=Jérusalem,31.78,35.22;Tel-Aviv,32.08,34.78;Gaza,31.50,34.47;Suez,29.97,32.55;Damas,33.51,36.29;Amman,31.95,35.93
+1967|1967|Guerre du Biafra|5.53|7.49|6#guerre-du-biafra|Sécession et famine au Nigeria.
+1968|21 août 1968|Fin du printemps de Prague|50.08|14.43|5#normalisation|Les troupes du pacte de Varsovie entrent à Prague.|~Depuis la Pologne et la RDA;21 août 1968;r;51.05,13.74 50.1,14.4~Depuis la Hongrie et l'URSS;août 1968;r;47.5,19.05 49.2,16.6
+1968|janvier 1968|Offensive du Têt|10.78|106.7|6|L'opinion américaine bascule.
+1969|mars 1969|Affrontements sur l'Oussouri|46.5|133.85|5|Chine et URSS au bord de la guerre.
+1971|octobre 1971|La Chine populaire entre à l'ONU|40.749|-73.968|5|Taïwan est évincé.
+1971|décembre 1971|Indépendance du Bangladesh|23.81|90.41|6|Après une guerre indo-pakistanaise.
+1972|février 1972|Nixon à Pékin|39.92|116.38|5|La diplomatie triangulaire.
+1973|octobre 1973|Guerre du Kippour|30.4|32.5|5#guerre-kippour|L'Égypte et la Syrie attaquent Israël.|~Traversée égyptienne du canal;6 octobre 1973;r;30.3,32.2 30.4,32.6~Offensive syrienne sur le Golan;6 octobre 1973;r;33.3,36.1 33,35.7~Contre-offensive israélienne au-delà du canal;16 octobre 1973;b;30.7,33.2 30.2,32.3 30,32|@suez
+1973|octobre 1973|Premier choc pétrolier|24.71|46.68|5|Le prix du baril quadruple.|~Embargo des pays arabes contre les alliés d'Israël;octobre 1973;r;26.6,50.1 25,45 36,-6 40,-60
+1974|avril 1974|Révolution des Œillets|38.72|-9.14|6|La fin de l'empire portugais suit.
+1975|1er août 1975|Accords d'Helsinki|60.17|24.94|5#detente|Frontières reconnues et droits de l'homme.
+1975|avril 1975|Guerre civile libanaise|33.89|35.5|5#liban|Quinze ans de guerre.
+1975|30 avril 1975|Chute de Saïgon|10.777|106.695|6|Le Vietnam réunifié.|~Offensive finale du Nord;mars-avril 1975;r;17,106.8 14,108 10.8,106.7
+1975|avril 1975|Les Khmers rouges à Phnom Penh|11.56|104.92|6|Début d'un génocide.
+1976|1976|Lacoste relance la géopolitique|48.945|2.363|1#renouveau-de-la-geopolitique|La revue Hérodote.
+1978|septembre 1978|Accords de Camp David|39.65|-77.47|5#camp-david|L'Égypte reconnaît Israël en 1979.
+1978|décembre 1978|Deng lance les réformes|39.9|116.38|5|L'ouverture économique chinoise.
+1979|février 1979|Révolution iranienne|35.7|51.41|5#revolution-iranienne|La République islamique.
+1979|27 décembre 1979|L'URSS envahit l'Afghanistan|34.53|69.17|5#guerre-afghanistan|Dix ans d'enlisement.|~Entrée des troupes soviétiques;25-27 décembre 1979;r;37.2,67.4 34.5,69.2~Colonne par l'ouest;décembre 1979;r;36,62.2 34.35,62.2 31.6,65.7~Armes aux moudjahidines via le Pakistan;1980-1989;o;24.9,67 34,71.5 34.5,69.5
+1980|septembre 1980|Guerre Iran-Irak|30.45|48.2|5#guerre-iran-irak|Huit ans, environ un million de victimes.|~Offensive irakienne sur le Khouzistan;22 septembre 1980;r;30.5,47 30.4,48.3 31.3,48.7|=Bassora,30.51,47.78;Abadan,30.34,48.30;Ahvaz,31.32,48.67;*Golfe Persique,29.3,49.3
+1980|1980|Shenzhen, zone économique spéciale|22.54|114.06|t1#reformes-de-deng-xiaoping|La porte d'entrée des capitaux étrangers.
+1980|août 1980|Solidarność à Gdańsk|54.35|18.65|5|Un syndicat libre dans le bloc de l'Est.
+1982|juin 1982|Israël intervient au Liban|33.9|35.49|5|Jusqu'à Beyrouth.|~Offensive israélienne;6 juin 1982;r;33.1,35.2 33.85,35.5|=Beyrouth,33.89,35.50;Tyr,33.27,35.20;Sidon,33.56,35.37;Damas,33.51,36.29
+1985|mars 1985|Gorbatchev au pouvoir|55.751|37.618|5|Glasnost et perestroïka.
+1986|26 avril 1986|Tchernobyl|51.39|30.1|5|La catastrophe nucléaire ébranle l'URSS.
+1987|décembre 1987|Traité sur les forces intermédiaires|38.898|-77.037|5|Les euromissiles sont détruits.
+1987|décembre 1987|Première intifada|31.5|34.47|5|Le soulèvement palestinien.
+1989|9 novembre 1989|Chute du mur de Berlin|52.516|13.377|5#perestroika|La fin du bloc de l'Est.
+1989|juin 1989|Répression de Tian'anmen|39.904|116.391|t1#fin-du-xxe-siecle|Le pouvoir chinois refuse l'ouverture politique.
+1990|2 août 1990|Invasion du Koweït|29.38|47.99|5#guerre-golfe|L'Irak annexe son voisin.|~Armée irakienne;2 août 1990;r;30.5,47.8 29.35,47.95|=Koweït,29.37,47.98;Bassora,30.51,47.78;*Golfe Persique,29.0,49.0
+1990|3 octobre 1990|Réunification allemande|52.518|13.37|t1#chute-du-mur-de-berlin|L'Allemagne unie reste dans l'OTAN.
+1990|février 1990|Libération de Mandela|-33.73|18.97|6|La fin de l'apartheid approche.
+1991|janvier 1991|« Tempête du désert »|29.6|46.5|5|Une coalition sous mandat de l'ONU libère le Koweït.|~Offensive terrestre par l'ouest, le « crochet gauche »;24 février 1991;b;28.5,44.5 30.5,45 30.5,47.5~Attaque directe vers Koweït;24 février 1991;b;28.4,47.8 29.35,47.95
+1991|mars 1991|Création du Mercosur|-25.28|-57.64|t1#amerique-latine|Traité d'Asunción.
+1991|juillet 1991|L'Inde libéralise son économie|28.615|77.2|t1#tournant-indien|Le tournant de Manmohan Singh.
+1991|décembre 1991|Disparition de l'URSS|53.9|27.57|5#perestroika|Quinze États indépendants.
+1992|février 1992|Traité de Maastricht|50.85|5.69|5|L'Union européenne.
+1993|septembre 1993|Accords d'Oslo|59.91|10.75|5#accords-oslo|Israël et l'OLP se reconnaissent.
+1994|avril-juillet 1994|Génocide des Tutsi au Rwanda|-1.95|30.06|t1#afrique-des-annees-1990|Environ 800 000 morts.
+1994|décembre 1994|Guerre de Tchétchénie|43.32|45.69|t1#russie-des-annees-1990|La Russie écrase Grozny.|~Armée russe;décembre 1994;r;47.2,39.7 43.35,45.65
+1997|1er juillet 1997|Rétrocession de Hong Kong|22.32|114.17|6|« Un pays, deux systèmes ».
+1998|mai 1998|Essais nucléaires indiens|27.08|71.75|t1|Le Pakistan réplique quelques semaines plus tard.
+1999|31 décembre 1999|Poutine succède à Eltsine|55.753|37.62|t1#arrivee-de-vladimir-poutine|La restauration de l'État russe.
+2001|11 septembre 2001|Attentats du 11 septembre|40.712|-74.013|t1|La « guerre contre le terrorisme » commence.
+2007|février 2007|Discours de Poutine à Munich|48.139|11.566|1#complot-occidental|La rupture annoncée avec l'Occident.
+2013|2013|Les nouvelles routes de la soie|34.34|108.94|1#geoeconomie|Pékin lance un réseau mondial d'infrastructures.|~Ceinture terrestre vers l'Europe;depuis 2013;o;34.3,108.9 43.8,87.6 43.2,76.9 41,29 52.4,4.9~Route maritime de la soie;depuis 2013;o;22.5,114 1.2,103.8 6.9,79.9 12.6,43.4 31.3,32.3 37.9,23.6
+2018|2018|Guerre commerciale sino-américaine|31.23|121.49|1#geoeconomie|Hausses réciproques des droits de douane.
+2021|août 2021|Retrait américain d'Afghanistan|34.56|69.21|1#hard-power|Les talibans reprennent Kaboul.
+1905|27-28 mai 1905|Bataille de Tsushima|34.4|129.7|2#guerre-russo-japonaise|La flotte russe, venue de la Baltique, est anéantie.|~La flotte russe fait presque le tour du monde;octobre 1904-mai 1905;r;56.5,21 57.8,10.6 50.9,1.3 36,-7 14.7,-18 -26,14 -36,20 -13.4,48.2 -6,70 1.2,104.2 25,123 34.3,129.8|!tsushima
+1915|mars 1915-janvier 1916|Expédition des Dardanelles|40.2|26.35|3|Les Alliés échouent à forcer le passage vers la Russie.|~Débarquement à Gallipoli;25 avril 1915;b;39.6,25.6 40.05,26.2|@turcs|=Gallipoli,40.41,26.67;Çanakkale,40.15,26.41;*Mer Égée,39.9,25.8
+1936|20 juillet 1936|Convention de Montreux|46.43|6.91|3|La Turquie retrouve le contrôle militaire des détroits.|@turcs
+1949|décembre 1949|Tchang Kaï-chek se replie à Taïwan|25.04|121.56|5|Deux Chines face à face.|~Retraite des nationalistes;1949;b;30,115 26,119 25.05,121.5|@taiwan
+1958|août 1958|Crise de Quemoy|24.45|118.37|5|La Chine bombarde l'île tenue par Taïwan.|@taiwan
+1996|mars 1996|Missiles chinois près de Taïwan|25.2|121.8|t1|Les États-Unis envoient deux porte-avions.|@taiwan
+1999|31 décembre 1999|Le canal de Panama rendu au Panama|8.99|-79.55|5|Fin de la zone américaine du canal.|@panama
+2022|24 février 2022|La Russie envahit l'Ukraine|50.45|30.52|1|La guerre de haute intensité revient en Europe.|~Offensive vers Kiev depuis la Biélorussie;24 février 2022;r;52.0,30.3 50.7,30.3~Depuis la Russie vers Kharkiv;24 février 2022;r;50.7,36.6 50.0,36.3~Depuis la Crimée vers Kherson;février 2022;r;45.4,34.0 46.65,32.65~Aide militaire occidentale;depuis 2022;o;50.0,22.0 50.45,30.3
+2023|novembre 2023|Les Houthis attaquent les navires en mer Rouge|14.8|42.95|1#detroits-et-points-de-passage-strategiques|Une partie du trafic contourne l'Afrique.|~Détour par le cap de Bonne-Espérance;2024;o;12.4,43.5 11.8,51.5 -2,45 -36,20 -30,12 14,-19 36,-8 51.9,3.9|@mandeb
+2026|28 février 2026|Guerre contre l'Iran, Ormuz fermé|27.18|56.27|1#detroits-et-points-de-passage-strategiques|Frappes américaines et israéliennes, puis fermeture du détroit.|~Frappes américaines et israéliennes;28 février 2026;b;31.5,34.8 33,45 35.7,51.4|@ormuz
