@@ -763,7 +763,9 @@
     };
     const serif = (px, it = 'italic ') => `${it}400 ${px}px "Source Serif 4", Georgia, serif`;
     if (kmpp < 2.5) { const done = new Set(); for (const { nom, p } of geo.canaux) { if (nom && !done.has(nom)) { done.add(nom); const k = p.length >> 2 << 1; put(nom, p[k + 1], p[k], `600 ${ph ? 11.5 : 12.5}px Inter, system-ui, sans-serif`, '#d9efff'); } } }
-    if (!era || kmpp < 3) { const max = kmpp > 6 ? 2 : kmpp > 3 ? 3 : kmpp > 2 ? 4 : 6; if (kmpp > 0.6) for (const [name, a, b, rank] of geo.pays) { if (rank > max) break; put(name.toUpperCase(), a, b, `700 ${ph ? 11 : 12.5}px Inter, system-ui, sans-serif`, 'rgba(244,236,212,.8)'); } }
+    // les noms de pays sont ceux d'aujourd'hui : jamais sur un événement d'avant 1992 (pas de « République populaire de Chine » en 1934)
+    const ancien = C.sel >= 0 && D.events[C.sel].y < 1992;
+    if (!ancien && (!era || kmpp < 3)) { const max = kmpp > 6 ? 2 : kmpp > 3 ? 3 : kmpp > 2 ? 4 : 6; if (kmpp > 0.6) for (const [name, a, b, rank] of geo.pays) { if (rank > max) break; put(name.toUpperCase(), a, b, `700 ${ph ? 11 : 12.5}px Inter, system-ui, sans-serif`, 'rgba(244,236,212,.8)'); } }
     const cities = kmpp > 6 ? -1 : kmpp > 3 ? 1 : kmpp > 1.6 ? 2 : kmpp > 0.8 ? 4 : kmpp > 0.35 ? 5 : 6;
     if (!era || kmpp < 1.6) for (const [name, a, b, rank] of geo.villes) { if (rank > cities) break; put(name, a, b, `500 ${ph ? 11 : 12}px Inter, system-ui, sans-serif`, '#efe6c8', true); }
     const seas = kmpp > 6 ? 1 : kmpp > 3 ? 3 : kmpp > 1.5 ? 5 : 9, land = kmpp > 6 ? 1 : kmpp > 3 ? 2 : kmpp > 1.5 ? 3 : 6;
@@ -881,10 +883,12 @@
     down = pointers.size === 1 ? [e.clientX, e.clientY] : null;
     if (e.pointerType === 'mouse') { e.preventDefault(); wrap.classList.add('grabbing'); }
   });
+  // jusqu'où un point répond : la main de la souris et le clic doivent dire la même chose
+  const portee = (e) => (e.pointerType === 'mouse' ? (view.z < 2.5 ? 12 : 16) : view.z < 2.5 ? 15 : 26); // vu de loin, à côté du point c'est le pays
   wrap.addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse' || pointers.size) return;
     const on = free(e);
-    if (tab === 'chrono') C.hover = on ? hit(e.clientX, e.clientY, 12) : -1;
+    if (tab === 'chrono') C.hover = on ? hit(e.clientX, e.clientY, portee(e)) : -1;
     else if (active < 0 && on) hoverStep = badgeAt(e.clientX, e.clientY, 20);
     wrap.style.cursor = on && (tab === 'chrono' ? C.hover >= 0 : hoverStep >= 0 && active < 0) ? 'pointer' : '';
     kick();
@@ -908,8 +912,7 @@
   const lift = (e) => { pointers.delete(e.pointerId); if (!pointers.size) wrap.classList.remove('grabbing'); };
   addEventListener('pointerup', (e) => {
     if (down && pointers.has(e.pointerId) && !scene?.zoomId) {
-      const loin = view.z < 2.5; // vu de loin, on vise le point ; à côté, c'est le pays
-      const far = e.pointerType === 'mouse' ? (loin ? 10 : 16) : loin ? 15 : 26;
+      const far = portee(e);
       if (tab === 'chrono') { const i = hit(e.clientX, e.clientY, far); if (i >= 0) select(i); else if (C.sel < 0 && view.z < 12) toucherPays(e.clientX, e.clientY); }
       else if (active < 0) { const i = badgeAt(e.clientX, e.clientY, far + 4); if (i >= 0) open(i); }
     }
@@ -986,17 +989,6 @@
   /* ---------- la chronologie : tous les événements, filtres, fiche et frise ---------- */
   const panel = $('.gpanel'), card = $('.gcard'), listEl = $('.glist'), listBox = $('.gliste'), frise = $('.gfrise'), bar = $('.gbar'), ticks = $('.gticks'), cursor = $('.gcur'), play = $('.gplay');
   const C = { era: '', chap: '', arrows: false, q: '', sel: -1, hover: -1, list: [], play: 0, x: new Map(), pays: null };
-  // le résumé de la fiche : les puces de l'article, celles de l'année de l'événement d'abord
-  function resume(e) {
-    const art = e.r && D.resumes[e.r];
-    if (!art) {
-      const ch = D.intros[e.c];
-      return `${ch ? `<section class="gresume"><h3>Le chapitre en bref : ${esc(ch[0])}</h3><ul><li>${esc(ch[1])}</li></ul>` : '<section class="gresume">'}<a class="gfiche" href="${esc(e.f[1])}">Ouvrir la fiche entière</a></section>`;
-    }
-    const [titre, puces] = art, an = String(e.y);
-    const choix = puces.map((p, i) => [p, i]).sort((a, b) => b[0].includes(an) - a[0].includes(an) || a[1] - b[1]).slice(0, 5).sort((a, b) => a[1] - b[1]);
-    return `<section class="gresume"><h3>Dans la fiche : ${esc(titre)}</h3><ul>${choix.map(([p]) => `<li>${esc(p).replace(/⟦([^⟧]*)⟧/g, '<b>$1</b>')}</li>`).join('')}</ul><a class="gfiche" href="${esc(e.f[1])}">Ouvrir la fiche entière</a></section>`;
-  }
   const RANK = D.events.map((e) => (e.z || e.b ? 3 : e.fl ? 2 : 1));
   let shown = []; // les points réellement à l'écran
   const plain = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -1195,10 +1187,10 @@
     if (i < 0) { kick(); return; }
     const e = D.events[i], pos = C.list.indexOf(i);
     card.innerHTML = `<div class="gtop"><button type="button" class="gback">Tous les événements</button><span>${pos + 1} sur ${C.list.length}</span></div>
-      <p class="gdate">${esc(e.d)}</p><h2>${esc(e.t)}</h2><p>${esc(e.x)}</p>${arrowList(e.fl)}<div class="gnoms">${codesFor([e.t, e.x, e.fl, e.n])}</div>
+      <p class="gdate">${esc(e.d)}</p><h2>${esc(e.t)}</h2><p class="gaccroche">${esc(e.x)}</p>${e.rc ? `<p class="grecit">${esc(e.rc)}</p>` : ''}<a class="gfiche" href="${esc(e.f[1])}">Voir le cours : ${esc(e.f[0])}</a>${arrowList(e.fl)}<div class="gnoms">${codesFor([e.t, e.x, e.rc, e.fl, e.n])}</div>
       ${liens(e)}
       ${e.z || e.b ? `<p class="gzooms">${e.z ? `<button type="button" data-zoom="${esc(e.z)}">${esc(D.zooms[e.z].bouton)}</button>` : ''}${e.b ? `<button type="button" data-bat="${esc(e.b)}">Voir la bataille phase par phase</button>` : ''}</p>` : ''}
-      <div class="gzoomtxt" hidden></div>${resume(e)}
+      <div class="gzoomtxt" hidden></div>
       <div class="gnp"><button type="button" data-step="-1">Précédent</button><button type="button" data-step="1">Suivant</button></div>`;
     card.scrollTop = 0;
     const row = listEl.querySelector(`[data-ev="${i}"]`);

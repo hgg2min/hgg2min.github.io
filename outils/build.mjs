@@ -739,8 +739,8 @@ for (const n of fs.readdirSync(path.join(ASSETS, 'drapeaux'))) fs.copyFileSync(p
     const sans_liens = G.events.filter((e) => !e.l);
     if (sans_liens.length) console.warn(`⚠ ${sans_liens.length} événement(s) du globe sans liens d'analyse (globe-liens.txt) : ${sans_liens.slice(0, 5).map((e) => cle(e.y, e.t)).join(' ; ')}`);
   }
-  // le résumé affiché sous un événement : les puces de son article ; sans article désigné, celui de la fiche qui
-  // porte la même date et les mêmes mots (sinon pas de résumé, plutôt qu'un résumé à côté)
+  // le cours lié à un événement : l'article désigné ; sans article désigné, celui de la fiche qui porte
+  // la même date et les mêmes mots (sinon la fiche entière, plutôt qu'un article à côté)
   const sans = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const vides = new Set('insurrection debarquement bataille attaque envahit russie discours liban vietnam phnom revolution creation fondation conference accord accords declaration independance proclamation proclame president lance signe debut nouvelle nouveau grande armee gouvernement guerre premiere premier seconde second monde mondial mondiale etats traite crise politique puissance annees entre contre apres avant depuis leurs cette francais francaise'.split(' '));
   const motsDe = (s) => [...new Set(sans(s).split(/[^a-z0-9]+/).filter((m) => m.length > 4 && !vides.has(m)))];
@@ -750,7 +750,6 @@ for (const n of fs.readdirSync(path.join(ASSETS, 'drapeaux'))) fs.copyFileSync(p
     const puces = [...corps.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => decode(m[1].replace(/<span class="(?:date|term|chiffre)">([\s\S]*?)<\/span>/g, (_, v) => `⟦${text(v)}⟧`).replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim()).filter((x) => x.length > 12 && x.length < 420);
     return { id, titre: f.entries[id]?.titre, puces, tout: sans(`${f.entries[id]?.titre || ''} ${text(corps)}`) };
   }).filter((a) => a.titre && a.puces.length)).get(f.file);
-  G.resumes = {};
   for (const e of G.events) {
     const f = ordered.find((q) => q.file.startsWith(e.c + '-')), id = e.f[1].split('#')[1];
     let art = id && lire(f).find((a) => a.id === id);
@@ -763,21 +762,15 @@ for (const n of fs.readdirSync(path.join(ASSETS, 'drapeaux'))) fs.copyFileSync(p
         if (((nom && (an || dans >= 2)) || (an && dans >= 2 && dans >= titre.length * 0.6)) && note > top) { top = note; art = a; }
       }
     }
-    if (!art) continue;
-    const cle = `${f.file}#${art.id}`;
-    // les puces qui parlent de l'année de l'événement passent devant
-    G.resumes[cle] = G.resumes[cle] || [art.titre, art.puces];
-    e.r = cle;
-    e.f = [art.titre, `cours/${cle}`];
+    if (art) e.f = [art.titre, `cours/${f.file}#${art.id}`];
   }
-  // sans article précis, le début de l'introduction de la fiche : ce que le chapitre raconte
-  G.intros = {};
-  for (const e of G.events) {
-    if (e.r) continue;
-    const f = ordered.find((q) => q.file.startsWith(e.c + '-'));
-    let debut = '';
-    for (const phrase of f.intro.split(/(?<=[.!?»])\s+(?=[A-ZÀÉ«])/)) { if (debut && debut.length + phrase.length > 340) break; debut += (debut ? ' ' : '') + phrase; }
-    if (debut) G.intros[e.c] = [f.court, debut];
+  // ce qui s'est passé : le récit affiché en grand (globe-recits.txt)
+  {
+    const recits = new Map(fs.readFileSync(path.join(ROOT, 'globe-recits.txt'), 'utf8').split('\n').filter((l) => l.trim() && !l.startsWith('#')).map((l) => { const [y, t, r] = l.split('|'); return [`${y} ${t}`, r]; }));
+    for (const e of G.events) { e.rc = recits.get(`${e.y} ${e.t}`); recits.delete(`${e.y} ${e.t}`); }
+    const muets = G.events.filter((e) => !e.rc);
+    if (muets.length) console.warn(`⚠ ${muets.length} événement(s) du globe sans récit (globe-recits.txt) : ${muets.slice(0, 5).map((e) => `${e.y} ${e.t}`).join(' ; ')}`);
+    if (recits.size) console.warn(`⚠ globe-recits.txt : récit(s) sans événement : ${[...recits.keys()].slice(0, 5).join(' ; ')}`);
   }
   const mois = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   const quand = (e) => e.y + Math.max(0, mois.findIndex((m) => e.d.includes(m))) / 12;

@@ -308,7 +308,9 @@ Page **Globe** (menu ☰, ou Outils de révision → « Se repérer » → « Le
 - Il contient les filtres (époque, chapitre, « Avec flèches », recherche) et la liste des événements. Toucher un événement ouvre sa fiche à la place de la liste, avec « ← Tous les événements », « Précédent » et « Suivant ».
 - **Le replier** : le bouton ‹ en haut du panneau ; il reste un bouton « Chronologie » pour le rouvrir. Le choix est retenu d'une visite à l'autre.
 - **En lien avec cet événement** : sous chaque événement, des clés d'analyse (acteurs, frontière, passage stratégique…) et les autres événements à rapprocher, chacun avec la raison en une ligne. Survoler un événement lié le montre sur la carte ; le toucher l'ouvre.
-- Sous chaque événement, un **résumé de la fiche** (« Dans la fiche : … ») avec un lien « Ouvrir la fiche entière ». Quand aucun article précis ne correspond, c'est « Le chapitre en bref » (le début de l'introduction).
+- **Ce qui s'est passé** : chaque événement ouvert affiche d'abord sa phrase clé en doré, puis un **récit** de deux ou trois phrases en gros, et un lien « Voir le cours : … » (l'article précis quand il existe, sinon la fiche). Les récits sont dans `globe-recits.txt`, une ligne par événement (`année|titre|texte`) ; la publication signale un événement sans récit.
+- Sur un événement d'avant 1992, la carte zoomée n'écrit pas les noms de pays (ce seraient ceux d'aujourd'hui).
+- **Taille du texte** (réglages) : elle agrandit le panneau, jamais la carte.
 - Les **batailles** s'ouvrent depuis leur événement (« Voir la bataille phase par phase »). Les **grands axes** ne sont plus dans le panneau : ils restent à l'adresse `globe.html#axes` (les batailles à `globe.html#batailles`).
 
 ### Se déplacer sur le globe
