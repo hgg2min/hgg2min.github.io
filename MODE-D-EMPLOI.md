@@ -411,6 +411,12 @@ La progression compte chaque article des fiches comme **lu** (resté au moins 3 
 ## Mode concentration
 Dans le menu ⚙ (ou Maj + F) : l'interface disparaît (barres, menus, boutons), la page passe en plein écran et un minuteur Pomodoro démarre (25 min de travail, 5 min de pause, avec un bip). Le mode suit d'une page à l'autre ; « Quitter » sur la pastille en bas à droite pour en sortir.
 
+## Globe : chronologie, légendes des mouvements
+
+- Le panneau **Chronologie** se replie et se déplie en douceur (lent au début et à la fin). En haut de la liste, **Comment ça marche** explique l'usage en trois étapes.
+- Quand un événement est ouvert, son récit est mis en avant dans un encadré.
+- Sous chaque flèche : le moyen de déplacement et, quand il est connu, l'effectif (ordres de grandeur). Ces précisions s'écrivent dans `globe-mouvements.txt` (`année|libellé de la flèche|précision`) ; la construction signale une flèche militaire sans précision.
+
 ## Barre du haut et outils de révision
 En haut à gauche : ☰ menu, accueil, lexique, et la toque **Outils de révision**, qui ouvre la page où l'on choisit son exercice (voir « Organisation des outils de révision »).
 

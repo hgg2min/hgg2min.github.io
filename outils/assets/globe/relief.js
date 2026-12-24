@@ -118,7 +118,7 @@ const RELIEF = (() => {
     const traits = canvas(W, H), g = traits.getContext('2d'), terres = canvas(W >> 1, H >> 1), t = terres.getContext('2d');
     g.lineJoin = 'round'; g.lineCap = 'round';
     // de loin, un lac trop petit n'est pas dessiné, et un lac moyen n'a pas de contour : sinon la carte se couvre de points clairs
-    const pas = 0.55 * px, ILE = 3 * px, LAC = 7 * px, RIVE = 22 * px;
+    const pas = 0.9 * px, ILE = 3 * px, LAC = 7 * px, RIVE = 22 * px;
     const terre = new Path2D(); path(terre, geo.terres, bbox, W, H, true, ILE, pas);
     t.scale(0.5, 0.5); t.fillStyle = '#fff'; t.fill(terre, 'evenodd');
     // 1. les camps de l'époque, en aplats, seulement sur les terres
