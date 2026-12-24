@@ -90,15 +90,15 @@ body .hero>.wrap,body main.wrap,body footer.wrap{max-width:min(1880px,100%);padd
 .cal .bar i{display:block;height:100%;background:linear-gradient(90deg,#1E7A4C,#6BBF8E)}
 
 /* écran d'entrée : le bouton rouge devant la fusée, puis le film du lancement (outils/assets/entree.js) */
-#splash{--r:1.6;--l:max(101vw,101vh * var(--r));--h:calc(var(--l) / var(--r));position:fixed;inset:0;z-index:30000;overflow:hidden;background:#0a0908;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-#splash[data-format=telephone]{--r:.46209}
+#splash{--r:1.6;--a:.6;--l:max(101vw,101vh * var(--r));--h:calc(var(--l) / var(--r));position:fixed;inset:0;z-index:30000;overflow:hidden;background:#0a0908;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#splash[data-format=telephone]{--r:.46209;--a:.45}
 @supports (height:100dvh){#splash{--l:max(101vw,101dvh * var(--r))}}
 #splash[hidden]{display:none}
-.sp-cadre{position:absolute;left:calc((100% - var(--l)) / 2);top:calc((100% - var(--h)) * .72);width:var(--l);height:var(--h);transform-origin:50% 45%}
+.sp-cadre{position:absolute;left:calc(50vw - var(--l) / 2);top:calc((100% - var(--h)) * var(--a));width:var(--l);height:var(--h);transform-origin:50% 45%;will-change:transform}
 .sp-cadre img,.sp-cadre canvas,.sp-cadre video{position:absolute;display:block;pointer-events:none;-webkit-user-drag:none}
 .sp-scene{position:absolute;inset:0;opacity:0;transition:opacity .7s}
 #splash.pret .sp-scene{opacity:1}
-#sp-fond{left:-1%;top:-1%;width:102%;height:102%;will-change:transform}
+#sp-fond{left:-1%;top:-1%;width:102%;height:102%}
 .sp-pupitre{position:absolute;inset:0;will-change:transform}
 #sp-image{left:0;bottom:0;width:100%;height:auto}
 #sp-poses{left:38.281%;top:60.625%;width:23.398%;height:31.312%}
@@ -116,11 +116,37 @@ body .hero>.wrap,body main.wrap,body footer.wrap{max-width:min(1880px,100%);padd
 #sp-film{inset:0;width:100%;height:100%;opacity:0;transition:opacity .08s linear}
 #splash.film #sp-film{opacity:1}
 #splash.film{cursor:pointer}
-body.sp-arrive .hero .wrap.haut>*{animation:sp-monte 1s cubic-bezier(.2,.7,.2,1) backwards}
-body.sp-arrive .hero .wrap.haut>*:nth-child(2){animation-delay:.08s}
-body.sp-arrive .hero .wrap.haut>*:nth-child(n+3){animation-delay:.16s}
-@keyframes sp-monte{from{opacity:0;transform:translateY(28px)}}
-@media (prefers-reduced-motion:reduce){body.sp-arrive .hero .wrap.haut>*{animation:none}.sp-scene{transition:none}.sp-scene::after{display:none}}
+/* couper ou remettre le son */
+.sp-son{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:max(14px,env(safe-area-inset-top,0px));display:grid;place-items:center;width:42px;height:42px;padding:0;border:0;border-radius:50%;color:#fff;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:.7;cursor:pointer;transition:opacity .25s,background .25s}
+.sp-son:hover,.sp-son:focus-visible{opacity:1;background:rgba(255,255,255,.24)}
+.sp-son svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sp-son svg path:first-child{fill:currentColor}
+.sp-son .non,.sp-son[aria-pressed=true] .oui{display:none}
+.sp-son[aria-pressed=true] .non{display:inline}
+/* après le film, la caméra redescend : le ciel, les nuages et HGG montent depuis le bas de l'écran, vite puis de plus en plus
+   doucement, dépassent d'un rien et se posent ; les nuages de devant, plus proches, montent plus vite que le fond */
+body.sp-descente .hero{--chute:210vh}
+body.sp-descente .hero :is(.vue,.pres,h1),body.sp-descente .hero::after{animation:sp-descend 1.8s both;will-change:translate}
+body.sp-descente .hero .pres{--chute:46vh}
+body.sp-descente .hero h1{--chute:196vh}
+body.sp-attente .hero *,body.sp-attente .hero::after,body.sp-attente .points{animation-play-state:paused!important}
+@keyframes sp-descend{0%{translate:0 var(--chute);animation-timing-function:cubic-bezier(.3,.44,.3,1)}86%{translate:0 -1.3vh;animation-timing-function:cubic-bezier(.45,0,.5,1)}100%{translate:0 0}}
+/* puis le reste accourt des deux côtés de l'écran, freine trop tard, se tasse, rebondit et se pose (moments et sons : ARRIVEES, dans entree.js) */
+body:is(.sp-arrive,.sp-attente) .hero .g{--c:-1}
+body:is(.sp-arrive,.sp-attente) .hero .d{--c:1}
+body:is(.sp-arrive,.sp-attente) .hero :is(.g,.d){transform-origin:50% 100%;animation:sp-accourt .84s var(--quand,9s) both}
+@keyframes sp-accourt{
+  0%{transform:translateX(calc(var(--c) * 104vw)) skewX(calc(var(--c) * 16deg));animation-timing-function:cubic-bezier(.25,.3,.55,1)}
+  43%{transform:translateX(calc(var(--c) * -13px)) skewX(calc(var(--c) * 9deg)) scale(1.02,.98);animation-timing-function:cubic-bezier(.3,.6,.5,1)}
+  55%{transform:translateX(calc(var(--c) * -3px)) skewX(calc(var(--c) * -7deg)) scale(.93,1.08);animation-timing-function:cubic-bezier(.4,0,.5,1)}
+  70%{transform:translateX(calc(var(--c) * 6px)) translateY(-7px) skewX(calc(var(--c) * -2deg)) scale(1.03,1);animation-timing-function:cubic-bezier(.5,0,.7,.6)}
+  82%{transform:translateX(0) translateY(0) scale(1.035,.95);animation-timing-function:cubic-bezier(.3,.6,.5,1)}
+  92%{transform:scale(.995,1.012)}
+  100%{transform:none}
+}
+body:is(.sp-arrive,.sp-attente) :is(.hero .scroll-hint,.points){animation:sp-pop .5s var(--quand,9s) both}
+@keyframes sp-pop{0%{transform:scale(0)}55%{transform:scale(1.28)}78%{transform:scale(.94)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){body.sp-arrive .hero :is(.g,.d,.scroll-hint),body.sp-arrive .points{animation:none!important}.sp-scene{transition:none}.sp-scene::after{display:none}}
 </style>
 <style>
 {{PARCOURS_CSS}}</style>
@@ -138,6 +164,7 @@ body.sp-arrive .hero .wrap.haut>*:nth-child(n+3){animation-delay:.16s}
     </div>
     <video id="sp-film" muted playsinline disablepictureinpicture preload="auto" tabindex="-1" aria-hidden="true"></video>
   </div>
+  <button type="button" class="sp-son" id="sp-son" aria-pressed="false" aria-label="Couper le son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.6L12.4 5.4v13.2L7.6 14.5H4z"/><path class="oui" d="M15.6 9.2a4 4 0 0 1 0 5.6M18.2 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="non" d="M16 9.6l4.8 4.8M20.8 9.6L16 14.4"/></svg></button>
 </div>
 <script>
 // montré tout de suite, avant même le reste de la page, une seule fois par session
@@ -158,21 +185,16 @@ body.sp-arrive .hero .wrap.haut>*:nth-child(n+3){animation-delay:.16s}
 </header>
 
 <section class="hero">
-  <div class="ciel3d" aria-hidden="true">
-    <img class="c-loin" src="assets/parcours/nuage-3.webp" alt="" data-p="0.3">
-    <img class="c-droite" src="assets/parcours/nuage-1.webp" alt="" data-p="0.55">
-    <img class="c-mer" src="assets/parcours/nuage-5.webp" alt="" data-p="0.2">
-    <img class="c-gauche" src="assets/parcours/nuage-4.webp" alt="" data-p="0.8">
-    <img class="c-penche" src="assets/parcours/nuage-2.webp" alt="" data-p="1">
-  </div>
+  <div class="vue" aria-hidden="true"><i class="loin" data-p=".3"></i><i class="pres" data-p=".75"></i></div>
   <div class="wrap haut">
-    <h1>{{TITRE}}</h1>
-    <form class="search" action="lexique.html" method="get" role="search">
+    <h1><svg class="logo-hgg" viewBox="0 -14 3202 1028" aria-hidden="true"><path d="M0 1000V986H67.2Q86.8 986 100.1 977.6Q113.4 969.2 121.8 951.7Q130.3 934.2 130.3 906.2V95.2Q130.3 63 121.1 45.5Q112 28 96.6 21Q81.2 14 60.2 14H0V0H498.6V14H444Q425.8 14 411.8 21Q397.8 28 390.8 44.8Q383.8 61.6 383.8 92.4V470.6H711.5V93.8Q711.5 63 703.8 45.5Q696.1 28 682.1 21Q668.1 14 647.1 14H596.6V0H1095.2V14H1028Q1009.8 14 995.1 21Q980.4 28 972.7 45.5Q965 63 965 93.8V904.8Q965 934.2 973.4 951.7Q981.8 969.2 995.8 977.6Q1009.8 986 1028 986H1095.2V1000H596.6V986H647.1Q668.1 986 682.1 977.6Q696.1 969.2 703.8 950.3Q711.5 931.4 711.5 902V484.6H383.8V906.2Q383.8 934.2 390.8 951.7Q397.8 969.2 411.8 977.6Q425.8 986 444 986H498.6V1000Z M1690.5 1014Q1512.6 1014 1395.7 949.6Q1278.7 885.2 1219.9 769.6Q1161.1 654.1 1161.1 498.6Q1161.1 347.3 1222 231.8Q1282.9 116.2 1402 51.1Q1521 -14 1697.5 -14Q1819.3 -14 1900.6 8.4Q1981.8 30.8 2022.4 67.9Q2063 105 2063 151.3Q2063 201.7 2013.3 240.2Q1963.6 278.7 1862.7 278.7Q1862.7 175.1 1844.5 114.1Q1826.3 53.2 1788.5 26.6Q1750.7 0 1690.5 0Q1598 0 1539.9 51.8Q1481.8 103.6 1455.2 213.6Q1428.6 323.5 1428.6 498.6Q1428.6 675.1 1457.3 785.7Q1486 896.4 1548.3 948.2Q1610.6 1000 1711.5 1000Q1731.1 1000 1752.8 997.9Q1774.5 995.8 1795.5 991.6V641.5Q1795.5 605 1786.4 582.6Q1777.3 560.2 1757 550.4Q1736.7 540.6 1703.1 540.6H1679.3V526.6H2141.5V540.6H2126.1Q2098 540.6 2080.5 551.1Q2063 561.6 2056 584.7Q2049 607.8 2049 647.1V934.2Q1963.6 973.4 1876.1 993.7Q1788.5 1014 1690.5 1014Z M2750.7 1014Q2572.8 1014 2455.9 949.6Q2338.9 885.2 2280.1 769.6Q2221.3 654.1 2221.3 498.6Q2221.3 347.3 2282.2 231.8Q2343.1 116.2 2462.2 51.1Q2581.2 -14 2757.7 -14Q2879.6 -14 2960.8 8.4Q3042 30.8 3082.6 67.9Q3123.2 105 3123.2 151.3Q3123.2 201.7 3073.5 240.2Q3023.8 278.7 2923 278.7Q2923 175.1 2904.8 114.1Q2886.6 53.2 2848.7 26.6Q2810.9 0 2750.7 0Q2658.3 0 2600.1 51.8Q2542 103.6 2515.4 213.6Q2488.8 323.5 2488.8 498.6Q2488.8 675.1 2517.5 785.7Q2546.2 896.4 2608.5 948.2Q2670.9 1000 2771.7 1000Q2791.3 1000 2813 997.9Q2834.7 995.8 2855.7 991.6V641.5Q2855.7 605 2846.6 582.6Q2837.5 560.2 2817.2 550.4Q2796.9 540.6 2763.3 540.6H2739.5V526.6H3201.7V540.6H3186.3Q3158.3 540.6 3140.8 551.1Q3123.2 561.6 3116.2 584.7Q3109.2 607.8 3109.2 647.1V934.2Q3023.8 973.4 2936.3 993.7Q2848.7 1014 2750.7 1014Z"/></svg><span class="lu">L'HGG</span>
+      <span class="devise"><span class="g">en un peu plus de</span> <span class="d">2 min</span></span></h1>
+    <form class="search g" action="lexique.html" method="get" role="search">
       <label for="q" hidden>Chercher dans le lexique</label>
       <span class="sw"><input id="q" name="q" type="search" placeholder="Notion, acteur, lieu…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="sugg" aria-expanded="false"><span class="sugg" id="sugg" role="listbox" hidden></span></span>
       <button class="btn primary" type="submit">Chercher</button>
     </form>
-    <div class="actions-haut">
+    <div class="actions-haut d">
       <a id="entrainer" href="reviser.html"><span id="entrainer-t">S'entraîner</span> <em>→</em></a>
     </div>
   </div>
@@ -195,6 +217,8 @@ body.sp-arrive .hero .wrap.haut>*:nth-child(n+3){animation-delay:.16s}
       res.map(function (e, i) { return '<a role="option" href="' + esc(e.h) + '" data-i="' + i + '"' + (i === sel ? ' aria-selected="true"' : '') + '>' + esc(e.t) + '</a>'; }).join('') +
       '<a class="gg" role="option" href="' + HGG_FUZZY.google(v) + '" target="_blank" rel="noopener" data-i="' + res.length + '"' + (sel === res.length ? ' aria-selected="true"' : '') + '>' + (res.length ? 'Chercher « ' + esc(v) + ' » sur Google ↗' : 'Rien dans le lexique · chercher « ' + esc(v) + ' » sur Google ↗') + '</a>';
     box.hidden = false; q.setAttribute('aria-expanded', 'true');
+    var c = form.getBoundingClientRect(), h = box.offsetHeight + 14;
+    box.classList.toggle('monte', innerHeight - c.bottom < h && c.top > h);   // vers le haut quand la place manque en bas
   }
   q.addEventListener('input', function () { sel = -1; draw(); });
   q.addEventListener('focus', draw);

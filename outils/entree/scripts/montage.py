@@ -3,67 +3,7 @@
 from film import *
 import glob
 
-PLANS = [('S', 27), ('A', 51), ('B', 69), ('C', 107), ('D', 206)]
-
-
-def bruit_tuile(n, pente, graine):
-    r = np.random.default_rng(graine)
-    f = np.hypot(np.fft.fftfreq(n)[:, None], np.fft.rfftfreq(n)[None])
-    f[0, 0] = 1
-    s = f ** (-pente / 2)
-    s[0, 0] = 0
-    s[f < 2.5 / n] = 0
-    a = np.fft.irfft2(np.fft.rfft2(r.standard_normal((n, n))) * s, s=(n, n))
-    a = (a - a.mean()) / a.std()
-    return a.astype('f4')
-
-
-class Nuee:
-    """fumée ou nuage qui passe tout contre l'objectif : couvre l'image puis la découvre"""
-
-    def __init__(s, W, H):
-        s.W, s.H = W, H
-        a = bruit_tuile(1024, 3.3, 3)
-        b = np.abs(bruit_tuile(1024, 3.0, 8))
-        s.n = np.clip(0.5 + 0.20 * a - 0.16 * (b - 0.8), 0, 1)
-        s.m = np.clip(0.5 + 0.22 * bruit_tuile(1024, 3.1, 21), 0, 1)
-        y, x = np.mgrid[:H, :W].astype('f4')
-        q = max(W, H)
-        s.x = (x - W / 2) / q
-        s.y = (y - H * 0.5) / q
-
-    def lire(s, t, z, ox, oy):
-        return cv2.remap(
-            t,
-            ((s.x * z + ox) % 1 * 1024).astype('f4'),
-            ((s.y * z + oy) % 1 * 1024).astype('f4'),
-            cv2.INTER_LINEAR,
-            borderMode=cv2.BORDER_WRAP,
-        )
-
-    def couvrir(s, im, p, k, bas, coul, loin):
-        """p : 0 rien, 1 tout blanc ; k : avance ; bas : la nuée monte d'abord d'en bas ; loin : elle s'éloigne au lieu de foncer sur nous"""
-        if p <= 0:
-            return im
-        acc = 0
-        lum = 0
-        for e in range(5):
-            u = k + e * 0.10
-            z1 = 0.95 * (0.62 if loin else 1) * math.exp((0.075 if loin else -0.16) * u)
-            z2 = 0.55 * math.exp((0.10 if loin else -0.24) * u)
-            n = 0.62 * s.lire(s.n, z1, 0.37, 0.21 + 0.02 * u) + 0.38 * s.lire(s.m, z2, 0.11, 0.63 + 0.03 * u)
-            acc = acc + n
-            lum = lum + s.lire(s.m, z1 * 1.02, 0.36, 0.20 + 0.02 * u)
-        n = acc / 5
-        lum = lum / 5
-        se = 1.02 - 1.35 * p + (bas * (0.5 - (s.y * max(s.W, s.H) / s.H + 0.5)) * 0.8 * (1 - p))
-        a = np.clip((n - se) / (0.52 if loin else 0.34), 0, 1)
-        a = a * a * (3 - 2 * a)
-        a = np.maximum(a, np.clip((p - 0.80) / 0.17, 0, 1))
-        c = np.array(coul, 'f4')[None, None] * (
-            1 + (np.clip(0.55 * n + 0.45 * lum, 0, 1)[..., None] - 0.5) * 0.42 * (1 - 0.8 * max(0, p - 0.6) / 0.4)
-        )
-        return (im.astype('f4') * (1 - a[..., None]) + np.clip(c, 0, 255) * a[..., None] + 0.5).clip(0, 255).astype('u1')
+PLANS = [('S', 27), ('A', 51), ('B', 69), ('C', 107), ('D', 115)]  # D s'arrête sur le ciel bleu tout vide : la page prend la suite
 
 
 def lire_img(d, i, W, H, essai):
@@ -76,20 +16,93 @@ def lire_img(d, i, W, H, essai):
     return im if im.shape[1] == W else cv2.resize(im, (W, H), interpolation=cv2.INTER_AREA if im.shape[1] > W else cv2.INTER_CUBIC)
 
 
+def adoucir(im, seuil=0.05):
+    """bords en escalier de la fusée sur le ciel : moyenne le long du bord (principe FXAA), le reste ne bouge pas"""
+    H, W = im.shape[:2]
+    f = im.astype('f4') / 255
+    l = f @ np.array([0.299, 0.587, 0.114], 'f4')
+    d = lambda dx, dy: cv2.warpAffine(
+        l, np.float32([[1, 0, -dx], [0, 1, -dy]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE
+    )
+    no, ne, so, se = d(-1, -1), d(1, -1), d(-1, 1), d(1, 1)
+    mi = np.minimum.reduce([no, ne, so, se, l])
+    ma = np.maximum.reduce([no, ne, so, se, l])
+    zone = (ma - mi) > np.maximum(seuil, ma * 0.12)
+    if not zone.any():
+        return im
+    dx = -((no + ne) - (so + se))
+    dy = (no + so) - (ne + se)
+    r = 1 / (np.minimum(np.abs(dx), np.abs(dy)) + np.maximum((no + ne + so + se) * 0.25 / 8, 1 / 128))
+    dx = np.clip(dx * r, -8, 8)
+    dy = np.clip(dy * r, -8, 8)
+    y, x = np.mgrid[:H, :W].astype('f4')
+    t = lambda k: cv2.remap(f, x + dx * k, y + dy * k, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    A = 0.5 * (t(1 / 3 - 0.5) + t(2 / 3 - 0.5))
+    B = A * 0.5 + 0.25 * (t(-0.5) + t(0.5))
+    lb = B @ np.array([0.299, 0.587, 0.114], 'f4')
+    o = np.where(((lb < mi) | (lb > ma))[..., None], A, B)
+    return np.where(zone[..., None], o * 255 + 0.5, im).clip(0, 255).astype('u1')
+
+
+def zoom(im, z0, z1, vx, vy, px, py, n=14):
+    """la caméra fonce : agrandit l'image de z0 à z1 pendant la pose (flou d'accélération), en amenant le point (vx, vy) de l'image en (px, py) de l'écran"""
+    H, W = im.shape[:2]
+    acc = np.zeros((H, W, 3), 'f4')
+    for e in range(n):
+        z = math.exp(math.log(z0) + (math.log(z1) - math.log(z0)) * (e + 0.5) / n)
+        acc += cv2.warpAffine(
+            im,
+            np.float32([[z, 0, px * W - z * vx * W], [0, z, py * H - z * vy * H]]),
+            (W, H),
+            flags=cv2.INTER_LINEAR,
+            borderMode=cv2.BORDER_REFLECT,
+        )
+    return acc / n
+
+
+# de la vue du sol à la caméra de bord : elle fonce sur la fusée, puis se pose sur sa coque
+FONCE, POSE, GRAND, RESTE = 13, 11, 16.0, 2.1
+
+
 def images(W, H, base, essai=False, seul=None):
-    nu = Nuee(W, H)
     k = 0
+    NC = dict(PLANS)['C']
+    port = H > W
+    VC, VD = (
+        ((0.5, 0.37), (0.52, 0.16)) if port else ((0.5, 0.325), (0.5, 0.12))
+    )  # fusée dans la dernière vue du sol ; haut de la coque dans la première vue de bord
+
+    def zc(i):
+        u = max(0.0, (i - (NC - FONCE)) / FONCE)
+        return math.exp(math.log(GRAND) * u**2.6)
+
+    def zd(i):
+        u = max(0.0, 1 - i / POSE)
+        return math.exp(math.log(RESTE) * u**2.6)
+
+    dern = None
     for p, n in PLANS:
         for i in range(n):
-            if seul is None or k in seul:
+            if seul is None or k in seul or (p == 'C' and i == NC - 1):
                 im = lire_img(f'{base}/{p}', i, W, H, essai)
-                if p == 'C' and i >= 95:
-                    q = (i - 94) / 12
-                    im = nu.couvrir(im, q**1.25, i - 95, 1.0, (233 - 6 * (1 - q), 225 - 14 * (1 - q), 218 - 22 * (1 - q)), False)
-                if p == 'D' and i <= 13:
-                    q = 1 - i / 13
-                    im = nu.couvrir(im, q**0.9, i, 0.0, (233, 229, 225), True)
-                yield k, im
+                if p == 'C':
+                    im = adoucir(im)
+                if p == 'C' and i >= NC - FONCE:
+                    u = (i - (NC - FONCE)) / FONCE
+                    q = u * u * (3 - 2 * u)
+                    im = zoom(im, zc(i), zc(i + 0.85), *VC, VC[0] + (0.5 - VC[0]) * q, VC[1] + (0.45 - VC[1]) * q)
+                    im = (im + 0.5).clip(0, 255).astype('u1')
+                if p == 'C' and i == NC - 1:
+                    dern = im
+                if p == 'D' and i < POSE:
+                    im = zoom(im, zd(i), zd(i + 0.85), *VD, *VD)
+                    if i < 2 and dern is not None:
+                        q = (i + 1) / 3
+                        g = zoom(dern, zc(NC + 0.3 * i) / zc(NC - 1), zc(NC + 0.3 * i + 0.85) / zc(NC - 1), 0.5, 0.45, 0.5, 0.45)
+                        im = g * (1 - q) + im * q
+                    im = (im + 0.5).clip(0, 255).astype('u1')
+                if seul is None or k in seul:
+                    yield k, im
             k += 1
 
 
@@ -121,7 +134,7 @@ if __name__ == '__main__':
             '-i',
             '-',
             '-vf',
-            'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
+            'fftdnoiz=sigma=2.2:amount=0.95:block=32:overlap=0.5:prev=1:next=1,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
             '-c:v',
             'libx264',
             '-preset',

@@ -411,7 +411,7 @@ Sur téléphone, l'accueil est le même que sur ordinateur, en une ou deux colon
 
 ## L'accueil (nouveau design, pour tout le monde)
 
-- **Clair et sobre** : blanc, bleu du ciel, une seule encre bleu nuit. En haut, un ciel avec des **nuages en 3D** fabriqués pour le site, le titre, la recherche et un seul bouton. **Pas de petits textes d'explication.**
+- **Clair et sobre** : blanc, bleu du ciel, une seule encre bleu nuit. En haut, un vrai ciel et une mer de **nuages réalistes** (calculés en 3D), **HGG** en grandes lettres blanches **à plat, sans relief**, « en un peu plus de 2 min », la recherche (même largeur que le logo) et un seul bouton. Les nuages glissent un peu avec la souris et le défilement. En mode sombre, le même ciel **la nuit**, avec les étoiles. **Pas de petits textes d'explication.**
 - En descendant, la phrase « Histoire, géographie et géopolitique du monde contemporain » **s'éclaire mot après mot**. Puis viennent « Le programme », « Aujourd'hui » et « Ta prépa ».
 - **Pas de barre en haut** : trois petits points discrets en haut à gauche ouvrent le menu (panneau détaché du bord).
 - **Un seul bouton** : tant que le défi du jour n'est pas fait, il s'appelle **S'entraîner** ; il lance le défi tout de suite puis ouvre la page des outils de révision. Une fois le défi fait, il devient **Outils de révision**. Les raccourcis de « Aujourd'hui » suivent la même règle. Lire une fiche reste libre, et le menu donne toujours accès à tout.
@@ -423,25 +423,25 @@ Sur téléphone, l'accueil est le même que sur ordinateur, en une ou deux colon
 - **Des globes nets** : la Terre n'est pas une photo étirée. Trois images servent pour toute la planète (`terre-relief.webp` : montagnes et fonds marins ; `terre-pays.png` : un numéro par groupe de pays ; `terre-bords.webp` : la distance aux frontières) et chaque carte n'est qu'une liste de couleurs : pays, côtes et frontières sont tracés au trait, nets sur tous les écrans, et on passe d'un chapitre à l'autre sans rien recharger. Changer ou ajouter une carte : `outils/parcours/cartes.json` (couleur et pays, routes, traits), puis `outils/parcours/terre.py` (marche à suivre en haut du fichier), une construction du site, et `outils/parcours/generer.mjs` pour les vignettes.
 - « Aujourd'hui » : **Reprendre** (la dernière page ouverte), **3 exercices recommandés** et ton **classement**. « Ta prépa » : le calendrier et l'avancement.
 - **Pied de page** : le logo en noir et blanc, l'auteur, l'encyclopédie et « Crédits photos » (à déplier ; les auteurs doivent être cités).
-- Réglages : `parcours.json` (`evenement`, `annee`, `photo`). Code : `outils/gabarits/accueil.html`, `outils/assets/parcours.js` et `parcours.css`. Nuages : `outils/parcours/nuages.cpp` puis `nuages.py`.
+- Réglages : `parcours.json` (`evenement`, `annee`, `photo`). Code : `outils/gabarits/accueil.html`, `outils/assets/parcours.js` et `parcours.css`. Ciel : `outils/assets/entree/…-ciel….webp` (ordinateur et téléphone, jour et nuit) et `…-devant.webp` (contour des nuages de devant), à refaire avec `outils/entree/LISEZMOI.md`. Logo : un simple tracé dans `accueil.html` (police Noto Serif Display, très grasse) ; le changer ne demande aucun calcul (`outils/entree/scripts/logo.py`).
 - L'ancienne adresse `apercu.html` renvoie à l'accueil.
 
 ## Écran d'entrée
-À la première visite (une fois par session) : un **gros bouton rouge « LANCER »** en 3D, posé sur son pupitre devant la fusée dans son silo. Il s'enfonce vraiment sous le clic ou sous le doigt (Espace ou Entrée marchent aussi), puis le **film du lancement** part (15 secondes) :
+À la première visite (une fois par session) : un **gros bouton rouge « LANCER »** en 3D, posé sur son pupitre devant la fusée dans son silo. Quand la souris bouge, la caméra bouge un peu avec elle : le pupitre et le fond glissent **dans le même sens**, le pupitre, tout près, un peu plus que le fond. Le bouton s'enfonce vraiment sous le clic ou sous le doigt (Espace ou Entrée marchent aussi), puis le **film du lancement** part (12 secondes) :
 
 1. Les projecteurs s'éteignent, l'alarme orange se met à tourner.
 2. Dehors, à l'aube : un **gyrophare** en gros plan, la vapeur sort, les portes du **silo** se soulèvent.
 3. Vue depuis le fond du puits : les portes s'ouvrent au-dessus de la fusée.
-4. **Décollage** filmé au ras du sol ; la fumée avale la caméra.
+4. **Décollage** filmé au ras du sol ; puis la caméra **fonce sur la fusée** et s'y accroche.
 5. **Caméra accrochée à la fusée**, tournée vers le sol (la vraie côte de Cap Canaveral, vue par satellite).
-6. La fusée **largue la caméra**, qui bascule, la regarde partir, puis découvre **HGG** en lettres de verre géantes, posées dans les nuages.
-7. Fondu vers l'accueil.
+6. La fusée **largue la caméra**, qui bascule et la regarde disparaître dans le bleu.
+7. **La page prend la suite, sans coupure** : le film s'arrête sur un ciel tout vide, et l'accueil a exactement le même. La caméra redescend : HGG et les nuages de l'accueil montent, de plus en plus doucement, et se posent. Puis « en un peu plus de » arrive en courant de la gauche et « 2 min » de la droite, ils se tamponnent ; la recherche et le bouton font pareil. Ce sont les vrais éléments de la page, pas une vidéo : tout est net.
 
-Sur téléphone, le film est monté pour l'écran tenu droit ; pour l'instant il s'arrête quand la fusée disparaît dans le ciel, puis se fond dans l'accueil.
+**Le son** : le clac du bouton, l'alarme, les portes, la vapeur, l'allumage, le décollage, le vent, puis un accord grave et clair quand HGG arrive, et un petit « pop » pour chaque élément qui arrive. Le haut-parleur, en haut à droite, le coupe ou le remet ; le choix est gardé sur l'appareil. Sur iPhone, l'interrupteur « silencieux » le coupe aussi.
 
 Un clic (ou Échap) pendant le film passe directement à l'accueil. Si le film n'est pas encore arrivé (connexion lente), la lumière d'un gyrophare balaie le pupitre en attendant ; au bout de 10 secondes, on entre sans lui. Avec le réglage « réduire les animations » de l'appareil ou en mode « économie de données », le bouton mène tout de suite à l'accueil.
 
-Technique : rien n'est dessiné en direct, donc pas de ralentissement. Les images et les films sont calculés à l'avance et rangés dans `outils/assets/entree/` : une version pour ordinateur (`ordinateur-…`) et une pour téléphone tenu droit (`telephone-…`), avec chacune le fond (`silo`), le pupitre détouré (`pupitre`), les 11 positions du bouton (`bouton`) et le `film`. La page les assemble avec `outils/assets/entree.js`. Le film n'est pas compris dans le téléchargement « hors ligne » du site : chaque appareil garde le sien la première fois qu'il le lit (sans lui, le bouton mène directement à l'accueil). Pour refaire le film ou changer un plan : `outils/entree/LISEZMOI.md`.
+Technique : rien n'est dessiné en direct, donc pas de ralentissement. Tout est calculé à l'avance et rangé dans `outils/assets/entree/` : une version pour ordinateur (`ordinateur-…`) et une pour téléphone tenu droit (`telephone-…`), avec chacune le fond (`silo`), le pupitre détouré (`pupitre`), les 11 positions du bouton (`bouton`), le `film` et le ciel de l'accueil (`ciel`, `ciel-nuit`, `devant`) ; `son.mp3` contient tous les sons à la suite. La page les assemble avec `outils/assets/entree.js` : le moment d'arrivée de chaque élément et son bruit sont dans le tableau `ARRIVEES`. La descente vers l'accueil est l'animation `sp-descend`, dans `accueil.html` ; tout en haut du ciel de la page (`.vue::before`, dans `parcours.css`) se trouvent les couleurs de la dernière image du film : si on change la fin du film, il faut les reprendre. Le film n'est pas compris dans le téléchargement « hors ligne » du site : chaque appareil garde le sien la première fois qu'il le lit (sans lui, le bouton mène directement à l'accueil). Pour refaire le film, une image ou le son : `outils/entree/LISEZMOI.md`.
 
 ## Placer : frise et carte
 Page **Placer** (dans Outils de révision), séries de 10 notées sur 20, filtrables par chapitre :

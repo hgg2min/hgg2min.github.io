@@ -14,6 +14,18 @@ def alea(t, g, f=1.0):
     return s / 1.4
 
 
+def onde(t, g, f):
+    """flottement souple : trois fréquences basses seulement"""
+    r = np.random.default_rng(g)
+    return (
+        sum(
+            a * math.sin(2 * math.pi * f * k * t * r.uniform(0.85, 1.15) + r.uniform(0, 6.28))
+            for k, a in ((1.0, 1.0), (1.73, 0.55), (2.6, 0.22))
+        )
+        / 1.3
+    )
+
+
 def cles(*k):
     """courbe douce qui passe par des images clés (temps, valeur…)"""
     k = np.array(k, 'f8')
@@ -229,7 +241,7 @@ class B(Plan):
 
 # ---------------- D : caméra accrochée à la fusée, puis larguée ; elle bascule, voit partir la fusée et découvre HGG
 class D(Plan):
-    n = 206
+    n = 115
     UR = 1.5
     ETG = 3250.0
     Z0 = 4400.0
@@ -247,7 +259,6 @@ class D(Plan):
         h('couverture', 0.40, 0.92, s.YL - 4100, s.YL + 1400)
         W, H = s.W, s.H
         s.bl = s.ETG + 1310
-        s.lettres = False
         h('epais', 0.095, 2.7)
         pan = P.panorama(h, (0, 0, s.Z0 + 200))
         h('taille', W, H)
@@ -256,7 +267,18 @@ class D(Plan):
         m('qualite', 6, 2, 0, 1)
         # vitesse verticale de la caméra après le largage, intégrée une fois pour toutes
         v = cles_m(
-            (0, 160), (0.10, 158), (0.45, 124), (1.0, 58), (1.7, 0), (2.3, -100), (2.9, -92), (3.4, -24), (3.9, -5), (4.6, -4), (5.7, -4)
+            (0, 160),
+            (0.10, 158),
+            (0.45, 124),
+            (1.0, 58),
+            (1.7, 0),
+            (2.3, -100),
+            (2.9, -92),
+            (3.4, -24),
+            (3.9, -6),
+            (4.5, -2.5),
+            (5.1, 0),
+            (5.7, 0),
         )
         x = np.linspace(0, 5.7, 1141)
         y = np.array([float(v(q)[0]) for q in x])
@@ -274,8 +296,9 @@ class D(Plan):
             (2.9, 3.0, 400.0),
             (3.4, 0.5, 575.0),
             (3.95, 0.0, s.YF),
-            (4.6, 0.0, s.YF + 16),
-            (5.7, 0.0, s.YF + 43),
+            (4.5, 0.0, s.YF + 21),
+            (5.1, 0.0, s.YF + 30),
+            (5.7, 0.0, s.YF + 30),
         )
 
         def M(pos, vise, roul=0):
@@ -298,12 +321,13 @@ class D(Plan):
             (1.32, E(43, -8, -20)),
             (1.68, E(66, -8, -10)),
             (2.05, E(66, -4, 0)),
-            (2.50, E(35, 3, 7)),
-            (2.98, E(5, 3, 4)),
-            (3.45, E(0.6, 0.4, 0.6)),
-            (3.95, E(1.1, 0, 0)),
-            (4.6, E(1.4, 0, 0)),
-            (5.7, E(1.75, 0, 0)),
+            (2.50, E(33, 3, 7)),
+            (2.98, E(3.2, 3, 4)),
+            (3.45, E(-1.0, 0.4, 0.6)),
+            (3.95, E(-0.55, 0, 0)),
+            (4.5, E(-0.15, 0, 0)),
+            (5.1, E(0, 0, 0)),
+            (5.7, E(0, 0, 0)),
         ]
         for i, (t, q) in enumerate(K):
             if np.linalg.det(q) < 0:
@@ -311,8 +335,8 @@ class D(Plan):
         s.sg = np.linalg.det(K[0][1])
         s.rot = RotationSpline([k[0] for k in K], Ro.from_matrix([k[1] * np.array([1, 1, s.sg]) for k in K]))
         s.R0 = K[0][1]
-        s.f = cles_m((0, 17), (0.6, 17), (1.6, 19), (2.4, 23), (3.2, 27.0), (4.6, 28.0), (5.7, 28.6))
-        s.ex = cles_m((-1.7, -0.45), (0.5, -0.50), (1.2, -0.62), (1.9, -0.55), (2.6, -0.42), (4.6, -0.30), (5.7, -0.27))
+        s.f = cles_m((0, 17), (0.6, 17), (1.6, 19), (2.4, 23), (3.2, 27.0), (4.4, 28.4), (5.1, 28.6), (5.7, 28.6))
+        s.ex = cles_m((-1.7, -0.45), (0.5, -0.50), (1.2, -0.62), (1.9, -0.55), (2.6, -0.30), (3.9, 0.22), (4.8, 0.28), (5.7, 0.28))
 
     def fusee(s, u):
         return s.Z0 + 122.5 * u + 12.5 * u * u
@@ -326,13 +350,13 @@ class D(Plan):
         L = s.lat(t) if t > 0 else np.array([0.75, -3.3])
         zw = zf + 56.6 if t < 0 else s.fusee(s.UR) + 56.6 + float(np.interp(t, s.zt, s.zc))
         o = np.array([L[0], L[1], zw - zf])
-        o = o + 0.006 * vib * np.array([alea(u, 60 + i, 9.0) for i in range(3)])
+        o = o + 0.0035 * vib * np.array([onde(u, 60 + i, 1.5) for i in range(3)])
         R = s.R0.copy() if t < 0 else s.rot(t).as_matrix() * np.array([1, 1, s.sg])
         choc = math.exp(-max(0, t) / 0.16) * (1 if t > 0 else 0)
         fin = doux(2.6, 3.8, t)
-        lo = 0.62 + 1.58 * doux(0.80, 1.45, t) - 1.0 * doux(1.95, 3.1, t)
-        a = 0.0022 * vib + 0.010 * choc + 0.0020 * (1 - fin) + 0.0007
-        w = [a * alea(u, 70 + i, (8.5 if t < 0.3 else 1.1)) for i in range(3)]
+        lo = 0.62 + 1.58 * doux(0.80, 1.45, t) - 0.56 * doux(1.95, 3.1, t)
+        a = 0.0022 * vib + 0.010 * choc + 0.0020 * (1 - fin) + 0.0007 * (1 - doux(4.0, 5.0, t))
+        w = [(a * onde(u, 70 + i, 1.7) if t < 0 else a * alea(u, 70 + i, (8.5 if t < 0.3 else 1.1))) for i in range(3)]
         if t < 0:
             w[2] += 0.05 * math.sin(u * 1.5 - 0.6)
         r, up, d = R[:, 0], R[:, 1], R[:, 2]
@@ -346,12 +370,6 @@ class D(Plan):
         P, h, m = s.P, s.h, s.m
         W, H = s.W, s.H
         u = i / IPS
-        if not s.lettres and u - s.UR > 1.72:
-            lu, lv, mg = np.load('/tmp/rendu/tex/lettres.npy')
-            h('lettres', '/tmp/rendu/tex/lettres.sdf', (-lu / 2, s.YL, s.bl - mg), (1, 0, 0), (0, 0, 1), (0, -1, 0), lu, lv, 150)
-            h('amas', 0.60, 0, s.YL + 75, lu / 2 - 100, 165)
-            h('verre', 1, 1.46, 54, 0, *((0.0066, 0.0035, 0.0017, 0.72) if s.port else (0.0040, 0.0021, 0.0012, 0.65)))
-            s.lettres = True  # le pied des lettres est pris dans un banc de nuages ; verre massif, un peu plus teinté sur téléphone pour rester lisible
         h('cap', -11 + 11 * doux(0, s.UR + 0.5, u))
         u1 = u + 0.5 / IPS
         A0, A1 = s.cam_(u), s.cam_(u1)
@@ -360,12 +378,10 @@ class D(Plan):
         px = math.acos(min(1, np.dot(A0[2][2], A1[2][2]))) * W * A0[3] / 36
         vite = px > 15
         h('taille', W // 2, H // 2) if vite else h('taille', W, H)
-        h('finesse', 24 if vite else 0)
         h('spp', 6 if vite else int(min(5, max(2 if u < s.UR + 2 else 3, 2 + px / 14))))
         h('camera', camh_(A0, W / H), camh_(A1, W / H))
         fd = f'/tmp/rendu/out/fond-d{W}.raw'
         b, z = h.image(fd)
-        vu = u - s.UR < 2.6
         flou = min(1.3, px / 45)
         if vite:
             b = np.maximum(cv2.resize(b, (W, H), interpolation=cv2.INTER_CUBIC), 0)
@@ -377,23 +393,23 @@ class D(Plan):
                 np.array([W, H], 'i4').tofile(F)
                 b.astype('f4').tofile(F)
                 z.astype('f4').tofile(F)
-        if vu:
-            v = 0.9 + 0.1 * math.sin(u * 61) * math.sin(u * 37 + 1)
-            m('fond', fd)
-            m('qualite', 12 if vite else 6, 2, 0, 1)
-            m('feudoux', 1)
-            m('feu', (0, 0, 0), 74, 60, u)
-            m(
-                'flammes',
-                2,
-                [
-                    (0, 0, -1, 0, 0, -9, *(np.array([1.0, 0.52, 0.2]) * 1500 * v), 1.4),
-                    (0, 0, -9, 0, 0, -26, *(np.array([1.0, 0.52, 0.2]) * 1100 * v), 1.6),
-                ],
-            )
-            m('camera', cam(A0[0], *A0[2], A0[3], W / H), cam(A1[0], *A1[2], A1[3], W / H))
-            b, z = m.image(f'/tmp/rendu/out/plan-d{W}.raw')
-        return developper(b, float(s.ex(u - s.UR)[0]), grain=0.009, vign=0.12, graine=i)
+        v = 0.9 + 0.1 * math.sin(u * 61) * math.sin(u * 37 + 1)
+        m('fond', fd)
+        m('qualite', 12 if vite else 6, 2, 0, 1)
+        m('feudoux', 1)
+        m('feu', (0, 0, 0), 74, 60, u)
+        m(
+            'flammes',
+            2,
+            [
+                (0, 0, -1, 0, 0, -9, *(np.array([1.0, 0.52, 0.2]) * 1500 * v), 1.4),
+                (0, 0, -9, 0, 0, -26, *(np.array([1.0, 0.52, 0.2]) * 1100 * v), 1.6),
+            ],
+        )
+        m('camera', cam(A0[0], *A0[2], A0[3], W / H), cam(A1[0], *A1[2], A1[3], W / H))
+        b, z = m.image(f'/tmp/rendu/out/plan-d{W}.raw')
+        k = doux(2.5, 3.9, u - s.UR)
+        return developper(b, float(s.ex(u - s.UR)[0]), grain=0, vign=0.12, contraste=1.12 + 0.13 * k, sat=1.18 + 0.07 * k)
 
 
 def camh_(a, asp):

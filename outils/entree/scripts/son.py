@@ -1,0 +1,657 @@
+# Le son de l'entrée, entièrement fabriqué par le calcul (aucun enregistrement) : bouton, alarme, portes du silo, vapeur,
+# allumage, décollage, caméra de bord, largage, chute, arrivée d'HGG, puis les petits sons des éléments de l'accueil.
+# Usage : python -I scripts/lance.py son.py sortie.wav     (écrit aussi sortie.json : où commence chaque son)
+import numpy as np, sys, json, wave
+from scipy.signal import fftconvolve, butter, sosfilt, sosfiltfilt
+
+SR = 48000
+PI2 = 2 * np.pi
+
+
+def n_(s):
+    return int(round(s * SR))
+
+
+def db(x):
+    return 10 ** (np.asarray(x, 'f8') / 20)
+
+
+def cle(t, *k):
+    k = np.array(k, 'f8')
+    return np.interp(t, k[:, 0], k[:, 1])  # courbe par points (temps, valeur)
+
+
+def bande(f, lo, hi, a=2.0, b=2.0):
+    f = np.maximum(f, 1)
+    return 1 / np.sqrt((1 + (lo / f) ** (2 * a)) * (1 + (f / hi) ** (2 * b)))
+
+
+def peindre(dur, mag, graine, n=2048, corr=0.35):
+    """bruit stéréo dont le spectre change dans le temps : mag(t, f) donne l'amplitude voulue"""
+    h = n // 4
+    nt = int(np.ceil(dur * SR / h)) + 4
+    f = np.fft.rfftfreq(n, 1 / SR)
+    t = np.arange(nt) * h / SR
+    M = np.broadcast_to(mag(t[:, None], f[None]), (nt, len(f)))
+    r = np.random.default_rng(graine)
+    g = lambda: r.standard_normal((nt, len(f))) + 1j * r.standard_normal((nt, len(f)))
+    c = g()
+    w = np.hanning(n)
+    o = np.zeros((2, nt * h + n))
+    for k in (0, 1):
+        x = np.fft.irfft((np.sqrt(corr) * c + np.sqrt(1 - corr) * g()) * M, n, axis=1) * w
+        for i in range(nt):
+            o[k, i * h : i * h + n] += x[i]
+    o = o[:, n // 2 : n // 2 + n_(dur)]
+    return o / (np.sqrt(n) * 0.61)
+
+
+def pan(x, p):
+    a = (np.clip(p, -1, 1) + 1) * np.pi / 4
+    return np.stack((x * np.cos(a), x * np.sin(a))) * np.sqrt(2)
+
+
+def modes(F, A, D, dur, graine=0, montee=0.0004):
+    t = np.arange(n_(dur)) / SR
+    r = np.random.default_rng(graine)
+    x = sum(a * np.sin(PI2 * f * t + r.uniform(0, 6.28)) * np.exp(-t / d) for f, a, d in zip(F, A, D))
+    return x * np.minimum(1, t / montee)
+
+
+def ri(dur, rt, graine, avant=0.0, premiers=()):
+    """réponse d'une salle : bruit qui s'éteint, chaque bande à sa vitesse ; rt = [(fréquence, durée à -60 dB)…]"""
+    r = np.random.default_rng(graine)
+    n = n_(dur)
+    t = np.arange(n) / SR
+    o = np.zeros((2, n))
+    L = sorted(rt)
+    for i, (f, d) in enumerate(L):
+        lo = 0 if i == 0 else np.sqrt(L[i - 1][0] * f)
+        hi = SR / 2.05 if i == len(L) - 1 else np.sqrt(L[i + 1][0] * f)
+        s = (
+            butter(2, hi, 'low', fs=SR, output='sos')
+            if i == 0
+            else butter(2, lo, 'high', fs=SR, output='sos') if i == len(L) - 1 else butter(2, (lo, hi), 'band', fs=SR, output='sos')
+        )
+        o += sosfilt(s, r.standard_normal((2, n)), axis=1) * np.exp(-6.91 * t / d)
+    o *= np.minimum(1, t / 0.004)
+    o /= np.sqrt((o**2).sum(1, keepdims=True))
+    o = np.concatenate((np.zeros((2, n_(avant))), o), 1)
+    for q, g, p in premiers:
+        o[:, n_(q)] += g * np.array([1 - max(0, p), 1 + min(0, p)])
+    return o
+
+
+def salle(x, h, mouille, sec=1.0):
+    x = x if x.ndim == 2 else np.stack((x, x))
+    y = np.stack([fftconvolve(x[k], h[k]) for k in (0, 1)])
+    y *= mouille
+    y[:, : x.shape[1]] += x * sec
+    return y
+
+
+class Piste:
+    def __init__(s, dur):
+        s.x = np.zeros((2, n_(dur)))
+
+    def pose(s, t, x, g=0.0, p=None):
+        x = pan(x, p) if p is not None and x.ndim == 1 else x if x.ndim == 2 else np.stack((x, x))
+        i = n_(t)
+        j = max(0, -i)
+        m = min(x.shape[1], s.x.shape[1] - i)
+        if m > j:
+            s.x[:, i + j : i + m] += x[:, j:m] * db(g)
+
+
+def passe(x, bas=None, haut=None, o=2):
+    if bas:
+        x = sosfilt(butter(o, bas, 'high', fs=SR, output='sos'), x, axis=-1)
+    if haut:
+        x = sosfilt(butter(o, haut, 'low', fs=SR, output='sos'), x, axis=-1)
+    return x
+
+
+def niveau(x, d):
+    return x * db(d) / (np.sqrt((x**2).mean()) + 1e-12)  # règle le volume moyen (en dB)
+
+
+def fort(x, d):  # règle le passage le plus fort (sur un vingtième de seconde), en dB
+    from scipy.ndimage import uniform_filter1d
+
+    return x * db(d) / (np.sqrt(uniform_filter1d((np.atleast_2d(x) ** 2).mean(0), n_(0.05), mode='constant').max()) + 1e-12)
+
+
+def crete(x, d):
+    return x * db(d) / (np.abs(x).max() + 1e-12)
+
+
+def fondu(x, a, b):
+    n = x.shape[-1]
+    t = np.arange(n) / SR
+    return x * np.minimum(1, t / max(a, 1e-4)) * np.minimum(1, (n / SR - t) / max(b, 1e-4))
+
+
+def lent(dur, f, graine):
+    n = n_(dur)
+    r = np.random.default_rng(graine)
+    k = int(dur * f) + 4
+    return np.interp(np.arange(n) / SR * f, np.arange(k), r.standard_normal(k))  # variation lente au hasard
+
+
+# ---------- les moments du film (secondes)
+A, B, C, D = 0.9, 2.6, 4.9, 8.467
+ALLUME, NEZ, FLAMME = 4.72, 5.95, 7.6
+FONCE = D - 13 / 30
+LARGUE = D + 45 / 30
+LOIN = 12.2
+HGG = 12.55
+POSE = 13.9
+FIN = 15.133
+DUR = 20.0
+SILO = ri(
+    3.4,
+    ((120, 3.2), (400, 2.8), (1200, 2.0), (4000, 1.0), (9000, 0.45)),
+    1,
+    0.012,
+    ((0.016, 0.5, -0.6), (0.031, 0.4, 0.7), (0.054, 0.3, -0.3), (0.083, 0.22, 0.5)),
+)
+DEHORS = ri(1.6, ((150, 1.1), (900, 0.8), (4000, 0.35)), 2, 0.09, ((0.115, 0.35, 0.8), (0.19, 0.22, -0.7), (0.31, 0.12, 0.5)))
+CABINE = ri(0.5, ((200, 0.35), (1500, 0.28), (6000, 0.16)), 3, 0.004, ((0.007, 0.5, 0.4), (0.011, 0.4, -0.5)))
+CIEL = ri(5.0, ((150, 4.4), (600, 4.2), (2000, 3.2), (6000, 1.6)), 4, 0.03)
+
+
+def bouton():
+    """gros bouton coup de poing : la course, puis le contact qui claque"""
+    x = np.zeros(n_(0.9))
+    t = np.arange(len(x)) / SR
+
+    def pose(s, y, g):
+        i = n_(s)
+        x[i : i + len(y)] += y[: len(x) - i] * g
+
+    r = np.random.default_rng(5)
+    fr = passe(r.standard_normal(n_(0.05)), 900, 5200) * np.linspace(0.2, 1, n_(0.05)) ** 2
+    pose(0.0, fr, 0.10)  # frottement du ressort
+    pose(0.040, modes((92, 141, 233, 377), (1, 0.8, 0.45, 0.3), (0.075, 0.05, 0.03, 0.02), 0.4, 1), 0.9)  # le corps
+    pose(
+        0.043,
+        modes((640, 1130, 1870, 2930, 4410, 6230), (0.5, 0.6, 0.55, 0.4, 0.28, 0.15), (0.022, 0.017, 0.012, 0.009, 0.006, 0.004), 0.2, 2),
+        0.42,
+    )  # le contact
+    pose(0.074, modes((1510, 2480, 3950, 5480), (0.6, 0.5, 0.35, 0.2), (0.010, 0.008, 0.006, 0.004), 0.1, 3), 0.20)
+    pose(0.04, modes((48,), (1,), (0.13,), 0.6, 4, 0.004), 0.55)
+    return crete(salle(x, CABINE, 0.32), -5)
+
+
+def corne(dur, f0=296.0):
+    """corne d'alarme : lames qui vibrent, pavillon en métal"""
+    t = np.arange(n_(dur)) / SR
+    f = f0 * (0.80 + 0.20 * np.minimum(1, t / 0.07) ** 0.6) * (1 - 0.05 * np.clip((t - dur + 0.10) / 0.10, 0, 1))
+    o = 0
+    for q, g in ((1.0, 1.0), (1.0065, 0.8), (1.189, 0.55)):
+        ph = PI2 * np.cumsum(f * q) / SR
+        for k in range(1, 26):
+            fk = k * f0 * q
+            o = o + g * np.sin(k * ph + k * k * 0.7) / k**0.55 * (
+                0.35
+                + 1.0 * np.exp(-(((fk - 720) / 260) ** 2))
+                + 0.8 * np.exp(-(((fk - 1550) / 420) ** 2))
+                + 0.42 * np.exp(-(((fk - 2900) / 650) ** 2))
+            ) * (fk < 7000)
+    o = np.tanh(o * 0.55) * (1 + 0.16 * np.sin(PI2 * 31 * t))
+    return fondu(o, 0.022, 0.09)
+
+
+def alarme(P):
+    c = passe(corne(0.58), 170, 5200)
+    s = lambda t: c
+    for i, t in enumerate((0.47, 1.47, 2.47, 3.47, 4.47)):
+        if t < A:
+            P.pose(t, salle(passe(c, 200, 2600), CABINE, 0.6, 0.8), -17.5, None)
+        elif t < 2.3:
+            P.pose(t, salle(pan(passe(c, 200, 4200), -0.35), DEHORS, 0.5, 0.8), -15.5)
+        else:
+            y = salle(pan(passe(c, 180, 2400), 0.4 if i % 2 else -0.3), SILO, 1.0, 0.45)
+            P.pose(t, y * cle(np.arange(y.shape[1]) / SR + t, (0, 1), (4.75, 1), (5.4, 0.12), (6.2, 0)), -16.0)
+
+
+def relais(P):
+    """les projecteurs s'éteignent : relais, puis la tension qui retombe"""
+    r = np.random.default_rng(11)
+    for t, p in ((0.10, -0.6), (0.17, 0.5), (0.235, -0.2), (0.33, 0.3)):
+        P.pose(
+            t,
+            salle(
+                pan(
+                    modes((1240, 2130, 3360, 5120), (1, 0.8, 0.5, 0.3), (0.012, 0.009, 0.006, 0.004), 0.15, int(t * 1000))
+                    + 0.8 * modes((165, 260), (1, 0.6), (0.03, 0.02), 0.15, 7),
+                    p,
+                ),
+                CABINE,
+                0.5,
+            ),
+            -17,
+        )
+    t = np.arange(n_(0.8)) / SR
+    f = 60 * np.exp(-t / 0.5) + 28
+    P.pose(0.12, np.tanh(1.6 * np.sin(PI2 * np.cumsum(f) / SR)) * np.exp(-t / 0.28), -13)
+    P.pose(0.0, fondu(niveau(peindre(1.0, lambda t, f: bande(f, 70, 260) + 0.10 * bande(f, 900, 2500), 12), -36), 0.05, 0.1), 0)
+
+
+def vapeur(P):
+    """jets de vapeur : dehors au bord des portes, puis les six buses du puits"""
+    P.pose(
+        A,
+        fondu(
+            niveau(
+                peindre(
+                    1.72,
+                    lambda t, f: bande(f, 1500, 8500, 1.5, 1.2)
+                    * cle(t, (0, 0.35), (0.5, 0.6), (1.2, 1.0), (1.7, 1.1))
+                    * (1 + 0.25 * np.sin(PI2 * 3.1 * t)),
+                    21,
+                    1024,
+                    0.2,
+                ),
+                -28,
+            ),
+            0.012,
+            0.012,
+        ),
+        0,
+    )
+    for i, (t, p, d) in enumerate(
+        ((2.45, 0.7, 1.5), (2.70, -0.7, 1.4), (2.95, 0.5, 1.4), (3.10, -0.6, 1.5), (3.40, -0.3, 1.2), (3.60, 0.6, 1.1))
+    ):
+        x = peindre(
+            d,
+            lambda t, f, i=i: bande(f, 1900 + 260 * i, 9000, 2.0, 1.2)
+            * np.where(t < 0.03, t / 0.03, 1)
+            * np.exp(-np.maximum(0, t - 0.25) / 0.42)
+            * (1 + 0.5 * np.exp(-t / 0.05)),
+            30 + i,
+            1024,
+            0.6,
+        )
+        y = salle(np.stack((x[0] * (1 - max(0, p) * 0.75), x[1] * (1 + min(0, p) * 0.75))), SILO, 0.55, 0.9)
+        y = fort(y, -25.5)
+        P.pose(t, y * cle(np.arange(y.shape[1]) / SR + t, (0, 1), (4.8, 1), (5.5, 0.2), (6.5, 0)), 0)
+
+
+def portes(P):
+    """verrous, moteurs hydrauliques, tôles qui travaillent, butée"""
+    choc = lambda g, k=1.0: modes(
+        np.array((61, 97, 154, 233, 371, 547, 811, 1240, 1890, 2710)) * k,
+        (1.0, 0.9, 0.7, 0.55, 0.42, 0.34, 0.24, 0.16, 0.10, 0.06),
+        (0.42, 0.55, 0.70, 0.62, 0.50, 0.38, 0.28, 0.18, 0.12, 0.07),
+        2.4,
+        g,
+    ) + 0.7 * modes((44,), (1,), (0.30,), 2.4, 9, 0.006)
+    P.pose(0.93, fort(salle(pan(choc(41, 1.35), 0.25), DEHORS, 0.55), -17))
+    P.pose(1.06, fort(salle(pan(choc(42, 1.75), -0.4), DEHORS, 0.5), -21))
+    P.pose(4.52, fort(salle(pan(choc(43, 1.2), 0.1), SILO, 0.7), -16))
+    d = 3.75
+    t = np.arange(n_(d)) / SR
+    v = cle(t, (0, 0), (0.35, 0.55), (1.2, 1), (3.1, 1), (3.6, 0.3), (d, 0))
+    f = 58 + 46 * v + 1.2 * lent(d, 7, 44)
+    ph = PI2 * np.cumsum(f) / SR
+    m = (
+        sum(np.sin(ph * k + k) * a for k, a in ((1, 1.0), (2, 0.75), (3, 0.5), (4, 0.42), (6, 0.24), (9, 0.16), (14, 0.09)))
+        * (0.35 + 0.65 * v)
+        * (1 + 0.12 * lent(d, 18, 45))
+    )
+    sort = np.concatenate((salle(m[: n_(B - 0.97)], DEHORS, 0.4), np.zeros((2, 1))), 1)
+    P.pose(0.97, fort(fondu(np.stack((m, np.roll(m, 160))), 0.05, 0.3), -27))
+    g = niveau(
+        peindre(
+            d,
+            lambda t, f: bande(f, 42, 130, 3, 1.6) * cle(t, (0, 0.2), (0.4, 0.8), (3.2, 1), (d, 0.2))
+            + 0.16 * bande(f, 140, 700, 2, 1.5) * cle(t, (0, 0.3), (1, 1), (3.3, 0.8), (d, 0)),
+            46,
+            4096,
+        ),
+        -25,
+    )
+    P.pose(0.95, fondu(g, 0.08, 0.3), 0)
+    r = np.random.default_rng(47)  # tôles : grincements graves, frottement saccadé
+    for t0, F, du, p in ((1.35, 118, 1.0, 0.5), (2.72, 87, 1.5, -0.4), (3.55, 133, 1.0, 0.5)):
+        t = np.arange(n_(du)) / SR
+        f = F * (1 + 0.16 * np.sin(np.pi * t / du) + 0.02 * lent(du, 14, int(F)))
+        s = np.cumsum(f) / SR
+        e = ((s % 1) ** 5) * (0.6 + 0.4 * lent(du, 22, int(F) + 1))
+        y = sum(
+            sosfilt(butter(1, (q * 0.965, q * 1.035), 'band', fs=SR, output='sos'), e) * a
+            for q, a in ((F * 2.02, 1.0), (F * 3.4, 0.9), (F * 5.3, 0.8), (F * 8.1, 0.55), (F * 12.7, 0.35))
+        )
+        P.pose(t0, fort(salle(pan(fondu(y, 0.12, 0.35), p), SILO if t0 > 2.5 else DEHORS, 0.6), -26))
+
+
+def montee(P):
+    """la tension monte jusqu'à l'allumage"""
+    d = ALLUME - B
+    t = np.arange(n_(d)) / SR
+    k = t / d
+    o = 0
+    for q, g in ((36.7, 1.0), (36.9, 0.8), (55.0, 0.7), (73.4, 0.6), (73.9, 0.5), (110.0, 0.35)):
+        ph = PI2 * np.cumsum(q * (1 + 0.06 * k**3)) / SR
+        for h in range(1, 13):
+            o = o + g * np.sin(h * ph + h) / h * np.exp(-h * q / (160 + 900 * k**2))
+    P.pose(
+        B,
+        np.stack((o, np.roll(o, 220)))
+        * (0.12 + 0.88 * k**2)
+        * (1 - 0.35 * k * (0.5 + 0.5 * np.sin(PI2 * (3 * t + 1.6 * t**2))))
+        * db(-24)
+        / np.sqrt((o[-n_(0.3) :] ** 2).mean()),
+    )
+    P.pose(
+        ALLUME - 1.1,
+        fort(
+            peindre(1.1, lambda t, f: bande(f, 300 + 900 * (t / 1.1) ** 2, 1600 + 6000 * (t / 1.1) ** 2) * (t / 1.1) ** 3.2, 51, 1024), -21
+        ),
+    )
+
+
+def roulement(dur, graine, dens):
+    """crépitement d'un moteur-fusée : ondes de choc serrées, irrégulières"""
+    r = np.random.default_rng(graine)
+    n = n_(dur)
+    o = np.zeros((2, n))
+    t = np.arange(n_(0.03)) / SR
+    noy = np.where(t < 0.0004, t / 0.0004, np.exp(-(t - 0.0004) / 0.0024) * 1.25 - 0.25 * np.exp(-(t - 0.0004) / 0.011))
+    m = int(dur * dens)
+    q = r.uniform(0, dur, m)
+    a = np.minimum(r.pareto(2.1, m), 7) * r.choice((1, 1, 1, -0.5), m)
+    mod = 1 + 0.55 * lent(dur, 11, graine + 1)
+    for k in (0, 1):
+        i = (np.clip(q + r.normal(0, 0.0011, m), 0, dur - 0.04) * SR).astype(int)
+        x = np.zeros(n)
+        np.add.at(x, i, a * r.uniform(0.4, 1, m))
+        o[k] = fftconvolve(x, noy)[:n] * np.maximum(0.1, mod)
+    return passe(o, 90, 6500, 1)
+
+
+def moteurs(P):
+    """allumage puis décollage ; les volumes suivent la caméra : au sol, à bord, puis la fusée qui s'éloigne"""
+    P.pose(
+        ALLUME,
+        fort(
+            salle(modes((43, 61, 88, 127, 181), (0.7, 1, 0.9, 0.6, 0.35), (0.5, 0.42, 0.30, 0.2, 0.13), 2.2, 60, 0.008), DEHORS, 0.5), -13
+        ),
+    )
+    P.pose(ALLUME, fort(peindre(0.6, lambda t, f: bande(f, 160, 2600, 1.5, 1.0) * np.exp(-t / 0.12), 61, 1024), -14))
+    d = LOIN + 1.6 - ALLUME
+    v = lambda t, *k: db(cle(t + ALLUME, *k))
+    sol = (
+        (ALLUME, -26),
+        (4.95, -13),
+        (5.4, -9),
+        (6.2, -5),
+        (7.3, 0),
+        (7.9, -3),
+        (FONCE + 0.1, -4.5),
+        (D - 0.02, 1),
+        (D + 0.01, -5),
+        (LARGUE - 0.03, -4.5),
+        (LARGUE + 0.02, 0.5),
+        (LARGUE + 0.35, -2.5),
+        (LARGUE + 1.0, -11),
+        (LOIN, -25),
+        (LOIN + 1.6, -60),
+    )
+    # clarté du son : étouffée par la structure à bord (D → largage), puis de plus en plus sourde en s'éloignant
+    haut = lambda t: np.exp(
+        cle(
+            t + ALLUME,
+            *[
+                (a, np.log(b))
+                for a, b in (
+                    (ALLUME, 900),
+                    (5.2, 1800),
+                    (6.2, 2600),
+                    (7.3, 5200),
+                    (D - 0.1, 6500),
+                    (D + 0.005, 420),
+                    (LARGUE - 0.02, 460),
+                    (LARGUE + 0.02, 7000),
+                    (LARGUE + 0.6, 2600),
+                    (LARGUE + 1.3, 900),
+                    (LOIN, 260),
+                    (LOIN + 1.6, 120),
+                )
+            ]
+        )
+    )
+    x = peindre(
+        d,
+        lambda t, f: (
+            v(t, *sol) * np.maximum(f, 20) ** -0.62 * bande(f, 24, 1, 3, 0) * 1
+            if False
+            else v(t, *sol)
+            * np.maximum(f, 20.0) ** -0.60
+            * (1 + 1.1 * np.exp(-((np.log(np.maximum(f, 1) / 260) / 0.75) ** 2)))
+            / np.sqrt(1 + (48 / np.maximum(f, 1)) ** 5)
+            / np.sqrt(1 + (f / haut(t)) ** 3)
+        ),
+        62,
+        4096,
+        0.4,
+    )
+    q = roulement(d, 63, 520)
+    t = np.arange(q.shape[1]) / SR + ALLUME
+    q *= db(
+        cle(
+            t,
+            (ALLUME, -40),
+            (5.2, -14),
+            (6.2, -7),
+            (7.1, -1),
+            (7.9, -2),
+            (D - 0.02, -1),
+            (D + 0.01, -26),
+            (LARGUE - 0.02, -26),
+            (LARGUE + 0.03, -3),
+            (LARGUE + 0.5, -9),
+            (LARGUE + 1.2, -24),
+            (LOIN, -46),
+        )
+    )
+    y = np.zeros_like(x)
+    y += x * (db(-13) / np.sqrt((x[:, n_(2.1) : n_(3.0)] ** 2).mean()))
+    m = min(y.shape[1], q.shape[1])
+    y[:, :m] += q[:, :m] * (db(-17.5) / np.sqrt((q[:, n_(2.1) : n_(3.0)] ** 2).mean()))
+    y *= 1 + 0.10 * lent(d, 9, 64)[None, : y.shape[1]]
+    g = np.sin(PI2 * np.cumsum(38 + 5 * lent(d, 5, 65)) / SR) * v(np.arange(n_(d)) / SR, *sol) * (0.75 + 0.25 * lent(d, 7, 66))
+    y = np.tanh(1.5 * (y + 0.07 * np.stack((g, g))[:, : y.shape[1]])) / 1.5
+    P.pose(ALLUME, y)
+
+
+def bord(P):
+    """la caméra fonce sur la fusée, se pose, puis elle est à bord : vent, structure qui vibre"""
+    d = D - FONCE + 0.06
+    P.pose(
+        FONCE - 0.12,
+        fort(
+            fondu(
+                peindre(
+                    d + 0.12,
+                    lambda t, f: (t / d) ** 2.6 * bande(f, 180 + 1500 * (t / d) ** 2, 700 + 5200 * (t / d) ** 2, 2, 1.6),
+                    71,
+                    1024,
+                    0.5,
+                ),
+                0.02,
+                0.03,
+            ),
+            -11,
+        ),
+    )
+    P.pose(D - 0.005, fort(modes((62, 98, 151, 248, 392), (1.0, 0.9, 0.7, 0.4, 0.25), (0.16, 0.12, 0.09, 0.05, 0.03), 0.9, 72, 0.002), -13))
+    d = LARGUE - D
+    af = lent(d + 0.1, 9, 73)
+    x = peindre(d, lambda t, f: bande(f, 240, 1300, 2, 1.4) * (1 + 0.0 * t), 74, 2048, 0.25)
+    P.pose(D, fort(fondu(x * (1 + 0.45 * af[None, : x.shape[1]]), 0.05, 0.01), -21))
+    r = np.random.default_rng(75)
+    for t in np.sort(r.uniform(D + 0.15, LARGUE - 0.1, 13)):
+        P.pose(
+            t,
+            modes(
+                np.array((830, 1410, 2290, 3480)) * r.uniform(0.85, 1.2),
+                (1, 0.7, 0.5, 0.3),
+                (0.018, 0.013, 0.009, 0.006),
+                0.12,
+                int(t * 997),
+            ),
+            -34 + r.uniform(-5, 3),
+            r.uniform(-0.7, 0.7),
+        )
+
+
+def largage(P):
+    """le verrou lâche, l'air comprimé, puis la chute : le vent tourne avec la caméra et finit par se calmer"""
+    k = modes(
+        (196, 311, 487, 733, 1130, 1760, 2690, 4020),
+        (1, 0.9, 0.8, 0.6, 0.5, 0.35, 0.22, 0.12),
+        (0.09, 0.10, 0.12, 0.09, 0.07, 0.05, 0.03, 0.02),
+        0.7,
+        81,
+    )
+    P.pose(LARGUE - 0.055, fort(k, -20), 0, -0.2)
+    P.pose(LARGUE - 0.005, fort(k + 0.8 * modes((82,), (1,), (0.12,), 0.7, 82, 0.002), -14), 0, 0.1)
+    P.pose(LARGUE, fort(peindre(0.6, lambda t, f: bande(f, 1400, 9000, 2, 1.2) * np.exp(-t / 0.13), 83, 1024), -17))
+    d = HGG + 2.6 - LARGUE
+    tr = (
+        lambda t: 0.42 * np.exp(-(((t - 0.50) / 0.20) ** 2))
+        + 0.62 * np.exp(-(((t - 1.18) / 0.26) ** 2))
+        + 0.44 * np.exp(-(((t - 1.95) / 0.32) ** 2))
+    )
+    x = peindre(
+        d,
+        lambda t, f: (cle(t, (0, 0.25), (0.3, 0.32), (1.6, 0.26), (2.5, 0.12), (3.4, 0.05), (d, 0.0)) + tr(t))
+        * (bande(f, 170 + 330 * tr(t), 620 + 1700 * tr(t), 2, 1.5) + 0.25 * np.exp(-(((f - 380 - 260 * tr(t)) / 60) ** 2))),
+        84,
+        2048,
+        0.2,
+    )
+    P.pose(LARGUE, fort(x, -19.5))
+
+
+def nuages(P):
+    """HGG : une grande vague douce, puis un accord grave et clair (ré majeur, neuvième), très réverbéré"""
+    P.pose(
+        HGG - 0.55,
+        fort(
+            peindre(
+                1.6,
+                lambda t, f: bande(f, 260, 1500 + 2600 * np.exp(-(((t - 0.55) / 0.3) ** 2)), 2, 1.4)
+                * np.where(t < 0.55, (t / 0.55) ** 2, np.exp(-(t - 0.55) / 0.42)),
+                91,
+                2048,
+                0.3,
+            ),
+            -24,
+        ),
+    )
+    P.pose(
+        HGG,
+        fort(
+            salle(
+                modes((36.7, 55.0, 73.4, 110.0, 146.8), (0.8, 0.8, 0.7, 0.42, 0.2), (0.95, 0.8, 0.7, 0.5, 0.35), 3.5, 92, 0.02), CIEL, 0.20
+            ),
+            -16.5,
+        ),
+    )
+    d = DUR - HGG - 0.2
+    t = np.arange(n_(d)) / SR
+    o = np.zeros((2, len(t)))
+    r = np.random.default_rng(93)
+    for f, g, e in (
+        (73.42, 0.9, 0.0),
+        (110.0, 0.7, 0.05),
+        (146.83, 0.75, 0.10),
+        (185.0, 0.50, 0.22),
+        (220.0, 0.42, 0.30),
+        (293.66, 0.32, 0.42),
+        (329.63, 0.26, 0.55),
+        (440.0, 0.15, 0.70),
+        (587.33, 0.08, 0.85),
+    ):
+        en = np.clip((t - e) / 0.75, 0, 1)
+        en = en * en * (3 - 2 * en) * np.exp(-np.maximum(0, t - 2.4 - e * 0.5) / 1.35)
+        for k in (0, 1):
+            for dt in (-0.0021, 0.0004, 0.0026):
+                ph = PI2 * f * (1 + dt * (1 if k else -1)) * t + r.uniform(0, 6.28) + 0.10 * np.sin(PI2 * (0.31 + 0.13 * k) * t)
+                o[k] += (
+                    g
+                    * en
+                    * (
+                        np.sin(ph)
+                        + 0.22 * np.sin(2 * ph) * np.exp(-f / 500)
+                        + 0.10 * np.sin(3 * ph) * np.exp(-f / 300)
+                        + 0.04 * np.sin(5 * ph) * np.exp(-f / 200)
+                    )
+                    / 3
+                )
+    P.pose(HGG + 0.05, fort(salle(o, CIEL, 0.42, 0.75), -19.5))
+
+
+def petits():
+    """les éléments de l'accueil : un souffle qui vient d'un côté, puis un petit choc rond, accordé sur l'accord d'HGG"""
+    S = {}
+    for nom, c in (('gauche', -1), ('droite', 1)):
+        d = 0.42
+        x = peindre(
+            d,
+            lambda t, f: np.clip(t / 0.05, 0, 1)
+            * np.exp(-np.maximum(0, t - 0.17) / 0.06)
+            * bande(f, 380 + 1400 * np.exp(-(((t - 0.16) / 0.08) ** 2)), 1500 + 4200 * np.exp(-(((t - 0.16) / 0.08) ** 2)), 2, 1.6),
+            101 + c,
+            512,
+            0.7,
+        )
+        p = c * cle(np.arange(x.shape[1]) / SR, (0, 1), (0.2, 0.25), (0.42, 0))
+        S[nom] = crete(np.stack((x[0] * np.sqrt((1 - p) / 2), x[1] * np.sqrt((1 + p) / 2))), -17)
+    for nom, f in (('toc', 146.83), ('pop1', 293.66), ('pop2', 369.99), ('pop3', 440.0)):
+        t = np.arange(n_(0.5)) / SR
+        q = f * (1 + 0.9 * np.exp(-t / 0.011)) if nom != 'toc' else f * (1 + 0.5 * np.exp(-t / 0.018))
+        y = (
+            np.sin(PI2 * np.cumsum(q) / SR) * np.exp(-t / (0.055 if nom != 'toc' else 0.075)) * np.minimum(1, t / 0.0015)
+            + 0.22 * np.sin(PI2 * np.cumsum(2.01 * q) / SR) * np.exp(-t / 0.03)
+            + 0.20 * passe(np.random.default_rng(110).standard_normal(len(t)), 1800, 6000) * np.exp(-t / 0.0035)
+        )
+        S[nom] = crete(salle(y, CIEL[:, : n_(1.0)] * np.linspace(1, 0, n_(1.0)), 0.10), -9 if nom == 'toc' else -11)
+    return S
+
+
+if __name__ == '__main__':
+    P = Piste(DUR)
+    for q in (relais, alarme, vapeur, portes, montee, moteurs, bord, largage, nuages):
+        q(P)
+        print(q.__name__, flush=True)
+    x = P.x
+    x = passe(x, 24, None, 2)
+    # l'accord d'HGG doit s'entendre : le reste s'efface devant lui ; limiteur doux à la fin
+    e = np.abs(x).max(0)
+    w = n_(0.004)
+    from scipy.ndimage import maximum_filter1d, uniform_filter1d
+
+    g = 1 / np.maximum(1, maximum_filter1d(e, 2 * w) / 0.80)
+    x = x * uniform_filter1d(g, 2 * w)
+    x = fondu(x, 0.002, 0.9)
+    S = {'bouton': bouton(), 'film': x, **petits()}
+    o = []
+    carte = {}
+    p = 0
+    for nom, y in S.items():
+        y = fondu(y, 0.0005, 0.02) if nom != 'film' else y
+        carte[nom] = [round(p / SR, 4), round(y.shape[1] / SR, 4)]
+        o += [y, np.zeros((2, n_(0.12)))]
+        p += y.shape[1] + n_(0.12)
+    y = np.concatenate(o, 1)
+    print('crête', np.abs(y).max().round(3), 'durée', round(y.shape[1] / SR, 2))
+    json.dump(carte, open(sys.argv[1].replace('.wav', '.json'), 'w'))
+    with wave.open(sys.argv[1], 'wb') as F:
+        F.setnchannels(2)
+        F.setsampwidth(2)
+        F.setframerate(SR)
+        F.writeframes((np.clip(y.T, -1, 1) * 32767).round().astype('<i2').tobytes())

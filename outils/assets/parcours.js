@@ -388,12 +388,12 @@
 
 /* ---------- le ciel du haut de page : les nuages glissent un peu avec la souris et le défilement ---------- */
 (() => {
-  const nuages = [...document.querySelectorAll('.ciel3d img[data-p]')];
-  if (!nuages.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const plans = [...document.querySelectorAll('.vue i')];
+  if (!plans.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   let mx = 0, my = 0, x = 0, y = 0, raf = 0;
   const bouge = () => {
     raf = 0; x += (mx - x) * 0.07; y += (my - y) * 0.07;
-    for (const n of nuages) { const p = +n.dataset.p; n.style.setProperty('--x', `${(x * p * 46).toFixed(1)}px`); n.style.setProperty('--y', `${(y * p * 22 + scrollY * p * 0.22).toFixed(1)}px`); }
+    for (const n of plans) { const p = +n.dataset.p; n.style.setProperty('--x', `${(-x * p * 26).toFixed(1)}px`); n.style.setProperty('--y', `${(-y * p * 14 + scrollY * p * 0.22).toFixed(1)}px`); }
     if (Math.abs(mx - x) + Math.abs(my - y) > 0.002) relance();
   };
   const relance = () => { if (!raf && scrollY < innerHeight * 1.4) raf = requestAnimationFrame(bouge); };

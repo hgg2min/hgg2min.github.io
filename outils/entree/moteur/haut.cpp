@@ -497,7 +497,10 @@ static f ombre_lettres(V p) {
   return 1 - OMBRE * (1 - sat(v));
 }
 static V teinte_lettres(V p, V d, f temps);
-static int FINESSE = 0;  // caméra très rapide : rayons par pixel partout où passent les lettres pendant la pose
+static f BRUME = 1, TRANCHE = 3;  // part de la brume gardée devant les lettres (le logo reste franc de loin) ; clarté des tranches
+static V MATE(-1, 0, 0);
+static f SATIN = 0.5f, ARETE = 0.045f;  // lettres unies et mates (couleur), force du reflet, arrondi des arêtes (part de l'épaisseur)
+static int FINESSE = 0;                 // caméra très rapide : rayons par pixel partout où passent les lettres pendant la pose
 static f VERRE = 0, IOR = 1.42f, VOILE = 0.0f;
 static V ABS(0.0009f, 0.0004f, 0.0003f);
 static thread_local int prof = 0;  // lettres en verre massif : indice, voile laiteux, couleur absorbée par mètre
@@ -548,7 +551,7 @@ static V teinte_lettres(V p, V d, f ouv) {
   V alb = V(0.83f, 0.83f, 0.825f) * (1 - 0.06f * gr - 0.05f * g2);
   // anneaux assemblés les uns sur les autres, comme une coque de fusée : des joints très fins, un blanc à peine différent d'un anneau à
   // l'autre
-  {
+  if (MATE.x < 0) {
     const f PH = 520.f / 7;
     f y = (b - let.lv * 0.5f) / PH + 0.5f, j0 = floorf(y), dy = min(y - j0, 1 - (y - j0)) * PH;
     uint32_t q1 = (uint32_t)((int)j0 * 19349663 + 77);
@@ -557,6 +560,7 @@ static V teinte_lettres(V p, V d, f ouv) {
     q1 ^= q1 >> 15;
     alb = alb * ((1 - 0.17f * (1 - sm(0.5f, 2.1f, dy))) * (0.975f + 0.04f * ((q1 & 1023) / 1023.f)));
   }
+  if (MATE.x >= 0) alb = MATE * (1 + (TRANCHE - 1) * sm(0.75f, 0.35f, fabsf(dot(n, let.n))));
   f ta = epaisseur_soleil(p + n * 4);
   f nl = dot(n, SD);
   V L;
@@ -575,17 +579,22 @@ static V teinte_lettres(V p, V d, f ouv) {
   V v = d * -1.f, hv = norm(SD + v);
   f nh = max(0.f, dot(n, hv)), nv = max(0.02f, dot(n, v));
   f k = powf(1 - max(0.f, dot(v, hv)), 5.f);
-  L += sun * (vis * max(0.f, nl) * (0.04f + 0.96f * k) * (34.f / (8 * PI)) * powf(nh, 32.f));
+  const f rs = MATE.x < 0 ? 1.f : SATIN;
+  L += sun * (rs * vis * max(0.f, nl) * (0.04f + 0.96f * k) * (34.f / (8 * PI)) * powf(nh, 32.f));
   f fr0 = 0.03f + 0.35f * powf(1 - nv, 5.f);
   V r = d - n * (2 * dot(d, n));
   V cr = mix(V(0.95f, 0.95f, 0.95f) * 4.2f, V(0.35f, 0.55f, 0.95f) * 3.0f, sm(-0.05f, 0.25f, r.z));
-  L += cr * (fr0 * oc * 0.7f);
+  L += cr * (rs * fr0 * oc * 0.7f);
   return L;
 }
+static f PLAN = 0;  // plan vertical y = PLAN : la seconde sortie devient ce que les nuages placés devant lui laissent passer (pour y poser
+                    // un logo à plat)
 static V pixel(V o, V d, f zobj, V cobj, bool obj, Rng& R, f emp0, f* Tn) {
+  bool lettre = false;
   if (prof < 3) {
     f tl = tracer_lettres(o, d, zobj, emp0);
     if (tl > 0) {
+      lettre = true;
       zobj = tl;
       obj = true;
       cobj = VERRE > 0 ? verre(o + d * tl, d, R, emp0) : teinte_lettres(o + d * tl, d, emp0);
@@ -633,7 +642,8 @@ static V pixel(V o, V d, f zobj, V cobj, bool obj, Rng& R, f emp0, f* Tn) {
   f c = dot(d, SD);
   f p0 = 0.7f * hg(c, 0.80f) + 0.3f * hg(c, -0.22f), p1 = 0.7f * hg(c, 0.42f) + 0.3f * hg(c, -0.10f), p2 = 1 / (4 * PI);
   V Ln;
-  f Tr = 1;
+  f Tr = 1, Tp = 1;
+  const f tplan = PLAN > 0 && d.y > 1e-4f ? (PLAN - o.y) / d.y : 1e9f;
   f tm = 0, wm = 0;
   V La;
   if (n1 > n0) {
@@ -693,24 +703,34 @@ static V pixel(V o, V d, f zobj, V cobj, bool obj, Rng& R, f emp0, f* Tn) {
         tm += t * Tr * a;
         wm += Tr * a;
         Tr *= 1 - a;
-        if (Tr < 0.004f) {
-          Tr = 0;
-          break;
-        }
+        if (Tr < 0.004f) Tr = 0;
+        if (t < tplan) Tp = Tr;
+        if (Tr == 0) break;
       }
       t += dt;
     }
   }
-  if (Tn) *Tn = Tr;
+  if (Tn) *Tn = PLAN > 0 ? Tp : Tr;
   // air devant les nuages, puis nuages, puis air derrière et fond
   int na = espace ? 14 : 12;
+  const f hz = lettre ? 1 + (BRUME - 1) * Tr : 1;
+  auto voile = [&](f a, f b, int n) {
+    if (hz == 1) {
+      air(o, d, a, b, L, T, n);
+      return;
+    }
+    V l, q(1);
+    air(o, d, a, b, l, q, n);
+    L += T * l * hz;
+    T = T * (V(1) - (V(1) - q) * hz);
+  };
   if (wm > 0) {
     f tc = tm / wm;
-    air(o, d, 0, tc, L, T, 10);
+    voile(0, tc, 10);
     L += T * Ln;
     T = T * Tr;
-    if (Tr > 0) air(o, d, tc, max(tc, tair), L, T, 8);
-  } else air(o, d, 0, tair, L, T, na);
+    if (Tr > 0) voile(tc, max(tc, tair), 8);
+  } else voile(0, tair, na);
   if (T.y > 0.002f) {
     if (obj && zobj <= tsol) L += T * cobj;
     else if (tsol < 1e8f) {
@@ -900,6 +920,11 @@ int main() {
       VOILE = R();
       ABS = RV();
       OMBRE = R();
+    } else if (s == "mat") {
+      MATE = RV();
+      SATIN = R();
+      BRUME = R();
+      TRANCHE = R();
     } else if (s == "etage") {
       BASE = R();
       grille = false;
@@ -950,7 +975,8 @@ int main() {
       let.d.resize((size_t)e[0] * e[1]);
       if (fread(let.d.data(), 4, let.d.size(), F) != let.d.size()) exit(1);
       fclose(F);
-    } else if (s == "objets") {
+    } else if (s == "plan") PLAN = R();
+    else if (s == "objets") {
       string n = MOT();
       if (n == "-") {
         oc.clear();
