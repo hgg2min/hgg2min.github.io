@@ -17,19 +17,27 @@ main{padding-block:18px 48px}
 /* statistiques */
 #fc{--ok:#0f1b33;--ko:#9db4da;--s0:#d5e0f2;--s1:#9db4da;--s2:#4f74b3;--s3:#0f1b33;--c0:#e3e8f1;--c1:#b9cbe8;--c2:#7f9ecf;--c3:#3b62a6;--c4:#0f1b33}
 /* tableau de bord : tout sur un écran d'ordinateur portable, sans défiler */
-.dash{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
-.dash .tiles{grid-column:1/-1;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:0}
+.dash .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 24px}
 .dash .tile{padding:9px 12px}
-.dash .tile b{font-size:24px}
-.dash .tile span{font-size:12.5px;line-height:1.3;display:block}
 .dash .tile b{font-size:22px}
+.dash .tile span{font-size:12.5px;line-height:1.3;display:block}
 .dash .tile.hl{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--card))}
-.dash .chart{margin:0;padding:12px 14px}
+.dash .chart{display:flow-root;margin:0 0 24px;padding:12px 14px}
 .dash .chart h3{font-size:15.5px;margin:0 0 6px}
-.dash .p-cards{grid-column:span 5}.dash .p-cal{grid-column:span 7}
-.dash .p-hist{grid-column:span 5}.dash .p-fc{grid-column:span 3}.dash .p-ch{grid-column:span 4}
-@media(max-width:1100px){.dash .p-cards,.dash .p-cal,.dash .p-hist,.dash .p-ch{grid-column:span 12}.dash .p-fc{grid-column:span 12}.dash .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.dash .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));column-gap:24px;align-items:start}
+.dash .duo svg{max-height:230px}
 @media(max-width:560px){.dash .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* échéance et classement à droite ; les statistiques à gauche, puis sur toute la largeur en dessous */
+.cote{float:right;width:clamp(330px,36%,460px);margin:40px 0 24px 36px}
+.cote .plan{margin:0 0 24px}
+#main>:not(.tiles),#stats .sect,#stats .st-t{display:flow-root}
+@media(max-width:900px){.cote{float:none;width:auto;margin:0}}
+/* les graphiques se déplient à l'arrivée : le camembert en tournant */
+#fc.go .pie .dm{animation:sweep 1.6s cubic-bezier(.45,.05,.25,1) .25s both}
+@keyframes sweep{from{stroke-dashoffset:var(--len)}}
+#fc.go .bar-g{transform-box:fill-box;transform-origin:50% 100%;animation:growY .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.4s + var(--d,0s))}
+@keyframes growY{from{transform:scaleY(0)}}
+@media (prefers-reduced-motion:reduce){#fc.go .pie .dm,#fc.go .bar-g{animation:none}}
 .pie{display:flex;align-items:center;gap:12px}
 .pie .ptab{flex:1;min-width:0}
 .chart .pie svg{flex:none;width:124px;height:124px}
@@ -86,7 +94,7 @@ main{padding-block:18px 48px}
 
 /* en haut : la seule chose à faire maintenant ; l'avion passe au-dessus */
 .hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;padding:62px 40px 22px;margin:0 0 30px;color:#fff;background:#0f1b33;border:1px solid light-dark(#0f1b33,#2b3a5c)}
-.hero>:not(.av-avion){position:relative}
+.hero>:not(.av-trace):not(.av-avion){position:relative}
 .hero .hk{margin:0;font:600 14px/1.3 Inter,system-ui,sans-serif;opacity:.7}
 .hero h2{margin:10px 0 0;font:700 clamp(30px,3.6vw,48px)/1.08 "Source Serif 4",Georgia,serif;letter-spacing:-.02em;color:#fff;text-wrap:balance}
 .hero .hs{margin:10px 0 0;max-width:60ch;font:500 15.5px/1.45 Inter,system-ui,sans-serif;opacity:.78}
@@ -177,7 +185,7 @@ main{padding-block:18px 48px}
 
 <main class="wrap">
   <section class="hero" id="hero" aria-live="polite"></section>
-  <div class="cockpit" id="cockpit"><section class="rank" id="rank"></section><section class="plan" id="plan"></section></div>
+  <div class="cote"><section class="plan" id="plan"></section><section class="rank" id="rank"></section></div>
   <section class="stats" id="stats">
     <h2 class="st-t">Mes statistiques</h2>
     <div id="fc"></div>
@@ -214,10 +222,7 @@ main{padding-block:18px 48px}
 .plan .row2>div{display:grid;gap:6px;flex:1 1 200px}
 </style>
 <style>
-/* classement et agenda, côte à côte */
-.cockpit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 44px;align-items:start}
-@media(max-width:900px){.cockpit{grid-template-columns:minmax(0,1fr)}}
-.cockpit .plan{margin:0}
+/* classement et agenda */
 /* classement aux points et grades */
 .rank{border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}
 .rank .rh{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
@@ -483,6 +488,7 @@ main{padding-block:18px 48px}
   }
   // ---------- le bandeau : UNE chose à faire, avec l'échéance et le reste du programme du jour ----------
   const heroEl = document.getElementById('hero');
+  if (window.HGG_DECOLLE) HGG_DECOLLE(heroEl, heroEl, 'a.hgo', { y0: 44, y1: 18 });
   const COCHE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.2 8.4 3.1 3.1 6.5-6.8"/></svg>';
   const FLECHE = '<svg viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h28M23.5 1 28 5l-4.5 4"/></svg>';
   const frLong = (d) => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -546,12 +552,12 @@ main{padding-block:18px 48px}
         `<div class="hr"><ul>${tasks.map((t) => `<li class="${t.d ? 'done' : ''}"><a ${lien(t)}><i>${t.d ? COCHE : ''}</i><span>${esc(t.b)}</span>${t.e ? `<em>${t.e}</em>` : ''}</a></li>`).join('')}</ul>` +
         `<div class="barre"><i data-monte="h-barre" style="width:${Math.round(nd / tasks.length * 100)}%"></i></div><p class="compte"><span data-roule="h-compte">${nd} sur ${tasks.length}</span> fait${nd > 1 ? 's' : ''} aujourd'hui.<span data-bulb="">Chaque exercice se coche tout seul une fois terminé (pas en ouvrant la page), et les quantités se recalculent chaque jour.</span></p></div>`;
     }
-    const av = [...heroEl.querySelectorAll(':scope > .av-avion')];
+    const av = [...heroEl.querySelectorAll(':scope > .av-trace, :scope > .av-avion')];
     heroEl.innerHTML = h;
     av.forEach((n) => heroEl.prepend(n));
     const c = document.getElementById('h-plan');
     if (c) c.addEventListener('click', () => { planEdit = true; drawPlan(); planEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-    if (!atterri) { atterri = true; requestAnimationFrame(() => window.HGG_AVION && HGG_AVION(heroEl, { delai: 350, y0: 40, y1: 22, duree: 2800 })); }
+    if (!atterri) { atterri = true; requestAnimationFrame(() => window.HGG_AVION && HGG_AVION(heroEl, { delai: 350, y0: 44, y1: 18, duree: 3400 })); }
   }
   // ---------- l'échéance, l'agenda et le rappel ----------
   let cfgOpen = false;
@@ -654,10 +660,11 @@ main{padding-block:18px 48px}
       `<div class="rk-now"><div><b data-roule="r-jour">+${fmt(td)}</b><small>aujourd'hui</small></div><div><b data-roule="r-sem">+${fmt(wk)}</b><small>cette semaine</small></div><div><b data-roule="r-part">${(sh * 100).toFixed(1).replace('.', ',')} %</b><small>du programme maîtrisé</small></div></div>` +
       `<div class="rk-seg" role="tablist" aria-label="Classement">${[['tout', 'Depuis le début'], ['sem', 'Cette semaine']].map(([m, t]) => `<button type="button" role="tab" data-bm="${m}" aria-selected="${boardMode === m}">${t}</button>`).join('')}</div>` +
       (list || `<p class="msg">${boardErr || (!me ? 'Connecte-toi (menu ☰) pour apparaître au classement.' : B ? (boardMode === 'sem' ? 'Personne n\'a encore gagné de points cette semaine.' : 'Personne au classement pour l\'instant.') : 'Chargement du classement…')}</p>`) +
+      `<details class="rk-det rk-pts" data-d="pts"${wasOpen.pts || (wasOpen.pts == null && location.hash === '#points') ? ' open' : ''}><summary>Points et grades</summary>` +
       (src.length ? `<details class="rk-det" data-d="src"${wasOpen.src ? ' open' : ''}><summary>D'où viennent tes points</summary><ul class="rk-src">${src.map((x) => `<li><span>${esc(x.t)}</span><i><u data-monte="r-src-${x.k}" style="width:${Math.max(1.5, x.v / top * 100).toFixed(1)}%"></u></i><b>${fmt(x.v)}</b></li>`).join('')}</ul></details>` : '') +
       `<details class="rk-det" id="points" data-d="bar"${wasOpen.bar || (wasOpen.bar == null && location.hash === '#points') ? ' open' : ''}><summary>Barème : ce que rapporte chaque exercice</summary><dl class="rk-bar">${BAREME.map(([t, d]) => `<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join('')}</dl>` +
       `<p class="rk-how">Tous les exercices du site rapportent des points, qui s'affichent en direct (★ en haut à droite). Ton titre suit uniquement tes points ; la part du programme des deux ans maîtrisée est affichée à côté.</p></details>` +
-      `<details class="rk-det" data-d="lad"${wasOpen.lad ? ' open' : ''}><summary>Les ${GRADES.length} grades</summary><ol class="rk-lad">${GRADES.map((G, i) => `<li class="${i <= k ? 'got' : ''}">${med(i, i > k ? 'lock' : i === k ? 'here' : '')}<span><b>${esc(G.t)}</b><small>${i ? fmt(G.xp) + ' pts' : 'dès le départ'}</small></span></li>`).join('')}</ol></details></div>`;
+      `<details class="rk-det" data-d="lad"${wasOpen.lad ? ' open' : ''}><summary>Les ${GRADES.length} grades</summary><ol class="rk-lad">${GRADES.map((G, i) => `<li class="${i <= k ? 'got' : ''}">${med(i, i > k ? 'lock' : i === k ? 'here' : '')}<span><b>${esc(G.t)}</b><small>${i ? fmt(G.xp) + ' pts' : 'dès le départ'}</small></span></li>`).join('')}</ol></details></details></div>`;
   }
   rankEl.addEventListener('click', (e) => { const b = e.target.closest('[data-bm]'); if (b && b.dataset.bm !== boardMode) { boardMode = b.dataset.bm; drawRank(); } });
   // maîtrise par chapitre (articles maîtrisés / articles), gardée pour le calcul des grades sur tout le site
@@ -812,12 +819,12 @@ main{padding-block:18px 48px}
       `<div class="chart p-cal"><div class="calhd"><h3>Calendrier des révisions</h3><span class="yr"><button type="button" data-y="-1" aria-label="Année précédente"${calYear <= y0 ? ' disabled' : ''}>◀</button>${calYear}<button type="button" data-y="1" aria-label="Année suivante"${calYear >= new Date().getFullYear() ? ' disabled' : ''}>▶</button></span></div>` +
       calendar(L, calYear) +
       `<div class="calsum"><span>Jours révisés : <b>${inYear.length}</b> sur ${Math.max(1, passed)} (${pct(inYear.length, Math.max(1, passed))} %)</span><span>Moyenne : <b>${inYear.length ? Math.round(yN / inYear.length) : 0}</b> cartes par jour révisé</span><span>Total ${calYear} : <b>${yN}</b> cartes</span></div></div>` +
-      `<div class="chart p-hist"><h3>30 derniers jours</h3>` +
+      `<div class="duo"><div class="chart p-hist"><h3>30 derniers jours</h3>` +
       bars(last30.map((k) => { const e = L[k] || { a: [0, 0, 0, 0], n: 0 }; const ko = e.a[0], ok = e.n - ko; return { label: frD(k), parts: [ok, ko], tip: `${frD(k)} : ${e.n} carte${e.n > 1 ? 's' : ''} (${ok} réussie${ok > 1 ? 's' : ''}, ${ko} à revoir)` }; }), { colors: ['--ok', '--ko'], every: 7, aria: 'Révisions des 30 derniers jours', W: 520, H: 170 }) +
       `<div class="legend"><span><i style="background:var(--ok)"></i>Réussies</span><span><i style="background:var(--ko)"></i>À revoir</span></div></div>` +
       `<div class="chart p-fc"><h3>Prévisions (14 jours)</h3>` +
       bars(fc.map((v, i) => { const d = new Date(t0); d.setDate(d.getDate() + i); const k = d.toISOString().slice(0, 10); return { label: i === 0 ? 'auj.' : i === 1 ? 'dem.' : frD(k), parts: [v], tip: `${i === 0 ? 'Aujourd\'hui' : i === 1 ? 'Demain' : frD(k)} : ${v} carte${v > 1 ? 's' : ''}` }; }), { colors: ['--ok'], every: 4, aria: 'Prévisions des cartes à revoir', W: 320, H: 170 }) +
-      `<div class="legend"><span>Demain : <b>${tomorrow}</b> révisions</span></div></div>` +
+      `<div class="legend"><span>Demain : <b>${tomorrow}</b> révisions</span></div></div></div>` +
       `<div class="chart p-ch"><h3>Par chapitre</h3><ul class="chl">` +
       rows.map((x) => `<li title="${x.seen} vues, ${x.mast} matures sur ${x.n}"><span>${x.f.n}. ${esc(x.f.t)}</span><div class="pbar"><i style="width:${pct(x.seen, x.n)}%;background:var(--s1)"></i><i style="width:${pct(x.mast, x.n)}%;background:var(--s3)"></i></div><em>${x.seen}/${x.n}</em></li>`).join('') +
       `</ul><div class="legend"><span><i style="background:var(--s1)"></i>Vues</span><span><i style="background:var(--s3)"></i>Matures</span></div></div>` +

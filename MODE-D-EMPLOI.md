@@ -838,7 +838,7 @@ Dans **Placer → Frise**, une série de 10 dates est toujours tirée dans **un 
 ## Tableau de bord : cockpit et agenda
 
 - **Disposition** : voir « Tableau de bord (ex-« Ma progression ») » plus haut.
-- **L'avion de chasse** traverse le grand bloc une seule fois, suivi d'une courte traînée (rien ne s'anime si l'appareil demande de réduire les animations). Code : `outils/assets/avion.js` (`HGG_AVION`).
+- **L'avion de chasse** traverse le grand bloc à l'arrivée en dessinant sa traînée, qui s'efface ensuite ; il repart quand on clique sur **Commencer** (ou sur la bande « Tableau de bord » des Outils), et la page s'ouvre après son passage (rien ne s'anime si l'appareil demande de réduire les animations). Code : `outils/assets/avion.js` (`HGG_AVION`).
 - **Mon agenda** (dans les échéances) : le site repère tes **DS et colles de géopolitique** et en fait ton échéance.
   - Il retient un événement dont le titre ou la description contient « DS », « devoir surveillé », « colle », « khôlle », « interro » ou « concours blanc », **et** « géopo », « HGG », « GG », « histoire » ou « géographie ».
   - Les autres matières (maths, anglais…) sont ignorées.
@@ -862,7 +862,7 @@ Les liens vers le cours s'ouvrent dans le même onglet ; au retour, le quiz (ou 
 
 ## Tableau de bord : classement et grades
 
-Dans la colonne de gauche : ton **titre** (selon tes points), **une seule jauge** « Prochain titre : … encore N pts » avec ses bornes, tes points **aujourd'hui / cette semaine** et la part du programme maîtrisée, puis le **classement** des comptes avec deux onglets : **Depuis le début** et **Cette semaine** (depuis lundi, 4 h du matin). En dessous, trois volets : **D'où viennent tes points**, **Barème** (lien direct : `progression.html#points`) et **Les 13 grades**.
+Dans la colonne de droite, sous les échéances (les statistiques sont à gauche, puis prennent toute la largeur une fois cette colonne finie) : ton **titre** (selon tes points), **une seule jauge** « Prochain titre : … encore N pts » avec ses bornes, tes points **aujourd'hui / cette semaine** et la part du programme maîtrisée, puis le **classement** des comptes avec deux onglets : **Depuis le début** et **Cette semaine** (depuis lundi, 4 h du matin). En dessous, un seul volet **Points et grades**, qui contient les trois : **D'où viennent tes points**, **Barème** (lien direct : `progression.html#points`) et **Les 13 grades**.
 
 ## Points, grades et classement (assets/rang.js)
 **Tous les exercices du site rapportent des points**, qui comptent pour les grades et le classement.
