@@ -1,13 +1,12 @@
-// L'avion de chasse qui traverse un bandeau (outils de révision, tableau de bord) : à l'arrivée, puis quand on clique.
-// Il dessine sa traînée derrière lui ; elle s'efface ensuite entièrement. HGG_AVION renvoie la durée du passage.
+// L'avion de chasse d'un bandeau (outils de révision, tableau de bord) : il le traverse à l'arrivée et reste posé à droite ;
+// au clic il repart et la page s'ouvre. Il est déplacé image par image, ce qui marche sur tous les navigateurs.
 window.HGG_AVION = function (el, o) {
   o = o || {};
-  if (!el || !window.CSS || !CSS.supports('offset-path', 'path("M0 0L1 1")') || !el.animate) return 0;
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return 0;
+  if (!el) return 0;
   if (!document.getElementById('av-css')) {
     var st = document.createElement('style'); st.id = 'av-css';
     st.textContent = '.av-trace{position:absolute!important;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.4}' +
-      '.av-avion{position:absolute!important;left:0;top:0;width:44px;height:33px;pointer-events:none;offset-rotate:auto;offset-distance:0%;opacity:0;fill:currentColor}';
+      '.av-avion{position:absolute!important;left:0;top:0;width:44px;height:32px;pointer-events:none;fill:currentColor;transform-origin:50% 50%;will-change:transform}';
     document.head.appendChild(st);
   }
   var NS = 'http://www.w3.org/2000/svg';
@@ -20,28 +19,39 @@ window.HGG_AVION = function (el, o) {
     av.innerHTML = '<path d="M190 22c-6-2-13-3-19-3.3l-8-.4-5-4.3h-5l2 4.4-6 .2-16-13.9h-6l8 14.2-6 .3-5-3.6h-5l3 6.1v.6l-3 6.1h5l5-3.6 6 .3-8 14.2h6l16-13.9 6 .2-2 4.4h5l5-4.3 8-.4c6-.3 13-1.3 19-3.3z"/>';
     el.insertBefore(av, el.firstChild); el.insertBefore(svg, el.firstChild);
   }
-  var path = svg.firstChild, w = el.clientWidth, h = el.clientHeight;
-  if (!w || !h) return 0;
-  var y0 = o.y0 != null ? o.y0 : h * 0.84, y1 = o.y1 != null ? o.y1 : h * 0.17, d = 'M -40 ' + y0 + ' C ' + w * 0.38 + ' ' + y0 + ', ' + w * 0.56 + ' ' + y1 + ', ' + (w + 40) + ' ' + y1;
-  path.setAttribute('d', d); av.style.offsetPath = 'path("' + d + '")';
-  var L = path.getTotalLength(), duree = o.duree || 3400;
+  var path = svg.firstChild, w = el.clientWidth;
+  if (!w) return 0;
+  var y0 = o.y0 != null ? o.y0 : el.clientHeight * 0.84, y1 = o.y1 != null ? o.y1 : el.clientHeight * 0.17;
+  path.setAttribute('d', 'M -40 ' + y0 + ' C ' + w * 0.38 + ' ' + y0 + ', ' + w * 0.56 + ' ' + y1 + ', ' + (w + 40) + ' ' + y1);
+  var L = path.getTotalLength(), calme = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fin = o.part ? L : L - 96; // posé : un peu avant le bord droit ; au décollage : hors de l'écran
+  var duree = o.duree || 3400, t0 = performance.now() + (o.delai || 0), jeton = (el.__vol = (el.__vol || 0) + 1);
   path.style.strokeDasharray = L + ' ' + L;
-  [av, path, svg].forEach(function (n) { n.getAnimations().forEach(function (a) { a.cancel(); }); });
-  var t = { duration: duree, delay: o.delai || 0, easing: 'cubic-bezier(.45,.05,.4,1)', fill: 'both' };
-  av.animate([{ offsetDistance: '0%', opacity: 1 }, { offsetDistance: '100%', opacity: 1 }], t);
-  path.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], t);
-  svg.animate([{ opacity: 0.6 }, { opacity: 0.6, offset: 0.65 }, { opacity: 0 }], { duration: duree * 1.35, delay: o.delai || 0, fill: 'both' });
+  function place(s) {
+    var p = path.getPointAtLength(s), q = path.getPointAtLength(Math.min(L, s + 2)), r = path.getPointAtLength(Math.max(0, s - 2));
+    av.style.transform = 'translate(' + (p.x - 22) + 'px,' + (p.y - 16) + 'px) rotate(' + Math.atan2(q.y - r.y, q.x - r.x) + 'rad)';
+    path.style.strokeDashoffset = L - Math.max(0, s - 18);
+  }
+  if (calme) { place(fin); svg.style.opacity = 0; return 0; }
+  (function image(t) {
+    if (el.__vol !== jeton || !av.isConnected) return;
+    var x = Math.max(0, Math.min(1, (t - t0) / duree)), e = x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; // doux au départ et à l'arrivée
+    place(fin * e);
+    var reste = (t - t0 - duree * 0.7) / (duree * 0.7); // la traînée s'efface après le passage
+    svg.style.opacity = 0.6 * (1 - Math.max(0, Math.min(1, reste)));
+    if (x < 1 || reste < 1) requestAnimationFrame(image);
+  })(performance.now());
   return duree;
 };
 // au clic sur un lien du bandeau : l'avion repart et la page s'ouvre quand il a traversé
 window.HGG_DECOLLE = function (zone, bandeau, selecteur, o) {
   zone.addEventListener('click', function (e) {
     var a = e.target.closest(selecteur);
-    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    var d = HGG_AVION(bandeau, { y0: o.y0, y1: o.y1, duree: 900 });
-    if (!d || !a.href) return;
+    if (!a || !a.href || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var d = HGG_AVION(bandeau, { y0: o.y0, y1: o.y1, duree: 1000, part: true });
+    if (!d) return;
     e.preventDefault();
-    bandeau.animate([{ filter: 'brightness(1)' }, { filter: 'brightness(1.18)', offset: 0.5 }, { filter: 'brightness(1)' }], { duration: d });
+    if (bandeau.animate) bandeau.animate([{ filter: 'brightness(1)' }, { filter: 'brightness(1.18)', offset: 0.5 }, { filter: 'brightness(1)' }], { duration: d });
     setTimeout(function () { location.href = a.href; }, d - 120);
   });
 };

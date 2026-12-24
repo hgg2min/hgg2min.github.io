@@ -436,10 +436,15 @@ body:is(.sp-arrive,.sp-attente) :is(.hero .scroll-hint,.points){animation:sp-pop
   const ph = document.getElementById('phrase');
   ph.innerHTML = ph.textContent.split(' ').map((m) => `<span>${m}</span>`).join(' ');
   const mots = [...ph.children], calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const eclaire = () => {
-    const r = ph.getBoundingClientRect(), u = calme ? 1 : Math.min(1, Math.max(0, (innerHeight * 0.96 - r.top - 60) / (innerHeight * 0.42)));
-    mots.forEach((m, i) => (m.style.opacity = 0.1 + 0.9 * Math.min(1, Math.max(0, u * (mots.length + 2) - i))));
+  // la valeur affichée rattrape le défilement en douceur, image par image (sinon la molette fait des à-coups)
+  let vu = null, image = 0;
+  const vise = () => { const r = ph.getBoundingClientRect(); return calme ? 1 : Math.min(1, Math.max(0, (innerHeight * 0.96 - r.top - 60) / (innerHeight * 0.42))); };
+  const pas = () => {
+    const v = vise(); vu = vu === null || Math.abs(v - vu) < 0.002 ? v : vu + (v - vu) * 0.1;
+    mots.forEach((m, i) => (m.style.opacity = (0.1 + 0.9 * Math.min(1, Math.max(0, (vu * (mots.length + 4) - i) / 3))).toFixed(3)));
+    image = vu === v ? 0 : requestAnimationFrame(pas);
   };
+  const eclaire = () => { if (!image) image = requestAnimationFrame(pas); };
   eclaire(); addEventListener('scroll', eclaire, { passive: true }); addEventListener('resize', eclaire);
 }
 </script>

@@ -162,7 +162,8 @@ body .opt.ok kbd{color:var(--ok)}body .opt.ko kbd{color:var(--err)}
 [data-page=revision] .ans .easy{border-top-color:var(--accent)}
 
 /* ---------- 6. tableau de bord ---------- */
-[data-page=progression] :is(.plan,.rank){border:0;border-top:2px solid var(--ink);background:none}
+[data-page=progression] :is(.plan,.rank){border:0;background:none}
+[data-page=progression] .rank{border-top:1px solid var(--line)}
 [data-page=progression] :is(.plan .ph,.rank .rh){padding-inline:0;min-height:74px}
 [data-page=progression] :is(.plan .ph h2,.rank .rh h2){font-size:clamp(21px,2vw,26px)}
 [data-page=progression] :is(.plan .pb,.rank .rb){padding-inline:0}
@@ -176,7 +177,7 @@ body .opt.ok kbd{color:var(--ok)}body .opt.ko kbd{color:var(--err)}
 [data-page=progression] .rank .gbar{height:3px}
 [data-page=progression] .rank li.you{background:var(--bg2)}
 [data-page=progression] .rk-now div{background:none;border-top:2px solid var(--line)}
-[data-page=progression] .chart{border:0;border-top:2px solid var(--ink);background:none;padding-inline:0}
+[data-page=progression] .chart{border:0;border-top:1px solid var(--line);background:none;padding-inline:0}
 [data-page=progression] .dash{column-gap:28px;row-gap:28px}
 [data-page=progression] .tile{border:0;border-left:1px solid var(--line);background:none}
 [data-page=progression] .dash .tile.hl{background:none;border-left:3px solid var(--accent)}
@@ -185,7 +186,7 @@ body .opt.ok kbd{color:var(--ok)}body .opt.ko kbd{color:var(--err)}
 [data-page=progression] .agenda .ag-src span{border:0;border-bottom:1px solid var(--line);padding:2px 0}
 [data-page=progression] .agenda li{background:none;border-bottom:1px solid var(--line);padding-inline:0}
 [data-page=progression] .pbar{height:3px}
-[data-page=progression] .stats .box{border:0;border-top:2px solid var(--ink);background:none;padding-inline:0}
+[data-page=progression] .stats .box{border:0;border-top:1px solid var(--line);background:none;padding-inline:0}
 [data-page=progression] .stats .box h2{margin-top:4px}
 [data-page=progression] .stack{height:8px}
 

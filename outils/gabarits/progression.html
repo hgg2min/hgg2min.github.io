@@ -24,11 +24,15 @@ main{padding-block:18px 48px}
 .dash .tile.hl{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--card))}
 .dash .chart{display:flow-root;margin:0 0 24px;padding:12px 14px}
 .dash .chart h3{font-size:15.5px;margin:0 0 6px}
-.dash .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));column-gap:24px;align-items:start}
+.dash .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));column-gap:24px;align-items:start}
 .dash .duo svg{max-height:230px}
 @media(max-width:560px){.dash .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* échéance et classement à droite ; les statistiques à gauche, puis sur toute la largeur en dessous */
-.cote{float:right;width:clamp(330px,36%,460px);margin:40px 0 24px 36px}
+.cote{float:right;width:clamp(360px,46%,600px);margin:28px 0 24px 36px}
+.plan .ph{padding-top:6px!important}
+.paliers{display:block;width:100%;height:auto;margin:14px 0 2px;overflow:visible}
+.paliers rect{fill:var(--empty)}.paliers rect.ok{fill:var(--accent)}.paliers rect.ici{fill:var(--ink)}
+.paliers text{font:600 10px Inter,system-ui,sans-serif;fill:var(--sub)}.paliers text.moi{font-weight:700;fill:var(--ink)}
 .cote .plan{margin:0 0 24px}
 #main>:not(.tiles),#stats .sect,#stats .st-t{display:flow-root}
 @media(max-width:900px){.cote{float:none;width:auto;margin:0}}
@@ -132,7 +136,7 @@ main{padding-block:18px 48px}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}}
 @media (prefers-reduced-motion:reduce){.dash>.chart{animation:none}}
 /* les chiffres détaillés : rangés, à ouvrir */
-.stats{margin-top:40px;border-top:2px solid var(--ink)}
+.stats{margin-top:28px}
 .st-t{margin:0;padding:20px 0;font:700 clamp(22px,2.4vw,28px)/1.2 "Source Serif 4",Georgia,serif}
 .parch>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none}
 .parch>summary::-webkit-details-marker{display:none}
@@ -536,6 +540,8 @@ main{padding-block:18px 48px}
     ].filter(Boolean);
     return { tasks, left };
   }
+  // on ne redessine que si le contenu a changé : sinon les chiffres qui roulent sautent
+  const poser = (el, h) => { if (el.__h === h) return false; el.__h = h; el.innerHTML = h; return true; };
   function drawHero() {
     const P = load(PKEY, null);
     let h;
@@ -552,9 +558,11 @@ main{padding-block:18px 48px}
         `<div class="hr"><ul>${tasks.map((t) => `<li class="${t.d ? 'done' : ''}"><a ${lien(t)}><i>${t.d ? COCHE : ''}</i><span>${esc(t.b)}</span>${t.e ? `<em>${t.e}</em>` : ''}</a></li>`).join('')}</ul>` +
         `<div class="barre"><i data-monte="h-barre" style="width:${Math.round(nd / tasks.length * 100)}%"></i></div><p class="compte"><span data-roule="h-compte">${nd} sur ${tasks.length}</span> fait${nd > 1 ? 's' : ''} aujourd'hui.<span data-bulb="">Chaque exercice se coche tout seul une fois terminé (pas en ouvrant la page), et les quantités se recalculent chaque jour.</span></p></div>`;
     }
-    const av = [...heroEl.querySelectorAll(':scope > .av-trace, :scope > .av-avion')];
-    heroEl.innerHTML = h;
-    av.forEach((n) => heroEl.prepend(n));
+    if (heroEl.__h !== h) {
+      const av = [...heroEl.querySelectorAll(':scope > .av-trace, :scope > .av-avion')];
+      poser(heroEl, h);
+      av.forEach((n) => heroEl.prepend(n));
+    }
     const c = document.getElementById('h-plan');
     if (c) c.addEventListener('click', () => { planEdit = true; drawPlan(); planEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     if (!atterri) { atterri = true; requestAnimationFrame(() => window.HGG_AVION && HGG_AVION(heroEl, { delai: 350, y0: 44, y1: 18, duree: 3400 })); }
@@ -567,6 +575,7 @@ main{padding-block:18px 48px}
     const chOpts = (sel) => DATA.fiches.map((f) => `<label><input type="checkbox" name="ch" value="${esc(f.file)}"${!sel || sel.includes(f.file) ? ' checked' : ''}>${f.n}. ${esc(f.t)}</label>`).join('');
     if (!P || planEdit) {
       const d0 = P ? P.date : new Date(Date.now() + 14 * DAY).toISOString().slice(0, 10);
+      planEl.__h = null;
       planEl.innerHTML = `<div class="ph"><h2>Mon plan de révision</h2></div><div class="pb"><form id="pf">` +
         `<div class="row2"><div><label for="pl-l">Échéance</label><input type="text" id="pl-l" maxlength="40" value="${esc(P ? P.label : 'Khôlle')}" placeholder="Khôlle, DS, concours…"></div>` +
         `<div><label for="pl-d">Date</label><input type="date" id="pl-d" value="${esc(d0)}" min="${today()}" required></div></div>` +
@@ -585,10 +594,11 @@ main{padding-block:18px 48px}
       return;
     }
     const d = new Date(P.date + 'T12:00:00');
-    planEl.innerHTML = `<div class="ph"><h2>Échéances</h2><button class="roue" type="button" id="pl-r" aria-expanded="${cfgOpen}" aria-label="Configurer mes échéances" title="Configurer mes échéances"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.7 7.7 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.7 7.7 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.7 7.7 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.7 7.7 0 0 0 2.6-1.5l2.4 1 2-3.4z"/></svg></button></div>` +
+    const hp = `<div class="ph"><h2>Échéances</h2><button class="roue" type="button" id="pl-r" aria-expanded="${cfgOpen}" aria-label="Configurer mes échéances" title="Configurer mes échéances"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.7 7.7 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.7 7.7 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.7 7.7 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.7 7.7 0 0 0 2.6-1.5l2.4 1 2-3.4z"/></svg></button></div>` +
       `<div class="pb"><div class="cfg" id="pl-c"${cfgOpen ? '' : ' hidden'}><button type="button" class="btn" id="pl-e">Modifier la date ou les chapitres</button>${agendaHtml()}${rappelHtml()}</div>` +
       `<div class="gdate"><p class="quand"><b data-roule="e-j">${d.getDate()}</b><span>${d.toLocaleDateString('fr-FR', { month: 'long' })}</span></p><p class="quoi"><b>${esc(P.label)}</b><span>${d.toLocaleDateString('fr-FR', { weekday: 'long' })} · <em data-roule="e-n">${jours(P.date) ? 'J-' + jours(P.date) : 'Jour J'}</em></span></p></div>` +
       `${suivantes(P)}</div>`;
+    if (!poser(planEl, hp)) return;
     bindRappel(); bindAgenda();
     planEl.querySelector('#pl-e').addEventListener('click', () => { planEdit = true; drawPlan(); });
     planEl.querySelector('#pl-r').addEventListener('click', (e) => { cfgOpen = !cfgOpen; e.currentTarget.setAttribute('aria-expanded', cfgOpen); planEl.querySelector('#pl-c').hidden = !cfgOpen; });
@@ -637,6 +647,12 @@ main{padding-block:18px 48px}
     ['Khôlle', '+150 par khôlle enregistrée'],
     ['Bonus du jour', 'au premier exercice de la journée : +20, et +5 par jour d\'affilée (jusqu\'à +50)'],
   ];
+  // l'escalier des titres : une marche par palier, ceux déjà franchis en couleur
+  function paliers(k, xp) {
+    const n = GRADES.length, W = 400, H = 124, l = W / n;
+    return `<svg class="paliers" viewBox="0 0 ${W} ${H}" role="img" aria-label="Palier ${k + 1} sur ${n}">${GRADES.map((G, i) => { const h = 10 + i * 6.4; return `<rect class="${i < k ? 'ok' : i === k ? 'ici' : ''}" x="${(i * l + 1.5).toFixed(1)}" y="${(H - 16 - h).toFixed(1)}" width="${(l - 3).toFixed(1)}" height="${h.toFixed(1)}"><title>${esc(G.t)} · ${fmt(G.xp)} pts</title></rect>`; }).join('')}` +
+      `<text class="moi" x="${(k * l + l / 2).toFixed(1)}" y="12" text-anchor="${k < 2 ? 'start' : k > n - 3 ? 'end' : 'middle'}">Toi : palier ${k + 1}</text><text x="0" y="${H - 3}">0 pt</text><text x="${W}" y="${H - 3}" text-anchor="end">${fmt(GRADES[n - 1].xp)} pts</text></svg>`;
+  }
   function drawRank() {
     storeMastery();
     const R = HGG_RANK.now(), xp = R.pts, k = R.k, nx = GRADES[k + 1], sh = R.m.share;
@@ -653,10 +669,11 @@ main{padding-block:18px 48px}
     }
     const src = sources(), top = src.length ? src[0].v : 1;
     const wasOpen = {}; rankEl.querySelectorAll('details[data-d]').forEach((d) => { wasOpen[d.dataset.d] = d.open; });   // un volet ouvert le reste quand le classement arrive
-    rankEl.innerHTML = `<div class="rh"><h2>Classement</h2><div class="me" data-roule="r-pos">${pos >= 0 ? `${pos + 1}<sup style="font-size:.5em">${pos ? 'e' : 'er'}</sup>` : '–'}<small>${B ? `sur ${B.length} joueur${B.length > 1 ? 's' : ''}${boardMode === 'sem' ? ' cette semaine' : ''}` : 'aux points'}</small></div></div>` +
+    const hr = `<div class="rh"><h2>Classement</h2><div class="me" data-roule="r-pos">${pos >= 0 ? `${pos + 1}<sup style="font-size:.5em">${pos ? 'e' : 'er'}</sup>` : '–'}<small>${B ? `sur ${B.length} joueur${B.length > 1 ? 's' : ''}${boardMode === 'sem' ? ' cette semaine' : ''}` : 'aux points'}</small></div></div>` +
       `<div class="rb"><div class="gr">${med(k, 'big here')}<div><b>${esc(GRADES[k].t)}</b><small data-roule="r-pts">Ton titre, avec ${fmt(xp)} points</small></div></div>` +
       (nx ? `<div class="gj"><p><span>Prochain titre : <b>${esc(nx.t)}</b></span><span data-roule="r-reste">encore ${fmt(nx.xp - xp)} pts</span></p><div class="gbar" role="img" aria-label="${fmt(xp)} points sur ${fmt(nx.xp)}"><i data-monte="r-barre" style="width:${Math.max(1, Math.round((xp - GRADES[k].xp) / (nx.xp - GRADES[k].xp) * 100))}%"></i></div><p class="bornes"><span>${fmt(GRADES[k].xp)} pts</span><span>${fmt(nx.xp)} pts</span></p></div>`
         : '<div class="gj"><p><span>Titre le plus haut : chapeau !</span></p></div>') +
+      paliers(k, xp) +
       `<div class="rk-now"><div><b data-roule="r-jour">+${fmt(td)}</b><small>aujourd'hui</small></div><div><b data-roule="r-sem">+${fmt(wk)}</b><small>cette semaine</small></div><div><b data-roule="r-part">${(sh * 100).toFixed(1).replace('.', ',')} %</b><small>du programme maîtrisé</small></div></div>` +
       `<div class="rk-seg" role="tablist" aria-label="Classement">${[['tout', 'Depuis le début'], ['sem', 'Cette semaine']].map(([m, t]) => `<button type="button" role="tab" data-bm="${m}" aria-selected="${boardMode === m}">${t}</button>`).join('')}</div>` +
       (list || `<p class="msg">${boardErr || (!me ? 'Connecte-toi (menu ☰) pour apparaître au classement.' : B ? (boardMode === 'sem' ? 'Personne n\'a encore gagné de points cette semaine.' : 'Personne au classement pour l\'instant.') : 'Chargement du classement…')}</p>`) +
@@ -665,6 +682,7 @@ main{padding-block:18px 48px}
       `<details class="rk-det" id="points" data-d="bar"${wasOpen.bar || (wasOpen.bar == null && location.hash === '#points') ? ' open' : ''}><summary>Barème : ce que rapporte chaque exercice</summary><dl class="rk-bar">${BAREME.map(([t, d]) => `<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join('')}</dl>` +
       `<p class="rk-how">Tous les exercices du site rapportent des points, qui s'affichent en direct (★ en haut à droite). Ton titre suit uniquement tes points ; la part du programme des deux ans maîtrisée est affichée à côté.</p></details>` +
       `<details class="rk-det" data-d="lad"${wasOpen.lad ? ' open' : ''}><summary>Les ${GRADES.length} grades</summary><ol class="rk-lad">${GRADES.map((G, i) => `<li class="${i <= k ? 'got' : ''}">${med(i, i > k ? 'lock' : i === k ? 'here' : '')}<span><b>${esc(G.t)}</b><small>${i ? fmt(G.xp) + ' pts' : 'dès le départ'}</small></span></li>`).join('')}</ol></details></details></div>`;
+    poser(rankEl, hr);
   }
   rankEl.addEventListener('click', (e) => { const b = e.target.closest('[data-bm]'); if (b && b.dataset.bm !== boardMode) { boardMode = b.dataset.bm; drawRank(); } });
   // maîtrise par chapitre (articles maîtrisés / articles), gardée pour le calcul des grades sur tout le site
@@ -813,7 +831,7 @@ main{padding-block:18px 48px}
       return { f, n: cs.length, seen, mast };
     }).filter((x) => x.n);
     const tot = cards.length || 1;
-    sp.innerHTML = `<div class="dash">` +
+    const hs = `<div class="dash">` +
       `<div class="tiles">${tiles.map(([v, l, c], i) => `<div class="tile${c ? ' ' + c : ''}"><b data-roule="t${i}">${v}</b><span>${l}</span></div>`).join('')}</div>` +
       `<div class="chart p-cards"><h3>Nombre de cartes</h3><div class="pie">${donut(cnt)}<table class="ptab">${cnt.map((v, i) => `<tr><td><i style="background:var(--c${i})"></i>${STATE5[i]}</td><td class="r">${v}</td><td class="p">${(v / tot * 100).toFixed(1).replace('.', ',')} %</td></tr>`).join('')}<tr><td>Total</td><td class="r">${cards.length}</td><td></td></tr></table></div></div>` +
       `<div class="chart p-cal"><div class="calhd"><h3>Calendrier des révisions</h3><span class="yr"><button type="button" data-y="-1" aria-label="Année précédente"${calYear <= y0 ? ' disabled' : ''}>◀</button>${calYear}<button type="button" data-y="1" aria-label="Année suivante"${calYear >= new Date().getFullYear() ? ' disabled' : ''}>▶</button></span></div>` +
@@ -829,6 +847,7 @@ main{padding-block:18px 48px}
       rows.map((x) => `<li title="${x.seen} vues, ${x.mast} matures sur ${x.n}"><span>${x.f.n}. ${esc(x.f.t)}</span><div class="pbar"><i style="width:${pct(x.seen, x.n)}%;background:var(--s1)"></i><i style="width:${pct(x.mast, x.n)}%;background:var(--s3)"></i></div><em>${x.seen}/${x.n}</em></li>`).join('') +
       `</ul><div class="legend"><span><i style="background:var(--s1)"></i>Vues</span><span><i style="background:var(--s3)"></i>Matures</span></div></div>` +
       `</div>`;
+    poser(sp, hs);
   }
   sp.addEventListener('click', (e) => { const b = e.target.closest('[data-y]'); if (b && !b.disabled) { calYear += +b.dataset.y; renderFc(); } });
   // infobulles des graphiques
@@ -847,8 +866,10 @@ main{padding-block:18px 48px}
   function renderFc() { stats(); }
   // les graphiques s'animent quand on arrive dessus
   const statsEl = document.getElementById('stats');
-  if (window.IntersectionObserver) new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { sp.classList.add('go'); o.disconnect(); } }).observe(sp);
-  else sp.classList.add('go');
+  // l'animation des graphiques ne joue qu'une fois : ensuite on retire la classe
+  const jouer = () => { sp.classList.add('go'); setTimeout(() => sp.classList.remove('go'), 2600); };
+  if (window.IntersectionObserver) new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { jouer(); o.disconnect(); } }).observe(sp);
+  else jouer();
   if (location.hash === '#stats') setTimeout(() => statsEl.scrollIntoView({ block: 'start' }), 60);
   renderFc();
   addEventListener('hgg-sync', () => { SRS = load('hgg-srs', {}); renderFc(); });

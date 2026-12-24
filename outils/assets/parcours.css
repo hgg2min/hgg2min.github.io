@@ -163,7 +163,7 @@ body.ciel footer{border-top:1px solid var(--line);color:var(--sub)}
 .mod i{font-style:normal;font-size:13.5px;color:var(--sub)}
 /* accueil : plus de petits textes ; la phrase de présentation arrive en descendant */
 .phrase{margin:0 auto;padding:clamp(28px,5vh,56px) 24px 0;text-align:center;font:600 clamp(16px,1.5vw,21px)/1.4 "Source Serif 4",Georgia,serif;letter-spacing:-.005em;text-wrap:balance}
-.phrase span{transition:opacity .25s}
+.phrase span{will-change:opacity}
 body.ciel .hgg-credit,body.ciel .pc-sous{display:none}
 body.ciel footer .credits{display:inline}
 body.ciel footer .credits summary{display:inline;cursor:pointer;text-decoration:underline;list-style:none}
