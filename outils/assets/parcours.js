@@ -75,16 +75,17 @@
   const chargerTerre = () => images ||= Promise.all(['relief.webp', 'pays.png', 'bords.webp'].map(async (f) => {
     const i = new Image(); i.fetchPriority = 'low'; i.src = fichier(`terre-${f}`); await i.decode(); return i;
   })).catch((e) => { images = null; throw e; });
-  /* Un détail plus fin qu'un point d'écran scintille dès que le globe bouge. Trois précautions :
+  /* Un détail plus fin qu'un point d'écran scintille dès que le globe bouge. Quatre précautions :
      au repos, le globe ne bouge pas du tout ; chaque point est la moyenne de plusieurs mesures (8 sur ordinateur, 4 sur
-     téléphone), placées pour qu'une ligne qui glisse d'un point à l'autre garde exactement la même lumière ; et pendant un
-     mouvement (« vite », de 0 à 1) ces mesures s'écartent et les lignes s'adoucissent ; tout redevient très net en s'arrêtant.
+     téléphone), placées pour qu'une ligne qui glisse d'un point à l'autre garde exactement la même lumière ; l'image est la même
+     en mouvement et à l'arrêt (un relief flou qui redevient net à chaque geste clignote) ; et sous une couleur, le relief se
+     réduit aux grandes masses, à peine ombrées (« doux ») : les couleurs vives font ressortir la moindre ride.
      Les frontières sont comme peintes sur la sphère : leur épaisseur ne dépend que de la taille du globe à l'écran. */
   const MESURES = matchMedia('(pointer: fine)').matches
     ? [[-0.753, -0.753], [-0.452, -0.075], [-0.243, 0.452], [-0.075, -0.452], [0.075, 0.075], [0.243, 0.753], [0.452, -0.243], [0.753, 0.243]]
     : [[-0.394, -0.106], [-0.106, 0.394], [0.106, -0.394], [0.394, 0.106]];
   const FRAGMENT = `#extension GL_OES_standard_derivatives : enable
-    precision highp float;varying vec2 v;uniform sampler2D relief,pays,bords,teintes;uniform float mixe,lat0,lon0,la,lb,vite,taille,pas,trait;
+    precision highp float;varying vec2 v;uniform sampler2D relief,pays,bords,teintes;uniform float mixe,lat0,lon0,la,lb,taille,pas,trait;
     const vec2 T=vec2(4096.,2048.),K=1./T;
     vec4 teinte(vec2 c){float n=(floor(texture2D(pays,c).r*255./${TERRE.pas}.+.5)+.5)/128.;return mix(texture2D(teintes,vec2(n,la)),texture2D(teintes,vec2(n,lb)),mixe);}
     vec4 douce(vec2 p){vec2 t=p-.5,f=fract(t),b=(floor(t)+.5)*K;return mix(mix(teinte(b),teinte(b+vec2(K.x,0.)),f.x),mix(teinte(b+vec2(0.,K.y)),teinte(b+K),f.x),f.y);}
@@ -96,11 +97,11 @@
       vec2 uv=vec2(fract((lon0+atan(q.x,z1))/6.2831853+.5),.5-asin(clamp(y,-1.,1.))/3.14159265);
       float u2=fract(uv.x+.5)-.5;vec2 gu=vec2(dFdx(uv.x),dFdy(uv.x)),g2=vec2(dFdx(u2),dFdy(u2));if(dot(g2,g2)<dot(gu,gu)){uv.x=u2;gu=g2;}
       vec2 p=uv*T,dx=vec2(gu.x,dFdx(uv.y))*T,dy=vec2(gu.y,dFdy(uv.y))*T;
-      float large=max(length(dx),length(dy)),ecart=1.+vite,bout=.75+.6*vite,pole=smoothstep(.9945,.999,abs(y)),plat=y>0.?.35:.58,r,l;
-      bool pres=bord(p)<3.+large;vec4 m=teinte((floor(p)+.5)*K);vec3 col=vec3(0.);vec2 w;
-      ${MESURES.map(([x, y]) => `w=p+(dx*${x}+dy*${y})*ecart;if(pres)m=douce(w);
-        r=mix(texture2D(relief,w*K,.3+.9*vite).r,plat,pole);l=(1.-pole)*smoothstep(1.,0.,clamp((bord(w)/pas-trait+bout)/(2.*bout),0.,1.));
-        col+=mix(m.rgb*mix(2.05*r,.36+1.2*r,m.a),vec3(1.),l*mix(.2,.66,m.a)*(1.-.35*vite));`).join('')}
+      float large=max(length(dx),length(dy)),bout=.8,pole=smoothstep(.9945,.999,abs(y)),plat=y>0.?.35:.58,r,l;
+      bool pres=bord(p)<3.+large;vec4 m=teinte((floor(p)+.5)*K);vec3 col=vec3(0.);vec2 w,e;float doux=mix(3.5,7.,m.a),flou=mix(1.1,2.,m.a);
+      ${MESURES.map(([x, y]) => `e=dx*${x}+dy*${y};w=p+e;if(pres)m=douce(w);
+        r=mix(texture2D(relief,(p+e*doux)*K,flou).r,plat,pole);l=(1.-pole)*smoothstep(1.,0.,clamp((bord(w)/pas-trait+bout)/(2.*bout),0.,1.));
+        col+=mix(m.rgb*mix(.98+1.65*(r-.478),.93+.7*(r-.478),m.a),vec3(1.),l*mix(.2,.66,m.a));`).join('')}
       col/=${MESURES.length}.;
       col=col*(.6+.7*max(0.,dot(vec3(q,z),vec3(-.45,.45,.77))))+vec3(.36,.6,1.)*pow(1.-z,2.4);
       gl_FragColor=mix(lueur,vec4(col,1.),plein);}`;
@@ -117,7 +118,7 @@
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const U = {}; for (const k of ['relief', 'pays', 'bords', 'teintes', 'mixe', 'lat0', 'lon0', 'la', 'lb', 'vite', 'taille', 'pas', 'trait']) U[k] = gl.getUniformLocation(prog, k);
+    const U = {}; for (const k of ['relief', 'pays', 'bords', 'teintes', 'mixe', 'lat0', 'lon0', 'la', 'lb', 'taille', 'pas', 'trait']) U[k] = gl.getUniformLocation(prog, k);
     const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
     const texture = (unite, nom, lisse, source) => {
       gl.activeTexture(gl.TEXTURE0 + unite); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.uniform1i(U[nom], unite);
@@ -134,12 +135,12 @@
     const G = {
       pret: false,
       attend: chargerTerre().then((I) => { if (gl.isContextLost()) return; texture(0, 'relief', true, I[0]); texture(1, 'pays', false, I[1]); texture(2, 'bords', true, I[2]); texture(3, 'teintes', false, couleurs); G.pret = true; }),
-      dessine(a, b, m, lat, lon, vite = 0, vol = 1) {
-        const ppp = Math.min(devicePixelRatio || 1, 2), S = Math.round(canvas.clientWidth * ppp);
+      dessine(a, b, m, lat, lon, vol = 1) {
+        const ppp = Math.min(devicePixelRatio || 1, 2), S = G.points || Math.round(canvas.clientWidth * ppp);
         if (!S || !G.pret) return;
         if (canvas.width !== S) { canvas.width = canvas.height = S; gl.viewport(0, 0, S, S); }
         // pas : combien de points de la carte pour un point d'écran, au centre du globe
-        const u = { mixe: m, lat0: lat, lon0: lon, taille: 0.88 * vol, pas: 2048 / (Math.PI * 0.44 * S * vol), la: (CARTES.indexOf(a) + 0.5) / 32, lb: (CARTES.indexOf(b) + 0.5) / 32, trait: 0.45 * ppp, vite };
+        const u = { mixe: m, lat0: lat, lon0: lon, taille: 0.88 * vol, pas: 2048 / (Math.PI * 0.44 * S * vol), la: (CARTES.indexOf(a) + 0.5) / 32, lb: (CARTES.indexOf(b) + 0.5) / 32, trait: 0.45 * ppp };
         for (const k in u) gl.uniform1f(U[k], u[k]);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
         if (calque) tracer(calque, S, ppp, [[a, a === b ? 1 : 1 - m], ...(a === b ? [] : [[b, m]])], lat, lon, vol);
@@ -254,18 +255,28 @@
         </article></div></div>`).join('')}</div>
     </div>`;
     const voy = view.firstElementChild, steps = [...voy.querySelectorAll('.voy-step')], textes = [...voy.querySelectorAll('.voy-tx')], scene = voy.querySelector('.voy-scene');
-    const canvas = voy.querySelector('canvas'), fixe = voy.querySelector('.voy-fixe'), noms = voy.querySelector('.voy-noms');
+    const canvas = voy.querySelector('.voy-globe'), traits = voy.querySelector('.voy-traits'), fixe = voy.querySelector('.voy-fixe'), noms = voy.querySelector('.voy-noms');
     const courbe = voy.querySelector('.voy-courbe'), legs = [...voy.querySelectorAll('.voy-leg')], rail = [...voy.querySelectorAll('.voy-rail button')];
-    const G = globe(canvas, voy.querySelector('.voy-traits'));
+    const G = globe(canvas, traits);
     // le temps que la Terre arrive (et sur un appareil sans 3D), l'image fixe de la carte tient sa place
     voy.classList.add(G ? 'attend' : 'sans3d');
+    // un point du dessin tombe exactement sur un point de l'écran : posé entre deux points, ou étiré d'un rien par le navigateur,
+    // le globe serait net par endroits et flou à d'autres, et ses détails scintilleraient en tournant
+    let cote = 0;
+    const caler = () => {
+      const ppp = devicePixelRatio || 1, cale = (a) => Math.round(a * ppp) / ppp, r = scene.getBoundingClientRect(), haut = r.top - scene.parentNode.getBoundingClientRect().top;
+      cote = cale(r.width);
+      for (const e of [canvas, traits, noms]) Object.assign(e.style, { width: `${cote}px`, height: `${cote}px`, left: `${cale(r.left) - r.left}px`, top: `${cale(haut) - haut}px` });
+      if (G) G.points = Math.round(cote * Math.min(ppp, 2));
+    };
+    caler();
     G?.attend.then(() => { relance(); requestAnimationFrame(() => voy.classList.replace('attend', 'net')); }, () => voy.classList.replace('attend', 'sans3d'));
     // un chapitre « courbe » garde le globe du voisin derrière lui, en transparence
     const carte = (i) => C[i].courbe ? (C[i - 1] && !C[i - 1].courbe ? C[i - 1].visuel : C[i + 1] && !C[i + 1].courbe ? C[i + 1].visuel : 'globe') : C[i].visuel;
     const rad = Math.PI / 180;
     let actif = -1, raf = 0, vu = true, tire = null, dLat = 0, dLon = 0, lisse = null, avant = 0;
     // libre : l'élève tourne le globe lui-même ; il reste où on l'a mis jusqu'à ce que la page défile vers un autre chapitre
-    let libre = false, vLat = 0, vLon = 0, latBase = 0, visee = null, vite = 0, ou0 = null;
+    let libre = false, vLat = 0, vLon = 0, latBase = 0, visee = null;
 
     function choisir(i) {
       actif = i;
@@ -313,12 +324,10 @@
       const lat = latBase + dLat;
       const lon = (lo + dl * f) * rad + dLon;   // pas de balancement permanent : au repos rien ne bouge, donc rien ne scintille
       const vol = calm ? 1 : 1 - Math.sin(f * Math.PI) * 0.16;   // entre deux chapitres, le globe prend un peu de recul
-      // vitesse à la surface, en points d'écran par image : l'image s'adoucit quand il tourne, et redevient nette en s'arrêtant
-      const v = ou0 ? Math.hypot(lat - ou0[0], (lon - ou0[1]) * Math.cos(lat)) * canvas.clientWidth * 0.44 * (16 / dt) : 0; ou0 = [lat, lon];
-      vite += (clamp((v - 0.01) / 0.14, 0, 1) - vite) * (1 - Math.exp(-dt / (v > 0.01 ? 50 : 140))); if (vite < 0.004) vite = 0;
-      if (G) G.dessine(carte(i), carte(j), f, lat, lon, vite, vol);
+      if (G) G.dessine(carte(i), carte(j), f, lat, lon, vol);
+      const bouge = !!tire || Math.abs(vise - lisse) > 0.001 || Math.abs(vLat) + Math.abs(vLon) > 1e-6 || (!libre && Math.abs(dLat) + Math.abs(dLon) > 0.001);
       // les noms de lieux suivent la rotation
-      const S = canvas.clientWidth || scene.clientWidth, R = 0.44 * vol * S, ppp = devicePixelRatio || 1, cale = (a) => (vite ? a : Math.round(a * ppp) / ppp), cs = Math.cos(lat), sn = Math.sin(lat), stable = f < 0.08 || f > 0.92;
+      const S = cote, R = 0.44 * vol * S, ppp = devicePixelRatio || 1, cale = (a) => (bouge ? a : Math.round(a * ppp) / ppp), cs = Math.cos(lat), sn = Math.sin(lat), stable = f < 0.08 || f > 0.92;
       C[actif].lieux.forEach(([, a, b], k) => {
         const e = noms.children[k]; if (!e) return;
         const d = b * rad - (G ? lon : C[actif].vue[1] * rad);
@@ -328,13 +337,15 @@
         e.style.transform = `translate(${cale(S / 2 + x * R).toFixed(2)}px,${cale(S / 2 - y * R).toFixed(2)}px)`;
         e.style.opacity = stable && z > 0.3 ? 1 : 0;
       });
-      if (vu && !document.hidden && (vite || Math.abs(vise - lisse) > 0.001 || Math.abs(vLat) + Math.abs(vLon) > 1e-6 || (!libre && Math.abs(dLat) + Math.abs(dLon) > 0.001))) raf = requestAnimationFrame(image);
+      if (vu && !document.hidden && bouge) raf = requestAnimationFrame(image);
     }
     const relance = () => { if (!raf) raf = requestAnimationFrame(image); };
+    const retaille = () => { caler(); relance(); };
     const oeil = new IntersectionObserver((e) => { vu = e[0].isIntersecting; if (vu) relance(); });
     oeil.observe(voy);
     addEventListener('scroll', relance, { passive: true });
-    addEventListener('resize', relance);
+    addEventListener('resize', retaille);
+    const mesure = new ResizeObserver(retaille); mesure.observe(scene);   // la taille du texte change aussi celle du globe
     document.addEventListener('visibilitychange', relance);
     /* Tourner le globe : deux doigts sur le pavé tactile (ou la molette) quand la souris est sur le disque, ou en le
        tirant. À côté, au-dessus, en dessous, dans les coins : la page défile normalement. */
@@ -377,8 +388,8 @@
     if (i0 > 0) requestAnimationFrame(() => aller(i0, false));
     relance();
     stop = () => {
-      cancelAnimationFrame(raf); raf = 1; vu = false; oeil.disconnect(); G?.fin();
-      removeEventListener('scroll', relance); removeEventListener('resize', relance); removeEventListener('wheel', suivreGeste); document.removeEventListener('visibilitychange', relance);
+      cancelAnimationFrame(raf); raf = 1; vu = false; oeil.disconnect(); mesure.disconnect(); G?.fin();
+      removeEventListener('scroll', relance); removeEventListener('resize', retaille); removeEventListener('wheel', suivreGeste); document.removeEventListener('visibilitychange', relance);
     };
   }
 

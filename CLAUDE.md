@@ -45,7 +45,7 @@ Publié sur **https://hgg2min.github.io/** (dépôt `hgg2min/hgg2min.github.io`,
 | `methode.json` | Méthode de la dissertation : étapes, phases, aide-mémoire, phrases types, exercices, grille |
 | `dissertations.json`, `kholles.json` | Annales de dissertation, sujets de khôlles |
 | `firestore.rules` | Règles de sécurité Firebase (synchronisation, classement, exclusions) |
-| `outils/gabarits/*.html` | Une page par outil : `accueil` (→ index.html), `lexique` (Encyclopédie), `revision` (flashcards), `quiz`, `exercices`, `methode`, `placer`, `frises`, `carte-mentale`, `progression` (tableau de bord), `kholles`, `essentiel`, `reviser`, `verification`, `globe` (un seul écran : panneau à gauche, Terre à droite ; code : `outils/assets/globe/globe.js` et `relief.js`, qui peint la zone zoomée ; monde en relief tout prêt `relief-monde*.webp`) |
+| `outils/gabarits/*.html` | Une page par outil : `accueil` (→ index.html), `lexique` (Encyclopédie), `revision` (flashcards), `quiz`, `exercices`, `methode`, `placer`, `frises`, `carte-mentale`, `progression` (tableau de bord), `kholles`, `essentiel`, `reviser`, `verification`, `globe` (un seul écran : panneau à gauche, Terre à droite ; code : `outils/assets/globe/globe.js`, où la carte graphique calcule le relief à partir des altitudes (`altitudes-monde.webp`), et `relief.js`, qui dessine côtes, fleuves et camps ; toujours sur une grille fixe, sinon la carte scintille) |
 | `outils/assets/` | Code et styles communs (voir ci-dessous), icônes, drapeaux |
 
 ### `outils/assets/` (partagé par toutes les pages)

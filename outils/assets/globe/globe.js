@@ -1,8 +1,11 @@
 // Page « Globe » : un écran comme une carte. À gauche, un seul panneau (grands axes, grandes batailles, chronologie :
 // une liste, puis la fiche de ce qu'on choisit) ; à droite, la Terre, qu'on déplace avec deux doigts.
 // Aucune bibliothèque : la sphère est dessinée par un petit programme WebGL, les routes par un canvas posé dessus.
-// De loin, une photo de la Terre ; dès qu'on zoome, une carte en aplats : le relief (fond du monde tout prêt, puis
-// relief.js repeint la zone visible). Dès qu'il y a des zones ou des flèches, plus de photo, même de loin : le relief.
+// De loin, une photo de la Terre ; dès qu'on zoome, ou dès qu'il y a des zones ou des flèches, une carte en aplats.
+// Elle se compose de deux choses : le relief, dont la carte graphique calcule la couleur à chaque image d'après les altitudes,
+// et des « feuilles » (côtes, fleuves, frontières, camps) peintes par relief.js pour la zone visible.
+// Pourquoi rien ne scintille : une feuille est toujours calée sur la même grille (deux feuilles voisines ont exactement les
+// mêmes points), le détail dessiné dépend du zoom, et chaque point d'écran est la moyenne de plusieurs mesures.
 // Données : globe.json, globe-epoques.json, globe-evenements.txt, globe-zooms.json.
 (() => {
   const D = JSON.parse(document.getElementById('gdata').textContent);
@@ -18,104 +21,141 @@
   const phone = () => innerWidth < 900;
 
   /* ---------- la sphère ---------- */
-  const gl = glc.getContext('webgl', { premultipliedAlpha: true, antialias: false });
-  let U = null, texReady = false, baseReady = false, texV = 0, drawn = '';
+  const gl = glc.getContext('webgl2', { premultipliedAlpha: true, antialias: false });
+  let U = null, texReady = false, reliefReady = false, texV = 0, drawn = '';
   const maxTex = gl ? gl.getParameter(gl.MAX_TEXTURE_SIZE) : 2048;
-  const texture = (unit, src, fmt = gl.RGBA, tex = gl.createTexture()) => {
-    gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex); texV++;
-    gl.texImage2D(gl.TEXTURE_2D, 0, fmt, fmt, gl.UNSIGNED_BYTE, src);
-    const pot = (n) => (n & (n - 1)) === 0, wrapS = pot(src.width) && pot(src.height) ? gl.REPEAT : gl.CLAMP_TO_EDGE;
-    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, wrapS], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+  // les images données à la carte graphique : photo, altitudes du monde, feuilles du monde (sans et avec les camps d'une époque),
+  // feuille de la zone visible et la précédente (le temps du fondu), altitudes fines et les précédentes, image d'un champ de bataille
+  const UNITE = Object.fromEntries(['photo', 'alt', 'monde', 'camps', 'terresM', 'zone', 'terresZ', 'avant', 'terresA', 'fines', 'finesA', 'fig'].map((n, i) => [n, i]));
+  const aniso = gl && gl.getExtension('EXT_texture_filter_anisotropic');
+  // toujours avec ses réductions toutes prêtes : un détail plus fin qu'un point d'écran y est déjà fondu
+  function texture(nom, src, { tex = null, gris = false, boucle = false } = {}) {
+    if (!gl) return null;
+    tex = tex || gl.createTexture(); texV++;
+    gl.activeTexture(gl.TEXTURE0 + UNITE[nom]); gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gris ? gl.R8 : gl.RGBA, gris ? gl.RED : gl.RGBA, gl.UNSIGNED_BYTE, src);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, boucle ? gl.REPEAT : gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
     gl.activeTexture(gl.TEXTURE0);
     return tex;
-  };
-  if (gl) {
-    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
-    const prog = gl.createProgram();
-    gl.getExtension('OES_standard_derivatives');
-    gl.attachShader(prog, sh(gl.VERTEX_SHADER, 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }'));
-    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, `
-      #extension GL_OES_standard_derivatives : enable
-      precision highp float;
-      uniform sampler2D tex; uniform sampler2D base; uniform float baseA; uniform float near;
-      uniform sampler2D fig; uniform vec4 box; uniform float figA;
-      uniform sampler2D det; uniform vec4 dbox; uniform sampler2D prv; uniform vec4 pbox; uniform float mixA; uniform float detA;
-      uniform sampler2D era; uniform float eraA; uniform vec2 c; uniform float r; uniform float lat0; uniform float lon0; uniform float dim;
-      const float PI = 3.14159265358979;
-      vec3 zone(sampler2D s, vec4 b, vec3 under, float lat, float lon){ // la zone repeinte en détail
-        if (b.z <= b.x) return under;
-        vec2 v = vec2(mod(lon - b.x, 2.0 * PI) / (b.z - b.x), (b.w - lat) / (b.w - b.y));
-        if (v.x <= 0.0 || v.x >= 1.0 || v.y <= 0.0 || v.y >= 1.0) return under;
-        float soft = smoothstep(0.0, 0.03, min(min(v.x, 1.0 - v.x), min(v.y, 1.0 - v.y)));
-        return mix(under, texture2D(s, v).rgb, soft);
-      }
-      void main(){
-        vec2 p = (gl_FragCoord.xy - c) / r; float d = length(p);
-        float edge = clamp((1.0 - d) * r + 0.5, 0.0, 1.0);
-        float halo = d > 0.985 ? exp(-max(d - 1.0, 0.0) * 22.0) * 0.55 : 0.0;
-        vec4 col = vec4(vec3(0.30, 0.55, 1.0) * halo, halo);
-        // lu aussi juste à l'extérieur du disque : la carte graphique compare les points voisins pour choisir la bonne finesse
-        vec2 q = d > 1.0 ? p / d : p; float z = sqrt(max(0.0, 1.0 - dot(q, q)));
-        float lat = asin(clamp(z * sin(lat0) + q.y * cos(lat0), -1.0, 1.0));
-        float lon = lon0 + atan(q.x, z * cos(lat0) - q.y * sin(lat0));
-        vec2 eq = vec2(fract(lon / (2.0 * PI) + 0.5), 0.5 - lat / PI), uv0 = eq;
-        #ifdef GL_OES_standard_derivatives
-        float u2 = fract(eq.x + 0.5) - 0.5; if (fwidth(u2) < fwidth(eq.x)) uv0.x = u2; // au 180e méridien et derrière le pôle : pas de couture
-        #endif
-        vec3 t = texture2D(tex, uv0).rgb, relief = texture2D(base, uv0).rgb;
-        if (edge > 0.0) {
-          float light = 0.62 + 0.55 * max(dot(vec3(q, z), normalize(vec3(-0.45, 0.5, 0.75))), 0.0);
-          if (baseA > 0.0) t = mix(t, relief * mix(1.3, 1.0, near), baseA); // la carte en relief remplace la photo
-          // les camps d'une époque gardent le relief : leur couleur suit les hauteurs
-          if (eraA > 0.0) t = mix(t, texture2D(era, eq).rgb * (baseA > 0.0 ? 0.78 + 0.8 * dot(relief, vec3(0.3, 0.55, 0.15)) : 1.0), eraA);
-          t = t * mix(light, 0.82 + 0.25 * light, max(eraA, near)) + vec3(0.22, 0.45, 0.95) * pow(1.0 - z, 2.6) * 0.75;
-          if (detA > 0.0) {
-            vec3 n = mixA < 1.0 ? zone(prv, pbox, t, lat, lon) : t;
-            n = mix(n, zone(det, dbox, n, lat, lon), mixA);
-            t = mix(t, n, detA);
+  }
+  // l'altitude de relief.js (`code`) : les paliers sont donnés dans la même unité
+  const hauteur = (m) => (m >= 0 ? 0.3 + 0.7 * Math.sqrt(Math.min(m, 6400) / 6400) : 0.3 * (1 - Math.sqrt(Math.min(-m, 1000) / 1000))).toFixed(5);
+  // couleur du plus bas, puis à partir de chaque altitude
+  const paliers = (nom, [bas, ...haut]) => `vec3 ${nom}(float h, float w){ vec3 k = vec3(${bas.map((v) => (v / 255).toFixed(4))}); ${haut.map(([m, c]) => `k = mix(k, vec3(${c.map((v) => (v / 255).toFixed(4))}), smoothstep(${hauteur(m)} - w, ${hauteur(m)} + w, h));`).join(' ')} return k; }`;
+  const FRAGMENT = `#version 300 es
+    precision highp float; precision highp sampler2D;
+    uniform sampler2D photo, alt, monde, camps, terresM, zone, terresZ, avant, terresA, fines, finesA, fig;
+    uniform vec2 c; uniform float r, lat0, lon0, dim;                      // centre du globe, rayon (points d'écran), vue
+    uniform float baseA, near, eraA, detA, avA, figA, figI, presA, finA, finB, loin, trait; // les fondus, la largeur d'un trait
+    uniform vec4 dbox, pbox, box;                                          // cadres, en radians depuis le centre de la vue
+    uniform vec4 frect, prect, fpos; uniform vec2 fech;                    // altitudes fines : cadres et place dans l'image, en points de tuile
+    out vec4 sortie;
+    const float PI = 3.14159265358979;
+    const vec2 M[4] = vec2[4](vec2(-.394, -.106), vec2(-.106, .394), vec2(.106, -.394), vec2(.394, .106)); // les mesures d'un point d'écran
+    ${paliers('mer', [[13, 30, 52], [-200, [19, 47, 78]], [-50, [31, 72, 108]]])}
+    ${paliers('terre', [[66, 63, 48], [100, [92, 82, 55]], [500, [122, 104, 68]], [1500, [158, 138, 94]], [3000, [182, 166, 126]]])}
+    // de très près, des paliers plus serrés : une vallée se détache de ses collines
+    ${paliers('pres', [[52, 56, 44], [150, [64, 63, 47]], [300, [79, 73, 51]], [500, [94, 84, 57]], [700, [109, 95, 62]], [900, [125, 107, 70]], [1200, [142, 122, 81]], [1600, [158, 138, 94]], [2200, [171, 153, 109]], [3000, [190, 176, 138]]])}
+    // une altitude lue entre les points de l'image, sans angles : courbe douce sur 4 × 4 points (n : image réduite n fois de moitié)
+    float courbe(sampler2D s, vec2 p, float n){
+      vec2 T = vec2(textureSize(s, int(n))); p -= .5; vec2 f = fract(p), b = p - f, f2 = f * f, f3 = f2 * f, g = 1. - f;
+      vec2 w0 = g * g * g / 6., w1 = (4. - 6. * f2 + 3. * f3) / 6., w3 = f3 / 6., w2 = 1. - w0 - w1 - w3, A = w0 + w1, B = w2 + w3, u = (b - .5 + w1 / A) / T, v = (b + 1.5 + w3 / B) / T;
+      return A.y * (A.x * textureLod(s, u, n).r + B.x * textureLod(s, vec2(v.x, u.y), n).r) + B.y * (A.x * textureLod(s, vec2(u.x, v.y), n).r + B.x * textureLod(s, v, n).r);
+    }
+    // le monde entier, sans les formes plus petites que 2^n points de l'image
+    float monts(vec2 uv, float n){
+      n = clamp(n, 0., 6.); float b = floor(n), f = n - b, h = courbe(alt, uv * vec2(textureSize(alt, int(b))), b);
+      return f > .01 ? mix(h, courbe(alt, uv * vec2(textureSize(alt, int(b) + 1)), b + 1.), f) : h;
+    }
+    vec4 lue(sampler2D s, vec2 uv, vec2 dx, vec2 dy){ vec4 k = vec4(0.); for (int i = 0; i < 4; i++) k += textureGrad(s, uv + dx * M[i].x + dy * M[i].y, dx, dy); return k * .25; }
+    float bord(vec2 v){ vec2 e = min(v, 1. - v); return smoothstep(0., .03, min(e.x, e.y)); }
+    vec2 dans(vec4 b, vec2 l){ return vec2(b.z - b.x > 6.28 ? mod(l.x - b.x, 2. * PI) : l.x - b.x, b.w - l.y) / (b.zw - b.xy); }
+    void pose(inout vec4 traits, inout float sol, inout float reste, sampler2D s, sampler2D t, vec4 b, vec2 l, vec2 gx, vec2 gy, float a){ // une feuille, là où rien ne la couvre
+      if (a <= 0. || b.z <= b.x) return;
+      vec2 v = dans(b, l); float k = a * bord(v) * reste; if (k <= 0.) return;
+      vec2 e = vec2(1., -1.) / (b.zw - b.xy);
+      traits += lue(s, v, gx * e, gy * e) * k; sol += textureGrad(t, v, gx * e, gy * e).r * k; reste -= k;
+    }
+    float fine(sampler2D s, vec4 cadre, vec2 place, vec2 d, float sinon, float a){ // les tuiles d'altitude, là où elles sont arrivées
+      if (a <= 0.) return sinon;
+      vec2 e = min(d - cadre.xy, cadre.zw - d); float k = a * smoothstep(3., 40., min(e.x, e.y));
+      return k > 0. ? mix(sinon, courbe(s, place + d, 0.), k) : sinon;
+    }
+    void main(){
+      vec2 p = (gl_FragCoord.xy - c) / r; float d = length(p), edge = clamp((1. - d) * r + .5, 0., 1.);
+      float halo = d > .985 ? exp(-max(d - 1., 0.) * 22.) * .55 : 0.; vec4 col = vec4(vec3(.30, .55, 1.) * halo, halo);
+      // lu aussi juste à l'extérieur du disque : la carte graphique compare les points voisins pour choisir la bonne finesse
+      vec2 q = d > .99995 ? p * .99995 / d : p; float z = sqrt(1. - dot(q, q)), S = sin(lat0), C = cos(lat0);
+      // écart au centre de la vue, calculé pour rester précis même quand un point d'écran ne fait que quelques mètres
+      float A = z * C - q.y * S, X = length(vec2(q.x, A)), Y = z * S + q.y * C;
+      float dlon = atan(q.x, A), dlat = A > 0. ? atan(q.y - S * q.x * q.x / (X + A), X * C + Y * S) : asin(clamp(Y, -1., 1.)) - lat0;
+      vec2 l = vec2(dlon, dlat), gx = dFdx(l), gy = dFdy(l);
+      float m2 = mod(dlon, 2. * PI); vec2 g2 = vec2(dFdx(m2), dFdy(m2)); if (dot(g2, g2) < gx.x * gx.x + gy.x * gy.x) { gx.x = g2.x; gy.x = g2.y; } // derrière le pôle : pas de couture
+      if (edge <= 0.) { sortie = col * dim; return; }
+      vec2 e = vec2(.5, -1.) / PI, uv = vec2((lon0 + dlon) * e.x + .5, .5 - (lat0 + dlat) / PI), ux = gx * e, uy = gy * e;
+      float light = .62 + .55 * max(dot(vec3(q, z), normalize(vec3(-.45, .5, .75))), 0.); vec3 t = vec3(0.);
+      vec3 ciel = vec3(.22, .45, .95) * pow(1. - z, 2.6) * .75;
+      if (baseA < 1.) t = lue(photo, uv, ux * 1.3, uy * 1.3).rgb * light + ciel;
+      if (baseA > 0.) {
+        // 1. les feuilles, de la plus fine à celle du monde entier : on s'arrête dès que le point est couvert
+        vec4 traits = vec4(0.); float sol = 0., reste = 1.;
+        pose(traits, sol, reste, zone, terresZ, dbox, l, gx, gy, detA); pose(traits, sol, reste, avant, terresA, pbox, l, gx, gy, avA);
+        if (reste > .002) {
+          vec4 k = loin < 1. ? lue(monde, uv, ux, uy) : vec4(0.); float s = textureGrad(terresM, uv, ux, uy).r;
+          if (loin > 0.) { // grossie (pendant un vol) : la côte est retracée au bord des terres, avec un trait toujours aussi fin
+            vec2 Z = vec2(textureSize(terresM, 0)); float a = courbe(terresM, uv * Z, 0.), w = max(length(vec2(courbe(terresM, (uv + ux) * Z, 0.), courbe(terresM, (uv + uy) * Z, 0.)) - a), 1e-5);
+            float d = (a - .5) / w, cote = clamp(trait + .5 - abs(d), 0., 1.) * .95;
+            k = mix(k, vec4(vec3(.808, .761, .612) * cote, cote), loin); s = mix(s, clamp(d + .5, 0., 1.), loin);
           }
-          if (figA > 0.0) {
-            vec2 uv = vec2(mod(lon - box.x, 2.0 * PI) / (box.z - box.x), (box.w - lat) / (box.w - box.y));
-            float grey = dot(t, vec3(0.3, 0.55, 0.15));
-            t = mix(t, vec3(grey) * 0.34, figA * 0.85); // autour de la zone : la Terre s'éteint
-            if (uv.x > 0.0 && uv.x < 1.0 && uv.y > 0.0 && uv.y < 1.0) {
-              vec4 f = texture2D(fig, uv);
-              float fade = smoothstep(0.0, 0.07, min(min(uv.x, 1.0 - uv.x), min(uv.y, 1.0 - uv.y)));
-              t = mix(t, f.rgb, figA * f.a * fade);
-            }
-          }
-          col = mix(col, vec4(t, 1.0), edge);
+          if (eraA > 0.) k = mix(k, lue(camps, uv, ux, uy), eraA);
+          traits += k * reste; sol += s * reste;
         }
-        gl_FragColor = col * dim;
-      }`));
+        // 2. l'altitude : le monde entier, puis les tuiles fines, sans les formes trop petites pour se voir à cette distance.
+        // Sous la couleur d'un camp, seulement les grandes masses : un relief détaillé sous une couleur vive scintille
+        vec2 T = vec2(textureSize(alt, 0)); float pas = max(length(ux * T), length(uy * T)), teinte = smoothstep(.2, .5, traits.a) * eraA;
+        float h = monts(uv, log2(pas * mix(1.3, 4.5, teinte)));
+        float fa = finA * (1. - teinte), fb = finB * (1. - teinte);
+        if (fa > 0. || fb > 0.) {
+          float s = sin(lat0 + dlat), dm = atanh(clamp(2. * cos(lat0 + dlat * .5) * sin(dlat * .5) / (1. - s * S), -.999999, .999999)); // écart en projection de Mercator
+          h = fine(fines, frect, fpos.xy, vec2(dlon, -dm) * fech.x, fine(finesA, prect, fpos.zw, vec2(dlon, -dm) * fech.y, h, fb), fa);
+        }
+        // 3. la couleur de chaque palier, bord adouci sur un point d'écran : une limite nette, mais qui ne saute jamais
+        float w = max(fwidth(h) * .75, .0005); vec3 n = terre(h, w); if (presA > 0.) n = mix(n, pres(h, w), presA);
+        n = mix(mer(h, w), n, sol) * (1. - traits.a) + traits.rgb;
+        t = mix(t, n * mix(1.15 * light, 1., max(near, eraA)) + ciel * (1. - .8 * near), baseA);
+      }
+      if (figA > 0.) {
+        vec2 v = dans(box, l); vec3 eteinte = mix(t, vec3(dot(t, vec3(.3, .55, .15))) * .34, figA * .85); // autour de la zone : la Terre s'éteint
+        vec2 b = min(v, 1. - v); float k = smoothstep(0., .07, min(b.x, b.y));
+        if (k > 0. && figI > 0.) { vec2 g = vec2(1., -1.) / (box.zw - box.xy); vec4 f = textureGrad(fig, v, gx * g, gy * g); t = mix(eteinte, f.rgb + (1. - f.a) * eteinte, figA * k); }
+        else t = mix(eteinte, t, k);
+      }
+      sortie = mix(col, vec4(t, 1.), edge) * dim;
+    }`;
+  if (gl) {
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS) && !gl.isContextLost()) console.error(gl.getShaderInfoLog(s)); return s; };
+    const prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, '#version 300 es\nin vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }'));
+    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FRAGMENT));
     gl.linkProgram(prog); gl.useProgram(prog);
     const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const a = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    U = Object.fromEntries(['c', 'r', 'lat0', 'lon0', 'dim', 'tex', 'base', 'baseA', 'near', 'fig', 'box', 'figA', 'det', 'dbox', 'prv', 'pbox', 'mixA', 'detA', 'era', 'eraA'].map((n) => [n, gl.getUniformLocation(prog, n)]));
-    gl.uniform1i(U.tex, 0); gl.uniform1i(U.fig, 1); gl.uniform1i(U.det, 2); gl.uniform1i(U.era, 3); gl.uniform1i(U.base, 4); gl.uniform1i(U.prv, 5);
+    U = Object.fromEntries(['c', 'r', 'lat0', 'lon0', 'dim', 'baseA', 'near', 'eraA', 'detA', 'avA', 'figA', 'figI', 'presA', 'finA', 'finB', 'loin', 'trait', 'dbox', 'pbox', 'box', 'frect', 'prect', 'fpos', 'fech'].map((n) => [n, gl.getUniformLocation(prog, n)]));
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+    for (const [nom, i] of Object.entries(UNITE)) { // un point transparent en attendant chaque image
+      gl.uniform1i(gl.getUniformLocation(prog, nom), i); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    }
     const image = (src, then) => { const im = new Image(); im.onload = () => { then(im); kick(); }; im.src = src; };
-    // vu de loin ou de biais, des réductions toutes prêtes : l'image reste nette au bord et ne scintille pas
-    const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
-    const reduire = (unit, tex) => {
-      gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-      if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
-      gl.activeTexture(gl.TEXTURE0);
-    };
     // la Terre vue de l'espace : deux fois plus fine sur ordinateur
-    const large = innerWidth >= 900;
-    image(large ? 'assets/terre-4k.webp' : 'assets/terre.jpg', (im) => { reduire(0, texture(0, im, gl.RGB)); texReady = true; });
-    // le monde en relief, tout prêt : en petit sur téléphone ou si la carte graphique ne prend pas plus grand
-    const grand = large && gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 8192;
-    image(`assets/relief-monde${grand ? '' : '-4k'}.webp`, (im) => {
-      mondeIm = im;
-      reduire(4, texture(4, im, gl.RGB));
-      baseReady = true; texV++;
-    });
+    image(phone() ? 'assets/terre-2k.webp' : 'assets/terre-4k.webp', (im) => { texture('photo', im, { boucle: true }); texReady = true; });
+    image('assets/altitudes-monde.webp', (im) => { texture('alt', im, { gris: true, boucle: true }); reliefReady = true; });
   }
   /* ---------- la vue : centre (lat, lon), zoom, et le vol d'une étape à l'autre ---------- */
   const view = { lat: 20, lon: 40, z: 1 };
-  let mondeIm = null;
   let flight = null;
   const angle = (a, b) => Math.acos(clamp(Math.sin(a.lat * RAD) * Math.sin(b.lat * RAD) + Math.cos(a.lat * RAD) * Math.cos(b.lat * RAD) * Math.cos((a.lon - b.lon) * RAD), -1, 1)) / RAD;
   function flyTo(lat, lon, z) {
@@ -130,7 +170,7 @@
 
   /* ---------- projection orthographique (la même que celle de la sphère) ---------- */
   let folded = false;
-  let W = 0, H = 0, R = 0, CX = 0, CY = 0, DPR = 1, GDPR = 1;
+  let W = 0, H = 0, R = 0, CX = 0, CY = 0, DPR = 1;
   // où se place le globe (centre, rayon, place libre pour zoomer) selon l'écran, le panneau et la frise
   function geom() {
     const pn = $('.gpanel'), fr = $('.gfrise'), fh = fr.hidden ? 0 : fr.offsetHeight || 52;
@@ -139,7 +179,7 @@
     const h = H - barre; // la place visible sous la barre
     if (phone()) { const free = Math.max(160, h - ph - fh - 8); return { cx: W / 2, cy: barre + free / 2 + 4, base: Math.min(W * 0.45, free * 0.47), sw: W * 0.44, sh: free * 0.44 }; }
     const left = folded ? 0 : pn.offsetLeft + pn.offsetWidth + 8, aw = W - left, ah = h - (fh ? fh + 24 : 0);
-    const under = scene?.zoomId ? 56 : C.era ? 92 : 0; // la légende d'un zoom ou d'une époque occupe le haut
+    const under = scene?.zoomId ? 56 : C.era ? Math.max(92, legend.hidden ? 0 : legend.offsetTop + legend.offsetHeight - barre) : 0; // la légende d'un zoom ou d'une époque occupe le haut
     return { cx: left + aw / 2, cy: barre + (ah + under) / 2 + 4, base: Math.min(aw * 0.42, ah * 0.45, (ah - under) * 0.485), sw: aw * 0.42, sh: (ah - under) * 0.44 };
   }
   const header = $('header.top');
@@ -150,8 +190,8 @@
     barre = explore ? 0 : header?.offsetHeight || 0; // la carte passe aussi derrière la barre en verre
     wrap.style.setProperty('--barre', barre + 'px');
     W = stage.clientWidth; H = stage.clientHeight; DPR = Math.min(devicePixelRatio || 1, 2);
-    GDPR = DPR; // la carte aussi nette que les noms : elle ne se redessine que quand elle change
-    glc.width = Math.round(W * GDPR); glc.height = Math.round(H * GDPR); ov.width = Math.round(W * DPR); ov.height = Math.round(H * DPR); drawn = '';
+    // la carte aussi nette que les noms : elle ne se redessine que quand elle change
+    glc.width = Math.round(W * DPR); glc.height = Math.round(H * DPR); ov.width = Math.round(W * DPR); ov.height = Math.round(H * DPR); drawn = '';
     if (gl) gl.viewport(0, 0, glc.width, glc.height);
     kick();
   }
@@ -250,24 +290,22 @@
     kick();
   }
 
-  /* ---------- la zone en aplat : une image par champ de bataille ou par zoom, plaquée sur la sphère ---------- */
-  let scene = null, figTo = 0, figA = 0, figTex = null, boxRad = [0, 0, 1, 1];
-  // la carte d'un champ de bataille, peinte une fois : sa boîte au centre, autant de marge autour
-  const battleMaps = new Map();
-  function battleMap(b) {
-    if (!battleMaps.has(b.id)) {
-      const [w, s, e, n] = b.bbox, mx = (e - w) * 0.5, my = (n - s) * 0.5, bbox = [w - mx, s - my, e + mx, n + my];
-      const Wt = 1600, Ht = Math.min(2048, Math.round((Wt * (bbox[3] - bbox[1])) / (bbox[2] - bbox[0]) / Math.cos(((s + n) / 2) * RAD)));
-      battleMaps.set(b.id, { bbox, p: RELIEF.paint({ bbox, W: Wt, H: Ht, px: 1.5, precis: true, monde: mondeIm, fleuves: 0, cles: (b.fleuves || []).map(([k]) => k) }) });
-    }
-    return battleMaps.get(b.id);
+  /* ---------- un champ de bataille : la carte garde ses couleurs dans son cadre, la Terre s'éteint autour ---------- */
+  let scene = null, figTo = 0, figA = 0, figTex = null, figI = 0, boxDeg = [0, 0, 1, 1];
+  // la boîte de la bataille au centre, autant de marge autour
+  function poserCadre([w, s, e, n], image) {
+    const mx = (e - w) * 0.5, my = (n - s) * 0.5;
+    boxDeg = [w - mx, s - my, e + mx, n + my]; figI = image ? 1 : 0; if (image) boxDeg = [w, s, e, n];
+    figTo = 1; if (scene) scene.ready = true;
+    kick();
   }
   const images = new Map();
-  // une carte de relief (zoom détaillé ou bataille) : chargée une fois, posée si la scène est toujours la même
+  // une image toute prête (la cuvette de Diên Biên Phu) : chargée une fois, posée si la scène est toujours la même
   function loadFigure(src, bbox, still) {
     let im = images.get(src);
     if (!im) { im = new Image(); images.set(src, im); im.src = 'assets/' + src; }
-    if (im.complete && im.naturalWidth) putTexture(im, bbox); else im.addEventListener('load', () => { if (still()) putTexture(im, bbox); }, { once: true });
+    const pose = () => { figTex = texture('fig', im, { tex: figTex }); poserCadre(bbox, true); };
+    if (im.complete && im.naturalWidth) pose(); else im.addEventListener('load', () => { if (still()) pose(); }, { once: true });
   }
   const CODES = D.codes || [];
   // les noms de code et surnoms présents dans un texte, avec leur explication
@@ -275,14 +313,6 @@
     const txt = JSON.stringify(data);
     const found = CODES.filter((c) => c.noms.some((n) => new RegExp(`(?<![\\p{L}])${n}(?![\\p{L}])`, 'u').test(txt)));
     return found.length ? `<div class="gcodes"><h3>Que veulent dire ces noms ?</h3>${found.map((c) => `<p><b>${esc(c.titre)}</b>${esc(c.texte)}</p>`).join('')}</div>` : '';
-  }
-  function putTexture(src, [w, s, e, n]) {
-    boxRad = [w * RAD, s * RAD, e * RAD, n * RAD]; figTo = 1; if (scene) scene.ready = true;
-    if (!gl) return;
-    figTex = figTex || gl.createTexture(); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, figTex);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
-    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
-    gl.activeTexture(gl.TEXTURE0); kick();
   }
   // zoom qu'il faut pour que la boîte remplisse l'écran
   function zoomFor([w, s, e, n]) {
@@ -298,7 +328,7 @@
     if (!same) {
       figTo = 0;
       if (b.img) loadFigure(b.img, b.bbox, () => scene?.id === b.id); // Diên Biên Phu : la cuvette, c'est le sujet
-      else { const m = battleMap(b); m.p.then((cv) => { if (cv && scene?.id === b.id) putTexture(cv, m.bbox); }); }
+      else poserCadre(b.bbox, false);
       flyTo((s + n) / 2, (w + e) / 2, z);
     }
     legend.hidden = false; legend.className = 'glegend bataille';
@@ -551,7 +581,7 @@
     || (tab !== 'chrono' && (tab === 'axes' || active >= 0))
     || (tab === 'chrono' && C.sel >= 0 && D.events[C.sel].fl));
   const smoothZ = (z) => { const k = clamp((z - 1.15) / 0.4); return k * k * (3 - 2 * k); };
-  let lastNow = 0, baseA = 0;
+  let lastNow = 0, baseA = 0, pres = 0, presA = 0;
   function frame(now) {
     raf = 0;
     if (!W || document.hidden) return;
@@ -566,34 +596,38 @@
       if (k >= 1) flight = null;
     }
     if (scene?.ready) figTo = view.z > scene.max ? 0 : 1; // zoomé bien au-delà de la carte : la vue détaillée prend le relais
-    figA += (figTo - figA) * ease(220);
     const lat = view.lat, lon = view.lon;
     const g = geom(); R = g.base * view.z; CX = g.cx; CY = g.cy;
     const far = Math.hypot(Math.max(CX, W - CX), Math.max(CY, H - CY)) + 40; cap = far >= R ? 90 : Math.asin(far / R) / RAD;
     follow(now);
     // la photo laisse place à la carte dès que la Terre commence à remplir l'écran, ou qu'il y a des figurés
-    const near = smoothZ(view.z);
-    baseA += ((baseReady ? (figured() ? 1 : near) : 0) - baseA) * ease(90);
-    ERA.a += ((paintId() && ERA.id === paintId() ? 1 : 0) - ERA.a) * ease(170);
-    DET.a = DET.cur && DET.cur.key === paintId() && DET.on ? DET.a + (1 - DET.a) * ease(90) : 0;
-    DET.mix = Math.min(1, DET.mix + dt / 200);
+    const near = smoothZ(view.z), carte = reliefReady && MONDE.pret ? (figured() ? 1 : near) : 0, epoqueVue = paintId() && ERA.id === paintId() ? 1 : 0;
+    const large = (W * 6371) / R; if (large < 420) pres = 1; else if (large > 520) pres = 0; // moins de 500 km de large : paliers serrés
     // les fondus finis sont calés net : sinon la carte se redessinerait sans fin pour rien
-    let fading = DET.mix < 1;
-    const snap = (v, to) => { if (Math.abs(to - v) < 0.004) return to; fading = true; return v; };
-    figA = snap(figA, figTo); baseA = snap(baseA, baseReady ? (figured() ? 1 : near) : 0); ERA.a = snap(ERA.a, paintId() && ERA.id === paintId() ? 1 : 0);
-    if (DET.a) DET.a = snap(DET.a, 1);
-    const state = [CX, CY, R, lat, lon, figA, baseA, near, ERA.a, DET.a, DET.mix, ...boxRad, ...DET.box, ...DET.pbox, texV, GDPR, glc.width, glc.height].join();
+    let fading = false;
+    const fondu = (v, to, ms) => { const n = v + (to - v) * ease(ms); if (Math.abs(to - n) < 0.004) return to; fading = true; return n; };
+    figA = fondu(figA, figTo, 220); baseA = fondu(baseA, carte, 90); ERA.a = fondu(ERA.a, epoqueVue, 170); presA = fondu(presA, pres, 200);
+    // une feuille ou des tuiles faites pour une vue bien plus proche (l'arrivée d'un vol) n'apparaissent qu'en s'en approchant
+    const ppd = R * RAD * DPR, cle = cleFeuille(), voulu = (f, v, ms) => { if (!f || f.a === v) return; f.a = v > f.a ? Math.min(v, f.a + dt / ms) : Math.max(v, f.a - dt / 120); fading = true; };
+    for (const f of [DET.cur, DET.prev]) voulu(f, f && DET.on && f.cle === cle ? 1 - clamp((f.ppd / ppd - 2.4) / 2) : 0, 200);
+    for (const f of [FIN.cur, FIN.prev]) voulu(f, f ? 1 - clamp(f.z - finesse(lat, ppd) - 0.9) : 0, 350);
+    const loin = clamp((ppd / PPD0 - 1.4) / 0.9);
+    const f0 = placeFine(FIN.cur, lat, lon), f1 = placeFine(FIN.prev, lat, lon);
+    const state = [CX, CY, R, lat, lon, figA, figI, baseA, near, ERA.a, DET.cur?.a, DET.prev?.a, presA, FIN.cur?.a, FIN.prev?.a, ...boxDeg, texV, glc.width, glc.height].join();
     if (gl && texReady && state !== drawn) {
       drawn = state;
-      gl.uniform2f(U.c, CX * GDPR, (H - CY) * GDPR); gl.uniform1f(U.r, R * GDPR);
-      gl.uniform1f(U.lat0, lat * RAD); gl.uniform1f(U.lon0, lon * RAD); gl.uniform1f(U.dim, 1); gl.uniform1f(U.figA, figA); gl.uniform4fv(U.box, boxRad);
-      gl.uniform1f(U.baseA, baseA); gl.uniform1f(U.near, near); gl.uniform1f(U.eraA, ERA.a);
-      gl.uniform1f(U.detA, DET.a); gl.uniform4fv(U.dbox, DET.box); gl.uniform4fv(U.pbox, DET.pbox); gl.uniform1f(U.mixA, DET.mix);
+      // les cadres sont donnés depuis le centre de la vue : la carte ne tremble pas, même vue de très près
+      const depuis = (b) => { if (!b) return [0, 0, 0, 0]; const k = Math.round((lon - (b[0] + b[2]) / 2) / 360) * 360; return [(b[0] + k - lon) * RAD, (b[1] - lat) * RAD, (b[2] + k - lon) * RAD, (b[3] - lat) * RAD]; };
+      gl.uniform2f(U.c, CX * DPR, (H - CY) * DPR); gl.uniform1f(U.r, R * DPR);
+      gl.uniform1f(U.lat0, lat * RAD); gl.uniform1f(U.lon0, lon * RAD); gl.uniform1f(U.dim, 1);
+      for (const [k, v] of [['figA', figA], ['figI', figI], ['baseA', baseA], ['near', near], ['eraA', ERA.a], ['detA', DET.cur?.a || 0], ['avA', DET.prev?.a || 0], ['presA', presA], ['finA', FIN.cur?.a || 0], ['finB', FIN.prev?.a || 0], ['loin', loin], ['trait', 0.575 * DPR]]) gl.uniform1f(U[k], v);
+      gl.uniform4fv(U.box, depuis(boxDeg)); gl.uniform4fv(U.dbox, depuis(DET.cur?.deg)); gl.uniform4fv(U.pbox, depuis(DET.prev?.deg));
+      gl.uniform4fv(U.frect, f0.cadre); gl.uniform4fv(U.prect, f1.cadre); gl.uniform4f(U.fpos, ...f0.place, ...f1.place); gl.uniform2f(U.fech, f0.ech, f1.ech);
       gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
-    flowing = false;
+    flowing = false; apparait = false; pasFondu = dt / 220;
     drawRoutes(now, lat, lon);
-    busyDraw = !!flight || fading || now - sceneAt < 5000 || now - shownAt < 4000 || now - DET.moved < 250;
+    busyDraw = !!flight || fading || apparait || now - sceneAt < 5000 || now - shownAt < 4000 || now - DET.moved < 250;
     if (!raf && (busyDraw || (flowing && !reduce && now < liveUntil))) raf = requestAnimationFrame(frame);
   }
   const cache = new Map();
@@ -620,7 +654,7 @@
     local = localPlace();
     localLegend(local);
     paintWorld();
-    if (!scene && !local) drawNames(c, lat, lon); else named = [];
+    drawNames(c, lat, lon, !scene && !local);
     drawScale(c);
     drawContent(c, now, lat, lon);
     if (local) drawPlace(c, now, D.zooms[local], lat, lon);
@@ -692,98 +726,201 @@
     return best;
   };
 
-  /* ---------- la zone visible repeinte en détail, sans attendre la fin du mouvement ---------- */
-  const DET = { tex: null, ptex: null, box: [0, 0, 0, 0], pbox: [0, 0, 0, 0], cur: null, a: 0, mix: 1, on: false, moved: 0, busy: 0, job: 0, done: 0, quickAt: 0, fine: null, fineAt: 0 };
+  /* ---------- les feuilles : le monde entier, puis la zone visible en détail ---------- */
+  const PPD0 = Math.min(phone() ? 2048 : 4096, maxTex) / 360; // finesse de la feuille du monde, en points par degré
+  const MONDE = { pret: false, job: null };
+  const DET = { cur: null, prev: null, on: false, moved: 0, busy: 0, job: 0, done: 0, quickAt: 0 };
   const ERA = { tex: null, id: '', want: '', a: 0, job: 0 };
-  function upload(holder, unit, src) { if (gl) holder.tex = texture(unit, src, gl.RGBA, holder.tex || gl.createTexture()); }
-  // la partie de la Terre qui est à l'écran : [ouest, sud, est, nord]
+  const lier = (nom, tex) => { gl.activeTexture(gl.TEXTURE0 + UNITE[nom]); gl.bindTexture(gl.TEXTURE_2D, tex); gl.activeTexture(gl.TEXTURE0); };
+  // ce qu'on dessine à une échelle donnée (kilomètres pour un point) : de loin, seulement les grands fleuves
+  const details = (kmpp) => ({ fleuves: kmpp > 12 ? 2 : kmpp > 5 ? 3 : kmpp > 1.5 ? 4 : 6, canaux: kmpp < 2.5 });
+  const feuilleMonde = (plus) => { const b = geom().base, w = Math.round(PPD0 * 360); return RELIEF.feuille({ bbox: [-180, -90, 180, 90], W: w, H: w / 2, px: PPD0 / (b * RAD), ...details(6371 / b), ...plus }); };
+  function peindreMonde() {
+    MONDE.job = MONDE.job || feuilleMonde().then((f) => {
+      if (!f) { MONDE.job = null; return; }
+      texture('monde', f.traits, { boucle: true }); texture('terresM', f.terres, { gris: true, boucle: true }); MONDE.pret = true; kick();
+    });
+  }
+  // la partie utile de la Terre à l'écran : [ouest, sud, est, nord]. Tout près du bord du globe et derrière les pôles, la Terre
+  // est vue de biais : la feuille du monde y suffit
   function visibleBox(at) {
-    const g = geom(), r = g.base * at.z, so = Math.sin(at.lat * RAD), co = Math.cos(at.lat * RAD);
+    const g = geom(), r = g.base * at.z, so = Math.sin(at.lat * RAD), co = Math.cos(at.lat * RAD), pn = $('.gpanel');
+    const g0 = phone() || folded || explore ? 0 : pn.offsetLeft + pn.offsetWidth - 40; // rien à peindre derrière le panneau
     let w = 0, e = 0, s = 90, n = -90;
     for (let i = 0; i <= 20; i++) for (let j = 0; j <= 20; j++) {
-      let x = ((i / 20) * W - g.cx) / r, y = (g.cy - (j / 20) * H) / r;
-      const d = Math.hypot(x, y); if (d > 1) { x /= d; y /= d; }
+      let x = (g0 + (i / 20) * (W - g0) - g.cx) / r, y = (g.cy - (j / 20) * H) / r;
+      const d = Math.hypot(x, y); if (d > 0.95) { x *= 0.95 / d; y *= 0.95 / d; }
       const z = Math.sqrt(Math.max(0, 1 - x * x - y * y));
       const la = Math.asin(clamp(z * so + y * co, -1, 1)) / RAD, lo = Math.atan2(x, z * co - y * so) / RAD;
       w = Math.min(w, lo); e = Math.max(e, lo); s = Math.min(s, la); n = Math.max(n, la);
     }
-    for (const pole of [1, -1]) { // un pôle à l'écran : toutes les longitudes
-      const y = co * pole, z = so * pole, py = g.cy - y * r;
-      if (z > 0 && py > 0 && py < H) { w = -180; e = 180; if (pole > 0) n = 90; else s = -90; }
+    return [at.lon + Math.max(w, -90), Math.max(s, -86), at.lon + Math.min(e, 90), Math.min(n, 86)];
+  }
+  // la grille d'une feuille : une finesse prise parmi des paliers fixes, des bords calés tous les 64 points. Deux feuilles
+  // peintes l'une après l'autre ont exactement les mêmes points : on passe de l'une à l'autre sans que rien ne bouge
+  function grille(vis, lat, ppd, marge) {
+    const max = Math.min(phone() ? 2048 : 4096, maxTex), proche = clamp(0, vis[1], vis[3]) * 0.4 + lat * 0.6, cale = (v, k, f) => f((v * k) / 64) * 64;
+    const serre = 2 ** (Math.ceil(4 * Math.log2(Math.max(0.2, Math.cos(proche * RAD)))) / 4); // un degré de longitude est plus court loin de l'équateur
+    for (let n = Math.ceil(4 * Math.log2(ppd / 1.03)); ; n--) for (const m of [marge, 0.09, 0.04]) {
+      const ky = 2 ** (n / 4), kx = ky * serre, mx = (vis[2] - vis[0]) * m, my = (vis[3] - vis[1]) * m;
+      const i0 = cale(vis[0] - mx, kx, Math.floor), i1 = cale(vis[2] + mx, kx, Math.ceil), j0 = cale(vis[1] - my, ky, Math.floor), j1 = cale(vis[3] + my, ky, Math.ceil);
+      if (i1 - i0 <= max && j1 - j0 <= max) return { deg: [i0 / kx, j0 / ky, i1 / kx, j1 / ky], W: i1 - i0, H: j1 - j0, ppd: ky, n };
     }
-    return [at.lon + w, s, at.lon + e, n];
   }
   const covers = (b, v) => {
     const shift = Math.round((b[0] + b[2] - v[0] - v[2]) / 720) * 360;
-    return v[1] >= b[1] && v[3] <= b[3] && (b[2] - b[0] >= 359 || (v[0] + shift >= b[0] && v[2] + shift <= b[2]));
+    return v[1] >= b[1] && v[3] <= b[3] && v[0] + shift >= b[0] && v[2] + shift <= b[2];
   };
   let placesAt = 0, placesLater = 0;
-  // deux temps : d'abord, sans rien télécharger, côtes et fleuves nets sur le relief déjà là (même en mouvement
-  // ou vers la destination d'un vol) ; puis le relief fin des tuiles dès qu'on sait où l'on s'arrête
+  // une bataille ne garde que les fleuves qui ont compté
+  const bataille = (z) => (scene?.b && !scene.b.img && z <= scene.max ? scene.b : null);
+  const cleFeuille = (z = view.z) => paintId(z) + (bataille(z) ? '|' + scene.id : '');
+  // la feuille suit la vue, même pendant un mouvement, ou attend déjà à l'arrivée d'un vol
   function follow(now) {
     const moving = !!flight || pointers.size > 0 || now - DET.moved < 130;
     if (!moving) { if (now - placesAt > 240) { placesAt = now; updatePlaces(); } else { clearTimeout(placesLater); placesLater = setTimeout(kick, 260); } }
     const at = flight ? { lat: flight.from.lat + flight.dlat, lon: flight.from.lon + flight.dlon, z: flight.z } : view;
-    DET.on = view.z >= 1.45;
-    if (at.z < 1.45) return;
-    const vis = visibleBox(at), r = geom().base * at.z, ppd = r * RAD * DPR, key = paintId(at.z); // un point de la carte pour un point de l'écran
-    const need = [vis[0], Math.max(-88, vis[1]), vis[2], Math.min(88, vis[3])];
-    const ok = (m, min = 0.9, max = 2.3) => !!m && m.key === key && covers(m.deg, need) && m.ppd / ppd > min && m.ppd / ppd < max;
-    const drag = moving && !flight; // la main tient la carte : un brouillon un peu moins fin suffit
-    if (!ok(DET.cur, drag ? 0.45 : 0.9, drag ? 3.4 : 2.3) && !(DET.busy && now - DET.busy < 1500) && !(drag && now - DET.quickAt < 140)) paintDet(now, at, vis, ppd, key, true, drag);
-    if (!drag && !(ok(DET.cur) && !DET.cur.quick) && !(ok(DET.fine) && now - DET.fineAt < 9000)) paintDet(now, at, vis, ppd, key, false, false);
+    if (!gl || !(at.z > 1.1 || figured())) return; // la photo suffit
+    peindreMonde();
+    const vis = visibleBox(at), ppd = geom().base * at.z * RAD * DPR; // un point de la carte pour un point de l'écran
+    suivreRelief(now, at, vis, ppd);
+    DET.on = R * RAD * DPR > PPD0 * 1.12; // sinon la feuille du monde est déjà assez fine
+    if (ppd <= PPD0 * 1.12) return;
+    const cle = cleFeuille(at.z), c = DET.cur, q = c ? c.ppd / ppd : 0, main = moving && !flight;
+    if (c && c.cle === cle && covers(c.deg, vis) && (main ? q > 0.62 && q < 2.4 : q > 0.88 && q < 1.35)) return;
+    if ((DET.busy && now - DET.busy < 1500) || (main && now - DET.quickAt < 120)) return;
+    const G = grille(vis, at.lat, ppd, main ? 0.2 : 0.12);
+    if (c && c.cle === cle && c.n === G.n && covers(c.deg, vis)) return; // on ne ferait pas mieux
+    paintDet(now, G, cle, at.z);
   }
-  function paintDet(now, at, vis, ppd, key, quick, drag) {
-    const k = drag ? 0.6 : 1, max = phone() ? Math.min(2048, maxTex) : Math.min(4096, maxTex), more = drag ? 0.22 : 0.12;
-    const mx = (vis[2] - vis[0]) * more, my = (vis[3] - vis[1]) * more;
-    let [w, s, e, n] = [vis[0] - mx, Math.max(-88, vis[1] - my), vis[2] + mx, Math.min(88, vis[3] + my)];
-    if (e - w >= 360) { w = at.lon - 180; e = at.lon + 180; }
-    const shrink = Math.max(0.3, Math.cos(((s + n) / 2) * RAD));
-    const Wt = Math.round(clamp((e - w) * ppd * k * shrink, 320, max)), Ht = Math.round(clamp((n - s) * ppd * k, 320, max));
-    const r = geom().base * at.z, kmpp = 6371 / r, job = ++DET.job, meta = { key, deg: [w, s, e, n], ppd: ppd * k, quick };
-    if (quick) { DET.busy = now; DET.quickAt = now; } else { DET.fine = meta; DET.fineAt = now; }
-    RELIEF.paint({ bbox: meta.deg, W: Wt, H: Ht, quick, monde: mondeIm, fin: (e - w) * 111 * shrink < 500, px: Ht / (n - s) / (r * RAD), fleuves: kmpp > 5 ? 3 : kmpp > 1.5 ? 4 : 6, canaux: kmpp < 2.5, ...(key ? paintEra(key) : {}) }).then((cv) => {
-      if (quick) DET.busy = 0;
-      // dépassée : une image d'une vue plus récente est déjà à l'écran, ou l'on n'est plus à la même époque
-      if (!cv || job < DET.done || meta.key !== paintId(flight ? flight.z : view.z) || !gl) return;
+  function paintDet(now, G, cle, z) {
+    const job = ++DET.job, b = bataille(z), kmpp = (6371 * RAD * DPR) / G.ppd;
+    DET.busy = DET.quickAt = now;
+    RELIEF.feuille({ bbox: G.deg, W: G.W, H: G.H, px: DPR, ...details(kmpp), ...(b ? { fleuves: 0, cles: (b.fleuves || []).map(([k]) => k) } : {}), ...(paintId(z) ? paintEra(paintId(z)) : {}) }).then((f) => {
+      DET.busy = 0;
+      // dépassée : une feuille plus récente est déjà à l'écran, ou l'on n'est plus à la même époque
+      if (!f || job < DET.done || cle !== cleFeuille(flight ? flight.z : view.z)) return;
       DET.done = job;
-      [DET.tex, DET.ptex] = [DET.ptex, DET.tex];
-      DET.pbox = DET.box; DET.mix = DET.cur && DET.cur.key === key ? 0 : 1;
-      if (DET.ptex) { gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, DET.ptex); gl.activeTexture(gl.TEXTURE0); }
-      upload(DET, 2, cv); DET.cur = meta; DET.box = meta.deg.map((v) => v * RAD); kick();
+      const vieille = DET.prev, c = DET.cur;
+      DET.prev = c;
+      if (c) { lier('avant', c.tex); lier('terresA', c.sol); }
+      DET.cur = { ...G, cle, a: 0, tex: texture('zone', f.traits, { tex: vieille?.tex }), sol: texture('terresZ', f.terres, { tex: vieille?.sol, gris: true }) };
+      kick();
     });
   }
 
+  /* ---------- le relief de près : des tuiles d'altitude, rangées comme un carrelage dans une seule image ---------- */
+  // quand on avance, seules les tuiles nouvelles sont posées : les autres ne changent pas d'un point
+  const [CX_T, CY_T] = phone() ? [8, 8] : [16, 8];
+  const FIN = { cur: null, prev: null, job: 0, attend: '', rate: 0 };
+  const finesse = (lat, ppd) => Math.log2((ppd * Math.cos(lat * RAD)) / (2.4 * (256 / 360))); // le niveau de tuiles qui convient
+  const modulo = (v, n) => ((v % n) + n) % n;
+  const mercY = (lat) => (1 - Math.asinh(Math.tan(clamp(lat, -85, 85) * RAD)) / Math.PI) / 2;
+  function suivreRelief(now, at, vis, ppd) {
+    const ideal = finesse(at.lat, ppd), c = FIN.cur;
+    if (ideal < 4.5 || now - FIN.rate < 6000) return; // de loin, les altitudes du monde suffisent ; hors ligne aussi
+    let z = clamp(c && Math.abs(ideal - c.z) < 0.8 ? c.z : Math.round(ideal), 5, 12), k;
+    for (; ; z--) {
+      const n = 2 ** z, m = 0.35, x = (lo) => ((lo + 180) / 360) * n;
+      k = { z, x0: Math.floor(x(vis[0]) - m), x1: Math.floor(x(vis[2]) + m), y0: Math.max(0, Math.floor(mercY(vis[3]) * n - m)), y1: Math.min(n - 1, Math.floor(mercY(vis[1]) * n + m)) };
+      if (k.x1 - k.x0 < CX_T && k.y1 - k.y0 < CY_T) break;
+    }
+    const tour = c && c.z === z ? Math.round((c.x0 + c.x1 - k.x0 - k.x1) / 2 / 2 ** z) * 2 ** z : 0; k.x0 += tour; k.x1 += tour;
+    if (c && c.z === z && k.x0 >= c.x0 && k.x1 <= c.x1 && k.y0 >= c.y0 && k.y1 <= c.y1) { FIN.attend = ''; FIN.job++; return; }
+    const cle = Object.values(k).join(); if (FIN.attend === cle) return;
+    FIN.attend = cle; const job = ++FIN.job, liste = [];
+    for (let y = k.y0; y <= k.y1; y++) for (let x = k.x0; x <= k.x1; x++) liste.push({ x, y, p: RELIEF.tuile(z, modulo(x, 2 ** z), y) });
+    Promise.all(liste.map((l) => l.p)).then((alts) => {
+      if (job !== FIN.job) return;
+      FIN.attend = '';
+      if (alts.some((a) => !a)) { FIN.rate = performance.now(); return; }
+      carreler(k, liste, alts);
+    });
+  }
+  function carreler(k, liste, alts) {
+    let c = FIN.cur;
+    if (!c || c.z !== k.z || k.x0 > c.x1 || k.x1 < c.x0 || k.y0 > c.y1 || k.y1 < c.y0) { // autre finesse ou autre région : une image à part, puis un fondu
+      const libre = FIN.prev || { tex: gl.createTexture(), neuve: true };
+      FIN.prev = c; if (c) lier('finesA', c.tex);
+      c = FIN.cur = { tex: libre.tex, posees: new Map(), a: 0 }; lier('fines', c.tex); gl.activeTexture(gl.TEXTURE0 + UNITE.fines);
+      if (libre.neuve) {
+        gl.texStorage2D(gl.TEXTURE_2D, 1, gl.R16F, CX_T * 256, CY_T * 256);
+        for (const [q, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.REPEAT], [gl.TEXTURE_WRAP_T, gl.REPEAT]]) gl.texParameteri(gl.TEXTURE_2D, q, v);
+      }
+    }
+    gl.activeTexture(gl.TEXTURE0 + UNITE.fines); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    liste.forEach(({ x, y }, i) => {
+      const a = modulo(x, CX_T), b = modulo(y, CY_T), place = b * CX_T + a, nom = x + '/' + y;
+      if (c.posees.get(place) === nom) return;
+      c.posees.set(place, nom); gl.texSubImage2D(gl.TEXTURE_2D, 0, a * 256, b * 256, 256, 256, gl.RED, gl.HALF_FLOAT, alts[i]);
+    });
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.activeTexture(gl.TEXTURE0);
+    Object.assign(c, k); texV++; kick();
+  }
+  // où sont ces tuiles par rapport au centre de la vue, en points de tuile
+  function placeFine(c, lat, lon) {
+    if (!c) return { cadre: [0, 0, 0, 0], place: [0, 0], ech: 0 };
+    const n = 2 ** c.z * 256, y = mercY(lat) * n; let x = ((lon + 180) / 360) * n; x += Math.round((((c.x0 + c.x1 + 1) / 2) * 256 - x) / n) * n;
+    return { cadre: [c.x0 * 256 - x, c.y0 * 256 - y, (c.x1 + 1) * 256 - x, (c.y1 + 1) * 256 - y], place: [modulo(x, CX_T * 256), modulo(y, CY_T * 256)], ech: n / (2 * Math.PI) };
+  }
+
   /* ---------- les noms de la géographie, l'échelle ---------- */
+  // un nom ou un point n'apparaît ni ne disparaît jamais d'un coup : un court fondu, et celui qui est déjà là garde sa place
+  // tant qu'il ne gêne pas vraiment. Sinon, dès qu'on déplace la carte, ils clignotent
+  const LIEUX = new Map(), POINTS = new Map(), TITRES = new Map(), larges = new Map();
+  let pasFondu = 1, apparait = false;
+  function fondre(vus, choisis, dessine) {
+    for (const [cle, o] of choisis) { const v = vus.get(cle); if (v) Object.assign(v, o, { la: true }); else vus.set(cle, { ...o, a: 0, la: true }); }
+    for (const [cle, v] of vus) {
+      if (!choisis.has(cle)) v.la = false;
+      const but = v.la ? 1 : 0;
+      if (v.a !== but) { v.a = v.la ? Math.min(1, v.a + pasFondu) : Math.max(0, v.a - pasFondu); apparait = true; }
+      if (v.a > 0) dessine(v, v.a * v.a * (3 - 2 * v.a)); else if (!v.la) vus.delete(cle);
+    }
+  }
+  const largeur = (c, texte) => { const k = c.font + texte; let w = larges.get(k); if (w === undefined) larges.set(k, (w = c.measureText(texte).width)); return w; };
+  document.fonts?.addEventListener?.('loadingdone', () => larges.clear());
   let named = []; // places prises par les noms de la géographie
-  function drawNames(c, lat, lon) {
+  function drawNames(c, lat, lon, montre) {
     named = [];
-    const geo = RELIEF.geo;
-    if (!geo || view.z < 1.6 || (DET.a < 0.3 && baseA < 0.9)) return;
-    const kmpp = 6371 / R, taken = named, era = paintId(), ph = phone();
-    c.save(); c.textBaseline = 'middle'; c.lineJoin = 'round';
-    let shown = 0;
-    const put = (name, la, lo, font, color, dot) => {
-      if (shown > (ph ? 40 : 90)) return;
+    const geo = RELIEF.geo, kmpp = 6371 / R, era = paintId(), ph = phone(), cand = [];
+    const put = (rang, name, la, lo, font, color, dot) => {
       const [x, y, z] = project(la, lo, lat, lon);
       if (z <= 0.15 || x < 0 || x > W || y < 0 || y > H || hidden(x, y)) return;
-      c.font = font;
-      const w = c.measureText(name).width, tx = dot ? x + 7 : x - w / 2;
-      if (taken.some((t) => Math.abs(t[1] - y) < 14 && tx < t[0] + t[2] + 6 && tx + w + 6 > t[0])) return;
-      taken.push([tx, y, w]); shown++;
-      if (dot) { c.beginPath(); c.arc(x, y, 2.7, 0, 6.2832); c.fillStyle = '#f3ead0'; c.fill(); }
-      c.lineWidth = 3; c.strokeStyle = 'rgba(6,10,18,.78)'; c.strokeText(name, tx, y); c.fillStyle = color; c.fillText(name, tx, y);
+      const cle = `${name}|${la}`, vu = !!LIEUX.get(cle)?.la;
+      cand.push({ cle, vu, rang: vu ? rang - 0.5 : rang, name, lieu: [la, lo], font, color, dot, x, y });
     };
-    const serif = (px, it = 'italic ') => `${it}400 ${px}px "Source Serif 4", Georgia, serif`;
-    if (kmpp < 2.5) { const done = new Set(); for (const { nom, p } of geo.canaux) { if (nom && !done.has(nom)) { done.add(nom); const k = p.length >> 2 << 1; put(nom, p[k + 1], p[k], `600 ${ph ? 11.5 : 12.5}px Inter, system-ui, sans-serif`, '#d9efff'); } } }
-    // les noms de pays sont ceux d'aujourd'hui : jamais sur un événement d'avant 1992 (pas de « République populaire de Chine » en 1934)
-    const ancien = C.sel >= 0 && D.events[C.sel].y < 1992;
-    if (!ancien && (!era || kmpp < 3)) { const max = kmpp > 6 ? 2 : kmpp > 3 ? 3 : kmpp > 2 ? 4 : 6; if (kmpp > 0.6) for (const [name, a, b, rank] of geo.pays) { if (rank > max) break; put(name.toUpperCase(), a, b, `700 ${ph ? 11 : 12.5}px Inter, system-ui, sans-serif`, 'rgba(244,236,212,.8)'); } }
-    const cities = kmpp > 6 ? -1 : kmpp > 3 ? 1 : kmpp > 1.6 ? 2 : kmpp > 0.8 ? 4 : kmpp > 0.35 ? 5 : 6;
-    if (!era || kmpp < 1.6) for (const [name, a, b, rank] of geo.villes) { if (rank > cities) break; put(name, a, b, `500 ${ph ? 11 : 12}px Inter, system-ui, sans-serif`, '#efe6c8', true); }
-    const seas = kmpp > 6 ? 1 : kmpp > 3 ? 3 : kmpp > 1.5 ? 5 : 9, land = kmpp > 6 ? 1 : kmpp > 3 ? 2 : kmpp > 1.5 ? 3 : 6;
-    for (const [name, a, b, rank] of geo.mers) if (rank <= seas) put(name, a, b, serif(ph ? 12 : 13.5), '#a9cdf0');
-    for (const [name, a, b, rank] of geo.reliefs) if (rank <= land) put(name, a, b, serif(ph ? 11.5 : 12.5), '#d3c69c');
+    if (montre && geo && view.z >= 1.6 && baseA >= 0.5) {
+      const serif = (px) => `italic 400 ${px}px "Source Serif 4", Georgia, serif`, sans = (g, px) => `${g} ${px}px Inter, system-ui, sans-serif`;
+      if (kmpp < 2.5) { const done = new Set(); for (const { nom, p } of geo.canaux) { if (nom && !done.has(nom)) { done.add(nom); const k = p.length >> 2 << 1; put(0, nom, p[k + 1], p[k], sans(600, ph ? 11.5 : 12.5), '#d9efff'); } } }
+      // les noms de pays sont ceux d'aujourd'hui : jamais sur un événement d'avant 1992 (pas de « République populaire de Chine » en 1934)
+      const ancien = C.sel >= 0 && D.events[C.sel].y < 1992;
+      if (!ancien && (!era || kmpp < 3)) { const max = kmpp > 6 ? 2 : kmpp > 3 ? 3 : kmpp > 2 ? 4 : 6; if (kmpp > 0.6) for (const [name, a, b, rank] of geo.pays) { if (rank > max) break; put(10 + rank, name.toUpperCase(), a, b, sans(700, ph ? 11 : 12.5), 'rgba(244,236,212,.8)'); } }
+      const cities = kmpp > 6 ? -1 : kmpp > 3 ? 1 : kmpp > 1.6 ? 2 : kmpp > 0.8 ? 4 : kmpp > 0.35 ? 5 : 6;
+      if (!era || kmpp < 1.6) for (const [name, a, b, rank] of geo.villes) { if (rank > cities) break; put(30 + rank, name, a, b, sans(500, ph ? 11 : 12), '#efe6c8', true); }
+      const seas = kmpp > 6 ? 1 : kmpp > 3 ? 3 : kmpp > 1.5 ? 5 : 9, land = kmpp > 6 ? 1 : kmpp > 3 ? 2 : kmpp > 1.5 ? 3 : 6;
+      for (const [name, a, b, rank] of geo.mers) if (rank <= seas) put(50 + rank, name, a, b, serif(ph ? 12 : 13.5), '#a9cdf0');
+      for (const [name, a, b, rank] of geo.reliefs) if (rank <= land) put(70 + rank, name, a, b, serif(ph ? 11.5 : 12.5), '#d3c69c');
+    }
+    cand.sort((p, q) => p.rang - q.rang);
+    const choisis = new Map();
+    c.save(); c.textBaseline = 'middle'; c.lineJoin = 'round';
+    for (const n of cand) {
+      if (choisis.size > (ph ? 40 : 90)) break;
+      if (choisis.has(n.cle)) continue;
+      c.font = n.font;
+      const w = largeur(c, n.name), tx = n.dot ? n.x + 7 : n.x - w / 2, dy = n.vu ? 11 : 15, dx = n.vu ? 0 : 7;
+      if (named.some((t) => Math.abs(t[1] - n.y) < dy && tx < t[0] + t[2] + dx && tx + w + dx > t[0])) continue;
+      named.push([tx, n.y, w]); choisis.set(n.cle, n);
+    }
+    fondre(LIEUX, choisis, (n, a) => {
+      const [x, y, z] = project(n.lieu[0], n.lieu[1], lat, lon);
+      if (z <= 0.02) return;
+      c.globalAlpha = a * clamp((z - 0.02) * 6); c.font = n.font;
+      const tx = n.dot ? x + 7 : x - largeur(c, n.name) / 2;
+      if (n.dot) { c.beginPath(); c.arc(x, y, 2.7, 0, 6.2832); c.fillStyle = '#f3ead0'; c.fill(); }
+      c.lineWidth = 3; c.strokeStyle = 'rgba(6,10,18,.78)'; c.strokeText(n.name, tx, y); c.fillStyle = n.color; c.fillText(n.name, tx, y);
+    });
     c.restore();
   }
   function drawScale(c) {
@@ -815,9 +952,7 @@
     const id = paintId();
     if (!id || ERA.id === id || ERA.want === id) return;
     const job = ++ERA.job; ERA.want = id;
-    const wide = phone() ? 2048 : 4096;
-    RELIEF.paint({ bbox: [-180, -90, 180, 90], W: wide, H: wide / 2, px: wide / 2048, relief: false, fleuves: 2, canaux: false, ...paintEra() })
-      .then((cv) => { if (job === ERA.job && cv) { upload(ERA, 3, cv); ERA.id = id; kick(); } });
+    feuilleMonde(paintEra()).then((f) => { if (job === ERA.job && f) { ERA.tex = texture('camps', f.traits, { tex: ERA.tex, boucle: true }); ERA.id = id; kick(); } });
   }
   function eraLegend() {
     const p = C.sel >= 0 ? null : epoque();
@@ -968,7 +1103,7 @@
   function arrow(c, pts, type, lat, lon, grow, k, now) {
     const [prev, last] = trace(c, curve(pts), lat, lon, grow, true);
     if (!last) return;
-    if (view.z > 6) k *= 0.62; // de près, la flèche s'affine pour laisser voir la carte
+    k *= lerp(1, 0.62, clamp((view.z - 5) / 2)); // de près, la flèche s'affine pour laisser voir la carte
     c.lineWidth = 7.5 * k; c.strokeStyle = 'rgba(6,10,18,.65)'; c.stroke(); c.lineWidth = 3.8 * k; c.strokeStyle = TYPE[type]; c.stroke();
     if (!reduce && now) { flowing = true; c.setLineDash([2, 16]); c.lineDashOffset = -now / 42; c.lineWidth = 3.8 * k; c.strokeStyle = 'rgba(255,255,255,.7)'; c.stroke(); c.setLineDash([]); }
     if (!prev) return;
@@ -1258,10 +1393,14 @@
     const det = sel || (ep && focusI >= 0 ? D.events[focusI] : null); // l'événement dont on montre le détail
     if (ep && !sel && !wide()) { if (det?.fl) drawArrows(c, det.fl, now, lat, lon); }
     else if (ep && !sel) { // à une époque, vue de loin : toutes les offensives en même temps
-      const grow = reduce ? 1 : inOut(clamp((now - sceneAt - 250) / 1500)), k = view.z < 2 ? 0.62 : view.z < 6 ? 0.8 : 1;
+      const grow = reduce ? 1 : inOut(clamp((now - sceneAt - 250) / 1500)), k = lerp(0.62, 1, clamp((view.z - 1.5) / 4.5)), petite = ph ? 18 : 26;
       c.lineCap = 'round'; c.lineJoin = 'round';
       // vues de loin, les toutes petites flèches attendent qu'on zoome
-      if (grow > 0) for (const i of C.list) for (const [, , type, pts] of D.events[i].fl || []) if (extent(curve(pts)).len * RAD * R > (ph ? 22 : 30)) arrow(c, pts, type, lat, lon, grow, i === C.hover ? k * 1.5 : k, i === C.hover ? now : 0);
+      if (grow > 0) for (const i of C.list) for (const [, , type, pts] of D.events[i].fl || []) {
+        const a = clamp((extent(curve(pts)).len * RAD * R - petite) / 14);
+        if (a > 0) { c.globalAlpha = a; arrow(c, pts, type, lat, lon, grow, i === C.hover ? k * 1.5 : k, i === C.hover ? now : 0); }
+      }
+      c.globalAlpha = 1;
     }
     // sur la carte d'un passage, son tracé exact remplace les grandes flèches de commerce venues du monde entier
     if (sel?.fl) drawArrows(c, local ? sel.fl.filter((a) => a[2] !== 'o') : sel.fl, now, lat, lon);
@@ -1281,36 +1420,53 @@
     // les autres apparaissent en zoomant. Un événement ouvert laisse la place à ses seuls figurés.
     const near = local ? 46 : sel ? 32 : (view.z < 1.6 ? 58 : view.z < 3 ? 46 : view.z < 8 ? 34 : 22) - (ph ? 6 : 0);
     const main = !sel && !ep && !C.chap && !C.q && !C.arrows && !C.pays && view.z < 1.6;
-    const cand = [];
+    const cand = [], points = new Map(), titres = new Map();
     for (const i of sel ? [] : C.list) {   // un événement ouvert est seul sur la carte : ses liens sont à gauche
       if (i === focusI && D.events[i].n && 6371 / R < 0.1) continue; // de très près, ses repères suffisent
       const e = D.events[i];
       if (main && RANK[i] < 2) continue;
-      const [x, y, z] = project(e.p[0], e.p[1], lat, lon);
+      const [x, y, z] = project(e.p[0], e.p[1], lat, lon), vu = !!POINTS.get(i)?.la;
       if (z <= (view.z < 1.6 ? 0.2 : 0.05) || x < 0 || x > W || y < 0 || y > H || hidden(x, y)) continue;
-      const war = ep && !sel && e.fl?.some((a) => a[2] === 'r');
-      cand.push({ i, e, x, y, war, w: (i === C.hover ? 100 : 0) + (war ? 10 : 0) + RANK[i] });
+      const war = !!(ep && e.fl?.some((a) => a[2] === 'r'));
+      cand.push({ i, e, x, y, war, vu, w: (i === C.hover ? 100 : 0) + (war ? 10 : 0) + RANK[i] + (vu ? 0.5 : 0) });
     }
     cand.sort((p, q) => q.w - p.w || p.i - q.i);
     shown = sel ? [C.sel] : [];
-    c.textBaseline = 'middle'; c.font = `600 ${ph ? 11 : 12}px Inter, system-ui, sans-serif`;
-    const kept = [];
-    let labels = 0;
-    for (const { i, e, x, y, war } of cand) {
-      if (kept.some(([a, b]) => (a - x) ** 2 + (b - y) ** 2 < near * near)) continue;
-      kept.push([x, y]); shown.push(i);
+    c.save(); c.textBaseline = 'middle'; c.font = `600 ${ph ? 11 : 12}px Inter, system-ui, sans-serif`;
+    const kept = [], places = [];
+    for (const o of cand) {
+      const { i, x, y, war, vu } = o, n2 = (vu ? near * 0.82 : near) ** 2;
+      if (kept.some(([a, b]) => (a - x) ** 2 + (b - y) ** 2 < n2)) continue;
+      kept.push([x, y]); shown.push(i); points.set(i, { i, war });
+      // les noms apparaissent en zoomant (à une époque : ceux des combats tout de suite), là où il reste de la place
+      if (!local && (war ? !ph || view.z > 2 : view.z > (C.pays ? 1.2 : 3))) places.push({ ...o, vu: !!TITRES.get(i)?.la });
+    }
+    places.sort((p, q) => Math.floor(q.w) - Math.floor(p.w) || q.vu - p.vu);
+    for (const { i, e, x, y, vu } of places) {
+      if (titres.size >= (ph ? 9 : ep ? 24 : 30)) break;
+      const w = largeur(c, e.t), gauche = x + 9 + w > W - 6, tx = gauche ? x - 9 - w : x + 9, dy = vu ? 12 : 17, dx = vu ? -4 : 2;
+      if (hidden(tx, y) || hidden(tx + w, y) || taken.some((t) => Math.abs(t[1] - y) < dy && tx < t[0] + t[2] + dx && tx + w + dx > t[0])) continue;
+      taken.push([tx, y, w]); titres.set(i, { i, gauche });
+    }
+    fondre(POINTS, points, ({ i, war }, a) => {
+      const e = D.events[i], [x, y, z] = project(e.p[0], e.p[1], lat, lon);
+      if (z <= 0.02) return;
+      c.globalAlpha = a * clamp((z - 0.02) * 6);
       if (war) { // un combat : pastille rouge barrée
         const r = ph ? 5.5 : 7;
         c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.fillStyle = '#d8483c'; c.fill(); c.lineWidth = 1.6; c.strokeStyle = '#fff6dd'; c.stroke();
         c.beginPath(); c.moveTo(x - r * 0.45, y - r * 0.45); c.lineTo(x + r * 0.45, y + r * 0.45); c.moveTo(x + r * 0.45, y - r * 0.45); c.lineTo(x - r * 0.45, y + r * 0.45); c.stroke();
       } else { c.beginPath(); c.arc(x, y, ph ? 3 : RANK[i] > 1 ? 4.2 : 3, 0, 6.2832); c.fillStyle = '#ffd58a'; c.fill(); c.lineWidth = 1.2; c.strokeStyle = 'rgba(40,24,0,.85)'; c.stroke(); }
-      // les noms apparaissent en zoomant (à une époque : ceux des combats tout de suite), là où il reste de la place
-      if (!sel && !local && (war ? !ph || view.z > 2 : view.z > (C.pays ? 1.2 : 3)) && labels < (ph ? 9 : ep ? 24 : 30)) {
-        const w = c.measureText(e.t).width;
-        const tx = x + 9 + w > W - 6 ? x - 9 - w : x + 9;
-        if (!taken.some((t) => Math.abs(t[1] - y) < 16 && tx < t[0] + t[2] && tx + w > t[0])) { label(c, taken, e.t, x, y); labels++; }
-      }
-    }
+    });
+    c.lineJoin = 'round'; c.lineWidth = 3.5; c.strokeStyle = 'rgba(6,10,18,.85)'; c.fillStyle = '#f7f1e2';
+    fondre(TITRES, titres, ({ i, gauche }, a) => {
+      const e = D.events[i], [x, y, z] = project(e.p[0], e.p[1], lat, lon);
+      if (z <= 0.02) return;
+      c.globalAlpha = a * clamp((z - 0.02) * 6);
+      const tx = gauche ? x - 9 - largeur(c, e.t) : x + 9;
+      c.strokeText(e.t, tx, y); c.fillText(e.t, tx, y);
+    });
+    c.restore();
     if (sel) {
       const [x, y, z] = project(sel.p[0], sel.p[1], lat, lon);
       if (z > 0.02) {
@@ -1422,7 +1578,7 @@
   const which = h === 'batailles' || D.batailles.some((b) => b.id === h) ? 'batailles' : h === 'axes' || D.axes.some((x) => x.id === h) ? 'axes' : 'chrono';
   try { if (localStorage.getItem('globe-plie')) fold(true, true); } catch (e) { /* panneau ouvert */ }
   const at = which === 'chrono' ? -1 : D[which].findIndex((s) => s.id === h);
-  RELIEF.load().then(() => kick());
+  RELIEF.load().then(() => { kick(); setTimeout(peindreMonde, 700); }); // la carte prête avant le premier zoom
   document.fonts?.ready.then(() => kick());
   layout(); build(which);
   setTimeout(chargerPays, 2500); // les frontières prêtes avant le premier toucher

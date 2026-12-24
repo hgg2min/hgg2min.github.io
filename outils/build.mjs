@@ -191,15 +191,17 @@ const asset = (name) => fs.readFileSync(path.join(ASSETS, name), 'utf8');
 fs.copyFileSync(path.join(ASSETS, 'site.css'), path.join(OUT, 'assets', 'site.css'));
 for (const n of ['icone-192.png', 'icone-512.png', 'icone-180.png', 'icone-32.png', 'icone-64.png', 'icone.svg', 'logo.svg', 'logo-inverse.svg', 'logo-cercle.svg']) fs.copyFileSync(path.join(ASSETS, n), path.join(OUT, 'assets', n));
 
-// Copie un dossier d'images, de films ou de sons en ajoutant au nom de chaque fichier l'empreinte de son contenu : quand il
-// change, son adresse change, et aucun appareil ne peut montrer l'ancien, gardé en mémoire, dans la nouvelle page.
-// Renvoie { nom du dépôt: nom publié }.
-const copierAvecEmpreinte = (dossier) => Object.fromEntries(fs.readdirSync(path.join(ASSETS, dossier)).map((n) => {
+// Copie une image, un film ou un son en ajoutant à son nom l'empreinte de son contenu : quand il change, son adresse change, et
+// aucun appareil ne peut montrer l'ancien, gardé en mémoire, dans la nouvelle page. Renvoie le nom publié.
+const avecEmpreinte = (dossier, n) => {
   const b = fs.readFileSync(path.join(ASSETS, dossier, n));
   const publie = n.replace(/\.\w+$/, (x) => '.' + createHash('sha1').update(b).digest('hex').slice(0, 8) + x);
+  fs.mkdirSync(path.join(OUT, 'assets', dossier), { recursive: true });
   fs.writeFileSync(path.join(OUT, 'assets', dossier, publie), b);
-  return [n, publie];
-}));
+  return publie;
+};
+// tout un dossier : { nom du dépôt: nom publié }
+const copierAvecEmpreinte = (dossier) => Object.fromEntries(fs.readdirSync(path.join(ASSETS, dossier)).map((n) => [n, avecEmpreinte(dossier, n)]));
 const PARCOURS = copierAvecEmpreinte('parcours');
 // l'écran d'entrée : images, positions du bouton, films et son calculés à l'avance (outils/entree/)
 const ENTREE = copierAvecEmpreinte('entree');
@@ -708,12 +710,13 @@ for (const n of fs.readdirSync(path.join(ASSETS, 'drapeaux'))) fs.copyFileSync(p
     const absents = [...P.frise, ...P.points].filter((q) => Number.isFinite(+q.y) && !annees.has(+q.y));
     if (absents.length) console.warn(`⚠ date(s) de placer.json absente(s) du globe : ${absents.map((q) => `${q.y} ${q.t}`).join(' ; ')}`);
   }
-  fs.copyFileSync(path.join(ASSETS, 'globe', 'terre.jpg'), path.join(OUT, 'assets', 'terre.jpg'));
-  // cartes posées sur le globe : la cuvette de Diên Biên Phu et les fonds du monde en relief
-  for (const f of ['dbp.png', 'terre-4k.webp', 'relief-monde.webp', 'relief-monde-4k.webp']) fs.copyFileSync(path.join(ASSETS, 'globe', f), path.join(OUT, 'assets', f));
+  // la carte posée sur la cuvette de Diên Biên Phu ; la photo de la Terre et ses altitudes portent leur empreinte dans leur nom,
+  // comme les images de l'accueil : un appareil n'affiche jamais une ancienne version
+  fs.copyFileSync(path.join(ASSETS, 'globe', 'dbp.png'), path.join(OUT, 'assets', 'dbp.png'));
+  const imagesGlobe = (t) => t.replace(/'assets\/((?:terre|altitudes)-[\w-]+\.webp)'/g, (m, n) => `'assets/globe/${avecEmpreinte('globe', n)}'`);
   // la géographie détaillée et les frontières, chargées par la page quand on en a besoin
   for (const f of fs.readdirSync(carte)) if (/^globe-(detail|front-\d+)\.json$/.test(f)) fs.copyFileSync(path.join(carte, f), path.join(OUT, f));
-  fs.writeFileSync(path.join(OUT, 'globe.html'), tpl('globe.html', { TITRE: esc(site.titre), DATA: JSON.stringify(G).replace(/</g, '\\u003c'), SCRIPT: asset('globe/relief.js') + asset('globe/globe.js') }));
+  fs.writeFileSync(path.join(OUT, 'globe.html'), tpl('globe.html', { TITRE: esc(site.titre), DATA: JSON.stringify(G).replace(/</g, '\\u003c'), SCRIPT: asset('globe/relief.js') + imagesGlobe(asset('globe/globe.js')) }));
 }
 
 // Outils de révision : page de choix
