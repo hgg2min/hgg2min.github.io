@@ -417,6 +417,11 @@ Dans le menu ⚙ (ou Maj + F) : l'interface disparaît (barres, menus, boutons),
 - Quand un événement est ouvert, son récit est mis en avant dans un encadré.
 - Sous chaque flèche : le moyen de déplacement et, quand il est connu, l'effectif (ordres de grandeur). Ces précisions s'écrivent dans `globe-mouvements.txt` (`année|libellé de la flèche|précision`) ; la construction signale une flèche militaire sans précision.
 
+## Textes courts (demande du 24/12)
+
+Pas de phrases d'explication inutiles : les pages n'ont plus de texte sous leur titre, et chaque outil a au plus une courte ligne. À garder pour les prochains ajouts.
+Sur la page **Outils de révision**, le bloc du quiz montre l'image du chapitre en cours (ou du thème, ou un globe pour le grand quiz), et le bouton des flashcards affiche le nombre de cartes à revoir.
+
 ## Barre du haut et outils de révision
 En haut à gauche : ☰ menu, accueil, lexique, et la toque **Outils de révision**, qui ouvre la page où l'on choisit son exercice (voir « Organisation des outils de révision »).
 

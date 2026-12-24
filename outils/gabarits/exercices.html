@@ -348,14 +348,14 @@ mark.cw.plus{background:color-mix(in srgb,#1C5FA8 18%,transparent)}
 
 <div class="lhead"><div class="wrap">
   <h1 id="xh">Page blanche</h1>
-  <p id="xp">Un sujet, un chrono : écris tout ce que tu sais, puis correction automatique avec une note sur 20 et les éléments manquants.</p>
+  <p id="xp" hidden></p>
 </div></div>
 
 <main class="wrap">
   <section class="pane" id="p-page-blanche">
     <div class="hgg-launch" data-ic="plume" >
       <h2>Page blanche</h2>
-      <p>Choisis ton sujet et ton temps, puis lance-toi : écris tout ce que tu sais.</p>
+      <p>Écris tout ce que tu sais.</p>
       <div id="pb-run"></div>
       <div class="lf"><span class="lt">Format</span><span class="seg" id="mode"><button type="button" data-m="pb">Sujet complet</button><button type="button" data-m="q">Question courte</button></span></div>
       <p class="note" id="modehelp" data-bulb="" data-bulb-at="prev"></p>
@@ -824,7 +824,7 @@ mark.cw.plus{background:color-mix(in srgb,#1C5FA8 18%,transparent)}
     const best = load('hgg-sprint', {}).best || 0, F = spFin();
     const R = spRun();
     if (R && HGG_RUN.live('sprint')) { HGG_GO('On reprend !'); return sprintStart(R); }
-    sp.innerHTML = `<div class="hgg-launch" >${window.HGG_ICONE ? HGG_ICONE('chrono', 'lw') : ''}<h2 class="lt">Mode 2 minutes</h2><p class="lf" style="text-align:center;color:var(--sub);margin:0">Dates, chiffres, citations, définitions : réponds au plus vite. Les réponses enchaînées rapportent un bonus ; tes erreurs partent dans « Mes erreurs ».</p>` +
+    sp.innerHTML = `<div class="hgg-launch" >${window.HGG_ICONE ? HGG_ICONE('chrono', 'lw') : ''}` +
       (R ? HGG_RUN.bar(`Partie en cours · ${Math.floor(R.left / 60)}:${String(R.left % 60).padStart(2, '0')} restantes · ${R.pts} points`) : '') +
       `${best ? `<p class="sp-best" style="text-align:center">Record : <b>${best} points</b></p>` : ''}<button class="go" type="button" id="spgo">${R ? 'Nouvelle partie' : 'Lancer le chrono'}</button>` +
       `${F && F.miss.length ? `<button class="sp-fin" type="button" id="spfin">Reprendre la correction de ta dernière partie · ${F.miss.length} erreur${F.miss.length > 1 ? 's' : ''}</button>` : ''}</div>`;
@@ -2126,8 +2126,6 @@ mark.cw.plus{background:color-mix(in srgb,#1C5FA8 18%,transparent)}
     // chaque exercice a sa propre page : titre, explication (?) et onglet du navigateur
     const xh = document.getElementById('xh'), T = { defi: 'Défi du jour', 'deux-minutes': 'Mode 2 minutes', dissert: 'Plan de dissertation', seance: 'Séance d\'apprentissage', qdc: 'Questions de cours' }[t] || 'Page blanche';
     if (xh && xh.firstChild && xh.firstChild.nodeType === 3) xh.firstChild.nodeValue = T;
-    const xp = document.getElementById('xp') || document.querySelector('.hgg-tip');
-    if (xp) xp.textContent = t === 'seance' ? 'De 15 min à 3 h : le site enchaîne des blocs d\'exercices variés, chacun terminé par des questions de cours notées sur 20. Gagne des points et monte en grade, d\'apprenti géopolitologue à secrétaire général de l\'ONU.' : t === 'qdc' ? 'De vraies questions de synthèse, comme en khôlle : tu réponds en quelques phrases, la correction te note sur 20 et te montre ce qui était attendu.' : t === 'dissert' ? 'Remets le plan d\'un sujet dans l\'ordre, puis range les exemples dans la bonne partie.' : t === 'ordres' ? 'Estime les chiffres clés du cours sur une règle : pile dessus = 10 points.' : t === 'deux-minutes' ? 'Deux minutes chrono : un maximum de bonnes réponses, bonus pour les séries.' : t === 'defi' ? '10 questions tirées de tes flashcards, une nouvelle série chaque jour.' : 'Un sujet, un chrono : écris tout ce que tu sais, puis correction automatique avec une note sur 20 et les éléments manquants.';
     document.title = T + document.title.replace(/^[^—]*/, ' ');
     document.querySelectorAll('.hgg-drawer a[href*="exercices.html"]').forEach((a) => { const h = a.getAttribute('href').split('#')[1]; const on = h === ((location.hash.slice(1) in { defi: 1, 'deux-minutes': 1, 'plan-dissertation': 1, seance: 1, 'questions-de-cours': 1 }) ? location.hash.slice(1) : 'page-blanche'); a.classList.toggle('here', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     // on quitte une page blanche en cours pour un autre exercice : elle est gardée, chrono arrêté, et reprend au retour

@@ -20,10 +20,12 @@ main.rev{padding-block:26px 72px;max-width:1160px}
 a:hover > .gbtn svg,a:hover .fleche{transform:translateX(5px)}
 .top3 > .gq{justify-content:flex-end;min-height:360px;padding:34px 38px;background:#0f1b33;color:#fff;border:1px solid light-dark(#0f1b33,#2b3a5c)}
 .gq .gk{margin-bottom:auto}
-.gq b{font:700 clamp(30px,3.6vw,46px)/1.08 "Source Serif 4",Georgia,serif;letter-spacing:-.02em;text-wrap:balance}
+.gq .gimg{position:absolute;right:28px;top:24px;width:min(230px,38%);height:auto;pointer-events:none}
+.top3 > .gq{position:relative}
+.gq b{max-width:calc(100% - 190px);font:700 clamp(30px,3.6vw,46px)/1.08 "Source Serif 4",Georgia,serif;letter-spacing:-.02em;text-wrap:balance}
 .gq small{margin-top:12px;font:500 15.5px/1.45 Inter,system-ui,sans-serif;opacity:.78}
 .gq .gbtn{margin-top:28px;padding:16px 24px;background:#fff;border-color:#fff;color:#0f1b33;font-size:16.5px}
-.gf,.gs{justify-content:space-between;padding:18px 0 4px;border-top:2px solid var(--ink)}
+.gf,.gs{justify-content:space-between;min-height:120px;padding:18px 0 4px;border-top:2px solid var(--ink)}
 .gf b,.gs b{font:700 clamp(23px,2.3vw,29px)/1.14 "Source Serif 4",Georgia,serif;letter-spacing:-.01em}
 .gf small,.gs small{margin-top:6px;color:var(--sub);font-size:14.5px;line-height:1.45}
 .gf .gbtn,.gs .gbtn{margin-top:14px}
@@ -67,6 +69,7 @@ a:hover > .gbtn svg,a:hover .fleche{transform:translateX(5px)}
 @keyframes ecin{from{opacity:0;transform:translateY(-4px)}}
 
 @media(max-width:900px){
+  .gq .gimg{width:110px;right:12px;top:12px}.gq b{max-width:calc(100% - 100px)}
   .top3{grid-template-columns:minmax(0,1fr);grid-template-areas:'gq' 'more' 'gf' 'gs'}
   .top3 > .gq{min-height:280px;padding:26px 22px}
   .tdb{grid-template-columns:repeat(3,minmax(0,1fr));padding:50px 20px 22px;gap:18px 14px}
@@ -91,30 +94,30 @@ a:hover > .gbtn svg,a:hover .fleche{transform:translateX(5px)}
 
 <div class="lhead"><div class="wrap">
   <h1>Outils de révision</h1>
-  <p>Commence par le quiz proposé : c'est l'exercice principal. Puis les flashcards et la séance de cours. Le reste est rangé plus bas.</p>
 </div></div>
 
 <main class="wrap rev">
   <section class="top3" aria-label="Les trois exercices principaux">
     <a class="gq" id="gq" href="quiz.html">
-      <span class="gk">Quiz · à faire maintenant</span>
+      <img class="gimg" id="gq-img" alt="" width="320" height="320">
+      <span class="gk">Quiz</span>
       <b id="gq-t">Le quiz du chapitre</b>
-      <small id="gq-s">20 questions, corrigées une à une</small>
+      <small id="gq-s"></small>
       <span class="gbtn"><span id="gq-b">Commencer</span><svg viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h28M24 1l5 4-5 4"/></svg></span>
     </a>
     <a class="gf" href="revision.html#go">
-      <span><span class="gk">Flashcards</span><b id="gf-t" style="display:block">Mes cartes du jour</b><small id="gf-s" style="display:block">Dates, chiffres, citations et définitions, au bon moment.</small></span>
-      <span class="gbtn">Réviser<svg viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h28M24 1l5 4-5 4"/></svg></span>
+      <b>Flashcards</b>
+      <span class="gbtn"><span id="gf-b">Réviser</span><svg viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h28M24 1l5 4-5 4"/></svg></span>
     </a>
     <a class="gs" href="exercices.html#seance">
-      <span><span class="gk">Séance de cours</span><b id="gs-t" style="display:block">De 15 minutes à 3 heures</b><small id="gs-s" style="display:block">Exercices variés, contrôles écrits, points et grades.</small></span>
+      <b>Séance de cours</b>
       <span class="gbtn"><span id="gs-b">Choisir la durée</span><svg viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h28M24 1l5 4-5 4"/></svg></span>
     </a>
     <p class="gmore"><a href="quiz.html">Choisir un autre quiz ou un autre chapitre</a></p>
   </section>
 
   <a class="tdb" id="tdb" href="progression.html">
-    <span class="tt"><span><b>Tableau de bord</b><small>Ton plan, ton classement, ta progression</small></span><svg class="fleche" viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h28M24 1l5 4-5 4"/></svg></span>
+    <span class="tt"><span><b>Tableau de bord</b></span><svg class="fleche" viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h28M24 1l5 4-5 4"/></svg></span>
     <span class="st"><b id="t-j" data-roule="t-j">–</b><small id="t-jl">aucune échéance repérée</small></span>
     <span class="st"><b id="t-p" data-roule="t-p">0</b><small>points</small></span>
     <span class="st"><b id="t-d" data-roule="t-d">0</b><small>points aujourd'hui</small></span>
@@ -124,10 +127,10 @@ a:hover > .gbtn svg,a:hover .fleche{transform:translateX(5px)}
   <section>
     <h2 class="sec">Jouer et se repérer</h2>
     <div class="liste">
-      <a class="it" href="placer.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM15.5 8.5l-2 5-5 2 2-5z"/></svg><span class="tx"><b>Placer</b><small>Dates sur la frise, lieux sur la carte, ordres de grandeur.</small></span></a>
-      <a class="it" href="globe.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 2.5 3 15.5 0 18M12 3c-3 2.5-3 15.5 0 18"/></svg><span class="tx"><b>Le globe</b><small>Les routes du commerce et les batailles, vues de la Terre.</small></span></a>
-      <a class="it" href="frises.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17h15a2 2 0 0 1 0 4H5a2 2 0 0 1-1-4zM6 17v-3.5h10V17M8.5 13.5V11h5v2.5M13.5 12h8M7 19h.01M10.5 19h.01M14 19h.01M17.5 19h.01"/></svg><span class="tx"><b>Frises</b><small>Les grandes phases d'un sujet, à apprendre puis replacer.</small></span></a>
-      <a class="it" href="exercices.html#deux-minutes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="tx"><b>Mode 2 minutes</b><small>Un sprint de rappel, n'importe où.</small></span></a>
+      <a class="it" href="placer.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM15.5 8.5l-2 5-5 2 2-5z"/></svg><span class="tx"><b>Placer</b><small>Date, lieu et chiffre.</small></span></a>
+      <a class="it" href="globe.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 2.5 3 15.5 0 18M12 3c-3 2.5-3 15.5 0 18"/></svg><span class="tx"><b>Le globe</b><small>Vois le monde bouger.</small></span></a>
+      <a class="it" href="frises.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17h15a2 2 0 0 1 0 4H5a2 2 0 0 1-1-4zM6 17v-3.5h10V17M8.5 13.5V11h5v2.5M13.5 12h8M7 19h.01M10.5 19h.01M14 19h.01M17.5 19h.01"/></svg><span class="tx"><b>Frises</b><small>Remets le temps en ordre.</small></span></a>
+      <a class="it" href="exercices.html#deux-minutes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="tx"><b>Mode 2 minutes</b><small>Un sprint de rappel.</small></span></a>
     </div>
   </section>
 
@@ -137,22 +140,22 @@ a:hover > .gbtn svg,a:hover .fleche{transform:translateX(5px)}
       <details class="ec" name="ecrit">
         <summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></svg><span class="tx"><b>La méthode</b><small>Apprendre à faire la dissertation.</small></span><svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14"/></svg></summary>
         <div class="sous">
-          <a href="methode.html#fiche"><span>Pas à pas<small>Les étapes, une à une</small></span><svg class="fleche" viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h28M24 1l5 4-5 4"/></svg></a>
-          <a href="methode.html#flashcards"><span>Phrases types<small>À apprendre par cœur</small></span><svg class="fleche" viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h28M24 1l5 4-5 4"/></svg></a>
+          <a href="methode.html#fiche"><span>Pas à pas</span><svg class="fleche" viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h28M24 1l5 4-5 4"/></svg></a>
+          <a href="methode.html#flashcards"><span>Phrases types</span><svg class="fleche" viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h28M24 1l5 4-5 4"/></svg></a>
         </div>
       </details>
       <details class="ec" name="ecrit">
-        <summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M2 10h20L12 3z"/></svg><span class="tx"><b>Dissertation et colle</b><small>S'entraîner comme le jour du concours.</small></span><svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14"/></svg></summary>
+        <summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M2 10h20L12 3z"/></svg><span class="tx"><b>Dissertation et colle</b><small>Comme le jour J.</small></span><svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14"/></svg></summary>
         <div class="sous">
-          <a href="exercices.html#plan-dissertation"><span>Dissertation<small>Vrais sujets, plan à construire</small></span><svg class="fleche" viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h28M24 1l5 4-5 4"/></svg></a>
-          <a href="kholles.html"><span>Colle<small>Préparation chronométrée, puis l'oral</small></span><svg class="fleche" viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h28M24 1l5 4-5 4"/></svg></a>
+          <a href="exercices.html#plan-dissertation"><span>Dissertation</span><svg class="fleche" viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h28M24 1l5 4-5 4"/></svg></a>
+          <a href="kholles.html"><span>Colle</span><svg class="fleche" viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h28M24 1l5 4-5 4"/></svg></a>
         </div>
       </details>
       <details class="ec" name="ecrit">
-        <summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C12 4 7 9 5.5 16L4 20l4-1.5C15 17 20 12 20 4zM5.5 16 13 9"/></svg><span class="tx"><b>Le cours par écrit</b><small>Restituer ce que tu sais, noté sur 20.</small></span><svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14"/></svg></summary>
+        <summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C12 4 7 9 5.5 16L4 20l4-1.5C15 17 20 12 20 4zM5.5 16 13 9"/></svg><span class="tx"><b>Le cours par écrit</b><small>Écris tout ce que tu sais.</small></span><svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14"/></svg></summary>
         <div class="sous">
-          <a href="exercices.html#questions-de-cours"><span>Questions de cours<small>Réponds en quelques phrases</small></span><svg class="fleche" viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h28M24 1l5 4-5 4"/></svg></a>
-          <a href="exercices.html#page-blanche"><span>Page blanche<small>Un sujet, un chrono, tout ce que tu sais</small></span><svg class="fleche" viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h28M24 1l5 4-5 4"/></svg></a>
+          <a href="exercices.html#questions-de-cours"><span>Questions de cours</span><svg class="fleche" viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h28M24 1l5 4-5 4"/></svg></a>
+          <a href="exercices.html#page-blanche"><span>Page blanche</span><svg class="fleche" viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h28M24 1l5 4-5 4"/></svg></a>
         </div>
       </details>
     </div>
@@ -161,9 +164,9 @@ a:hover > .gbtn svg,a:hover .fleche{transform:translateX(5px)}
   <section>
     <h2 class="sec">Relire et s'organiser</h2>
     <div class="liste trois">
-      <a class="it" href="carte-mentale.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span class="tx"><b>Cartes mentales</b><small>Chaque chapitre en carte : déplie, ouvre, teste-toi.</small></span></a>
-      <a class="it" href="essentiel.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg><span class="tx"><b>L'essentiel</b><small>Les éléments clés de chaque chapitre, et tes ★.</small></span></a>
-      <a class="it" href="revision.html#erreurs"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20zM12 10v4M12 17v.1"/></svg><span class="tx"><b>Mes erreurs</b><small>Tout ce que tu as raté, dans un seul paquet.</small></span><em class="bd" id="b-er" hidden></em></a>
+      <a class="it" href="carte-mentale.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span class="tx"><b>Cartes mentales</b><small>Relie tout, retiens tout.</small></span></a>
+      <a class="it" href="essentiel.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg><span class="tx"><b>L'essentiel</b><small>Les éléments clés de chaque chapitre.</small></span></a>
+      <a class="it" href="revision.html#erreurs"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20zM12 10v4M12 17v.1"/></svg><span class="tx"><b>Mes erreurs</b></span><em class="bd" id="b-er" hidden></em></a>
     </div>
   </section>
 </main>
@@ -181,10 +184,11 @@ a:hover > .gbtn svg,a:hover .fleche{transform:translateX(5px)}
   function quiz() {
     const R = ld('hgg-quiz-cours'), S = ld('hgg-quiz') || {};
     const fiche = (f) => DATA.fiches.find((x) => x.f === f);
+    const image = (x) => { $('gq-img').src = `assets/parcours/${(x && x.img) || 'globe-p.webp'}`; };
     const nom = (x) => x.eco ? `Éco ${x.n}` : `Chapitre ${x.n}${x.th > 1 ? ` · thème ${x.th}` : ''}`;
     if (R && R.i > 0 && R.i < R.of) {
       const c = R.ci >= 0 ? DATA.quiz[R.ci] : null, x = c && fiche(c);
-      set('gq-t', x ? x.t : 'Quiz en cours');
+      image(x); set('gq-t', x ? x.t : 'Quiz en cours');
       set('gq-s', `${x ? nom(x) + ' · ' : ''}question ${R.i + 1} sur ${R.of}`);
       set('gq-b', 'Reprendre'); $('gq').href = 'quiz.html#reprendre';
       return;
@@ -192,23 +196,21 @@ a:hover > .gbtn svg,a:hover .fleche{transform:translateX(5px)}
     for (let L = 1; L <= 3; L++) for (const f of DATA.quiz) {
       const s = S[`${f}|-1|0|${L}`], x = fiche(f);
       if (!x || (s && s.best >= 0.8 * (s.of || 20))) continue;
-      set('gq-t', x.t);
-      set('gq-s', `${nom(x)} · niveau ${L} · 20 questions${s ? ` · ton record : ${s.best}/${s.of || 20}` : ''}`);
+      image(x); set('gq-t', x.t);
+      set('gq-s', `${nom(x)} · niveau ${L}`);
       $('gq').href = `quiz.html#go=${f},${L}`;
       return;
     }
-    set('gq-t', 'Le grand quiz'); set('gq-s', 'Tous les chapitres mélangés. Tu as réussi chaque chapitre aux trois niveaux.'); $('gq').href = 'quiz.html#tout';
+    image(null); set('gq-t', 'Le grand quiz'); set('gq-s', 'Tous les chapitres'); $('gq').href = 'quiz.html#tout';
   }
   // les flashcards : ce qui est à revoir aujourd'hui (la journée bascule à 4 h du matin)
   function cartes() {
     const srs = ld('hgg-srs') || {}, fin = new Date(); if (fin.getHours() >= 4) fin.setDate(fin.getDate() + 1); fin.setHours(4, 0, 0, 0);
     let n = 0; for (const k in srs) { const s = srs[k]; if (s && s.s && s.s !== 'new' && s.due < fin.getTime()) n++; }
-    set('gf-t', n ? `${fmt(n)} carte${n > 1 ? 's' : ''} à revoir` : Object.keys(srs).length > 1 ? 'Tes révisions sont à jour' : 'Mes cartes du jour');
-    if (!n && Object.keys(srs).length > 1) set('gf-s', 'Tu peux découvrir de nouvelles cartes.');
+    set('gf-b', n ? `Réviser ${fmt(n)} carte${n > 1 ? 's' : ''}` : 'Réviser');
   }
   function seance() {
-    if (!ld('hgg-seance-cours')) return;
-    set('gs-t', 'Ta séance t\'attend'); set('gs-s', 'Elle est gardée là où tu l\'as laissée.'); set('gs-b', 'Reprendre');
+    if (ld('hgg-seance-cours')) set('gs-b', 'Reprendre');
   }
   function tableau() {
     const P = ld('hgg-plan'), today = new Date(); if (today.getHours() < 4) today.setDate(today.getDate() - 1);

@@ -234,7 +234,7 @@ window.addEventListener('pagereveal', function (e) {
     [['.lhead > .wrap', ':scope > h1', ':scope > p'], ['.side .hd', 'h1', '.help']].forEach(function (r) {
       var box = document.querySelector(r[0]); if (!box) return;
       var h1 = box.querySelector(r[1]), ps = box.querySelectorAll(r[2]);
-      if (!h1 || !ps.length || box.querySelector('.hgg-bulb')) return;
+      if (!h1 || !ps.length || box.querySelector('.hgg-bulb') || !Array.prototype.some.call(ps, function (p) { return p.textContent.trim(); })) return;
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'hgg-bulb'; b.textContent = '?';
       b.title = 'À quoi sert cette page ?'; b.setAttribute('aria-label', 'À quoi sert cette page ?'); b.setAttribute('aria-expanded', 'false');

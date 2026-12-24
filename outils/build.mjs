@@ -747,7 +747,12 @@ const revFiches = [...fiches].sort((a, b) => a.eco - b.eco || a.mod - b.mod || a
 fs.writeFileSync(path.join(OUT, 'reviser.html'), tpl('reviser.html', {
   TITRE: esc(site.titre), AVION: asset('avion.js'),
   DATA: JSON.stringify({
-    fiches: revFiches.map((f) => ({ f: f.file, n: f.ch, th: f.th, eco: !!f.eco, t: f.court.replace(/^Éco · /, '') })),
+    fiches: revFiches.map((f) => {
+      // l'image du chapitre (parcours.json), sinon celle du thème, sinon le globe
+      const v = (parcours.chapitres[`${f.mod}-${f.th}-${f.ch}`] || {}).visuel, t = (parcours.themes[`${f.mod}-${f.th}`] || {}).visuel;
+      const img = [!f.eco && v, !f.eco && t].find((n) => n && fs.existsSync(path.join(ROOT, 'outils', 'assets', 'parcours', `${n}-p.webp`)));
+      return { f: f.file, n: f.ch, th: f.th, eco: !!f.eco, t: f.court.replace(/^Éco · /, ''), ...(img ? { img: path.basename(PARCOURS[`${img}-p.webp`] || `${img}-p.webp`) } : {}) };
+    }),
     quiz: QUIZ_FICHIERS,
   }).replace(/</g, '\\u003c'),
 }));
