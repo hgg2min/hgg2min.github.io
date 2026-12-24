@@ -113,10 +113,10 @@
           traits += k * reste; sol += s * reste;
         }
         // 2. l'altitude : le monde entier, puis les tuiles fines, sans les formes trop petites pour se voir à cette distance.
-        // Sous la couleur d'un camp, seulement les grandes masses : un relief détaillé sous une couleur vive scintille
+        // Sous la couleur d'un camp, à peine adouci
         vec2 T = vec2(textureSize(alt, 0)); float pas = max(length(ux * T), length(uy * T)), teinte = smoothstep(.2, .5, traits.a) * eraA;
-        float h = monts(uv, log2(pas * mix(1.3, 4.5, teinte)));
-        float fa = finA * (1. - teinte), fb = finB * (1. - teinte);
+        float h = monts(uv, log2(pas * mix(1.3, 1.8, teinte)));
+        float fa = finA, fb = finB;
         if (fa > 0. || fb > 0.) {
           float s = sin(lat0 + dlat), dm = atanh(clamp(2. * cos(lat0 + dlat * .5) * sin(dlat * .5) / (1. - s * S), -.999999, .999999)); // écart en projection de Mercator
           h = fine(fines, frect, fpos.xy, vec2(dlon, -dm) * fech.x, fine(finesA, prect, fpos.zw, vec2(dlon, -dm) * fech.y, h, fb), fa);
