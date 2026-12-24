@@ -37,7 +37,8 @@ Contre le scintillement de la fusée : pas de grain ajouté, un flottement lent 
 - `moteur/moteur.cpp` : le calcul des images (rayons, ombres, reflets, éclairage indirect précalculé, fumée, flamme, flou de mouvement et de profondeur).
 - `moteur/fumee.cpp` : la simulation de la vapeur et de la fumée du décollage.
 - `moteur/haut.cpp` : la vue d'altitude (nuages, mer, côte vue du ciel).
-- `scripts/son.py` : la bande-son, plan par plan, avec les moments du film en haut du fichier.
+- `scripts/son.py` : la bande-son, plan par plan, avec les moments du film en haut du fichier ; il mélange aussi la musique aux bruitages (`MIXAGE`, `GAIN_MUSIQUE`).
+- `scripts/musique.py` : la partition d'orchestre, écrite en doubles croches. `REPERES` relie la grille des doubles croches aux coupes du film : si une coupe change, il suffit d'y changer l'instant.
 
 ## Tout refaire
 
@@ -95,7 +96,8 @@ python -I scripts/lance.py fixe.py telephone 1080 2339 4 fixe/t.npz ; python -I 
 python -I scripts/logo.py fontes/noto-serif-display-latin-800-normal.woff2 -30 -34
 
 # 7. le son (son.json donne les valeurs à recopier dans SONS, dans entree.js)
-python -I scripts/lance.py son.py son.wav && ffmpeg -i son.wav -c:a libmp3lame -b:a 128k site/son.mp3
+sudo apt install fluidsynth musescore-general-soundfont      # l'orchestre de la musique
+python -I scripts/lance.py son.py son.wav && ffmpeg -i son.wav -c:a libmp3lame -b:a 192k site/son.mp3
 ```
 
 `s0_site.py` affiche la place exacte du bouton dans l'image (« css poses ») : si le cadrage du pupitre change, recopier ces valeurs dans `#sp-poses` (`accueil.html`).
@@ -106,5 +108,5 @@ Pour changer un seul plan : modifier `scripts/plans.py`, effacer son dossier dan
 
 - La côte de Cap Canaveral vue du ciel : contient des données Copernicus Sentinel modifiées (2024), image Sentinel-2 du 24 février 2024. La mention figure en bas de l'accueil : la garder tant que le film est utilisé.
 - Polices Archivo et Noto Serif Display : licence SIL Open Font.
-- Son : aucun enregistrement, tout est fabriqué par `son.py`.
+- Bruitages : aucun enregistrement, tout est fabriqué par `son.py`. Musique : composée pour le film (`musique.py`) et jouée avec la banque de sons libre MuseScore_General (S. Christian Collins, Frank Wen, Michael Cowgill, Versilian Studios ; licence MIT, parties CC0 et domaine public).
 - La fusée ressemble à un lanceur moderne à étage réutilisable, sans marque ni logo : seulement HGG et un petit drapeau français.

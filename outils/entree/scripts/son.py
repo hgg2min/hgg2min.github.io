@@ -1,8 +1,10 @@
-# Le son de l'entrée, entièrement fabriqué par le calcul (aucun enregistrement) : bouton, alarme, portes du silo, vapeur,
-# allumage, décollage, caméra de bord, largage, chute, arrivée d'HGG, puis les petits sons des éléments de l'accueil.
+# Le son de l'entrée. Les bruitages sont entièrement fabriqués par le calcul (aucun enregistrement) : bouton, alarme, portes du
+# silo, vapeur, allumage, décollage, caméra de bord, largage, chute, arrivée d'HGG, puis les petits sons des éléments de l'accueil.
+# La musique vient de musique.py : une partition jouée par un orchestre d'échantillons libres, calée sur les coupes du film.
 # Usage : python -I scripts/lance.py son.py sortie.wav     (écrit aussi sortie.json : où commence chaque son)
 import numpy as np, sys, json, wave
 from scipy.signal import fftconvolve, butter, sosfilt, sosfiltfilt
+from scipy.ndimage import maximum_filter1d, uniform_filter1d
 
 SR = 48000
 PI2 = 2 * np.pi
@@ -632,6 +634,153 @@ def nuages(P):
     P.pose(HGG + 0.05, fort(salle(o, CIEL, 0.42, 0.75), -19.5))
 
 
+MIXAGE = {  # gain (dB), place (-1 à gauche, 1 à droite), coupe-bas et coupe-haut (Hz), part de salle, chaleur (saturation)
+    'basses tenues': (1, 0.15, 28, 2200, 0.25, 0),
+    'celli tenues': (2, 0.25, 45, 5000, 0.30, 0),
+    'altos tenues': (2, 0.12, 120, 9000, 0.40, 0),
+    'violons2 tenues': (0, -0.10, 180, 14000, 0.45, 0),
+    'violons tenues': (1, -0.30, 220, 15000, 0.45, 0),
+    'celli': (10, 0.25, 70, 7000, 0.25, 1.5),
+    'altos': (10, 0.10, 140, 9000, 0.28, 1.2),
+    'basses': (4, 0.20, 35, 3500, 0.20, 1.5),
+    'violons': (10, -0.35, 220, 14000, 0.30, 0),
+    'violons tremolo': (5, -0.30, 250, 12000, 0.45, 0),
+    'altos tremolo': (5, 0.15, 160, 9000, 0.45, 0),
+    'violons aigus': (0, -0.15, 350, 13000, 0.60, 0),
+    'violons theme': (8, -0.25, 280, 15000, 0.45, 0),
+    'violons2 theme': (5, 0.05, 220, 14000, 0.45, 0),
+    'cors': (6, -0.18, 90, 6000, 0.50, 1.0),
+    'cors theme': (6, -0.15, 90, 8000, 0.42, 1.6),
+    'cors accords': (5, 0.10, 160, 7000, 0.45, 1.2),
+    'cuivres': (6, 0.05, 90, 10000, 0.35, 1.8),
+    'trompettes': (6, 0.14, 200, 13000, 0.40, 1.0),
+    'trombones': (-1, 0.22, 60, 7000, 0.30, 2.2),
+    'tuba': (-1, 0.05, 28, 3000, 0.22, 2.0),
+    'choeur': (5, 0.0, 140, 12000, 0.60, 0),
+    'choeur theme': (6, 0.0, 200, 12000, 0.65, 0),
+    'cloches': (3, 0.20, 200, 12000, 0.60, 0),
+    'harpe': (5, -0.30, 120, 13000, 0.50, 0),
+    'taiko': (6, 0.0, 38, 7000, 0.35, 2.0),
+    'grosse caisse': (9, 0.0, 26, 4000, 0.30, 2.0),
+    'timbales': (2, 0.18, 40, 7000, 0.35, 1.0),
+    'cymbales': (3, 0.05, 350, 16000, 0.30, 0),
+    'caisse claire': (3, -0.12, 160, 13000, 0.35, 0),
+}
+
+
+def rugir(notes, dur, ouvre):
+    """le grand cuivre grave des bandes-annonces : des dents de scie qui s'ouvrent puis se referment"""
+    t = np.arange(n_(dur)) / SR
+    r = np.random.default_rng(31)
+    o = np.zeros((2, len(t)))
+    e = np.minimum(1, t / 0.035) * np.exp(-np.maximum(0, t - 0.25) / (dur * 0.34))
+    fc = 140 + ouvre * np.exp(-(((t - 0.16) / 0.30) ** 2)) + 0.35 * ouvre * np.exp(-t / 0.8)
+    for q, g in notes:
+        for k in range(6):
+            f = q * 2 ** (r.normal(0, 7) / 1200)
+            ph = PI2 * f * t + r.uniform(0, 6.28)
+            h = np.arange(1, min(40, int(5200 / f)) + 1)
+            y = sum(np.sin(j * ph) / j / np.sqrt(1 + (j * f / fc) ** 4) for j in h)
+            a = (k / 5 - 0.5) * 1.2
+            o += g * np.stack((y * (1 - a), y * (1 + a)))
+    o = np.tanh(1.6 * o * e / (np.abs(o * e).max() + 1e-9))
+    return fondu(o, 0.002, 0.2)
+
+
+def musique(P):
+    """l'orchestre (scripts/musique.py) : les bruitages s'effacent un peu devant lui, sauf l'allumage"""
+    from musique import COUPE, orchestre
+
+    O = orchestre()
+    n = P.x.shape[1]
+    sec = np.zeros((2, n))
+    salle_ = np.zeros((2, n))
+    for nom, x in O.items():
+        g, p, bas, haut, part, chaud = MIXAGE[nom]
+        x = passe(np.pad(x, ((0, 0), (0, n)))[:, :n], bas, haut) * db(g)
+        if chaud:
+            m = np.abs(x).max() + 1e-9
+            x = np.tanh(chaud * x / m) / np.tanh(chaud) * m
+        x = np.stack((x[0] * min(1, 1 - p), x[1] * min(1, 1 + p)))
+        sec += x
+        salle_ += x * part
+        if nom == 'cymbales':  # la même cymbale à l'envers, qui aspire vers les temps forts
+            for fin, d, v in ((COUPE, 1.5, -4), (LARGUE - 0.02, 1.2, -3), (HGG - 0.02, 0.8, -7)):
+                i = n_(ALLUME)
+                y = fondu(x[:, i : i + n_(d)], 0.004, 0.1)[:, ::-1] * db(v)
+                j = n_(fin)
+                sec[:, j - y.shape[1] : j] += y
+                salle_[:, j - y.shape[1] : j] += 0.4 * y
+    for t, notes, d, o, v in (
+        (A, ((36.71, 1), (73.42, 0.8), (110, 0.4)), 1.9, 420, -15),
+        (B, ((36.71, 1), (73.42, 0.9), (110, 0.5), (116.54, 0.25)), 1.5, 800, -14),
+        (ALLUME, ((36.71, 1), (73.42, 0.9), (110, 0.5), (146.83, 0.4)), 1.6, 1300, -13),
+        (LARGUE, ((58.27, 1), (116.54, 0.7), (174.61, 0.4)), 1.4, 1300, -14),
+        (HGG, ((36.71, 1), (73.42, 0.9), (110, 0.5), (146.83, 0.35)), 2.4, 1000, -14),
+    ):
+        y = fort(rugir(notes, d, o), v)
+        j = n_(t)
+        y = y[:, : n - j]
+        sec[:, j : j + y.shape[1]] += y
+        salle_[:, j : j + y.shape[1]] += 0.3 * y
+    for t, f, v in ((A, 36.7, -15), (B, 36.7, -12), (LARGUE, 58.3, -13), (HGG, 36.7, -12)):  # l'impact, très grave
+        u = np.arange(n_(1.8)) / SR
+        y = np.tanh(1.8 * np.sin(PI2 * np.cumsum(f * (1 + 1.3 * np.exp(-u / 0.05))) / SR) * np.exp(-u / 0.45)) * np.minimum(1, u / 0.003)
+        y = fort(np.stack((y, y)), v)
+        j = n_(t)
+        y = y[:, : n - j]
+        sec[:, j : j + y.shape[1]] += y
+    hall = ri(
+        3.0,
+        ((120, 2.6), (500, 2.5), (2000, 2.0), (6000, 1.1)),
+        23,
+        0.022,
+        ((0.019, 0.35, -0.7), (0.029, 0.30, 0.7), (0.043, 0.22, -0.3), (0.061, 0.18, 0.4)),
+    )
+    m = sec + np.stack([fftconvolve(salle_[k], hall[k])[:n] for k in (0, 1)]) * 0.9
+    t = np.arange(n) / SR
+    m *= cle(
+        t,
+        (0, 1),
+        (COUPE, 1),
+        (COUPE + 0.09, 0.12),
+        (ALLUME - 0.01, 0.05),
+        (ALLUME, 1),
+        (HGG - 0.14, 0.92),
+        (HGG - 0.07, 0.30),
+        (HGG - 0.012, 0.25),
+        (HGG - 0.004, 1.12),
+        (HGG + 0.8, 1.12),
+        (POSE, 1),
+        (DUR, 1),
+    )  # le silence avant l'allumage, et une respiration juste avant HGG
+    e = np.sqrt(uniform_filter1d((m**2).mean(0), n_(0.12)))
+    s = db(-19)
+    m *= np.where(e > s, (np.maximum(e, 1e-9) / s) ** -0.28, 1)  # resserre un peu les écarts, comme au mastering
+    m += 0.35 * passe(m, 4500, None, 1)
+    m = passe(m, 26, None)
+    P.x *= db(
+        cle(
+            t,
+            (0, -2.5),
+            (ALLUME - 0.2, -2.5),
+            (ALLUME, -2),
+            (ALLUME + 0.35, -2.5),
+            (ALLUME + 1.0, -7),
+            (D, -7),
+            (D + 0.1, -4.5),
+            (LARGUE, -4.5),
+            (LARGUE + 0.6, -6.5),
+            (HGG, -6),
+            (DUR, -5),
+        )
+    )
+    P.x += m * db(GAIN_MUSIQUE)
+
+
+GAIN_MUSIQUE = -3.0
+
+
 def petits():
     """les éléments de l'accueil : un souffle qui vient d'un côté, puis un petit choc rond, accordé sur l'accord d'HGG"""
     S = {}
@@ -662,16 +811,13 @@ def petits():
 
 if __name__ == '__main__':
     P = Piste(DUR)
-    for q in (relais, alarme, vapeur, portes, montee, moteurs, bord, largage, nuages):
+    for q in (relais, alarme, vapeur, portes, montee, moteurs, bord, largage, nuages, musique):
         q(P)
         print(q.__name__, flush=True)
-    x = P.x
-    x = passe(x, 24, None, 2)
+    x = passe(P.x * db(-2), 24, None, 2)
     # l'accord d'HGG doit s'entendre : le reste s'efface devant lui ; limiteur doux à la fin
     e = np.abs(x).max(0)
     w = n_(0.004)
-    from scipy.ndimage import maximum_filter1d, uniform_filter1d
-
     g = 1 / np.maximum(1, maximum_filter1d(e, 2 * w) / 0.80)
     x = x * uniform_filter1d(g, 2 * w)
     x = fondu(x, 0.002, 0.9)
