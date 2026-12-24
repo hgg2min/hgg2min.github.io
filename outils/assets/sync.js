@@ -153,7 +153,7 @@ window.HGG_CLOUD = {
     const P = window.HGG_PTS, w = P ? Math.round(P.week()) : 0, wk = P ? P.weekId() : '';
     const k = 'hgg-xp-sent', last = localStorage.getItem(k), sig = user.uid + ':' + xp + ':' + w + ':' + wk;
     if (last === sig && !force) return true;
-    const g = window.HGG_RANK ? window.HGG_RANK.now().k : 0;
+    const g = window.HGG_RANK ? window.HGG_RANK.ix(xp) : 0;
     await setDoc(doc(db, 'classement', user.uid), { nom: pseudo(), xp, g, w, wk, at: Date.now() }, { merge: true });
     try { localStorage.setItem(k, sig); } catch (e) {}
     return true;

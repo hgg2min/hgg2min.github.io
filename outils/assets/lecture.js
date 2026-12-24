@@ -225,7 +225,7 @@
 
   var last = -1, barH = 0;
   function update() {
-    if (bar.offsetHeight !== barH) { barH = bar.offsetHeight; document.documentElement.style.setProperty('--hgg-bar-h', barH + 'px'); }
+    if (bar.offsetHeight !== barH) { barH = bar.offsetHeight; document.documentElement.style.setProperty('--hgg-bar-h', (barH + 8) + 'px'); }   // barre posée à 8 px du bord
     var y = bar.getBoundingClientRect().bottom + 40, i = -1;
     items.forEach(function (it, k) { if (it.t.getBoundingClientRect().top <= y) i = k; });
     var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);

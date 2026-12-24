@@ -42,15 +42,16 @@ Si tu fais tes fiches avec Claude, demande-lui simplement de « garder exactemen
 
 ## L'encyclopédie (lexique + dates)
 
-La page **Encyclopédie** (ancien « Lexique général », icône livre en haut) réunit **tous les termes** et **toutes les dates** des fiches, avec **une seule barre de recherche** pour les deux.
+La page **Encyclopédie** (icône livre en haut) réunit **tous les termes** et **toutes les dates** des fiches, avec **une seule barre de recherche** pour les deux. Comme partout sur le site, il y a **une seule chose à faire d'abord** : ici, chercher.
 
-- **En haut, la frise des dates** (« Où tombent les dates ») : une barre par année (par tranche de 5 ans sur téléphone, plus une barre « avant 1900 »). Les pics sont les **années charnières**, étiquetées (1919, 1945, 1989…). Survoler une barre montre ses dates ; **toucher une barre filtre** la recherche sur cette année (les mots tapés sont gardés : `guerre froide` + barre 1962 → `guerre froide 1962`) ; la retoucher, ou « Effacer la date ✕ », enlève la date. Avec un mot tapé, la frise ne montre que les dates de ta recherche.
+- **En arrivant** : « Que veux-tu retrouver ? », une grande barre de recherche, des exemples à toucher (Yalta, Bandung, 1956), la frise des années, puis trois portes : **Parcourir de A à Z**, **Toutes les dates**, **L'essentiel**. Rien n'est choisi d'office (avant, le premier acteur de l'alphabet s'affichait). « ← Revenir à la recherche » ramène à cet accueil.
+- **La frise des années charnières** : une barre par année (par 5 ans sur téléphone, plus « av. 1900 »), les grandes années étiquetées. **Le détail se lit juste en dessous** (et non plus dans une bulle qui suivait la souris et se coupait dans une petite fenêtre) : l'année en grand, le nombre de dates, ses principaux repères et « Tout voir → ». Survole une barre (ordinateur) ou touche-la (téléphone). Toucher une barre filtre la recherche sur cette année (les mots tapés sont gardés : `guerre froide` + barre 1962 → `guerre froide 1962`) ; la retoucher, ou « Effacer la date ✕ », enlève la date.
 - **Les termes façon dictionnaire** : chaque ligne = pastille de couleur (catégorie), nom, définition en une ligne. Choisir un terme ouvre **sa fiche** : catégorie, ◎ L'essentiel, définition, liens vers ses articles, **ses dates clés** en mini-frise (repères des frises qui le concernent, sinon dates de son article ; chaque date ouvre l'article) et **Voir aussi** (termes du même article puis du même chapitre).
-- **Sur ordinateur** : la page prend **toute la largeur de l'écran**, coupée en **trois colonnes** : **📖 Termes** à gauche, **la fiche du terme choisi** au centre (le meilleur résultat est choisi d'office ; ↑ ↓ dans la barre de recherche parcourent la liste), **📅 Dates** à droite. Chaque volet défile pour lui-même et garde son en-tête (filtres, lettres ou décennies). À côté de la barre, le total : « 11 termes · 30 dates ».
-- **Sur téléphone** : toucher un terme déplie sa fiche juste dessous (un seul ouvert à la fois). La même barre, et juste dessous deux onglets **Termes** et **Dates** avec le nombre de résultats de chacun ; ils restent collés sous la barre du haut quand tu fais défiler. Taper une date (`1956`, `mai 1968`, `années 60`) ouvre tout seul l'onglet Dates ; revenir à un mot ramène aux Termes. Quand l'autre onglet a des résultats et pas celui-ci, son compteur passe en rouge.
+- **Les dates** : rangées par **période** (Avant 1914, 1914 – 1945, 1945 – 1991, Depuis 1991), puis par **année** ; les raccourcis de période sautent au bon endroit. Deux filtres : **Les repères** (ceux des frises, par défaut) ou **Tout** (aussi toutes les dates en rouge écrites dans les articles). Dès qu'on tape une recherche, on voit « Tout ». L'année cherchée est surlignée. Touche une date pour lire son article ; « Voir sur les frises → » ouvre la même recherche sur la page Frises.
+- **Sur ordinateur** : en parcourant ou en cherchant, **trois colonnes** : **Termes** à gauche, **la fiche du terme** au centre, **Dates** à droite, chacune défilant pour elle-même. Pendant une recherche, le meilleur résultat est choisi d'office (↑ ↓ parcourent la liste).
+- **Sur téléphone** : toucher un terme déplie sa fiche juste dessous (un seul ouvert à la fois). Deux onglets **Termes** et **Dates** avec leur nombre de résultats restent collés sous la barre du haut. Taper une date (`1956`, `mai 1968`, `années 60`) ouvre tout seul l'onglet Dates ; quand l'autre onglet a des résultats et pas celui-ci, son compteur passe en rouge.
 - **Ce qu'on peut taper** : un mot (`Suez`), une année (`1956`), une période (`1947-1950`), un mois (`mai 1968`), une décennie (`années 60`), un siècle (`XIXe`), ou une date et un mot (`1919 Versailles`).
-- **Les dates** (872) : les **repères des frises** (frises thématiques et frises du cours, avec leur explication) et **toutes les dates écrites dans les articles des fiches** (chaque date en rouge du cours, avec sa phrase, le chapitre et l'article). Filtres : **Toutes · ★ Repères des frises · Dans les articles**. L'année cherchée est surlignée dans la phrase. Touche une date pour lire son article ; « Voir sur les frises → » ouvre la même recherche sur la page Frises.
-- **Retour** : après avoir lu un article, « ← Revenir à l'encyclopédie » rouvre la même recherche, le même onglet, le même terme ouvert et la même position dans chaque volet.
+- **Retour** : après avoir lu un article, « ← Revenir à l'encyclopédie » rouvre la même recherche, le même onglet, le même terme et la même position.
 - Les dates sont recalculées à chaque publication (fichier `dates.json`) à partir de `frises-themes.json` et des fiches : dater une phrase dans une fiche (en rouge) l'ajoute à l'encyclopédie.
 
 ## Changer un titre, le nombre de sous-chapitres d'un thème…
@@ -182,7 +183,7 @@ Page **Exercices** (icône crayon dans la barre du haut) :
 Les sujets se mettent à jour tout seuls quand tu ajoutes ou modifies une fiche.
 
 ## Quiz
-Page **Quiz** (Outils de révision → Chaque jour) :
+Page **Quiz** (Outils de révision, le grand bouton en tête) :
 - En haut de la page, **trois grandes cases** choisissent la sorte de quiz ; une seule est affichée à la fois (le choix est gardé, clé `hgg-quiz-mode`) :
   - **Un chapitre** : les chapitres sont des **cartes** (numéro, titre, nombre de questions) rangées sous **Thème 1, Thème 2, Éco** ; la carte choisie est entourée. Dessous, le quiz du chapitre (3 niveaux), puis « Ou une seule partie du chapitre » : une ligne par partie (I, II, III…) avec ses 3 niveaux à droite, qui affichent le meilleur score (case pleine quand le niveau est réussi à 80 %). Au téléphone, les cartes vont 2 par ligne, et toucher un chapitre fait descendre directement à son quiz ;
   - **Chapitres au choix** : les mêmes cartes, avec une case à cocher ; une ligne rappelle les chapitres cochés, avec « Tout décocher » (voir plus bas) ;
@@ -280,7 +281,7 @@ Pour corriger un texte : ouvre le fichier sur GitHub, clique sur le crayon, chan
 - **Partir lire le cours ou le lexique puis revenir** : la reprise n'est jamais perdue. Après un quiz, le Mode 2 minutes ou « Faire le point », elle se rouvre au même endroit (mêmes textes dépliés) quand tu reviens sur la page, même par le menu. Le Mode 2 minutes propose aussi, sous « Lancer le chrono », **« Reprendre la correction de ta dernière partie »** (jusqu'à ce que tu relances une partie). En flashcards, les cartes « À revoir » de la séance restent dans « Faire le point » tant que l'onglet est ouvert (6 h au plus), même après un rechargement.
 
 ## Méthode de la dissertation
-Page **Méthode de la dissertation** (Outils de révision, grande carte en tête de « Rédiger et passer l'oral » ; aussi en lien sous l'exercice Plan de dissertation). Le contenu reprend la méthode de la dissertation distribuée en classe, **reformulée** (rien n'est copié mot pour mot, ni nom ni coordonnées du professeur, pas de PDF : les documents du Drive de la classe ne doivent pas être diffusés en dehors du groupe). Les exemples de sujets sont ceux des concours 2024. Cinq onglets (au téléphone : Méthode, Flashcards, Formulation, Intro, Grille) :
+Page **Méthode de la dissertation** (Outils de révision → « Rédiger et passer l'oral » → **La méthode** ; aussi en lien sous l'exercice Plan de dissertation). Le contenu reprend la méthode de la dissertation distribuée en classe, **reformulée** (rien n'est copié mot pour mot, ni nom ni coordonnées du professeur, pas de PDF : les documents du Drive de la classe ne doivent pas être diffusés en dehors du groupe). Les exemples de sujets sont ceux des concours 2024. Cinq onglets (au téléphone : Méthode, Flashcards, Formulation, Intro, Grille) :
 - **Fiche méthode** : en haut, deux grandes cartes pour choisir sa façon de lire, **🧭 Pas à pas** ou **📋 Aide-mémoire** (la carte choisie passe en violet, le choix est retenu), puis une bande des **chiffres clés** (4 h, 1 h 15 de brouillon au plus, 20–30 lignes d'intro, 2–4 parties, 8 pages max. à Ecricome).
   - **Pas à pas** : à gauche, les 11 étapes rangées par phase avec leur durée (L'épreuve · Brouillon 1 h – 1 h 15 · Rédaction ≈ 2 h 30 · Relecture 10–15 min) ; sur téléphone, une rangée d'onglets numérotés qui défile. À droite, l'étape choisie : sa phase, son titre, **« en une phrase »**, les points de la méthode, puis un encadré **À retenir** (✓ à faire, ✕ à éviter). « Compris · étape suivante » marque l'étape comme lue (✓ dans la liste, barre de progression, **+5 points** la première fois). Les étapes : les trois épreuves (Essec, ESCP, Ecricome, oral), ce que la copie doit faire, le brouillon, la problématique, le plan détaillé, le type de plan (avec les sujets 2024), l'introduction, le développement, la conclusion, le style et la forme, la gestion des quatre heures.
   - **L'introduction modèle, surlignée étape par étape** (dans l'étape « L'introduction ») : 4 sujets au choix ; « Étape suivante ▸ » surligne tour à tour l'amorce, la définition des termes, les bornes, la problématisation, la problématique et l'annonce du plan, chacune avec sa couleur, son numéro et sa note (« Tout surligner » / « Effacer »). Toucher un passage surligné rallume sa note. Lien direct vers l'exercice « Remettre l'intro ».
@@ -303,7 +304,7 @@ Page **Khôlles & annales** (Outils de révision) :
 
 ## Le globe (chronologie, batailles et grands axes)
 
-Page **Globe** (menu ☰, ou Outils de révision → « Se repérer » → « Le globe »). La page tient sur un seul écran : à gauche (en bas sur téléphone) le panneau **Chronologie**, à droite la **Terre**.
+Page **Globe** (menu ☰, ou Outils de révision → « Jouer et se repérer » → « Le globe »). La page tient sur un seul écran : à gauche (en bas sur téléphone) le panneau **Chronologie**, à droite la **Terre**.
 
 ### Le panneau
 
@@ -396,15 +397,22 @@ Les pages d'outils ont un titre compact ; le petit « ? » à côté explique à
 Dès qu'un exercice commence (flashcards, page blanche, défi du jour, Placer après la première réponse, khôlle), la barre du haut, le fil d'Ariane, le titre, les onglets et les réglages disparaissent : l'exercice remonte dans le haut de l'écran, au centre, là où le regard se pose. Le petit bouton **✕ Quitter** en haut à gauche fait tout réapparaître. Tout revient aussi automatiquement à la fin de l'exercice.
 
 ## Tableau de bord (ex-« Ma progression »)
-Page **Ma progression** : chaque article des fiches est **lu** (resté au moins 3 secondes à l'écran en lisant la fiche), **travaillé** (vu en flashcard, page blanche, question ou Placer) ou **maîtrisé** (flashcard espacée d'au moins 21 jours, au moins 14/20 à l'écrit, ou réussite répétée dans Placer). Barres par chapitre, détail article par article, et liste « À travailler en priorité ».
+
+Page **Tableau de bord** (`progression.html`), dans l'ordre :
+
+1. **La chose à faire maintenant**, dans un grand bloc bleu nuit où l'avion traverse une fois : la prochaine tâche du jour avec un seul bouton **Commencer**, le compte à rebours **J-…** jusqu'à la prochaine échéance, la liste des tâches du jour (cochées toutes seules), la barre du jour et « n sur m faits ». La première tâche est toujours le **quiz** (le quiz à finir, ou le prochain chapitre pas encore réussi), puis les flashcards, Mes erreurs, le défi du jour et un exercice tournant. Sans plan : « Choisis ta prochaine échéance » et **Créer mon plan**.
+2. Deux colonnes : **Classement** et **Échéances** (plan, agenda, rappel).
+3. **Mes statistiques**, repliées (un clic les ouvre ; lien direct `progression.html#stats`) : flashcards, calendrier des révisions, progression dans le programme.
+
+La progression compte chaque article des fiches comme **lu** (resté au moins 3 secondes à l'écran), **travaillé** (vu en flashcard, page blanche, question ou Placer) ou **maîtrisé** (flashcard espacée d'au moins 21 jours, au moins 14/20 à l'écrit, ou réussite répétée dans Placer). Les couleurs des graphiques sont un seul camaïeu de bleus.
 
 ## Mode concentration
 Dans le menu ⚙ (ou Maj + F) : l'interface disparaît (barres, menus, boutons), la page passe en plein écran et un minuteur Pomodoro démarre (25 min de travail, 5 min de pause, avec un bip). Le mode suit d'une page à l'autre ; « Quitter » sur la pastille en bas à droite pour en sortir.
 
 ## Barre du haut et outils de révision
-En haut à gauche : ☰ menu, accueil, lexique, et la toque **Outils de révision**, qui ouvre la page où l'on choisit son exercice : page blanche (texte), flashcards, carte mentale, plus le défi du jour et L'essentiel.
+En haut à gauche : ☰ menu, accueil, lexique, et la toque **Outils de révision**, qui ouvre la page où l'on choisit son exercice (voir « Organisation des outils de révision »).
 
-**Barre en verre** (sur toutes les pages) : la barre est transparente et floute ce qui passe derrière, la **flèche retour** est dedans, tout à gauche, et le titre du site n'y est plus. Restent ☰, accueil, lexique, outils de révision, le fil d'Ariane et la roue des réglages. Sur le globe, la carte continue derrière la barre.
+**Barre en verre** (« liquid glass », sur toutes les pages sauf l'accueil) : posée à quelques pixels des bords, **angles à peine arrondis**, un verre qui floute ce qui passe derrière, un fin reflet en haut et une ombre douce. La **flèche retour** est dedans, tout à gauche ; restent ☰, accueil, lexique, outils de révision, le fil d'Ariane et la roue des réglages. Sur téléphone, un titre trop long se termine par « … ». Dans les fiches, la barre d'avancement court **dans le bas de la barre en verre** ; sur un petit écran, les deux bouts de la barre ne deviennent pleins que quand des liens défilent dessous. Sur le globe, la carte continue derrière la barre. Code : `outils/assets/nav.js` (classe `hgg-verre`).
 
 ## Calendrier de la prépa (accueil)
 Du début de la prépa (1re année) jusqu'au concours (2e année), une grille par année : une case par jour sur ordinateur, une case par semaine sur téléphone. Semaines faites en vert foncé, semaine en cours en vert clair, aujourd'hui en rouge, concours en jaune. Il avance tout seul. Les dates sont dans **`programme.json`** : `"debutPrepa": "2026-09-01"` et `"concours": "2028-04-12"` (année-mois-jour). Change la date du concours quand la date officielle est connue. Si la case du calendrier est étroite (petite fenêtre, zoom du navigateur, téléphone), il passe automatiquement à une case par semaine au lieu d'une case par jour.
@@ -451,7 +459,8 @@ Un clic (ou Échap) pendant le film passe directement à l'accueil. Si le film n
 Technique : rien n'est dessiné en direct, donc pas de ralentissement. Tout est calculé à l'avance et rangé dans `outils/assets/entree/` : une version pour ordinateur (`ordinateur-…`) et une pour téléphone tenu droit (`telephone-…`), avec chacune le fond (`silo`), le pupitre détouré (`pupitre`), les 11 positions du bouton (`bouton`), le `film` et le ciel de l'accueil (`ciel`, `ciel-nuit`, `devant`) ; `son.mp3` contient tous les sons à la suite. La page les assemble avec `outils/assets/entree.js` : le moment d'arrivée de chaque élément et son bruit sont dans le tableau `ARRIVEES`. La descente vers l'accueil est l'animation `sp-descend`, dans `accueil.html` ; tout en haut du ciel de la page (`.vue::before`, dans `parcours.css`) se trouvent les couleurs de la dernière image du film : si on change la fin du film, il faut les reprendre. Le film n'est pas compris dans le téléchargement « hors ligne » du site : chaque appareil garde le sien la première fois qu'il le lit (sans lui, le bouton mène directement à l'accueil). À la publication, `build.mjs` ajoute au nom de chaque fichier de l'entrée et des globes l'empreinte de son contenu (`ordinateur-film.b7cac5f8.mp4`) : quand un film, une image ou un son change, son adresse change aussi, et aucun appareil ne peut rejouer l'ancien ; `sw.js` efface alors l'ancien film. Pour refaire le film, une image ou le son : `outils/entree/LISEZMOI.md`.
 
 ## Placer : frise et carte
-Page **Placer** (dans Outils de révision), séries de 10 notées sur 20, filtrables par chapitre :
+Page **Placer** (dans Outils de révision), séries de 10 notées sur 20, filtrables par chapitre. Cinq onglets : **Frise**, **Carte**, **Géographie**, **Ordres de grandeur** (10 chiffres clés à estimer sur une règle, une série peut être reprise ; record gardé) et **Classement**. Le panneau de lancement ne montre que le bouton **Commencer** et une ligne qui résume les réglages ; **Réglages +** les déplie.
+
 - **Frise chronologique** : un événement s'affiche, clique ou glisse sur la frise pour choisir la date (− / + ou les flèches du clavier pour ajuster). **Zoome** (🔍 +, molette ou touche +) pour passer de l'année au mois, puis au jour. Barème : 10 points pour la bonne année (2 de moins par année d'écart), **+0,5 pour le bon mois**, **+0,5 pour le bon jour** (quand le mois et le jour sont connus).
 - **Carte, conflits et lieux** : clique à l'endroit de l'événement. Tous les points si tu es dans la zone verte, puis de moins en moins selon la distance.
 - **Carte, organisations** : clique sur les pays membres pour les colorier. Un État de l'époque formé de plusieurs pays actuels (URSS, Tchécoslovaquie, Autriche-Hongrie…) se sélectionne d'un coup. Correction : trouvés en vert, manquants en rouge, en trop en orange.
@@ -545,21 +554,16 @@ Navigation : sur PC, les frises et le jeu Placer utilisent toute la largeur de l
 
 ## Organisation des outils de révision
 
-La page « Outils de révision » range les exercices en 4 sections de grandes cartes. Toute la carte est cliquable : il n'y a plus de bouton « Commencer » ni de rangée de petits raccourcis.
+La page « Outils de révision » suit la règle **« une seule chose à faire en premier »** :
 
-| Section | Cartes |
-|---|---|
-| Chaque jour | Séance de cours (grande carte), Mode 2 minutes, Flashcards, Quiz, Défi du jour |
-| Rédiger et passer l'oral | Méthode de la dissertation (grande carte), Page blanche, Questions de cours, Dissertation, Khôlles |
-| Se repérer | Placer, Frises, Le globe, Ordres de grandeur |
-| Relire et organiser | Cartes mentales, L'essentiel, Mes erreurs |
+1. **En tête** : un grand bloc bleu nuit avec **le quiz à faire maintenant** (le quiz en cours, sinon le premier chapitre pas encore réussi, niveau 1 partout, puis 2, puis 3) et un seul bouton. À côté (au-dessous sur téléphone) : **Flashcards** (nombre de cartes du jour) et **Séance de cours**. Sous le bloc, « Choisir un autre quiz ou un autre chapitre ».
+2. **Tableau de bord** : un bandeau avec l'avion, l'échéance (J-…), les points et les points du jour.
+3. **Jouer et se repérer** : Placer (frise, carte, géographie, ordres de grandeur), Le globe, Frises, Mode 2 minutes.
+4. **Rédiger et passer l'oral**, en trois boutons qui s'ouvrent : **La méthode** (les étapes, les phrases types), **Dissertation et colle** (vrais sujets avec le plan à construire, khôlle chronométrée), **Le cours par écrit** (questions de cours, page blanche).
+5. **Relire et s'organiser** : Cartes mentales, L'essentiel, Mes erreurs.
 
-Des pastilles blanches s'affichent sur certaines cartes :
-- « ▶ Séance en cours » quand une séance a été interrompue ;
-- le nombre d'erreurs à revoir aujourd'hui ;
-- le nombre de quiz réussis.
-
-En haut, le bandeau « Tableau de bord » (avec l'avion) mène aux statistiques des flashcards, au plan de révision et à la progression par chapitre. Si un plan est en cours, le bandeau affiche le compte à rebours (J-…).
+Le **défi du jour** n'est plus sur cette page : il reste dans la liste du jour du tableau de bord et dans le menu.
+Les liens des boutons vont droit à l'exercice : `quiz.html#go=<fiche>,<niveau>`, `quiz.html#reprendre`, `quiz.html#tout`, `revision.html#go`.
 
 ## Roulettes de sélection
 
@@ -578,6 +582,7 @@ Il faut republier `firestore.rules` dans la console Firebase pour que les noms s
 
 Le style de l'accueil et de l'intro, étendu à tout le site :
 
+- **Une seule chose à faire d'abord** sur chaque page (comme Uber : commander ; Duolingo : sa leçon), puis le reste, rangé et accessible.
 - **Trois couleurs** : blanc (le fond), encre bleu nuit (le texte, les grands blocs, le bouton principal) et bleu (les liens, les repères). En mode sombre, les mêmes, inversées. Le vert et le rouge ne servent qu'à dire juste ou faux.
 - **Le code couleur du cours ne change pas** : notion surlignée en turquoise, date en rouge, acteur en vert, lieu en violet-rose, chiffre en or.
 - **Titres** en Source Serif 4, sans majuscules partout ; texte en Inter. La police pochoir n'est plus utilisée.
@@ -602,7 +607,7 @@ Le style de l'accueil et de l'intro, étendu à tout le site :
 
 - Icônes communes au trait (casque, char, avion, colombe, mur, chaîne brisée, boussole…) dans `outils/assets/icones.js`. Chaque frise thématique choisit la sienne avec le champ `ic` de `frises-themes.json`.
 - Frises thématiques (21) : icône au trait, titres en serif, couleurs adoucies. L'onglet « Frises du cours » a été supprimé.
-- Page Outils de révision : une liste claire, avec « Séance de cours » en bleu nuit et une icône au trait par exercice.
+- Page Outils de révision : voir « Organisation des outils de révision » (le quiz en grand, le reste en filets fins).
 
 ## Lancement des exercices (partout pareil)
 
@@ -627,7 +632,7 @@ Ce qui est gardé, exercice par exercice :
 | Défi du jour | la question où tu en es, ton score | le jour même (le défi change chaque jour) |
 | Mode 2 minutes | les cartes, les points, les erreurs, **le temps restant** (le chrono se met aussi en pause quand tu quittes l'appli ou verrouilles le téléphone) | 1 jour |
 | Plan de dissertation | le sujet, les parties déjà ordonnées, les exemples rangés | 3 jours |
-| Ordre de grandeur | les 10 chiffres tirés, la question en cours, les points | 3 jours |
+| Ordre de grandeur (Placer) | les 10 chiffres tirés, la question en cours, les points | 3 jours |
 | Questions de cours | la série, **ta réponse en train d'être écrite**, les corrections déjà faites | 3 jours |
 | Séance d'apprentissage | tout (voir plus bas) | 20 h |
 | Quiz | la question en cours, le score, les erreurs (bandeau noir « Quiz en cours ») | jusqu'à la fin du quiz |
@@ -714,7 +719,7 @@ Après chaque réponse, la fiche de l'événement s'affiche en grand, en haut de
 ## Nouveaux exercices
 - **Mode 2 minutes** : sprint de rappel chronométré, combo et record.
 - **Plan de dissertation** : remettre dans l'ordre les parties d'un sujet, puis ranger des exemples dans la bonne partie.
-- **Ordre de grandeur** : estimer un chiffre clé du cours sur une règle (10 points si pile dessus).
+- **Ordre de grandeur** : estimer un chiffre clé du cours sur une règle (10 points si pile dessus). Il est désormais dans **Placer → Ordres de grandeur** (l'ancienne adresse `exercices.html#ordres-de-grandeur` y renvoie).
 - **Page blanche** : la correction surligne ta réponse : en vert ce qui rapporte des points, en jaune ce qui est à moitié juste, en orange les dates à vérifier, en bleu le contexte « bien vu en plus ».
 
 ## Dans les fiches (téléphone)
@@ -827,21 +832,15 @@ Dans **Placer → Frise**, une série de 10 dates est toujours tirée dans **un 
 - Sur l'accueil du site, « Reprendre où j'en étais » n'affiche plus que la dernière page ouverte, avec les erreurs et le plan s'il y en a.
 
 ## Tableau de bord : cockpit et agenda
-- **Disposition**
-  - L'avion et les compteurs des flashcards restent en haut.
-  - En dessous, l'écran est coupé en deux : à gauche, le plan jusqu'à la prochaine échéance, en grand, qui reste visible quand on fait défiler ; à droite, les statistiques.
-  - La page utilise toute la largeur de l'écran.
-- **Animation de démarrage**
-  - Chaque instrument s'allume l'un après l'autre.
-  - L'anneau « Nombre de cartes » garde son dessin et se déroule en cercle, dans le sens des aiguilles d'une montre, pendant que le total défile.
-  - Les barres poussent, le calendrier se remplit et tous les nombres défilent depuis 0.
-  - Rien de tout cela ne s'anime si l'appareil demande de réduire les animations.
-- **Mon agenda** (dans le plan) : le site repère tes **DS et colles de géopolitique** et en fait ton échéance.
+
+- **Disposition** : voir « Tableau de bord (ex-« Ma progression ») » plus haut.
+- **L'avion** traverse le grand bloc une seule fois, avec sa traînée (rien ne s'anime si l'appareil demande de réduire les animations). Code : `outils/assets/avion.js` (`HGG_AVION`).
+- **Mon agenda** (dans les échéances) : le site repère tes **DS et colles de géopolitique** et en fait ton échéance.
   - Il retient un événement dont le titre ou la description contient « DS », « devoir surveillé », « colle », « khôlle », « interro » ou « concours blanc », **et** « géopo », « HGG », « GG », « histoire » ou « géographie ».
   - Les autres matières (maths, anglais…) sont ignorées.
   - Google Agenda : bouton « Connecter Google Agenda ». Google demande l'autorisation de lire ton agenda, sans rien modifier. L'accès dure une heure et n'est pas enregistré : clique sur « Actualiser » quand ton agenda change.
-  - Apple Calendrier : il n'existe pas d'accès direct depuis un site. Exporte ton calendrier en fichier .ics (sur Mac : app Calendrier → Fichier → Exporter) puis « Importer un .ics ». Les fichiers .ics de Google ou de l'ENT marchent aussi.
-  - La prochaine échéance devient ton plan automatiquement, avec la mention « 📅 repéré dans ton agenda ».
+  - Apple Calendrier : il n'existe pas d'accès direct depuis un site. Exporte ton calendrier en fichier .ics (sur Mac : app Calendrier → Fichier → Exporter) puis « Ajouter un autre .ics ». Les fichiers .ics de Google ou de l'ENT marchent aussi.
+  - La prochaine échéance devient ton plan automatiquement, avec la mention « repéré dans ton agenda ».
   - Un plan que tu as réglé toi-même n'est jamais remplacé avant sa date.
   - « Viser celle-ci » choisit une autre échéance.
 - **Réglage à faire une fois** (console Google Cloud du projet Firebase `hgg-cb0c6`) :
@@ -858,7 +857,8 @@ Les mauvaises réponses sont d'abord choisies parmi des éléments qui apparaiss
 Les liens vers le cours s'ouvrent dans le même onglet ; au retour, le quiz (ou la séance) reprend tout seul.
 
 ## Tableau de bord : classement et grades
-Sous le plan (colonne de gauche qui suit le défilement) : ton grade, les deux barres vers le suivant (points, maîtrise du programme), tes points **aujourd'hui / cette semaine / au total**, l'échelle des 13 grades et le **classement final** des comptes, avec deux onglets : **Depuis le début** (total des points) et **Cette semaine** (points gagnés depuis lundi, 4 h du matin). En dessous, trois volets : **D'où viennent tes points** (barre par exercice), **Barème** (ce que rapporte chaque exercice ; lien direct : `progression.html#points`) et **Les 13 grades**.
+
+Dans la colonne de gauche : ton **titre** (selon tes points), **une seule jauge** « Prochain titre : … encore N pts » avec ses bornes, tes points **aujourd'hui / cette semaine** et la part du programme maîtrisée, puis le **classement** des comptes avec deux onglets : **Depuis le début** et **Cette semaine** (depuis lundi, 4 h du matin). En dessous, trois volets : **D'où viennent tes points**, **Barème** (lien direct : `progression.html#points`) et **Les 13 grades**.
 
 ## Points, grades et classement (assets/rang.js)
 **Tous les exercices du site rapportent des points**, qui comptent pour les grades et le classement.
@@ -900,23 +900,23 @@ Pour changer un barème : les points calculés (flashcards, page blanche, khôll
 - Classement : chaque compte publie dans `classement` son total (`xp`), son grade (`g`), ses points de la semaine (`w`) et la semaine concernée (`wk`, le lundi) — à la connexion, 20 s après un gain, et à l'ouverture du tableau de bord.
 
 ### Grades
-Chaque grade demande des points ET une part du programme des deux ans maîtrisée (33 chapitres ; un chapitre pas encore en ligne compte 60 articles non maîtrisés). Le dernier n'est atteignable qu'en apprenant tous les chapitres des deux années. La maîtrise par chapitre est enregistrée par le tableau de bord (`hgg-maitrise`).
+Un grade ne dépend **que des points** (depuis le 24/12/2026 : avant, il demandait aussi une part du programme maîtrisée, calculée seulement quand on ouvrait le tableau de bord, et les titres semblaient faux). La part du programme maîtrisée (`hgg-maitrise`) reste affichée comme information.
 
-| Grade | Points | Programme maîtrisé |
-|---|---|---|
-| Apprenti géopolitologue | 0 | – |
-| Lecteur de cartes | 1 000 | – |
-| Stagiaire au Quai d'Orsay | 3 000 | 1 % |
-| Analyste | 6 000 | 3 % |
-| Attaché d'ambassade | 12 000 | 6 % |
-| Conseiller diplomatique | 20 000 | 10 % |
-| Consul | 32 000 | 15 % |
-| Premier conseiller | 50 000 | 22 % |
-| Ambassadeur | 75 000 | 30 % |
-| Négociateur de traités | 110 000 | 40 % |
-| Commissaire européen | 160 000 | 55 % |
-| Ministre des Affaires étrangères | 230 000 | 72 % |
-| Secrétaire général de l'ONU | 320 000 | 95 % |
+| Grade | Points |
+|---|---|
+| Apprenti géopolitologue | 0 |
+| Lecteur de cartes | 1 000 |
+| Stagiaire au Quai d'Orsay | 3 000 |
+| Analyste | 6 000 |
+| Attaché d'ambassade | 12 000 |
+| Conseiller diplomatique | 20 000 |
+| Consul | 32 000 |
+| Premier conseiller | 50 000 |
+| Ambassadeur | 75 000 |
+| Négociateur de traités | 110 000 |
+| Commissaire européen | 160 000 |
+| Ministre des Affaires étrangères | 230 000 |
+| Secrétaire général de l'ONU | 320 000 |
 
 ## Agenda : plusieurs .ics
 On peut importer plusieurs fichiers .ics (Pronote, colloscope, Apple…) ; chacun est gardé à part (✕ pour le retirer) et les échéances sont fusionnées.
@@ -975,7 +975,7 @@ On peut importer plusieurs fichiers .ics (Pronote, colloscope, Apple…) ; chacu
 
 ## Icônes (Safari, écran d'accueil) et affichage téléphone
 - Icônes déclarées avec `?v=ICON_V` (empreinte de `icone-180.png` + `logo.svg`, calculée par build.mjs) : quand le logo change, Safari, l'écran d'accueil et le manifeste reprennent la nouvelle image au lieu de l'ancienne en cache. Favicons PNG 32 et 64 px (`icone-32.png`, `icone-64.png`, faits depuis `logo.svg`) en plus du SVG.
-- Outils de révision sur téléphone : la grande case du haut prend une seule rangée et une case restée seule prend toute la largeur (plus de trou à côté de Quiz).
+- Outils de révision sur téléphone : le quiz d'abord, puis « Choisir un autre quiz », les flashcards et la séance, l'un sous l'autre.
 - Crédit « site conçu par Matéo… » : sur téléphone, en bas de page au lieu d'être collé par-dessus le contenu.
 
 ## Questions plus exigeantes (citations pièges, chiffres datés)

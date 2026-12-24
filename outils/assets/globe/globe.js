@@ -187,7 +187,7 @@
   function layout() {
     const top = Math.max(header?.offsetHeight || 0, Math.round(wrap.getBoundingClientRect().top + scrollY));
     wrap.style.setProperty('--top', (explore ? 0 : top) + 'px');
-    barre = explore ? 0 : header?.offsetHeight || 0; // la carte passe aussi derrière la barre en verre
+    barre = explore || !header ? 0 : Math.round(header.getBoundingClientRect().bottom + scrollY); // la carte passe aussi derrière la barre en verre
     wrap.style.setProperty('--barre', barre + 'px');
     W = stage.clientWidth; H = stage.clientHeight; DPR = Math.min(devicePixelRatio || 1, 2);
     // la carte aussi nette que les noms : elle ne se redessine que quand elle change

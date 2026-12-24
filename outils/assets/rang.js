@@ -4,23 +4,23 @@
 //   - calculés à partir de ce qui est déjà enregistré : flashcards révisées et mûres, pages blanches, khôlles, séries Placer ;
 //   - le registre des points (hgg-pts) : chaque exercice y inscrit ce qu'il rapporte, réponse par réponse (HGG_PTS.add).
 //   (hgg-xp : les points des séances et des quiz d'avant le registre, toujours comptés)
-// Grades = des points ET une part du programme des DEUX ans maîtrisée : le dernier grade exige d'avoir appris tous les chapitres.
+// Grades = les points seulement (le titre suit toujours les points) ; la part du programme maîtrisée est affichée à côté, à titre d'information.
 (function () {
   var ld = function (k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
   var GRADES = [
-    { xp: 0, m: 0, t: 'Apprenti géopolitologue', c: '#8a93a8', d: 'M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z' },
-    { xp: 1000, m: 0, t: 'Lecteur de cartes', c: '#76819a', d: 'M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20zM9 4v13.5M15 6.5V20' },
-    { xp: 3000, m: 0.01, t: 'Stagiaire au Quai d\'Orsay', c: '#64708a', d: 'M8 3h8v5l-4 2.5L8 8zM12 10.5V21M7 21h10M5 13h14' },
-    { xp: 6000, m: 0.03, t: 'Analyste', c: '#54607c', d: 'M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.5 15.5 21 21' },
-    { xp: 12000, m: 0.06, t: 'Attaché d\'ambassade', c: '#45638f', d: 'M4 8h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM9 8V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V8M3 13.5h18' },
-    { xp: 20000, m: 0.1, t: 'Conseiller diplomatique', c: '#3560a0', d: 'M20 4C12 4 7 9 6 17l-2 3M6 17c5 0 9-2.5 11-7M9 13h5' },
-    { xp: 32000, m: 0.15, t: 'Consul', c: '#2459ae', d: 'M12 3a6 6 0 1 1 0 12 6 6 0 0 1 0-12zM9 14.2 7.5 21l4.5-2.2 4.5 2.2-1.5-6.8M10 9l1.5 1.5L14.5 7.5' },
-    { xp: 50000, m: 0.22, t: 'Premier conseiller', c: '#1f4f9d', d: 'M5 20V9l7-5 7 5v11zM9 20v-6h6v6M12 4v3' },
-    { xp: 75000, m: 0.3, t: 'Ambassadeur', c: '#1d4488', d: 'M6 21V3.5M6 4h12l-2.5 4.5L18 13H6' },
-    { xp: 110000, m: 0.4, t: 'Négociateur de traités', c: '#1a3a73', d: 'M4 20h7M15 4l5 5-9.5 9.5H5.5v-5zM13 6l5 5' },
-    { xp: 160000, m: 0.55, t: 'Commissaire européen', c: '#17305e', d: 'M12 3.5l.9 1.8 2 .3-1.45 1.4.35 2L12 8.1 10.2 9l.35-2L9.1 5.6l2-.3zM5.5 11.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.9-1.8.9.35-2-1.45-1.4 2-.3zM18.5 11.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.9-1.8.9.35-2-1.45-1.4 2-.3zM12 15.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.9-1.8.9.35-2-1.45-1.4 2-.3z' },
-    { xp: 230000, m: 0.72, t: 'Ministre des Affaires étrangères', c: '#132649', d: 'M3 9.5 12 4l9 5.5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18' },
-    { xp: 320000, m: 0.95, t: 'Secrétaire général de l\'ONU', c: '#0f1b33', d: 'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM3 12h18M12 3c-3.2 3.6-3.2 14.4 0 18M12 3c3.2 3.6 3.2 14.4 0 18' },
+    { xp: 0, t: 'Apprenti géopolitologue', c: '#8a93a8', d: 'M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z' },
+    { xp: 1000, t: 'Lecteur de cartes', c: '#76819a', d: 'M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20zM9 4v13.5M15 6.5V20' },
+    { xp: 3000, t: 'Stagiaire au Quai d\'Orsay', c: '#64708a', d: 'M8 3h8v5l-4 2.5L8 8zM12 10.5V21M7 21h10M5 13h14' },
+    { xp: 6000, t: 'Analyste', c: '#54607c', d: 'M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.5 15.5 21 21' },
+    { xp: 12000, t: 'Attaché d\'ambassade', c: '#45638f', d: 'M4 8h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM9 8V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V8M3 13.5h18' },
+    { xp: 20000, t: 'Conseiller diplomatique', c: '#3560a0', d: 'M20 4C12 4 7 9 6 17l-2 3M6 17c5 0 9-2.5 11-7M9 13h5' },
+    { xp: 32000, t: 'Consul', c: '#2459ae', d: 'M12 3a6 6 0 1 1 0 12 6 6 0 0 1 0-12zM9 14.2 7.5 21l4.5-2.2 4.5 2.2-1.5-6.8M10 9l1.5 1.5L14.5 7.5' },
+    { xp: 50000, t: 'Premier conseiller', c: '#1f4f9d', d: 'M5 20V9l7-5 7 5v11zM9 20v-6h6v6M12 4v3' },
+    { xp: 75000, t: 'Ambassadeur', c: '#1d4488', d: 'M6 21V3.5M6 4h12l-2.5 4.5L18 13H6' },
+    { xp: 110000, t: 'Négociateur de traités', c: '#1a3a73', d: 'M4 20h7M15 4l5 5-9.5 9.5H5.5v-5zM13 6l5 5' },
+    { xp: 160000, t: 'Commissaire européen', c: '#17305e', d: 'M12 3.5l.9 1.8 2 .3-1.45 1.4.35 2L12 8.1 10.2 9l.35-2L9.1 5.6l2-.3zM5.5 11.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.9-1.8.9.35-2-1.45-1.4 2-.3zM18.5 11.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.9-1.8.9.35-2-1.45-1.4 2-.3zM12 15.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.9-1.8.9.35-2-1.45-1.4 2-.3z' },
+    { xp: 230000, t: 'Ministre des Affaires étrangères', c: '#132649', d: 'M3 9.5 12 4l9 5.5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18' },
+    { xp: 320000, t: 'Secrétaire général de l\'ONU', c: '#0f1b33', d: 'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM3 12h18M12 3c-3.2 3.6-3.2 14.4 0 18M12 3c3.2 3.6 3.2 14.4 0 18' },
   ];
   // tout le programme des deux ans : 33 chapitres ; un chapitre pas encore en ligne compte pour 60 articles non maîtrisés
   var CH_TOTAL = 33, PER_CH = 60;
@@ -49,8 +49,8 @@
     tot += Math.max(0, CH_TOTAL - n) * PER_CH;
     return { share: tot ? got / tot : 0, done: got, total: tot };
   }
-  function ix(pts, share) { var k = 0; GRADES.forEach(function (g, i) { if (pts >= g.xp && share >= g.m - 1e-9) k = i; }); return k; }
-  function now() { var s = score(), m = mastery(); return { pts: s, m: m, k: ix(s, m.share) }; }
+  function ix(pts) { var k = 0; GRADES.forEach(function (g, i) { if (pts >= g.xp) k = i; }); return k; }
+  function now() { var s = score(); return { pts: s, m: mastery(), k: ix(s) }; }
   window.HGG_RANK = { GRADES: GRADES, score: score, mastery: mastery, ix: ix, now: now, derived: derived, B: B };
 
   // ---------- registre des points (hgg-pts, synchronisé) ----------

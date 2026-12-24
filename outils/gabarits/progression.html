@@ -15,7 +15,7 @@ main{padding-block:18px 48px}
 .wrap{max-width:min(1800px,100%)}
 @media(min-width:900px){main.wrap,.lhead>.wrap{padding-left:max(24px,2vw);padding-right:max(24px,2vw)}}
 /* statistiques */
-#fc{--ok:#1C5FA8;--ko:#D9622B;--s0:#D6E3F3;--s1:#9DBFE7;--s2:#5A8FD0;--s3:#1C5FA8;--c0:#257de0;--c1:#f2a600;--c2:#e0457f;--c3:#008a17;--c4:#6a4ce2}
+#fc{--ok:#0f1b33;--ko:#9db4da;--s0:#d5e0f2;--s1:#9db4da;--s2:#4f74b3;--s3:#0f1b33;--c0:#e3e8f1;--c1:#b9cbe8;--c2:#7f9ecf;--c3:#3b62a6;--c4:#0f1b33}
 /* tableau de bord : tout sur un écran d'ordinateur portable, sans défiler */
 .dash{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
 .dash .tiles{grid-column:1/-1;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:0}
@@ -56,7 +56,7 @@ main{padding-block:18px 48px}
 .chl li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chl li em{font-style:normal;text-align:right;color:var(--sub);font-variant-numeric:tabular-nums}
 .chl .pbar{min-width:0}
-[data-theme=dark] #fc{--ok:#5B9BE6;--ko:#E07A3F;--s0:#2A3444;--s1:#2F5A8C;--s2:#4C86CF;--s3:#8DB6E8;--c0:#338ced;--c1:#d28e05;--c2:#e24d8b;--c3:#0aac23;--c4:#9887ef}
+[data-theme=dark] #fc{--ok:#dbe6f8;--ko:#4a6494;--s0:#233050;--s1:#3a5489;--s2:#6e93cf;--s3:#cfdcf3;--c0:#222c42;--c1:#34476e;--c2:#54709f;--c3:#8fabd8;--c4:#e3ebf8}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
 .tile{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px}
 .tile b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
@@ -84,32 +84,53 @@ main{padding-block:18px 48px}
 .chart details table{border-collapse:collapse;margin-top:6px}
 .chart details td,.chart details th{padding:2px 10px 2px 0;text-align:left}
 
-/* bandeau « ciel » : un avion le traverse en laissant sa traînée, puis les compteurs défilent */
-.hero{position:relative;border-radius:22px;padding:20px 22px;margin-bottom:14px;overflow:hidden;color:#fff;background:#0f1b33;border:1px solid light-dark(transparent,#232d45)}
-.hero .sky,.hero .plane{display:none!important}
-.hero .cloud{fill:rgba(255,255,255,.08)}
-.hero .trail{fill:none;stroke:rgba(255,255,255,.7);stroke-width:2.4;stroke-linecap:round}
-.hero .trail.done{stroke:rgba(255,255,255,.35);stroke-dasharray:5 8!important;stroke-dashoffset:0!important;transition:stroke .8s}
-.hero .plane{position:absolute;left:0;top:0;width:34px;height:34px;offset-rotate:auto;offset-distance:0%;color:#fff;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35));pointer-events:none;opacity:0}
-.hero .plane svg{width:100%;height:100%;transform:rotate(90deg)}
-.hero .plane.go{opacity:1;animation:flight 2.6s cubic-bezier(.45,.05,.35,1) forwards}
-@keyframes flight{to{offset-distance:100%}}
-.hero .hh{position:relative;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin:0 0 12px}
-.hero .hh h2{color:#fff;margin:0;font-size:24px}
-.hero .hh span{font-size:14px;opacity:.85}
-.hero .tiles{position:relative;margin:0;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-.hero .tile{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;padding:10px 12px;opacity:0;transform:translateY(10px)}
-.hero .tile span{color:rgba(255,255,255,.82);font-size:12.5px;line-height:1.3;display:block}
-.hero .tile b{font-size:26px}
-.hero .tile.hl{background:#fff;color:#0f1b33;border-color:#fff}
-.hero .tile.hl span{color:#0f1b33}
-.hero.in .tile{opacity:1;transform:none;transition:opacity .45s,transform .45s}
+/* en haut : la seule chose à faire maintenant ; l'avion passe au-dessus */
+.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;padding:62px 40px 22px;margin:0 0 30px;color:#fff;background:#0f1b33;border:1px solid light-dark(#0f1b33,#2b3a5c)}
+.hero>:not(.av-trace):not(.av-avion){position:relative}
+.hero .hk{margin:0;font:600 14px/1.3 Inter,system-ui,sans-serif;opacity:.7}
+.hero h2{margin:10px 0 0;font:700 clamp(30px,3.6vw,48px)/1.08 "Source Serif 4",Georgia,serif;letter-spacing:-.02em;color:#fff;text-wrap:balance}
+.hero .hs{margin:10px 0 0;max-width:60ch;font:500 15.5px/1.45 Inter,system-ui,sans-serif;opacity:.78}
+.hero .hgo{display:inline-flex;align-items:center;gap:14px;margin-top:24px;padding:16px 24px;border:0;border-radius:2px;background:#fff;color:#0f1b33;font:600 16.5px/1 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.hero .hgo svg{width:30px;height:10px;fill:none;stroke:currentColor;stroke-width:1.2;transition:transform .25s var(--ease)}
+.hero .hgo:hover svg{transform:translateX(5px)}
+.hero .hj{align-self:end;text-align:right}
+.hero .hj b{display:block;white-space:nowrap;font:700 clamp(48px,6vw,80px)/.92 "Source Serif 4",Georgia,serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.hero .hj span{display:block;margin-top:10px;font:500 13.5px/1.45 Inter,system-ui,sans-serif;opacity:.75}
+.hero .hr{grid-column:1/-1;margin-top:28px;border-top:1px solid rgba(255,255,255,.2)}
+.hero .hr ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;column-gap:36px}
+.hero .hr li a{display:flex;align-items:center;gap:12px;min-height:50px;color:#fff;text-decoration:none;font:500 14.5px/1.35 Inter,system-ui,sans-serif}
+.hero .hr li a:hover span{text-decoration:underline;text-underline-offset:4px}
+.hero .hr li em{margin-left:2px}
+.hero .hr i{flex:none;box-sizing:border-box;display:grid;place-items:center;width:18px;height:18px;border:1px solid rgba(255,255,255,.55)}
+.hero .hr i svg{display:block;width:12px;height:12px;fill:none;stroke:#0f1b33;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hero .hr .done i{background:#fff;border-color:#fff}
+.hero .hr .done span{opacity:.55;text-decoration:line-through}
+.hero .hr em{margin-left:auto;padding-left:8px;font-style:normal;font-size:13px;opacity:.7;white-space:nowrap}
+.hero .barre{height:2px;background:rgba(255,255,255,.2);margin:2px 0 8px}
+.hero .barre i{display:block;height:100%;background:#fff;transition:width .6s var(--ease)}
+.hero .compte{margin:0;font-size:12.5px;color:rgba(255,255,255,.7)}
+.hero .compte .hgg-bulb{color:inherit}
+@media(max-width:700px){
+  .hero{grid-template-columns:minmax(0,1fr);padding:50px 20px 18px}
+  .hero .hj{grid-row:1;justify-self:start;display:flex;align-items:baseline;gap:12px;text-align:left;margin-bottom:18px}
+  .hero .hj b{flex:none;font-size:40px}
+  .hero .hj span{min-width:0;margin:0}
+  .hero .hj span br{display:none}
+  .hero .hr ul{display:block}
+  .hero .hr li em{margin-left:auto}
+}
 .dash>.chart{animation:rise .5s both}
 .dash>.chart:nth-child(2){animation-delay:.05s}.dash>.chart:nth-child(3){animation-delay:.1s}.dash>.chart:nth-child(4){animation-delay:.15s}.dash>.chart:nth-child(5){animation-delay:.2s}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}}
-@media(max-width:1100px){.hero .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:560px){.hero .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (prefers-reduced-motion:reduce){.hero .plane.go{animation:none;opacity:0}.hero .tile{opacity:1;transform:none}.dash>.chart{animation:none}}
+@media (prefers-reduced-motion:reduce){.dash>.chart{animation:none}}
+/* les chiffres détaillés : rangés, à ouvrir */
+.stats{margin-top:40px;border-top:2px solid var(--ink)}
+.stats>summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 0;list-style:none;cursor:pointer}
+.stats>summary::-webkit-details-marker{display:none}
+.stats>summary b{display:block;font:700 clamp(22px,2.4vw,28px)/1.2 "Source Serif 4",Georgia,serif}
+.stats>summary small{display:block;margin-top:4px;color:var(--sub);font-size:14px}
+.stats>summary i{flex:none;font:300 30px/1 Inter,system-ui,sans-serif;transition:transform .3s var(--ease)}
+.stats[open]>summary i{transform:rotate(45deg)}
 .sect{font-size:21px;margin:26px 0 10px}
 
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:18px}
@@ -155,15 +176,14 @@ main{padding-block:18px 48px}
 </div></div>
 
 <main class="wrap">
-  <section class="hero" id="hero">
-    <svg class="sky" id="sky" aria-hidden="true"></svg>
-    <div class="plane" id="plane" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" fill="currentColor"/></svg></div>
-    <div class="hh"><h2>Flashcards</h2><span id="hh-s"></span></div>
-    <div class="tiles" id="htiles"></div>
-  </section>
-  <div class="cockpit" id="cockpit"><div class="ck-l"><section class="plan" id="plan"></section><section class="rank" id="rank"></section></div><div class="ck-r"><div id="fc"></div>
-  <h2 class="sect">Progression dans le programme</h2>
-  <div id="main"></div></div></div>
+  <section class="hero" id="hero" aria-live="polite"></section>
+  <div class="cockpit" id="cockpit"><section class="rank" id="rank"></section><section class="plan" id="plan"></section></div>
+  <details class="stats" id="stats">
+    <summary><span><b>Mes statistiques</b><small>Flashcards, calendrier des révisions, progression dans le programme</small></span><i aria-hidden="true">+</i></summary>
+    <div id="fc"></div>
+    <h2 class="sect">Progression dans le programme</h2>
+    <div id="main"></div>
+  </details>
 </main>
 
 <style>
@@ -181,14 +201,6 @@ main{padding-block:18px 48px}
 .plan .rap input[type=time]{font:600 14px Inter,system-ui,sans-serif;padding:5px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
 .plan .rap small{flex-basis:100%;color:var(--sub);font-size:12.5px}
 .plan .rap small:empty{display:none}
-.plan .todo{display:grid;gap:8px;margin:0;padding:0;list-style:none}
-.plan .todo li a{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;text-decoration:none}
-.plan .todo li a:hover{border-color:var(--ink)}
-.plan .todo i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);font-style:normal;font-weight:800;font-size:14px}
-.plan .todo .done i{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.plan .todo .done b{text-decoration:line-through;opacity:.6}
-.plan .todo span{flex:1;min-width:0}.plan .todo b{display:block;font-size:15px}.plan .todo small{color:var(--sub);font-size:12.5px}
-.plan .todo em{font-style:normal;font-weight:700;font-size:13px;color:var(--sub);white-space:nowrap}
 .plan .bar{height:8px;border-radius:99px;background:var(--empty);overflow:hidden;margin:14px 0 4px}
 .plan .bar i{display:block;height:100%;border-radius:99px;background:var(--ink)}
 .plan .note{margin:4px 0 0;font-size:12.5px;color:var(--sub)}
@@ -202,13 +214,10 @@ main{padding-block:18px 48px}
 .plan .row2>div{display:grid;gap:6px;flex:1 1 200px}
 </style>
 <style>
-/* ===== cockpit : le plan à gauche (élément principal), les compteurs à droite ===== */
-.cockpit{display:grid;grid-template-columns:minmax(0,.68fr) minmax(0,1fr);gap:18px;align-items:start}
-.ck-r{min-width:0}.ck-r>.sect:first-of-type{margin-top:22px}
-@media(max-width:1000px){.cockpit{grid-template-columns:minmax(0,1fr)}}
+/* classement et agenda, côte à côte */
+.cockpit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 44px;align-items:start}
+@media(max-width:900px){.cockpit{grid-template-columns:minmax(0,1fr)}}
 .cockpit .plan{margin:0}
-@media(min-width:1001px){.cockpit{align-items:stretch}.cockpit .ck-l{position:sticky;top:var(--stk,64px);align-self:start}}
-.ck-l{min-width:0;display:flex;flex-direction:column;gap:16px}
 /* classement aux points et grades */
 .rank{border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}
 .rank .rh{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
@@ -254,19 +263,18 @@ main{padding-block:18px 48px}
 .rk-lad li span{display:flex;flex-direction:column}.rk-lad li small{color:var(--sub);font-size:12px}.rk-lad li b{font-size:13.5px}
 @media(max-width:520px){.rk-bar{grid-template-columns:1fr;gap:2px}.rk-bar dd{margin-bottom:6px}.rank .rk-src li{grid-template-columns:minmax(0,8.5em) 1fr auto}}
 .rank .msg{color:var(--sub);font-size:13.5px;margin:10px 0 0}
+.rank .gr .med{margin-left:2px}
+.rank .gj{margin:14px 0 0}
+.rank .gj p{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0;font-size:13.5px}
+.rank .gj .bornes{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
+.rank .gj .gbar{margin:8px 0 5px}
+.plan .ech{display:flex;align-items:baseline;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin:0}
+.plan .ech b{font:700 19px/1.3 "Source Serif 4",Georgia,serif}
+.plan .ech span{color:var(--sub);font-size:13.5px}
 .plan .ph{padding:22px 24px}
 .plan .ph h2{font-size:clamp(24px,2.4vw,32px)}
 .plan .ph .j{font-size:clamp(38px,4vw,54px)}
 .plan .pb{padding:18px 24px 22px}
-.plan .todo{gap:10px}
-.plan .todo li a{padding:14px 16px;border-radius:14px}
-.plan .todo b{font-size:17px}.plan .todo small{font-size:13.5px}
-.plan .todo i{width:30px;height:30px}
-.cockpit .dash{grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-flow:row dense}
-.cockpit .dash .p-cards{grid-column:span 7}.cockpit .dash .p-fc{grid-column:span 5}
-.cockpit .dash .p-hist,.cockpit .dash .p-ch,.cockpit .dash .p-cal{grid-column:span 12}
-@media(max-width:1300px) and (min-width:1001px){.cockpit .dash .p-cards,.cockpit .dash .p-fc{grid-column:span 12}}
-@media(max-width:620px){.cockpit .dash .p-cards,.cockpit .dash .p-fc{grid-column:span 12}}
 /* jauge « compteur de vitesse » */
 .gauge{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .gauge svg{flex:none;width:min(240px,100%);height:auto;overflow:visible}
@@ -281,28 +289,6 @@ main{padding-block:18px 48px}
 .gauge .hub{fill:var(--ink)}
 .gauge .big{font:700 30px "Source Serif 4",Georgia,serif;fill:var(--ink)}
 .gauge .lbl{font:600 9.5px Inter,system-ui,sans-serif;fill:var(--sub)}
-/* démarrage : chaque instrument s'allume comme dans un cockpit */
-.cockpit.go .chart,.cockpit.go .plan{animation:boot .7s cubic-bezier(.2,.8,.2,1) both}
-.cockpit.go .plan{animation-delay:.1s}
-.cockpit.go .dash>.chart:nth-child(1){animation-delay:.25s}.cockpit.go .dash>.chart:nth-child(2){animation-delay:.35s}.cockpit.go .dash>.chart:nth-child(3){animation-delay:.45s}.cockpit.go .dash>.chart:nth-child(4){animation-delay:.55s}.cockpit.go .dash>.chart:nth-child(5){animation-delay:.65s}
-@keyframes boot{0%{opacity:0;transform:translateY(14px) scale(.985);filter:brightness(1.5) saturate(.3)}55%{opacity:1;filter:brightness(1.15)}70%{filter:brightness(.92)}100%{opacity:1;transform:none;filter:none}}
-.cockpit.go .pie .dm{animation:sweep 1.6s cubic-bezier(.45,.05,.25,1) .45s both}
-.cockpit.go .gauge .arc{animation:sweep 1.5s cubic-bezier(.3,.7,.2,1) both;animation-delay:calc(.5s + var(--d,0s))}
-@keyframes sweep{from{stroke-dashoffset:var(--len)}}
-.cockpit.go .gauge .ndl{animation:rev 2.1s cubic-bezier(.25,.8,.25,1) .45s both}
-@keyframes rev{0%{transform:rotate(0deg)}45%{transform:rotate(240deg)}62%{transform:rotate(calc(var(--a) - 12deg))}80%{transform:rotate(calc(var(--a) + 5deg))}100%{transform:rotate(var(--a))}}
-.cockpit.go .gauge .tk{animation:blink .5s steps(2) both;animation-delay:calc(.3s + var(--d,0s))}
-@keyframes blink{0%{opacity:0}100%{opacity:.6}}
-.cockpit.go .bar-g{transform-box:fill-box;transform-origin:50% 100%;animation:growY .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.6s + var(--d,0s))}
-@keyframes growY{from{transform:scaleY(0)}}
-.cockpit.go .cal rect.d{animation:pop .35s both;animation-delay:calc(.7s + var(--d,0s))}
-@keyframes pop{from{opacity:0}}
-.cockpit.go .pbar i,.cockpit.go .plan .bar i{animation:growX 1.1s cubic-bezier(.2,.8,.2,1) both;animation-delay:.9s}
-@keyframes growX{from{width:0}}
-.cockpit.go .plan .todo li{animation:slide .5s cubic-bezier(.2,.8,.2,1) both}
-.cockpit.go .plan .todo li:nth-child(1){animation-delay:.35s}.cockpit.go .plan .todo li:nth-child(2){animation-delay:.45s}.cockpit.go .plan .todo li:nth-child(3){animation-delay:.55s}.cockpit.go .plan .todo li:nth-child(4){animation-delay:.65s}.cockpit.go .plan .todo li:nth-child(5){animation-delay:.75s}
-@keyframes slide{from{opacity:0;transform:translateX(-18px)}}
-@media (prefers-reduced-motion:reduce){.cockpit.go *{animation:none!important}}
 /* agenda */
 .agenda{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:14px}
 .agenda .ag-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -310,7 +296,7 @@ main{padding-block:18px 48px}
 .agenda .ag-src{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .agenda .ag-src span{display:inline-flex;align-items:center;gap:6px;padding:3px 4px 3px 10px;border:1px solid var(--line);border-radius:99px;font-size:12.5px;color:var(--sub)}
 .agenda .ag-src button{border:0;background:none;color:var(--sub);cursor:pointer;font-size:12px;padding:2px 6px;border-radius:99px}.agenda .ag-src button:hover{background:var(--line);color:var(--ink)}
-.agenda button,.agenda label.btn{font:600 13px Inter,system-ui,sans-serif;padding:7px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.agenda button:where(:not(.hgg-bulb)),.agenda label.btn{font:600 13px Inter,system-ui,sans-serif;padding:7px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .agenda button.g{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .agenda ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
 .agenda li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:var(--bg2,rgba(0,0,0,.03))}
@@ -324,6 +310,7 @@ main{padding-block:18px 48px}
 </style>
 <script id="data" type="application/json">{{DATA}}</script>
 <script>
+{{AVION}}
 {
   const DATA = JSON.parse(document.getElementById('data').textContent);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -478,7 +465,79 @@ main{padding-block:18px 48px}
       drawPlan();
     }));
   }
+  // ---------- le bandeau : UNE chose à faire, avec l'échéance et le reste du programme du jour ----------
+  const heroEl = document.getElementById('hero');
+  const COCHE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.2 8.4 3.1 3.1 6.5-6.8"/></svg>';
+  const FLECHE = '<svg viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h28M23.5 1 28 5l-4.5 4"/></svg>';
+  const frLong = (d) => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  let atterri = false;   // l'avion ne passe qu'une fois, à l'arrivée
+  // le programme du jour : découpé à partir de ce qu'il reste à apprendre d'ici l'échéance
+  // le quiz du jour (l'exercice principal) : reprendre celui en cours, sinon le premier chapitre du plan pas encore réussi
+  function quizTask(P) {
+    const R = load('hgg-quiz-cours', null), S = load('hgg-quiz', {});
+    const fait = Object.values(S).some((x) => x && x.d >= startOfToday());
+    if (R && R.i > 0 && R.i < R.of) return { b: 'Finir ton quiz', s: `question ${R.i + 1} sur ${R.of}`, u: 'quiz.html#reprendre', d: false, e: `${R.i}/${R.of}` };
+    const files = [...DATA.quiz.filter((f) => P.ch.includes(f)), ...DATA.quiz.filter((f) => !P.ch.includes(f))];
+    for (let L = 1; L <= 3; L++) for (const f of files) {
+      const x = S[`${f}|-1|0|${L}`];
+      if (!fiche[f] || (x && x.best >= 0.8 * (x.of || 20))) continue;
+      const nom = fiche[f].t.startsWith('Éco') ? `Quiz d'éco ${fiche[f].n}` : `Quiz du chapitre ${fiche[f].n}`;
+      return { b: nom, s: `${fiche[f].t.replace('Éco · ', '')} · niveau ${L} · 20 questions${x ? ` · ton record : ${x.best}/${x.of || 20}` : ''}`, u: `quiz.html#go=${f},${L}`, d: fait, e: '' };
+    }
+    return { b: 'Le grand quiz', s: 'tous les chapitres mélangés', u: 'quiz.html#tout', d: fait, e: '' };
+  }
+  function todayTasks(P) {
+    const end = new Date(P.date + 'T23:59:00').getTime(), left = Math.max(1, Math.ceil((end - startOfToday()) / DAY));
+    const cards = allCards().filter((c) => P.ch.includes(c.f));
+    const notYet = cards.filter((c) => stateOf(c.id) < 2).length;   // pas encore sues (nouvelles ou en apprentissage)
+    const dueNow = cards.filter((c) => { const s = st(c.id); return s.s !== 'new' && s.due <= startOfToday() + DAY; }).length;
+    const goal = Math.max(5, Math.ceil(notYet / left) + dueNow);
+    const L = load('hgg-srs-log', {})[today()] || { n: 0, f: {} };
+    const doneCards = P.ch.reduce((n, f) => n + ((L.f || {})[f] || 0), 0);
+    const dd = new Date(), defiDone = load('hgg-defi', {})[`${dd.getFullYear()}-${String(dd.getMonth() + 1).padStart(2, '0')}-${String(dd.getDate()).padStart(2, '0')}`] != null;
+    const errs = window.HGG_ERR ? HGG_ERR.due().length : 0;
+    const dayN = Math.floor((startOfToday() - new Date(P.from + 'T04:00:00').getTime()) / DAY);
+    const chF = P.ch[((dayN % P.ch.length) + P.ch.length) % P.ch.length], chT = fiche[chF] ? `${fiche[chF].n}. ${fiche[chF].t}` : '';
+    const rot = [
+      { b: `Une frise du chapitre ${fiche[chF] ? fiche[chF].n : ''}`, s: chT, u: 'frises.html', k: 'frise' },
+      { b: 'Une page blanche', s: `sur un sujet du chapitre ${chT}`, u: 'exercices.html#page-blanche', k: 'pb' },
+      { b: 'Une série Placer', s: 'dater les événements sur la frise', u: 'placer.html', k: 'placer' },
+    ][((dayN % 3) + 3) % 3];
+    const doneLog = load('hgg-plan-done', {})[today()] || {};
+    const tasks = [
+      quizTask(P),
+      { b: `Flashcards : ${goal} cartes`, s: `${P.ch.length > 2 ? P.ch.length + ' chapitres' : P.ch.map((f) => fiche[f] ? fiche[f].t : '').join(', ')} · ${notYet} cartes encore à apprendre`, u: 'revision.html#go', d: doneCards >= goal, e: `${Math.min(doneCards, goal)}/${goal}` },
+      errs ? { b: 'Mes erreurs', s: `${errs} à revoir`, u: 'revision.html#erreurs', d: false, e: `${errs}` } : null,
+      { b: 'Défi du jour', s: '10 questions', u: 'exercices.html#defi', d: defiDone, e: '' },
+      { b: rot.b, s: rot.s, u: rot.u, d: !!doneLog[rot.k], e: '', k: rot.k },
+      { b: 'Mode 2 minutes', s: 'un sprint de rappel, n\'importe quand', u: 'exercices.html#deux-minutes', d: !!doneLog['2min'], e: '', k: '2min' },
+    ].filter(Boolean);
+    return { tasks, left };
+  }
+  function drawHero() {
+    const P = load(PKEY, null);
+    let h;
+    if (!P) {
+      h = `<div class="hm"><p class="hk">Pour commencer</p><h2>Choisis ta prochaine échéance</h2><p class="hs">Le site découpe ensuite ce qu'il te reste à apprendre en petites doses, une par jour.</p><button class="hgo" type="button" id="h-plan">Créer mon plan ${FLECHE}</button></div>`;
+    } else {
+      const { tasks, left } = todayTasks(P), next = tasks.find((t) => !t.d), nd = tasks.filter((t) => t.d).length;
+      const lien = (t) => `href="${t.u}"${t.k ? ` data-k="${t.k}"` : ''}`;
+      h = `<div class="hm"><p class="hk">${next ? 'À faire maintenant' : 'Aujourd\'hui'}</p><h2>${esc(next ? next.b : 'Tout est fait pour aujourd\'hui')}</h2>` +
+        `<p class="hs">${esc(next ? next.s : 'Bravo. Un nouveau programme t\'attend demain.')}</p><a class="hgo" ${next ? lien(next) : 'href="revision.html"'}>${next ? 'Commencer' : 'Réviser quand même'} ${FLECHE}</a></div>` +
+        `<div class="hj"><b>J-${left}</b><span>${esc(P.label)}<br> ${esc(frLong(P.date))}</span></div>` +
+        `<div class="hr"><ul>${tasks.map((t) => `<li class="${t.d ? 'done' : ''}"><a ${lien(t)}><i>${t.d ? COCHE : ''}</i><span>${esc(t.b)}</span>${t.e ? `<em>${t.e}</em>` : ''}</a></li>`).join('')}</ul>` +
+        `<div class="barre"><i style="width:${Math.round(nd / tasks.length * 100)}%"></i></div><p class="compte">${nd} sur ${tasks.length} fait${nd > 1 ? 's' : ''} aujourd'hui.<span data-bulb="">Chaque exercice se coche tout seul une fois terminé (pas en ouvrant la page), et les quantités se recalculent chaque jour.</span></p></div>`;
+    }
+    const av = [...heroEl.querySelectorAll(':scope > .av-trace, :scope > .av-avion')];
+    heroEl.innerHTML = h;
+    av.forEach((n) => heroEl.prepend(n));
+    const c = document.getElementById('h-plan');
+    if (c) c.addEventListener('click', () => { planEdit = true; drawPlan(); planEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    if (!atterri) { atterri = true; requestAnimationFrame(() => window.HGG_AVION && HGG_AVION(heroEl, { delai: 350, y0: 44, y1: 18, duree: 4200 })); }
+  }
+  // ---------- l'échéance, l'agenda et le rappel ----------
   function drawPlan() {
+    drawHero();
     const P = load(PKEY, null);
     const chOpts = (sel) => DATA.fiches.map((f) => `<label><input type="checkbox" name="ch" value="${esc(f.file)}"${!sel || sel.includes(f.file) ? ' checked' : ''}>${f.n}. ${esc(f.t)}</label>`).join('');
     if (!P || planEdit) {
@@ -500,35 +559,8 @@ main{padding-block:18px 48px}
       const x = planEl.querySelector('#pl-x'); if (x) x.addEventListener('click', () => { localStorage.removeItem(PKEY); planEdit = false; drawPlan(); });
       return;
     }
-    const end = new Date(P.date + 'T23:59:00').getTime(), left = Math.max(1, Math.ceil((end - startOfToday()) / DAY));
-    const cards = allCards().filter((c) => P.ch.includes(c.f));
-    const notYet = cards.filter((c) => stateOf(c.id) < 2).length;   // pas encore sues (nouvelles ou en apprentissage)
-    const dueNow = cards.filter((c) => { const s = st(c.id); return s.s !== 'new' && s.due <= startOfToday() + DAY; }).length;
-    const goal = Math.max(5, Math.ceil(notYet / left) + dueNow);
-    const L = load('hgg-srs-log', {})[today()] || { n: 0, f: {} };
-    const doneCards = P.ch.reduce((n, f) => n + ((L.f || {})[f] || 0), 0);
-    const dd = new Date(), defiDone = load('hgg-defi', {})[`${dd.getFullYear()}-${String(dd.getMonth() + 1).padStart(2, '0')}-${String(dd.getDate()).padStart(2, '0')}`] != null;
-    const errs = window.HGG_ERR ? HGG_ERR.due().length : 0;
-    const dayN = Math.floor((startOfToday() - new Date(P.from + 'T04:00:00').getTime()) / DAY);
-    const chF = P.ch[((dayN % P.ch.length) + P.ch.length) % P.ch.length], chT = fiche[chF] ? `${fiche[chF].n}. ${fiche[chF].t}` : '';
-    const rot = [
-      { b: `Une frise du chapitre ${fiche[chF] ? fiche[chF].n : ''}`, s: chT, u: 'frises.html', k: 'frise' },
-      { b: 'Une page blanche', s: `sur un sujet du chapitre ${chT}`, u: 'exercices.html#page-blanche', k: 'pb' },
-      { b: 'Une série Placer', s: 'dater les événements sur la frise', u: 'placer.html', k: 'placer' },
-    ][((dayN % 3) + 3) % 3];
-    const doneLog = load('hgg-plan-done', {})[today()] || {};
-    const tasks = [
-      { b: `Flashcards : ${goal} cartes`, s: `${P.ch.length > 2 ? P.ch.length + ' chapitres' : P.ch.map((f) => fiche[f] ? fiche[f].t : '').join(', ')} · ${notYet} cartes encore à apprendre`, u: 'revision.html', d: doneCards >= goal, e: `${Math.min(doneCards, goal)}/${goal}` },
-      errs ? { b: 'Mes erreurs', s: `${errs} à revoir`, u: 'revision.html#erreurs', d: false, e: `${errs}` } : null,
-      { b: 'Défi du jour', s: '10 questions', u: 'exercices.html#defi', d: defiDone, e: defiDone ? '✓' : '' },
-      { b: rot.b, s: rot.s, u: rot.u, d: !!doneLog[rot.k], e: '', k: rot.k },
-      { b: 'Mode 2 minutes', s: 'un sprint de rappel, n\'importe quand', u: 'exercices.html#deux-minutes', d: !!doneLog['2min'], e: '', k: '2min' },
-    ].filter(Boolean);
-    const nd = tasks.filter((t) => t.d).length;
-    planEl.innerHTML = `<div class="ph"><div><h2>${esc(P.label)}</h2><span style="opacity:.85;font-size:13.5px">${new Date(P.date + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}${P.auto ? ' · repéré dans ton agenda' : ''}</span></div>` +
-      `<div class="j">J-${left}<small>${left > 1 ? 'jours restants' : 'c\'est demain !'}</small></div><button class="ed" type="button" id="pl-e">Modifier</button></div>` +
-      `<div class="pb"><ul class="todo">${tasks.map((t) => `<li class="${t.d ? 'done' : ''}"><a href="${t.u}"${t.k ? ` data-k="${t.k}"` : ''}><i>${t.d ? '✓' : ''}</i><span><b>${esc(t.b)}</b><small>${esc(t.s)}</small></span><em>${t.e}</em></a></li>`).join('')}</ul>` +
-      `<div class="bar"><i style="width:${Math.round(nd / tasks.length * 100)}%"></i></div><p class="note">Aujourd'hui : ${nd}/${tasks.length} fait${nd > 1 ? 's' : ''}.<span data-bulb="">Chaque exercice se coche tout seul une fois terminé (pas en ouvrant la page).</span></p>${agendaHtml()}${rappelHtml()}</div>`;
+    planEl.innerHTML = `<div class="ph"><h2>Échéances</h2><button class="ed" type="button" id="pl-e">Modifier</button></div>` +
+      `<div class="pb"><p class="ech"><b>${esc(P.label)}</b><span>${esc(frLong(P.date))}${P.auto ? ' · repéré dans ton agenda' : ''}</span></p>${agendaHtml()}${rappelHtml()}</div>`;
     bindRappel(); bindAgenda();
     planEl.querySelector('#pl-e').addEventListener('click', () => { planEdit = true; drawPlan(); });
   }
@@ -538,7 +570,7 @@ main{padding-block:18px 48px}
 
   // ---------- classement aux points et grades (mêmes grades que les séances) ----------
   const GRADES = HGG_RANK.GRADES;
-  const med = (k, cls = '') => `<span class="med ${cls}" style="--g:${GRADES[k].c}" title="${esc(GRADES[k].t)} · ${GRADES[k].xp.toLocaleString('fr-FR')} pts${GRADES[k].m ? ` et ${Math.round(GRADES[k].m * 100)} % du programme des deux ans maîtrisé` : ''}"><svg viewBox="0 0 24 24"><path d="${GRADES[k].d}"/></svg></span>`;
+  const med = (k, cls = '') => `<span class="med ${cls}" style="--g:${GRADES[k].c}" title="${esc(GRADES[k].t)} · ${GRADES[k].xp.toLocaleString('fr-FR')} pts"><svg viewBox="0 0 24 24"><path d="${GRADES[k].d}"/></svg></span>`;
   const fmt = (n) => Math.round(n).toLocaleString('fr-FR');
   const rankEl = document.getElementById('rank');
   let board = null, boardErr = '', boardMode = 'tout';
@@ -587,25 +619,22 @@ main{padding-block:18px 48px}
     const pos = B && me ? B.findIndex((x) => x.id === me.uid) : -1;
     let list = '';
     if (B && B.length) {
-      const row = (x, i) => `<li class="${me && x.id === me.uid ? 'you' : ''}"><span class="n">${i + 1}</span>${med(me && x.id === me.uid ? k : Math.min(x.g || 0, GRADES.length - 1))}<span>${esc(x.nom || 'Anonyme')}${me && x.id === me.uid ? ' (toi)' : ''}</span><span class="p">${boardMode === 'sem' ? '+' + fmt(x.w) : fmt(x.xp)} pts</span></li>`;
+      const row = (x, i) => `<li class="${me && x.id === me.uid ? 'you' : ''}"><span class="n">${i + 1}</span>${med(me && x.id === me.uid ? k : HGG_RANK.ix(x.xp || 0))}<span>${esc(x.nom || 'Anonyme')}${me && x.id === me.uid ? ' (toi)' : ''}</span><span class="p">${boardMode === 'sem' ? '+' + fmt(x.w) : fmt(x.xp)} pts</span></li>`;
       list = '<ol>' + B.slice(0, 10).map(row).join('') + (pos >= 10 ? `<li class="gap">…</li>${row(B[pos], pos)}` : '') + '</ol>';
     }
-    // ce qui manque pour le grade suivant : des points, de la maîtrise, ou les deux
-    const need = nx ? [xp < nx.xp ? `${fmt(nx.xp - xp)} pts` : '', sh < nx.m ? `${Math.round(nx.m * 100)} % du programme des 2 ans maîtrisé (tu en es à ${(sh * 100).toFixed(1).replace('.', ',')} %)` : ''].filter(Boolean).join(' et ') : '';
-    const pPts = nx ? Math.min(1, (xp - GRADES[k].xp) / (nx.xp - GRADES[k].xp)) : 1, pM = nx && nx.m > GRADES[k].m ? Math.min(1, Math.max(0, (sh - GRADES[k].m) / (nx.m - GRADES[k].m))) : 1;
     const src = sources(), top = src.length ? src[0].v : 1;
     const wasOpen = {}; rankEl.querySelectorAll('details[data-d]').forEach((d) => { wasOpen[d.dataset.d] = d.open; });   // un volet ouvert le reste quand le classement arrive
     rankEl.innerHTML = `<div class="rh"><h2>Classement</h2><div class="me">${pos >= 0 ? `${pos + 1}<sup style="font-size:.5em">${pos ? 'e' : 'er'}</sup>` : '–'}<small>${B ? `sur ${B.length} joueur${B.length > 1 ? 's' : ''}${boardMode === 'sem' ? ' cette semaine' : ''}` : 'aux points'}</small></div></div>` +
-      `<div class="rb"><div class="gr">${med(k, 'big here')}<div><b>${esc(GRADES[k].t)}</b><small>${fmt(xp)} pts · ${(sh * 100).toFixed(1).replace('.', ',')} % du programme des 2 ans maîtrisé${nx ? `<br>Pour devenir ${esc(nx.t)} : encore ${need}` : ' · grade maximal'}</small></div></div>` +
-      `<div class="gbar" title="Points"><i style="width:${Math.round(pPts * 100)}%"></i></div><div class="gbar m" title="Maîtrise du programme"><i style="width:${Math.round(pM * 100)}%"></i></div>` +
-      `<div class="rk-now"><div><b>+${fmt(td)}</b><small>aujourd'hui</small></div><div><b>+${fmt(wk)}</b><small>cette semaine</small></div><div><b>${fmt(xp)}</b><small>au total</small></div></div>` +
-      `<div class="lad" aria-label="Les grades">${GRADES.map((_, i) => med(i, i > k ? 'lock' : i === k ? 'here' : '')).join('')}</div>` +
+      `<div class="rb"><div class="gr">${med(k, 'big here')}<div><b>${esc(GRADES[k].t)}</b><small>Ton titre, avec ${fmt(xp)} points</small></div></div>` +
+      (nx ? `<div class="gj"><p><span>Prochain titre : <b>${esc(nx.t)}</b></span><span>encore ${fmt(nx.xp - xp)} pts</span></p><div class="gbar" role="img" aria-label="${fmt(xp)} points sur ${fmt(nx.xp)}"><i style="width:${Math.max(1, Math.round((xp - GRADES[k].xp) / (nx.xp - GRADES[k].xp) * 100))}%"></i></div><p class="bornes"><span>${fmt(GRADES[k].xp)} pts</span><span>${fmt(nx.xp)} pts</span></p></div>`
+        : '<div class="gj"><p><span>Titre le plus haut : chapeau !</span></p></div>') +
+      `<div class="rk-now"><div><b>+${fmt(td)}</b><small>aujourd'hui</small></div><div><b>+${fmt(wk)}</b><small>cette semaine</small></div><div><b>${(sh * 100).toFixed(1).replace('.', ',')} %</b><small>du programme maîtrisé</small></div></div>` +
       `<div class="rk-seg" role="tablist" aria-label="Classement">${[['tout', 'Depuis le début'], ['sem', 'Cette semaine']].map(([m, t]) => `<button type="button" role="tab" data-bm="${m}" aria-selected="${boardMode === m}">${t}</button>`).join('')}</div>` +
       (list || `<p class="msg">${boardErr || (!me ? 'Connecte-toi (menu ☰) pour apparaître au classement.' : B ? (boardMode === 'sem' ? 'Personne n\'a encore gagné de points cette semaine.' : 'Personne au classement pour l\'instant.') : 'Chargement du classement…')}</p>`) +
       (src.length ? `<details class="rk-det" data-d="src"${wasOpen.src ? ' open' : ''}><summary>D'où viennent tes points</summary><ul class="rk-src">${src.map((x) => `<li><span>${esc(x.t)}</span><i><u style="width:${Math.max(1.5, x.v / top * 100).toFixed(1)}%"></u></i><b>${fmt(x.v)}</b></li>`).join('')}</ul></details>` : '') +
       `<details class="rk-det" id="points" data-d="bar"${wasOpen.bar || (wasOpen.bar == null && location.hash === '#points') ? ' open' : ''}><summary>Barème : ce que rapporte chaque exercice</summary><dl class="rk-bar">${BAREME.map(([t, d]) => `<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join('')}</dl>` +
-      `<p class="rk-how">Tous les exercices du site rapportent des points, qui s'affichent en direct (★ en haut à droite). Les grades demandent des points ET une part du programme des deux ans maîtrisée (33 chapitres) : le dernier grade, ${esc(GRADES[GRADES.length - 1].t)}, demande d'avoir appris tous les chapitres des deux années.</p></details>` +
-      `<details class="rk-det" data-d="lad"${wasOpen.lad ? ' open' : ''}><summary>Les ${GRADES.length} grades</summary><ol class="rk-lad">${GRADES.map((G, i) => `<li class="${i <= k ? 'got' : ''}">${med(i, i > k ? 'lock' : i === k ? 'here' : '')}<span><b>${esc(G.t)}</b><small>${i ? fmt(G.xp) + ' pts' + (G.m ? ` · ${Math.round(G.m * 100)} % du programme maîtrisé` : '') : 'dès le départ'}</small></span></li>`).join('')}</ol></details></div>`;
+      `<p class="rk-how">Tous les exercices du site rapportent des points, qui s'affichent en direct (★ en haut à droite). Ton titre suit uniquement tes points ; la part du programme des deux ans maîtrisée est affichée à côté.</p></details>` +
+      `<details class="rk-det" data-d="lad"${wasOpen.lad ? ' open' : ''}><summary>Les ${GRADES.length} grades</summary><ol class="rk-lad">${GRADES.map((G, i) => `<li class="${i <= k ? 'got' : ''}">${med(i, i > k ? 'lock' : i === k ? 'here' : '')}<span><b>${esc(G.t)}</b><small>${i ? fmt(G.xp) + ' pts' : 'dès le départ'}</small></span></li>`).join('')}</ol></details></div>`;
   }
   rankEl.addEventListener('click', (e) => { const b = e.target.closest('[data-bm]'); if (b && b.dataset.bm !== boardMode) { boardMode = b.dataset.bm; drawRank(); } });
   // maîtrise par chapitre (articles maîtrisés / articles), gardée pour le calcul des grades sur tout le site
@@ -621,10 +650,6 @@ main{padding-block:18px 48px}
     drawRank();
   }
   drawRank();
-  // colonne de gauche plus haute que l'écran : elle défile avec la page puis reste collée par le bas (on voit toujours tout)
-  const ckL = document.querySelector('.ck-l');
-  const stick = () => { const z = (ckL.getBoundingClientRect().height / ckL.offsetHeight) || 1; ckL.style.setProperty('--stk', Math.min(64 / z, innerHeight / z - ckL.offsetHeight - 16) + 'px'); };
-  if (window.ResizeObserver) new ResizeObserver(stick).observe(ckL); addEventListener('resize', stick); stick();
   addEventListener('hgg-cloud', () => setTimeout(loadBoard, 300));
   addEventListener('online', () => setTimeout(loadBoard, 1500));
   setTimeout(loadBoard, 1200);
@@ -789,56 +814,13 @@ main{padding-block:18px 48px}
   sp.addEventListener('pointerleave', () => { tip.hidden = true; });
 
 
-  // les compteurs du haut vont dans le bandeau « ciel »
-  let first = true;
-  function renderFc() {
-    stats();
-    const t = sp.querySelector('.tiles'), ht = document.getElementById('htiles');
-    ht.replaceChildren(...t.children); t.remove();
-    const hl = ht.querySelector('.hl b');
-    document.getElementById('hh-s').textContent = hl ? `Demain : ${hl.textContent} révision${+hl.textContent > 1 ? 's' : ''}` : '';
-    if (first) { first = false; takeOff(); }
-  }
-  function countUp() {
-    document.querySelectorAll('#htiles .tile b').forEach((b) => {
-      const m = b.textContent.match(/^(\d+)(.*)$/); if (!m) return;
-      const to = +m[1], rest = m[2], t0 = performance.now();
-      const step = (t) => { const k = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - k, 3); b.textContent = Math.round(to * e) + rest; if (k < 1) requestAnimationFrame(step); };
-      requestAnimationFrame(step);
-    });
-  }
-  // tous les nombres du tableau de bord défilent depuis 0 au démarrage
-  function countAll(root, delay) {
-    const els = root.querySelectorAll('[data-count], .plan .j, .ptab td.r, .calsum b, .chl em, .plan .todo em');
-    els.forEach((el) => {
-      const node = el.tagName === 'text' || !el.firstChild || el.firstChild.nodeType !== 3 ? el : el.firstChild;
-      const txt = node.textContent, m = txt.match(/^(\D*?)(\d+)(.*)$/s); if (!m) return;
-      const to = +m[2]; if (!to) return;
-      node.textContent = m[1] + '0' + m[3];
-      setTimeout(() => { const t0 = performance.now(); const step = (t) => { const k = Math.min(1, (t - t0) / 1300), e = 1 - Math.pow(1 - k, 3); node.textContent = m[1] + Math.round(to * e) + m[3]; if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }, delay);
-    });
-  }
-  function takeOff() {
-    const hero = document.getElementById('hero'), sky = document.getElementById('sky'), plane = document.getElementById('plane');
-    const W = hero.clientWidth, H = hero.clientHeight, y = Math.min(H * 0.32, 40);
-    const d = `M -60 ${y + 26} C ${W * 0.22} ${y + 34}, ${W * 0.38} ${y - 22}, ${W * 0.58} ${y - 6} S ${W * 0.86} ${y - 8}, ${W + 60} ${y - 34}`;
-    sky.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    sky.innerHTML = `<ellipse class="cloud" cx="${W * 0.78}" cy="${H * 0.2}" rx="90" ry="18"/><ellipse class="cloud" cx="${W * 0.86}" cy="${H * 0.28}" rx="60" ry="12"/><ellipse class="cloud" cx="${W * 0.3}" cy="${H * 0.12}" rx="70" ry="13"/><path class="trail" id="trail" d="${d}"/>`;
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce || !CSS.supports('offset-path', 'path("M0 0L1 1")')) { sky.querySelector('#trail').classList.add('done'); hero.classList.add('in'); return; }
-    const tr = sky.querySelector('#trail'), L = tr.getTotalLength();
-    tr.style.strokeDasharray = L; tr.style.strokeDashoffset = L;
-    tr.getBoundingClientRect();
-    tr.style.transition = 'stroke-dashoffset 2.6s cubic-bezier(.45,.05,.35,1)'; tr.style.strokeDashoffset = 0;
-    plane.style.offsetPath = `path("${d}")`;
-    plane.classList.remove('go'); void plane.offsetWidth; plane.classList.add('go');
-    setTimeout(() => { const ck = document.getElementById('cockpit'); ck.classList.remove('go'); void ck.offsetWidth; ck.classList.add('go'); countAll(ck, 650); }, 20);
-    setTimeout(() => { hero.classList.add('in'); countUp(); }, 650);
-    setTimeout(() => { tr.style.transition = ''; tr.classList.add('done'); }, 2700);
-  }
+  function renderFc() { stats(); }
+  // à l'ouverture des statistiques, les graphiques se dessinent
+  const statsEl = document.getElementById('stats');
+  statsEl.addEventListener('toggle', () => { const ck = document.getElementById('fc'); ck.classList.remove('go'); if (statsEl.open) { void ck.offsetWidth; ck.classList.add('go'); } });
+  if (location.hash === '#stats') statsEl.open = true;
   renderFc();
   addEventListener('hgg-sync', () => { SRS = load('hgg-srs', {}); renderFc(); });
-  let rw = innerWidth; addEventListener('resize', () => { if (Math.abs(innerWidth - rw) > 40) { rw = innerWidth; takeOff(); } });
   const LV = ['Pas encore vu', 'Lu', 'Travaillé', 'Maîtrisé'];
   const COL = ['var(--empty)', 'var(--l1)', 'var(--l2)', 'var(--l3)'];
 

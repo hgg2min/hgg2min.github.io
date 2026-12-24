@@ -9,33 +9,76 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <style>
-main.rev{padding-block:18px 72px;max-width:1120px}
-.tdb{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
-.tdb .tx b{display:block;font:700 clamp(20px,2.2vw,24px)/1.2 "Source Serif 4",Georgia,serif}
-.tdb .tx small{display:block;color:var(--sub);font-size:14.5px;margin-top:2px}
-.fleche{flex:none;width:44px;height:12px;fill:none;stroke:currentColor;stroke-width:1.2;transition:transform .25s var(--ease)}
-.tdb:hover .fleche{transform:translateX(6px)}
-.sec{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;margin:52px 0 18px;font:700 clamp(24px,2.6vw,32px)/1.15 "Source Serif 4",Georgia,serif;letter-spacing:-.02em}
-.sec small{font:400 14.5px Inter,system-ui,sans-serif;letter-spacing:0;color:var(--sub)}
-.liste{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px}
-.liste.duo{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* Une seule chose à faire en premier : le quiz suivant. Puis les flashcards et la séance, le tableau de bord, et le reste plus bas. */
+main.rev{padding-block:26px 72px;max-width:1160px}
+.top3{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-areas:'gq gf' 'gq gs' 'more .';gap:18px}
+.top3 > a{display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}
+.gq{grid-area:gq}.gf{grid-area:gf}.gs{grid-area:gs}.gmore{grid-area:more}
+.gk{font:600 14px/1.3 Inter,system-ui,sans-serif;opacity:.7;margin-bottom:10px}
+.gbtn{align-self:flex-start;display:inline-flex;align-items:center;gap:14px;margin-top:20px;padding:12px 18px;border:1px solid currentColor;border-radius:2px;font:600 15px/1 Inter,system-ui,sans-serif}
+.gbtn svg,.fleche{flex:none;width:30px;height:10px;fill:none;stroke:currentColor;stroke-width:1.2;transition:transform .25s var(--ease)}
+a:hover > .gbtn svg,a:hover .fleche{transform:translateX(5px)}
+.top3 > .gq{justify-content:flex-end;min-height:360px;padding:34px 38px;background:#0f1b33;color:#fff;border:1px solid light-dark(#0f1b33,#2b3a5c)}
+.gq .gk{margin-bottom:auto}
+.gq b{font:700 clamp(30px,3.6vw,46px)/1.08 "Source Serif 4",Georgia,serif;letter-spacing:-.02em;text-wrap:balance}
+.gq small{margin-top:12px;font:500 15.5px/1.45 Inter,system-ui,sans-serif;opacity:.78}
+.gq .gbtn{margin-top:28px;padding:16px 24px;background:#fff;border-color:#fff;color:#0f1b33;font-size:16.5px}
+.gf,.gs{justify-content:space-between;padding:18px 0 4px;border-top:2px solid var(--ink)}
+.gf b,.gs b{font:700 clamp(23px,2.3vw,29px)/1.14 "Source Serif 4",Georgia,serif;letter-spacing:-.01em}
+.gf small,.gs small{margin-top:6px;color:var(--sub);font-size:14.5px;line-height:1.45}
+.gf .gbtn,.gs .gbtn{margin-top:14px}
+.gmore{margin:-4px 0 0;font-size:14.5px}
+.gmore a{color:var(--sub);text-underline-offset:4px}
+.gmore a:hover{color:var(--ink)}
+
+/* tableau de bord : un bandeau clair, l'avion le traverse */
+.tdb{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr)) auto;align-items:center;gap:14px 26px;margin-top:34px;padding:50px 30px 24px;background:var(--bg2);border-top:2px solid var(--ink);text-decoration:none;color:var(--ink)}
+.tdb > *{position:relative}
+.tdb .tt b{display:block;font:700 clamp(23px,2.3vw,28px)/1.15 "Source Serif 4",Georgia,serif}
+.tdb .tt small,.tdb .st small{display:block;color:var(--sub);font-size:13.5px;line-height:1.4;margin-top:3px}
+.tdb .st b{display:block;font:700 clamp(24px,2.4vw,30px)/1.1 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums}
+.tdb .st{border-left:1px solid var(--line);padding-left:22px}
+
+/* les autres exercices */
+.sec{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;margin:60px 0 18px;font:700 clamp(24px,2.6vw,32px)/1.15 "Source Serif 4",Georgia,serif;letter-spacing:-.02em}
+.liste{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:28px}
+.liste.trois{grid-template-columns:repeat(3,minmax(0,1fr))}
 .it{display:flex;align-items:flex-start;gap:14px;padding:18px 0 20px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);transition:border-color .25s var(--ease)}
 .it:hover{border-top-color:var(--ink)}
-.it .ic{flex:none;width:26px;height:26px;margin-top:1px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.ic{flex:none;width:26px;height:26px;margin-top:1px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .it .tx{flex:1;min-width:0}
-.it b{display:block;font:600 19px/1.25 "Source Serif 4",Georgia,serif}
-.it small{display:block;margin-top:4px;color:var(--sub);font-size:14px;line-height:1.45}
+.it b,.ec b{display:block;font:600 19px/1.25 "Source Serif 4",Georgia,serif}
+.it small,.ec small{display:block;margin-top:4px;color:var(--sub);font-size:14px;line-height:1.45}
 .it .bd{flex:none;font-style:normal;font-size:13px;font-weight:600;color:var(--accent);white-space:nowrap}
-.jour{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:28px;align-items:stretch}
-.it.fort{flex-direction:column;justify-content:flex-end;gap:12px;padding:26px 24px;border:0;border-radius:20px;background:var(--ink);color:var(--bg);min-height:240px;transition:opacity .2s,transform .12s var(--ease)}
-.it.fort .ic{width:40px;height:40px;margin-bottom:auto}
-.it.fort .tx{flex:none}
-.it.fort b{font-size:clamp(26px,3vw,34px)}
-.it.fort small{color:inherit;opacity:.75;font-size:14.5px}
-.it.fort .bd{color:inherit}
-.it.fort:hover{opacity:.93}
-@media(max-width:900px){.liste{grid-template-columns:repeat(2,minmax(0,1fr))}.jour{grid-template-columns:minmax(0,1fr)}.it.fort{min-height:190px;margin-bottom:8px}}
-@media(max-width:600px){main.rev{padding-bottom:40px}.liste,.liste.duo{grid-template-columns:minmax(0,1fr)}.sec{margin-top:36px}.it{padding:14px 0 15px}.it b{font-size:17.5px}.it small{font-size:13.5px}}
+
+/* la rédaction : trois boutons, chacun s'ouvre sur ses deux exercices */
+.ecrit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;align-items:start}
+.ec{border-top:2px solid var(--ink)}
+.ec summary{display:flex;align-items:flex-start;gap:14px;padding:18px 0 20px;list-style:none;cursor:pointer}
+.ec summary::-webkit-details-marker{display:none}
+.ec summary .tx{flex:1;min-width:0}
+.ec summary .plus{flex:none;width:16px;height:16px;margin-top:5px;fill:none;stroke:currentColor;stroke-width:1.4;transition:transform .3s var(--ease)}
+.ec[open] summary .plus{transform:rotate(45deg)}
+.ec .sous{display:grid;padding:0 0 8px}
+.ec .sous a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);font:600 15.5px/1.35 Inter,system-ui,sans-serif}
+.ec .sous a small{font-weight:400;margin-top:2px}
+.ec .sous a:hover .fleche{transform:translateX(5px)}
+.ec[open] .sous{animation:ecin .3s var(--ease)}
+@keyframes ecin{from{opacity:0;transform:translateY(-4px)}}
+
+@media(max-width:900px){
+  .top3{grid-template-columns:minmax(0,1fr);grid-template-areas:'gq' 'more' 'gf' 'gs'}
+  .top3 > .gq{min-height:280px;padding:26px 22px}
+  .tdb{grid-template-columns:repeat(3,minmax(0,1fr));padding:50px 20px 22px;gap:18px 14px}
+  .tdb .tt{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .tdb > .fleche{display:none}
+  .tdb .st{padding-left:12px}
+  .tdb .st:nth-of-type(1){border-left:0;padding-left:0}
+  .liste,.liste.trois{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ecrit{grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:901px){.tdb .tt .fleche{display:none}}
+@media(max-width:600px){main.rev{padding-block:16px 40px}.liste,.liste.trois{grid-template-columns:minmax(0,1fr)}.sec{margin-top:44px}.it,.ec summary{padding:15px 0 16px}.it b,.ec b{font-size:18px}}
 </style>
 </head>
 <body>
@@ -48,64 +91,143 @@ main.rev{padding-block:18px 72px;max-width:1120px}
 
 <div class="lhead"><div class="wrap">
   <h1>Outils de révision</h1>
-  <p>Choisis un exercice : le rituel du jour d'abord, puis la rédaction, les repères et la relecture.</p>
+  <p>Commence par le quiz proposé : c'est l'exercice principal. Puis les flashcards et la séance de cours. Le reste est rangé plus bas.</p>
 </div></div>
 
 <main class="wrap rev">
-  <a class="tdb" href="progression.html">
-    <span class="tx"><b>Tableau de bord</b><small id="dl-s">Cartes du jour, plan de révision, progression par chapitre</small></span>
-    <svg class="fleche" viewBox="0 0 44 12" aria-hidden="true"><path d="M0 6h42M36 1l6 5-6 5"/></svg>
+  <section class="top3" aria-label="Les trois exercices principaux">
+    <a class="gq" id="gq" href="quiz.html">
+      <span class="gk">Quiz · à faire maintenant</span>
+      <b id="gq-t">Le quiz du chapitre</b>
+      <small id="gq-s">20 questions, corrigées une à une</small>
+      <span class="gbtn"><span id="gq-b">Commencer</span><svg viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h28M24 1l5 4-5 4"/></svg></span>
+    </a>
+    <a class="gf" href="revision.html#go">
+      <span><span class="gk">Flashcards</span><b id="gf-t" style="display:block">Mes cartes du jour</b><small id="gf-s" style="display:block">Dates, chiffres, citations et définitions, au bon moment.</small></span>
+      <span class="gbtn">Réviser<svg viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h28M24 1l5 4-5 4"/></svg></span>
+    </a>
+    <a class="gs" href="exercices.html#seance">
+      <span><span class="gk">Séance de cours</span><b id="gs-t" style="display:block">De 15 minutes à 3 heures</b><small id="gs-s" style="display:block">Exercices variés, contrôles écrits, points et grades.</small></span>
+      <span class="gbtn"><span id="gs-b">Choisir la durée</span><svg viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h28M24 1l5 4-5 4"/></svg></span>
+    </a>
+    <p class="gmore"><a href="quiz.html">Choisir un autre quiz ou un autre chapitre</a></p>
+  </section>
+
+  <a class="tdb" id="tdb" href="progression.html">
+    <span class="tt"><span><b>Tableau de bord</b><small>Ton plan, ton classement, ta progression</small></span><svg class="fleche" viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h28M24 1l5 4-5 4"/></svg></span>
+    <span class="st"><b id="t-j">–</b><small id="t-jl">aucune échéance repérée</small></span>
+    <span class="st"><b id="t-p">0</b><small>points</small></span>
+    <span class="st"><b id="t-d">0</b><small>points aujourd'hui</small></span>
+    <svg class="fleche" viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h28M24 1l5 4-5 4"/></svg>
   </a>
+
   <section>
-    <h2 class="sec">Chaque jour<small>Le rituel : 10 à 20 minutes suffisent.</small></h2>
-    <div class="jour">
-      <a class="it fort" href="exercices.html#seance"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg><span class="tx"><b>Séance de cours</b><small>De 15 minutes à 3 heures : exercices variés, contrôles écrits, points et grades.</small></span><em class="bd" id="b-se" hidden></em></a>
-      <div class="liste duo">
-      <a class="it" href="exercices.html#deux-minutes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="tx"><b>Mode 2 minutes</b><small>Un sprint de rappel chronométré, à faire n'importe où.</small></span></a>
-      <a class="it" href="revision.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 15.5h17M5.5 15.5C5.5 10.5 8.5 7 12 7s6.5 3.5 6.5 8.5M12 7V4.5M8.5 9.5 12 4.5l3.5 5M2 17.5c3 1.2 17 1.2 20 0"/></svg><span class="tx"><b>Flashcards</b><small>Dates, chiffres, citations, définitions en répétition espacée.</small></span></a>
-      <a class="it" href="quiz.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.2v.1"/></svg><span class="tx"><b>Quiz</b><small>Par chapitre et par grande partie, en niveaux 1, 2 et 3.</small></span><em class="bd" id="b-qz" hidden></em></a>
-      <a class="it" href="exercices.html#defi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l4 6 4-6M12 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM12 12.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z"/></svg><span class="tx"><b>Défi du jour</b><small>Dix questions, une nouvelle série chaque jour.</small></span></a>
-      </div>
+    <h2 class="sec">Jouer et se repérer</h2>
+    <div class="liste">
+      <a class="it" href="placer.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM15.5 8.5l-2 5-5 2 2-5z"/></svg><span class="tx"><b>Placer</b><small>Dates sur la frise, lieux sur la carte, ordres de grandeur.</small></span></a>
+      <a class="it" href="globe.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 2.5 3 15.5 0 18M12 3c-3 2.5-3 15.5 0 18"/></svg><span class="tx"><b>Le globe</b><small>Les routes du commerce et les batailles, vues de la Terre.</small></span></a>
+      <a class="it" href="frises.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17h15a2 2 0 0 1 0 4H5a2 2 0 0 1-1-4zM6 17v-3.5h10V17M8.5 13.5V11h5v2.5M13.5 12h8M7 19h.01M10.5 19h.01M14 19h.01M17.5 19h.01"/></svg><span class="tx"><b>Frises</b><small>Les grandes phases d'un sujet, à apprendre puis replacer.</small></span></a>
+      <a class="it" href="exercices.html#deux-minutes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="tx"><b>Mode 2 minutes</b><small>Un sprint de rappel, n'importe où.</small></span></a>
     </div>
   </section>
+
   <section>
-    <h2 class="sec">Rédiger et passer l'oral<small>Comme le jour du concours.</small></h2>
-    <div class="liste">
-      <a class="it" href="methode.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></svg><span class="tx"><b>Méthode de la dissertation</b><small>La méthode vue en classe, étape par étape, des phrases types et ta grille après chaque devoir.</small></span></a>
-      <a class="it" href="exercices.html#page-blanche"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C12 4 7 9 5.5 16L4 20l4-1.5C15 17 20 12 20 4zM5.5 16 13 9"/></svg><span class="tx"><b>Page blanche</b><small>Un sujet, un chrono : écris tout ce que tu sais, note sur 20.</small></span></a>
-      <a class="it" href="exercices.html#questions-de-cours"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4zM10 9a2 2 0 1 1 2.8 1.8c-.5.2-.8.6-.8 1.2M12 13.6v.1"/></svg><span class="tx"><b>Questions de cours</b><small>Réponds en quelques phrases, la correction te note sur 20.</small></span></a>
-      <a class="it" href="exercices.html#plan-dissertation"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M2 10h20L12 3z"/></svg><span class="tx"><b>Dissertation</b><small>Vrais sujets de concours et de colles, plan à construire.</small></span></a>
-      <a class="it" href="kholles.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v11H9zM5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg><span class="tx"><b>Khôlles</b><small>Sujets de ta prépa, préparation chronométrée, puis l'oral.</small></span></a>
+    <h2 class="sec">Rédiger et passer l'oral</h2>
+    <div class="ecrit">
+      <details class="ec" name="ecrit">
+        <summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></svg><span class="tx"><b>La méthode</b><small>Apprendre à faire la dissertation.</small></span><svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14"/></svg></summary>
+        <div class="sous">
+          <a href="methode.html#fiche"><span>Pas à pas<small>Les étapes, une à une</small></span><svg class="fleche" viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h28M24 1l5 4-5 4"/></svg></a>
+          <a href="methode.html#flashcards"><span>Phrases types<small>À apprendre par cœur</small></span><svg class="fleche" viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h28M24 1l5 4-5 4"/></svg></a>
+        </div>
+      </details>
+      <details class="ec" name="ecrit">
+        <summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M2 10h20L12 3z"/></svg><span class="tx"><b>Dissertation et colle</b><small>S'entraîner comme le jour du concours.</small></span><svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14"/></svg></summary>
+        <div class="sous">
+          <a href="exercices.html#plan-dissertation"><span>Dissertation<small>Vrais sujets, plan à construire</small></span><svg class="fleche" viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h28M24 1l5 4-5 4"/></svg></a>
+          <a href="kholles.html"><span>Colle<small>Préparation chronométrée, puis l'oral</small></span><svg class="fleche" viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h28M24 1l5 4-5 4"/></svg></a>
+        </div>
+      </details>
+      <details class="ec" name="ecrit">
+        <summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C12 4 7 9 5.5 16L4 20l4-1.5C15 17 20 12 20 4zM5.5 16 13 9"/></svg><span class="tx"><b>Le cours par écrit</b><small>Restituer ce que tu sais, noté sur 20.</small></span><svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14"/></svg></summary>
+        <div class="sous">
+          <a href="exercices.html#questions-de-cours"><span>Questions de cours<small>Réponds en quelques phrases</small></span><svg class="fleche" viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h28M24 1l5 4-5 4"/></svg></a>
+          <a href="exercices.html#page-blanche"><span>Page blanche<small>Un sujet, un chrono, tout ce que tu sais</small></span><svg class="fleche" viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h28M24 1l5 4-5 4"/></svg></a>
+        </div>
+      </details>
     </div>
   </section>
+
   <section>
-    <h2 class="sec">Se repérer<small>Dates, lieux et chiffres.</small></h2>
-    <div class="liste">
-      <a class="it" href="globe.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 2.5 3 15.5 0 18M12 3c-3 2.5-3 15.5 0 18"/></svg><span class="tx"><b>Le globe</b><small>Les grandes routes du commerce et les batailles, vues depuis la Terre.</small></span></a>
-      <a class="it" href="placer.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM15.5 8.5l-2 5-5 2 2-5z"/></svg><span class="tx"><b>Placer</b><small>Dix dates d'un même thème sur la frise, conflits et organisations sur la carte.</small></span></a>
-      <a class="it" href="frises.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17h15a2 2 0 0 1 0 4H5a2 2 0 0 1-1-4zM6 17v-3.5h10V17M8.5 13.5V11h5v2.5M13.5 12h8M7 19h.01M10.5 19h.01M14 19h.01M17.5 19h.01"/></svg><span class="tx"><b>Frises</b><small>Les grandes phases d'un sujet : apprends puis replace les cartes.</small></span></a>
-      <a class="it" href="exercices.html#ordres-de-grandeur"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17 17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2"/></svg><span class="tx"><b>Ordres de grandeur</b><small>Estime les chiffres clés du cours.</small></span></a>
-    </div>
-  </section>
-  <section>
-    <h2 class="sec">Relire et organiser<small>Avant une khôlle ou un DS, et tes erreurs à reprendre.</small></h2>
-    <div class="liste">
+    <h2 class="sec">Relire et s'organiser</h2>
+    <div class="liste trois">
       <a class="it" href="carte-mentale.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span class="tx"><b>Cartes mentales</b><small>Chaque chapitre en carte : déplie, ouvre, teste-toi.</small></span></a>
       <a class="it" href="essentiel.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg><span class="tx"><b>L'essentiel</b><small>Les éléments clés de chaque chapitre, et tes ★.</small></span></a>
       <a class="it" href="revision.html#erreurs"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20zM12 10v4M12 17v.1"/></svg><span class="tx"><b>Mes erreurs</b><small>Tout ce que tu as raté, dans un seul paquet.</small></span><em class="bd" id="b-er" hidden></em></a>
     </div>
   </section>
 </main>
+<script id="data" type="application/json">{{DATA}}</script>
 <script>
+{{AVION}}
 {
-  // pastilles vivantes sur les cartes
-  const bd = (id, t) => { const b = document.getElementById('b-' + id); if (b && t) { b.textContent = t; b.hidden = false; } };
+  const DATA = JSON.parse(document.getElementById('data').textContent);
+  const $ = (id) => document.getElementById(id);
   const ld = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
-  const e = window.HGG_ERR ? HGG_ERR.due().length : 0;
-  if (e) bd('er', `${e} à revoir`);
-  const sc = ld('hgg-seance-cours'); if (sc) bd('se', '▶ Séance en cours');
-  const q = ld('hgg-quiz'); if (q) { const n = Object.values(q).filter((x) => x && x.best >= 40).length; if (n) bd('qz', `${n} quiz réussi${n > 1 ? 's' : ''}`); }
-  const P = ld('hgg-plan'); if (P && P.date) { const j = Math.max(1, Math.ceil((new Date(P.date + 'T23:59:00') - Date.now()) / 86400000)); document.getElementById('dl-s').textContent = `${P.label} : J-${j} · cartes du jour et progression par chapitre`; }
+  const fmt = (n) => Math.round(n).toLocaleString('fr-FR');
+  const set = (id, t) => { $(id).textContent = t; };
+
+  // le quiz à faire maintenant : celui en cours, sinon le premier chapitre pas encore réussi (niveau 1 partout, puis 2, puis 3)
+  function quiz() {
+    const R = ld('hgg-quiz-cours'), S = ld('hgg-quiz') || {};
+    const fiche = (f) => DATA.fiches.find((x) => x.f === f);
+    const nom = (x) => x.eco ? `Éco ${x.n}` : `Chapitre ${x.n}${x.th > 1 ? ` · thème ${x.th}` : ''}`;
+    if (R && R.i > 0 && R.i < R.of) {
+      const c = R.ci >= 0 ? DATA.quiz[R.ci] : null, x = c && fiche(c);
+      set('gq-t', x ? x.t : 'Quiz en cours');
+      set('gq-s', `${x ? nom(x) + ' · ' : ''}question ${R.i + 1} sur ${R.of}`);
+      set('gq-b', 'Reprendre'); $('gq').href = 'quiz.html#reprendre';
+      return;
+    }
+    for (let L = 1; L <= 3; L++) for (const f of DATA.quiz) {
+      const s = S[`${f}|-1|0|${L}`], x = fiche(f);
+      if (!x || (s && s.best >= 0.8 * (s.of || 20))) continue;
+      set('gq-t', x.t);
+      set('gq-s', `${nom(x)} · niveau ${L} · 20 questions${s ? ` · ton record : ${s.best}/${s.of || 20}` : ''}`);
+      $('gq').href = `quiz.html#go=${f},${L}`;
+      return;
+    }
+    set('gq-t', 'Le grand quiz'); set('gq-s', 'Tous les chapitres mélangés. Tu as réussi chaque chapitre aux trois niveaux.'); $('gq').href = 'quiz.html#tout';
+  }
+  // les flashcards : ce qui est à revoir aujourd'hui (la journée bascule à 4 h du matin)
+  function cartes() {
+    const srs = ld('hgg-srs') || {}, fin = new Date(); if (fin.getHours() >= 4) fin.setDate(fin.getDate() + 1); fin.setHours(4, 0, 0, 0);
+    let n = 0; for (const k in srs) { const s = srs[k]; if (s && s.s && s.s !== 'new' && s.due < fin.getTime()) n++; }
+    set('gf-t', n ? `${fmt(n)} carte${n > 1 ? 's' : ''} à revoir` : Object.keys(srs).length > 1 ? 'Tes révisions sont à jour' : 'Mes cartes du jour');
+    if (!n && Object.keys(srs).length > 1) set('gf-s', 'Tu peux découvrir de nouvelles cartes.');
+  }
+  function seance() {
+    if (!ld('hgg-seance-cours')) return;
+    set('gs-t', 'Ta séance t\'attend'); set('gs-s', 'Elle est gardée là où tu l\'as laissée.'); set('gs-b', 'Reprendre');
+  }
+  function tableau() {
+    const P = ld('hgg-plan'), today = new Date(); if (today.getHours() < 4) today.setDate(today.getDate() - 1);
+    if (P && P.date) {
+      const j = Math.ceil((new Date(P.date + 'T23:59:00') - Date.now()) / 86400000);
+      if (j > 0) { set('t-j', 'J-' + j); set('t-jl', P.label); }
+    }
+    if (window.HGG_RANK) set('t-p', fmt(HGG_RANK.score()));
+    if (window.HGG_PTS) set('t-d', fmt(HGG_PTS.onDay(HGG_PTS.day())));
+  }
+  function erreurs() {
+    const n = window.HGG_ERR ? HGG_ERR.due().length : 0, b = $('b-er');
+    b.hidden = !n; if (n) b.textContent = `${n} à revoir`;
+  }
+  const tout = () => { quiz(); cartes(); seance(); tableau(); erreurs(); };
+  tout(); addEventListener('pageshow', tout); addEventListener('hgg-sync', tout); addEventListener('load', erreurs);
+  // un seul volet de rédaction ouvert à la fois (pour les navigateurs sans l'attribut « name »)
+  document.querySelectorAll('details.ec').forEach((d) => d.addEventListener('toggle', () => { if (d.open) document.querySelectorAll('details.ec').forEach((o) => { if (o !== d) o.open = false; }); }));
+  HGG_AVION($('tdb'), { delai: 500, y0: 38, y1: 13 });
 }
 </script>
 

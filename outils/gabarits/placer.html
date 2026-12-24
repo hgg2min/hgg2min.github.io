@@ -12,7 +12,7 @@
 .tabs{display:flex;gap:4px}
 .tabs a{font-weight:600;font-size:15px;text-decoration:none;padding:10px 14px;border-bottom:3px solid transparent;color:var(--sub)}
 .tabs a[aria-current=true]{color:var(--ink);border-bottom-color:var(--ink)}
-@media(max-width:520px){.tabs{overflow-x:auto;scrollbar-width:none;gap:2px}.tabs a{flex:none;white-space:nowrap;font-size:14px;padding:10px 9px}.tabs a .lg{display:none}}
+@media(max-width:520px){.tabs{overflow-x:auto;scrollbar-width:none;gap:2px}.tabs a{flex:1 0 auto;justify-content:center;text-align:center;white-space:nowrap;font-size:14px;padding:10px 7px}.tabs a .lg{display:none}}
 main{padding-block:20px 48px}
 html.hgg-exo{--exo-w:1900px}
 .wrap{max-width:min(1900px,100%)}
@@ -210,6 +210,27 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
 .gend .gmiss small{color:var(--sub)}
 .gend .gmiss b{font:inherit;font-weight:700}
 .grec{font-weight:700;color:var(--accent)}
+/* les réglages, repliés : « Commencer » d'abord */
+.lreg{border-top:1px solid var(--line)}
+.lreg summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0 2px;list-style:none;cursor:pointer;font-size:14px;color:var(--sub)}
+.lreg summary::-webkit-details-marker{display:none}
+.lreg summary span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lreg summary b{flex:none;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.lreg summary b::after{content:"+";display:inline-block;margin-left:6px}
+.lreg[open] summary b::after{content:"–"}
+.lreg .lrb{display:flex;flex-direction:column;gap:14px;padding:16px 0 0}
+/* ordre de grandeur */
+.qcard{margin-top:18px;max-width:1160px;margin-inline:auto;border:1px solid var(--line);background:var(--card);padding:clamp(24px,5vw,48px);min-height:max(380px,48vh)}
+.qcard .ty{display:inline-block;font-size:13px;font-weight:600;color:var(--accent)}
+.qcard .q{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(24px,3.4vw,34px);line-height:1.3;margin:12px 0 16px}
+.qcard.end{min-height:0;text-align:center}
+.qcard.end>b{font-family:"Source Serif 4",Georgia,serif;font-size:60px}
+.og-val{font:800 clamp(30px,6vw,46px)/1 Inter,system-ui,sans-serif;text-align:center;margin:18px 0 6px;font-variant-numeric:tabular-nums}
+.og-val small{font-size:.45em;font-weight:700;color:var(--sub);margin-left:6px}
+.og input[type=range]{width:100%;accent-color:var(--ink);height:34px}
+.og .sc{display:flex;justify-content:space-between;font-size:12px;color:var(--sub)}
+.og .res{margin-top:14px;padding:12px 14px;background:var(--bg2);font-size:15px}
+.og .res b{font-size:18px}
 </style>
 </head>
 <body>
@@ -223,28 +244,35 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
 <div class="lhead"><div class="wrap">
   <h1>Placer</h1>
   <p>Se repérer dans le temps et dans l'espace : <b>dater</b> un événement sur une frise chronologique, <b>situer</b> un conflit ou une conférence d'un point sur la carte, et <b>colorier</b> les pays membres d'une organisation. Séries de 10, notées sur 20, seul ou à plusieurs sur le même écran. Onglet <b>Géographie</b> : retrouver les pays, les capitales, les fleuves et les drapeaux.</p>
-  <nav class="tabs"><a href="#frise" data-t="frise">Frise<span class="lg"> chronologique</span></a><a href="#carte" data-t="carte">Carte</a><a href="#geo" data-t="geo">Géographie</a><a href="#classement" data-t="classement">Classement</a></nav>
+  <nav class="tabs"><a href="#frise" data-t="frise">Frise<span class="lg"> chronologique</span></a><a href="#carte" data-t="carte">Carte</a><a href="#geo" data-t="geo">Géo<span class="lg">graphie</span></a><a href="#ordres" data-t="ordres">Ordres<span class="lg"> de grandeur</span></a><a href="#classement" data-t="classement">Classement</a></nav>
 </div></div>
 
 <main class="wrap" id="pmain">
   <div class="hgg-launch" id="launch" data-ic="boussole">
     <h2 id="ltitle">Placer</h2>
     <p id="lsub"></p>
-    <div class="lf" id="chf"><label class="lt" for="ch">Chapitre</label><select id="ch"></select></div>
     <div class="lf" id="gjeuf" hidden><span class="lt">Jeu</span><div class="gjeux" id="gjeu" role="group" aria-label="Jeu de géographie"><button type="button" data-g="pays"><i><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg></i>Pays</button><button type="button" data-g="capitales"><i><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M2 10h20L12 3z"/></svg></i>Capitales</button><button type="button" data-g="fleuves"><i><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8c3-3 6 3 9 0s6-3 9 0M3 15c3-3 6 3 9 0s6-3 9 0"/></svg></i>Fleuves</button><button type="button" data-g="drapeaux"><i><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V3.5M5 4h12l-2.5 4L17 12H5"/></svg></i>Drapeaux</button></div></div>
-    <div class="lf" id="gzonef" hidden><label class="lt" for="gzone">Zone</label><select id="gzone"></select></div>
-    <div class="lf" id="gmodef" hidden><label class="lt" for="gmode">Réponse</label><select id="gmode"><option value="carte">Cliquer sur la carte</option><option value="qcm">Choisir parmi 4 propositions</option></select></div>
-    <div class="lf" id="glenf" hidden><label class="lt" for="glen">Longueur</label><select id="glen"><option value="10">10 questions</option><option value="20">20 questions</option><option value="all">Toute la zone</option></select></div>
-    <label class="gopt" id="gnobf" hidden><input type="checkbox" id="gnob"><span>Sans frontières<small>Le fond de carte ne montre plus les frontières : plus difficile.</small></span></label>
-    <div class="lf" id="thmf"><label class="lt" for="thm">Thème de la série</label><select id="thm"></select></div>
-    <div class="lf" id="kindf"><label class="lt" for="kind">Type de questions</label><select id="kind"><option value="all">Points et organisations</option><option value="points">Conflits et lieux (un point)</option><option value="orgs">Organisations (sélectionner des pays)</option></select></div>
-    <div class="lf" id="plf"><span class="lt">Joueurs</span><div class="players" id="players"></div></div>
     <button class="go" type="button" id="lgo">Commencer</button>
+    <button class="alt" type="button" id="lalt" hidden>Nouvelle série de 10 chiffres</button>
+    <details class="lreg" id="lreg">
+      <summary><span id="lres"></span><b>Réglages</b></summary>
+      <div class="lrb">
+        <div class="lf" id="chf"><label class="lt" for="ch">Chapitre</label><select id="ch"></select></div>
+        <div class="lf" id="gzonef" hidden><label class="lt" for="gzone">Zone</label><select id="gzone"></select></div>
+        <div class="lf" id="gmodef" hidden><label class="lt" for="gmode">Réponse</label><select id="gmode"><option value="carte">Cliquer sur la carte</option><option value="qcm">Choisir parmi 4 propositions</option></select></div>
+        <div class="lf" id="glenf" hidden><label class="lt" for="glen">Longueur</label><select id="glen"><option value="10">10 questions</option><option value="20">20 questions</option><option value="all">Toute la zone</option></select></div>
+        <label class="gopt" id="gnobf" hidden><input type="checkbox" id="gnob"><span>Sans frontières<small>Le fond de carte ne montre plus les frontières : plus difficile.</small></span></label>
+        <div class="lf" id="thmf"><label class="lt" for="thm">Thème de la série</label><select id="thm"></select></div>
+        <div class="lf" id="kindf"><label class="lt" for="kind">Type de questions</label><select id="kind"><option value="all">Points et organisations</option><option value="points">Conflits et lieux (un point)</option><option value="orgs">Organisations (sélectionner des pays)</option></select></div>
+        <div class="lf" id="plf"><span class="lt">Joueurs</span><div class="players" id="players"></div></div>
+      </div>
+    </details>
   </div>
   <div class="row hgg-work" id="opts"><button class="hgg-back-set" type="button" id="pback">← Réglages</button><span class="prog" id="prog"></span></div>
   <section class="pane hgg-work" id="p-frise"></section>
   <section class="pane hgg-work" id="p-carte"></section>
   <section class="pane hgg-work" id="p-geo"></section>
+  <section class="pane hgg-work" id="p-ordres"></section>
   <section class="pane" id="p-classement"></section>
 </main>
 
@@ -826,6 +854,7 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
     document.getElementById('gmodef').hidden = !(gset.jeu === 'capitales' || gset.jeu === 'drapeaux');
     document.getElementById('gnobf').hidden = gset.jeu === 'fleuves' || modeOf() !== 'carte';
     geoInfo();
+    lresume();
   }
   function geoSet() {
     if (gset.jeu === 'fleuves') gset.zf = gzone.value; else gset.zp = gzone.value;
@@ -1241,26 +1270,113 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
     document.getElementById('lgo').before(dueBox);
   }
 
+  // ================= ordre de grandeur : situer un chiffre clé sur une règle =================
+  const ogEl = document.getElementById('p-ordres');
+  // barre « Quitter » de la page : on garde la série (les points et les questions) et on revient au panneau
+  const ogLeave = () => { if (window.HGG_RUN) HGG_RUN.pause('og'); OG = null; route(); };
+  let OG = null;
+  const fmtN = (v) => (v >= 100 ? Math.round(v).toLocaleString('fr-FR') : v >= 10 ? (Math.round(v * 10) / 10).toLocaleString('fr-FR') : (Math.round(v * 100) / 100).toLocaleString('fr-FR'));
+  // série interrompue : les 10 chiffres tirés, la question en cours et les points sont gardés
+  const ogRun = () => { const R = window.HGG_RUN && HGG_RUN.get('og'); return R && Array.isArray(R.qi) && R.qi.every((k) => DATA.chiffres[k]) && R.i < R.qi.length ? R : null; };
+  const ogKeep = () => { if (OG && window.HGG_RUN) HGG_RUN.set('og', { qi: OG.Q.map((c) => DATA.chiffres.indexOf(c)), i: OG.cur && OG.cur.done ? OG.i + 1 : OG.i, pts: OG.pts }); };
+  function ogGo(R) {
+    OG = R ? { Q: R.qi.map((k) => DATA.chiffres[k]), i: R.i, pts: R.pts } : { Q: shuffle(DATA.chiffres).slice(0, 10), i: 0, pts: 0 };
+    PM.classList.add('is-on'); prog.textContent = '';
+    if (window.HGG_EXO) HGG_EXO.on(ogLeave);
+    ogAsk();
+  }
+  function ogAsk() {
+    const c = OG.Q[OG.i], pct = c.unit === '%' || c.unit === '-30 %';
+    // la règle n'est pas centrée sur la réponse : bornes tirées au hasard autour d'elle
+    const lo = pct ? 0 : Math.log10(c.v) - (0.8 + Math.random()), hi = pct ? 100 : Math.log10(c.v) + (0.8 + Math.random());
+    OG.cur = { c, pct, lo, hi, done: false };
+    ogEl.innerHTML = `<div class="qcard og"><span class="ty">Ordre de grandeur · ${OG.i + 1}/${OG.Q.length}</span> <span style="font-size:13px;color:var(--sub)">${OG.pts} pts</span>` +
+      `<p class="q">${esc(c.txt.replace(/^./, (x) => x.toUpperCase()))}</p><div class="og-val"><span id="ogv"></span><small>${esc(c.unit)}</small></div>` +
+      `<input type="range" id="ogr" min="0" max="1000" value="500" aria-label="Ton estimation"><div class="sc"><span>${pct ? '0' : fmtN(10 ** lo)}</span><span>${pct ? '100' : fmtN(10 ** hi)}</span></div>` +
+      `<div id="ogres"></div><p style="margin-top:12px"><button class="btn primary" type="button" id="ogok">Valider</button></p></div>`;
+    const r = document.getElementById('ogr'), out = document.getElementById('ogv');
+    const val = () => { const t = +r.value / 1000; return pct ? Math.round(t * 100) : 10 ** (lo + t * (hi - lo)); };
+    const paint = () => { out.textContent = fmtN(val()); };
+    r.addEventListener('input', paint); paint();
+    OG.val = val;
+    ogKeep();
+  }
+  ogEl.addEventListener('click', (e) => {
+    if (!OG) return;
+    if (e.target.closest('#ogok')) {
+      const cur = OG.cur;
+      if (cur.done) { OG.i++; if (OG.i >= OG.Q.length) return ogEnd(); return ogAsk(); }
+      cur.done = true;
+      const g = OG.val(), c = cur.c;
+      const err = cur.pct ? Math.abs(g - c.v) : Math.abs(Math.log10(g / c.v));
+      const T = cur.pct ? [3, 8, 15] : [0.06, 0.15, 0.3];
+      const p = err <= T[0] ? 10 : err <= T[1] ? 7 : err <= T[2] ? 4 : 0;
+      OG.pts += p; ogKeep();
+      if (window.HGG_PTS && p) { HGG_PTS.add('og', p, { quiet: true }); HGG_PTS.pop('+' + p, e.target.closest('#ogok')); }
+      const msg = p === 10 ? 'Pile !' : p === 7 ? 'Très proche' : p === 4 ? 'Bon ordre de grandeur' : 'Trop loin';
+      document.getElementById('ogres').innerHTML = `<div class="res"><b>${msg}</b> · +${p} pts<br>La bonne réponse : <b>${esc(c.nom)}</b> (toi : ${fmtN(g)} ${esc(c.unit)})${c.a ? ` · <a href="cours/${encodeURIComponent(c.f)}#${encodeURIComponent(c.a)}">voir la carte</a>` : ''}</div>`;
+      document.getElementById('ogr').disabled = true;
+      e.target.closest('#ogok').textContent = OG.i + 1 < OG.Q.length ? 'Suivant →' : 'Voir le score';
+      if (window.HGG_ERR) { const id = 'og:' + c.f + '#' + c.nom; if (!p) HGG_ERR.add({ id, q: `Ordre de grandeur : ${c.txt}`, r: c.nom, src: 'Ordre de grandeur', u: c.a ? `cours/${c.f}#${c.a}` : '' }); else if (p >= 7) HGG_ERR.ok(id); }
+      try { if (navigator.vibrate) navigator.vibrate(p ? 12 : [8, 40, 8]); } catch (err2) {}
+      return;
+    }
+    if (e.target.closest('#ogagain')) route();
+  });
+  function ogEnd() {
+    if (window.HGG_EXO) HGG_EXO.off();
+    if (window.HGG_RUN) HGG_RUN.del('og');
+    const st = load('hgg-ordres', {}), rec = OG.pts > (st.best || 0); if (rec) st.best = OG.pts; save('hgg-ordres', st);
+    ogEl.innerHTML = `<div class="qcard end"><b>${OG.pts}</b><p>points sur 100${rec ? ' · nouveau record !' : ` · record : ${st.best}`}</p><button class="btn primary" type="button" id="ogagain">Rejouer</button></div>`;
+    prog.textContent = '';
+    OG = null;
+  }
+
+  // ce que contiennent les réglages, en une ligne : on lance d'abord, on change seulement si on veut
+  function lresume() {
+    const el = document.getElementById('lres');
+    if (!el) return;
+    const txt = (sel) => { const o = sel.selectedOptions && sel.selectedOptions[0]; return o ? o.textContent.replace(/\s*\(\d+( dates)?\)$/, '') : ''; };
+    const qui = nPlayers === 1 ? 'Seul' : `${nPlayers} joueurs`;
+    const l = tab === 'frise' ? [txt(ch), txt(thm), qui] : tab === 'carte' ? [txt(ch), txt(kind), qui] : tab === 'geo' ? [txt(gzone), document.getElementById('gmodef').hidden ? '' : txt(gmode), txt(glen)] : [];
+    el.textContent = l.filter(Boolean).join(' · ');
+  }
+
   // ======================= onglets =======================
   let tab = 'frise';
   const PM = document.getElementById('pmain');
   const live = (g, k) => g && !g.finished && g.sig === sig(k);
   // le panneau de réglages au milieu ; « Commencer » lance (ou reprend) la série
   function route() {
-    tab = location.hash === '#carte' ? 'carte' : location.hash === '#geo' ? 'geo' : location.hash === '#classement' ? 'classement' : 'frise';
+    tab = location.hash === '#carte' ? 'carte' : location.hash === '#geo' ? 'geo' : location.hash === '#ordres' ? 'ordres' : location.hash === '#classement' ? 'classement' : 'frise';
     if (GG && !GG.done && GG.tm) { GG.time = (Date.now() - GG.t0) / 1000; clearInterval(GG.tm); GG.tm = 0; }
     if (window.HGG_EXO) HGG_EXO.off();
     PM.classList.remove('is-on');
     document.querySelectorAll('.tabs a').forEach((a) => a.setAttribute('aria-current', a.dataset.t === tab));
-    fp.hidden = tab !== 'frise'; cp.hidden = tab !== 'carte'; gp.hidden = tab !== 'geo'; bp.hidden = tab !== 'classement';
+    fp.hidden = tab !== 'frise'; cp.hidden = tab !== 'carte'; gp.hidden = tab !== 'geo'; ogEl.hidden = tab !== 'ordres'; bp.hidden = tab !== 'classement';
+    if (tab !== 'ordres') OG = null;
     document.getElementById('kindf').hidden = tab !== 'carte';
     document.getElementById('thmf').hidden = tab !== 'frise';
-    document.getElementById('chf').hidden = tab === 'geo';
-    document.getElementById('plf').hidden = tab === 'geo';
+    document.getElementById('chf').hidden = tab === 'geo' || tab === 'ordres';
+    document.getElementById('plf').hidden = tab === 'geo' || tab === 'ordres';
+    document.getElementById('lreg').hidden = tab === 'ordres';
+    document.getElementById('lalt').hidden = true;
     geoFields(tab === 'geo');
     thOpts();
+    lresume();
     document.getElementById('launch').hidden = tab === 'classement';
     if (tab === 'classement') { board(); showDue(); return; }
+    if (tab === 'ordres') {
+      const R = ogRun(), best = load('hgg-ordres', {}).best || 0;
+      document.getElementById('ltitle').textContent = 'Ordre de grandeur';
+      document.getElementById('lsub').textContent = `Les chiffres clés des fiches, sans le chiffre : fais glisser la règle jusqu'à ton estimation. 10 chiffres, une note sur 100${best ? ` · record : ${best}` : ''}.`;
+      document.getElementById('lgo').textContent = R ? `Reprendre la série (${R.i + 1}/${R.qi.length})` : 'Commencer';
+      document.getElementById('lalt').hidden = !R;
+      dueBox.remove();
+      // même onglet rouvert en pleine série : on continue sans rien demander
+      if (R && HGG_RUN.live('og')) ogGo(R);
+      return;
+    }
     if (tab === 'geo') {
       document.getElementById('ltitle').textContent = 'Jeux de géographie';
       document.getElementById('lsub').textContent = 'Retrouver les pays, les capitales, les fleuves et les drapeaux, zone par zone : 3 essais par question, une note sur 20 et ton record à battre.';
@@ -1276,6 +1392,7 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
     showDue();
   }
   document.getElementById('lgo').addEventListener('click', () => {
+    if (tab === 'ordres') { HGG_LAUNCH(PM, () => { const R = ogRun(); ogGo(R); }); return; }
     HGG_LAUNCH(PM, () => {
       if (tab === 'frise') { if (!live(FG, 'frise')) friseStart(); else prog.textContent = `${FG.i + 1} / ${FG.Q.length}`; }
       else if (tab === 'geo') geoLaunch();
@@ -1284,7 +1401,8 @@ select{font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1.5px so
       const q = (tab === 'frise' ? fp : tab === 'geo' ? gp : cp).querySelector('.ask'); if (q) q.setAttribute('data-reveal', '');
     });
   });
-  document.getElementById('pback').addEventListener('click', route);
+  document.getElementById('pback').addEventListener('click', () => { if (tab === 'ordres' && window.HGG_RUN) HGG_RUN.pause('og'); route(); });
+  document.getElementById('lalt').addEventListener('click', () => { if (window.HGG_RUN) HGG_RUN.del('og'); HGG_LAUNCH(PM, () => ogGo()); });
   ch.addEventListener('change', route);
   kind.addEventListener('change', route);
   thm.addEventListener('change', route);

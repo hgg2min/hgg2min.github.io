@@ -679,7 +679,9 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
       if (cur.shown && card && card.id === cur.id) reveal();
       return;
     }
-    if (location.hash === '#erreurs' && window.HGG_ERR) studyErr(); else decks();
+    if (location.hash === '#erreurs' && window.HGG_ERR) studyErr();
+    else if (location.hash === '#go') { history.replaceState(null, '', location.pathname); deck = null; study(); }   // « Réviser » depuis les outils : tout de suite
+    else decks();
   }
   window.addEventListener('hashchange', route);
   addEventListener('pagehide', () => { if (!pane.hidden && (mode === 'pt' || mode === 'done') && window.HGG_REPRISE) keepCur(HGG_REPRISE.view()); });

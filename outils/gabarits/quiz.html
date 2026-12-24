@@ -709,6 +709,14 @@ html.hgg-exo{--exo-w:1220px}
     const B = JSON.parse(sessionStorage.getItem('hgg-quiz-fin-back') || 'null'); sessionStorage.removeItem('hgg-quiz-fin-back');
     const F0 = load(FIN, null);
     if (B && !G && Date.now() - B.t < 6 * 3600e3 && finOk(F0)) reopen(F0, B.v);
+    // liens directs (page Outils de révision) : #go=fiche,niveau · #reprendre · #tout
+    const h = location.hash.slice(1), m = /^go=([\w.-]+),([123])$/.exec(decodeURIComponent(h));
+    if (m || h === 'reprendre' || h === 'tout') {
+      history.replaceState(null, '', location.pathname);
+      if (!G && m) { const ci = DATA.quiz.findIndex((C) => C.f === m[1]); if (ci >= 0) { CH = ci; save('hgg-quiz-ch', CH); save('hgg-quiz-mode', 'one'); drawCat(); start(ci, -1, 0, +m[2]); } }
+      else if (!G && h === 'reprendre' && R0 && okCi(R0.ci)) start(R0.ci, R0.pi, R0.qi, R0.L, R0);
+      else if (!G && h === 'tout') { save('hgg-quiz-mode', 'all'); drawCat(); }
+    }
   } catch (err) {}
   addEventListener('pagehide', () => { if (G && G.done && !play.hidden) try { sessionStorage.setItem('hgg-quiz-fin-back', JSON.stringify({ t: Date.now(), v: RP() ? RP().view() : null })); } catch (err) {} });
   addEventListener('pageshow', (e) => { if (e.persisted) try { sessionStorage.removeItem('hgg-quiz-back'); sessionStorage.removeItem('hgg-quiz-fin-back'); } catch (err) {} });

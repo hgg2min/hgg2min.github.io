@@ -67,7 +67,7 @@ textarea:focus{outline:none;border-color:var(--ink)}
 .days{display:flex;gap:4px;margin-top:10px}
 .days i{width:22px;height:22px;border-radius:5px;background:var(--empty);display:flex;align-items:center;justify-content:center;font:700 10px Inter,system-ui,sans-serif;color:#fff;font-style:normal}
 .qcard{margin-top:18px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:clamp(24px,5vw,48px);min-height:max(380px,48vh);box-shadow:0 8px 24px rgba(0,0,0,.06)}   /* même format que les flashcards */
-#p-defi .qcard,#p-sprint .qcard,#p-ordres .qcard{max-width:1160px;margin-inline:auto}
+#p-defi .qcard,#p-sprint .qcard{max-width:1160px;margin-inline:auto}
 html.hgg-exo{--exo-w:1220px}
 .qcard .ty{display:inline-block;font-size:13px;font-weight:600;color:var(--accent);background:none!important;padding:0}
 .qcard .q{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(24px,3.4vw,34px);line-height:1.3;margin:12px 0 16px}
@@ -384,8 +384,7 @@ mark.cw.plus{background:color-mix(in srgb,#1C5FA8 18%,transparent)}
   <section class="pane box" id="p-defi"></section>
   <section class="pane box" id="p-sprint" hidden></section>
   <section class="pane box" id="p-dissert" hidden></section>
-  <section class="pane box" id="p-ordres" hidden></section>
-  <section class="pane box" id="p-seance" hidden></section>
+    <section class="pane box" id="p-seance" hidden></section>
   <section class="pane box" id="p-qdc" hidden></section>
 </main>
 
@@ -1042,73 +1041,8 @@ mark.cw.plus{background:color-mix(in srgb,#1C5FA8 18%,transparent)}
     if (e.target.closest('#dsagain')) { DS = null; dsLaunch(); }
   });
 
-  // ================= ordre de grandeur : situer un chiffre clé sur une règle =================
-  const ogEl = document.getElementById('p-ordres');
-  let OG = null;
+  // écriture d'un chiffre clé (ordres de grandeur de la séance d'apprentissage)
   const fmtN = (v) => (v >= 100 ? Math.round(v).toLocaleString('fr-FR') : v >= 10 ? (Math.round(v * 10) / 10).toLocaleString('fr-FR') : (Math.round(v * 100) / 100).toLocaleString('fr-FR'));
-  // série interrompue : les 10 chiffres tirés, la question en cours et les points sont gardés
-  const ogRun = () => { const R = window.HGG_RUN && HGG_RUN.get('og'); return R && Array.isArray(R.qi) && R.qi.every((k) => DATA.chiffres[k]) && R.i < R.qi.length ? R : null; };
-  const ogLeave = () => { if (window.HGG_RUN) HGG_RUN.pause('og'); OG = null; ogLaunch(); };
-  const ogKeep = () => { if (OG && window.HGG_RUN) HGG_RUN.set('og', { qi: OG.Q.map((c) => DATA.chiffres.indexOf(c)), i: OG.cur && OG.cur.done ? OG.i + 1 : OG.i, pts: OG.pts }); };
-  function ogGo(R) {
-    OG = R ? { Q: R.qi.map((k) => DATA.chiffres[k]), i: R.i, pts: R.pts } : { Q: shuf(DATA.chiffres).slice(0, 10), i: 0, pts: 0 };
-    HGG_GO(R ? 'On reprend !' : 'Estime !'); if (window.HGG_EXO) HGG_EXO.on(ogLeave);
-    ogAsk();
-  }
-  function ogLaunch() {
-    const best = load('hgg-ordres', {}).best || 0, R = ogRun();
-    if (R && HGG_RUN.live('og')) return ogGo(R);
-    ogEl.innerHTML = `<div class="hgg-launch" >${window.HGG_ICONE ? HGG_ICONE('chrono', 'lw') : ''}<h2 class="lt">Ordre de grandeur</h2><p style="text-align:center;color:var(--sub);margin:0">Les chiffres clés des fiches, sans le chiffre : fais glisser la règle jusqu'à ton estimation. Pile dessus = 10 points.</p>` +
-      (R ? HGG_RUN.bar(`Série en cours · chiffre ${R.i + 1}/${R.qi.length} · ${R.pts} pts`) : '') +
-      `${best ? `<p class="sp-best" style="text-align:center">Record : <b>${best} / 100</b></p>` : ''}<button class="go" type="button" id="oggo">${R ? 'Nouvelle série de 10 chiffres' : '10 chiffres, c\'est parti'}</button></div>`;
-    if (R) HGG_RUN.hook(ogEl, () => ogGo(R), () => { HGG_RUN.del('og'); ogLaunch(); });
-    document.getElementById('oggo').addEventListener('click', () => ogGo());
-  }
-  function ogAsk() {
-    const c = OG.Q[OG.i], pct = c.unit === '%' || c.unit === '-30 %';
-    // la règle n'est pas centrée sur la réponse : bornes tirées au hasard autour d'elle
-    const lo = pct ? 0 : Math.log10(c.v) - (0.8 + Math.random()), hi = pct ? 100 : Math.log10(c.v) + (0.8 + Math.random());
-    OG.cur = { c, pct, lo, hi, done: false };
-    ogEl.innerHTML = `<div class="qcard og"><span class="ty">Ordre de grandeur · ${OG.i + 1}/${OG.Q.length}</span> <span style="font-size:13px;color:var(--sub)">${OG.pts} pts</span>` +
-      `<p class="q">${esc(c.txt.replace(/^./, (x) => x.toUpperCase()))}</p><div class="og-val"><span id="ogv"></span><small>${esc(c.unit)}</small></div>` +
-      `<input type="range" id="ogr" min="0" max="1000" value="500" aria-label="Ton estimation"><div class="sc"><span>${pct ? '0' : fmtN(10 ** lo)}</span><span>${pct ? '100' : fmtN(10 ** hi)}</span></div>` +
-      `<div id="ogres"></div><p style="margin-top:12px"><button class="btn primary" type="button" id="ogok">Valider</button></p></div>`;
-    const r = document.getElementById('ogr'), out = document.getElementById('ogv');
-    const val = () => { const t = +r.value / 1000; return pct ? Math.round(t * 100) : 10 ** (lo + t * (hi - lo)); };
-    const paint = () => { out.textContent = fmtN(val()); };
-    r.addEventListener('input', paint); paint();
-    OG.val = val;
-    ogKeep();
-  }
-  ogEl.addEventListener('click', (e) => {
-    if (!OG) return;
-    if (e.target.closest('#ogok')) {
-      const cur = OG.cur;
-      if (cur.done) { OG.i++; if (OG.i >= OG.Q.length) return ogEnd(); return ogAsk(); }
-      cur.done = true;
-      const g = OG.val(), c = cur.c;
-      const err = cur.pct ? Math.abs(g - c.v) : Math.abs(Math.log10(g / c.v));
-      const T = cur.pct ? [3, 8, 15] : [0.06, 0.15, 0.3];
-      const p = err <= T[0] ? 10 : err <= T[1] ? 7 : err <= T[2] ? 4 : 0;
-      OG.pts += p; ogKeep();
-      if (window.HGG_PTS && p) { HGG_PTS.add('og', p, { quiet: true }); HGG_PTS.pop('+' + p, e.target.closest('#ogok')); }
-      const msg = p === 10 ? 'Pile !' : p === 7 ? 'Très proche' : p === 4 ? 'Bon ordre de grandeur' : 'Trop loin';
-      document.getElementById('ogres').innerHTML = `<div class="res"><b>${msg}</b> · +${p} pts<br>La bonne réponse : <b>${esc(c.nom)}</b> (toi : ${fmtN(g)} ${esc(c.unit)})${c.a ? ` · <a href="cours/${encodeURIComponent(c.f)}#${encodeURIComponent(c.a)}">voir la carte</a>` : ''}</div>`;
-      document.getElementById('ogr').disabled = true;
-      e.target.closest('#ogok').textContent = OG.i + 1 < OG.Q.length ? 'Suivant →' : 'Voir le score';
-      if (window.HGG_ERR) { const id = 'og:' + c.f + '#' + c.nom; if (!p) HGG_ERR.add({ id, q: `Ordre de grandeur : ${c.txt}`, r: c.nom, src: 'Ordre de grandeur', u: c.a ? `cours/${c.f}#${c.a}` : '' }); else if (p >= 7) HGG_ERR.ok(id); }
-      try { if (navigator.vibrate) navigator.vibrate(p ? 12 : [8, 40, 8]); } catch (err2) {}
-      return;
-    }
-    if (e.target.closest('#ogagain')) ogLaunch();
-  });
-  function ogEnd() {
-    if (window.HGG_EXO) HGG_EXO.off();
-    if (window.HGG_RUN) HGG_RUN.del('og');
-    const st = load('hgg-ordres', {}), rec = OG.pts > (st.best || 0); if (rec) st.best = OG.pts; save('hgg-ordres', st);
-    ogEl.innerHTML = `<div class="qcard end"><b>${OG.pts}</b><p>points sur 100${rec ? ' · nouveau record !' : ` · record : ${st.best}`}</p><button class="btn primary" type="button" id="ogagain">Rejouer</button></div>`;
-    OG = null;
-  }
 
   // ================= questions de cours : de vraies questions de synthèse, notées sur 20 =================
   // Banque : questions-de-cours.txt (question, articles du cours, éléments attendus du barème).
@@ -1609,11 +1543,11 @@ mark.cw.plus{background:color-mix(in srgb,#1C5FA8 18%,transparent)}
   const seForget = () => { try { localStorage.removeItem(SAVE_K); } catch (e) {} if (window.HGG_RUN) HGG_RUN.pause('seance'); };
 
   function rankBox() {
-    const R = HGG_RANK.now(), xp = R.pts, k = R.k, g = GRADES[k], nx = GRADES[k + 1], sh = R.m.share;
+    const R = HGG_RANK.now(), xp = R.pts, k = R.k, g = GRADES[k], nx = GRADES[k + 1];
     const pc = nx ? Math.min(100, (xp - g.xp) / (nx.xp - g.xp) * 100) : 100;
     return `<div class="se-rank" style="--g:${g.c}">${medal(k, 58)}<div class="se-rk"><span class="se-gl">Grade ${k + 1}/${GRADES.length}</span><b>${g.t}</b>` +
-      `<div class="se-bar"><i style="width:${pc}%"></i></div><small>${fmtP(xp)} pts${nx ? ` · pour devenir <b>${nx.t}</b> : ${[xp < nx.xp ? `encore ${fmtP(nx.xp - xp)} pts` : '', sh < nx.m ? `${Math.round(nx.m * 100)} % du programme des 2 ans maîtrisé` : ''].filter(Boolean).join(' et ')}` : ' · grade maximal, chapeau !'}</small></div></div>` +
-      `<details class="se-ladder"><summary>Voir tous les grades</summary><ol>${GRADES.map((G, i) => `<li class="${i <= k ? 'got' : ''}${i === k ? ' here' : ''}">${medal(i, 34, i > k)}<span><b>${G.t}</b><small>${i ? fmtP(G.xp) + ' pts' + (G.m ? ` · ${Math.round(G.m * 100)} % du programme maîtrisé` : '') : 'Départ'}</small></span></li>`).join('')}</ol>` +
+      `<div class="se-bar"><i style="width:${pc}%"></i></div><small>${fmtP(xp)} pts${nx ? ` · encore ${fmtP(nx.xp - xp)} pts pour devenir <b>${nx.t}</b>` : ' · grade maximal, chapeau !'}</small></div></div>` +
+      `<details class="se-ladder"><summary>Voir tous les grades</summary><ol>${GRADES.map((G, i) => `<li class="${i <= k ? 'got' : ''}${i === k ? ' here' : ''}">${medal(i, 34, i > k)}<span><b>${G.t}</b><small>${i ? fmtP(G.xp) + ' pts' : 'Départ'}</small></span></li>`).join('')}</ol>` +
       `<p class="se-how" data-bulb="Comment gagner des points">Comment gagner des points : flashcard sue ou vrai/faux juste +5 · QCM ou question de quiz +10 · chiffre bien estimé jusqu'à +10 · date placée sur la frise jusqu'à +10 · événement bien classé +5 · question de cours : 2 pts par point de ta note sur 20 (jusqu'à +40). Bloc terminé +25, séance terminée +50, contrôle parfait +30. Une série de bonnes réponses multiplie les points (×1,5 dès 3 d'affilée, ×2 dès 8). Tous les autres exercices du site rapportent aussi des points : <a href="progression.html#points">voir le barème</a>.</p></details>`;
   }
 
@@ -2186,36 +2120,37 @@ mark.cw.plus{background:color-mix(in srgb,#1C5FA8 18%,transparent)}
   // ================= onglets =================
   function route() {
     if (S) { spKeep(); clearInterval(S.tick); S = null; }
-    const t = { '#defi': 'defi', '#deux-minutes': 'deux-minutes', '#plan-dissertation': 'dissert', '#ordres-de-grandeur': 'ordres', '#seance': 'seance', '#questions-de-cours': 'qdc' }[location.hash] || 'page-blanche';
+    // l'ordre de grandeur est maintenant un jeu de Placer (anciens liens et favoris)
+    if (location.hash === '#ordres-de-grandeur') { location.replace('placer.html#ordres'); return; }
+    const t = { '#defi': 'defi', '#deux-minutes': 'deux-minutes', '#plan-dissertation': 'dissert', '#seance': 'seance', '#questions-de-cours': 'qdc' }[location.hash] || 'page-blanche';
     // chaque exercice a sa propre page : titre, explication (?) et onglet du navigateur
-    const xh = document.getElementById('xh'), T = { defi: 'Défi du jour', 'deux-minutes': 'Mode 2 minutes', dissert: 'Plan de dissertation', ordres: 'Ordre de grandeur', seance: 'Séance d\'apprentissage', qdc: 'Questions de cours' }[t] || 'Page blanche';
+    const xh = document.getElementById('xh'), T = { defi: 'Défi du jour', 'deux-minutes': 'Mode 2 minutes', dissert: 'Plan de dissertation', seance: 'Séance d\'apprentissage', qdc: 'Questions de cours' }[t] || 'Page blanche';
     if (xh && xh.firstChild && xh.firstChild.nodeType === 3) xh.firstChild.nodeValue = T;
     const xp = document.getElementById('xp') || document.querySelector('.hgg-tip');
     if (xp) xp.textContent = t === 'seance' ? 'De 15 min à 3 h : le site enchaîne des blocs d\'exercices variés, chacun terminé par des questions de cours notées sur 20. Gagne des points et monte en grade, d\'apprenti géopolitologue à secrétaire général de l\'ONU.' : t === 'qdc' ? 'De vraies questions de synthèse, comme en khôlle : tu réponds en quelques phrases, la correction te note sur 20 et te montre ce qui était attendu.' : t === 'dissert' ? 'Remets le plan d\'un sujet dans l\'ordre, puis range les exemples dans la bonne partie.' : t === 'ordres' ? 'Estime les chiffres clés du cours sur une règle : pile dessus = 10 points.' : t === 'deux-minutes' ? 'Deux minutes chrono : un maximum de bonnes réponses, bonus pour les séries.' : t === 'defi' ? '10 questions tirées de tes flashcards, une nouvelle série chaque jour.' : 'Un sujet, un chrono : écris tout ce que tu sais, puis correction automatique avec une note sur 20 et les éléments manquants.';
     document.title = T + document.title.replace(/^[^—]*/, ' ');
-    document.querySelectorAll('.hgg-drawer a[href*="exercices.html"]').forEach((a) => { const h = a.getAttribute('href').split('#')[1]; const on = h === ((location.hash.slice(1) in { defi: 1, 'deux-minutes': 1, 'plan-dissertation': 1, 'ordres-de-grandeur': 1, seance: 1, 'questions-de-cours': 1 }) ? location.hash.slice(1) : 'page-blanche'); a.classList.toggle('here', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    document.querySelectorAll('.hgg-drawer a[href*="exercices.html"]').forEach((a) => { const h = a.getAttribute('href').split('#')[1]; const on = h === ((location.hash.slice(1) in { defi: 1, 'deux-minutes': 1, 'plan-dissertation': 1, seance: 1, 'questions-de-cours': 1 }) ? location.hash.slice(1) : 'page-blanche'); a.classList.toggle('here', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     // on quitte une page blanche en cours pour un autre exercice : elle est gardée, chrono arrêté, et reprend au retour
     if (t !== 'page-blanche' && pbSec.classList.contains('is-on') && !pbDone) { pbKeep(); stop(); HGG_LAUNCH.back(pbSec); }
     document.getElementById('p-page-blanche').hidden = t !== 'page-blanche';
     document.getElementById('p-defi').hidden = t !== 'defi';
     sp.hidden = t !== 'deux-minutes';
-    dsEl.hidden = t !== 'dissert'; ogEl.hidden = t !== 'ordres'; seEl.hidden = t !== 'seance'; qcEl.hidden = t !== 'qdc';
+    dsEl.hidden = t !== 'dissert'; seEl.hidden = t !== 'seance'; qcEl.hidden = t !== 'qdc';
     if (t !== 'seance') seStop();
-    if (t !== 'dissert') DS = null; if (t !== 'ordres') OG = null;
-    if (window.HGG_TOOL) HGG_TOOL({ defi: '#8B4A1C', 'deux-minutes': '#B8860B', dissert: '#5A3A12', ordres: '#0E6E6A', seance: '#2F4858', qdc: '#1F5A7A' }[t] || '#1F3A5F');
+    if (t !== 'dissert') DS = null;
+    if (window.HGG_TOOL) HGG_TOOL({ defi: '#8B4A1C', 'deux-minutes': '#B8860B', dissert: '#5A3A12', seance: '#2F4858', qdc: '#1F5A7A' }[t] || '#1F3A5F');
     if (window.HGG_EXO) HGG_EXO.off();
     if (t === 'defi') startDefi();
     if (t === 'deux-minutes') { const B = spBack, F = B && spFin(); spBack = null; if (F) sprintDraw(F, B.v); else sprintLaunch(); }
     else SPV = null;
     if (t === 'dissert') dsLaunch();
-    if (t === 'ordres') ogLaunch();
     if (t === 'qdc') qcLaunch();
     if (t === 'page-blanche') { const R = pbRun(); if (R && HGG_RUN.live('pb') && !pbSec.classList.contains('is-on')) pbResume(R); else pbBar(); }
     if (t === 'seance') { const B = seBack, F = B && seFin(); seBack = null; if (F && !seSaved()) seEndDraw(F, B.v); else seLaunch(); }
     else SEV = null;
   }
   window.addEventListener('hashchange', route);
-  const keepAll = () => { pbKeep(); spKeep(); ogKeep(); if (QR) qcSave(); if (SE) seSave(); };
+  const keepAll = () => { pbKeep(); spKeep(); if (QR) qcSave(); if (SE) seSave(); };
   document.addEventListener('visibilitychange', () => { if (document.hidden) keepAll(); });
   addEventListener('pagehide', keepAll);
   // retour du cours ou du lexique alors qu'on lisait la correction de la séance : elle se rouvre au même endroit

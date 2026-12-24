@@ -220,24 +220,23 @@ const NAV_DATA = {
     { href: 'lexique.html', t: 'Encyclopédie', i: 'book' },
     { href: 'reviser.html', t: 'Outils de révision', i: 'tools' },
   ],
-  // pages rangées dans « Outils de révision » (menu ☰ et page de choix)
+  // pages rangées dans « Outils de révision » (menu ☰), dans le même ordre que la page : l'essentiel d'abord
   revision: [
-    { href: 'progression.html', t: 'Tableau de bord', i: 'chart' },
-    { href: 'revision.html', t: 'Flashcards', i: 'target' },
-    { href: 'exercices.html#defi', t: 'Défi du jour', i: 'cal' },
     { href: 'quiz.html', t: 'Quiz (niveaux 1, 2, 3)', i: 'check' },
-    { href: 'exercices.html#page-blanche', t: 'Page blanche', i: 'pen' },
+    { href: 'revision.html', t: 'Flashcards', i: 'target' },
     { href: 'exercices.html#seance', t: 'Séance d\'apprentissage', i: 'target' },
-    { href: 'exercices.html#questions-de-cours', t: 'Questions de cours', i: 'pen' },
-    { href: 'exercices.html#deux-minutes', t: 'Mode 2 minutes', i: 'cal' },
-    { href: 'exercices.html#plan-dissertation', t: 'Plan de dissertation', i: 'pen' },
-    { href: 'methode.html', t: 'Méthode de la dissertation', i: 'pen' },
-    { href: 'exercices.html#ordres-de-grandeur', t: 'Ordre de grandeur', i: 'chart' },
-    { href: 'kholles.html', t: 'Khôlles & annales', i: 'mic' },
-    { href: 'frises.html', t: 'Frises chronologiques', i: 'timeline' },
-    { href: 'placer.html', t: 'Placer (frise et carte)', i: 'globe' },
-    { href: 'carte-mentale.html', t: 'Cartes mentales', i: 'map' },
+    { href: 'progression.html', t: 'Tableau de bord', i: 'chart' },
+    { href: 'placer.html', t: 'Placer (frise, carte, chiffres)', i: 'globe' },
     { href: 'globe.html', t: 'Globe (axes et batailles)', i: 'globe' },
+    { href: 'frises.html', t: 'Frises chronologiques', i: 'timeline' },
+    { href: 'exercices.html#deux-minutes', t: 'Mode 2 minutes', i: 'cal' },
+    { href: 'exercices.html#defi', t: 'Défi du jour', i: 'cal' },
+    { href: 'methode.html', t: 'Méthode de la dissertation', i: 'pen' },
+    { href: 'exercices.html#plan-dissertation', t: 'Plan de dissertation', i: 'pen' },
+    { href: 'kholles.html', t: 'Khôlles & annales', i: 'mic' },
+    { href: 'exercices.html#questions-de-cours', t: 'Questions de cours', i: 'pen' },
+    { href: 'exercices.html#page-blanche', t: 'Page blanche', i: 'pen' },
+    { href: 'carte-mentale.html', t: 'Cartes mentales', i: 'map' },
     { href: 'essentiel.html', t: "L'essentiel", i: 'star' },
   ],
   outils: [{ href: 'verification.html', t: 'Vérification des fiches', i: 'check' }],
@@ -435,6 +434,17 @@ fs.writeFileSync(path.join(OUT, 'revision.html'), tpl('revision.html', {
 }));
 
 // Placer : frise chronologique et carte (données dans placer.json, fond de carte dans outils/carte/monde.json)
+// chiffres clés des fiches (« ordre de grandeur ») : Placer, et la séance d'apprentissage
+const CHIFFRES = ordered.flatMap((f) => [...f.html.matchAll(/<div id="(chf-[^"]+)">([\s\S]*?)<\/div>\s*\n/g)].map((m) => {
+      const t = text(m[2]), i = t.indexOf(' — '), link = m[2].match(/href="#([^"]+)"/);
+      if (i < 0) return null;
+      const nom = t.slice(0, i).trim(), num = nom.match(/^(\d+(?:[\u00a0\u202f ]\d{3})*(?:,\d+)?)\s*(.*)$/);
+      if (!num) return null;
+      const v = parseFloat(num[1].replace(/[\u00a0\u202f ]/g, '').replace(',', '.')), unit = num[2].trim();
+      if (!/^(%|millions?|milliards?|Md ?[F$€]?|Md\$|Mt|hommes|morts|victimes|États|km²?|\$|avions\/jour)$/.test(unit)) return null;   // chiffres simples seulement (pas de dates ni d'évolutions)
+      if (!(v > 0)) return null;
+      return { f: f.file, a: link ? link[1] : '', v, unit, nom, txt: t.slice(i + 3).trim() };
+    }).filter(Boolean));
 {
   const P = JSON.parse(fs.readFileSync(path.join(ROOT, 'placer.json'), 'utf8'));
   const MAP = JSON.parse(fs.readFileSync(path.join(path.dirname(TPL), 'carte', 'monde.json'), 'utf8'));
@@ -491,6 +501,7 @@ fs.writeFileSync(path.join(OUT, 'revision.html'), tpl('revision.html', {
         return { t, y, m, d, art };
       }) })),
       blocs: P.blocs,
+      chiffres: CHIFFRES,
       // petits pays : un rond cliquable seulement s'ils servent dans un exercice (Luxembourg, Singapour…)
       map: { w: MAP.w, h: MAP.h, latT: MAP.latT, countries: MAP.countries.map((c) => (c.dot && !usedIds.has(c.id) ? { id: c.id, n: c.n, d: c.d } : c)) },
     }).replace(/</g, '\\u003c'),
@@ -504,6 +515,7 @@ for (const n of fs.readdirSync(path.join(ASSETS, 'drapeaux'))) fs.copyFileSync(p
 
 // Quiz : pour chaque chapitre et chaque grande partie du plan, les puces du cours avec leurs éléments repérés
 // (dates, acteurs, lieux, chiffres, notions) ; la page fabrique les questions (texte à trous, article à retrouver, flashcards)
+const QUIZ_FICHIERS = [];   // les fiches qui ont un quiz, dans l'ordre de la page Quiz (sert aussi à la page Outils de révision)
 {
   const Q = [], NOTIONS = {};
   let qdefs = {};
@@ -559,6 +571,7 @@ for (const n of fs.readdirSync(path.join(ASSETS, 'drapeaux'))) fs.copyFileSync(p
     const pv = { 'M1-T1-C1-geopolitique.html': 2 }[f.file];
     if (parts.length) Q.push({ f: f.file, n: f.ch, t: f.court, parts, ...(pv ? { pv } : {}) });
   }
+  QUIZ_FICHIERS.push(...Q.map((x) => x.f));
   fs.writeFileSync(path.join(OUT, 'quiz.html'), tpl('quiz.html', { TITRE: esc(site.titre), DATA: JSON.stringify({ quiz: Q }).replace(/</g, '\\u003c'), REPRISE: asset('reprise.js') }));
   fs.writeFileSync(path.join(OUT, 'notions.json'), JSON.stringify(NOTIONS));
   // Règle 1 (CLAUDE.md) : chaque article d'une fiche doit avoir au moins un exercice rédigé
@@ -719,8 +732,15 @@ for (const n of fs.readdirSync(path.join(ASSETS, 'drapeaux'))) fs.copyFileSync(p
   fs.writeFileSync(path.join(OUT, 'globe.html'), tpl('globe.html', { TITRE: esc(site.titre), DATA: JSON.stringify(G).replace(/</g, '\\u003c'), SCRIPT: asset('globe/relief.js') + imagesGlobe(asset('globe/globe.js')) }));
 }
 
-// Outils de révision : page de choix
-fs.writeFileSync(path.join(OUT, 'reviser.html'), tpl('reviser.html', { TITRE: esc(site.titre) }));
+// Outils de révision : page de choix. DATA : les chapitres (pour proposer le prochain quiz) et l'ordre des quiz.
+const revFiches = [...fiches].sort((a, b) => a.eco - b.eco || a.mod - b.mod || a.th - b.th || a.ch - b.ch);
+fs.writeFileSync(path.join(OUT, 'reviser.html'), tpl('reviser.html', {
+  TITRE: esc(site.titre), AVION: asset('avion.js'),
+  DATA: JSON.stringify({
+    fiches: revFiches.map((f) => ({ f: f.file, n: f.ch, th: f.th, eco: !!f.eco, t: f.court.replace(/^Éco · /, '') })),
+    quiz: QUIZ_FICHIERS,
+  }).replace(/</g, '\\u003c'),
+}));
 
 // Frises : événements datés de placer.json + périodes et dates tirées des titres des cartes « (1936-1939) », « (1925) »
 {
@@ -949,11 +969,12 @@ fs.writeFileSync(path.join(OUT, 'methode.html'), tpl('methode.html', {
     const f = fileOf(c); if (f) placerLinks.push({ k: pre + x.t, f, a: id });
   }
   fs.writeFileSync(path.join(OUT, 'progression.html'), tpl('progression.html', {
-    TITRE: esc(site.titre),
+    TITRE: esc(site.titre), AVION: asset('avion.js'),
     DATA: JSON.stringify({
       fiches: ordered.map((f) => ({ file: f.file, t: f.court, n: f.ch, m: f.mod, entries: Object.entries(f.entries).map(([a, e]) => ({ a, t: e.titre })) })),
       cards: ordered.flatMap((f) => f.ess.filter((g) => FLASH.includes(g.k)).flatMap((g) => g.items.map((it, i) => ({ id: `${f.file}#${g.k}#${i}`, f: f.file, a: it.id })))),
       placer: placerLinks,
+      quiz: QUIZ_FICHIERS,
     }).replace(/</g, '\\u003c'),
   }));
 }
@@ -1135,17 +1156,7 @@ fs.writeFileSync(path.join(OUT, 'exercices.html'), tpl('exercices.html', {
       try { Q = JSON.parse(fs.readFileSync(path.join(ROOT, 'quiz-questions.json'), 'utf8')); } catch { return []; }
       return ordered.flatMap((f) => (Q[f.file] || []).filter((x) => f.entries[x.a]).map((x, i) => ({ id: `${f.file}#${x.a}#${i}`, f: f.file, a: x.a, at: f.entries[x.a].titre, q: x.q, r: x.r, p: x.p })));
     })(),
-    // chiffres clés : exercice « ordre de grandeur »
-    chiffres: ordered.flatMap((f) => [...f.html.matchAll(/<div id="(chf-[^"]+)">([\s\S]*?)<\/div>\s*\n/g)].map((m) => {
-      const t = text(m[2]), i = t.indexOf(' — '), link = m[2].match(/href="#([^"]+)"/);
-      if (i < 0) return null;
-      const nom = t.slice(0, i).trim(), num = nom.match(/^(\d+(?:[\u00a0\u202f ]\d{3})*(?:,\d+)?)\s*(.*)$/);
-      if (!num) return null;
-      const v = parseFloat(num[1].replace(/[\u00a0\u202f ]/g, '').replace(',', '.')), unit = num[2].trim();
-      if (!/^(%|millions?|milliards?|Md ?[F$€]?|Md\$|Mt|hommes|morts|victimes|États|km²?|\$|avions\/jour)$/.test(unit)) return null;   // chiffres simples seulement (pas de dates ni d'évolutions)
-      if (!(v > 0)) return null;
-      return { f: f.file, a: link ? link[1] : '', v, unit, nom, txt: t.slice(i + 3).trim() };
-    }).filter(Boolean)),
+    chiffres: CHIFFRES,
   }).replace(/</g, '\\u003c'),
 }));
 

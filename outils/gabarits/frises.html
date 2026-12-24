@@ -886,7 +886,7 @@ body.dsr-on #p-themes,body.dsr-on #fr-run{display:none!important}
   const P = document.getElementById('p-themes'), grd = document.getElementById('grd'), grch = document.getElementById('grch');
   const CHS = [...new Set(TH.map((t) => t.ch))];
   const chName = (c) => { const f = DATA.fiches.find((x) => +x.n === +c); return f ? f.t : 'Chapitre ' + c; };
-  grch.innerHTML = CHS.map((c) => `<button type="button" data-ch="${c}"><b>${c}</b><span>${esc(chName(c))}</span><small>${TH.filter((t) => t.ch === c).length} frises</small></button>`).join('');
+  grch.innerHTML = CHS.map((c) => `<button type="button" data-ch="${c}"><b>${c}</b><span>${esc(chName(c))}</span><small>${((n) => n + (n > 1 ? ' frises' : ' frise'))(TH.filter((t) => t.ch === c).length)}</small></button>`).join('');
   let grBuilt = false, grIdx = 0, settleT = 0, armT = 0, touched = false, down = false;
   const IH = () => (grd.firstElementChild ? grd.firstElementChild.offsetHeight : 300);
   const STK = matchMedia('(max-width:760px)');

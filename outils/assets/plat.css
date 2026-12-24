@@ -71,7 +71,7 @@ body .opt kbd{background:none;width:18px;height:auto;margin:0;display:block;text
 body .opt.ok kbd{color:var(--ok)}body .opt.ko kbd{color:var(--err)}
 
 [data-page=exercices] :is(.grade,.ds-corr,.qc-box){border:0;border-top:2px solid var(--ink);background:none;padding:18px 0}
-[data-page=exercices] :is(.og .res,.se-pl .res){background:none;border-top:1px solid var(--line);padding-inline:0}
+:is([data-page=exercices],[data-page=placer]) :is(.og .res,.se-pl .res){background:none;border-top:1px solid var(--line);padding-inline:0}
 [data-page=exercices] .pb-pick{background:none;border:0;border-block:1px solid var(--line);padding:16px 0}
 [data-page=exercices] .pb-a{border:0;background:none;padding:4px 0;margin-right:14px;text-decoration:underline;text-underline-offset:4px;color:var(--ink)}
 [data-page=exercices] :is(.ds-parts button,.ds-it,.ds-ex .it,.se-plan li,.se-sum li,.qc-pts li,.se-det li){background:none;border:0;border-bottom:1px solid var(--line);padding-inline:2px}
@@ -163,12 +163,11 @@ body .opt.ok kbd{color:var(--ok)}body .opt.ko kbd{color:var(--err)}
 
 /* ---------- 6. tableau de bord ---------- */
 [data-page=progression] :is(.plan,.rank){border:0;border-top:2px solid var(--ink);background:none}
-[data-page=progression] :is(.plan .ph,.rank .rh){padding-inline:0}
+[data-page=progression] :is(.plan .ph,.rank .rh){padding-inline:0;min-height:74px}
+[data-page=progression] :is(.plan .ph h2,.rank .rh h2){font-size:clamp(21px,2vw,26px)}
+[data-page=progression] :is(.plan .pb,.rank .rb){padding-inline:0}
 [data-page=progression] .plan{padding-inline:0}
-[data-page=progression] .plan .ph .ed{border:0;background:none;text-decoration:underline;text-underline-offset:4px;padding:0}
-[data-page=progression] .plan .todo li a{border:0;border-bottom:1px solid var(--line);padding-inline:0}
-[data-page=progression] .plan .todo i{width:18px;height:18px;border-width:1.5px}
-[data-page=progression] .plan .bar{height:3px}
+[data-page=progression] .plan .ph .ed{margin-left:auto;border:0;background:none;text-decoration:underline;text-underline-offset:4px;padding:0}
 [data-page=progression] .plan .chs label{border:0;padding:4px 0;margin-right:14px}
 [data-page=progression] .rank{padding-inline:0}
 [data-page=progression] .rank .med{background:none}
@@ -180,15 +179,14 @@ body .opt.ok kbd{color:var(--ok)}body .opt.ko kbd{color:var(--err)}
 [data-page=progression] .chart{border:0;border-top:2px solid var(--ink);background:none;padding-inline:0}
 [data-page=progression] .dash{column-gap:28px;row-gap:28px}
 [data-page=progression] .tile{border:0;border-left:1px solid var(--line);background:none}
-[data-page=progression] .hero .tile{border:0;border-left:1px solid rgba(255,255,255,.22);background:none}
-[data-page=progression] .hero .tile.hl{background:none;border-left:3px solid #fff}
-[data-page=progression] .hero .tile.hl :is(b,span){color:#fff}
 [data-page=progression] .dash .tile.hl{background:none;border-left:3px solid var(--accent)}
 [data-page=progression] .items a{border:0;border-bottom:1px solid var(--line);background:none;padding-inline:0}
 [data-page=progression] .items a i{width:7px;height:7px}
 [data-page=progression] .agenda .ag-src span{border:0;border-bottom:1px solid var(--line);padding:2px 0}
 [data-page=progression] .agenda li{background:none;border-bottom:1px solid var(--line);padding-inline:0}
 [data-page=progression] .pbar{height:3px}
+[data-page=progression] .stats .box{border:0;border-top:2px solid var(--ink);background:none;padding-inline:0}
+[data-page=progression] .stats .box h2{margin-top:4px}
 [data-page=progression] .stack{height:8px}
 
 /* ---------- 7. encyclopédie ---------- */
@@ -209,7 +207,9 @@ body .opt.ok kbd{color:var(--ok)}body .opt.ko kbd{color:var(--err)}
 [data-page=lexique] .see button:hover{text-decoration-color:var(--ink)}
 [data-page=lexique] .fiche .fo a{border:0;border-bottom:1px solid var(--line);background:none;padding:6px 0}
 [data-page=lexique] .it .o a{border:0;background:none;border-bottom:1px solid var(--line);padding:0}
-[data-page=lexique] .htip{box-shadow:0 6px 18px -8px rgba(0,0,0,.35)}
+[data-page=lexique] .decs{gap:4px 16px}
+[data-page=lexique] .decs a{padding:2px 0;border-bottom:2px solid transparent;border-radius:0}
+[data-page=lexique] .decs a:hover{background:none;border-bottom-color:var(--ink)}
 
 /* ---------- 8. méthode ---------- */
 [data-page=methode] .step{background:none;border:0;border-top:1px solid var(--line);padding-inline:0}
