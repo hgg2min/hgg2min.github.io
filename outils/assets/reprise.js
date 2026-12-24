@@ -28,9 +28,9 @@
 .rp .rp-lead{color:var(--sub);margin:0 0 16px;max-width:760px}
 .rp .rp-ch{margin:28px 0 10px;display:flex;align-items:center;gap:10px;font:700 20px/1.2 'Source Serif 4',Georgia,serif}
 .rp .rp-ch .n{flex:none;display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:9px;background:var(--ink);color:var(--bg);font:800 15px/1 Inter,sans-serif}
-.rp .rp-card{border:1px solid var(--line);border-left:6px solid var(--pc,var(--line));border-radius:14px;background:var(--card);padding:16px 18px;margin:12px 0}
-.rp .rp-path,.rpc .rp-path{display:block;font:700 12px/1.7 Inter,sans-serif;color:var(--sub);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
-.rp .rp-path b,.rpc .rp-path b{display:inline-block;line-height:1.4;margin-right:3px;color:#fff;background:var(--pc,#555);padding:2px 7px;border-radius:5px;letter-spacing:.02em}
+.rp .rp-card{border:1px solid color-mix(in srgb,var(--pc,var(--line)) 35%,var(--line));border-radius:16px;background:var(--card);padding:16px 18px;margin:12px 0}
+.rp .rp-path,.rpc .rp-path{display:block;font:600 13px/1.7 Inter,sans-serif;color:var(--sub);margin-bottom:8px}
+.rp .rp-path b,.rpc .rp-path b{display:inline-block;line-height:1.4;margin-right:3px;color:color-mix(in srgb,var(--pc,var(--ink)) 60%,var(--ink))}
 .rp .rp-path i,.rpc .rp-path i{font-style:normal;opacity:.6;margin:0 5px}
 .rp .rp-title{margin:0 0 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;font:700 19px/1.3 'Source Serif 4',Georgia,serif}
 .rp .rp-term{font-weight:700;border-radius:6px;padding:1px 9px;background:var(--rp-t)}
@@ -38,19 +38,19 @@
 .rp .rp-qa{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--bg2)}
 .rp .rp-qa + .rp-qa{margin-top:-4px}
 .rp .rp-q{margin:0 0 4px;font-weight:600}
-.rp .rp-q .ty{font:700 11px/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:.05em;padding:3px 7px;border-radius:6px;background:var(--card);color:var(--sub);margin-right:6px;vertical-align:2px}
+.rp .rp-q .ty{font:600 12px/1 Inter,sans-serif;padding:3px 7px;border-radius:6px;background:var(--card);color:var(--sub);margin-right:6px;vertical-align:2px}
 .rp .rp-ko{margin:2px 0;color:var(--rp-ko)}
 .rp .rp-ko s{text-decoration-thickness:1px}
 .rp .rp-ok{margin:2px 0;color:var(--rp-ok);font-weight:600}
-.rp h4,.rpc h4{margin:12px 0 4px;font:800 12px/1.3 Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
+.rp h4,.rpc h4{margin:14px 0 4px;font:700 14px/1.3 Inter,sans-serif;color:var(--sub)}
 .rp .rp-txt,.rpc .rp-txt{margin:0;max-width:780px}
 .rp .rp-txt .now,.rpc .rp-txt .now{font-weight:700}
 .rp mark.hit,.rpc mark.hit{background:var(--rp-hl);color:inherit;border-radius:3px;padding:0 2px}
 .rp-reps{display:flex;flex-wrap:wrap;gap:6px 14px;margin:2px 0 8px;font-size:14px}
 .rp-reps > span{display:inline}
-.rp-reps em{font:700 11px/1 Inter,sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:.05em;color:var(--sub);margin-right:6px}
-.rp .rp-short{margin:10px 0 0;padding:10px 13px;border-radius:9px;background:color-mix(in srgb,var(--rp-ko) 8%,var(--card));border-left:4px solid var(--rp-ko);font-size:16.5px;line-height:1.55}
-.rp .rp-short b:first-child{display:block;font:800 12px/1.3 Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--rp-ko);margin-bottom:3px}
+.rp-reps em{font:600 12.5px/1 Inter,sans-serif;font-style:normal;color:var(--sub);margin-right:6px}
+.rp .rp-short{margin:10px 0 0;padding:10px 13px;border-radius:9px;background:color-mix(in srgb,var(--rp-ko) 7%,var(--card));font-size:16.5px;line-height:1.55}
+.rp .rp-short b:first-child{display:block;font:700 13px/1.3 Inter,sans-serif;color:var(--rp-ko);margin-bottom:3px}
 details.rp-more{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
 details.rp-more > summary{cursor:pointer;list-style:none;padding:12px 16px;font:700 15px/1.35 Inter,system-ui,sans-serif;color:var(--ink);display:flex;align-items:center;gap:10px}
 details.rp-more > summary::-webkit-details-marker{display:none}
@@ -207,7 +207,7 @@ details.rp-more > .rp-in{padding:0 16px 14px}
     const x = DATA && art(f, a);
     if (!x) return '';
     const w = whenOf(x.A), av = (avoid || []).map(norm);
-    return `<div class="rpc" style="--pc:${esc((x.P && x.P.c) || '#555')}">${path(x, true, av)}${reps(x.A, av, near(w, av) ? '' : w)}</div>`;
+    return `<div class="rpc" style="--pc:${esc((x.P && x.P.c) || '#4A5468')}">${path(x, true, av)}${reps(x.A, av, near(w, av) ? '' : w)}</div>`;
   }
   // ---------- explication complète d'une notion (dans le texte repliable) ----------
   // contexte rédigé + fonctionnement (explications/*.json), puis ce que dit le cours
@@ -235,7 +235,7 @@ details.rp-more > .rp-in{padding:0 16px 14px}
     const { A } = x, l = lesson(A, want, 3, skip), clear = life(A) || !!whenOf(A);
     const thin = l.replace(/<[^>]+>/g, '').length < 120, c = A.x && A.x.c && (!clear || thin) ? A.x.c : '';
     const txt = c ? `<p class="rp-txt">${clear ? now(x) : ''}${prose(c)}</p><p class="rp-txt">${l}</p>` : `<p class="rp-txt">${now(x)}${l}</p>`;
-    return `<div class="rpc" style="--pc:${esc((x.P && x.P.c) || '#555')}">${path(x, true)}${reps(A, [], whenOf(A))}${txt}${go(f, a, A.t)}</div>`;
+    return `<div class="rpc" style="--pc:${esc((x.P && x.P.c) || '#4A5468')}">${path(x, true)}${reps(A, [], whenOf(A))}${txt}${go(f, a, A.t)}</div>`;
   }
 
   // ---------- pourquoi c'est faux, en une ou deux phrases ----------
@@ -303,7 +303,7 @@ details.rp-more > .rp-in{padding:0 16px 14px}
     const x = g.x, it = g.items[0];
     if (!x) return `<div class="rp-card">${g.items.map((i) => qaHtml(i, src)).join('')}${it.f && it.a ? go(it.f, it.a, it.at) : ''}</div>`;
     const { A, P } = x, want = g.items.map((i) => [i.ans, i.q, i.vf ? plain(i.vf.li) : ''].join(' ')).join(' ');
-    let h = `<div class="rp-card" style="--pc:${esc((P && P.c) || '#555')}">${path(x, false)}` +
+    let h = `<div class="rp-card" style="--pc:${esc((P && P.c) || '#4A5468')}">${path(x, false)}` +
       `<h3 class="rp-title"><span class="rp-term">${esc(clean(A.t))}</span>${A.t !== clean(A.t) ? `<span class="when">${esc((String(A.t).match(/\(([^)]*)\)/) || [])[1] || '')}</span>` : ''}</h3>`;
     h += g.items.map((i) => qaHtml(i, src)).join('');
     h += `<details class="rp-more"><summary>${more(A)}</summary><div class="rp-in">${explain(x, want)}${g.items.map((i) => confusion(i, x)).join('')}${go(it.f, it.a)}</div></details>`;
@@ -330,7 +330,7 @@ details.rp-more > .rp-in{padding:0 16px 14px}
       `<p class="rp-lead">Pour chaque ${opt.src === 'flash' ? 'carte à revoir' : 'erreur'} : ${opt.src === 'flash' ? 'l\'essentiel à retenir' : 'pourquoi c\'est faux, en une phrase'}, puis un texte à déplier pour comprendre la notion (contexte, fonctionnement, ce que dit le cours). ${opt.tail || (opt.src === 'flash' ? 'Ces cartes reviendront demain : tu les reconnaîtras.' : 'Refais ensuite tes erreurs : les mêmes pièges reviendront.')}</p>`;
     // tes erreurs dans le temps (si elles sont datées)
     const dated = G.filter((g) => g.x && !life(g.x.A)).map((g) => ({ g, y: year(whenOf(g.x.A)) })).filter((d) => d.y).sort((a, b) => a.y - b.y);
-    if (dated.length >= 3) h += `<h4 style="margin:0 0 6px;font:800 12px/1.3 Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--sub)">Dans le temps</h4><div class="rp-frise">${dated.map((d) => `<span><span class="d">${d.y}</span> ${esc(clean(d.g.x.A.t))}</span>`).join('<i>→</i>')}</div>`;
+    if (dated.length >= 3) h += `<h4 style="margin:0 0 6px;font:700 14px/1.3 Inter,sans-serif;color:var(--sub)">Dans le temps</h4><div class="rp-frise">${dated.map((d) => `<span><span class="d">${d.y}</span> ${esc(clean(d.g.x.A.t))}</span>`).join('<i>→</i>')}</div>`;
     for (const f of chs) {
       const C = DATA[f] || { n: '?', t: '' };
       const gs = G.filter((g) => g.f === f).sort((a, b) => a.p - b.p || a.o - b.o);

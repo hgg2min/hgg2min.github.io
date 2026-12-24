@@ -6,12 +6,12 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Khôlles &amp; annales — {{TITRE}}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Stardos+Stencil:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <style>
 .tabs{display:flex;gap:4px;overflow-x:auto}
 .tabs a{font-weight:600;font-size:15px;text-decoration:none;padding:10px 14px;border-bottom:3px solid transparent;color:var(--sub);white-space:nowrap}
-.tabs a[aria-current=true]{color:var(--ink);border-bottom-color:#B3372C}
+.tabs a[aria-current=true]{color:var(--ink);border-bottom-color:var(--ink)}
 main{padding-block:22px 56px}
 html.hgg-exo{--exo-w:1100px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
@@ -19,8 +19,8 @@ html.hgg-exo{--exo-w:1100px}
 select,input[type=text],textarea{font:15px Inter,system-ui,sans-serif;padding:9px 11px;border:1.5px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)}
 select:focus,input:focus,textarea:focus{outline:none;border-color:var(--ink)}
 html.hgg-exo .hgg-back-set{display:none}
-.subj{border-radius:16px;background:#1C1C1A;color:#fff;padding:22px 24px 20px;margin-bottom:16px}
-.subj small{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#F2C94C;margin-bottom:6px}
+.subj{border-radius:20px;background:#0f1b33;border:1px solid light-dark(transparent,#232d45);color:#fff;padding:22px 24px 20px;margin-bottom:16px}
+.subj small{display:block;font-size:13px;font-weight:600;color:#8fb4ff;margin-bottom:6px}
 .subj h2{color:#fff;font-size:clamp(24px,3vw,34px);margin:0;line-height:1.2}
 .subj .meta{margin-top:10px;font-size:13.5px;opacity:.75}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}
@@ -31,27 +31,27 @@ html.hgg-exo .hgg-back-set{display:none}
 .clock{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}
 .clock b{font:700 44px/1 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums}
 .clock span{font-size:14px;color:var(--sub);font-weight:600}
-.clock.late b{color:#B3372C}
+.clock.late b{color:var(--err)}
 .bar{height:6px;border-radius:3px;background:var(--empty);overflow:hidden;margin-bottom:14px}
-.bar i{display:block;height:100%;background:#1C5FA8;width:0}
-.clock.late+.bar i{background:#B3372C}
+.bar i{display:block;height:100%;background:var(--accent);width:0}
+.clock.late+.bar i{background:var(--err)}
 textarea{width:100%;min-height:360px;resize:vertical;line-height:1.5}
 .check{list-style:none;margin:0;padding:0}
 .check li{margin:0 0 6px}
 .check label{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.35;cursor:pointer}
-.check input{margin-top:2px;width:17px;height:17px;accent-color:#1E7A4C;flex:none}
+.check input{margin-top:2px;width:17px;height:17px;accent-color:var(--ink);flex:none}
 .exp{list-style:none;margin:0;padding:0}
 .exp li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
 .exp li i{flex:none;font-style:normal;font-weight:700;width:1.3em}
-.exp li.ok i{color:#1E7A4C}.exp li.ko i{color:#B3372C}
+.exp li.ok i{color:var(--ok)}.exp li.ko i{color:var(--err)}
 .exp li small{display:block;color:var(--sub);font-size:13px}
 .exp a{color:var(--ink)}
 .score{font:700 30px "Source Serif 4",Georgia,serif;margin:0 0 4px}
 .note{display:flex;align-items:center;gap:12px;margin:14px 0 8px}
-.note input{flex:1;accent-color:#B3372C}
+.note input{flex:1;accent-color:var(--ink)}
 .note b{font:700 22px "Source Serif 4",Georgia,serif;min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
 .empty{color:var(--sub);font-size:15px}
-.info{border-left:4px solid #E0B21F;background:color-mix(in srgb,#E0B21F 10%,var(--card));border-radius:10px;padding:12px 14px;font-size:14.5px;margin-bottom:16px}
+.info{background:var(--bg2);border-radius:16px;padding:12px 14px;font-size:14.5px;margin-bottom:16px}
 .form{display:grid;grid-template-columns:110px 190px minmax(0,1fr);gap:8px;margin-bottom:8px}
 .form textarea{min-height:70px;grid-column:1/-1}
 .form .full{grid-column:1/-1}
@@ -65,7 +65,7 @@ textarea{width:100%;min-height:360px;resize:vertical;line-height:1.5}
 .btn.sm{padding:6px 10px;font-size:13px}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:12.5px;color:var(--sub);text-transform:uppercase;letter-spacing:.4px}
+th{font-size:12.5px;color:var(--sub)}
 td.n{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
 details.plan summary{cursor:pointer;color:var(--sub);font-size:13px}
 details.plan pre{white-space:pre-wrap;font:13.5px/1.45 Inter,system-ui,sans-serif;margin:6px 0 0}
@@ -88,7 +88,7 @@ details.plan pre{white-space:pre-wrap;font:13.5px/1.45 Inter,system-ui,sans-seri
 
 <main class="wrap">
   <section class="pane" id="p-kholle">
-    <div class="hgg-launch" data-ic="micro" style="--c:#4A2E4F">
+    <div class="hgg-launch" data-ic="micro">
       <h2>Khôlle blanche</h2>
       <p>Un sujet tiré au sort, une préparation chronométrée où tu bâtis ton plan, puis l'exposé.</p>
       <div id="k-run"></div>
@@ -240,7 +240,7 @@ details.plan pre{white-space:pre-wrap;font:13.5px/1.45 Inter,system-ui,sans-seri
   }
   function head() {
     const s = cur.s;
-    return `<button class="hgg-back-set" type="button" data-go="back">← Changer les réglages</button><div class="subj" data-reveal><small>${cur.from === 'annale' ? 'Sujet de tes annales' : s.src ? '📌 ' + esc(s.src) : 'Sujet d\'entraînement'}</small><h2 id="stitle">${esc(s.t)}</h2><div class="meta">${esc((s.cs && s.cs.length ? s.cs : [s.f]).map(ficheLabel).join(' · '))}</div></div>`;
+    return `<button class="hgg-back-set" type="button" data-go="back">← Changer les réglages</button><div class="subj" data-reveal><small>${cur.from === 'annale' ? 'Sujet de tes annales' : s.src ? esc(s.src) : 'Sujet d\'entraînement'}</small><h2 id="stitle">${esc(s.t)}</h2><div class="meta">${esc((s.cs && s.cs.length ? s.cs : [s.f]).map(ficheLabel).join(' · '))}</div></div>`;
   }
   function checklist() {
     return `<div class="box"><h3>Méthode</h3><p class="cap">Coche au fur et à mesure.</p><ul class="check">${METHOD.map((m, i) => `<li><label><input type="checkbox" data-c="${i}"${cur.checks.has(i) ? ' checked' : ''}>${esc(m)}</label></li>`).join('')}</ul></div>`;
@@ -263,7 +263,7 @@ details.plan pre{white-space:pre-wrap;font:13.5px/1.45 Inter,system-ui,sans-seri
           <div class="clock" id="clock"><b>0:00</b><span>${st === 'prep' ? 'de préparation restantes' : 'd\'exposé'}</span></div><div class="bar"><i id="bar"></i></div>
           ${st === 'prep'
             ? `<label for="plan" class="cap" style="display:block">Ton plan détaillé (il reste sur ce navigateur et dans ton compte) :</label><textarea id="plan" spellcheck="true">${esc(cur.plan || PLAN)}</textarea>
-               <div class="row" style="margin:12px 0 0"><button class="btn primary" type="button" data-go="oral">🎤 Passer à l'exposé</button><button class="btn" type="button" data-go="end">Terminer sans exposé</button></div>`
+               <div class="row" style="margin:12px 0 0"><button class="btn primary" type="button" data-go="oral">Passer à l'exposé</button><button class="btn" type="button" data-go="end">Terminer sans exposé</button></div>`
             : `<p class="cap">Expose à voix haute (devant un miroir, un ami, ou en t'enregistrant). Vise ${oralSel.value} minutes : ni trop court, ni hors-temps.</p><pre style="white-space:pre-wrap;font:15px/1.5 Inter,system-ui,sans-serif;margin:0">${esc(cur.plan)}</pre>
                <div class="row" style="margin:14px 0 0"><button class="btn primary" type="button" data-go="end">■ Terminer l'exposé</button></div>`}
         </div>${checklist()}</div>`;
@@ -358,7 +358,7 @@ details.plan pre{white-space:pre-wrap;font:13.5px/1.45 Inter,system-ui,sans-seri
   function drawAnnales() {
     const A = load('hgg-annales', []);
     alist.innerHTML = A.length ? A.map((a) => `<li><b>${esc(a.t)}</b><div class="m">${esc([a.y, a.c, a.f ? ficheLabel(a.f) : ''].filter(Boolean).join(' · '))}</div>${a.n ? `<p>${esc(a.n)}</p>` : ''}
-        <div class="acts"><button class="btn sm" type="button" data-k="${esc(a.id)}">🎤 En khôlle</button><button class="btn sm" type="button" data-d="${esc(a.id)}">✎ Plan de dissertation (1 h)</button><button class="btn sm" type="button" data-x="${esc(a.id)}">Supprimer</button></div></li>`).join('')
+        <div class="acts"><button class="btn sm" type="button" data-k="${esc(a.id)}">En khôlle</button><button class="btn sm" type="button" data-d="${esc(a.id)}">Plan de dissertation (1 h)</button><button class="btn sm" type="button" data-x="${esc(a.id)}">Supprimer</button></div></li>`).join('')
       : '<p class="empty">Aucun sujet pour l\'instant. Ajoute ceux des annales et de tes khôlles : ils seront enregistrés dans ton compte.</p>';
   }
   document.getElementById('a-add').addEventListener('click', () => {

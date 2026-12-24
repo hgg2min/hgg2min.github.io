@@ -6,12 +6,12 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Le globe — {{TITRE}}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Stardos+Stencil:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <style>
 /* page toujours de nuit : la Terre se lit mieux sur fond sombre */
 :root:has(body.gpage){color-scheme:dark}
-body.gpage{background:#080b12;color:#ece8dc}
+body.gpage{background:#080b12;color:#eef1f8}
 /* un écran comme une carte : le panneau à gauche, la Terre à droite, rien à faire défiler autour */
 html:has(body.gpage),body.gpage{overflow:hidden;overscroll-behavior:none}
 /* le réglage « Taille du texte » agrandit le panneau, jamais la carte : agrandie, elle ne répondait plus sous la souris */
@@ -34,9 +34,9 @@ html.hgg-verre .gunfold{left:12px}
 .ghead{padding:14px 14px 12px;border-bottom:1px solid rgba(255,255,255,.1)}
 .ghead{display:flex;align-items:center;gap:10px}
 @media(min-width:1100px){.ghead h1{margin:-6px 0 -6px 42px!important;line-height:38px!important}}
-.ghead h1{flex:1;min-width:0;margin:0;font:700 23px/1.2 "Stardos Stencil","Source Serif 4",Georgia,serif;text-transform:uppercase;letter-spacing:.04em;color:#f4eedc}
-.gfold{flex:none;width:36px;height:36px;border-radius:50%;cursor:pointer;font:400 24px/1 Inter,system-ui,sans-serif;color:#f4eedc;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
-.gunfold{position:absolute;left:64px;top:12px;z-index:7;height:40px;padding:0 18px;border-radius:99px;cursor:pointer;font:600 14px Inter,system-ui,sans-serif;color:#f4eedc;background:rgba(10,13,22,.9);border:1px solid rgba(255,255,255,.18)}
+.ghead h1{flex:1;min-width:0;margin:0;font:700 24px/1.2 "Source Serif 4",Georgia,serif;letter-spacing:-.01em;color:#eef1f8}
+.gfold{flex:none;width:36px;height:36px;border-radius:50%;cursor:pointer;font:400 24px/1 Inter,system-ui,sans-serif;color:#eef1f8;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.gunfold{position:absolute;left:64px;top:12px;z-index:7;height:40px;padding:0 18px;border-radius:99px;cursor:pointer;font:600 14px Inter,system-ui,sans-serif;color:#eef1f8;background:rgba(10,13,22,.9);border:1px solid rgba(255,255,255,.18)}
 .gunfold[hidden]{display:none}
 .gwrap.plie .gpanel,.gwrap.explore .gunfold{display:none}
 .gwrap.plie .gfrise{left:16px}
@@ -45,17 +45,17 @@ html.hgg-verre .gunfold{left:12px}
 .glegend.cle{font-size:12.5px;padding:8px 12px;gap:4px 14px}
 .glegend.cle b{font-size:14px}
 .gliens{margin:14px 0 4px}
-.gliens h3{margin:0 0 10px;font:600 11px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8f8b80}
+.gliens h3{margin:0 0 10px;font:600 13px Inter,system-ui,sans-serif;color:#7d879f}
 .gcard .gliens p{margin:0 0 10px;font-size:13.5px;line-height:1.5}
-.gliens p b{display:block;font:600 15px/1.35 "Source Serif 4",Georgia,serif;color:#ffcf7d}
+.gliens p b{display:block;font:600 15px/1.35 "Source Serif 4",Georgia,serif;color:#8fb4ff}
 .gliens ul{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.12)}
-.gliens li button{display:grid;grid-template-columns:40px 1fr;gap:8px;width:100%;padding:9px 4px;border:0;border-bottom:1px solid rgba(255,255,255,.12);background:none;text-align:left;cursor:pointer;color:#d6d2c5;font:400 13px/1.4 Inter,system-ui,sans-serif}
+.gliens li button{display:grid;grid-template-columns:40px 1fr;gap:8px;width:100%;padding:9px 4px;border:0;border-bottom:1px solid rgba(255,255,255,.12);background:none;text-align:left;cursor:pointer;color:#c3cadb;font:400 13px/1.4 Inter,system-ui,sans-serif}
 .gliens li button:hover{background:rgba(255,255,255,.06)}
-.gliens li i{font:600 13px/1.4 "Source Serif 4",Georgia,serif;font-style:normal;color:#8f8b80;font-variant-numeric:tabular-nums}
-.gliens li b{display:block;font-weight:600;color:#f4eedc}
-.gliens li small{display:block;font-size:12.5px;color:#a9a598}
-.gcard .gaccroche{margin:0 0 12px;font:600 19px/1.4 "Source Serif 4",Georgia,serif;color:#ffcf7d}
-.gcard .grecit{margin:0 0 14px;font-size:17px;line-height:1.65;color:#f4eedc}
+.gliens li i{font:600 13px/1.4 "Source Serif 4",Georgia,serif;font-style:normal;color:#7d879f;font-variant-numeric:tabular-nums}
+.gliens li b{display:block;font-weight:600;color:#eef1f8}
+.gliens li small{display:block;font-size:12.5px;color:#9ea7bd}
+.gcard .gaccroche{margin:0 0 12px;font:600 19px/1.4 "Source Serif 4",Georgia,serif;color:#8fb4ff}
+.gcard .grecit{margin:0 0 14px;font-size:17px;line-height:1.65;color:#eef1f8}
 .gcard>.gfiche{display:inline-block;margin-bottom:6px}
 .glegend span.pt::before{width:9px;height:9px;border-radius:50%;background:#ffd58a}
 .glegend p.gkey{flex-basis:100%;display:flex;flex-wrap:wrap;gap:3px 14px;margin:2px 0;font-size:12px}
@@ -68,70 +68,70 @@ html.hgg-verre .gunfold{left:12px}
 .gfilters[hidden]{display:none}
 .gliste{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;position:relative}
 .gpays{margin:12px 16px 6px}.gpays[hidden]{display:none}
-.gpays h2{margin:0;font:700 22px/1.2 "Source Serif 4",Georgia,serif;color:#ffcf7d}
-.gpays p{margin:4px 0 10px;font-size:13px;line-height:1.5;color:#a9a598}
-.gpays button{font:600 12.5px Inter,system-ui,sans-serif;color:#f4eedc;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:7px 12px;cursor:pointer}
-.gintro{margin:12px 16px 4px;font-size:13.5px;line-height:1.5;color:#a9a598}
+.gpays h2{margin:0;font:700 22px/1.2 "Source Serif 4",Georgia,serif;color:#8fb4ff}
+.gpays p{margin:4px 0 10px;font-size:13px;line-height:1.5;color:#9ea7bd}
+.gpays button{font:600 12.5px Inter,system-ui,sans-serif;color:#eef1f8;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:7px 12px;cursor:pointer}
+.gintro{margin:12px 16px 4px;font-size:13.5px;line-height:1.5;color:#9ea7bd}
 .gintro[hidden]{display:none}
 .glist{list-style:none;margin:0;padding:4px 0}
-.glist button{display:grid;grid-template-columns:44px 1fr;gap:8px;width:100%;padding:8px 14px;border:0;background:none;text-align:left;cursor:pointer;font:400 14px/1.35 Inter,system-ui,sans-serif;color:#d6d2c5}
+.glist button{display:grid;grid-template-columns:44px 1fr;gap:8px;width:100%;padding:8px 14px;border:0;background:none;text-align:left;cursor:pointer;font:400 14px/1.35 Inter,system-ui,sans-serif;color:#c3cadb}
 .glist button:hover,.glist button[aria-current]{background:rgba(255,255,255,.07)}
-.glist b{font:600 14px/1.35 "Source Serif 4",Georgia,serif;color:#ffcf7d;font-variant-numeric:tabular-nums}
+.glist b{font:600 14px/1.35 "Source Serif 4",Georgia,serif;color:#8fb4ff;font-variant-numeric:tabular-nums}
 .glist button.fl b::after{content:"";display:block;width:18px;height:2px;margin-top:3px;background:#ff6a58}
 .glist.axes button,.glist.batailles button{grid-template-columns:44px 1fr;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.07);align-items:center}
 .glist.axes b{width:30px;height:30px;border-radius:50%;background:#ffc45e;color:#0a0d16;font:700 13.5px/30px Inter,system-ui,sans-serif;text-align:center}
-.glist strong{display:block;font:600 17px/1.3 "Source Serif 4",Georgia,serif;color:#f4eedc}
-.glist small{display:block;margin-top:2px;font-size:12.5px;color:#a9a598}
-.gpart{position:sticky;top:0;z-index:1;padding:7px 14px;background:#0c101b;font:600 11.5px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8f8b80}
-.gsources{margin:14px 16px 16px;font-size:11px;line-height:1.5;color:#7f7b72}
+.glist strong{display:block;font:600 17px/1.3 "Source Serif 4",Georgia,serif;color:#eef1f8}
+.glist small{display:block;margin-top:2px;font-size:12.5px;color:#9ea7bd}
+.gpart{position:sticky;top:0;z-index:1;padding:7px 14px;background:#0c101b;font:600 13px Inter,system-ui,sans-serif;color:#7d879f}
+.gsources{margin:14px 16px 16px;font-size:11px;line-height:1.5;color:#6f7890}
 .gsources summary{cursor:pointer}
 .gsources a{color:inherit}
 .gpanel.open .gfilters,.gpanel.open .gliste{display:none}
 .gcard{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 18px 16px}
 .gcard[hidden]{display:none}
-.gtop{display:flex;justify-content:space-between;align-items:center;gap:10px;font:500 12px Inter,system-ui,sans-serif;color:#8f8b80}
-.gback{border:0;background:none;padding:6px 0;cursor:pointer;font:600 13px Inter,system-ui,sans-serif;color:#f4eedc;border-bottom:1px solid rgba(255,255,255,.3)}
+.gtop{display:flex;justify-content:space-between;align-items:center;gap:10px;font:500 12px Inter,system-ui,sans-serif;color:#7d879f}
+.gback{border:0;background:none;padding:6px 0;cursor:pointer;font:600 13px Inter,system-ui,sans-serif;color:#eef1f8;border-bottom:1px solid rgba(255,255,255,.3)}
 .gback::before{content:"← "}
-.gdate{margin:16px 0 4px;font:400 17px "Source Serif 4",Georgia,serif;color:#ffcf7d}
-.gcard h2{margin:14px 0 8px;font:700 27px/1.12 "Stardos Stencil","Source Serif 4",Georgia,serif;text-transform:uppercase;letter-spacing:.02em;color:#f4eedc}
+.gdate{margin:16px 0 4px;font:400 17px "Source Serif 4",Georgia,serif;color:#8fb4ff}
+.gcard h2{margin:14px 0 8px;font:700 27px/1.15 "Source Serif 4",Georgia,serif;letter-spacing:-.01em;color:#eef1f8}
 .gdate+h2{margin-top:0}
-.gcard p{margin-block:0 12px;font-size:14.5px;line-height:1.6;color:#d6d2c5}
-.gcard .gsous{margin:0 0 12px;font:400 17px/1.35 "Source Serif 4",Georgia,serif;color:#ffcf7d}
+.gcard p{margin-block:0 12px;font-size:14.5px;line-height:1.6;color:#c3cadb}
+.gcard .gsous{margin:0 0 12px;font:400 17px/1.35 "Source Serif 4",Georgia,serif;color:#8fb4ff}
 .gcard dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px 18px;margin:16px 0;padding:14px 0;border-block:1px solid rgba(255,255,255,.14)}
-.gcard dt{font:600 24px/1.1 "Source Serif 4",Georgia,serif;color:#f4eedc;font-variant-numeric:tabular-nums}
-.gcard dd{margin:3px 0 0;font-size:12.5px;line-height:1.4;color:#a9a598}
-.gcard .gactu{font-size:13.5px;color:#b9b5a8}
+.gcard dt{font:600 24px/1.1 "Source Serif 4",Georgia,serif;color:#eef1f8;font-variant-numeric:tabular-nums}
+.gcard dd{margin:3px 0 0;font-size:12.5px;line-height:1.4;color:#9ea7bd}
+.gcard .gactu{font-size:13.5px;color:#9ea7bd}
 .glinks{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
-.gfiche{font:600 14px Inter,system-ui,sans-serif;color:#f4eedc;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3);padding:4px 0}
-.gfiche:hover{border-bottom-color:#ffc45e}
+.gfiche{font:600 14px Inter,system-ui,sans-serif;color:#eef1f8;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3);padding:4px 0}
+.gfiche:hover{border-bottom-color:#8fb4ff}
 .gphases{list-style:none;margin:6px 0 14px;padding:0;border-top:1px solid rgba(255,255,255,.14)}
 .gphases li{border-bottom:1px solid rgba(255,255,255,.14)}
-.gphases button{display:block;width:100%;padding:10px 0;border:0;background:none;text-align:left;cursor:pointer;color:#8f8b80;font:inherit}
+.gphases button{display:block;width:100%;padding:10px 0;border:0;background:none;text-align:left;cursor:pointer;color:#7d879f;font:inherit}
 .gphases b{display:block;font:600 16px/1.3 "Source Serif 4",Georgia,serif}
-.gphases span{display:none;margin-top:4px;font-size:14px;line-height:1.55;color:#d6d2c5}
-.gphases button[aria-pressed="true"]{color:#ffcf7d}
+.gphases span{display:none;margin-top:4px;font-size:14px;line-height:1.55;color:#c3cadb}
+.gphases button[aria-pressed="true"]{color:#8fb4ff}
 .gphases button[aria-pressed="true"] span{display:block}
 .gnp{display:flex;gap:8px;margin-top:14px}
-.gnp button{flex:1;height:40px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:none;cursor:pointer;font:600 13px Inter,system-ui,sans-serif;color:#f4eedc}
+.gnp button{flex:1;height:40px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:none;cursor:pointer;font:600 13px Inter,system-ui,sans-serif;color:#eef1f8}
 /* légende de la zone, tourner et zoomer */
-.glegend{position:absolute;right:clamp(12px,3vw,48px);bottom:74px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;max-width:min(520px,48vw);margin:0;padding:10px 14px;border-radius:12px;background:rgba(8,11,18,.82);font-size:13px;color:#d6d2c5}
+.glegend{position:absolute;right:clamp(12px,3vw,48px);bottom:74px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;max-width:min(520px,48vw);margin:0;padding:10px 14px;border-radius:12px;background:rgba(8,11,18,.82);font-size:13px;color:#c3cadb}
 .glegend[hidden]{display:none}
-.glegend b{flex-basis:100%;font:600 16px/1.3 "Source Serif 4",Georgia,serif;color:#ffcf7d}
+.glegend b{flex-basis:100%;font:600 16px/1.3 "Source Serif 4",Georgia,serif;color:#8fb4ff}
 .glegend span::before,.glegend i::before{content:"";display:inline-block;margin-right:8px;vertical-align:middle;background:#7db4ff;width:16px;height:4px}
 .glegend span.b::before{background:#ff6a58}
 .glegend span.r::before{background:#ff6a58}.glegend span.zb::before{background:#7db4ff}
 .gcard.zooming>.garrows,.gcard.zooming>.gnoms{display:none}
 .glegend.bataille{right:16px;max-width:190px;flex-direction:column;align-items:flex-start}
 .glegend.bataille b{flex-basis:auto}
-.gcodes{margin:16px 0;padding:12px 14px;border-radius:12px;background:rgba(255,196,94,.09)}
-.gtxt .gcodes h3,.gcodes h3{margin:0 0 8px;font:600 16px/1.3 "Source Serif 4",Georgia,serif;color:#ffcf7d}
+.gcodes{margin:16px 0;padding:12px 14px;border-radius:12px;background:rgba(143,180,255,.09)}
+.gtxt .gcodes h3,.gcodes h3{margin:0 0 8px;font:600 16px/1.3 "Source Serif 4",Georgia,serif;color:#8fb4ff}
 .gtxt .gcodes p,.gcard .gcodes p{margin:0 0 10px;font-size:13.5px;line-height:1.55}
 .gcodes p:last-child{margin-bottom:0}
-.gcodes b{display:block;color:#f4eedc;font-weight:600}
-.gtxt .gcodes{text-shadow:none}.glegend span.o::before{background:#ffc45e}
+.gcodes b{display:block;color:#eef1f8;font-weight:600}
+.gtxt .gcodes{text-shadow:none}.glegend span.o::before{background:#8fb4ff}
 .glegend i{font-style:normal}.glegend i::before{height:12px;background:var(--c);border-radius:2px}
-.glegend small{flex-basis:100%;color:#8f8b80}
-.gzooms button{border:1px solid rgba(255,196,94,.55);background:none;border-radius:8px;padding:9px 14px;cursor:pointer;font:600 14px Inter,system-ui,sans-serif;color:#ffcf7d}
+.glegend small{flex-basis:100%;color:#7d879f}
+.gzooms button{border:1px solid rgba(143,180,255,.55);background:none;border-radius:8px;padding:9px 14px;cursor:pointer;font:600 14px Inter,system-ui,sans-serif;color:#8fb4ff}
 .gzooms{display:flex;flex-wrap:wrap;gap:8px}
 .gzoomtxt p{font-size:14px}
 .garrows{list-style:none;counter-reset:fl;margin:12px 0;padding:0}
@@ -140,18 +140,18 @@ html.hgg-verre .gunfold{left:12px}
 .garrows li::before{content:counter(fl);width:21px;height:21px;border-radius:50%;background:var(--k);color:#0a0d16;font:700 12px/21px Inter,system-ui,sans-serif;text-align:center;text-shadow:none}
 .garrows li.r{--k:#ff6a58}.garrows li.b{--k:#7db4ff}.garrows li.o{--k:#ffc45e}
 .garrows b{display:block;font:600 13px/1.5 Inter,system-ui,sans-serif;color:var(--k)}
-.garrows span{display:block;font-size:14px;line-height:1.45;color:#d6d2c5}
+.garrows span{display:block;font-size:14px;line-height:1.45;color:#c3cadb}
 /* les époques d'un lieu, à droite, quand on a zoomé */
 .gepoques{position:absolute;right:16px;top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:6px;width:190px;pointer-events:auto}
 .gepoques[hidden]{display:none}
 .gepoques{max-height:calc(100% - 180px);overflow-y:auto;scrollbar-width:none}
 .gepoques>*{flex:none}
-.gepoques p{margin:0 0 2px;font:600 14px/1.3 "Source Serif 4",Georgia,serif;color:#f4eedc;text-shadow:0 0 6px #080b12,0 0 3px #080b12}
-.gepoques button{display:block;width:100%;padding:7px 12px 8px;border-radius:12px;text-align:left;cursor:pointer;color:#f4eedc;background:rgba(10,13,22,.72);border:1px solid rgba(255,255,255,.18);box-shadow:inset 1px 1px 0 -.5px rgba(255,255,255,.4),0 8px 22px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%)}
-.gepoques button:hover{border-color:#ffc45e}
-.gepoques button[aria-pressed="true"]{background:#f4eedc;border-color:#f4eedc;color:#12141c}
-.gepoques b{display:block;font:600 17px/1.2 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums;color:#ffcf7d}
-.gepoques button[aria-pressed="true"] b{color:#8a4b00}
+.gepoques p{margin:0 0 2px;font:600 14px/1.3 "Source Serif 4",Georgia,serif;color:#eef1f8;text-shadow:0 0 6px #080b12,0 0 3px #080b12}
+.gepoques button{display:block;width:100%;padding:7px 12px 8px;border-radius:12px;text-align:left;cursor:pointer;color:#eef1f8;background:rgba(10,13,22,.72);border:1px solid rgba(255,255,255,.18);box-shadow:inset 1px 1px 0 -.5px rgba(255,255,255,.4),0 8px 22px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%)}
+.gepoques button:hover{border-color:#8fb4ff}
+.gepoques button[aria-pressed="true"]{background:#eef1f8;border-color:#eef1f8;color:#12141c}
+.gepoques b{display:block;font:600 17px/1.2 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums;color:#8fb4ff}
+.gepoques button[aria-pressed="true"] b{color:#1f56b3}
 .gepoques span{display:block;font:500 12px/1.3 Inter,system-ui,sans-serif}
 .glegend.lieu:not([hidden]),.gwrap.chrono .glegend.lieu:not([hidden]){display:block}
 .glegend.lieu,.gwrap.chrono .glegend.lieu{pointer-events:auto;top:12px;bottom:auto;right:16px;left:auto;max-width:300px;max-height:calc(100% - 190px);overflow-y:auto;scrollbar-width:thin;padding:12px 14px 6px}
@@ -172,46 +172,46 @@ html.hgg-verre .gunfold{left:12px}
 .glegend.ev:not([hidden]),.gwrap.chrono .glegend.ev:not([hidden]){display:block}
 .glegend.ev,.gwrap.chrono .glegend.ev{pointer-events:auto;top:12px;bottom:auto;right:16px;left:auto;width:290px;max-width:calc(100% - 32px);max-height:calc(100% - 190px);overflow-y:auto;scrollbar-width:thin;padding:12px 14px 8px}
 .glegend.ev b{display:block;margin-bottom:6px}
-.glegend.ev>small{display:block;font:600 12px/1.3 Inter,system-ui,sans-serif;color:#b9b5a8}
+.glegend.ev>small{display:block;font:600 12px/1.3 Inter,system-ui,sans-serif;color:#9ea7bd}
 .glegend.ev .garrows{margin:6px 0 8px}
 .glegend.ev .garrows li{padding:6px 0}
 .glegend.ev .garrows li span::before{content:none}
 .glegend.ev .garrows b{margin:0;font:600 12px/1.4 Inter,system-ui,sans-serif;color:var(--k)}
 .glegend.ev .garrows span{font-size:12.5px;line-height:1.35}
 .glegend.ev .gx{margin:0 0 8px;font-size:12.5px;line-height:1.45}
-.glegend.ev .gloin{margin:0;font-size:11.5px;color:#8f8b80}
+.glegend.ev .gloin{margin:0;font-size:11.5px;color:#7d879f}
 .glegend.ev .gepb{margin:2px 0 4px}
 .glegend.ev.sel .garrows b{display:none}
 .grep li.combat::before{left:2px;top:3px;width:12px;height:12px;border-radius:50%;background:#d8483c;box-shadow:inset 0 0 0 2px #fff6dd}
 .glegend.epoque{pointer-events:auto;flex-direction:column;align-items:flex-start;gap:5px;max-width:300px}
 .glegend.epoque b{flex-basis:auto}
-.glegend.epoque small{flex-basis:auto;margin-bottom:4px;font-size:12.5px;line-height:1.45;color:#d6d2c5}
+.glegend.epoque small{flex-basis:auto;margin-bottom:4px;font-size:12.5px;line-height:1.45;color:#c3cadb}
 .glegend.epoque i{font-size:12.5px;line-height:1.3}
 .gepb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.gepb button{padding:6px 11px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:none;cursor:pointer;font:600 12.5px Inter,system-ui,sans-serif;color:#f4eedc}
-.gepb button:hover{border-color:#ffc45e}
+.gepb button{padding:6px 11px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:none;cursor:pointer;font:600 12.5px Inter,system-ui,sans-serif;color:#eef1f8}
+.gepb button:hover{border-color:#8fb4ff}
 /* la frise de la chronologie, sous le globe */
 .gfrise[hidden]{display:none}
-.gper::before{content:"Voir le monde à une époque";flex-basis:100%;font:600 11px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8f8b80;margin-bottom:2px}
+.gper::before{content:"Voir le monde à une époque";flex-basis:100%;font:600 13px Inter,system-ui,sans-serif;color:#7d879f;margin-bottom:2px}
 .gper{display:flex;flex-wrap:wrap;gap:4px}
-.gper button{padding:7px 11px;border:0;border-radius:8px;background:rgba(255,255,255,.07);cursor:pointer;font:600 12.5px Inter,system-ui,sans-serif;color:#b9b5a8}
-.gper button[aria-pressed="true"]{background:#f4eedc;color:#12141c}
-.gfil2{display:flex;align-items:center;gap:10px;margin-top:8px;font:500 12.5px Inter,system-ui,sans-serif;color:#b9b5a8}
+.gper button{padding:7px 11px;border:0;border-radius:8px;background:rgba(255,255,255,.07);cursor:pointer;font:600 12.5px Inter,system-ui,sans-serif;color:#9ea7bd}
+.gper button[aria-pressed="true"]{background:#eef1f8;color:#12141c}
+.gfil2{display:flex;align-items:center;gap:10px;margin-top:8px;font:500 12.5px Inter,system-ui,sans-serif;color:#9ea7bd}
 .gfil2 label{display:flex;align-items:center;gap:6px;white-space:nowrap;cursor:pointer}
-.gchap,.gq{box-sizing:border-box;height:36px;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:#0f1320;color:#ece8dc;font:500 13px Inter,system-ui,sans-serif;padding:0 10px}
+.gchap,.gq{box-sizing:border-box;height:36px;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:#0f1320;color:#eef1f8;font:500 13px Inter,system-ui,sans-serif;padding:0 10px}
 .gchap{flex:1;min-width:0}.gq{width:100%;margin-top:8px}
-.gvide{padding:14px;font-size:13.5px;color:#8f8b80}
+.gvide{padding:14px;font-size:13.5px;color:#7d879f}
 .gfrise{position:absolute;left:408px;right:16px;bottom:14px;z-index:6;display:flex;align-items:center;gap:14px;height:52px;padding:4px 16px 4px 4px;border-radius:99px;background:rgba(8,11,18,.78);cursor:auto}
-.gplay{flex:none;min-width:84px;height:40px;border-radius:99px;cursor:pointer;font:600 13px Inter,system-ui,sans-serif;color:#f4eedc;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);box-shadow:inset 1px 1px 0 -.5px rgba(255,255,255,.5),0 8px 22px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%)}
+.gplay{flex:none;min-width:84px;height:40px;border-radius:99px;cursor:pointer;font:600 13px Inter,system-ui,sans-serif;color:#eef1f8;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);box-shadow:inset 1px 1px 0 -.5px rgba(255,255,255,.5),0 8px 22px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%)}
 .gbar{position:relative;flex:1;height:52px;cursor:pointer;touch-action:none}
 .gbar::before{content:"";position:absolute;left:0;right:0;top:21px;height:1px;background:rgba(255,255,255,.28)}
 .gticks i{position:absolute;top:14px;width:1px;height:15px;background:rgba(255,207,125,.6)}
-.gticks em{position:absolute;top:34px;transform:translateX(-50%);font:500 11px Inter,system-ui,sans-serif;font-style:normal;color:#8f8b80;font-variant-numeric:tabular-nums}
-.gcur{position:absolute;top:8px;width:3px;height:27px;margin-left:-1.5px;border-radius:2px;background:#f4eedc;box-shadow:0 0 10px rgba(255,236,190,.8);transition:left .35s}
+.gticks em{position:absolute;top:34px;transform:translateX(-50%);font:500 11px Inter,system-ui,sans-serif;font-style:normal;color:#7d879f;font-variant-numeric:tabular-nums}
+.gcur{position:absolute;top:8px;width:3px;height:27px;margin-left:-1.5px;border-radius:2px;background:#eef1f8;box-shadow:0 0 10px rgba(255,236,190,.8);transition:left .35s}
 .gcur[hidden]{display:none}
 .gtools{position:absolute;right:16px;bottom:16px;z-index:7;display:flex;justify-content:flex-end;gap:6px}
 .gwrap.chrono .gtools{bottom:82px}
-.gtools button{height:40px;min-width:40px;padding:0 14px;border-radius:99px;cursor:pointer;font:600 13px Inter,system-ui,sans-serif;color:#f4eedc;background:rgba(20,24,36,.72);border:1px solid rgba(255,255,255,.16);box-shadow:inset 1px 1px 0 -.5px rgba(255,255,255,.5),0 8px 22px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%)}
+.gtools button{height:40px;min-width:40px;padding:0 14px;border-radius:99px;cursor:pointer;font:600 13px Inter,system-ui,sans-serif;color:#eef1f8;background:rgba(20,24,36,.72);border:1px solid rgba(255,255,255,.16);box-shadow:inset 1px 1px 0 -.5px rgba(255,255,255,.5),0 8px 22px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%)}
 .gtools button[data-zm]{font-size:19px;padding:0}
 .gwrap.chrono .glegend{top:12px;bottom:auto;right:16px;max-width:min(460px,40vw)}
 .gwrap.chrono .glegend.epoque{left:408px;right:16px;max-width:none;flex-direction:row;flex-wrap:wrap;align-items:center;gap:3px 16px;padding:8px 14px}

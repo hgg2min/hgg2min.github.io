@@ -2,7 +2,7 @@
    Objectifs : texte à taille papier, couleurs conservées, aucune carte coupée en deux,
    lexique en colonnes qui remplissent les pages. */
 @page{size:A4;margin:11mm 12mm 13mm;
-  @bottom-right{content:counter(page) " / " counter(pages);font:9pt Inter,system-ui,sans-serif;color:#8A8371}}
+  @bottom-right{content:counter(page) " / " counter(pages);font:9pt Inter,system-ui,sans-serif;color:#7C869B}}
 
 @media print{
   html,body{background:#fff!important}
@@ -14,13 +14,13 @@
   /* page de garde : titre, introduction du cours, code couleur */
   .masthead{min-height:265mm;display:flex;flex-direction:column;justify-content:center;padding:0 8mm;margin:0;border-bottom:0;break-after:page}
   .masthead h0{font-size:34pt;line-height:1.1;margin-bottom:3mm}
-  .masthead h0::after{content:"";display:block;width:40mm;height:1.2mm;background:#1C1C1A;margin:7mm auto 0}
+  .masthead h0::after{content:"";display:block;width:40mm;height:1.2mm;background:#0F1B33;margin:7mm auto 0}
   .masthead p{font-size:12pt}
   .introbox{max-width:none;margin:14mm 0 0;font-size:11.5pt;line-height:1.6;padding:6mm 8mm}
   .introbox-title{font-size:9pt}
   .legend{display:grid;grid-template-columns:1fr 1fr;gap:3mm 8mm;justify-content:stretch;margin-top:10mm;font-size:10.5pt;
-    border:1px solid #E4E0D8;border-radius:10px;padding:5mm 8mm;text-align:left}
-  .legend::before{content:"Code couleur";grid-column:1/-1;font-weight:800;font-size:9pt;text-transform:uppercase;letter-spacing:.5px;color:#5B564C}
+    border:1px solid #E6EAF1;border-radius:10px;padding:5mm 8mm;text-align:left}
+  .legend::before{content:"Code couleur";grid-column:1/-1;font-weight:700;font-size:9.5pt;color:#4A5468}
   .legend i{width:4.5mm;height:4.5mm}
 
   /* bandeaux de partie : jamais seuls en bas de page */
@@ -65,8 +65,8 @@
   .idxgrid div{padding:.5mm 0;break-inside:avoid}
 
   /* plan détaillé : version claire, lignes qui reviennent à la ligne */
-  .progtree{background:#fff!important;color:#1C1C1A!important;border:1px solid #D8D2C6;
+  .progtree{background:#fff!important;color:#0F1B33!important;border:1px solid #CFD6E4;
     font-size:8pt;white-space:pre-wrap;overflow:visible;padding:3mm}
-  .tlabel,.tnode.nd-entry .tlabel{color:#1C1C1A!important}
-  .tconn{color:#9A9284!important}
+  .tlabel,.tnode.nd-entry .tlabel{color:#0F1B33!important}
+  .tconn{color:#8C95A8!important}
 }

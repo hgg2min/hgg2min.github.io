@@ -187,14 +187,14 @@
 
   // ---------- barre du haut ----------
   // couleur de chaque lien : celle de sa partie, ou celle du code couleur pour le lexique et l'index
-  var PART = { 'grp-I': '#1E7A4C', 'grp-II': '#1C5FA8', 'grp-III': '#B3372C', 'grp-IV': '#7A4C9C', 'grp-V': '#0F7A82', 'grp-VI': '#C2410C', 'grp-VII': '#9C7A1E', 'grp-idx': '#6B6456' };
+  var PART = { 'grp-I': '#1f3a68', 'grp-II': '#2f5a9a', 'grp-III': '#3c6f8c', 'grp-IV': '#515a86', 'grp-V': '#2c5a66', 'grp-VI': '#58708f', 'grp-VII': '#3b4766', 'grp-idx': '#5A6478' };
   var CODE = { '#lex-notions': '#2A9D92', '#acteurs': '#1E7A4C', '#chiffres': '#9C7A1E', '#espaces': '#C23B82' };
   var items = [];
   bar.querySelectorAll('a[href^="#"]').forEach(function (a) {
     var t = document.getElementById(a.getAttribute('href').slice(1));
     if (!t) return;
     var code = CODE[a.getAttribute('href')];
-    var color = code || PART[a.parentElement.className] || '#8A8371';
+    var color = code || PART[a.parentElement.className] || '#7C869B';
     a.style.setProperty('--hgg-on', color);
     if (code) a.style.borderBottomColor = code;
     items.push({ a: a, t: t, color: color });
@@ -228,7 +228,7 @@
     items.forEach(function (it, k) { if (it.t.getBoundingClientRect().top <= y) i = k; });
     var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     var p = Math.min(100, Math.max(0, window.scrollY / max * 100));
-    var color = i >= 0 ? items[i].color : '#8A8371';
+    var color = i >= 0 ? items[i].color : '#7C869B';
     fill.style.clipPath = 'inset(0 ' + (100 - p) + '% 0 0)';
     dot.style.left = p + '%';
     dot.style.background = color;
@@ -360,13 +360,13 @@
     var file = (location.pathname.split('/').pop() || '');
     var MASK = '.entry span.date,.entry span.person,.entry span.place,.entry span.chiffre,.entry .pts span.term';
     var btn = document.createElement('a');
-    btn.href = '#'; btn.className = 'quiz'; btn.textContent = '🧠 Me tester'; btn.title = 'Masquer les mots-clés pour se tester';
+    btn.href = '#'; btn.className = 'quiz'; btn.textContent = 'Me tester'; btn.title = 'Masquer les mots-clés pour se tester';
     dock.insertBefore(btn, dock.firstChild);
     var on = false;
     function setOn(v) {
       on = v;
       document.documentElement.classList.toggle('hgg-quiz', on);
-      btn.textContent = on ? '✓ Fin du test' : '🧠 Me tester';
+      btn.textContent = on ? '✓ Fin du test' : 'Me tester';
       document.querySelectorAll('.hgg-qz').forEach(function (b) { b.remove(); });
       document.querySelectorAll('.qz-rv').forEach(function (x) { x.classList.remove('qz-rv'); });
       if (!on) return;

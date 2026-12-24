@@ -62,15 +62,15 @@ window.addEventListener('pagereveal', function (e) {
   var CSS =
     // raccourcis de la barre du haut
     '.hgg-nav{display:inline-flex;align-items:center;gap:2px;flex:none;margin-right:8px;padding-right:8px;border-right:1px solid rgba(255,255,255,.18)}' +
-    '.topbar .hgg-nav{position:sticky;left:0;z-index:3;background:#1C1C1A}' +
+    '.topbar .hgg-nav{position:sticky;left:0;z-index:3;background:#0F1B33}' +
     '.hgg-nav a,.hgg-nav button{display:inline-flex;align-items:center;justify-content:center;width:32px;height:30px;padding:0;border:0!important;border-radius:7px;' +
       'background:none;color:#fff!important;opacity:.85;cursor:pointer;text-decoration:none}' +
     '.hgg-nav a:hover,.hgg-nav button:hover{opacity:1;background:rgba(255,255,255,.16)!important}' +
     '.hgg-nav a.here{opacity:1;background:rgba(255,255,255,.12)}' +
     '.hgg-nav svg,.hgg-drawer svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}' +
     // barre du haut en verre
-    'html.hgg-verre{--vb:rgba(255,255,255,.58);--vi:#1C1C1A;--vl:rgba(28,28,26,.09);--vh:rgba(28,28,26,.08);--vs:rgba(250,249,246,.95)}' +
-    'html.hgg-verre[data-theme=dark],html.hgg-verre body.gpage{--vb:rgba(18,21,30,.46);--vi:#F4F2EC;--vl:rgba(255,255,255,.14);--vh:rgba(255,255,255,.14);--vs:rgba(24,26,32,.94)}' +
+    'html.hgg-verre{--vb:rgba(255,255,255,.58);--vi:#0F1B33;--vl:rgba(15,27,51,.09);--vh:rgba(15,27,51,.08);--vs:#ffffff}' +
+    'html.hgg-verre[data-theme=dark],html.hgg-verre body.gpage{--vb:rgba(18,21,30,.46);--vi:#EEF1F8;--vl:rgba(255,255,255,.14);--vh:rgba(255,255,255,.14);--vs:#111829}' +
     'html.hgg-verre .top,html.hgg-verre .topbar{background:var(--vb)!important;color:var(--vi)!important;border-bottom:1px solid var(--vl);' +
       '-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 24px rgba(0,0,0,.08)}' +
     'html.hgg-verre .top .logo{display:none}' +
@@ -80,36 +80,37 @@ window.addEventListener('pagereveal', function (e) {
     'html.hgg-verre .hgg-nav a:hover,html.hgg-verre .hgg-nav button:hover,html.hgg-verre .hgg-nav a.here,html.hgg-verre .hgg-gear:hover,html.hgg-verre .hgg-gear[aria-expanded=true]{background:var(--vh)!important}' +
     'html.hgg-verre .hgg-gear svg{stroke:var(--vi)}' +
     'html.hgg-verre .topbar .hgg-nav,html.hgg-verre .topbar .hgg-set{background:var(--vs)!important;border-color:var(--vl);border-radius:9px}' +
+    'html.hgg-verre .topbar .hgg-set{border-radius:9px 0 0 9px;box-shadow:26px 0 0 var(--vs)}' +
     'html.hgg-verre .topbar a:hover{background:var(--vh)}' +
     'html.hgg-verre .hgg-crumb{border-left:0;padding-left:4px;color:var(--vi);overflow:hidden}' +
     'html.hgg-verre .hgg-crumb a{color:var(--vi);overflow:hidden;text-overflow:ellipsis;min-width:0}' +
     'html.hgg-verre .hgg-crumb b{color:var(--vi);flex:none}' +
     '@media(max-width:640px){html.hgg-verre .hgg-crumb{display:inline-flex;gap:5px;flex:1;font-size:12.5px}}' +
     // panneau
-    '.hgg-veil{position:fixed;inset:0;z-index:10002;background:rgba(28,28,26,.45);opacity:0;pointer-events:none;transition:opacity .2s}' +
+    '.hgg-veil{position:fixed;inset:0;z-index:10002;background:rgba(15,27,51,.45);opacity:0;pointer-events:none;transition:opacity .2s}' +
     '.hgg-veil.on{opacity:1;pointer-events:auto}' +
-    '.hgg-drawer{position:fixed;top:0;bottom:0;left:0;z-index:10003;width:min(340px,88vw);display:flex;flex-direction:column;background:#FAF9F6;color:#1C1C1A;' +
+    '.hgg-drawer{position:fixed;top:0;bottom:0;left:0;z-index:10003;width:min(340px,88vw);display:flex;flex-direction:column;background:#FFFFFF;color:#0F1B33;' +
       'box-shadow:6px 0 32px rgba(0,0,0,.22);transform:translateX(-105%);transition:transform .25s ease;font:14px/1.45 Inter,system-ui,sans-serif}' +
     '.hgg-drawer.on{transform:none}' +
-    '.hgg-drawer .dh{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;padding:0 10px 0 18px;background:#1C1C1A;color:#fff}' +
+    '.hgg-drawer .dh{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;padding:0 10px 0 18px;background:#0F1B33;color:#fff}' +
     '.hgg-drawer .set{display:inline-flex;align-items:center;gap:8px;border:0;background:none;color:#fff;font:600 14px Inter,system-ui,sans-serif;padding:7px 10px 7px 6px;margin-left:-8px;border-radius:8px;cursor:pointer;opacity:.9}' +
     '.hgg-drawer .set:hover,.hgg-drawer .set[aria-expanded=true]{opacity:1;background:rgba(255,255,255,.16)}' +
     '.hgg-drawer .set svg{transition:transform .4s}.hgg-drawer .set[aria-expanded=true] svg{transform:rotate(60deg)}' +
-    '.hgg-drawer .sets{flex:none;padding:12px 18px 14px;border-bottom:1px solid #E4E0D8;background:#F1EFE9}' +
+    '.hgg-drawer .sets{flex:none;padding:12px 18px 14px;border-bottom:1px solid #E6EAF1;background:#F1F4F9}' +
     '.hgg-drawer .sets[hidden]{display:none}' +
-    '.hgg-drawer .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#E4E0D8;border-radius:9px;padding:3px}' +
-    '.hgg-drawer .seg button{font:600 13px Inter,system-ui,sans-serif;border:0;border-radius:7px;padding:8px 4px;background:none;color:#1C1C1A;cursor:pointer}' +
+    '.hgg-drawer .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#E6EAF1;border-radius:9px;padding:3px}' +
+    '.hgg-drawer .seg button{font:600 13px Inter,system-ui,sans-serif;border:0;border-radius:7px;padding:8px 4px;background:none;color:#0F1B33;cursor:pointer}' +
     '.hgg-drawer .seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18)}' +
-    '.hgg-drawer .focus{width:100%;text-align:left;font:600 14px Inter,system-ui,sans-serif;border:1.5px solid #D6D1C6;border-radius:9px;padding:9px 10px;background:#fff;color:#1C1C1A;cursor:pointer}' +
-    '[data-theme=dark] .hgg-drawer .focus{background:#232220;color:#EDEBE6;border-color:#3A3832}' +
-    '[data-theme=dark] .hgg-drawer .sets{background:#1E1D1B;border-color:#2E2C28}' +
-    '[data-theme=dark] .hgg-drawer .seg{background:#2A2825}[data-theme=dark] .hgg-drawer .seg button{color:#EDEBE6}[data-theme=dark] .hgg-drawer .seg button[aria-pressed=true]{background:#3A3833}' +
+    '.hgg-drawer .focus{width:100%;text-align:left;font:600 14px Inter,system-ui,sans-serif;border:1.5px solid #CDD5E3;border-radius:9px;padding:9px 10px;background:#fff;color:#0F1B33;cursor:pointer}' +
+    '[data-theme=dark] .hgg-drawer .focus{background:#18213A;color:#EEF1F8;border-color:#2C3854}' +
+    '[data-theme=dark] .hgg-drawer .sets{background:#141C30;border-color:#232D45}' +
+    '[data-theme=dark] .hgg-drawer .seg{background:#1D2740}[data-theme=dark] .hgg-drawer .seg button{color:#EEF1F8}[data-theme=dark] .hgg-drawer .seg button[aria-pressed=true]{background:#2C3854}' +
     // flèche retour
     '.hgg-back{position:relative;margin:10px 0 -6px max(14px,env(safe-area-inset-left,0px));z-index:9997;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;' +
-      'background:#1C1C1A;color:#fff;opacity:.45;box-shadow:0 4px 14px rgba(0,0,0,.18);transition:opacity .2s,transform .2s}' +
+      'background:#0F1B33;color:#fff;opacity:.45;box-shadow:0 4px 14px rgba(0,0,0,.18);transition:opacity .2s,transform .2s}' +
     '.hgg-back:hover,.hgg-back:focus-visible{opacity:1;transform:translateX(-2px)}' +
     '.hgg-back svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}' +
-    '[data-theme=dark] .hgg-back{background:#EDEBE6;color:#141413}' +
+    '[data-theme=dark] .hgg-back{background:#EEF1F8;color:#0A0F1C}' +
     // téléphone dans le navigateur : il a déjà son bouton retour (on la garde dans l'appli installée, qui n'en a pas)
     '@media(max-width:760px) and (display-mode:browser){.hgg-back{display:none!important}}' +
     '@media(min-width:1100px){.hgg-back{position:fixed;left:max(14px,env(safe-area-inset-left,0px));top:64px;margin:0;width:38px;height:38px}}' +
@@ -119,43 +120,43 @@ window.addEventListener('pagereveal', function (e) {
     '@media print{.hgg-back{display:none!important}}' +
     // bouton « Revenir à … » dans une fiche ouverte depuis une autre page
     '.hgg-return{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:9998;display:inline-flex;align-items:center;gap:8px;max-width:calc(100vw - 24px);' +
-      'padding:10px 16px 10px 12px;border-radius:999px;background:#1C1C1A;color:#fff!important;font:600 14px Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.28);animation:hggRet .35s ease}' +
+      'padding:10px 16px 10px 12px;border-radius:999px;background:#0F1B33;color:#fff!important;font:600 14px Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.28);animation:hggRet .35s ease}' +
     '.hgg-return span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
-    '.hgg-return svg{width:18px;height:18px;flex:none;fill:none;stroke:#F2C94C;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}' +
-    '.hgg-return:hover{background:#2A2A27}' +
+    '.hgg-return svg{width:18px;height:18px;flex:none;fill:none;stroke:#8fb4ff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
+    '.hgg-return:hover{background:#1A2542}' +
     '@keyframes hggRet{from{opacity:0;transform:translateY(12px)}}' +
     '@media(max-width:640px){.hgg-return{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}' +
     '@media print{.hgg-return{display:none!important}}' +
     // fil d'Ariane
     '.hgg-crumb{display:inline-flex;align-items:center;gap:8px;min-width:0;padding-left:12px;border-left:1px solid rgba(255,255,255,.18);font:500 14px Inter,system-ui,sans-serif;white-space:nowrap}' +
     '.hgg-crumb a{color:#fff;opacity:.75;text-decoration:none}.hgg-crumb a:hover{opacity:1;text-decoration:underline}' +
-    '.hgg-crumb i{font-style:normal;opacity:.5}.hgg-crumb b{font-weight:600;color:#F2C94C}' +
+    '.hgg-crumb i{font-style:normal;opacity:.5}.hgg-crumb b{font-weight:600}' +
     '@media(max-width:640px){.hgg-crumb{display:none}}' +
     '.hgg-drawer .x{display:inline-flex;border:0;background:none;color:#fff;cursor:pointer;padding:6px;border-radius:7px;opacity:.85}' +
     '.hgg-drawer .x:hover{opacity:1;background:rgba(255,255,255,.16)}' +
     '.hgg-drawer .db{flex:1;overflow-y:auto;padding:6px 0 calc(24px + env(safe-area-inset-bottom,0px))}' +
-    '.hgg-drawer .sec{padding:12px 14px 6px;border-bottom:1px solid #E4E0D8}' +
+    '.hgg-drawer .sec{padding:12px 14px 6px;border-bottom:1px solid #E6EAF1}' +
     '.hgg-drawer .sec:last-child{border-bottom:0}' +
-    '.hgg-drawer .lab{margin:0 4px 6px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#8A8371}' +
+    '.hgg-drawer .lab{margin:0 4px 6px;font-size:12.5px;font-weight:600;color:#7C869B}' +
     '.hgg-drawer a{color:inherit;text-decoration:none}' +
     '.hgg-drawer .pg{display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:8px;font-weight:600}' +
     '.hgg-drawer .pg.sub{margin-left:18px;padding-block:6px;font-weight:500;font-size:13.5px}' +
-    '.hgg-drawer .pg:hover,.hgg-drawer .pt:hover{background:#F1EFE9}' +
-    '.hgg-drawer .here{background:#EFEDE7;box-shadow:inset 3px 0 0 #1C1C1A}' +
+    '.hgg-drawer .pg:hover,.hgg-drawer .pt:hover{background:#F1F4F9}' +
+    '.hgg-drawer .here{background:#EEF2F8;font-weight:700}' +
     // plan de la fiche ouverte
-    '.hgg-drawer .pt{display:block;padding:5px 10px;border-radius:7px;font-size:13.5px;color:#3A362E}' +
+    '.hgg-drawer .pt{display:block;padding:5px 10px;border-radius:7px;font-size:13.5px;color:#24304A}' +
     '.hgg-drawer .pt.band{margin-top:6px;font-weight:700;color:#fff;border-radius:6px;padding:6px 10px}' +
     '.hgg-drawer .pt.band:hover{filter:brightness(1.1)}' +
     '.hgg-drawer .pt.idx{font-weight:600}' +
     // nuit
-    '[data-theme=dark] .hgg-drawer{background:#141413;color:#EDEBE6}' +
-    '[data-theme=dark] .hgg-drawer .sec{border-color:#2E2C28}' +
-    '[data-theme=dark] .hgg-drawer .lab{color:#8A8371}' +
+    '[data-theme=dark] .hgg-drawer{background:#0A0F1C;color:#EEF1F8}' +
+    '[data-theme=dark] .hgg-drawer .sec{border-color:#232D45}' +
+    '[data-theme=dark] .hgg-drawer .lab{color:#7C869B}' +
     
-    '[data-theme=dark] .hgg-drawer .pt{color:#D6D1C6}' +
+    '[data-theme=dark] .hgg-drawer .pt{color:#CDD5E3}' +
     '[data-theme=dark] .hgg-drawer .pt.band{color:#fff}' +
-    '[data-theme=dark] .hgg-drawer .pg:hover,[data-theme=dark] .hgg-drawer .pt:hover,[data-theme=dark] .hgg-drawer .here{background:#232220}' +
-    '[data-theme=dark] .hgg-drawer .here{box-shadow:inset 3px 0 0 #EDEBE6}' +
+    '[data-theme=dark] .hgg-drawer .pg:hover,[data-theme=dark] .hgg-drawer .pt:hover,[data-theme=dark] .hgg-drawer .here{background:#18213A}' +
+    '[data-theme=dark] .hgg-drawer .here{background:#1A2440}' +
     // mention discrète en bas à droite de toutes les pages
     '.hgg-credit{position:fixed;right:10px;bottom:3px;z-index:9998;font:500 11px/1.2 Inter,system-ui,sans-serif;color:currentColor;opacity:.35;pointer-events:none;' +
       'padding-bottom:env(safe-area-inset-bottom,0px)}' +
@@ -178,7 +179,7 @@ window.addEventListener('pagereveal', function (e) {
     'html.hgg-neuf .hgg-drawer .focus{background:none;color:var(--mi);border:1px solid var(--ml);border-radius:999px;padding:10px 16px}' +
     'html.hgg-neuf .hgg-drawer .db{padding-top:2px;scrollbar-width:thin}' +
     'html.hgg-neuf .hgg-drawer .sec{padding:16px 14px;border-color:var(--ml)}' +
-    'html.hgg-neuf .hgg-drawer .lab{margin:0 10px 8px;font:600 11px Inter,system-ui,sans-serif;letter-spacing:.16em;color:var(--ms)}' +
+    'html.hgg-neuf .hgg-drawer .lab{margin:0 10px 8px;font:600 12.5px Inter,system-ui,sans-serif;color:var(--ms)}' +
     'html.hgg-neuf .hgg-drawer .pg{gap:14px;padding:9px 12px;border-radius:12px;font:600 17.5px/1.3 "Source Serif 4",Georgia,serif;transition:background .2s,padding .2s}' +
     'html.hgg-neuf .hgg-drawer .pg svg{width:18px;height:18px;stroke-width:1.4;color:var(--ms)}' +
     'html.hgg-neuf .hgg-drawer .pg.sub{margin-left:32px;padding-block:6px;font:500 14px/1.35 Inter,system-ui,sans-serif}' +
@@ -226,7 +227,7 @@ window.addEventListener('pagereveal', function (e) {
       var h1 = box.querySelector(r[1]), ps = box.querySelectorAll(r[2]);
       if (!h1 || !ps.length || box.querySelector('.hgg-bulb')) return;
       var b = document.createElement('button');
-      b.type = 'button'; b.className = 'hgg-bulb'; b.textContent = '💡';
+      b.type = 'button'; b.className = 'hgg-bulb'; b.textContent = '?';
       b.title = 'À quoi sert cette page ?'; b.setAttribute('aria-label', 'À quoi sert cette page ?'); b.setAttribute('aria-expanded', 'false');
       var tip = document.createElement('div');
       tip.className = 'hgg-tip'; tip.hidden = true; tip.setAttribute('role', 'note');
@@ -245,7 +246,7 @@ window.addEventListener('pagereveal', function (e) {
   }
 
   // Petites ampoules partout : tout élément marqué data-bulb (explication, légende, raccourcis clavier…)
-  // est masqué et remplacé par un bouton 💡 qui l'ouvre dans une bulle. data-bulb="Libellé" ajoute un mot à côté de l'ampoule ;
+  // est masqué et remplacé par un bouton « ? » qui l'ouvre dans une bulle. data-bulb="Libellé" ajoute un mot à côté de l'ampoule ;
   // data-bulb-at="prev" place l'ampoule à la fin de l'élément précédent (le titre). Marche aussi pour le contenu ajouté plus tard.
   var tipPop = null, tipBtn = null;
   function tipShow(b) {
@@ -273,7 +274,7 @@ window.addEventListener('pagereveal', function (e) {
       if (el._tipped) return; el._tipped = true;
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'hgg-bulb hgg-tipb' + (el.dataset.bulb ? ' lbl' : '');
-      b.innerHTML = '💡' + (el.dataset.bulb ? '<span>' + el.dataset.bulb + '</span>' : '');
+      b.innerHTML = '?' + (el.dataset.bulb ? '<span>' + el.dataset.bulb + '</span>' : '');
       b.title = el.dataset.bulb || 'Explication'; b.setAttribute('aria-label', el.dataset.bulb || 'Explication'); b.setAttribute('aria-expanded', 'false');
       b._tip = el;
       b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); tipShow(b); });
@@ -303,7 +304,7 @@ window.addEventListener('pagereveal', function (e) {
   };
 
   // Exercice interrompu (page fermée, téléphone qui coupe l'onglet, rechargement, batterie…) : on garde où on en était, sur cet appareil.
-  //   HGG_RUN.set(k, état) à chaque étape ; au lancement, HGG_RUN.get(k) → bandeau « ⏸️ … Reprendre / Abandonner » (HGG_RUN.bar + HGG_RUN.hook).
+  //   HGG_RUN.set(k, état) à chaque étape ; au lancement, HGG_RUN.get(k) → bandeau « Reprendre / Abandonner » (HGG_RUN.bar + HGG_RUN.hook).
   //   Dans le même onglet (rechargement, onglet rouvert par le téléphone), HGG_RUN.live(k) : on reprend tout seul, sans bandeau.
   //   HGG_RUN.pause(k) quand on quitte exprès (l'état reste, le bandeau le proposera) ; HGG_RUN.del(k) quand c'est fini ou abandonné.
   window.HGG_RUN = {
@@ -313,7 +314,7 @@ window.addEventListener('pagereveal', function (e) {
     pause: function (k) { try { sessionStorage.removeItem('hgg-live-' + k); } catch (e) {} },
     mark: function (k) { try { sessionStorage.setItem('hgg-live-' + k, '1'); } catch (e) {} },
     live: function (k) { try { return sessionStorage.getItem('hgg-live-' + k) === '1'; } catch (e) { return false; } },
-    bar: function (txt) { return '<div class="hgg-resume" role="group" aria-label="Exercice en cours"><span class="hr-t"><i aria-hidden="true">⏸️</i><span>' + txt + '</span></span><span class="hr-b"><button class="btn primary" type="button" data-run="go">Reprendre</button><button class="btn" type="button" data-run="drop">Abandonner</button></span></div>'; },
+    bar: function (txt) { return '<div class="hgg-resume" role="group" aria-label="Exercice en cours"><span class="hr-t"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5v14M15 5v14"/></svg></i><span>' + txt + '</span></span><span class="hr-b"><button class="btn primary" type="button" data-run="go">Reprendre</button><button class="btn" type="button" data-run="drop">Abandonner</button></span></div>'; },
     // ask : texte de confirmation avant d'abandonner (si on perdrait quelque chose d'écrit)
     hook: function (root, go, drop, ask) {
       var b = root && root.querySelector('.hgg-resume'); if (!b) return;
@@ -326,14 +327,8 @@ window.addEventListener('pagereveal', function (e) {
   //   un panneau de choix centré (.hgg-launch) → « Commencer » → tampon « C'est parti ! » → l'exercice (.hgg-work) apparaît,
   //   et ce qui porte data-reveal (le sujet) arrive comme un coup de tampon.
   var calm = function () { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; };
-  // couleur de l'outil courant (bandeau sous le titre, mêmes couleurs que les cartes « Outils de révision »)
-  (function () {
-    var C = { 'revision.html': '#7A1F2B', 'exercices.html': '#1F3A5F', 'kholles.html': '#4A2E4F', 'frises.html': '#4B5320', 'placer.html': '#2E5A57', 'carte-mentale.html': '#3E4A2F', 'globe.html': '#1F4E6B', 'essentiel.html': '#7A6420', 'quiz.html': '#5B2A86', 'progression.html': '#1C5FA8', 'reviser.html': '#1C5FA8', 'lexique.html': '#1C5FA8', 'erreurs.html': '#B3372C', 'plan.html': '#0E2A4D', 'exos.html': '#5A3A12' };
-    var h = (window.HGG_HERE || '').split('#')[0], c = C[h];
-    if (h === 'exercices.html' && location.hash === '#defi') c = '#8B4A1C';
-    if (c) document.documentElement.style.setProperty('--tool', c);
-    window.HGG_TOOL = function (col) { document.documentElement.style.setProperty('--tool', col); };
-  })();
+  // l'outil courant n'a plus de couleur à lui : tout le site tient en trois couleurs (voir site.css)
+  window.HGG_TOOL = function () {};
   // ---------- « Mes erreurs » : un carnet commun à tous les exercices ----------
   // chaque erreur : { q: question, r: bonne réponse, src: exercice, u: lien vers l'article, t: date, due: à revoir à partir de, n: nb d'erreurs }
   (function () {
@@ -454,8 +449,8 @@ window.addEventListener('pagereveal', function (e) {
       d.className = 'hgg-envoi'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Questions de My Prépa');
       d.innerHTML = '<div class="ec"><p class="ek">Depuis My Prépa</p><h2>' + n + ' question' + (n > 1 ? 's' : '') + ' pour « Mes erreurs »</h2>' +
         '<p>Tu n\'es pas connecté dans ce navigateur. Le plus simple : les mettre dans <b>ton appli L\'HGG</b>, déjà connectée et synchronisée.</p>' +
-        '<ol><li>Touche <b>Copier</b> ci-dessous.</li><li>Ouvre l\'appli <b>L\'HGG</b> ' + (ios ? '(icône de ton écran d\'accueil)' : '(dans ton Dock)') + '.</li><li>Va dans <b>Flashcards ▸ Mes erreurs</b> et touche <b>📋 Coller depuis My Prépa</b>.</li></ol>' +
-        '<button type="button" class="eb" data-copy>📋 Copier les questions</button><p class="es" aria-live="polite"></p>' +
+        '<ol><li>Touche <b>Copier</b> ci-dessous.</li><li>Ouvre l\'appli <b>L\'HGG</b> ' + (ios ? '(icône de ton écran d\'accueil)' : '(dans ton Dock)') + '.</li><li>Va dans <b>Flashcards ▸ Mes erreurs</b> et touche <b>Coller depuis My Prépa</b>.</li></ol>' +
+        '<button type="button" class="eb" data-copy>Copier les questions</button><p class="es" aria-live="polite"></p>' +
         '<button type="button" class="el" data-here>Non, me connecter ici pour les ranger</button></div>';
       d.querySelector('[data-copy]').addEventListener('click', function () {
         var b = this, s = d.querySelector('.es');
@@ -685,8 +680,8 @@ window.addEventListener('pagereveal', function (e) {
     }
 
     var html = '<div class="dh"><button class="set" type="button" aria-expanded="false">' + svg('gear') + 'Réglages</button><button class="x" type="button" aria-label="Fermer le menu">' + svg('close') + '</button></div>' +
-      '<div class="sets" hidden><p class="lab">Apparence</p><div class="seg"><button type="button" data-t="light">☀ Jour</button><button type="button" data-t="dark">☾ Nuit</button><button type="button" data-t="auto">Auto</button></div>' +
-      (window.HGG_THEME ? window.HGG_THEME.extraHtml() : '') + '<p class="lab" style="margin-top:12px">Travail</p><button type="button" class="focus">🎯 Mode concentration</button></div>' +
+      '<div class="sets" hidden><p class="lab">Apparence</p><div class="seg"><button type="button" data-t="light">Jour</button><button type="button" data-t="dark">Nuit</button><button type="button" data-t="auto">Auto</button></div>' +
+      (window.HGG_THEME ? window.HGG_THEME.extraHtml() : '') + '<p class="lab" style="margin-top:12px">Travail</p><button type="button" class="focus">Mode concentration</button></div>' +
       '<div class="db">';
     html += plan();
     html += '<div class="sec">' + NAV.pages.map(function (p) { return link(p.href, 'pg', svg(p.i) + esc(p.t)); }).join('') +
@@ -718,13 +713,13 @@ window.addEventListener('pagereveal', function (e) {
     var inst = document.createElement('button'); inst.type = 'button'; inst.className = 'focus hgg-inst';
     var IS_MAC = /Macintosh/.test(navigator.userAgent) && !('ontouchend' in document);
     inst.hidden = window.HGG_APP.installed() || !(window.__hggInstall || IS_MAC);
-    inst.textContent = IS_MAC ? "💻 Installer sur ce Mac (marche hors ligne)" : "📲 Installer l'appli sur cet appareil";
+    inst.textContent = IS_MAC ? "Installer sur ce Mac (marche hors ligne)" : "Installer l'appli sur cet appareil";
     sets.appendChild(inst);
     // état du hors ligne : tout le site est-il déjà téléchargé ?
     var offl = document.createElement('p'); offl.className = 'hgg-offst'; sets.appendChild(offl);
     function drawOff(st) {
       offl.textContent = (window.HGG_APP.installed() ? '✓ Appli installée sur cet appareil\n' : '') +
-        (!st ? '' : st.done >= st.total ? '✓ Tout le site est disponible hors ligne' : '⏳ Préparation du hors ligne… ' + Math.round(st.done / st.total * 100) + ' % (garde le site ouvert)');
+        (!st ? '' : st.done >= st.total ? '✓ Tout le site est disponible hors ligne' : 'Préparation du hors ligne… ' + Math.round(st.done / st.total * 100) + ' % (garde le site ouvert)');
     }
     window.HGG_APP.offline().then(drawOff); window.addEventListener('hgg-offline', function (e) { drawOff(e.detail); });
     window.addEventListener('hgg-installable', function () { inst.hidden = window.HGG_APP.installed(); });
@@ -889,20 +884,20 @@ window.addEventListener('pagereveal', function (e) {
   var css = document.createElement('style');
   css.textContent =
     'html.hgg-gate body>*:not(.hgg-gatebox):not(.hgg-envoi){visibility:hidden!important}html.hgg-gate body{overflow:hidden}' +
-    '.hgg-gatebox{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:20px;background:var(--bg,#F7F5F0)}' +
-    '.hgg-gatebox .gc{width:min(420px,100%);padding:30px 26px 24px;border-radius:22px;background:var(--card,#fff);border:1px solid var(--line,#E4E0D8);box-shadow:0 30px 70px -30px rgba(0,0,0,.35);text-align:center}' +
+    '.hgg-gatebox{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:20px;background:var(--bg,#F5F7FB)}' +
+    '.hgg-gatebox .gc{width:min(420px,100%);padding:30px 26px 24px;border-radius:22px;background:var(--card,#fff);border:1px solid var(--line,#E6EAF1);box-shadow:0 30px 70px -30px rgba(0,0,0,.35);text-align:center}' +
     '.hgg-gatebox img{width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 14px}' +
-    '.hgg-gatebox h1{margin:0 0 8px;font:700 24px/1.2 "Source Serif 4",Georgia,serif;color:var(--ink,#1C1C1A)}' +
-    '.hgg-gatebox p{margin:0 0 18px;font:400 15px/1.5 Inter,system-ui,sans-serif;color:var(--sub,#5B564C)}' +
-    '.hgg-gatebox .gb{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font:600 15.5px Inter,system-ui,sans-serif;padding:13px;border-radius:12px;border:0;cursor:pointer;color:#fff;background:linear-gradient(100deg,#0b0b0a,#1C1C1A 55%,#4a4a46)}' +
+    '.hgg-gatebox h1{margin:0 0 8px;font:700 24px/1.2 "Source Serif 4",Georgia,serif;color:var(--ink,#0F1B33)}' +
+    '.hgg-gatebox p{margin:0 0 18px;font:400 15px/1.5 Inter,system-ui,sans-serif;color:var(--sub,#4A5468)}' +
+    '.hgg-gatebox .gb{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font:600 15.5px Inter,system-ui,sans-serif;padding:13px;border-radius:999px;border:0;cursor:pointer;color:#fff;background:#0f1b33}' +
     '.hgg-gatebox .gb:disabled{opacity:.6;cursor:default}' +
     '.hgg-gatebox .gb svg{width:18px;height:18px;background:#fff;border-radius:50%;padding:2px}' +
-    '.hgg-gatebox small{display:block;margin-top:14px;font:400 12.5px/1.45 Inter,system-ui,sans-serif;color:var(--sub,#6B6456)}' +
-    '.hgg-gatebox .ge{color:#C62828;font-weight:600}' +
-    '.hgg-gatebox .conf{margin-top:10px;font:400 11.5px/1.5 Inter,system-ui,sans-serif;color:var(--sub,#6B6456)}' +
+    '.hgg-gatebox small{display:block;margin-top:14px;font:400 12.5px/1.45 Inter,system-ui,sans-serif;color:var(--sub,#5A6478)}' +
+    '.hgg-gatebox .ge{color:var(--err,#b3372c);font-weight:600}' +
+    '.hgg-gatebox .conf{margin-top:10px;font:400 11.5px/1.5 Inter,system-ui,sans-serif;color:var(--sub,#5A6478)}' +
     '.hgg-gatebox .conf summary{cursor:pointer;list-style:none;opacity:.7;text-decoration:underline}.hgg-gatebox .conf summary::-webkit-details-marker{display:none}' +
     '.hgg-gatebox .conf[open] summary{margin-bottom:4px}' +
-    '[data-theme=dark] .hgg-gatebox .gb{background:linear-gradient(100deg,#fff,#EDEBE6 55%,#bdbab3);color:#141413}';
+    '[data-theme=dark] .hgg-gatebox .gb{background:#eef1f8;color:#0a0f1c}';
   document.head.appendChild(css);
   var G = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.8 6.1C12.3 13.6 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.4 0-11.7-4.1-13.6-9.8l-7.8 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
   function draw(msg) {

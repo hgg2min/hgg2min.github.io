@@ -6,20 +6,16 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Flashcards — {{TITRE}}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Stardos+Stencil:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <style>
-.lhead h1 span{color:#B3372C}
+.lhead h1 span{display:none}
 main{padding-block:24px 40px}
 .pane[hidden]{display:none}
 /* choix du paquet */
 .decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.deck{border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:14px 16px;background:var(--card);cursor:pointer;text-align:left;font:inherit;color:inherit}
-.deck:hover{border-color:var(--ink)}
-.deck h3{font-size:18px;margin:0 0 8px}
 .cnt{display:flex;gap:14px;font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums}
-.cnt .n{color:#1C5FA8}.cnt .l{color:#B3372C}.cnt .r{color:#1E7A4C}
-[data-theme=dark] .cnt .n{color:#6CA6E8}[data-theme=dark] .cnt .l{color:#F0857A}[data-theme=dark] .cnt .r{color:#5CC58F}
+.cnt .n{color:var(--accent)}.cnt .l{color:var(--err)}.cnt .r{color:var(--ok)}
 .cnt small{display:block;font-size:11.5px;font-weight:500;color:var(--sub)}
 .note{font-size:13.5px;color:var(--sub);margin:14px 0 0}
 /* session */
@@ -32,23 +28,23 @@ html.hgg-exo .flash .q{font-size:clamp(26px,3.2vw,36px)}
 @media (max-width:600px){.sbar .undo{font-size:19px;padding:4px 8px}.sbar .undo span{display:none}}
 .sbar .undo:hover,.sbar .undo:focus-visible{opacity:1;text-decoration:underline}
 .sbar .undo + .cnt{margin-left:0}
-.flash{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:clamp(24px,5vw,48px);min-height:max(380px,48vh);display:flex;flex-direction:column;gap:14px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
-.flash .ty{align-self:flex-start;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#fff;padding:3px 9px;border-radius:999px}
+.flash{border:1px solid var(--line);border-radius:24px;background:var(--card);padding:clamp(24px,5vw,48px);min-height:max(380px,48vh);display:flex;flex-direction:column;gap:14px;box-shadow:var(--ombre)}
+.flash .ty{align-self:flex-start;font-size:13px;font-weight:600;color:var(--accent);background:none!important;padding:0}
 .flash .q{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(24px,3.4vw,34px);line-height:1.3;margin:0}
-.flash .r{border-top:2px dashed var(--line);padding-top:16px;font-size:clamp(18.5px,2vw,23px);line-height:1.5;margin:0}
+.flash .r{border-top:1px solid var(--line);padding-top:16px;font-size:clamp(18.5px,2vw,23px);line-height:1.5;margin:0}
 .flash .src{font-size:13px;color:var(--sub)}
 .flash .src a{color:var(--sub)}
 .ans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
-.ans button,.show{font:600 15px Inter,system-ui,sans-serif;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:10px 6px;cursor:pointer}
+.ans button,.show{font:600 15px Inter,system-ui,sans-serif;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 6px;cursor:pointer}
 .ans button small{display:block;font-weight:500;font-size:12px;color:var(--sub);margin-bottom:2px}
 kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacity:.55}
 .show kbd{display:inline;margin:0 0 0 8px}
 .ans.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .deck.err .esub{margin:6px 0 0;font-size:13px;color:var(--sub);text-align:left}
-.ans .again{border-color:#B3372C}.ans .hard{border-color:#C2410C}.ans .good{border-color:#1E7A4C}.ans .easy{border-color:#1C5FA8}
+.ans button{border-radius:16px}.ans .again{border-color:var(--err)}.ans .hard{border-color:light-dark(#b45309,#e0a35a)}.ans .good{border-color:var(--ok)}.ans .easy{border-color:var(--accent)}
 .ans button:hover,.show:hover{background:var(--bg2)}
-.show{width:100%;margin-top:14px;background:var(--hgg-grad-ink);color:var(--bg);border-color:transparent}
-.show:hover{opacity:.9;background:var(--hgg-grad-ink)}
+.show{width:100%;margin-top:14px;background:var(--ink);color:var(--bg);border-color:transparent}
+.show:hover{opacity:.9;background:var(--ink)}
 .done{text-align:center;padding:40px 10px}
 .done h2{font-size:28px;margin-bottom:8px}
 .keys{font-size:12.5px;color:var(--sub);text-align:center;margin-top:10px}
@@ -61,20 +57,20 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
 .flash.sw-out{transition:transform .28s ease-in,opacity .28s ease-in;opacity:0}
 .swl{position:absolute;inset:-6px;pointer-events:none;z-index:4;opacity:0;transition:opacity .15s}
 .swl.on{opacity:1}
-.swl span{position:absolute;font:800 14px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;opacity:.45;transition:opacity .12s,transform .12s;text-shadow:0 1px 6px var(--card)}
-.swl span small{display:block;font:600 11px Inter,system-ui,sans-serif;text-transform:none;letter-spacing:0;opacity:.8;text-align:center}
-.swl .u{top:-22px;left:50%;transform:translateX(-50%);color:#1E7A4C}
-.swl .d{bottom:-26px;left:50%;transform:translateX(-50%);color:#C2410C}
-.swl .l{left:6px;top:50%;transform:translateY(-50%);color:#B3372C}
-.swl .r{right:6px;top:50%;transform:translateY(-50%);color:#1C5FA8}
+.swl span{position:absolute;font:700 15px Inter,system-ui,sans-serif;white-space:nowrap;opacity:.45;transition:opacity .12s,transform .12s;text-shadow:0 1px 6px var(--card)}
+.swl span small{display:block;font:600 11px Inter,system-ui,sans-serif;opacity:.8;text-align:center}
+.swl .u{top:-22px;left:50%;transform:translateX(-50%);color:var(--ok)}
+.swl .d{bottom:-26px;left:50%;transform:translateX(-50%);color:light-dark(#b45309,#e0a35a)}
+.swl .l{left:6px;top:50%;transform:translateY(-50%);color:var(--err)}
+.swl .r{right:6px;top:50%;transform:translateY(-50%);color:var(--accent)}
 .swl span.hot{opacity:.9}
 .swl .u.hot,.swl .d.hot{transform:translateX(-50%) scale(1.12)}.swl .l.hot,.swl .r.hot{transform:translateY(-50%) scale(1.12)}
 .swhint{display:none;font-size:12.5px;color:var(--sub);text-align:center;margin-top:10px}
 @media (hover:none) and (pointer:coarse){.study .ans{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;margin:0}}   /* au téléphone on swipe ; les boutons restent lisibles par VoiceOver/TalkBack */   /* au téléphone on swipe : plus besoin des boutons */
 /* onglets */
 .tabs{display:flex;gap:4px}
-.tabs a{font-weight:600;font-size:15px;text-decoration:none;padding:10px 14px;border-bottom:3px solid transparent;color:var(--sub)}
-.tabs a[aria-current=true]{color:var(--ink);border-bottom-color:#B3372C}
+.tabs a{font-weight:600;font-size:15px;text-decoration:none;padding:10px 14px;border-bottom:2px solid transparent;color:var(--sub);transition:color .2s,border-color .25s var(--ease)}
+.tabs a[aria-current=true]{color:var(--ink);border-bottom-color:var(--ink)}
 /* statistiques */
 #p-stats{--ok:#1C5FA8;--ko:#D9622B;--s0:#D6E3F3;--s1:#9DBFE7;--s2:#5A8FD0;--s3:#1C5FA8;--c0:#257de0;--c1:#f2a600;--c2:#e0457f;--c3:#008a17;--c4:#6a4ce2}
 /* tableau de bord : tout sur un écran d'ordinateur portable, sans défiler */
@@ -84,7 +80,7 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
 .dash .tile b{font-size:24px}
 .dash .tile span{font-size:12.5px;line-height:1.3;display:block}
 .dash .tile b{font-size:22px}
-.dash .tile.hl{border-color:#1C5FA8;background:color-mix(in srgb,#1C5FA8 7%,var(--card))}
+.dash .tile.hl{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--card))}
 .dash .chart{margin:0;padding:12px 14px}
 .dash .chart h3{font-size:15.5px;margin:0 0 6px}
 .dash .p-cards{grid-column:span 5}.dash .p-cal{grid-column:span 7}
@@ -135,7 +131,7 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
 .states{display:flex;gap:2px;height:26px;border-radius:6px;overflow:hidden;background:var(--card)}
 .states span{display:block;min-width:2px}
 .chtab{width:100%;border-collapse:collapse;font-size:14.5px}
-.chtab th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--sub);padding:6px;border-bottom:1px solid var(--line)}
+.chtab th{text-align:left;font-size:12.5px;color:var(--sub);padding:6px;border-bottom:1px solid var(--line)}
 .chtab td{padding:8px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 .chtab td.r{text-align:right}
 .pbar{position:relative;height:10px;border-radius:5px;background:var(--empty);min-width:120px;overflow:hidden}
@@ -145,26 +141,25 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
 .chart details td,.chart details th{padding:2px 10px 2px 0;text-align:left}
 @media(max-width:600px){.ans{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* accueil des flashcards : grandes cartes en dégradé (comme les outils de révision) */
-.deck{position:relative;display:flex;flex-direction:column;gap:8px;border:0;border-radius:18px;padding:18px 20px;background:var(--hgg-grad);color:#fff;cursor:pointer;text-align:left;font:inherit;overflow:hidden;box-shadow:0 10px 26px color-mix(in srgb,var(--c) 28%,transparent);transition:transform .16s,box-shadow .16s}
-.deck:hover{border:0;transform:translateY(-3px);box-shadow:0 16px 34px color-mix(in srgb,var(--c) 40%,transparent)}
-.deck h2,.deck h3{color:#fff;margin:0;font-family:"Stardos Stencil","Source Serif 4",Georgia,serif;text-transform:uppercase;letter-spacing:.03em}
-.deck h3{font-size:19px;line-height:1.2;padding-right:44px}
-.deck .kk{font:700 11.5px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.7px;opacity:.8}
-.deck .big{position:absolute;right:-26px;bottom:-30px;width:180px;height:180px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;opacity:.15}
-.deck.hero{width:100%;min-height:210px;padding:26px 28px;margin-bottom:14px}
+/* accueil des flashcards : une grande carte bleu nuit, puis les chapitres en cartes claires */
+.deck{position:relative;display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:20px;padding:18px 20px;background:var(--card);color:var(--ink);cursor:pointer;text-align:left;font:inherit;transition:border-color .2s var(--ease),transform .12s var(--ease)}
+.deck:hover{border-color:var(--ink)}
+.deck h2,.deck h3{margin:0;font-family:"Source Serif 4",Georgia,serif;letter-spacing:-.01em}
+.deck h3{font-size:18.5px;line-height:1.25;padding-right:44px}
+.deck .kk{font:600 13px Inter,system-ui,sans-serif;opacity:.75}
+.deck .big{display:none}
+.deck.hero{width:100%;min-height:210px;padding:28px 30px;margin-bottom:14px;border:0;background:var(--ink);color:var(--bg)}
 .deck.hero h2{font-size:clamp(26px,3.4vw,40px)}
-.deck.hero .big{width:260px;height:260px;right:-30px;bottom:-60px}
-.deck .go{margin-top:auto;align-self:flex-start;padding:9px 16px;border-radius:999px;background:#fff;color:var(--c);font:700 15px Inter,system-ui,sans-serif}
+.deck .go{margin-top:auto;align-self:flex-start;padding:10px 20px;border-radius:999px;background:var(--bg);color:var(--ink);font:600 15px Inter,system-ui,sans-serif}
 .deck .pl{display:flex;flex-wrap:wrap;gap:6px}
-.deck .pl span{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.16);font:600 12.5px Inter,system-ui,sans-serif;white-space:nowrap}
+.deck .pl span{display:inline-flex;align-items:center;gap:6px;margin-right:6px;font:500 12.5px Inter,system-ui,sans-serif;white-space:nowrap;opacity:.85}
 .deck .pl i{width:8px;height:8px;border-radius:50%}
-.deck .pl i.n{background:#9CC8FF}.deck .pl i.l{background:#FFB4A8}.deck .pl i.r{background:#9BE3B8}
-.deck .mb{height:6px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:4px;max-width:420px}
-.deck .mb i{display:block;height:100%;background:#fff;border-radius:3px}
+.deck .pl i.n{background:#6ea8fe}.deck .pl i.l{background:#f08a7e}.deck .pl i.r{background:#5cc58f}
+.deck .mb{height:4px;border-radius:99px;background:color-mix(in srgb,currentColor 16%,transparent);overflow:hidden;margin-top:4px;max-width:420px}
+.deck .mb i{display:block;height:100%;background:currentColor;border-radius:99px}
 .deck .mt{font-size:12px;opacity:.8}
-.deck .num{font:700 38px/1 "Stardos Stencil",Georgia,serif;opacity:.9}
-.deck .bd{position:absolute;top:14px;right:14px;min-width:30px;padding:4px 9px;border-radius:999px;background:#fff;color:var(--c);font:800 13px Inter,system-ui,sans-serif;text-align:center}
+.deck .num{font:400 34px/1 "Source Serif 4",Georgia,serif;opacity:.55}
+.deck .bd{position:absolute;top:18px;right:18px;color:var(--accent);font:700 13.5px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .deck.errd{width:100%;min-height:0;margin-bottom:8px}
 .deck.errd p{margin:0;font-size:14px;opacity:.9}
 .mpaste{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 14px}.mpaste .mps{font-size:13.5px;color:var(--sub);flex:1 1 220px}.mpaste textarea{flex:1 1 100%;min-height:54px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:13px ui-monospace,monospace}
@@ -173,16 +168,16 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
 .mix{margin-top:6px}
 .mixh{margin:-4px 0 10px;color:var(--sub);font-size:14.5px}
 .mixc{display:flex;flex-wrap:wrap;gap:6px}
-.mixc button{font:600 14px Inter,system-ui,sans-serif;padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:left;transition:background .15s,border-color .15s,transform .1s}
+.mixc button{font:600 14px Inter,system-ui,sans-serif;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:left;transition:background .15s,border-color .15s,transform .1s}
 .mixc button:hover{border-color:var(--ink)}
 .mixc button:active{transform:scale(.96)}
 .mixc button b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line);font-size:12px;margin-right:4px}
-.mixc button[aria-pressed=true]{background:#7A1F2B;border-color:#7A1F2B;color:#fff}
+.mixc button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .mixc button[aria-pressed=true] b{background:rgba(255,255,255,.25);box-shadow:none}
-.mixc .ord{display:inline-block;margin-left:7px;padding:1px 7px;border-radius:999px;background:#F2C94C;color:#1C1C1A;font:800 11.5px Inter,system-ui,sans-serif;font-style:normal;vertical-align:1px}
+.mixc .ord{display:inline-block;margin-left:7px;padding:1px 7px;border-radius:999px;background:var(--bg);color:var(--ink);font:700 11.5px Inter,system-ui,sans-serif;font-style:normal;vertical-align:1px}
 .mixr{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .mixn{display:block;margin-top:6px;color:var(--sub);font-size:13px}
-.sec{margin:22px 0 12px;font:400 22px "Stardos Stencil","Source Serif 4",Georgia,serif;text-transform:uppercase;letter-spacing:.04em}
+.sec{margin:34px 0 12px;font:700 clamp(21px,2.2vw,26px) "Source Serif 4",Georgia,serif;letter-spacing:-.02em}
 @media(max-width:560px){.decks{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.deck.ch{padding:14px}.deck.ch .pl{display:none}.deck.ch h3{font-size:15px;padding-right:0}.deck .num{font-size:30px}.deck.hero{padding:22px}}
 </style>
 </head>
@@ -214,7 +209,7 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
 {
   const DATA = JSON.parse(document.getElementById('data').textContent);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const TYPES = { ...DATA.groups, perso: { t: 'Ajouté par toi', c: '#1C1C1A' } };
+  const TYPES = { ...DATA.groups, perso: { t: 'Ajouté par toi', c: '#0F1B33' } };
   // cartes « À revoir » de la séance en cours (gardées sur l'appareil : « Faire le point » survit à un passage par le cours, à une page fermée ou coupée)
   const SK = 'hgg-flash-sess';
   const SESS = new Map((() => { try { const o = JSON.parse(localStorage.getItem(SK)); return o && Date.now() - o.at < 6 * 3600e3 && Array.isArray(o.c) ? o.c : []; } catch (e) { return []; } })());
@@ -286,7 +281,7 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
     if (window.HGG_EXO) HGG_EXO.off();
     window.HGG_SUB = null; dispatchEvent(new Event('hgg-sub'));
     // même style que les grandes cartes des outils de révision : dégradé, gros chiffre, compteurs en pastilles
-    const PAL = ['#7A1F2B', '#1F3A5F', '#8B4A1C', '#2E5A57', '#4A2E4F', '#4B5320', '#5B2A86', '#0E6E6A'];
+    const PAL = ['var(--ink)'];
     const ICO = 'M3.5 15.5h17M5.5 15.5C5.5 10.5 8.5 7 12 7s6.5 3.5 6.5 8.5M12 7V4.5M8.5 9.5 12 4.5l3.5 5M2 17.5c3 1.2 17 1.2 20 0';
     const all = allCards();
     const mastered = (list) => list.filter((c) => { const x = st(c.id); return x.s === 'review' && x.ivl >= 21; }).length;
@@ -294,9 +289,9 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
     const bar = (list) => { const m = mastered(list), n = list.length || 1; return `<div class="mb"><i style="width:${m / n * 100}%"></i></div><small class="mt">${m} / ${list.length} cartes maîtrisées</small>`; };
     const q0 = queue(null), todo = q0.fresh.length + q0.learn.length + q0.review.length;
     const errs = window.HGG_ERR ? HGG_ERR.due() : [], errAll = window.HGG_ERR ? Object.keys(HGG_ERR.all()).length : 0;
-    let h = `<button class="deck hero" type="button" data-f="" style="--c:#7A1F2B"><svg class="big" viewBox="0 0 24 24"><path d="${ICO}"/></svg>` +
+    let h = `<button class="deck hero" type="button" data-f=""><svg class="big" viewBox="0 0 24 24"><path d="${ICO}"/></svg>` +
       `<small class="kk">Toutes les fiches · ${all.length} cartes</small><h2>${todo ? `${todo} carte${todo > 1 ? 's' : ''} à faire aujourd'hui` : 'Rien à faire aujourd\'hui'}</h2>${pills(q0)}${bar(all)}<span class="go">${todo ? 'Commencer' : 'Réviser quand même'} →</span></button>`;
-    if (errAll) h += `<button class="deck errd" type="button" data-err style="--c:#B3372C"><svg class="big" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17v.1"/></svg><small class="kk">Mes erreurs</small><h3>${errs.length ? `${errs.length} à revoir aujourd'hui` : 'À jour'}</h3><p>${errAll} au total, venues du défi, des quiz, des flashcards et de Placer.</p></button>`;
+    if (errAll) h += `<button class="deck errd" type="button" data-err><svg class="big" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17v.1"/></svg><small class="kk">Mes erreurs</small><h3>${errs.length ? `${errs.length} à revoir aujourd'hui` : 'À jour'}</h3><p>${errAll} au total, venues du défi, des quiz, des flashcards et de Placer.</p></button>`;
     h += mpaste();
     // plusieurs chapitres dans l'ordre de priorité : l'ordre où on les touche = l'ordre de passage
     const MIX = load('hgg-flash-mix', []).filter((f) => fiche[f]), qm = MIX.length ? queue(MIX.join('|')) : null, nm = qm ? qm.fresh.length + qm.learn.length + qm.review.length : 0;
@@ -351,7 +346,7 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
     window.scrollTo(0, 0); pendV = v || null; reprise();
   }
   // ---------- « Coller depuis My Prépa » : les questions copiées dans My Prépa (ou sur la page d'envoi) entrent dans « Mes erreurs » ----------
-  const mpaste = () => window.HGG_IMPORT ? '<div class="mpaste"><button type="button" class="btn" data-mpaste>📋 Coller depuis My Prépa</button><span class="mps" aria-live="polite">Les questions de tes copies, copiées dans My Prépa, arrivent ici.</span></div>' : '';
+  const mpaste = () => window.HGG_IMPORT ? '<div class="mpaste"><button type="button" class="btn" data-mpaste>Coller depuis My Prépa</button><span class="mps" aria-live="polite">Les questions de tes copies, copiées dans My Prépa, arrivent ici.</span></div>' : '';
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-mpaste]'); if (!b || !window.HGG_IMPORT) return;
     const box = b.closest('.mpaste'), st = box.querySelector('.mps');
@@ -382,7 +377,7 @@ kbd{display:block;margin-top:4px;font:600 11px Inter,system-ui,sans-serif;opacit
     }
     shownAt = Date.now();
     pane.innerHTML = '<div class="study">' + head +
-      `<div class="stage"><div class="swl" aria-hidden="true"><span class="r">Je savais<small>retirée du carnet</small></span><span class="l">Encore<small>demain</small></span></div><div class="flash"><span class="ty" style="background:#B3372C">${esc(card.src || 'Erreur')}${card.n > 1 ? ` · ratée ${card.n} fois` : ''}</span><p class="q">${esc(card.q)}</p><div id="back"></div>` +
+      `<div class="stage"><div class="swl" aria-hidden="true"><span class="r">Je savais<small>retirée du carnet</small></span><span class="l">Encore<small>demain</small></span></div><div class="flash"><span class="ty">${esc(card.src || 'Erreur')}${card.n > 1 ? ` · ratée ${card.n} fois` : ''}</span><p class="q">${esc(card.q)}</p><div id="back"></div>` +
       (card.u ? `<p class="src"><a href="${esc(card.u)}">revoir l'article du cours</a></p>` : '') + '</div></div>' +
       '<div id="act"><button class="show" type="button" data-show>Afficher la réponse <kbd>espace</kbd></button></div><p class="keys" data-bulb="Raccourcis">Clavier : espace pour retourner ; ← Q encore · → D je savais</p></div>';
     keepCur();

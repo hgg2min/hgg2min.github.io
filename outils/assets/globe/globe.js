@@ -1375,12 +1375,12 @@
     const sel = C.sel >= 0 ? D.events[C.sel] : null, taken = sel ? [] : [...named], ph = phone(), ep = sel ? null : epoque();
     if (C.pays && !sel) contourPays(c, lat, lon);
     if (ep && view.z < 2.6) { // le nom des grandes puissances de l'époque
-      c.save(); c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `700 ${ph ? 12 : 15}px "Stardos Stencil", Inter, sans-serif`;
+      c.save(); c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `700 ${ph ? 12 : 15}px Inter, system-ui, sans-serif`;
       for (const [name, a, b] of ep.etiquettes) {
         const [x, y, z] = project(a, b, lat, lon);
         if (z <= 0.3) continue;
         const tw = c.measureText(name.toUpperCase()).width; taken.push([x - tw / 2, y, tw]);
-        c.globalAlpha = clamp((z - 0.3) * 2); c.lineJoin = 'round'; c.lineWidth = 3; c.strokeStyle = 'rgba(6,10,18,.6)'; c.strokeText(name.toUpperCase(), x, y); c.fillStyle = '#fbf5e4'; c.fillText(name.toUpperCase(), x, y);
+        c.globalAlpha = clamp((z - 0.3) * 2); c.lineJoin = 'round'; c.lineWidth = 3; c.strokeStyle = 'rgba(6,10,18,.6)'; c.strokeText(name.toUpperCase(), x, y); c.fillStyle = '#f2f5fb'; c.fillText(name.toUpperCase(), x, y);
       }
       c.restore();
     }
@@ -1473,7 +1473,7 @@
     }
     if (C.hover >= 0 && C.hover !== C.sel) {
       const e = D.events[C.hover], [x, y, z] = project(e.p[0], e.p[1], lat, lon);
-      if (z > 0.05) { c.beginPath(); c.arc(x, y, 6, 0, 6.2832); c.lineWidth = 2; c.strokeStyle = '#fff6dd'; c.stroke(); c.font = '600 12.5px Inter, system-ui, sans-serif'; label(c, [], `${e.y}, ${e.t}`, x, y - 16, { center: true, color: '#ffcf7d' }); }
+      if (z > 0.05) { c.beginPath(); c.arc(x, y, 6, 0, 6.2832); c.lineWidth = 2; c.strokeStyle = '#fff6dd'; c.stroke(); c.font = '600 12.5px Inter, system-ui, sans-serif'; label(c, [], `${e.y}, ${e.t}`, x, y - 16, { center: true, color: '#cfe0ff' }); }
     }
   }
   // l'événement le plus proche du clic

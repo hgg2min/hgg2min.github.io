@@ -2,7 +2,7 @@ titre: Géopolitique et relations internationales : représenter, expliquer ou d
 court: Géopolitique
 intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de pouvoirs ou d'influences sur des territoires et les populations qui y vivent » ({p:Yves Lacoste}, {d:2008}) : rivalités entre États, mais aussi entre mouvements politiques ou groupes armés. Des « ancêtres » grecs à la *Geopolitik* allemande, des théoriciens anglo-saxons du *sea power* et du *Heartland* aux écoles contemporaines des relations internationales, la géopolitique oscille entre trois ambitions : représenter le monde, l'expliquer… ou servir à le dominer ?
 
-# Introduction | Cadre général et définitions | Le vocabulaire de base de toute copie de géopolitique.
+# Introduction | Géopolitique et relations internationales | Deux mots à définir, et une question : représenter, expliquer ou dominer le monde ?
 
 @Géopolitique || ({p:Yves Lacoste})
 - étude des rivalités de pouvoir ou d'influence sur des territoires et sur les populations qui y vivent
@@ -13,15 +13,20 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
   - « Quand vous tenez un marteau, tous les problèmes ressemblent à des clous » ({p:Anthony Giddens})
   - « Au commencement était la violence… la guerre, règle introduite dans le désordre » ({p:Pierre Chaunu})
 
+@Relations internationales
+- étude des rapports entre États et entre tous les acteurs qui agissent par-delà les frontières
+- discipline qui « reprend la main » après {d:1945}, quand le mot géopolitique est discrédité
+- trois grandes écoles : réaliste, libérale, constructiviste (partie II B)
+
 @Deux traditions || matérialistes et possibilistes {#deux-traditions}
 - le lien entre géographie et géopolitique n'est pas discuté ; mais dès l'origine, deux traditions s'opposent
 - ce qui les sépare : le poids donné au milieu géographique face à l'action politique
   @Tradition matérialiste || (Allemagne, XIX^{e} siècle) {#materialiste}
-  - née dans le sillage de {p:Friedrich Ratzel} (partie II A)
+  - née dans le sillage de {p:Friedrich Ratzel} (partie I B)
   - la géographie impose ses lois à la politique : la politique d'un État est « dans sa géographie » (formule prêtée à {p:Napoléon I^{er}})
   - mène au {t:déterminisme géographique}
   @Tradition possibiliste || (France, début du XX^{e} siècle) {#possibiliste}
-  - {p:Paul Vidal de la Blache}, {p:Lucien Febvre} (partie II B)
+  - {p:Paul Vidal de la Blache}, {p:Lucien Febvre} (partie I C)
   - les sociétés peuvent se libérer d'une partie des contraintes du milieu en maîtrisant les progrès scientifiques et techniques
   @La géopolitique aujourd'hui || une synthèse {#synthese-geopolitique}
   - au croisement des deux traditions et de plusieurs sciences sociales (géographie, histoire, science politique, économie)
@@ -29,87 +34,8 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
   - objet principal : le pouvoir, avec ses enjeux, ses acteurs et ses territoires
   - aide à comprendre les recompositions profondes du monde au début du XXI^{e} siècle
 
-@Relations internationales
-- étude des rapports entre États et entre tous les acteurs qui agissent par-delà les frontières
-- discipline qui « reprend la main » après {d:1945}, quand le mot géopolitique est discrédité
-- trois grandes écoles : réaliste, libérale, constructiviste (partie V)
 
-@Territoire
-- espace approprié et borné par un groupe ou un État, qui y exerce ou revendique une souveraineté
-- support de ressources, mais aussi d'identité et de mémoire : on se bat pour lui
-
-@Conflit
-- opposition d'intérêts ou de représentations entre acteurs, pour un territoire, des ressources ou des valeurs
-- peut rester latent (tensions) ou devenir ouvert (guerre)
-
-@Stratégie
-- ensemble cohérent de moyens (militaires, économiques, diplomatiques, culturels) au service d'un objectif de puissance ou de sécurité
-  @Stratégie ≠ tactique || avant / pendant
-  - stratégie = *avant* et sur la durée : fixer le but, choisir où, quand et avec quels moyens agir ; décidée au sommet (chefs d'État, états-majors)
-  - tactique = *pendant* l'action, sur le terrain : manière de mener un combat ou une négociation précise (disposition des troupes, manœuvres)
-  - une victoire tactique peut être une défaite stratégique : l'attaque japonaise de {l:Pearl Harbor} ({d:1941}) réussit, mais fait entrer les {p:États-Unis} dans la guerre
-  @Stratagème
-  - ruse destinée à tromper l'adversaire pour obtenir un avantage sans affrontement direct
-  - « Tout l'art de la guerre est fondé sur la duperie » ({p:Sun Tzu}, *L'Art de la guerre*, vers le V^{e} siècle av. J.-C.)
-  - exemples : le cheval de Troie ; l'opération Fortitude ({d:1944}), qui fait croire aux Allemands à un débarquement dans le Pas-de-Calais plutôt qu'en {l:Normandie}
-
-@Géostratégie
-- étude de la dimension stratégique, surtout militaire, de l'espace : comment la géographie (océans, détroits, reliefs, distances) pèse sur les stratégies des États
-- se distingue de la géopolitique : elle se concentre sur la force armée et ses points d'appui (bases, flottes, routes), le plus souvent à l'échelle mondiale ou régionale
-- exemples : contrôle des {t:détroits} ({l:Ormuz}, {l:Malacca}), réseau de bases américaines (environ {c:750} bases à l'étranger), stratégie chinoise des chaînes d'îles
-- *Le Grand Échiquier* de {p:Zbigniew Brzezinski} ({d:1997}) a pour sous-titre « la primauté américaine et ses impératifs géostratégiques »
--> M1-T1-C1#detroits-et-points-de-passage-strategiques
-
-@Guerre || ({p:Clausewitz})
-- conflit armé ouvert : « la continuation de la politique par d'autres moyens »
-- formes intermédiaires entre conflit et guerre : guerre froide (pas d'affrontement direct entre les grands), guerre par procuration (*proxy war*), guerre hybride (armes, économie, information, cyber)
-
-@Puissance
-- capacité d'un acteur à imposer sa volonté aux autres ({p:Raymond Aron}, *Paix et guerre entre les nations*, {d:1962})
-- toujours relative : elle se mesure face à un autre acteur, dans une situation donnée ({p:Serge Sur})
-- multidimensionnelle : militaire, économique, culturelle, diplomatique
-
-@Hard power, soft power, smart power || ({p:Joseph Nye}) {#hard-power-soft-power-smart-power}
-- *hard power* : contraindre (armée, sanctions)
-- *soft power* : séduire (culture, valeurs, modèle de société) — *Bound to Lead* ({d:1990})
-- *smart power* : combiner les deux selon les situations ({p:Suzanne Nossel}, {d:2004})
-
-@Hard power || (puissance de contrainte) {#hard-power}
-- obtenir ce que l'on veut d'un autre acteur par la force ou la menace : on le contraint, on ne le convainc pas
-- moyens : armée et dissuasion nucléaire, bases à l'étranger, sanctions et pressions économiques
-- les {p:États-Unis} assurent près de {c:40 %} des dépenses militaires mondiales (≈ {c:900 milliards de dollars} en {d:2023})
-- exemples : guerre d'{l:Irak} ({d:2003}), invasion de l'{l:Ukraine} par la {p:Russie} ({d:2022})
-- limites : coûte cher, suscite le rejet et ne suffit pas à gagner la paix (retrait d'{l:Afghanistan} en {d:2021} après vingt ans de guerre)
-
-@Soft power || (puissance d'attraction, {p:Joseph Nye}) {#soft-power}
-- obtenir ce que l'on veut en donnant envie : les autres adoptent vos choix parce que votre modèle les attire
-- leviers : culture (cinéma, musique, sport), langue, universités, marques et réseaux numériques, valeurs politiques, image internationale
-- exemples : Hollywood et les GAFAM américains ; la vague coréenne (K-pop, séries) ; francophonie et Jeux olympiques de {l:Paris} ({d:2024}) ; Coupe du monde au {l:Qatar} ({d:2022})
-- la {p:Chine} tente de rattraper son retard : Instituts Confucius, médias internationaux, diplomatie des « pandas »
-- limites : il ne se décrète pas et se perd vite quand les actes contredisent les valeurs affichées
-
-@Hyperpuissance || ({p:Hubert Védrine}, {d:1998})
-- les {p:États-Unis} après {d:1991} : dominent dans tous les domaines à la fois, sans rival
-- plus qu'une superpuissance (qui avait un rival, l'{p:URSS})
--> M1-T2-C1#hyperpuissance
-
-@Géoéconomie || ({p:Edward Luttwak}, {d:1990})
-- usage d'armes économiques (commerce, monnaie, sanctions, technologies) à des fins de puissance
-- après la Guerre froide, « la logique du conflit dans la grammaire du commerce »
-- en France : revue *Géoéconomie* de {p:Pascal Lorot} ({d:1997}), qui distingue trois leviers : technologies et savoirs clés, parts de marché des firmes nationales, équilibres monétaires et financiers
-- l'interdépendance devient une arme : contrôler un « nœud » des échanges (dollar, câbles, puces, gaz) permet de faire pression sur les autres
-- exemples : guerre commerciale entre {p:États-Unis} et {p:Chine} (hausse des droits de douane à partir de {d:2018}) ; « nouvelles routes de la soie » chinoises ({d:2013}) ; arrêt des livraisons de gaz russe à l'Europe ({d:2022})
-- l'{t:Union européenne} répond par l'« autonomie stratégique » : filtrage des investissements étrangers, relocalisation de productions sensibles (semi-conducteurs, médicaments)
--> M1-T1-C1#sanctions-et-embargo
--> M1-T1-C1#ressources-strategiques
-
-@Acteurs des relations internationales
-- les {t:États} : acteurs centraux, seuls pleinement souverains
-- organisations internationales ({p:ONU}, {p:FMI}, {p:OMC}) ; {t:ONG} (Croix-Rouge, MSF)
-- firmes multinationales ; opinions publiques ; acteurs religieux (Vatican) ; groupes armés non étatiques
--> M1-T2-C1#nouveaux-acteurs-des-relations-internationales
-
-# I. Les ancêtres
+# I. Dominer ? La naissance d'un savoir de puissance
 
 ## A. Des enquêtes antiques au mot « géopolitique » | Penser ensemble l'espace et le pouvoir n'est pas nouveau.
 
@@ -122,9 +48,7 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 - « géopolitique » = étude de « la Terre relativement au genre humain »
 - le mot existe, mais il faudra attendre {p:Kjellén} ({d:1899}) pour en faire une discipline
 
-# II. Précurseurs et critiques
-
-## A. L'école allemande et l'État | L'État pensé comme un organisme vivant.
+## B. L'école allemande : l'État, organisme vivant | La géographie mise au service de l'expansion.
 
 @Anthropogéographie || ({p:Friedrich Ratzel}, 1844-1904)
 - l'État est un organisme vivant : il doit croître ou mourir
@@ -146,7 +70,7 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 - le milieu naturel décide, presque mécaniquement, du destin et de la puissance des peuples
 - fondement de la géopolitique allemande (tradition « matérialiste ») ; critiqué par l'école française
 
-## B. L'école de géographie politique française | Une géographie qui rejette la *Geopolitik*.
+## C. La réplique française : le possibilisme | Une géographie qui rejette la *Geopolitik*.
 
 @École vidalienne || ({p:Paul Vidal de la Blache})
 - fondateur de la géographie académique française (*Annales de géographie*)
@@ -174,9 +98,10 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 - « La géographie n'est autre chose que l'histoire dans l'espace » ({p:Élisée Reclus})
 - histoire des relations internationales : {p:Pierre Renouvin}, {p:Jean-Baptiste Duroselle}
 
-# III. Les Anglo-Saxons à la conquête sémantique du monde
 
-## A. Terre contre mer | Les grandes théories de la puissance mondiale.
+# II. Expliquer : théories de la puissance et écoles des relations internationales
+
+## A. Terre contre mer | Les grandes théories anglo-saxonnes de la puissance mondiale.
 
 @Sea power || ({p:Alfred T. Mahan}, {d:1890})
 - la maîtrise des mers fait la puissance : flotte, bases, routes commerciales
@@ -208,41 +133,7 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 - {t:OTAN} à l'ouest, {t:OTASE} et pactes en Asie, {t:pacte de Bagdad} au Moyen-Orient
 -> M1-T1-C5#truman
 
-# IV. Les contemporains et l'évolution du monde après 1945
-
-## A. Lire le monde d'après la Guerre froide | Des thèses qui font débat.
-
-@Fin de l'histoire || ({p:Francis Fukuyama}, {d:1989-1992})
-- après la chute de l'URSS, la démocratie libérale et le marché seraient le stade final de l'histoire
-- démentie par le {d:11-Septembre}, le retour des grandes puissances et la guerre en {l:Ukraine}
--> M1-T2-C1#victoire-du-bloc-de-l-ouest
-
-@Choc des civilisations || ({p:Samuel Huntington}, {d:1993-1996})
-- les conflits ne seraient plus idéologiques mais civilisationnels (7 ou 8 civilisations) ; « l'Ouest contre le reste »
--> M1-T2-C1#victoire-du-bloc-de-l-ouest
-  @Une théorie très critiquée
-  - essentialisme : fige des « civilisations » supposées homogènes ; confond religion et civilisation
-  - nombreux conflits à l'intérieur d'une même « civilisation »
-
-@Grand échiquier || ({p:Zbigniew Brzezinski}, {d:1997})
-- l'Eurasie reste le cœur du jeu mondial : les {p:États-Unis} doivent y empêcher l'émergence d'un rival
-
-@Coming anarchy || ({p:Robert D. Kaplan}, {d:1994})
-- un monde de chaos, d'États faillis et de conflits locaux
-
-## B. Nouveaux acteurs, nouvelles échelles | La géopolitique ne se limite plus aux États.
-
-@Sociétés civiles || ({p:Bertrand Badie})
-- les acteurs non étatiques et les sociétés civiles pèsent dans l'ordre international
-- *La Fin des territoires* ({d:1995}) : la souveraineté territoriale s'érode
-
-@Géopolitique réticulaire || ({p:Jean Gottmann})
-- penser les réseaux et les flux, pas seulement les territoires ; invente le terme de {t:mégalopole} ({d:1961})
-- tension entre « iconographie » (ce qui enracine un peuple) et « circulation » (ce qui l'ouvre)
-
-# V. Quelles écoles ?
-
-## A. L'approche réaliste | Le primat de la puissance de l'État.
+## B. Trois écoles des relations internationales | Puissance, coopération ou représentations : qu'est-ce qui explique les relations entre États ?
 
 @Westphalie || ({d:1648})
 - traités qui fondent l'ordre des États souverains et égaux en droit
@@ -265,8 +156,6 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 - les relations entre États se déroulent « à l'ombre de la guerre »
 - un réalisme nuancé : la puissance n'explique pas tout (idées, régimes, passions)
 
-## B. L'approche libérale | Le primat de la coopération.
-
 @Libéralisme
 - la coopération est possible grâce au commerce, au droit et aux institutions internationales
 - pluralité des acteurs ; la guerre devient plus coûteuse
@@ -276,14 +165,43 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 - *Power and Interdependence* : la multiplication des liens économiques et institutionnels rend la force de plus en plus coûteuse et rare
 - idée ancienne : le « doux commerce » ({p:Montesquieu})
 
-## C. L'approche constructiviste | Le primat des représentations.
-
 @Constructivisme
 - les intérêts et les identités des États ne sont pas donnés : ils sont construits par les idées, les normes et les représentations
 - terme forgé par {p:Nicholas Onuf} (*World of Our Making*, {d:1989})
 - « L'anarchie est ce que les États en font » ({p:Alexander Wendt}, {d:1992})
 
-## D. Toujours des écoles ? | Le renouveau de la géopolitique depuis les années 1980.
+## C. Lire le monde d'après la Guerre froide | Des thèses qui font débat, et des acteurs nouveaux.
+
+@Fin de l'histoire || ({p:Francis Fukuyama}, {d:1989-1992})
+- après la chute de l'URSS, la démocratie libérale et le marché seraient le stade final de l'histoire
+- démentie par le {d:11-Septembre}, le retour des grandes puissances et la guerre en {l:Ukraine}
+-> M1-T2-C1#victoire-du-bloc-de-l-ouest
+
+@Choc des civilisations || ({p:Samuel Huntington}, {d:1993-1996})
+- les conflits ne seraient plus idéologiques mais civilisationnels (7 ou 8 civilisations) ; « l'Ouest contre le reste »
+-> M1-T2-C1#victoire-du-bloc-de-l-ouest
+  @Une théorie très critiquée
+  - essentialisme : fige des « civilisations » supposées homogènes ; confond religion et civilisation
+  - nombreux conflits à l'intérieur d'une même « civilisation »
+
+@Grand échiquier || ({p:Zbigniew Brzezinski}, {d:1997})
+- l'Eurasie reste le cœur du jeu mondial : les {p:États-Unis} doivent y empêcher l'émergence d'un rival
+
+@Coming anarchy || ({p:Robert D. Kaplan}, {d:1994})
+- un monde de chaos, d'États faillis et de conflits locaux
+
+@Sociétés civiles || ({p:Bertrand Badie})
+- les acteurs non étatiques et les sociétés civiles pèsent dans l'ordre international
+- *La Fin des territoires* ({d:1995}) : la souveraineté territoriale s'érode
+
+@Géopolitique réticulaire || ({p:Jean Gottmann})
+- penser les réseaux et les flux, pas seulement les territoires ; invente le terme de {t:mégalopole} ({d:1961})
+- tension entre « iconographie » (ce qui enracine un peuple) et « circulation » (ce qui l'ouvre)
+
+
+# III. Représenter : le renouveau géopolitique et les récits rivaux
+
+## A. Le renouveau : Lacoste et la revue *Hérodote* | La géopolitique redevient légitime et change de méthode.
 
 @Renouveau de la géopolitique || ({p:Yves Lacoste})
 - *La géographie, ça sert d'abord à faire la guerre* ({d:1976}) : connaître le territoire, c'est un instrument de pouvoir
@@ -312,6 +230,21 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 - la carte, instrument de propagande : Crimée, Sahara occidental, frontière sino-indienne selon les versions de Google Maps
 - perception d'encerclement de la {p:Russie} ; « Europe from Moscow » (*Time*, {d:1952})
 
+@Critical Geopolitics || ({p:Gearóid Ó Tuathail}, {p:John Agnew})
+- géopolitique formelle (universitaires, think tanks comme l'IFRI ou l'IRIS)
+- géopolitique pratique (décideurs) et populaire (films, médias, romans)
+
+## B. Frontières, territoires et récits rivaux | Ce que les acteurs désirent, croient et racontent.
+
+@Frontière || ({p:Michel Foucher}) {#frontiere}
+- « structures spatiales élémentaires, de forme linéaire, à fonction de discontinuité géopolitique » (*Fronts et frontières*, {d:1988})
+- double fonction : séparer (deux souverainetés) et mettre en contact (échanges, passages)
+- frontières héritées (tracées de l'extérieur, comme en Afrique) ≠ frontières négociées
+
+@Désir de territoire || ({p:François Thual}, {d:1999})
+- la frontière politique coïncide rarement avec les frontières ethniques, linguistiques ou religieuses
+- source récurrente de conflits identitaires (espace post-soviétique, Moyen-Orient)
+
 @« Siècle des humiliations » || (Chine, {d:1839-1949}) {#siecle-des-humiliations}
 - récit officiel chinois : un siècle où la Chine, ancienne grande puissance, est dominée par les Occidentaux et le Japon
 - étapes : guerres de l'opium ({d:1839-1842}, {d:1856-1860}) ; « traités inégaux » (Nankin, {d:1842} : {l:Hong Kong} cédé aux Britanniques) ; sac du Palais d'été ({d:1860}) ; défaite face au Japon ({d:1895}) ; Pékin occupé après la révolte des {p:Boxers} ({d:1900}) ; invasion japonaise ({d:1937})
@@ -329,22 +262,7 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 -> M1-T2-C1#humiliation-russe
 -> M1-T1-C1#representations-geopolitiques
 
-@Frontière || ({p:Michel Foucher}) {#frontiere}
-- « structures spatiales élémentaires, de forme linéaire, à fonction de discontinuité géopolitique » (*Fronts et frontières*, {d:1988})
-- double fonction : séparer (deux souverainetés) et mettre en contact (échanges, passages)
-- frontières héritées (tracées de l'extérieur, comme en Afrique) ≠ frontières négociées
-
-@Désir de territoire || ({p:François Thual}, {d:1999})
-- la frontière politique coïncide rarement avec les frontières ethniques, linguistiques ou religieuses
-- source récurrente de conflits identitaires (espace post-soviétique, Moyen-Orient)
-
-@Critical Geopolitics || ({p:Gearóid Ó Tuathail}, {p:John Agnew})
-- géopolitique formelle (universitaires, think tanks comme l'IFRI ou l'IRIS)
-- géopolitique pratique (décideurs) et populaire (films, médias, romans)
-
-# VI. Étude de cas : l'Ukraine et la Russie
-
-## A. Appliquer les outils du chapitre | Frontière contestée, Heartland, puissance et géoéconomie sur un cas contemporain.
+## C. Étude de cas : l'Ukraine et la Russie | Frontière contestée, Heartland, puissance et géoéconomie sur un cas contemporain.
 
 @Holodomor || ({d:1932-1933})
 - famine provoquée par la collectivisation forcée de {p:Staline} en {l:Ukraine} : plusieurs millions de morts
@@ -376,9 +294,16 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 - puissance : la Russie veut retrouver son rang face à l'élargissement de l'{t:OTAN}
 - géoéconomie : sanctions contre arme du gaz ({p:Luttwak})
 
-# VII. Boîte à outils : définitions et grilles d'analyse
 
-## A. L'État, la nation, la souveraineté | Les briques de base de toute copie : qui est souverain, sur quoi, au nom de qui ?
+# IV. Boîte à outils : les mots pour analyser
+
+## A. Les acteurs : État, nation, souveraineté | Les briques de base de toute copie : qui est souverain, sur quoi, au nom de qui ?
+
+@Acteurs des relations internationales
+- les {t:États} : acteurs centraux, seuls pleinement souverains
+- organisations internationales ({p:ONU}, {p:FMI}, {p:OMC}) ; {t:ONG} (Croix-Rouge, MSF)
+- firmes multinationales ; opinions publiques ; acteurs religieux (Vatican) ; groupes armés non étatiques
+-> M1-T2-C1#nouveaux-acteurs-des-relations-internationales
 
 @État || ({p:Max Weber}, {d:1919})
 - autorité qui détient sur un territoire « le monopole de la violence physique légitime »
@@ -425,6 +350,10 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 
 ## B. Peuples, identités et territoires | Les ressorts identitaires des rivalités.
 
+@Territoire
+- espace approprié et borné par un groupe ou un État, qui y exerce ou revendique une souveraineté
+- support de ressources, mais aussi d'identité et de mémoire : on se bat pour lui
+
 @Nationalisme
 - doctrine et sentiment qui placent la nation au-dessus de tout et réclament pour elle un État, l'unité ou la puissance
 - nationalisme d'émancipation (peuples dominés, décolonisation) ≠ nationalisme d'expansion (conquête, revanche)
@@ -447,9 +376,48 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 
 ## C. Puissance et hiérarchie des États | Classer les puissances et décrire l'ordre du monde.
 
+@Puissance
+- capacité d'un acteur à imposer sa volonté aux autres ({p:Raymond Aron}, *Paix et guerre entre les nations*, {d:1962})
+- toujours relative : elle se mesure face à un autre acteur, dans une situation donnée ({p:Serge Sur})
+- multidimensionnelle : militaire, économique, culturelle, diplomatique
+
+@Hard power, soft power, smart power || ({p:Joseph Nye}) {#hard-power-soft-power-smart-power}
+- *hard power* : contraindre (armée, sanctions)
+- *soft power* : séduire (culture, valeurs, modèle de société) — *Bound to Lead* ({d:1990})
+- *smart power* : combiner les deux selon les situations ({p:Suzanne Nossel}, {d:2004})
+
+@Hard power || (puissance de contrainte) {#hard-power}
+- obtenir ce que l'on veut d'un autre acteur par la force ou la menace : on le contraint, on ne le convainc pas
+- moyens : armée et dissuasion nucléaire, bases à l'étranger, sanctions et pressions économiques
+- les {p:États-Unis} assurent près de {c:40 %} des dépenses militaires mondiales (≈ {c:900 milliards de dollars} en {d:2023})
+- exemples : guerre d'{l:Irak} ({d:2003}), invasion de l'{l:Ukraine} par la {p:Russie} ({d:2022})
+- limites : coûte cher, suscite le rejet et ne suffit pas à gagner la paix (retrait d'{l:Afghanistan} en {d:2021} après vingt ans de guerre)
+
+@Soft power || (puissance d'attraction, {p:Joseph Nye}) {#soft-power}
+- obtenir ce que l'on veut en donnant envie : les autres adoptent vos choix parce que votre modèle les attire
+- leviers : culture (cinéma, musique, sport), langue, universités, marques et réseaux numériques, valeurs politiques, image internationale
+- exemples : Hollywood et les GAFAM américains ; la vague coréenne (K-pop, séries) ; francophonie et Jeux olympiques de {l:Paris} ({d:2024}) ; Coupe du monde au {l:Qatar} ({d:2022})
+- la {p:Chine} tente de rattraper son retard : Instituts Confucius, médias internationaux, diplomatie des « pandas »
+- limites : il ne se décrète pas et se perd vite quand les actes contredisent les valeurs affichées
+
+@Géoéconomie || ({p:Edward Luttwak}, {d:1990})
+- usage d'armes économiques (commerce, monnaie, sanctions, technologies) à des fins de puissance
+- après la Guerre froide, « la logique du conflit dans la grammaire du commerce »
+- en France : revue *Géoéconomie* de {p:Pascal Lorot} ({d:1997}), qui distingue trois leviers : technologies et savoirs clés, parts de marché des firmes nationales, équilibres monétaires et financiers
+- l'interdépendance devient une arme : contrôler un « nœud » des échanges (dollar, câbles, puces, gaz) permet de faire pression sur les autres
+- exemples : guerre commerciale entre {p:États-Unis} et {p:Chine} (hausse des droits de douane à partir de {d:2018}) ; « nouvelles routes de la soie » chinoises ({d:2013}) ; arrêt des livraisons de gaz russe à l'Europe ({d:2022})
+- l'{t:Union européenne} répond par l'« autonomie stratégique » : filtrage des investissements étrangers, relocalisation de productions sensibles (semi-conducteurs, médicaments)
+-> M1-T1-C1#sanctions-et-embargo
+-> M1-T1-C1#ressources-strategiques
+
 @Superpuissance || ({p:William T. R. Fox}, {d:1944})
 - puissance capable d'agir partout et dans tous les domaines, d'abord militaire et nucléaire : les {p:États-Unis} et l'{p:URSS} pendant la Guerre froide
 - au-dessus, l'hyperpuissance ({p:Hubert Védrine}) ; en dessous, les grandes puissances, qui pèsent surtout dans certaines régions
+
+@Hyperpuissance || ({p:Hubert Védrine}, {d:1998})
+- les {p:États-Unis} après {d:1991} : dominent dans tous les domaines à la fois, sans rival
+- plus qu'une superpuissance (qui avait un rival, l'{p:URSS})
+-> M1-T2-C1#hyperpuissance
 
 @Grande puissance et puissance moyenne
 - grande puissance : capable de peser sur l'ordre mondial (membres permanents du Conseil de sécurité ; « concert européen » après {d:1815})
@@ -497,7 +465,39 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 - référence à {p:Thucydide} : « la montée en puissance d'Athènes et la peur qu'elle inspirait à Sparte rendirent la guerre inévitable »
 - {p:Allison} compte 12 guerres sur 16 cas en cinq siècles ; grille appliquée au duel Chine–États-Unis
 
-## D. Guerre, paix et sécurité | Les mots de la sécurité internationale.
+@Puissance normative || ({p:Zaki Laïdi}, {d:2005})
+- puissance qui s'exerce en fixant les règles et les normes que les autres adoptent (droit, standards, régulation)
+- l'{t:Union européenne} : « effet Bruxelles » ({p:Anu Bradford}, {d:2020}), avec la protection des données (RGPD, {d:2018}) ou les normes environnementales
+- limite : sans force militaire, la norme ne suffit pas toujours face aux rapports de force (*La Norme sans la force*, {d:2005})
+-> M1-T2-C1#la-norme-sans-la-force
+
+## D. Conflits, guerre et sécurité | Les mots de la sécurité internationale.
+
+@Conflit
+- opposition d'intérêts ou de représentations entre acteurs, pour un territoire, des ressources ou des valeurs
+- peut rester latent (tensions) ou devenir ouvert (guerre)
+
+@Guerre || ({p:Clausewitz})
+- conflit armé ouvert : « la continuation de la politique par d'autres moyens »
+- formes intermédiaires entre conflit et guerre : guerre froide (pas d'affrontement direct entre les grands), guerre par procuration (*proxy war*), guerre hybride (armes, économie, information, cyber)
+
+@Stratégie
+- ensemble cohérent de moyens (militaires, économiques, diplomatiques, culturels) au service d'un objectif de puissance ou de sécurité
+  @Stratégie ≠ tactique || avant / pendant
+  - stratégie = *avant* et sur la durée : fixer le but, choisir où, quand et avec quels moyens agir ; décidée au sommet (chefs d'État, états-majors)
+  - tactique = *pendant* l'action, sur le terrain : manière de mener un combat ou une négociation précise (disposition des troupes, manœuvres)
+  - une victoire tactique peut être une défaite stratégique : l'attaque japonaise de {l:Pearl Harbor} ({d:1941}) réussit, mais fait entrer les {p:États-Unis} dans la guerre
+  @Stratagème
+  - ruse destinée à tromper l'adversaire pour obtenir un avantage sans affrontement direct
+  - « Tout l'art de la guerre est fondé sur la duperie » ({p:Sun Tzu}, *L'Art de la guerre*, vers le V^{e} siècle av. J.-C.)
+  - exemples : le cheval de Troie ; l'opération Fortitude ({d:1944}), qui fait croire aux Allemands à un débarquement dans le Pas-de-Calais plutôt qu'en {l:Normandie}
+
+@Géostratégie
+- étude de la dimension stratégique, surtout militaire, de l'espace : comment la géographie (océans, détroits, reliefs, distances) pèse sur les stratégies des États
+- se distingue de la géopolitique : elle se concentre sur la force armée et ses points d'appui (bases, flottes, routes), le plus souvent à l'échelle mondiale ou régionale
+- exemples : contrôle des {t:détroits} ({l:Ormuz}, {l:Malacca}), réseau de bases américaines (environ {c:750} bases à l'étranger), stratégie chinoise des chaînes d'îles
+- *Le Grand Échiquier* de {p:Zbigniew Brzezinski} ({d:1997}) a pour sous-titre « la primauté américaine et ses impératifs géostratégiques »
+-> M1-T1-C1#detroits-et-points-de-passage-strategiques
 
 @Sécurité collective
 - une agression contre un membre est une agression contre tous, qui doivent réagir ensemble
@@ -533,6 +533,11 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 - violence, souvent dirigée contre des civils, destinée à frapper les esprits pour atteindre un but politique ; pas de définition commune à l'{t:ONU}
 - arme du faible, à toutes les époques : anarchistes (fin du XIX^{e} siècle), luttes de libération, djihadisme ({p:Al-Qaïda}, attentats du {d:11 septembre 2001} ; {p:État islamique})
 - « le terroriste des uns est le combattant de la liberté des autres » : un enjeu de représentations
+
+@Sanctions et embargo
+- mesures de contrainte non militaires : embargo, gel des avoirs, interdictions de voyager, exclusion des circuits financiers (SWIFT)
+- décidées par l'{t:ONU} (chapitre VII) ou par un État seul ; les {p:États-Unis} les imposent au-delà de leurs frontières (extraterritorialité du droit américain, par le dollar)
+- efficacité discutée : réelle contre l'{l:Afrique du Sud} de l'apartheid (années {d:1980}), plus limitée contre l'{l:Iran} ou la {p:Russie} ({d:2022})
 
 ## E. Espaces stratégiques | Les mots pour lire une carte de géopolitique.
 
@@ -573,7 +578,7 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 - sources de dépendance et de rivalités : la {p:Chine} assure environ {c:70 %} de l'extraction des terres rares et l'essentiel de leur raffinage ; partage des eaux du Nil, du Tigre et de l'Euphrate
 - rente : revenu tiré de la vente d'une ressource, qui peut enrichir un État sans le développer (malédiction des ressources, chapitre 6)
 
-## F. La méthode : analyser une situation | Les étapes et les mots du raisonnement dans une copie.
+## F. Grilles d'analyse | Les étapes et les mots du raisonnement dans une copie.
 
 @Enjeu
 - ce que les acteurs peuvent gagner ou perdre dans une rivalité : territoire, ressource, sécurité, prestige, valeurs
@@ -600,17 +605,6 @@ intro: « Le terme géopolitique désigne tout ce qui concerne les rivalités de
 - regroupement d'États voisins pour coopérer ou intégrer leurs économies : {t:Union européenne}, ASEAN ({d:1967}), Mercosur ({d:1991}), Union africaine ({d:2002})
 - degrés d'intégration ({p:Béla Balassa}, {d:1961}) : zone de libre-échange, union douanière, marché commun, union économique et monétaire
 - à la fois relais de la mondialisation et protection contre elle
-
-@Sanctions et embargo
-- mesures de contrainte non militaires : embargo, gel des avoirs, interdictions de voyager, exclusion des circuits financiers (SWIFT)
-- décidées par l'{t:ONU} (chapitre VII) ou par un État seul ; les {p:États-Unis} les imposent au-delà de leurs frontières (extraterritorialité du droit américain, par le dollar)
-- efficacité discutée : réelle contre l'{l:Afrique du Sud} de l'apartheid (années {d:1980}), plus limitée contre l'{l:Iran} ou la {p:Russie} ({d:2022})
-
-@Puissance normative || ({p:Zaki Laïdi}, {d:2005})
-- puissance qui s'exerce en fixant les règles et les normes que les autres adoptent (droit, standards, régulation)
-- l'{t:Union européenne} : « effet Bruxelles » ({p:Anu Bradford}, {d:2020}), avec la protection des données (RGPD, {d:2018}) ou les normes environnementales
-- limite : sans force militaire, la norme ne suffit pas toujours face aux rapports de force (*La Norme sans la force*, {d:2005})
--> M1-T2-C1#la-norme-sans-la-force
 
 % acteurs | Les géopolitologues et penseurs à citer dans une copie.
 %% Ancêtres et école allemande | Ancêtres

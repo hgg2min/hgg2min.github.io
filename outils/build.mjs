@@ -85,7 +85,7 @@ for (const file of fs.readdirSync(COURS).sort()) {
   // Plan de la fiche (parties I., II. → sous-parties A., B. → cartes) : sert aux cartes mentales toutes faites
   const plan = [];
   let part = null, sub = null;
-  for (const t of html.matchAll(/<div class="partband[^"]*"(?: style="[^"]*background:([^;"]+)[^"]*")?>([\s\S]*?)(?:<span class="sub">[\s\S]*?<\/span>)?\s*<\/div>|<h1>([\s\S]*?)<\/h1>|<div class="entry" id="([^"]+)">/g)) {
+  for (const t of html.matchAll(/<div class="partband[^"]*"(?: style="[^"]*--pc:([^;"]+)[^"]*")?>([\s\S]*?)(?:<span class="sub">[\s\S]*?<\/span>)?\s*<\/div>|<h1>([\s\S]*?)<\/h1>|<div class="entry" id="([^"]+)">/g)) {
     if (t[2] !== undefined) {
       const tt = text(t[2]);
       part = /^[IVX]+\./.test(tt) ? { t: tt, c: (t[1] || '').trim(), subs: [] } : null;
@@ -246,7 +246,7 @@ const NAV_DATA = {
 const PRECO = (m) => '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' + m;
 // version des icônes dans l'adresse : Safari et l'écran d'accueil reprennent le nouveau logo dès qu'il change
 const ICON_V = createHash('md5').update(fs.readFileSync(path.join(ASSETS, 'icone-180.png'))).update(fs.readFileSync(path.join(ASSETS, 'logo.svg'))).digest('hex').slice(0, 8);
-const NAV = (base, here) => `<link rel="manifest" href="${base}manifest.webmanifest?v=${ICON_V}">\n<link rel="icon" href="${base}assets/icone.svg?v=${ICON_V}" type="image/svg+xml">\n<link rel="icon" href="${base}assets/icone-32.png?v=${ICON_V}" type="image/png" sizes="32x32">\n<link rel="icon" href="${base}assets/icone-64.png?v=${ICON_V}" type="image/png" sizes="64x64">\n<link rel="apple-touch-icon" sizes="180x180" href="${base}assets/icone-180.png?v=${ICON_V}">\n<meta name="theme-color" content="#1C1C1A">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<script>window.HGG_NAV = ${JSON.stringify(NAV_DATA).replace(/</g, '\\u003c')}; window.HGG_BASE = '${base}'; window.HGG_HERE = '${here}';</script>\n<script>\n${asset('nav.js')}</script>\n<script>\n${asset('signaler.js')}</script>\n<script type="module">\n${asset('sync.js')}</script>\n`;
+const NAV = (base, here) => `<link rel="manifest" href="${base}manifest.webmanifest?v=${ICON_V}">\n<link rel="icon" href="${base}assets/icone.svg?v=${ICON_V}" type="image/svg+xml">\n<link rel="icon" href="${base}assets/icone-32.png?v=${ICON_V}" type="image/png" sizes="32x32">\n<link rel="icon" href="${base}assets/icone-64.png?v=${ICON_V}" type="image/png" sizes="64x64">\n<link rel="apple-touch-icon" sizes="180x180" href="${base}assets/icone-180.png?v=${ICON_V}">\n<meta name="theme-color" content="#0F1B33">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<script>window.HGG_NAV = ${JSON.stringify(NAV_DATA).replace(/</g, '\\u003c')}; window.HGG_BASE = '${base}'; window.HGG_HERE = '${here}';</script>\n<script>\n${asset('nav.js')}</script>\n<script>\n${asset('signaler.js')}</script>\n<script type="module">\n${asset('sync.js')}</script>\n`;
 const tpl = (name, vars, here = name === 'accueil.html' ? 'index.html' : name) => fs.readFileSync(path.join(TPL, name), 'utf8')
   .replace(/\{\{(\w+)\}\}/g, (_, k) => vars[k] ?? '')
   .replace('</head>', THEME + NAV('', here) + '</head>')
@@ -275,7 +275,7 @@ const explFiche = (f) => {
     // contrôle : une phrase du complément ne doit pas redire l'article (même partiellement)
     const at = f.html.indexOf(`<div class="entry" id="${id}"`);
     if (at < 0) { console.warn(`⚠ explications/${f.file.replace(/\.html$/, '.json')} : article ${id} introuvable`); continue; }
-    const body = f.html.slice(at, f.html.indexOf('<div class="divider">', at) >>> 0 || undefined);
+    const reste = f.html.slice(at), body = reste.slice(0, reste.search(/<div class="divider">|<\/section>/) >>> 0 || undefined);   // l'article seul, pas la partie suivante
     const bw = new Set(words(decode(body))), bt = decode(body.replace(/<[^>]+>/g, ' ')).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ');
     for (const ph of (c + ' ' + x).replace(/\*/g, '').split(/(?<=[.!?…])\s+/)) {
       const w = words(ph).filter((y) => !STOP.has(y)); if (w.length < 5) continue;
@@ -290,8 +290,8 @@ const explFiche = (f) => {
 const READ = `<style>\n${asset('lecture.css')}</style>\n<script>\n${asset('lecture.js')}</script>\n`;
 const dock = (f) => `
 <nav id="hgg-dock" aria-label="Navigation du site">
-  ${HAS_PDF ? `<a class="dl" href="../telechargements/${pdfName(f.file)}" download title="Télécharger la fiche en PDF (prête à imprimer)">⬇ PDF</a>` : ''}
-  <a class="dl" href="../telechargements/${f.file}" download title="Télécharger la fiche en HTML (interactive, s'ouvre dans le navigateur)">⬇ HTML</a>
+  ${HAS_PDF ? `<a class="dl" href="../telechargements/${pdfName(f.file)}" download title="Télécharger la fiche en PDF (prête à imprimer)">↓ PDF</a>` : ''}
+  <a class="dl" href="../telechargements/${f.file}" download title="Télécharger la fiche en HTML (interactive, s'ouvre dans le navigateur)">↓ HTML</a>
 </nav>
 <script>window.HGG_ESS = ${JSON.stringify({ file: f.file, ids: [...f.essIds].filter((id) => f.entries[id]), flash: [...new Set(f.ess.filter((g) => FLASH.includes(g.k)).flatMap((g) => g.items.map((it) => it.id)))].filter((id) => f.entries[id]) })};</script>
 <script>window.HGG_EXPL = ${JSON.stringify(explFiche(f)).replace(/</g, '\\u003c')};</script>
@@ -395,7 +395,7 @@ fs.writeFileSync(path.join(OUT, 'lexique.html'), tpl('lexique.html', {
 let essHtml = '';
 for (const f of [...fiches].sort((a, b) => a.mod - b.mod || a.th - b.th || a.ch - b.ch)) {
   if (!f.essCount) continue;
-  const tabs = f.ess.map((g) => `<a href="#f-${f.slug}-${g.k}" class="gt" style="background:${g.c}">${g.label} <b>${g.items.length}</b></a>`).join('');
+  const tabs = f.ess.map((g) => `<a href="#f-${f.slug}-${g.k}" class="gt" style="--g:${g.c}"><i></i>${g.label} <b>${g.items.length}</b></a>`).join('');
   const groups = f.ess.map((g) => `
     <div class="grp" id="f-${f.slug}-${g.k}" style="--g:${g.c}">
       <div class="gh"><h3><span class="tag">${g.items.length}</span> ${g.label}</h3><button class="btn quiz" type="button" aria-pressed="false">Mode révision</button></div>
@@ -552,7 +552,10 @@ for (const n of fs.readdirSync(path.join(ASSETS, 'drapeaux'))) fs.copyFileSync(p
       if (!host && parts.length) host = parts[0].e[0];
       if (host) (host.df = host.df || []).push([d.q, d.r, d.fam || '', d.a, f.entries[d.a].titre]);   // [question, définition, famille, article, titre]
     }
-    if (parts.length) Q.push({ f: f.file, n: f.ch, t: f.court, parts });
+    // pv : version du plan d'un chapitre. Quand le plan change, les records « partie par partie » repartent à zéro
+    // au lieu de s'afficher sur une autre partie (chapitre 1 refait le 24/12/2026)
+    const pv = { 'M1-T1-C1-geopolitique.html': 2 }[f.file];
+    if (parts.length) Q.push({ f: f.file, n: f.ch, t: f.court, parts, ...(pv ? { pv } : {}) });
   }
   fs.writeFileSync(path.join(OUT, 'quiz.html'), tpl('quiz.html', { TITRE: esc(site.titre), DATA: JSON.stringify({ quiz: Q }).replace(/</g, '\\u003c'), REPRISE: asset('reprise.js') }));
   fs.writeFileSync(path.join(OUT, 'notions.json'), JSON.stringify(NOTIONS));
@@ -1190,7 +1193,7 @@ const placeMarkers = (ids) => {
 };
 const writePages = (pages) => {
   const st = document.createElement('style');
-  st.textContent = '.hgg-pg{font-weight:500;color:#B8B1A3;font-size:7pt;white-space:nowrap}' +
+  st.textContent = '.hgg-pg{font-weight:500;color:#9aa3b5;font-size:7pt;white-space:nowrap}' +
     '.lexitem .hgg-pg::before{content:" · "}.idxgrid .hgg-pg{font-size:7.5pt;margin-left:4px}';
   document.head.appendChild(st);
   document.querySelectorAll('.lexitem').forEach((li) => {
@@ -1247,7 +1250,7 @@ fs.writeFileSync(path.join(OUT, 'manifest.webmanifest'), JSON.stringify({
   name: site.titre || "L'HGG en un peu plus de 2 min", short_name: "L'HGG", lang: 'fr', id: './index.html', start_url: './index.html', scope: './', display: 'standalone', display_override: ['standalone', 'minimal-ui'],
   // Chrome (ordinateur) : un lien vers le site, par exemple l'envoi de My Prépa, s'ouvre dans l'appli installée, dans sa fenêtre déjà ouverte
   launch_handler: { client_mode: ['navigate-existing', 'auto'] },
-  background_color: '#F7F5F0', theme_color: '#1C1C1A', description: 'Fiches, flashcards et exercices pour réviser l\'HGG en prépa.',
+  background_color: '#F5F7FB', theme_color: '#0F1B33', description: 'Fiches, flashcards et exercices pour réviser l\'HGG en prépa.',
   icons: [{ src: 'assets/icone-192.png?v=' + ICON_V, sizes: '192x192', type: 'image/png' }, { src: 'assets/icone-512.png?v=' + ICON_V, sizes: '512x512', type: 'image/png' }, { src: 'assets/icone-512.png?v=' + ICON_V, sizes: '512x512', type: 'image/png', purpose: 'maskable' }, { src: 'assets/icone.svg', sizes: 'any', type: 'image/svg+xml' }],
 }, null, 2));
 {
