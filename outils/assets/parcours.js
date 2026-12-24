@@ -89,9 +89,10 @@
     vec4 teinte(vec2 c){float n=(floor(texture2D(pays,c).r*255./${TERRE.pas}.+.5)+.5)/128.;return mix(texture2D(teintes,vec2(n,la)),texture2D(teintes,vec2(n,lb)),mixe);}
     vec4 douce(vec2 p){vec2 t=p-.5,f=fract(t),b=(floor(t)+.5)*K;return mix(mix(teinte(b),teinte(b+vec2(K.x,0.)),f.x),mix(teinte(b+vec2(0.,K.y)),teinte(b+K),f.x),f.y);}
     float bord(vec2 p){return texture2D(bords,p*K,-1.).r*${TERRE.portee}.;}
-    void main(){vec2 q=v/taille;float d=dot(q,q);
-      if(d>1.){float h=sqrt(d)-1.;float a=max(0.,1.-h/.135);a*=a*.55;gl_FragColor=vec4(vec3(.45,.66,1.)*a,a);return;}
-      float z=sqrt(1.-d),c=cos(lat0),s=sin(lat0),y=q.y*c+z*s,z1=-q.y*s+z*c;
+    void main(){vec2 q=v/taille;float d=length(q),plein=clamp((1.-d)*${2048 / Math.PI}/pas/1.5+.5,0.,1.);
+      float halo=clamp(1.-(d-1.)/.135,0.,1.);halo*=halo*.55;vec4 lueur=vec4(vec3(.45,.66,1.)*halo,halo);
+      if(plein==0.){gl_FragColor=lueur;return;}
+      if(d>.9999)q*=.9999/d;float z=sqrt(1.-dot(q,q)),c=cos(lat0),s=sin(lat0),y=q.y*c+z*s,z1=-q.y*s+z*c;
       vec2 uv=vec2(fract((lon0+atan(q.x,z1))/6.2831853+.5),.5-asin(clamp(y,-1.,1.))/3.14159265);
       float u2=fract(uv.x+.5)-.5;vec2 gu=vec2(dFdx(uv.x),dFdy(uv.x)),g2=vec2(dFdx(u2),dFdy(u2));if(dot(g2,g2)<dot(gu,gu)){uv.x=u2;gu=g2;}
       vec2 p=uv*T,dx=vec2(gu.x,dFdx(uv.y))*T,dy=vec2(gu.y,dFdy(uv.y))*T;
@@ -102,7 +103,7 @@
         col+=mix(m.rgb*mix(2.05*r,.36+1.2*r,m.a),vec3(1.),l*mix(.2,.66,m.a)*(1.-.35*vite));`).join('')}
       col/=${MESURES.length}.;
       col=col*(.6+.7*max(0.,dot(vec3(q,z),vec3(-.45,.45,.77))))+vec3(.36,.6,1.)*pow(1.-z,2.4);
-      float a=clamp((1.-sqrt(d))*${2048 / Math.PI}/pas/1.4,0.,1.);gl_FragColor=vec4(col*a,a);}`;
+      gl_FragColor=mix(lueur,vec4(col,1.),plein);}`;
   function globe(canvas, calque) {
     const gl = !window.HGG_SANS_3D && canvas.getContext('webgl', { premultipliedAlpha: true, antialias: false });
     if (!gl || !gl.getExtension('OES_standard_derivatives') || gl.getParameter(gl.MAX_TEXTURE_SIZE) < 4096) return null;

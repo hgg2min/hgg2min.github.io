@@ -18,7 +18,7 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw
 from scipy import ndimage
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -26,6 +26,11 @@ SORTIE = os.path.join(ICI, '..', 'assets', 'parcours')
 L, H = 8192, 4096          # taille de calcul ; les images enregistrées font la moitié
 PAS = 2                    # écart entre deux numéros de pays, pour rester lisible quel que soit le navigateur
 PORTEE = 8                 # distance maximale gardée autour d'une frontière, en pixels de l'image enregistrée
+# Le détail est choisi pour la taille du globe à l'écran (un pixel de calcul = 5 km, un point d'écran = 10 km) : tout ce qui est
+# plus fin fourmille dès que le globe bouge. Les grandes formes restent franches, les rides et les îlots disparaissent.
+RIDES = 3.0                # relief : plus petite bosse gardée, en pixels de calcul
+COTES = 1.5                # côtes : même chose, pour les fjords et les caps
+ILOT = 1200                # une île plus petite (en km²) n'est pas dessinée
 
 
 def altitudes(dossier):
@@ -59,18 +64,17 @@ def relief(z):
         gy = np.gradient(alt, axis=0) / metre * force
         return ((gx + gy) / np.sqrt(2 * (1 + gx * gx + gy * gy))).astype(np.float32)   # -0,7 à 0,7
 
-    mode = ('nearest', 'wrap')
-    terre = np.maximum(z, 0)
-    fin = eclairage(ndimage.gaussian_filter(terre, 0.7, mode=mode), 26)
-    moyen = eclairage(ndimage.gaussian_filter(terre, 3, mode=mode), 42)
-    large = eclairage(ndimage.gaussian_filter(terre, 10, mode=mode), 60)
-    haut = np.clip(terre / 5000, 0, 1) ** 0.6
-    sol = 0.44 + 0.30 * fin + 0.20 * moyen + 0.12 * large + 0.20 * haut
-    mer = np.minimum(z, 0)
-    fond = eclairage(ndimage.gaussian_filter(mer, 1.2, mode=mode), 16) + 0.6 * eclairage(ndimage.gaussian_filter(mer, 5, mode=mode), 26)
-    prof = np.clip(-mer / 6000, 0, 1) ** 0.55
-    eau = 0.60 - 0.34 * prof + 0.13 * fond
-    cote = np.clip(z / 30 + 0.5, 0, 1)
+    def doux(alt, rayon):
+        return ndimage.gaussian_filter(alt, rayon, mode=('nearest', 'wrap'))
+
+    terre, mer = np.maximum(z, 0), np.minimum(z, 0)
+    simple = doux(terre, RIDES)
+    haut = np.clip(simple / 5000, 0, 1) ** 0.6
+    sol = 0.44 + 0.30 * eclairage(simple, 36) + 0.23 * eclairage(doux(terre, 2.1 * RIDES), 50) + 0.12 * eclairage(doux(terre, 11), 60) + 0.20 * haut
+    fond = eclairage(doux(mer, 1.4 * RIDES), 20) + 0.6 * eclairage(doux(mer, 2.2 * RIDES), 26)
+    prof = np.clip(-doux(mer, RIDES) / 6000, 0, 1) ** 0.55
+    eau = 0.60 - 0.34 * prof + 0.11 * fond
+    cote = np.clip(doux(z, COTES) / 30 + 0.5, 0, 1)
     return np.clip(eau * (1 - cote) + sol * cote, 0, 1)
 
 
@@ -116,6 +120,23 @@ def masque(pts):
     m = Image.new('L', (L, H), 0)
     ImageDraw.Draw(m).polygon(pixels(pts), fill=1)
     return np.asarray(m, bool)
+
+
+def simplifie(num):
+    """Côtes trop découpées adoucies, îlots retirés. Le rayon est le même en kilomètres partout : par bandes, comme pour les distances."""
+    terre, lisse = (num > 0).astype(np.float32), np.empty((H, L), bool)
+    haut, marge = 32, math.ceil(4 * COTES)
+    for y in range(0, H, haut):
+        large = max(0.06, math.cos(math.radians(90 - (y + haut / 2) * 180 / H)))
+        a, b = max(0, y - marge), min(H, y + haut + marge)
+        bande = ndimage.gaussian_filter(terre[a:b], (COTES, COTES / large), mode=('nearest', 'wrap'))
+        lisse[y:y + haut] = bande[y - a:y - a + haut] > 0.5
+    iles, n = ndimage.label(lisse)
+    pixel = (40030 / L) ** 2 * np.cos(np.radians(90 - (np.arange(H) + 0.5) * 180 / H))
+    km2 = np.bincount(iles.ravel(), np.repeat(pixel, L), n + 1)
+    lisse &= km2[iles] >= ILOT
+    voisin = ndimage.grey_dilation(num, 9)   # une baie comblée prend la couleur du pays d'à côté
+    return np.where(lisse, np.where(num > 0, num, voisin), 0).astype(num.dtype)
 
 
 def distance(bord):
@@ -165,8 +186,8 @@ def main():
     cartes = json.load(open(os.path.join(ICI, 'cartes.json'), encoding='utf8'))
 
     r = relief(altitudes(tuiles))
-    im = Image.fromarray((r * 255 + 0.5).astype(np.uint8)).resize((L // 2, H // 2), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1, 60, 0))
-    im.convert('RGB').save(os.path.join(SORTIE, 'terre-relief.webp'), quality=80, method=6)
+    im = Image.fromarray((r * 255 + 0.5).astype(np.uint8)).resize((L // 2, H // 2), Image.LANCZOS)
+    im.convert('RGB').save(os.path.join(SORTIE, 'terre-relief.webp'), quality=84, method=6)
 
     noms = pays(contours)
     ordre = sorted(((aire(a), n, a) for n, anneaux in noms.items() for a in anneaux), key=lambda x: -x[0])
@@ -177,7 +198,7 @@ def main():
         for tour in (-360, 0, 360):
             if a[:, 0].min() + tour < 180 and a[:, 0].max() + tour > -180:
                 crayon.polygon(pixels(a + [tour, 0]), fill=index[n])
-    num = np.asarray(carte).copy()
+    num = simplifie(np.asarray(carte))
 
     bord = np.zeros((H, L), bool)
     d = num != np.roll(num, -1, 1)
