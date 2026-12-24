@@ -109,7 +109,7 @@ self.addEventListener('fetch', (e) => {
     return;
   }
   // pages : réseau d'abord, en demandant toujours si une version plus récente existe ; la copie gardée si hors ligne
-  if (r.mode === 'navigate' || /\.html$|\/$/.test(u.pathname)) {
+  if (r.mode === 'navigate' || /\.html$|\/$|\/teintes\.css$/.test(u.pathname)) {
     e.respondWith(fetch(r, { cache: 'no-cache' }).then((res) => {
       if (res.ok) { const cp = res.clone(); caches.open(CACHE).then((c) => c.put(key(r.url), cp)); }
       return res;
