@@ -24,6 +24,8 @@
     ['.hero .scroll-hint', 1.2], ['.points', 1.3],
   ];
   const CHOC = 0.38; // secondes entre le départ d'un élément et le moment où il se tasse
+  const FICHIERS = /* noms des fichiers : build.mjs */ {};
+  const fichier = (nom) => 'assets/entree/' + (FICHIERS[nom] || nom);
   const attendre = (ms) => new Promise((ok) => setTimeout(ok, ms));
   let bande = null, pose = 0, vise = 0, dessinee = -1, raf = 0, avant = 0;
   let parti = false, fini = false, depart = 0, prete = Promise.resolve(false), adresse = '';
@@ -36,7 +38,7 @@
     let ctx = null, sortie = null, tampon = null, piste = null, muet = false;
     try { muet = localStorage.getItem('hgg-son') === '0'; } catch (e) {}
     if (Contexte && HorsLigne) {
-      fetch('assets/entree/son.mp3').then((r) => { if (!r.ok) throw r; return r.arrayBuffer(); })
+      fetch(fichier('son.mp3')).then((r) => { if (!r.ok) throw r; return r.arrayBuffer(); })
         .then((d) => new Promise((ok, non) => { const p = new HorsLigne(2, 1, 48000).decodeAudioData(d, ok, non); if (p && p.catch) p.catch(non); }))
         .then((b) => { tampon = b; }).catch(() => {});
     }
@@ -94,19 +96,19 @@
 
   /* ---------- les images et le film du bon format ---------- */
   function preparer() {
-    const f = debout.matches ? 'telephone' : 'ordinateur', base = `assets/entree/${f}-`;
+    const f = debout.matches ? 'telephone' : 'ordinateur', base = (nom) => fichier(`${f}-${nom}`);
     sp.dataset.format = f;
     sp.classList.remove('pret');
     const charge = (el, src) => { el.src = src; return el.decode ? el.decode() : new Promise((ok, non) => { el.onload = ok; el.onerror = non; }); };
-    Promise.all([charge(fond, `${base}silo.webp`), charge(image, `${base}pupitre.webp`)])
+    Promise.all([charge(fond, base('silo.webp')), charge(image, base('pupitre.webp'))])
       .then(() => { if (sp.dataset.format === f) sp.classList.add('pret'); })
       .catch(() => sp.classList.add('nu')); // images introuvables : un bouton rouge tout simple
     const b = new Image();
     bande = null;
-    charge(b, `${base}bouton.webp`).then(() => { bande = b; poses.width = b.naturalWidth; poses.height = b.naturalHeight / POSES; dessinee = -1; dessiner(); }).catch(() => {});
+    charge(b, base('bouton.webp')).then(() => { bande = b; poses.width = b.naturalWidth; poses.height = b.naturalHeight / POSES; dessinee = -1; dessiner(); }).catch(() => {});
     if (calme || (navigator.connection && navigator.connection.saveData)) return;
     // le film est chargé en entier avant de partir : aucune coupure, et il marche aussi hors ligne
-    prete = fetch(`${base}film.mp4`).then((r) => { if (!r.ok) throw r; return r.blob(); }).then((d) => {
+    prete = fetch(base('film.mp4')).then((r) => { if (!r.ok) throw r; return r.blob(); }).then((d) => {
       if (sp.dataset.format !== f || fini) return false;
       if (adresse) URL.revokeObjectURL(adresse);
       adresse = URL.createObjectURL(d);

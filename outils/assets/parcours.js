@@ -74,12 +74,13 @@
   const chargerTerre = () => images ||= Promise.all(['relief.webp', 'pays.png', 'bords.webp'].map(async (f) => {
     const i = new Image(); i.fetchPriority = 'low'; i.src = `assets/parcours/terre-${f}`; await i.decode(); return i;
   })).catch((e) => { images = null; throw e; });
-  /* Le globe tourne tout le temps, très lentement : le moindre détail plus fin qu'un point d'écran se mettrait à scintiller.
-     Chaque point est donc la moyenne de plusieurs mesures prises à l'intérieur (8 sur ordinateur, 4 sur téléphone), et les
-     frontières ont une épaisseur calculée d'après la sphère, toujours la même. */
+  /* Un détail plus fin qu'un point d'écran scintille dès que le globe bouge. Trois précautions :
+     une fois posé, le globe ne bouge plus du tout ; chaque point est la moyenne de plusieurs mesures prises à l'intérieur
+     (8 sur ordinateur, 4 sur téléphone) ; et pendant un mouvement (« vite », de 0 à 1) ces mesures s'écartent, ce qui adoucit
+     l'image, qui redevient très nette en s'arrêtant. Les frontières gardent toujours la même épaisseur. */
   const MESURES = matchMedia('(pointer: fine)').matches ? 8 : 4;
   const FRAGMENT = `#extension GL_OES_standard_derivatives : enable
-    precision highp float;varying vec2 v;uniform sampler2D relief,pays,bords,teintes;uniform float mixe,lat0,lon0,px,la,lb,trait;
+    precision highp float;varying vec2 v;uniform sampler2D relief,pays,bords,teintes;uniform float mixe,lat0,lon0,px,la,lb,trait,vite;
     const vec2 T=vec2(4096.,2048.),K=1./T;
     vec4 teinte(vec2 c){float n=(floor(texture2D(pays,c).r*255./${TERRE.pas}.+.5)+.5)/128.;return mix(texture2D(teintes,vec2(n,la)),texture2D(teintes,vec2(n,lb)),mixe);}
     vec4 douce(vec2 p){vec2 t=p-.5,f=fract(t),b=(floor(t)+.5)*K;return mix(mix(teinte(b),teinte(b+vec2(K.x,0.)),f.x),mix(teinte(b+vec2(0.,K.y)),teinte(b+K),f.x),f.y);}
@@ -94,9 +95,9 @@
       float gg=min(1.,dot(G,G)),pas=sqrt(dot(G,dx)*dot(G,dx)+dot(G,dy)*dot(G,dy)+(1.-gg)*abs(dx.x*dy.y-dx.y*dy.x));
       bool pres=bord(p)<3.;vec4 m=teinte((floor(p)+.5)*K);vec3 col=vec3(0.);
       for(int i=0;i<${MESURES};i++){
-        float k=float(i);vec2 o=(vec2(k+.5,fract(k*.375+.0625)*${MESURES}.)/${MESURES}.-.5)*1.4,w=p+dx*o.x+dy*o.y;
+        float k=float(i);vec2 o=(vec2(k+.5,fract(k*.375+.0625)*${MESURES}.)/${MESURES}.-.5)*(1.4+.9*vite),w=p+dx*o.x+dy*o.y;
         if(pres)m=douce(w);
-        float r=texture2D(relief,w*K,.3).r,l=smoothstep(1.,0.,clamp((bord(w)/pas-trait+.75)/1.5,0.,1.));
+        float r=texture2D(relief,w*K,.3+.9*vite).r,l=smoothstep(1.,0.,clamp((bord(w)/pas-trait+.75)/1.5,0.,1.));
         col+=mix(m.rgb*mix(2.05*r,.36+1.2*r,m.a),vec3(1.),l*mix(.2,.66,m.a));}
       col/=${MESURES}.;
       vec3 n=vec3(q,z);float l=.6+.7*max(0.,dot(n,vec3(-.45,.45,.77)));
@@ -115,7 +116,7 @@
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const U = {}; for (const k of ['relief', 'pays', 'bords', 'teintes', 'mixe', 'lat0', 'lon0', 'px', 'la', 'lb', 'trait']) U[k] = gl.getUniformLocation(prog, k);
+    const U = {}; for (const k of ['relief', 'pays', 'bords', 'teintes', 'mixe', 'lat0', 'lon0', 'px', 'la', 'lb', 'trait', 'vite']) U[k] = gl.getUniformLocation(prog, k);
     const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
     const texture = (unite, nom, lisse, source) => {
       gl.activeTexture(gl.TEXTURE0 + unite); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.uniform1i(U[nom], unite);
@@ -132,11 +133,11 @@
     const G = {
       pret: false,
       attend: chargerTerre().then((I) => { if (gl.isContextLost()) return; texture(0, 'relief', true, I[0]); texture(1, 'pays', false, I[1]); texture(2, 'bords', true, I[2]); texture(3, 'teintes', false, couleurs); G.pret = true; }),
-      dessine(a, b, m, lat, lon) {
+      dessine(a, b, m, lat, lon, vite = 0) {
         const ppp = Math.min(devicePixelRatio || 1, 2), S = Math.round(canvas.clientWidth * ppp);
         if (!S || !G.pret) return;
         if (canvas.width !== S) { canvas.width = canvas.height = S; gl.viewport(0, 0, S, S); }
-        const u = { mixe: m, lat0: lat, lon0: lon, px: 3 / S, la: (CARTES.indexOf(a) + 0.5) / 32, lb: (CARTES.indexOf(b) + 0.5) / 32, trait: 0.45 * ppp };
+        const u = { mixe: m, lat0: lat, lon0: lon, px: 3 / S, la: (CARTES.indexOf(a) + 0.5) / 32, lb: (CARTES.indexOf(b) + 0.5) / 32, trait: 0.45 * ppp, vite };
         for (const k in u) gl.uniform1f(U[k], u[k]);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
         if (calque) tracer(calque, S, ppp, [[a, a === b ? 1 : 1 - m], ...(a === b ? [] : [[b, m]])], lat, lon);
@@ -234,13 +235,13 @@
     const G = globe(canvas, voy.querySelector('.voy-traits'));
     // le temps que la Terre arrive (et sur un appareil sans 3D), l'image fixe de la carte tient sa place
     voy.classList.add(G ? 'attend' : 'sans3d');
-    G?.attend.then(() => { t0 = performance.now(); relance(); requestAnimationFrame(() => voy.classList.replace('attend', 'net')); }, () => voy.classList.replace('attend', 'sans3d'));
+    G?.attend.then(() => { relance(); requestAnimationFrame(() => voy.classList.replace('attend', 'net')); }, () => voy.classList.replace('attend', 'sans3d'));
     // un chapitre « courbe » garde le globe du voisin derrière lui, en transparence
     const carte = (i) => C[i].courbe ? (C[i - 1] && !C[i - 1].courbe ? C[i - 1].visuel : C[i + 1] && !C[i + 1].courbe ? C[i + 1].visuel : 'globe') : C[i].visuel;
     const rad = Math.PI / 180;
-    let actif = -1, raf = 0, vu = true, tour = 0, tire = null, dLat = 0, dLon = 0, t0 = performance.now(), lisse = null, avant = 0;
+    let actif = -1, raf = 0, vu = true, tour = 0.2, tire = null, dLat = 0, dLon = 0, lisse = null, avant = 0;
     // libre : l'élève tourne le globe lui-même ; il reste où on l'a mis jusqu'à ce que la page défile vers un autre chapitre
-    let libre = false, balance = 1, vLat = 0, vLon = 0, latBase = 0, visee = null;
+    let libre = false, vLat = 0, vLon = 0, latBase = 0, visee = null, vite = 0, ou0 = null;
 
     function choisir(i) {
       actif = i;
@@ -283,14 +284,17 @@
         // l'élan continue un peu après le geste
         if (!tire) { dLat += vLat * dt; dLon += vLon * dt; const k = Math.exp(-dt / 260); vLat *= k; vLon *= k; }
       } else { const k = Math.exp(-dt / 270); dLat *= k; dLon *= k; vLat = vLon = 0; }
-      balance += ((libre ? 0 : 1) - balance) * (1 - Math.exp(-dt / 500));
-      tour = calm ? 0 : Math.sin((now - t0) / 4200) * 0.14 * balance;
+      // à l'ouverture le globe finit de tourner, puis il se pose : immobile, il ne peut plus scintiller
+      tour = calm || !G?.pret ? tour : tour * Math.exp(-dt / 620); if (calm || tour < 0.0004) tour = 0;
       latBase = (la + (lb - la) * f) * rad;
       dLat = clamp(latBase + dLat, -1.3, 1.3) - latBase;
       const lat = latBase + dLat;
       const lon = (lo + dl * f) * rad + dLon + tour;
       if (!calm) scene.style.setProperty('--vol', `${1 - Math.sin(f * Math.PI) * 0.16}`);
-      if (G) G.dessine(carte(i), carte(j), f, lat, lon);
+      // vitesse à la surface, en points d'écran par image : l'image s'adoucit quand il tourne, et redevient nette en s'arrêtant
+      const v = ou0 ? Math.hypot(lat - ou0[0], (lon - ou0[1]) * Math.cos(lat)) * canvas.clientWidth * 0.44 * (16 / dt) : 0; ou0 = [lat, lon];
+      vite += (clamp((v - 0.02) / 0.6, 0, 1) - vite) * (1 - Math.exp(-dt / (v > 0.02 ? 60 : 160))); if (vite < 0.004) vite = 0;
+      if (G) G.dessine(carte(i), carte(j), f, lat, lon, vite);
       // les noms de lieux suivent la rotation
       const S = canvas.clientWidth || scene.clientWidth, cs = Math.cos(lat), sn = Math.sin(lat), stable = f < 0.08 || f > 0.92;
       C[actif].lieux.forEach(([, a, b], k) => {
@@ -302,7 +306,7 @@
         e.style.transform = `translate(${(0.5 + x * 0.44) * S}px,${(0.5 - y * 0.44) * S}px)`;
         e.style.opacity = stable && z > 0.3 ? 1 : 0;
       });
-      if (vu && !document.hidden && (!calm || Math.abs(vise - lisse) > 0.001 || Math.abs(vLat) + Math.abs(vLon) > 1e-6 || (!libre && Math.abs(dLat) + Math.abs(dLon) > 0.001))) raf = requestAnimationFrame(image);
+      if (vu && !document.hidden && (tour || vite || Math.abs(vise - lisse) > 0.001 || Math.abs(vLat) + Math.abs(vLon) > 1e-6 || (!libre && Math.abs(dLat) + Math.abs(dLon) > 0.001))) raf = requestAnimationFrame(image);
     }
     const relance = () => { if (!raf) raf = requestAnimationFrame(image); };
     const oeil = new IntersectionObserver((e) => { vu = e[0].isIntersecting; if (vu) relance(); });

@@ -192,10 +192,17 @@ fs.copyFileSync(path.join(ASSETS, 'site.css'), path.join(OUT, 'assets', 'site.cs
 for (const n of ['icone-192.png', 'icone-512.png', 'icone-180.png', 'icone-32.png', 'icone-64.png', 'icone.svg', 'logo.svg', 'logo-inverse.svg', 'logo-cercle.svg']) fs.copyFileSync(path.join(ASSETS, n), path.join(OUT, 'assets', n));
 
 for (const n of fs.readdirSync(path.join(ASSETS, 'parcours'))) fs.copyFileSync(path.join(ASSETS, 'parcours', n), path.join(OUT, 'assets', 'parcours', n));
-// l'écran d'entrée : images, positions du bouton et films calculés à l'avance (outils/entree/)
+// l'écran d'entrée : images, positions du bouton, films et son calculés à l'avance (outils/entree/)
+// Chaque fichier porte l'empreinte de son contenu dans son nom : quand il change, son adresse change, et aucun appareil
+// ne peut jouer l'ancien film (ou l'ancien son) gardé en mémoire dans la nouvelle page
 fs.mkdirSync(path.join(OUT, 'assets', 'entree'), { recursive: true });
-fs.copyFileSync(path.join(ASSETS, 'entree.js'), path.join(OUT, 'assets', 'entree.js'));
-for (const n of fs.readdirSync(path.join(ASSETS, 'entree'))) fs.copyFileSync(path.join(ASSETS, 'entree', n), path.join(OUT, 'assets', 'entree', n));
+const ENTREE = {};
+for (const n of fs.readdirSync(path.join(ASSETS, 'entree'))) {
+  const b = fs.readFileSync(path.join(ASSETS, 'entree', n));
+  ENTREE[n] = n.replace(/\.\w+$/, (x) => '.' + createHash('sha1').update(b).digest('hex').slice(0, 8) + x);
+  fs.writeFileSync(path.join(OUT, 'assets', 'entree', ENTREE[n]), b);
+}
+const nomsEntree = (t) => t.replace(/assets\/entree\/([\w-]+\.\w+)/g, (m, n) => (ENTREE[n] ? 'assets/entree/' + ENTREE[n] : m));
 
 const site = programme.site;
 // Numéro de version de la feuille de style : force les navigateurs à recharger la nouvelle version
@@ -367,7 +374,7 @@ const accueilModules = `<section class="pc" id="parcours" data-vue="modules">
 <script id="parcours-data" type="application/json">${JSON.stringify({ modules: pcModules, terre }).replace(/</g, '\\u003c')}</script>`;
 fs.writeFileSync(path.join(OUT, 'index.html'), tpl('accueil.html', {
   TITRE: esc(site.titre), SOUSTITRE: esc(site.sousTitre), SOUSTITRE_COURT: 'Histoire, géographie et géopolitique du monde contemporain.',
-  CREDITS: esc(pcModules.map((m) => m.credit).filter(Boolean).join(' · ')), MODULES: accueilModules, PARCOURS_CSS: asset('parcours.css'), PARCOURS_JS: asset('parcours.js'), PROGRESS: progress,
+  CREDITS: esc(pcModules.map((m) => m.credit).filter(Boolean).join(' · ')), MODULES: accueilModules, PARCOURS_CSS: nomsEntree(asset('parcours.css')), ENTREE_JS: asset('entree.js').replace('/* noms des fichiers : build.mjs */ {}', JSON.stringify(ENTREE)), PARCOURS_JS: asset('parcours.js'), PROGRESS: progress,
   DEBUT: esc(site.debutPrepa || ''), CONCOURS: esc(site.concours || ''),
   // termes du lexique pour les suggestions de la barre de recherche (tolérantes aux fautes)
   TERMES: JSON.stringify(lexique.filter((e) => e.o && e.o.length).map((e) => [e.t, `cours/${e.o[0].f}#${e.o[0].a}`, e.c])).replace(/</g, '\\u003c'),
@@ -1258,7 +1265,7 @@ fs.writeFileSync(path.join(OUT, 'manifest.webmanifest'), JSON.stringify({
   const fonts = [...new Set(htmls.flatMap((t) => t.match(/https:\/\/fonts\.googleapis\.com\/css2\?[^"']+/g) || []).map((u) => u.replace(/&amp;/g, '&')))];
   const ext = [...new Set((asset('sync.js').match(/https:\/\/www\.gstatic\.com\/firebasejs\/[^'"]+/g) || []))];
   const V = createHash('sha1').update(JSON.stringify([files, fonts, ext, asset('sw.js')])).digest('hex').slice(0, 10);
-  fs.writeFileSync(path.join(OUT, 'sw.js'), asset('sw.js').replace('__V__', V).replace('__FILES__', JSON.stringify(files)).replace('__FONTS__', JSON.stringify(fonts)).replace('__EXT__', JSON.stringify(ext)));
+  fs.writeFileSync(path.join(OUT, 'sw.js'), asset('sw.js').replace('__V__', V).replace('__FILES__', JSON.stringify(files)).replace('__FILMS__', JSON.stringify(Object.values(ENTREE).filter((n) => n.endsWith('.mp4')).map((n) => 'assets/entree/' + n))).replace('__FONTS__', JSON.stringify(fonts)).replace('__EXT__', JSON.stringify(ext)));
   console.log(`✓ hors ligne : ${files.length} fichiers, ${(files.reduce((n, [f]) => n + (f === './' ? 0 : fs.statSync(path.join(OUT, f)).size), 0) / 1048576).toFixed(1)} Mo, ${fonts.length} polices`);
 }
 

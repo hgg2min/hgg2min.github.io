@@ -6,6 +6,7 @@ const V = '__V__';
 // marche ensuite entièrement hors ligne. À chaque mise à jour, seuls les fichiers modifiés sont retéléchargés
 // (FILES = [adresse, empreinte du contenu]).
 const FILES = __FILES__;
+const FILMS = __FILMS__;   // films de l'entrée : pas téléchargés d'avance, chaque appareil garde celui qu'il a lu
 const FONT_CSS = __FONTS__;
 const EXT = __EXT__;   // bibliothèques chargées depuis un autre site (connexion), gardées pour le hors ligne
 const CACHE = 'hgg-files', XC = 'hgg-ext', TC = 'hgg-tuiles', HASHES = '/__hgg-hashes';
@@ -52,6 +53,8 @@ async function doFill(onlyCore) {
   if (!onlyCore) {
     const keep = new Set(FILES.map(([u]) => u));
     for (const u of Object.keys(now)) if (!keep.has(u)) { delete now[u]; c.delete(key(abs(u))); }
+    const films = new Set(FILMS.map(abs));
+    for (const r of await c.keys()) if (/\/assets\/entree\/[^/]*\.mp4$/.test(r.url) && !films.has(r.url)) c.delete(r);   // les anciens films
     await save();
   }
   // polices et bibliothèque de connexion : la feuille des polices, puis chaque fichier de police qu'elle cite
@@ -105,12 +108,17 @@ self.addEventListener('fetch', (e) => {
     })));
     return;
   }
-  // pages : réseau d'abord (pour les mises à jour), la copie gardée si hors ligne
+  // pages : réseau d'abord, en demandant toujours si une version plus récente existe ; la copie gardée si hors ligne
   if (r.mode === 'navigate' || /\.html$|\/$/.test(u.pathname)) {
-    e.respondWith(fetch(r).then((res) => {
+    e.respondWith(fetch(r, { cache: 'no-cache' }).then((res) => {
       if (res.ok) { const cp = res.clone(); caches.open(CACHE).then((c) => c.put(key(r.url), cp)); }
       return res;
     }).catch(() => caches.match(key(r.url)).then((m) => m || caches.match(abs('index.html')))));
+    return;
+  }
+  // fichiers dont le nom contient l'empreinte du contenu (entrée du site) : la copie gardée est toujours la bonne
+  if (/\/assets\/entree\/[^/]*\.[0-9a-f]{8}\.\w+$/.test(u.pathname)) {
+    e.respondWith(caches.match(r).then((m) => m || fetch(r).then((res) => { if (res.ok) { const cp = res.clone(); caches.open(CACHE).then((c) => c.put(r, cp)); } return res; })));
     return;
   }
   // le reste : la copie gardée d'abord (instantané), rafraîchie en fond

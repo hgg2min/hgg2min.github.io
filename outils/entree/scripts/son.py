@@ -183,36 +183,44 @@ def bouton():
     return crete(salle(x, CABINE, 0.32), -5)
 
 
-def corne(dur, f0=296.0):
-    """corne d'alarme : lames qui vibrent, pavillon en métal"""
+def corne(dur, f0=220.0):
+    """alarme douce : une corne grave et ronde, dont la note monte puis retombe comme une sirène lointaine (la et sa quinte, accordés au reste)"""
     t = np.arange(n_(dur)) / SR
-    f = f0 * (0.80 + 0.20 * np.minimum(1, t / 0.07) ** 0.6) * (1 - 0.05 * np.clip((t - dur + 0.10) / 0.10, 0, 1))
+    k = t / dur
+    f = (
+        f0
+        * 2 ** (cle(k, (0, -4.0), (0.12, -1.6), (0.30, -0.25), (0.50, 0), (0.70, -0.2), (0.88, -1.5), (1, -3.6)) / 12)
+        * (1 + 0.0022 * np.sin(PI2 * 5.1 * t))
+    )
     o = 0
-    for q, g in ((1.0, 1.0), (1.0065, 0.8), (1.189, 0.55)):
+    for q, g in ((1.0, 1.0), (1.0032, 0.75), (0.5, 0.60), (1.4983, 0.16)):
         ph = PI2 * np.cumsum(f * q) / SR
-        for k in range(1, 26):
-            fk = k * f0 * q
-            o = o + g * np.sin(k * ph + k * k * 0.7) / k**0.55 * (
-                0.35
-                + 1.0 * np.exp(-(((fk - 720) / 260) ** 2))
-                + 0.8 * np.exp(-(((fk - 1550) / 420) ** 2))
-                + 0.42 * np.exp(-(((fk - 2900) / 650) ** 2))
-            ) * (fk < 7000)
-    o = np.tanh(o * 0.55) * (1 + 0.16 * np.sin(PI2 * 31 * t))
-    return fondu(o, 0.022, 0.09)
+        o = o + g * sum(a * np.sin(h * ph + 0.6 * h * h) for h, a in ((1, 1.0), (2, 0.30), (3, 0.17), (4, 0.065), (5, 0.035)))
+    return o * np.sin(np.pi * k) ** 1.4
 
 
 def alarme(P):
-    c = passe(corne(0.58), 170, 5200)
-    s = lambda t: c
-    for i, t in enumerate((0.47, 1.47, 2.47, 3.47, 4.47)):
+    c = passe(corne(0.86), 90, 1300)
+    c = (
+        c
+        + 0.035
+        * np.abs(c).max()
+        * passe(np.random.default_rng(14).standard_normal(len(c)), 350, 1100)
+        * np.sin(np.pi * np.arange(len(c)) / len(c)) ** 2
+    )  # un peu de souffle
+    for i, t in enumerate((0.38, 1.38, 2.38, 3.38)):
         if t < A:
-            P.pose(t, salle(passe(c, 200, 2600), CABINE, 0.6, 0.8), -17.5, None)
+            y = salle(c, CABINE, 0.5, 0.7)
+            y = salle(y, DEHORS, 0.5, 0.7)
+            g = -25.5
         elif t < 2.3:
-            P.pose(t, salle(pan(passe(c, 200, 4200), -0.35), DEHORS, 0.5, 0.8), -15.5)
+            y = salle(pan(c, -0.35), DEHORS, 0.8, 0.6)
+            g = -25
         else:
-            y = salle(pan(passe(c, 180, 2400), 0.4 if i % 2 else -0.3), SILO, 1.0, 0.45)
-            P.pose(t, y * cle(np.arange(y.shape[1]) / SR + t, (0, 1), (4.75, 1), (5.4, 0.12), (6.2, 0)), -16.0)
+            y = salle(pan(passe(c, 90, 950), 0.4 if i % 2 else -0.3), SILO, 1.0, 0.30)
+            g = -24.5
+        y = fort(y, g)
+        P.pose(t, y * cle(np.arange(y.shape[1]) / SR + t, (0, 1), (4.45, 1), (4.70, 0.1), (5.2, 0)))
 
 
 def relais(P):
@@ -352,34 +360,56 @@ def montee(P):
     )
 
 
-def roulement(dur, graine, dens):
-    """crépitement d'un moteur-fusée : ondes de choc serrées, irrégulières"""
+def roulement(dur, graine, dens, doux_=1.0):
+    """crépitement d'un moteur-fusée : ondes de choc irrégulières, par paquets ; doux_ allonge chaque onde (plus grave, plus grosse)"""
     r = np.random.default_rng(graine)
     n = n_(dur)
     o = np.zeros((2, n))
-    t = np.arange(n_(0.03)) / SR
+    t = np.arange(n_(0.06 * doux_)) / SR / doux_
     noy = np.where(t < 0.0004, t / 0.0004, np.exp(-(t - 0.0004) / 0.0024) * 1.25 - 0.25 * np.exp(-(t - 0.0004) / 0.011))
-    m = int(dur * dens)
+    mod = np.clip(1 + 0.75 * lent(dur, 9, graine + 1), 0.08, 3)
+    m = int(dur * dens * 2)
     q = r.uniform(0, dur, m)
-    a = np.minimum(r.pareto(2.1, m), 7) * r.choice((1, 1, 1, -0.5), m)
-    mod = 1 + 0.55 * lent(dur, 11, graine + 1)
+    q = q[r.uniform(0, 2.2, m) < np.interp(q, np.arange(n) / SR, mod)]
+    m = len(q)
+    a = np.minimum(r.pareto(1.9, m) + 0.15, 9)
     for k in (0, 1):
-        i = (np.clip(q + r.normal(0, 0.0011, m), 0, dur - 0.04) * SR).astype(int)
+        i = (np.clip(q + r.normal(0, 0.0016, m), 0, dur - 0.08) * SR).astype(int)
         x = np.zeros(n)
-        np.add.at(x, i, a * r.uniform(0.4, 1, m))
-        o[k] = fftconvolve(x, noy)[:n] * np.maximum(0.1, mod)
-    return passe(o, 90, 6500, 1)
+        np.add.at(x, i, a * r.uniform(0.35, 1, m))
+        o[k] = fftconvolve(x, noy)[:n]
+    return passe(o, 45 / doux_, 6500 / doux_**0.5, 1)
+
+
+VALLEE = ri(
+    5.0,
+    ((60, 4.6), (200, 3.8), (700, 2.4), (2500, 1.1), (7000, 0.4)),
+    6,
+    0.07,
+    ((0.13, 0.30, 0.9), (0.24, 0.22, -0.8), (0.42, 0.14, 0.5), (0.66, 0.08, -0.5)),
+)
 
 
 def moteurs(P):
-    """allumage puis décollage ; les volumes suivent la caméra : au sol, à bord, puis la fusée qui s'éloigne"""
-    P.pose(
-        ALLUME,
-        fort(
-            salle(modes((43, 61, 88, 127, 181), (0.7, 1, 0.9, 0.6, 0.35), (0.5, 0.42, 0.30, 0.2, 0.13), 2.2, 60, 0.008), DEHORS, 0.5), -13
-        ),
-    )
-    P.pose(ALLUME, fort(peindre(0.6, lambda t, f: bande(f, 160, 2600, 1.5, 1.0) * np.exp(-t / 0.12), 61, 1024), -14))
+    """allumage puis décollage ; les volumes suivent la caméra : au sol, à bord, puis la fusée qui s'éloigne.
+    La puissance vient du contraste (tout se tait juste avant), du grave, du tremblement et des claquements, pas du volume."""
+    i, j = n_(ALLUME - 0.36), n_(ALLUME + 1.6)
+    t = np.arange(i, j) / SR
+    P.x[:, i:j] *= cle(
+        t, (ALLUME - 0.36, 1), (ALLUME - 0.13, 0.13), (ALLUME, 0.10), (ALLUME + 0.4, 0.4), (ALLUME + 1.6, 1)
+    )  # l'air se retire
+    t = np.arange(n_(2.8)) / SR
+    f = 31 + 78 * np.exp(-t / 0.15)
+    coup = np.tanh(2.6 * np.sin(PI2 * np.cumsum(f) / SR) * np.exp(-t / 0.75)) * np.minimum(1, t / 0.004)
+    P.pose(ALLUME, fort(salle(coup, DEHORS, 0.30), -9.5))  # le coup : une note très grave qui plonge
+    corps = modes((43, 61, 88, 127, 181, 263), (0.8, 1, 0.9, 0.65, 0.4, 0.2), (0.6, 0.5, 0.36, 0.24, 0.16, 0.10), 2.2, 60, 0.006)
+    P.pose(ALLUME, fort(salle(corps, DEHORS, 0.5), -12.5))
+    eclat = peindre(0.5, lambda t, f: bande(f, 260, 4200, 1.5, 1.0) * np.exp(-t / 0.07), 61, 1024)
+    P.pose(ALLUME, fort(eclat, -14.5))
+    x = np.zeros((2, n_(0.5)))
+    x[:, : eclat.shape[1]] += eclat * 0.8
+    x += corps[None, : x.shape[1]]
+    P.pose(ALLUME, fort(salle(x, VALLEE, 1.0, 0.0), -19.5))  # et son écho, qui roule au loin
     d = LOIN + 1.6 - ALLUME
     v = lambda t, *k: db(cle(t + ALLUME, *k))
     sol = (
@@ -406,16 +436,16 @@ def moteurs(P):
             *[
                 (a, np.log(b))
                 for a, b in (
-                    (ALLUME, 900),
-                    (5.2, 1800),
-                    (6.2, 2600),
-                    (7.3, 5200),
-                    (D - 0.1, 6500),
+                    (ALLUME, 700),
+                    (5.2, 1300),
+                    (6.2, 2000),
+                    (7.3, 4200),
+                    (D - 0.1, 5600),
                     (D + 0.005, 420),
                     (LARGUE - 0.02, 460),
-                    (LARGUE + 0.02, 7000),
-                    (LARGUE + 0.6, 2600),
-                    (LARGUE + 1.3, 900),
+                    (LARGUE + 0.02, 6000),
+                    (LARGUE + 0.6, 2200),
+                    (LARGUE + 1.3, 800),
                     (LOIN, 260),
                     (LOIN + 1.6, 120),
                 )
@@ -424,46 +454,53 @@ def moteurs(P):
     )
     x = peindre(
         d,
-        lambda t, f: (
-            v(t, *sol) * np.maximum(f, 20) ** -0.62 * bande(f, 24, 1, 3, 0) * 1
-            if False
-            else v(t, *sol)
-            * np.maximum(f, 20.0) ** -0.60
-            * (1 + 1.1 * np.exp(-((np.log(np.maximum(f, 1) / 260) / 0.75) ** 2)))
-            / np.sqrt(1 + (48 / np.maximum(f, 1)) ** 5)
-            / np.sqrt(1 + (f / haut(t)) ** 3)
-        ),
+        lambda t, f: v(t, *sol)
+        * np.maximum(f, 20.0) ** -0.68
+        * (1 + 0.8 * np.exp(-((np.log(np.maximum(f, 1) / 250) / 0.7) ** 2)) + 1.5 * np.exp(-((np.log(np.maximum(f, 1) / 74) / 0.42) ** 2)))
+        / np.sqrt(1 + (36 / np.maximum(f, 1)) ** 5)
+        / np.sqrt(1 + (f / haut(t)) ** 3),
         62,
         4096,
         0.4,
     )
-    q = roulement(d, 63, 520)
-    t = np.arange(q.shape[1]) / SR + ALLUME
-    q *= db(
+    dehors = lambda a: db(
         cle(
-            t,
+            np.arange(a.shape[1]) / SR + ALLUME,
             (ALLUME, -40),
-            (5.2, -14),
-            (6.2, -7),
-            (7.1, -1),
-            (7.9, -2),
-            (D - 0.02, -1),
+            (5.3, -18),
+            (6.0, -9),
+            (6.8, -2),
+            (7.3, 0),
+            (7.9, -1),
+            (D - 0.02, 0),
             (D + 0.01, -26),
             (LARGUE - 0.02, -26),
-            (LARGUE + 0.03, -3),
-            (LARGUE + 0.5, -9),
-            (LARGUE + 1.2, -24),
-            (LOIN, -46),
+            (LARGUE + 0.03, -2),
+            (LARGUE + 0.5, -7),
+            (LARGUE + 1.2, -19),
+            (LOIN, -38),
+            (LOIN + 1.5, -60),
         )
     )
+    r_ = lambda y: np.sqrt((y[:, n_(2.1) : n_(3.0)] ** 2).mean())
     y = np.zeros_like(x)
-    y += x * (db(-13) / np.sqrt((x[:, n_(2.1) : n_(3.0)] ** 2).mean()))
-    m = min(y.shape[1], q.shape[1])
-    y[:, :m] += q[:, :m] * (db(-17.5) / np.sqrt((q[:, n_(2.1) : n_(3.0)] ** 2).mean()))
-    y *= 1 + 0.10 * lent(d, 9, 64)[None, : y.shape[1]]
-    g = np.sin(PI2 * np.cumsum(38 + 5 * lent(d, 5, 65)) / SR) * v(np.arange(n_(d)) / SR, *sol) * (0.75 + 0.25 * lent(d, 7, 66))
-    y = np.tanh(1.5 * (y + 0.07 * np.stack((g, g))[:, : y.shape[1]])) / 1.5
-    P.pose(ALLUME, y)
+    y += x * (db(-13.2) / r_(x))
+    for q, g in ((roulement(d, 63, 230), -17.0), (roulement(d, 67, 30, 2.6), -16.0)):
+        q = q * dehors(q)
+        q = salle(q, DEHORS, 0.22)[:, : y.shape[1]]
+        m = q.shape[1]
+        y[:, :m] += q * (db(g) / r_(q))  # les claquements : petits et serrés, puis gros et rares
+    t = np.arange(y.shape[1]) / SR
+    y *= np.clip(1 + (0.16 * lent(d, 7, 64) + 0.10 * lent(d, 15, 68))[None, : y.shape[1]], 0.45, 1.7)  # tout tremble
+    g = np.tanh(1.8 * np.sin(PI2 * np.cumsum(41 + 4 * lent(d, 4, 65)) / SR)) * v(np.arange(n_(d)) / SR, *sol) * (0.8 + 0.3 * lent(d, 6, 66))
+    y = y + 0.085 * np.stack((g, g))[:, : y.shape[1]]
+    y = np.tanh(1.45 * y) / 1.45
+    P.pose(ALLUME, y, NIVEAU)
+    e = passe(y[:, n_(LARGUE - ALLUME) : n_(LARGUE - ALLUME + 1.6)], 30, 700)
+    P.pose(LARGUE, fort(salle(e, VALLEE, 1.0, 0.0), -25))  # la fusée partie, le ciel gronde encore un moment
+
+
+NIVEAU = 0.0
 
 
 def bord(P):
