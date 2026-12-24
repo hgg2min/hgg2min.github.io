@@ -400,9 +400,11 @@ Dès qu'un exercice commence (flashcards, page blanche, défi du jour, Placer ap
 
 Page **Tableau de bord** (`progression.html`), dans l'ordre :
 
-1. **La chose à faire maintenant**, dans un grand bloc bleu nuit où l'avion traverse une fois : la prochaine tâche du jour avec un seul bouton **Commencer**, le compte à rebours **J-…** jusqu'à la prochaine échéance, la liste des tâches du jour (cochées toutes seules), la barre du jour et « n sur m faits ». La première tâche est toujours le **quiz** (le quiz à finir, ou le prochain chapitre pas encore réussi), puis les flashcards, Mes erreurs, le défi du jour et un exercice tournant. Sans plan : « Choisis ta prochaine échéance » et **Créer mon plan**.
-2. Deux colonnes : **Classement** et **Échéances** (plan, agenda, rappel).
-3. **Mes statistiques**, repliées (un clic les ouvre ; lien direct `progression.html#stats`) : flashcards, calendrier des révisions, progression dans le programme.
+1. **La chose à faire maintenant**, dans un grand bloc (bleu nuit ou selon l'ambiance) où un avion de chasse traverse une fois : la prochaine tâche du jour avec un seul bouton **Commencer**, le compte à rebours **J-…** jusqu'à la prochaine échéance, la liste des tâches du jour (cochées toutes seules), la barre du jour et « n sur m faits ». La première tâche est toujours le **quiz** (le quiz à finir, ou le prochain chapitre pas encore réussi), puis les flashcards, Mes erreurs, le défi du jour et un exercice tournant. Sans plan : « Choisis ta prochaine échéance » et **Créer mon plan**.
+2. Deux colonnes : **Classement** et **Échéances** : la date en grand, puis les échéances suivantes (« Viser celle-ci »). La **roue crantée** de ce bloc ouvre les réglages : date et chapitres du plan, agendas, rappel.
+3. **Mes statistiques**, affichées directement (lien `progression.html#stats`) : flashcards, calendrier des révisions, progression dans le programme. Seule la **Maîtrise par chapitre** est repliée.
+
+Les chiffres tournent comme des roulettes quand ils arrivent à l'écran, les barres se remplissent et le titre du grand bloc s'écrit (`outils/assets/compteur.js` : attributs `data-roule`, `data-monte`, `data-ecrit`). Rien ne s'anime si l'appareil demande de réduire les animations.
 
 La progression compte chaque article des fiches comme **lu** (resté au moins 3 secondes à l'écran), **travaillé** (vu en flashcard, page blanche, question ou Placer) ou **maîtrisé** (flashcard espacée d'au moins 21 jours, au moins 14/20 à l'écrit, ou réussite répétée dans Placer). Les couleurs des graphiques sont un seul camaïeu de bleus.
 
@@ -701,7 +703,9 @@ Après chaque réponse, la fiche de l'événement s'affiche en grand, en haut de
 - `--hgg-grad` et `--hgg-grad-ink` (dans `outils/assets/site.css`) valent désormais simplement la couleur de l'élément.
 
 ## Ambiances, taille du texte, couleur d'outil
-- Roue crantée (ou menu ☰ → Réglages) : 6 ambiances de couleur (classique, papier, océan, forêt, crépuscule, sable), chacune en clair et en sombre, et 4 tailles de texte.
+- Roue crantée (ou menu ☰ → Réglages) : 7 ambiances de couleur, chacune en clair et en sombre, et 4 tailles de texte. **Bleu nuit** (par défaut), Noir et orange, Gris et bordeaux, Or et bleu ciel, Or et bleu glacé, Émeraude, Cerise. Elles remplacent les anciennes (papier, océan, forêt, crépuscule, sable).
+- La couleur qui contraste ne sert qu'à la chose à faire (bouton Commencer, J-…, barre du jour, onglet, avancement de la fiche). Les boutons en bas des fiches restent clairs, le code couleur du cours ne change pas, le ciel de l'accueil non plus. L'or reflète la lumière là où passe la souris.
+- Technique : `outils/teintes.json` (les palettes) et `outils/teintes.mjs` (après la construction, les bleus des feuilles de style deviennent des variables ; résultat dans `assets/teintes.css`). Les sources s'écrivent en bleu comme avant.
 - Plus de couleur différente par outil (24/12/2026) : toutes les pages partagent les mêmes trois couleurs.
 
 ## Mes erreurs, Reprendre, Mon plan
@@ -834,13 +838,13 @@ Dans **Placer → Frise**, une série de 10 dates est toujours tirée dans **un 
 ## Tableau de bord : cockpit et agenda
 
 - **Disposition** : voir « Tableau de bord (ex-« Ma progression ») » plus haut.
-- **L'avion** traverse le grand bloc une seule fois, avec sa traînée (rien ne s'anime si l'appareil demande de réduire les animations). Code : `outils/assets/avion.js` (`HGG_AVION`).
+- **L'avion de chasse** traverse le grand bloc une seule fois, suivi d'une courte traînée (rien ne s'anime si l'appareil demande de réduire les animations). Code : `outils/assets/avion.js` (`HGG_AVION`).
 - **Mon agenda** (dans les échéances) : le site repère tes **DS et colles de géopolitique** et en fait ton échéance.
   - Il retient un événement dont le titre ou la description contient « DS », « devoir surveillé », « colle », « khôlle », « interro » ou « concours blanc », **et** « géopo », « HGG », « GG », « histoire » ou « géographie ».
   - Les autres matières (maths, anglais…) sont ignorées.
-  - Google Agenda : bouton « Connecter Google Agenda ». Google demande l'autorisation de lire ton agenda, sans rien modifier. L'accès dure une heure et n'est pas enregistré : clique sur « Actualiser » quand ton agenda change.
-  - Apple Calendrier : il n'existe pas d'accès direct depuis un site. Exporte ton calendrier en fichier .ics (sur Mac : app Calendrier → Fichier → Exporter) puis « Ajouter un autre .ics ». Les fichiers .ics de Google ou de l'ENT marchent aussi.
-  - La prochaine échéance devient ton plan automatiquement, avec la mention « repéré dans ton agenda ».
+  - Google Agenda : roue crantée du bloc Échéances puis « Connecter Google Agenda ». Google demande l'autorisation de lire ton agenda, sans rien modifier. L'accès dure une heure et n'est pas enregistré : clique sur « Actualiser » quand ton agenda change.
+  - Apple Calendrier : il n'existe pas d'accès direct depuis un site. Exporte ton calendrier en fichier .ics (sur Mac : app Calendrier → Fichier → Exporter) puis « Ajouter un .ics ». Les fichiers .ics de Google ou de l'ENT marchent aussi.
+  - La prochaine échéance devient ton plan automatiquement.
   - Un plan que tu as réglé toi-même n'est jamais remplacé avant sa date.
   - « Viser celle-ci » choisit une autre échéance.
 - **Réglage à faire une fois** (console Google Cloud du projet Firebase `hgg-cb0c6`) :

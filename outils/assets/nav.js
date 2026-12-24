@@ -73,6 +73,8 @@ window.addEventListener('pagereveal', function (e) {
     'html.hgg-verre[data-theme=dark],html.hgg-verre body.gpage{--vb:linear-gradient(180deg,rgba(46,58,92,.56),rgba(16,21,38,.46));--vi:#EEF1F8;--vl:rgba(255,255,255,.13);--vh:rgba(255,255,255,.12);--vs:rgba(18,24,42,.95);--vr:rgba(255,255,255,.16);--vo:0 12px 32px -14px rgba(0,0,0,.72)}' +
     'html.hgg-verre .top,html.hgg-verre .topbar{margin:8px max(10px,env(safe-area-inset-right,0px)) 0 max(10px,env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + 8px)!important;border-radius:10px;' +
       'background:var(--vb)!important;color:var(--vi)!important;border:1px solid var(--vl)!important;-webkit-backdrop-filter:blur(24px) saturate(200%);backdrop-filter:blur(24px) saturate(200%);box-shadow:inset 0 1px 0 var(--vr),inset 0 -1px 0 rgba(255,255,255,.16),var(--vo)!important}' +
+    // rien ne dépasse dans la marge au-dessus de la barre quand la page défile
+    'html.hgg-verre[data-page]:not([data-page=globe]) body::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 8px);background:var(--bg,#fff);z-index:40;pointer-events:none}' +
     'html.hgg-verre .top .logo{display:none}' +
     'html.hgg-verre .top .wrap{flex-wrap:nowrap}' +
     'html.hgg-verre .hgg-nav{border-right-color:var(--vl)}' +

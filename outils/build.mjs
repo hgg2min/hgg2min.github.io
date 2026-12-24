@@ -8,6 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import { teinter, PASTILLES, PALETTES } from './teintes.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const COURS = path.join(ROOT, 'cours');
@@ -209,8 +210,8 @@ const nomsEntree = (t) => t.replace(/assets\/entree\/([\w-]+\.\w+)/g, (m, n) => 
 
 const site = programme.site;
 // Numéro de version de la feuille de style : force les navigateurs à recharger la nouvelle version
-const CSS_V = createHash('sha1').update(asset('site.css')).digest('hex').slice(0, 8);
-const THEME = `<script>\n${asset('theme.js')}</script>\n<script>\n${asset('rang.js')}</script>\n<script>\n${asset('ds.js')}</script>\n<script>\n${asset('focus.js')}</script>\n<script>\n${asset('gestes.js')}</script>\n<script>\n${asset('roulette.js')}</script>\n<script>\n${asset('icones.js')}</script>\n<script>\n${asset('recherche.js')}</script>\n`;
+const CSS_V = createHash('sha1').update(asset('site.css') + JSON.stringify(PALETTES)).digest('hex').slice(0, 8);
+const THEME = `<script>\n${asset('theme.js').replace('/*PALETTES*/[]', JSON.stringify(PASTILLES))}</script>\n<script>\n${asset('rang.js')}</script>\n<script>\n${asset('ds.js')}</script>\n<script>\n${asset('focus.js')}</script>\n<script>\n${asset('gestes.js')}</script>\n<script>\n${asset('roulette.js')}</script>\n<script>\n${asset('icones.js')}</script>\n<script>\n${asset('recherche.js')}</script>\n<script>\n${asset('compteur.js')}</script>\n`;
 // Menu latéral : plan du site commun à toutes les pages
 const MOD_COLORS = ['#1E7A4C', '#1C5FA8', '#7A4C9C', '#B3372C'];
 const NAV_DATA = {
@@ -1257,6 +1258,8 @@ if (HAS_PDF) {
   await browser.close();
   console.log(`✓ ${fiches.length} PDF généré(s)` + (HAS_PDFTOTEXT ? ', avec numéros de page dans le lexique et l\'index' : ''));
 }
+
+console.log(`✓ camaïeux : ${teinter(OUT)} bleus réglables, ${PALETTES.length} palettes en plus du bleu nuit`);
 
 // Appli installable + hors ligne : manifeste et service worker (liste des pages à garder sous la main)
 fs.writeFileSync(path.join(OUT, 'manifest.webmanifest'), JSON.stringify({

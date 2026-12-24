@@ -86,7 +86,7 @@ main{padding-block:18px 48px}
 
 /* en haut : la seule chose à faire maintenant ; l'avion passe au-dessus */
 .hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;padding:62px 40px 22px;margin:0 0 30px;color:#fff;background:#0f1b33;border:1px solid light-dark(#0f1b33,#2b3a5c)}
-.hero>:not(.av-trace):not(.av-avion){position:relative}
+.hero>:not(.av-avion){position:relative}
 .hero .hk{margin:0;font:600 14px/1.3 Inter,system-ui,sans-serif;opacity:.7}
 .hero h2{margin:10px 0 0;font:700 clamp(30px,3.6vw,48px)/1.08 "Source Serif 4",Georgia,serif;letter-spacing:-.02em;color:#fff;text-wrap:balance}
 .hero .hs{margin:10px 0 0;max-width:60ch;font:500 15.5px/1.45 Inter,system-ui,sans-serif;opacity:.78}
@@ -125,12 +125,12 @@ main{padding-block:18px 48px}
 @media (prefers-reduced-motion:reduce){.dash>.chart{animation:none}}
 /* les chiffres détaillés : rangés, à ouvrir */
 .stats{margin-top:40px;border-top:2px solid var(--ink)}
-.stats>summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 0;list-style:none;cursor:pointer}
-.stats>summary::-webkit-details-marker{display:none}
-.stats>summary b{display:block;font:700 clamp(22px,2.4vw,28px)/1.2 "Source Serif 4",Georgia,serif}
-.stats>summary small{display:block;margin-top:4px;color:var(--sub);font-size:14px}
-.stats>summary i{flex:none;font:300 30px/1 Inter,system-ui,sans-serif;transition:transform .3s var(--ease)}
-.stats[open]>summary i{transform:rotate(45deg)}
+.st-t{margin:0;padding:20px 0;font:700 clamp(22px,2.4vw,28px)/1.2 "Source Serif 4",Georgia,serif}
+.parch>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none}
+.parch>summary::-webkit-details-marker{display:none}
+.parch>summary h2{margin:0}
+.parch>summary i{flex:none;font:300 28px/1 Inter,system-ui,sans-serif;transition:transform .3s var(--ease)}
+.parch[open]>summary i{transform:rotate(45deg)}
 .sect{font-size:21px;margin:26px 0 10px}
 
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:18px}
@@ -178,12 +178,12 @@ main{padding-block:18px 48px}
 <main class="wrap">
   <section class="hero" id="hero" aria-live="polite"></section>
   <div class="cockpit" id="cockpit"><section class="rank" id="rank"></section><section class="plan" id="plan"></section></div>
-  <details class="stats" id="stats">
-    <summary><span><b>Mes statistiques</b><small>Flashcards, calendrier des révisions, progression dans le programme</small></span><i aria-hidden="true">+</i></summary>
+  <section class="stats" id="stats">
+    <h2 class="st-t">Mes statistiques</h2>
     <div id="fc"></div>
     <h2 class="sect">Progression dans le programme</h2>
     <div id="main"></div>
-  </details>
+  </section>
 </main>
 
 <style>
@@ -289,23 +289,34 @@ main{padding-block:18px 48px}
 .gauge .hub{fill:var(--ink)}
 .gauge .big{font:700 30px "Source Serif 4",Georgia,serif;fill:var(--ink)}
 .gauge .lbl{font:600 9.5px Inter,system-ui,sans-serif;fill:var(--sub)}
-/* agenda */
-.agenda{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:14px}
-.agenda .ag-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.agenda .ag-h b{font-size:14.5px;margin-right:auto}
-.agenda .ag-src{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.agenda .ag-src span{display:inline-flex;align-items:center;gap:6px;padding:3px 4px 3px 10px;border:1px solid var(--line);border-radius:99px;font-size:12.5px;color:var(--sub)}
-.agenda .ag-src button{border:0;background:none;color:var(--sub);cursor:pointer;font-size:12px;padding:2px 6px;border-radius:99px}.agenda .ag-src button:hover{background:var(--line);color:var(--ink)}
-.agenda button:where(:not(.hgg-bulb)),.agenda label.btn{font:600 13px Inter,system-ui,sans-serif;padding:7px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.agenda button.g{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.agenda ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
-.agenda li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:var(--bg2,rgba(0,0,0,.03))}
-.agenda li .k{flex:none;font:600 12.5px Inter,system-ui,sans-serif;color:var(--accent)}
-.agenda li .k.c{color:var(--ink)}
-.agenda li span{flex:1;min-width:0}
-.agenda li small{display:block;color:var(--sub);font-size:12px}
-.agenda li button{padding:5px 10px;font-size:12px}
-.agenda .msg{color:var(--sub);font-size:12.5px;margin:6px 0 0}
+/* échéance : la date d'abord, les réglages derrière la roue */
+.roue{margin-left:auto;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer}
+.roue svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;transition:transform .4s var(--ease)}
+.roue[aria-expanded=true] svg{transform:rotate(60deg)}
+.cfg{margin:0 0 18px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+.cfg[hidden]{display:none}
+.gdate{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.gdate p{margin:0}
+.gdate .quand{display:flex;flex-direction:column;align-items:center;min-width:110px;padding-right:24px;border-right:1px solid var(--line)}
+.gdate .quand b{font:700 clamp(64px,6vw,84px)/1 "Source Serif 4",Georgia,serif;letter-spacing:-.03em}
+.gdate .quand span{font:600 19px/1.2 Inter,system-ui,sans-serif}
+.gdate .quoi b{display:block;font:700 clamp(22px,2.2vw,28px)/1.2 "Source Serif 4",Georgia,serif}
+.gdate .quoi span{display:block;margin-top:6px;color:var(--sub);font-size:16px;text-transform:capitalize}
+.gdate .quoi em{font-style:normal;font-weight:700;color:var(--ink)}
+.suiv{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--line)}
+.suiv li{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.suiv .q{flex:none;width:96px;font-weight:700}
+.suiv .n{flex:1;min-width:0}
+.suiv small{display:block;color:var(--sub);font-size:12px}
+.suiv button{flex:none;border:0;border-bottom:1px solid currentColor;background:none;padding:2px 0;color:var(--ink);font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+.agenda{font-size:14px;margin-top:12px}
+.agenda .ag-h{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap}
+.agenda .ag-h b{font-size:14px;margin-right:auto}
+.agenda .ag-h button:where(:not(.hgg-bulb)),.agenda label.btn{border:0;border-bottom:1px solid currentColor;border-radius:0;background:none;min-height:0;padding:2px 0;color:var(--ink);font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+.agenda .ag-src{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px}
+.agenda .ag-src span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--sub)}
+.agenda .ag-src button{border:0;background:none;color:var(--sub);cursor:pointer;font-size:12px;padding:2px 4px}
+.agenda .msg{color:var(--sub);font-size:12.5px;margin:8px 0 0}
 .agenda .msg:empty{display:none}
 </style>
 <script id="data" type="application/json">{{DATA}}</script>
@@ -439,13 +450,18 @@ main{padding-block:18px 48px}
     }
     return out;
   }
+  const jours = (d) => Math.max(0, Math.round((new Date(d + 'T12:00:00') - new Date(today() + 'T12:00:00')) / DAY));
+  const fmtC = (d) => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
+  // les autres échéances repérées : on peut en viser une
+  function suivantes(P) {
+    const list = echs().list.filter((e) => e.d >= today() && !(P && e.d === P.date && e.lab === P.label)).slice(0, 4);
+    return list.length ? `<ul class="suiv">${list.map((e) => `<li><span class="q">${fmtC(e.d)}</span><span class="n">${esc(e.t || e.lab)}<small>J-${jours(e.d)}</small></span><button type="button" data-use="${e.d}">Viser celle-ci</button></li>`).join('')}</ul>` : '';
+  }
   function agendaHtml() {
-    const E = echs(), list = E.list.filter((e) => e.d >= today());
-    const fmtD = (d) => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
-    return `<div class="agenda"><div class="ag-h"><b>Mon agenda <span data-bulb="">Le site repère dans ton agenda les DS et colles de géopolitique (titre avec « DS » ou « colle » et « géopo », « HGG » ou « GG ») et la prochaine devient automatiquement ton échéance.</span></b><button class="g" type="button" id="ag-g" data-net="Google Agenda demande une connexion internet (l'import d'un fichier .ics, lui, marche hors ligne).">${E.srcs['Google Agenda'] ? 'Actualiser' : 'Connecter'} Google Agenda</button><label class="btn" for="ag-f">${Object.keys(E.srcs).some((n) => n !== 'Google Agenda') ? 'Ajouter un autre .ics' : 'Importer des .ics (Pronote, Apple…)'}</label><input type="file" id="ag-f" accept=".ics,text/calendar" multiple hidden></div>` +
+    const E = echs();
+    return `<div class="agenda"><div class="ag-h"><b>Mon agenda <span data-bulb="">Le site repère dans ton agenda les DS et colles de géopolitique (titre avec « DS » ou « colle » et « géopo », « HGG » ou « GG ») et la prochaine devient automatiquement ton échéance.</span></b><button type="button" id="ag-g" data-net="Google Agenda demande une connexion internet (l'import d'un fichier .ics, lui, marche hors ligne).">${E.srcs['Google Agenda'] ? 'Actualiser' : 'Connecter'} Google Agenda</button><label class="btn" for="ag-f">Ajouter un .ics</label><input type="file" id="ag-f" accept=".ics,text/calendar" multiple hidden></div>` +
       (Object.keys(E.srcs).length ? `<div class="ag-src">${Object.keys(E.srcs).map((n) => `<span>${esc(n)} · ${E.srcs[n].list.filter((e) => e.d >= today()).length}<button type="button" data-rm="${esc(n)}" aria-label="Retirer ${esc(n)}">✕</button></span>`).join('')}</div>` : '') +
-      (list.length ? `<ul>${list.slice(0, 5).map((e, i) => `<li><span class="k${e.k === 'colle' ? ' c' : ''}">${e.k === 'colle' ? 'Colle' : 'DS'}</span><span>${esc(e.t || e.lab)}<small>${fmtD(e.d)} · J-${Math.max(0, Math.round((new Date(e.d + 'T12:00:00') - new Date(today() + 'T12:00:00')) / DAY))}</small></span>${i ? `<button type="button" data-use="${e.d}">Viser celle-ci</button>` : ''}</li>`).join('')}</ul>` : '') +
-      `<p class="msg" id="ag-m">${E.at ? `Dernière lecture le ${new Date(E.at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}.` : ''}</p></div>`;
+      `<p class="msg" id="ag-m"></p></div>`;
   }
   function bindAgenda() {
     const g = planEl.querySelector('#ag-g'), f = planEl.querySelector('#ag-f'), m = planEl.querySelector('#ag-m');
@@ -524,20 +540,21 @@ main{padding-block:18px 48px}
       // J-n en jours du calendrier, comme dans la liste de l'agenda (la veille : J-1)
       const jj = Math.max(0, Math.round((new Date(P.date + 'T12:00:00') - new Date(today() + 'T12:00:00')) / DAY));
       const lien = (t) => `href="${t.u}"${t.k ? ` data-k="${t.k}"` : ''}`;
-      h = `<div class="hm"><p class="hk">${next ? 'À faire maintenant' : 'Aujourd\'hui'}</p><h2>${esc(next ? next.b : 'Tout est fait pour aujourd\'hui')}</h2>` +
+      h = `<div class="hm"><p class="hk">${next ? 'À faire maintenant' : 'Aujourd\'hui'}</p><h2 data-ecrit="h-titre">${esc(next ? next.b : 'Tout est fait pour aujourd\'hui')}</h2>` +
         `<p class="hs">${esc(next ? next.s : 'Bravo. Un nouveau programme t\'attend demain.')}</p><a class="hgo" ${next ? lien(next) : 'href="revision.html"'}>${next ? 'Commencer' : 'Réviser quand même'} ${FLECHE}</a></div>` +
-        `<div class="hj"><b>${jj ? 'J-' + jj : 'Jour J'}</b><span>${esc(P.label)}<br> ${esc(frLong(P.date))}</span></div>` +
+        `<div class="hj"><b data-roule="h-j">${jj ? 'J-' + jj : 'Jour J'}</b><span>${esc(P.label)}<br> ${esc(frLong(P.date))}</span></div>` +
         `<div class="hr"><ul>${tasks.map((t) => `<li class="${t.d ? 'done' : ''}"><a ${lien(t)}><i>${t.d ? COCHE : ''}</i><span>${esc(t.b)}</span>${t.e ? `<em>${t.e}</em>` : ''}</a></li>`).join('')}</ul>` +
-        `<div class="barre"><i style="width:${Math.round(nd / tasks.length * 100)}%"></i></div><p class="compte">${nd} sur ${tasks.length} fait${nd > 1 ? 's' : ''} aujourd'hui.<span data-bulb="">Chaque exercice se coche tout seul une fois terminé (pas en ouvrant la page), et les quantités se recalculent chaque jour.</span></p></div>`;
+        `<div class="barre"><i data-monte="h-barre" style="width:${Math.round(nd / tasks.length * 100)}%"></i></div><p class="compte"><span data-roule="h-compte">${nd} sur ${tasks.length}</span> fait${nd > 1 ? 's' : ''} aujourd'hui.<span data-bulb="">Chaque exercice se coche tout seul une fois terminé (pas en ouvrant la page), et les quantités se recalculent chaque jour.</span></p></div>`;
     }
-    const av = [...heroEl.querySelectorAll(':scope > .av-trace, :scope > .av-avion')];
+    const av = [...heroEl.querySelectorAll(':scope > .av-avion')];
     heroEl.innerHTML = h;
     av.forEach((n) => heroEl.prepend(n));
     const c = document.getElementById('h-plan');
     if (c) c.addEventListener('click', () => { planEdit = true; drawPlan(); planEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-    if (!atterri) { atterri = true; requestAnimationFrame(() => window.HGG_AVION && HGG_AVION(heroEl, { delai: 350, y0: 44, y1: 18, duree: 4200 })); }
+    if (!atterri) { atterri = true; requestAnimationFrame(() => window.HGG_AVION && HGG_AVION(heroEl, { delai: 350, y0: 40, y1: 22, duree: 2800 })); }
   }
   // ---------- l'échéance, l'agenda et le rappel ----------
+  let cfgOpen = false;
   function drawPlan() {
     drawHero();
     const P = load(PKEY, null);
@@ -561,10 +578,14 @@ main{padding-block:18px 48px}
       const x = planEl.querySelector('#pl-x'); if (x) x.addEventListener('click', () => { localStorage.removeItem(PKEY); planEdit = false; drawPlan(); });
       return;
     }
-    planEl.innerHTML = `<div class="ph"><h2>Échéances</h2><button class="ed" type="button" id="pl-e">Modifier</button></div>` +
-      `<div class="pb"><p class="ech"><b>${esc(P.label)}</b><span>${esc(frLong(P.date))}${P.auto ? ' · repéré dans ton agenda' : ''}</span></p>${agendaHtml()}${rappelHtml()}</div>`;
+    const d = new Date(P.date + 'T12:00:00');
+    planEl.innerHTML = `<div class="ph"><h2>Échéances</h2><button class="roue" type="button" id="pl-r" aria-expanded="${cfgOpen}" aria-label="Configurer mes échéances" title="Configurer mes échéances"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.7 7.7 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.7 7.7 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.7 7.7 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.7 7.7 0 0 0 2.6-1.5l2.4 1 2-3.4z"/></svg></button></div>` +
+      `<div class="pb"><div class="cfg" id="pl-c"${cfgOpen ? '' : ' hidden'}><button type="button" class="btn" id="pl-e">Modifier la date ou les chapitres</button>${agendaHtml()}${rappelHtml()}</div>` +
+      `<div class="gdate"><p class="quand"><b data-roule="e-j">${d.getDate()}</b><span>${d.toLocaleDateString('fr-FR', { month: 'long' })}</span></p><p class="quoi"><b>${esc(P.label)}</b><span>${d.toLocaleDateString('fr-FR', { weekday: 'long' })} · <em data-roule="e-n">${jours(P.date) ? 'J-' + jours(P.date) : 'Jour J'}</em></span></p></div>` +
+      `${suivantes(P)}</div>`;
     bindRappel(); bindAgenda();
     planEl.querySelector('#pl-e').addEventListener('click', () => { planEdit = true; drawPlan(); });
+    planEl.querySelector('#pl-r').addEventListener('click', (e) => { cfgOpen = !cfgOpen; e.currentTarget.setAttribute('aria-expanded', cfgOpen); planEl.querySelector('#pl-c').hidden = !cfgOpen; });
   }
   setTimeout(() => { addClassDs(); autoPlan(); drawPlan(); }, 0);
   // retour sur la page (bouton Précédent) : on remet le programme du jour à jour
@@ -626,14 +647,14 @@ main{padding-block:18px 48px}
     }
     const src = sources(), top = src.length ? src[0].v : 1;
     const wasOpen = {}; rankEl.querySelectorAll('details[data-d]').forEach((d) => { wasOpen[d.dataset.d] = d.open; });   // un volet ouvert le reste quand le classement arrive
-    rankEl.innerHTML = `<div class="rh"><h2>Classement</h2><div class="me">${pos >= 0 ? `${pos + 1}<sup style="font-size:.5em">${pos ? 'e' : 'er'}</sup>` : '–'}<small>${B ? `sur ${B.length} joueur${B.length > 1 ? 's' : ''}${boardMode === 'sem' ? ' cette semaine' : ''}` : 'aux points'}</small></div></div>` +
-      `<div class="rb"><div class="gr">${med(k, 'big here')}<div><b>${esc(GRADES[k].t)}</b><small>Ton titre, avec ${fmt(xp)} points</small></div></div>` +
-      (nx ? `<div class="gj"><p><span>Prochain titre : <b>${esc(nx.t)}</b></span><span>encore ${fmt(nx.xp - xp)} pts</span></p><div class="gbar" role="img" aria-label="${fmt(xp)} points sur ${fmt(nx.xp)}"><i style="width:${Math.max(1, Math.round((xp - GRADES[k].xp) / (nx.xp - GRADES[k].xp) * 100))}%"></i></div><p class="bornes"><span>${fmt(GRADES[k].xp)} pts</span><span>${fmt(nx.xp)} pts</span></p></div>`
+    rankEl.innerHTML = `<div class="rh"><h2>Classement</h2><div class="me" data-roule="r-pos">${pos >= 0 ? `${pos + 1}<sup style="font-size:.5em">${pos ? 'e' : 'er'}</sup>` : '–'}<small>${B ? `sur ${B.length} joueur${B.length > 1 ? 's' : ''}${boardMode === 'sem' ? ' cette semaine' : ''}` : 'aux points'}</small></div></div>` +
+      `<div class="rb"><div class="gr">${med(k, 'big here')}<div><b>${esc(GRADES[k].t)}</b><small data-roule="r-pts">Ton titre, avec ${fmt(xp)} points</small></div></div>` +
+      (nx ? `<div class="gj"><p><span>Prochain titre : <b>${esc(nx.t)}</b></span><span data-roule="r-reste">encore ${fmt(nx.xp - xp)} pts</span></p><div class="gbar" role="img" aria-label="${fmt(xp)} points sur ${fmt(nx.xp)}"><i data-monte="r-barre" style="width:${Math.max(1, Math.round((xp - GRADES[k].xp) / (nx.xp - GRADES[k].xp) * 100))}%"></i></div><p class="bornes"><span>${fmt(GRADES[k].xp)} pts</span><span>${fmt(nx.xp)} pts</span></p></div>`
         : '<div class="gj"><p><span>Titre le plus haut : chapeau !</span></p></div>') +
-      `<div class="rk-now"><div><b>+${fmt(td)}</b><small>aujourd'hui</small></div><div><b>+${fmt(wk)}</b><small>cette semaine</small></div><div><b>${(sh * 100).toFixed(1).replace('.', ',')} %</b><small>du programme maîtrisé</small></div></div>` +
+      `<div class="rk-now"><div><b data-roule="r-jour">+${fmt(td)}</b><small>aujourd'hui</small></div><div><b data-roule="r-sem">+${fmt(wk)}</b><small>cette semaine</small></div><div><b data-roule="r-part">${(sh * 100).toFixed(1).replace('.', ',')} %</b><small>du programme maîtrisé</small></div></div>` +
       `<div class="rk-seg" role="tablist" aria-label="Classement">${[['tout', 'Depuis le début'], ['sem', 'Cette semaine']].map(([m, t]) => `<button type="button" role="tab" data-bm="${m}" aria-selected="${boardMode === m}">${t}</button>`).join('')}</div>` +
       (list || `<p class="msg">${boardErr || (!me ? 'Connecte-toi (menu ☰) pour apparaître au classement.' : B ? (boardMode === 'sem' ? 'Personne n\'a encore gagné de points cette semaine.' : 'Personne au classement pour l\'instant.') : 'Chargement du classement…')}</p>`) +
-      (src.length ? `<details class="rk-det" data-d="src"${wasOpen.src ? ' open' : ''}><summary>D'où viennent tes points</summary><ul class="rk-src">${src.map((x) => `<li><span>${esc(x.t)}</span><i><u style="width:${Math.max(1.5, x.v / top * 100).toFixed(1)}%"></u></i><b>${fmt(x.v)}</b></li>`).join('')}</ul></details>` : '') +
+      (src.length ? `<details class="rk-det" data-d="src"${wasOpen.src ? ' open' : ''}><summary>D'où viennent tes points</summary><ul class="rk-src">${src.map((x) => `<li><span>${esc(x.t)}</span><i><u data-monte="r-src-${x.k}" style="width:${Math.max(1.5, x.v / top * 100).toFixed(1)}%"></u></i><b>${fmt(x.v)}</b></li>`).join('')}</ul></details>` : '') +
       `<details class="rk-det" id="points" data-d="bar"${wasOpen.bar || (wasOpen.bar == null && location.hash === '#points') ? ' open' : ''}><summary>Barème : ce que rapporte chaque exercice</summary><dl class="rk-bar">${BAREME.map(([t, d]) => `<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join('')}</dl>` +
       `<p class="rk-how">Tous les exercices du site rapportent des points, qui s'affichent en direct (★ en haut à droite). Ton titre suit uniquement tes points ; la part du programme des deux ans maîtrisée est affichée à côté.</p></details>` +
       `<details class="rk-det" data-d="lad"${wasOpen.lad ? ' open' : ''}><summary>Les ${GRADES.length} grades</summary><ol class="rk-lad">${GRADES.map((G, i) => `<li class="${i <= k ? 'got' : ''}">${med(i, i > k ? 'lock' : i === k ? 'here' : '')}<span><b>${esc(G.t)}</b><small>${i ? fmt(G.xp) + ' pts' : 'dès le départ'}</small></span></li>`).join('')}</ol></details></div>`;
@@ -708,7 +729,7 @@ main{padding-block:18px 48px}
     });
     // déroulé circulaire à l'arrivée : un masque découvre l'anneau dans le sens des aiguilles d'une montre
     const L = (2 * Math.PI * 50).toFixed(1);
-    return `<svg viewBox="0 0 140 140" role="img" aria-label="Répartition des ${tot} cartes"><mask id="dmask"><circle class="dm" cx="70" cy="70" r="50" fill="none" stroke="#fff" stroke-width="34" transform="rotate(-90 70 70)" style="--len:${L};stroke-dasharray:${L}"/></mask><g mask="url(#dmask)">${g}</g><text class="tot" x="70" y="72" text-anchor="middle" data-count="${tot}">${tot}</text><text class="totl" x="70" y="88" text-anchor="middle">cartes</text></svg>`;
+    return `<svg viewBox="0 0 140 140" role="img" aria-label="Répartition des ${tot} cartes"><mask id="dmask"><circle class="dm" cx="70" cy="70" r="50" fill="none" stroke="#fff" stroke-width="34" transform="rotate(-90 70 70)" style="--len:${L};stroke-dasharray:${L}"/></mask><g mask="url(#dmask)">${g}</g><text class="tot" x="70" y="72" text-anchor="middle" data-roule="donut">${tot}</text><text class="totl" x="70" y="88" text-anchor="middle">cartes</text></svg>`;
   }
   // compteur de vitesse : l'arc est découpé selon l'état des cartes, l'aiguille montre la part déjà vue
   function gauge(cnt) {
@@ -728,7 +749,7 @@ main{padding-block:18px 48px}
     }
     const seen = tot - cnt[0], ang = seen / tot * SW;
     g += `<g class="ndl" style="--a:${ang.toFixed(1)}deg"><line x1="${C}" y1="${C}" x2="${P(R - 20, A0)[0]}" y2="${P(R - 20, A0)[1]}"/></g><circle class="hub" cx="${C}" cy="${C}" r="5"/>`;
-    g += `<text class="big" x="${C}" y="${C + 44}" text-anchor="middle" data-count="${Math.round(seen / tot * 100)}">${Math.round(seen / tot * 100)} %</text><text class="lbl" x="${C}" y="${C + 58}" text-anchor="middle">des ${tot} cartes vues</text>`;
+    g += `<text class="big" x="${C}" y="${C + 44}" text-anchor="middle" data-roule="jauge">${Math.round(seen / tot * 100)} %</text><text class="lbl" x="${C}" y="${C + 58}" text-anchor="middle">des ${tot} cartes vues</text>`;
     return `<svg viewBox="0 -2 200 168" role="img" aria-label="${seen} cartes vues sur ${tot}">${g}</svg>`;
   }
   function calendar(L, year) {
@@ -786,7 +807,7 @@ main{padding-block:18px 48px}
     }).filter((x) => x.n);
     const tot = cards.length || 1;
     sp.innerHTML = `<div class="dash">` +
-      `<div class="tiles">${tiles.map(([v, l, c]) => `<div class="tile${c ? ' ' + c : ''}"><b>${v}</b><span>${l}</span></div>`).join('')}</div>` +
+      `<div class="tiles">${tiles.map(([v, l, c], i) => `<div class="tile${c ? ' ' + c : ''}"><b data-roule="t${i}">${v}</b><span>${l}</span></div>`).join('')}</div>` +
       `<div class="chart p-cards"><h3>Nombre de cartes</h3><div class="pie">${donut(cnt)}<table class="ptab">${cnt.map((v, i) => `<tr><td><i style="background:var(--c${i})"></i>${STATE5[i]}</td><td class="r">${v}</td><td class="p">${(v / tot * 100).toFixed(1).replace('.', ',')} %</td></tr>`).join('')}<tr><td>Total</td><td class="r">${cards.length}</td><td></td></tr></table></div></div>` +
       `<div class="chart p-cal"><div class="calhd"><h3>Calendrier des révisions</h3><span class="yr"><button type="button" data-y="-1" aria-label="Année précédente"${calYear <= y0 ? ' disabled' : ''}>◀</button>${calYear}<button type="button" data-y="1" aria-label="Année suivante"${calYear >= new Date().getFullYear() ? ' disabled' : ''}>▶</button></span></div>` +
       calendar(L, calYear) +
@@ -817,10 +838,11 @@ main{padding-block:18px 48px}
 
 
   function renderFc() { stats(); }
-  // à l'ouverture des statistiques, les graphiques se dessinent
+  // les graphiques s'animent quand on arrive dessus
   const statsEl = document.getElementById('stats');
-  statsEl.addEventListener('toggle', () => { const ck = document.getElementById('fc'); ck.classList.remove('go'); if (statsEl.open) { void ck.offsetWidth; ck.classList.add('go'); } });
-  if (location.hash === '#stats') statsEl.open = true;
+  if (window.IntersectionObserver) new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { sp.classList.add('go'); o.disconnect(); } }).observe(sp);
+  else sp.classList.add('go');
+  if (location.hash === '#stats') setTimeout(() => statsEl.scrollIntoView({ block: 'start' }), 60);
   renderFc();
   addEventListener('hgg-sync', () => { SRS = load('hgg-srs', {}); renderFc(); });
   const LV = ['Pas encore vu', 'Lu', 'Travaillé', 'Maîtrisé'];
@@ -844,15 +866,14 @@ main{padding-block:18px 48px}
     const chs = compute(), all = chs.flatMap((c) => c.items), n = all.length;
     const cnt = [0, 0, 0, 0]; all.forEach((x) => cnt[x.lv]++);
     const seen = cnt[1] + cnt[2] + cnt[3], worked = cnt[2] + cnt[3], pct = (a, b) => (b ? Math.round(a / b * 100) : 0);
-    const prio = all.filter((x) => x.lv === 2).slice(0, 12);
     document.getElementById('main').innerHTML =
       `<div class="tiles">
-        <div class="tile"><b>${seen} / ${n}</b><span>articles lus au moins une fois</span></div>
-        <div class="tile"><b>${worked}</b><span>articles travaillés en exercice</span></div>
-        <div class="tile"><b>${cnt[3]}</b><span>articles maîtrisés</span></div>
-        <div class="tile"><b>${pct(cnt[3], n)} %</b><span>du programme maîtrisé</span></div>
+        <div class="tile"><b data-roule="p0">${seen} / ${n}</b><span>articles lus au moins une fois</span></div>
+        <div class="tile"><b data-roule="p1">${worked}</b><span>articles travaillés en exercice</span></div>
+        <div class="tile"><b data-roule="p2">${cnt[3]}</b><span>articles maîtrisés</span></div>
+        <div class="tile"><b data-roule="p3">${pct(cnt[3], n)} %</b><span>du programme maîtrisé</span></div>
       </div>` +
-      `<div class="box"><h2>Par chapitre</h2><p class="cap" data-bulb="" data-bulb-at="prev">Clique sur un chapitre pour voir l'état de chaque article et l'ouvrir.</p>` +
+      `<details class="box parch"${document.querySelector('.parch[open]') ? ' open' : ''}><summary><h2>Maîtrise par chapitre</h2><i aria-hidden="true">+</i></summary>` +
       chs.map((c) => {
         const k = [0, 0, 0, 0]; c.items.forEach((x) => k[x.lv]++);
         const N = c.items.length;
@@ -861,11 +882,7 @@ main{padding-block:18px 48px}
           `<span class="pct">${pct(k[3], N)} %</span></summary>` +
           `<div class="items">${[...c.items].sort((a, b) => b.lv - a.lv).map((x) => `<a href="cours/${encodeURIComponent(c.f.file)}#${encodeURIComponent(x.a)}" title="${LV[x.lv]}${x.why.length ? ' · ' + esc(x.why.join(', ')) : ''}"><i style="background:${COL[x.lv]};${x.lv ? '' : 'border:1px solid var(--line)'}"></i>${esc(x.t)}</a>`).join('')}</div></details>`;
       }).join('') +
-      `<div class="legend">${[3, 2, 1, 0].map((l) => `<span><i class="${l ? '' : 'l0'}" style="${l ? 'background:' + COL[l] : ''}"></i>${LV[l]}</span>`).join('')}</div></div>` +
-      `<div class="box"><h2>À travailler en priorité</h2><p class="cap" data-bulb="" data-bulb-at="prev">Articles déjà travaillés mais pas encore maîtrisés.</p>` +
-      (prio.length ? `<ol class="prio">${prio.map((x) => { const f = chs.find((c) => c.items.includes(x)).f; return `<li><a href="cours/${encodeURIComponent(f.file)}#${encodeURIComponent(x.a)}">${esc(x.t)}</a><span>${f.n}. ${esc(f.t)} · ${esc(x.why.join(', '))}</span></li>`; }).join('')}</ol>`
-        : '<p>Rien pour l\'instant : lance un exercice pour que tes points faibles apparaissent ici.</p>') +
-      `<div class="tools"><a class="btn" href="revision.html">Flashcards</a><a class="btn" href="exercices.html#page-blanche">Page blanche</a><a class="btn" href="placer.html">Placer</a></div></div>`;
+      `<div class="legend">${[3, 2, 1, 0].map((l) => `<span><i class="${l ? '' : 'l0'}" style="${l ? 'background:' + COL[l] : ''}"></i>${LV[l]}</span>`).join('')}</div></details>`;
   }
   draw();
   addEventListener('hgg-sync', draw);

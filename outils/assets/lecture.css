@@ -76,8 +76,11 @@ a.autolink{cursor:pointer}
 }
 
 /* « Me tester » */
-#hgg-dock a.quiz{background:rgba(255,255,255,.14)}
-#hgg-dock a.quiz:hover{background:rgba(255,255,255,.22)}
+/* les boutons en bas à droite restent discrets : la couleur claire du thème, jamais celle qui contraste */
+#hgg-dock{background:var(--bg2,#f4f7fb)!important;border:1px solid var(--line,#e6eaf1)!important;box-shadow:0 8px 24px -18px rgba(0,0,0,.35)!important}
+#hgg-dock a{color:var(--ink,#0f1b33)!important}
+#hgg-dock a+a{border-left-color:var(--line,#e6eaf1)}
+#hgg-dock a:hover,#hgg-dock a.quiz:hover{background:var(--line,#e6eaf1)}
 html.hgg-quiz .entry span.date:not(.qz-rv),html.hgg-quiz .entry span.person:not(.qz-rv),html.hgg-quiz .entry span.place:not(.qz-rv),html.hgg-quiz .entry span.chiffre:not(.qz-rv),html.hgg-quiz .entry .pts span.term:not(.qz-rv){color:transparent!important;background:color-mix(in srgb,currentColor 0%,#D0D8E5)!important;border-radius:4px;cursor:pointer;text-decoration:none;user-select:none;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)}
 html.hgg-quiz[data-theme=dark] .entry span.date:not(.qz-rv),html.hgg-quiz[data-theme=dark] .entry span.person:not(.qz-rv),html.hgg-quiz[data-theme=dark] .entry span.place:not(.qz-rv),html.hgg-quiz[data-theme=dark] .entry span.chiffre:not(.qz-rv),html.hgg-quiz[data-theme=dark] .entry .pts span.term:not(.qz-rv){background:#2C3854!important}
 html.hgg-quiz .qz-rv{animation:qzr .35s ease-out}

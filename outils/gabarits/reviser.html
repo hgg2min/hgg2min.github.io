@@ -115,9 +115,9 @@ a:hover > .gbtn svg,a:hover .fleche{transform:translateX(5px)}
 
   <a class="tdb" id="tdb" href="progression.html">
     <span class="tt"><span><b>Tableau de bord</b><small>Ton plan, ton classement, ta progression</small></span><svg class="fleche" viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h28M24 1l5 4-5 4"/></svg></span>
-    <span class="st"><b id="t-j">–</b><small id="t-jl">aucune échéance repérée</small></span>
-    <span class="st"><b id="t-p">0</b><small>points</small></span>
-    <span class="st"><b id="t-d">0</b><small>points aujourd'hui</small></span>
+    <span class="st"><b id="t-j" data-roule="t-j">–</b><small id="t-jl">aucune échéance repérée</small></span>
+    <span class="st"><b id="t-p" data-roule="t-p">0</b><small>points</small></span>
+    <span class="st"><b id="t-d" data-roule="t-d">0</b><small>points aujourd'hui</small></span>
     <svg class="fleche" viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h28M24 1l5 4-5 4"/></svg>
   </a>
 
@@ -214,7 +214,9 @@ a:hover > .gbtn svg,a:hover .fleche{transform:translateX(5px)}
     const P = ld('hgg-plan'), today = new Date(); if (today.getHours() < 4) today.setDate(today.getDate() - 1);
     const jour = today.toISOString().slice(0, 10);
     // le plan, sinon la prochaine échéance repérée dans l'agenda
-    const E = ld('hgg-echeances'), e = P && P.date >= jour ? { d: P.date, lab: P.label } : E && E.list && E.list.find((x) => x.d >= jour);
+    // (avec le planning des DS de la classe, sauf si tu l'as retiré)
+    const E = ld('hgg-echeances'), C = window.HGG_DS && !(E && E.srcs && E.srcs[HGG_DS.nom]) && localStorage.getItem('hgg-ds-off') !== '1' ? HGG_DS.hgg.map((x) => ({ d: x.d, lab: /blanc/i.test(x.t) ? 'Concours blanc' : 'DS de géopolitique' })) : [];
+    const e = P && P.date >= jour ? { d: P.date, lab: P.label } : [...((E && E.list) || []), ...C].filter((x) => x.d >= jour).sort((a, b) => a.d.localeCompare(b.d))[0];
     if (e) {
       const j = Math.max(0, Math.round((new Date(e.d + 'T12:00:00') - new Date(jour + 'T12:00:00')) / 86400000));
       set('t-j', j ? 'J-' + j : 'Jour J'); set('t-jl', e.lab);
@@ -230,7 +232,7 @@ a:hover > .gbtn svg,a:hover .fleche{transform:translateX(5px)}
   tout(); addEventListener('pageshow', tout); addEventListener('hgg-sync', tout); addEventListener('load', erreurs);
   // un seul volet de rédaction ouvert à la fois (pour les navigateurs sans l'attribut « name »)
   document.querySelectorAll('details.ec').forEach((d) => d.addEventListener('toggle', () => { if (d.open) document.querySelectorAll('details.ec').forEach((o) => { if (o !== d) o.open = false; }); }));
-  HGG_AVION($('tdb'), { delai: 500, y0: 38, y1: 13 });
+  HGG_AVION($('tdb'), { delai: 500, y0: 30, y1: 16 });
 }
 </script>
 
