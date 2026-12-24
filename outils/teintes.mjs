@@ -63,7 +63,6 @@ ${s} .hero .barre i,${s} #hgg-prog .fill span{background:${c}!important}
 ${s} .hero .hj b{color:${c}!important}
 ${s} .hero .hr .done i{background:${c}!important;border-color:${c}!important}
 ${s} .hero .hr i svg{stroke:${o}!important}
-${s} :is(.lhead h1,.sec,.st-t,#stats .sect,#main .sect,.plan .ph h2,.rank .rh h2,.chart h3,.tdb .tt b,.hgg-crumb b){color:color-mix(in srgb,${c} 82%,var(--ink))!important}
 ${s} :is(.it .ic,.ec .ic){color:${c}!important}
 ${s} :is(.gf,.gs,.ec,.tdb){border-top:3px solid ${c}!important}
 ${s} :is(.gf,.gs) .gbtn{border-color:${c}!important;background:color-mix(in srgb,${c} 12%,transparent)!important}
@@ -84,8 +83,8 @@ ${contraste(nuit, ctaN, surN)}`;
     css += `\n${q} .gk,${q} small,${h} .hk,${h} .hs,${h} .hj span{color:${p.clair}!important;opacity:1!important}`;
   }
   if (p.grad) {
-    // l'or en texte vire au marron : les titres et les chiffres restent à l'encre, l'or est sur les traits et les icônes
-    css += `\n${S} :is(.lhead h1,.sec,.st-t,#stats .sect,#main .sect,.plan .ph h2,.rank .rh h2,.chart h3,.tdb .tt b,.hgg-crumb b,.gdate .quand b,.tile b,.rk-now b){color:var(--ink)!important}`;
+    // l'or en texte vire au marron : les chiffres restent à l'encre
+    css += `\n${S} :is(.gdate .quand b,.tile b,.rk-now b){color:var(--ink)!important}`;
     // l'or : un métal calme, et un reflet qui suit la souris (--mx, --my posés par theme.js)
     const b = `${S} .gq .gbtn,${S} .hero .hgo,${S}[data-page] .btn.primary`;
     const lum = 'radial-gradient(130px circle at var(--mx,-300px) var(--my,-300px),rgba(255,251,230,.95),rgba(255,240,180,.35) 45%,rgba(255,240,180,0) 72%)';

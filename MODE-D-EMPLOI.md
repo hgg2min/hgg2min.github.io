@@ -424,7 +424,7 @@ Sur la page **Outils de révision**, le bloc du quiz montre l'image du chapitre 
 
 ## Couleur d'ambiance
 
-Avec une ambiance autre que Bleu nuit, sa couleur se voit sur les titres, les icônes des outils, les traits des blocs, le bandeau Tableau de bord, les chiffres et l'escalier des titres. Les deux boutons de l'accueil restent de la même couleur sombre.
+Avec une ambiance autre que Bleu nuit, sa couleur se voit sur les icônes des outils, les traits des blocs, le bandeau Tableau de bord, les chiffres et l'escalier des grades. Les titres restent de la couleur foncée. Les deux boutons de l'accueil restent de la même couleur sombre.
 
 ## Barre du haut et outils de révision
 En haut à gauche : ☰ menu, accueil, lexique, et la toque **Outils de révision**, qui ouvre la page où l'on choisit son exercice (voir « Organisation des outils de révision »).
