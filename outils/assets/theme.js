@@ -40,9 +40,9 @@
     '.hgg-amb button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;border:1.5px solid transparent;border-radius:10px;background:none;color:inherit;font:600 11.5px Inter,system-ui,sans-serif;cursor:pointer}' +
     '.hgg-amb button i{display:block;width:100%;height:26px;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}' +
     '.hgg-amb button[aria-pressed=true]{border-color:currentColor}' +
-    '.hgg-ts{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:rgba(127,127,127,.14);border-radius:9px;padding:3px}' +
-    '.hgg-ts button{border:0;border-radius:7px;padding:6px 2px;background:none;color:inherit;cursor:pointer;font-weight:700;font-family:Inter,system-ui,sans-serif}' +
-    '.hgg-ts button[aria-pressed=true]{background:rgba(255,255,255,.95);color:#0f1b33;box-shadow:0 1px 3px rgba(15,27,51,.16)}';
+    '.hgg-ts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}' +
+    '.hgg-ts button{border:0;border-bottom:2px solid transparent;padding:6px 2px;background:none;color:inherit;cursor:pointer;font-weight:700;font-family:Inter,system-ui,sans-serif}' +
+    '.hgg-ts button[aria-pressed=true]{border-bottom-color:currentColor}';
   var ambSt = document.createElement('style'); ambSt.textContent = ambCss; document.head.appendChild(ambSt);
   function applyA() { root.setAttribute('data-amb', getA()); var t = getT(); if (t === 'm') root.removeAttribute('data-ts'); else root.setAttribute('data-ts', t); }
   applyA();

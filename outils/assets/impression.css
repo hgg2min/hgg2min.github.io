@@ -19,12 +19,12 @@
   .introbox{max-width:none;margin:14mm 0 0;font-size:11.5pt;line-height:1.6;padding:6mm 8mm}
   .introbox-title{font-size:9pt}
   .legend{display:grid;grid-template-columns:1fr 1fr;gap:3mm 8mm;justify-content:stretch;margin-top:10mm;font-size:10.5pt;
-    border:1px solid #E6EAF1;border-radius:10px;padding:5mm 8mm;text-align:left}
+    border-block:1px solid #E6EAF1;padding:5mm 0;text-align:left}
   .legend::before{content:"Code couleur";grid-column:1/-1;font-weight:700;font-size:9.5pt;color:#4A5468}
   .legend i{width:4.5mm;height:4.5mm}
 
   /* bandeaux de partie : jamais seuls en bas de page */
-  .partband{font-size:15pt;padding:2.5mm 5mm;margin:4mm 0 3mm;border-radius:6px;break-before:auto;break-after:avoid}
+  .partband{font-size:15pt;padding:2.5mm 5mm;margin:4mm 0 3mm;break-before:auto;break-after:avoid}
   /* le lexique commence page 2, l'index sur une nouvelle page */
   .masthead + .partband,.partband.idxband{break-before:page;margin-top:0}
   .partband .sub{font-size:9.5pt}
@@ -33,7 +33,7 @@
   #intro{break-before:page}
   .hdr{font-size:8pt;margin-top:4mm;break-after:avoid}
   .rule{height:2px;margin-bottom:2mm;break-after:avoid}
-  h1{font-size:15pt;padding:1.5mm 4mm;border-radius:6px;break-after:avoid}
+  h1{font-size:15pt;padding:1.5mm 4mm;break-after:avoid}
   .sub2{font-size:9.5pt;margin-bottom:2mm;break-after:avoid}
   .wash{padding:0 3mm;break-after:avoid}
   h2{font-size:12pt;margin:4mm 0 1mm;break-after:avoid}

@@ -186,37 +186,39 @@
   }
 
   // ---------- barre du haut ----------
-  // couleur de chaque lien : celle de sa partie, ou celle du code couleur pour le lexique et l'index
-  var PART = { 'grp-I': '#1f3a68', 'grp-II': '#2f5a9a', 'grp-III': '#3c6f8c', 'grp-IV': '#515a86', 'grp-V': '#2c5a66', 'grp-VI': '#58708f', 'grp-VII': '#3b4766', 'grp-idx': '#5A6478' };
-  var CODE = { '#lex-notions': '#2A9D92', '#acteurs': '#1E7A4C', '#chiffres': '#9C7A1E', '#espaces': '#C23B82' };
+  // la barre d'avancement ne montre que le plan : une couleur par grande partie (les mêmes bleus sobres que les fiches),
+  // le lexique, l'introduction et les index en gris
+  var PART = { 'grp-I': 'light-dark(#1f3a68,#5b7fc4)', 'grp-II': 'light-dark(#2f5a9a,#7aa2e3)', 'grp-III': 'light-dark(#3c6f8c,#74aac6)', 'grp-IV': 'light-dark(#515a86,#969fd0)',
+    'grp-V': 'light-dark(#2c5a66,#6aa9b3)', 'grp-VI': 'light-dark(#58708f,#9db3d1)', 'grp-VII': 'light-dark(#3b4766,#7f8db3)' };
+  var GRIS = 'light-dark(#aab3c6,#414b60)';
   var items = [];
   bar.querySelectorAll('a[href^="#"]').forEach(function (a) {
     var t = document.getElementById(a.getAttribute('href').slice(1));
     if (!t) return;
-    var code = CODE[a.getAttribute('href')];
-    var color = code || PART[a.parentElement.className] || '#7C869B';
+    var group = PART[a.parentElement.className] ? a.parentElement.className : '';
+    var color = group ? PART[group] : GRIS;
     a.style.setProperty('--hgg-on', color);
-    if (code) a.style.borderBottomColor = code;
-    items.push({ a: a, t: t, color: color });
+    items.push({ a: a, t: t, color: color, group: group || (a.getAttribute('href') === '#intro' ? 'intro' : 'idx') });
   });
 
   // titre de la partie en cours + pourcentage lu (grand écran)
   bar.insertAdjacentHTML('beforeend', '<span class="hgg-cur"><i></i><span class="ti"></span><b class="pc"></b></span>');
   var cur = bar.querySelector('.hgg-cur');
 
-  // frise de progression colorée par partie, sous la barre
+  // barre d'avancement, sous la barre : un segment par sous-partie, un petit écart entre les grandes parties
   var prog = document.createElement('div');
   prog.id = 'hgg-prog';
-  prog.innerHTML = '<div class="trk"></div><div class="fill"></div><div class="dot"></div>';
+  prog.innerHTML = '<div class="trk"></div><div class="fill"></div>';
   document.body.appendChild(prog);
-  var fill = prog.querySelector('.fill'), dot = prog.querySelector('.dot');
+  var fill = prog.querySelector('.fill');
 
   function drawTrack() {
     var H = document.documentElement.scrollHeight, html = '';
     items.forEach(function (it, k) {
       var top = it.t.getBoundingClientRect().top + window.scrollY;
       var next = items[k + 1] ? items[k + 1].t.getBoundingClientRect().top + window.scrollY : H;
-      html += '<span style="left:' + (top / H * 100) + '%;width:' + ((next - top) / H * 100) + '%;background:' + it.color + '"></span>';
+      var debut = !items[k - 1] || items[k - 1].group !== it.group;
+      html += '<span class="' + (debut ? 'debut' : '') + '" style="left:' + (top / H * 100) + '%;width:' + ((next - top) / H * 100) + '%;background:' + it.color + '"></span>';
     });
     prog.querySelector('.trk').innerHTML = fill.innerHTML = html;
   }
@@ -228,19 +230,14 @@
     items.forEach(function (it, k) { if (it.t.getBoundingClientRect().top <= y) i = k; });
     var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     var p = Math.min(100, Math.max(0, window.scrollY / max * 100));
-    var color = i >= 0 ? items[i].color : '#7C869B';
+    var color = i >= 0 ? items[i].color : GRIS;
     fill.style.clipPath = 'inset(0 ' + (100 - p) + '% 0 0)';
-    dot.style.left = p + '%';
-    dot.style.background = color;
     cur.querySelector('.pc').textContent = Math.round(p) + ' %';
     if (i === last) return;
     last = i;
     items.forEach(function (it, k) { it.a.classList.toggle('hgg-on', k === i); });
     if (i < 0) return;
     var a = items[i].a, h = items[i].t.querySelector('h1');
-    a.classList.remove('hgg-bump');
-    void a.offsetWidth; // relance l'animation
-    a.classList.add('hgg-bump');
     cur.querySelector('.ti').textContent = h ? txt(h) : txt(a);
     cur.querySelector('i').style.background = color;
     if (bar.scrollWidth > bar.clientWidth) {

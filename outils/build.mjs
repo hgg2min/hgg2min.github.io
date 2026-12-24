@@ -245,9 +245,11 @@ const PRECO = (m) => '<link rel="preconnect" href="https://fonts.gstatic.com" cr
 // version des icônes dans l'adresse : Safari et l'écran d'accueil reprennent le nouveau logo dès qu'il change
 const ICON_V = createHash('md5').update(fs.readFileSync(path.join(ASSETS, 'icone-180.png'))).update(fs.readFileSync(path.join(ASSETS, 'logo.svg'))).digest('hex').slice(0, 8);
 const NAV = (base, here) => `<link rel="manifest" href="${base}manifest.webmanifest?v=${ICON_V}">\n<link rel="icon" href="${base}assets/icone.svg?v=${ICON_V}" type="image/svg+xml">\n<link rel="icon" href="${base}assets/icone-32.png?v=${ICON_V}" type="image/png" sizes="32x32">\n<link rel="icon" href="${base}assets/icone-64.png?v=${ICON_V}" type="image/png" sizes="64x64">\n<link rel="apple-touch-icon" sizes="180x180" href="${base}assets/icone-180.png?v=${ICON_V}">\n<meta name="theme-color" content="#0F1B33">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<script>window.HGG_NAV = ${JSON.stringify(NAV_DATA).replace(/</g, '\\u003c')}; window.HGG_BASE = '${base}'; window.HGG_HERE = '${here}';</script>\n<script>\n${asset('nav.js')}</script>\n<script>\n${asset('signaler.js')}</script>\n<script type="module">\n${asset('sync.js')}</script>\n`;
+// Style plat « sans bulles » : posé après le style de chaque page (sauf l'accueil, qui garde le sien), voir outils/assets/plat.css
+const PLAT = (page) => `<script>document.documentElement.dataset.page = '${page}';</script>\n<style>\n${asset('plat.css')}</style>\n`;
 const tpl = (name, vars, here = name === 'accueil.html' ? 'index.html' : name) => fs.readFileSync(path.join(TPL, name), 'utf8')
   .replace(/\{\{(\w+)\}\}/g, (_, k) => vars[k] ?? '')
-  .replace('</head>', THEME + NAV('', here) + '</head>')
+  .replace('</head>', THEME + NAV('', here) + (name === 'accueil.html' ? '' : PLAT(name.replace(/\.html$/, ''))) + '</head>')
   .replace('href="assets/site.css"', `href="assets/site.css?v=${CSS_V}"`)
   .replace(/<link[^>]*fonts\.googleapis\.com\/css2/, PRECO);
 
@@ -297,7 +299,7 @@ ${READ}`;
 for (const f of fiches) {
   const h = withPrint(f.html);
   fs.writeFileSync(path.join(OUT, 'telechargements', f.file), h);
-  fs.writeFileSync(path.join(OUT, 'cours', f.file), h.replace(/<link[^>]*fonts\.googleapis\.com\/css2/, PRECO).replace('</head>', THEME + NAV('../', `cours/${f.file}`) + '</head>').replace('</body>', dock(f) + '</body>'));
+  fs.writeFileSync(path.join(OUT, 'cours', f.file), h.replace(/<link[^>]*fonts\.googleapis\.com\/css2/, PRECO).replace('</head>', THEME + NAV('../', `cours/${f.file}`) + PLAT('fiche') + '</head>').replace('</body>', dock(f) + '</body>'));
 }
 
 // Accueil

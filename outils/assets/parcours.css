@@ -347,3 +347,26 @@ a.th:hover{transform:translateY(-4px);border-color:var(--ink)}
   .mod-img img{transition:none}
 }
 @media print{.vue{display:none}}
+
+/* ---------- style plat, sans bulles (24/12) : des filets et des titres, plus de cartes arrondies ni d'ombres.
+   La recherche et « S'entraîner » gardent exprès leur forme ronde d'origine. ---------- */
+body.ciel .mod-img,body.ciel .mod-img img,body.ciel .voy-courbe,body.ciel .th{border-radius:0}
+body.ciel .voy-act a{border-radius:2px}
+body.ciel .points{border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+body.ciel .points:hover,body.ciel .points:focus-visible{background:rgba(255,255,255,.2)}
+body.ciel .points.sombre{background:color-mix(in srgb,var(--bg) 86%,transparent)}
+body.ciel .suivi .map,body.ciel .suivi .bloc{background:none;border:0;border-top:2px solid var(--ink);border-radius:0;box-shadow:none;padding:18px 0}
+body.ciel .suivi .short .sc{gap:0}
+body.ciel .suivi .short .sc a{background:none;border:0;border-left:1px solid var(--line);border-radius:0}
+body.ciel .suivi .short .sc a:first-child{border-left:0}
+body.ciel .suivi .short .sc a:hover{background:var(--bg2);transform:none}
+body.ciel .suivi .short .sc .bd{border-radius:0}
+body.ciel .suivi .me-card .med{background:none;border-radius:0;justify-content:flex-start;width:40px}
+body.ciel .suivi .me-card .med svg{stroke:var(--ink);width:36px;height:36px}
+body.ciel .suivi .me-card .bar,body.ciel .suivi .me-card .bar i{border-radius:0;height:3px}
+body.ciel .suivi .map *:not(.th-leg i){border-radius:0}
+body.ciel .th{background:none;border:0;border-top:2px solid var(--ink);box-shadow:none;padding-inline:0}
+body.ciel a.th:hover{border-top-color:var(--or);transform:none}
+body.ciel .th.todo{border-top:1px dashed var(--sub)}
+body.ciel .voy-courbe{background:var(--bg);border:0;border-top:2px solid var(--ink);box-shadow:none}
+body.ciel .voy-act a:hover{transform:none}

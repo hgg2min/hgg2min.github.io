@@ -19,13 +19,13 @@ a{color:inherit}
 a.autolink{text-decoration:none;border-bottom:1px dotted currentColor;cursor:pointer}
 a.autolink:hover{border-bottom-style:solid}
 :target{animation:flash-highlight 1.8s ease}
-@keyframes flash-highlight{from{background:#FFF1B8}to{background:transparent}}
+@keyframes flash-highlight{from{background:#e3ecfb}to{background:transparent}}
 
 /* ---- top bar / sommaire ---- */
 .topbar{position:sticky;top:0;z-index:50;background:#0F1B33;color:#fff;padding:10px 24px;
   display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:13px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
-.topbar b{font-size:14px;margin-right:10px;white-space:nowrap}
-.topbar a{opacity:.82;text-decoration:none;padding:3px 7px;border-radius:5px;white-space:nowrap}
+.topbar b{font-size:14px;margin-right:6px;white-space:nowrap}
+.topbar a{opacity:.82;text-decoration:none;padding:3px 7px;white-space:nowrap}
 .topbar a:hover{opacity:1;background:rgba(255,255,255,.12)}
 .topbar span[class^=grp-] a{border-bottom:2px solid color-mix(in srgb,currentColor 22%,transparent)}
 
@@ -34,17 +34,17 @@ a.autolink:hover{border-bottom-style:solid}
 .masthead{text-align:center;padding:18px 0 38px;border-bottom:1px solid #e6eaf1;margin-bottom:34px}
 .masthead h0{display:block;font:700 44px/1.12 var(--serif);letter-spacing:-.015em;margin:0 0 10px;text-wrap:balance}
 .masthead p{margin:0;color:#5a6478;font-size:15px}
-.introbox{max-width:680px;margin:22px auto 0;text-align:left;background:#f4f7fb;
-  border-radius:20px;padding:20px 24px;font-size:14px;line-height:1.62;color:#24304a}
+.introbox{max-width:680px;margin:22px auto 0;text-align:left;border-top:2px solid var(--ink);
+  border-bottom:1px solid #e6eaf1;padding:18px 0;font-size:14px;line-height:1.62;color:#24304a}
 .introbox-title{margin:0 0 8px;font:700 17px/1.3 var(--serif);color:var(--ink)}
 .introbox p{margin:0 0 9px;color:inherit;font-size:inherit}
 .introbox p:last-child{margin-bottom:0}
 .legend{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;margin-top:16px;font-size:12.5px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
-.legend i{width:13px;height:13px;border-radius:3px;display:inline-block}
+.legend i{width:13px;height:13px;display:inline-block}
 
 /* ---- grandes parties : un aplat encre, le titre en serif ---- */
-.partband{color:#fff;background:#0f1b33;font:700 30px/1.22 var(--serif);letter-spacing:-.01em;padding:22px 28px;border-radius:18px;margin:64px 0 30px;border:1px solid #0f1b33;text-wrap:balance}
+.partband{color:#fff;background:#0f1b33;font:700 30px/1.22 var(--serif);letter-spacing:-.01em;padding:22px 28px;margin:64px 0 30px;border:1px solid #0f1b33;text-wrap:balance}
 .partband .sub{display:block;font:500 14.5px/1.45 Inter,system-ui,sans-serif;letter-spacing:0;opacity:.78;margin-top:8px;border:none;padding:0;margin-left:0}
 
 /* ---- sous-parties : fil, filet fin, titre en serif ---- */
@@ -59,7 +59,7 @@ h2{font:700 23px/1.25 var(--serif);margin:34px 0 6px;color:var(--accent,var(--in
 
 /* ---- notion entries ---- */
 .entry{font-size:21px;line-height:1.48;padding:12px 0;max-width:1150px}
-.term{font-weight:700;border-radius:4px;padding:1px 8px;background:var(--cyan);
+.term{font-weight:700;padding:1px 8px;background:var(--cyan);
   font-size:23px;display:inline-block;margin-bottom:5px}
 .entry > .term{font-size:28px;padding:2px 12px;margin-bottom:9px;letter-spacing:.1px}
 .date{font-weight:700;color:var(--tag)}
@@ -76,8 +76,8 @@ h2{font:700 23px/1.25 var(--serif);margin:34px 0 6px;color:var(--accent,var(--in
 
 /* ---- plan ultra détaillé : arbre façon "arborescence de code" ---- */
 .progtree{font-family:'SF Mono','Consolas','Menlo',monospace;font-size:12.3px;line-height:1.62;
-  background:#111829;color:#E8ECF3;border-radius:12px;padding:20px 22px;overflow-x:auto;
-  white-space:pre;box-shadow:inset 0 0 0 1px #2C3854}
+  background:#111829;color:#E8ECF3;padding:20px 22px;overflow-x:auto;
+  white-space:pre}
 .tnode{white-space:pre}
 .tconn{color:#5A6478;white-space:pre}
 .tlabel{color:#E8ECF3;white-space:normal}
@@ -135,7 +135,7 @@ h2{font:700 23px/1.25 var(--serif);margin:34px 0 6px;color:var(--accent,var(--in
 }
 
 /* ---- graphiques et schémas (cours d'économie) ---- */
-.fig{margin:14px 0 6px;max-width:620px;background:#fff;border:1px solid #E6EAF1;border-radius:12px;padding:12px 14px 10px;color:#0F1B33;page-break-inside:avoid}
+.fig{margin:14px 0 6px;max-width:620px;background:#fff;border-block:1px solid #E6EAF1;padding:12px 0 10px;color:#0F1B33;page-break-inside:avoid}
 .fig svg{display:block;width:100%;height:auto;font-family:'Inter',system-ui,sans-serif}
 .fig figcaption{margin-top:6px;font-size:13px;line-height:1.4;color:#5A6478;font-style:italic}
 .sub .fig{max-width:560px}
@@ -148,7 +148,7 @@ h2{font:700 23px/1.25 var(--serif);margin:34px 0 6px;color:var(--accent,var(--in
 <body>
 
 <nav class="topbar">
-  <b>Éco 2 · 1870-1914 — sommaire</b>
+  <b>Éco 2 · 1870-1914<span class="som"> — sommaire</span></b>
   <span class="grp-idx"><a href="#lex-notions">Lexique</a></span>
   <a href="#intro">Introduction</a>
   <span class="grp-I"><a href="#I-A">I.A</a> <a href="#I-B">I.B</a></span>

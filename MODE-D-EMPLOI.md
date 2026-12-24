@@ -110,7 +110,7 @@ Le cours d'économie (1 h par semaine) correspond au **thème 3 du module 1**, �
 
 - Chaque carte « Éco » de la bande indique son époque, le ou les chapitres d'HGG correspondants (liens), et les boutons **Lire** et **PDF**.
 - **Alignement vertical (écran d'ordinateur, à partir de 1180 px de large)** : les fiches d'HGG du thème 1 se rangent sur une seule ligne de 6 colonnes, et chaque cours d'éco se place **exactement sous le chapitre d'HGG de la même époque** : Éco 1 sous la fiche 1, Éco 2 sous la fiche 2, Éco 3 (1914-1939) sous la fiche 3, Éco 4 sous les fiches 4 à 6. On lit ainsi les époques en suivant chaque colonne de haut en bas. Sur un écran plus étroit (et au téléphone), les cartes d'éco s'empilent simplement et rappellent sous leur titre « ↔ HGG … » le chapitre correspondant. Réglage : `--col` (colonne), `--row` (rangée) et `--span` (largeur) calculés par `build.mjs` à partir de `"hgg"` dans `programme.json`.
-- Dans l'autre sens, chaque carte d'HGG porte une petite pastille **« Éco 3 · 1914-1939 »** (par exemple) qui fait descendre jusqu'au cours d'éco de la même époque.
+- Dans l'autre sens, chaque carte d'HGG porte un petit lien **« Éco 3 · 1914-1939 »** (par exemple) qui fait descendre jusqu'au cours d'éco de la même époque.
 - Ces fiches sont des fiches comme les autres : lexique, encyclopédie, recherche, PDF, hors ligne, « Me tester »… Dans « Mes cours » (haut de l'accueil), leur numéro est précédé de **É** et leur nom court de « Éco · ».
 - Le module 1 affiche le nombre de fiches d'HGG puis « · 3 en éco ».
 - **Éco 3 réunit en une seule fiche** la Grande Guerre, les années 1920 et la crise de 1929 (parties I à V), pour avoir une seule carte sous « Le monde en 1939 ».
@@ -126,7 +126,7 @@ Le cours d'économie (1 h par semaine) correspond au **thème 3 du module 1**, �
 ## Menu
 
 - **☰ en haut à gauche** : ouvre le menu du site. En haut, **⚙ Réglages** (jour / nuit / auto). Dans une fiche, il affiche ensuite le **plan de la fiche** (parties et sous-parties, lexique, index), puis les pages du site en détail (accueil, lexique, outils de révision et chacun de leurs outils). Les fiches se trouvent sur l'accueil.
-- À côté du ☰, trois raccourcis, identiques sur toutes les pages : accueil, encyclopédie (lexique et dates), outils de révision. Sur toutes les pages sauf l'accueil, une **flèche ← ronde et un peu transparente**, sous la barre en haut à gauche, remonte d'un cran dans le fil d'Ariane : depuis un outil (L'essentiel, flashcards, exercices, cartes mentales) elle ramène aux Outils de révision ; depuis les autres pages, à l'accueil. Dans un sous-niveau (un chapitre de L'essentiel, un paquet de flashcards), elle remonte d'abord à la liste.
+- À côté du ☰, trois raccourcis, identiques sur toutes les pages : accueil, encyclopédie (lexique et dates), outils de révision. Sur toutes les pages sauf l'accueil, une **flèche ← un peu transparente**, sous la barre en haut à gauche, remonte d'un cran dans le fil d'Ariane : depuis un outil (L'essentiel, flashcards, exercices, cartes mentales) elle ramène aux Outils de révision ; depuis les autres pages, à l'accueil. Dans un sous-niveau (un chapitre de L'essentiel, un paquet de flashcards), elle remonte d'abord à la liste.
 - **Lire un article puis revenir** : quand tu ouvres une fiche depuis une autre page (L'essentiel, lexique, flashcards…), un bouton noir **« ← Revenir à … »** apparaît en bas à gauche de la fiche. Un clic te ramène exactement où tu étais (même chapitre, même élément à l'écran). La flèche ronde fait la même chose.
 - Après le titre, le **fil d'Ariane** indique où tu es (ex. « Outils de révision › Flashcards »). La roue crantée (jour / nuit) est en haut à droite.
 
@@ -135,7 +135,7 @@ Le cours d'économie (1 h par semaine) correspond au **thème 3 du module 1**, �
 - **Cible ◎** à côté du titre de chaque carte et encadré : un appui l'ajoute à **ton** essentiel (ou retire un élément de la sélection). Tes ajouts apparaissent dans « Mes ajouts » sur la page L'essentiel et dans les flashcards.
 - **Écran d'entrée** : à la première visite (une fois par session), on appuie sur le gros buzzer **LANCER** (voir « Écran d'entrée » plus bas).
 - **Flashcards** (bouton sur l'accueil, ou ◎ dans la barre) : répétition espacée d'Anki (espace = retourner ; ← Q à revoir, ↓ S difficile, → D correct, ↑ Z facile ; 20 nouvelles cartes par jour).
-- **Plusieurs chapitres, dans ton ordre** (Flashcards, au-dessus de « Par chapitre ») : touche les chapitres dans l'ordre où tu veux les faire (pastilles « 1er », « 2e »…), par ex. 6 puis 5, puis « Commencer ». Toutes les cartes du 1er chapitre (en cours, à revoir, nouvelles) passent d'abord, puis celles du 2e, etc. Les 20 nouvelles cartes du jour sont prises dans le même ordre. Pour changer l'ordre, retire un chapitre et touche-le à nouveau ; « Effacer » vide la sélection. Elle est gardée pour la fois suivante. (La séance et les questions de cours ne gèrent pas d'ordre : les chapitres choisis y sont mélangés.)
+- **Plusieurs chapitres, dans ton ordre** (Flashcards, au-dessus de « Par chapitre ») : touche les chapitres dans l'ordre où tu veux les faire (repères « 1er », « 2e »…), par ex. 6 puis 5, puis « Commencer ». Toutes les cartes du 1er chapitre (en cours, à revoir, nouvelles) passent d'abord, puis celles du 2e, etc. Les 20 nouvelles cartes du jour sont prises dans le même ordre. Pour changer l'ordre, retire un chapitre et touche-le à nouveau ; « Effacer » vide la sélection. Elle est gardée pour la fois suivante. (La séance et les questions de cours ne gèrent pas d'ordre : les chapitres choisis y sont mélangés.)
 - **Revenir à la carte d'avant** (mauvaise touche, swipe raté) : le petit lien discret **« ↶ Carte précédente »** en haut à droite (juste « ↶ » sur téléphone), ou **Ctrl+Z** (⌘+Z sur Mac). La réponse est annulée (planning de la carte, carnet d'erreurs, compteur du jour, « Faire le point ») et la carte revient, déjà retournée : tu peux répondre à nouveau. On peut annuler plusieurs fois de suite (jusqu'à 30 cartes) ; revenir à la liste des paquets vide l'historique.
 - Onglet **Statistiques** des flashcards : cartes vues aujourd'hui, minutes, série de jours, taux de réussite sur 30 jours, graphique des 30 derniers jours, état des cartes (nouvelles → maîtrisées), prévision des 14 prochains jours et tableau par chapitre.
 
@@ -165,11 +165,11 @@ Le cours d'économie (1 h par semaine) correspond au **thème 3 du module 1**, �
 
 ## Cartes mentales
 
-- Page **Cartes mentales** (menu ☰ ou icône de la barre du haut) : cherche une notion, un acteur, un lieu ou un chiffre dans toutes les fiches, clique pour l'ajouter, fais glisser les bulles, relie-les (bouton « Relier »), ajoute des bulles libres, affiche ou masque les définitions, puis **Imprimer** (une page A4 paysage, la carte recadrée).
+- Page **Cartes mentales** (menu ☰ ou icône de la barre du haut) : cherche une notion, un acteur, un lieu ou un chiffre dans toutes les fiches, clique pour l'ajouter, fais glisser les cases, relie-les (bouton « Relier »), ajoute des cases libres, affiche ou masque les définitions, puis **Imprimer** (une page A4 paysage, la carte recadrée).
 - Plusieurs cartes possibles ; elles sont enregistrées dans ton navigateur et suivent ton compte si tu es connecté.
 - **Cartes du cours toutes faites** : dans la liste des cartes, groupe « Cartes du cours ». Chaque carte suit le plan du chapitre (parties → sous-parties → 2 ou 3 articles clés). Une fois ouverte, elle t'appartient : tu peux tout déplacer, compléter, supprimer. Le bouton ↗ d'un article ouvre la fiche au bon endroit.
-- **Suggestions** : quand la recherche est vide, la colonne de gauche propose les éléments du cours liés au sujet de la carte (ou à la bulle sélectionnée) : même article, même partie du cours, mots du sujet. Un clic ajoute l'élément et le relie à la bulle sélectionnée ; « + 5 premières » en ajoute cinq d'un coup.
-- Déplacement des bulles revu : les bulles sont déplacées par la carte graphique (une image par rafraîchissement d'écran), la carte n'est plus reconstruite à chaque clic, défilement automatique au bord de l'écran.
+- **Suggestions** : quand la recherche est vide, la colonne de gauche propose les éléments du cours liés au sujet de la carte (ou à la case sélectionnée) : même article, même partie du cours, mots du sujet. Un clic ajoute l'élément et le relie à la bulle sélectionnée ; « + 5 premières » en ajoute cinq d'un coup.
+- Déplacement des cases revu : les cases sont déplacées par la carte graphique (une image par rafraîchissement d'écran), la carte n'est plus reconstruite à chaque clic, défilement automatique au bord de l'écran.
 
 ## Exercices
 Page **Exercices** (icône crayon dans la barre du haut) :
@@ -282,7 +282,7 @@ Pour corriger un texte : ouvre le fichier sur GitHub, clique sur le crayon, chan
 ## Méthode de la dissertation
 Page **Méthode de la dissertation** (Outils de révision, grande carte en tête de « Rédiger et passer l'oral » ; aussi en lien sous l'exercice Plan de dissertation). Le contenu reprend la méthode de la dissertation distribuée en classe, **reformulée** (rien n'est copié mot pour mot, ni nom ni coordonnées du professeur, pas de PDF : les documents du Drive de la classe ne doivent pas être diffusés en dehors du groupe). Les exemples de sujets sont ceux des concours 2024. Cinq onglets (au téléphone : Méthode, Flashcards, Formulation, Intro, Grille) :
 - **Fiche méthode** : en haut, deux grandes cartes pour choisir sa façon de lire, **🧭 Pas à pas** ou **📋 Aide-mémoire** (la carte choisie passe en violet, le choix est retenu), puis une bande des **chiffres clés** (4 h, 1 h 15 de brouillon au plus, 20–30 lignes d'intro, 2–4 parties, 8 pages max. à Ecricome).
-  - **Pas à pas** : à gauche, les 11 étapes rangées par phase avec leur durée (L'épreuve · Brouillon 1 h – 1 h 15 · Rédaction ≈ 2 h 30 · Relecture 10–15 min) ; sur téléphone, une rangée de pastilles numérotées qui défile. À droite, l'étape choisie : sa phase, son titre, **« en une phrase »**, les points de la méthode, puis un encadré **À retenir** (✓ à faire, ✕ à éviter). « Compris · étape suivante » marque l'étape comme lue (✓ dans la liste, barre de progression, **+5 points** la première fois). Les étapes : les trois épreuves (Essec, ESCP, Ecricome, oral), ce que la copie doit faire, le brouillon, la problématique, le plan détaillé, le type de plan (avec les sujets 2024), l'introduction, le développement, la conclusion, le style et la forme, la gestion des quatre heures.
+  - **Pas à pas** : à gauche, les 11 étapes rangées par phase avec leur durée (L'épreuve · Brouillon 1 h – 1 h 15 · Rédaction ≈ 2 h 30 · Relecture 10–15 min) ; sur téléphone, une rangée d'onglets numérotés qui défile. À droite, l'étape choisie : sa phase, son titre, **« en une phrase »**, les points de la méthode, puis un encadré **À retenir** (✓ à faire, ✕ à éviter). « Compris · étape suivante » marque l'étape comme lue (✓ dans la liste, barre de progression, **+5 points** la première fois). Les étapes : les trois épreuves (Essec, ESCP, Ecricome, oral), ce que la copie doit faire, le brouillon, la problématique, le plan détaillé, le type de plan (avec les sujets 2024), l'introduction, le développement, la conclusion, le style et la forme, la gestion des quatre heures.
   - **L'introduction modèle, surlignée étape par étape** (dans l'étape « L'introduction ») : 4 sujets au choix ; « Étape suivante ▸ » surligne tour à tour l'amorce, la définition des termes, les bornes, la problématisation, la problématique et l'annonce du plan, chacune avec sa couleur, son numéro et sa note (« Tout surligner » / « Effacer »). Toucher un passage surligné rallume sa note. Lien direct vers l'exercice « Remettre l'intro ».
   - **Aide-mémoire** : toute la méthode sur une page, en trois colonnes (Avant d'écrire · En rédigeant · Avant de rendre), ✓ et ✕ ; « l'étape → » ouvre l'étape détaillée. **🖨 Imprimer sur une page** (au-dessus des colonnes) imprime cet aide-mémoire sur une page, quel que soit le mode affiché.
 - En dessous, la **banque de 53 phrases types**, rangée dans l'ordre de la copie : à gauche un sommaire (Introduction · Développement · Conclusion · Style, puis les 16 catégories avec leur nombre de phrases et combien sont maîtrisées) qui fait défiler jusqu'à la catégorie ; sur téléphone, une rangée de pastilles. Chaque phrase montre sa fonction et sa formule (les mots entre crochets sont à remplacer) ; la toucher déplie **un exemple rédigé** et **pourquoi ça marche**. « Tout déplier » / « Tout replier » en haut.
@@ -415,15 +415,15 @@ Sur téléphone, l'accueil est le même que sur ordinateur, en une ou deux colon
 
 - **Clair et sobre** : blanc, bleu du ciel, une seule encre bleu nuit. En haut, un vrai ciel et une mer de **nuages réalistes** (calculés en 3D), **HGG** en grandes lettres blanches **à plat, sans relief**, « en un peu plus de 2 min », la recherche (même largeur que le logo) et un seul bouton. Les nuages glissent un peu avec la souris et le défilement. En mode sombre, le même ciel **la nuit**, avec les étoiles. **Pas de petits textes d'explication.**
 - En descendant, la phrase « Histoire, géographie et géopolitique du monde contemporain » **s'éclaire mot après mot**. Puis viennent « Le programme », « Aujourd'hui » et « Ta prépa ».
-- **Pas de barre en haut** : trois petits points discrets en haut à gauche ouvrent le menu (panneau détaché du bord).
+- **Pas de barre en haut** : trois petits points discrets en haut à gauche ouvrent le menu (un panneau droit, sur toute la hauteur).
 - **Un seul bouton** : tant que le défi du jour n'est pas fait, il s'appelle **S'entraîner** ; il lance le défi tout de suite puis ouvre la page des outils de révision. Une fois le défi fait, il devient **Outils de révision**. Les raccourcis de « Aujourd'hui » suivent la même règle. Lire une fiche reste libre, et le menu donne toujours accès à tout.
 - « Le programme » s'ouvre en trois temps : les **4 modules en carrés** sur toute la largeur (2 par 2 sur téléphone ; chacun porte une photo en noir et blanc de l'événement qui le résume : 1989 mur de Berlin, 2021 canal de Suez, 1993 Rabin-Arafat, 1972 Nixon-Mao), les thèmes sur une frise du temps, puis les chapitres en voyage autour d'un globe. Le **cours d'économie** est présenté à part, **en parallèle de tous les thèmes**.
-- **Où tu es** : la ligne « ← Programme / Module 1 / Thème 2 » reste en haut de l'écran ; **Programme**, en gras avec sa longue flèche, ramène d'un clic au choix des quatre modules. Style voulu : **pas de bulles** (ni capsule, ni pastille) dans cette partie, seulement du texte et des filets fins ; les deux boutons d'un chapitre, « Lire la fiche » (plein) et « L'essentiel », sont des rectangles aux coins doucement arrondis, sans chiffre à côté.
+- **Où tu es** : la ligne « ← Programme / Module 1 / Thème 2 » reste en haut de l'écran ; **Programme**, en gras avec sa longue flèche, ramène d'un clic au choix des quatre modules. Style voulu : **pas de bulles** (ni capsule, ni pastille) dans cette partie, seulement du texte et des filets fins ; les deux boutons d'un chapitre, « Lire la fiche » (plein) et « L'essentiel », sont des rectangles presque droits, sans chiffre à côté.
 - **Choisir un chapitre** : le globe, sa **légende** et le texte du chapitre tiennent dans l'écran dès l'arrivée. Le texte défile normalement avec la page et se pose **à la hauteur du centre du globe**. Le globe garde toujours la taille de l'écran : le réglage « Taille du texte » agrandit le texte et la légende, jamais le globe (à vérifier à chaque changement, avec le texte normal **et** très grand). La légende change en même temps que le globe : l'ancienne s'efface en montant, la nouvelle arrive en fondu, une couleur après l'autre. La légende des couleurs est aussi donnée sous le globe de chaque thème, sur la frise.
 - **Un globe qui ne scintille pas** : il ne bouge que quand on fait défiler vers un autre chapitre ou quand on le tourne à deux doigts. Au repos, rien n'est redessiné, donc rien ne peut scintiller. Pendant un mouvement, l'image et les frontières s'adoucissent, puis tout redevient très net en s'arrêtant (`vite` dans `parcours.js`). Chaque point de l'écran est la moyenne de plusieurs mesures (8 sur ordinateur, 4 sur téléphone : `MESURES`), placées pour qu'une ligne qui glisse garde la même lumière. Les frontières et les pointillés sont comme peints sur la sphère : ils tournent avec elle. Le détail est choisi pour la taille du globe à l'écran : les petites rides du relief, les fjords trop étroits et les îlots de moins de 1 200 km² ne sont pas dessinés (réglages `RIDES`, `COTES` et `ILOT` en tête de `outils/parcours/terre.py`).
 - **Le globe d'un thème** : souris sur le disque, deux doigts (ou la molette, ou en le tirant) le font tourner ; il reste où tu l'as mis jusqu'au chapitre suivant. Dès que la souris est à côté, au-dessus ou en dessous, la page défile normalement. Un geste commencé à côté continue de faire défiler la page même si le globe arrive sous la souris.
 - **Des globes nets** : la Terre n'est pas une photo étirée. Trois images servent pour toute la planète (`terre-relief.webp` : montagnes et fonds marins ; `terre-pays.png` : un numéro par groupe de pays ; `terre-bords.webp` : la distance aux frontières) et chaque carte n'est qu'une liste de couleurs : pays, côtes et frontières sont tracés au trait, nets sur tous les écrans, et on passe d'un chapitre à l'autre sans rien recharger. Changer ou ajouter une carte : `outils/parcours/cartes.json` (couleur et pays, routes, traits), puis `outils/parcours/terre.py` (marche à suivre en haut du fichier), une construction du site, et `outils/parcours/generer.mjs` pour les vignettes.
-- « Aujourd'hui » : **Reprendre** (la dernière page ouverte), **3 exercices recommandés** et ton **classement**. « Ta prépa » : le calendrier et l'avancement.
+- « Aujourd'hui » : **Reprendre** (la dernière page ouverte), **3 exercices recommandés** et ton **classement**. « Ta prépa » : le calendrier et l'avancement. Ces blocs ne sont pas des cartes : un filet bleu nuit au-dessus, et les exercices séparés par des traits.
 - **Pied de page** : le logo en noir et blanc, l'auteur, l'encyclopédie et « Crédits photos » (à déplier ; les auteurs doivent être cités).
 - Réglages : `parcours.json` (`evenement`, `annee`, `photo`). Code : `outils/gabarits/accueil.html`, `outils/assets/parcours.js` et `parcours.css`. Ciel : `outils/assets/entree/…-ciel….webp` (ordinateur et téléphone, jour et nuit) et `…-devant.webp` (contour des nuages de devant), à refaire avec `outils/entree/LISEZMOI.md`. Logo : un simple tracé dans `accueil.html` (police Noto Serif Display, très grasse) ; le changer ne demande aucun calcul (`outils/entree/scripts/logo.py`).
 - L'ancienne adresse `apercu.html` renvoie à l'accueil.
@@ -580,15 +580,27 @@ Le style de l'accueil et de l'intro, étendu à tout le site :
 - **Trois couleurs** : blanc (le fond), encre bleu nuit (le texte, les grands blocs, le bouton principal) et bleu (les liens, les repères). En mode sombre, les mêmes, inversées. Le vert et le rouge ne servent qu'à dire juste ou faux.
 - **Le code couleur du cours ne change pas** : notion surlignée en turquoise, date en rouge, acteur en vert, lieu en violet-rose, chiffre en or.
 - **Titres** en Source Serif 4, sans majuscules partout ; texte en Inter. La police pochoir n'est plus utilisée.
-- **Aplats**, filets fins, boutons en pilule, un seul bouton plein par écran.
+- **Aplats** et filets fins, un seul bouton plein par écran. **Pas de bulles** (24/12, demande : « ça fait trop IA ») : angles droits, boutons presque droits (2 px), ni pastilles, ni capsules, ni cartes encadrées les unes dans les autres.
 - **Ce qu'on évite**, pour que le site ne fasse pas « fait par une IA » : dégradés, halos, bandes de couleur sur le côté des cartes, emojis à la place des icônes, petits titres en MAJUSCULES, couleurs arc-en-ciel, animations en boucle.
 - **Les plans** (bandeaux de partie des fiches, cartes mentales, frise de progression) : une seule famille de bleus. Les grandes parties des fiches sont des aplats bleu nuit avec un titre en serif.
 - Les couleurs sont des variables dans `outils/assets/site.css` (et les ambiances dans `theme.js`) ; les fiches ont leur feuille dans `outils/modele/fiche.css` (la fiche Guerre froide, faite à la main, en garde une copie).
+- **Après un changement de `outils/modele/fiche.css`**, refaire toutes les fiches (`for f in sources/*.txt; do node outils/fiche.mjs "$f"; done`) et reporter le même changement dans la fiche Guerre froide.
+
+### Le style plat « sans bulles »
+
+- Ce qui remplace les bulles : des **lignes séparées par des filets fins**, un **filet épais bleu nuit** en tête d'un bloc, des **onglets soulignés** à la place des boutons en capsule, des **chiffres en serif** à la place des pastilles numérotées, et de simples liens soulignés. Les boîtes teintées ne restent que pour dire juste ou faux.
+- Restent ronds, exprès : la recherche et le bouton « S'entraîner » de l'accueil (leur forme d'origine), les vrais points (en ligne, légendes de couleur) et les boutons à choix unique.
+- Tout est dans `outils/assets/plat.css`, ajouté **après** les styles de chaque page (toutes les pages d'outils et les fiches en ligne, pas l'accueil, qui a les siens à la fin de `parcours.css`). Pour viser une seule page : `[data-page=quiz] …` (le nom du gabarit, ou `fiche`).
+- Ce qui est dessiné par du JavaScript (menu `nav.js`, roulettes, taille du texte, reprise des erreurs) arrive après : le changer à la source, ou écrire une règle plus précise dans `plat.css` (par exemple `body .rp .rp-card`).
+
+### La barre d'avancement d'une fiche
+
+- Elle reprend **les couleurs du plan** : une seule famille de bleus, une nuance par grande partie (I bleu nuit, II bleu, III bleu pétrole…), avec une petite coupure entre deux parties ; le lexique, l'introduction, les acteurs, les chiffres et les échelles sont en gris. La partie en cours est en gras, soulignée de sa couleur. Sur un écran étroit, le titre perd « — sommaire ». Code : `PART` et `GRIS` dans `outils/assets/lecture.js`, habillage dans `lecture.css`.
 
 ## Style des pages d'outils
 
 - Icônes communes au trait (casque, char, avion, colombe, mur, chaîne brisée, boussole…) dans `outils/assets/icones.js`. Chaque frise thématique choisit la sienne avec le champ `ic` de `frises-themes.json`.
-- Frises thématiques (21) : icône en médaillon, titres en serif, couleurs adoucies. L'onglet « Frises du cours » a été supprimé.
+- Frises thématiques (21) : icône au trait, titres en serif, couleurs adoucies. L'onglet « Frises du cours » a été supprimé.
 - Page Outils de révision : une liste claire, avec « Séance de cours » en bleu nuit et une icône au trait par exercice.
 
 ## Lancement des exercices (partout pareil)
@@ -630,7 +642,7 @@ Rien de tout cela ne part dans ton compte : c'est gardé sur l'appareil où tu f
 
 ## Chercher un mot incompris
 
-Sélectionne un mot ou une expression (double-clic, ou glisser au doigt/à la souris) : une bulle propose Google, Wikipédia ou Définition, dans un nouvel onglet. Code : `outils/assets/recherche.js`.
+Sélectionne un mot ou une expression (double-clic, ou glisser au doigt/à la souris) : une petite fenêtre propose Google, Wikipédia ou Définition, dans un nouvel onglet. Code : `outils/assets/recherche.js`.
 
 ## Placer : carte de correction
 
@@ -673,7 +685,7 @@ Après chaque réponse, la fiche de l'événement s'affiche en grand, en haut de
 
 ## Zoom sur place, pile de frises au téléphone, swipe des flashcards
 
-- Frises : quand une zone est trop chargée, on clique dessus (ou sur la pastille « … cases · zoom ») et elle s'agrandit dans une fenêtre par-dessus la frise. On change de zone avec ‹ ›, on ferme avec × ou Échap. En entraînement, le bac de cartes reste visible sous le zoom pour y déposer les cartes. Code : `zoomOpen` / `zoomClose` dans `outils/gabarits/frises.html`.
+- Frises : quand une zone est trop chargée, on clique dessus (ou sur « … cases · zoom ») et elle s'agrandit dans une fenêtre par-dessus la frise. On change de zone avec ‹ ›, on ferme avec × ou Échap. En entraînement, le bac de cartes reste visible sous le zoom pour y déposer les cartes. Code : `zoomOpen` / `zoomClose` dans `outils/gabarits/frises.html`.
 - Choix des frises sur téléphone : pile de cartes. Swipe à gauche pour la frise suivante, à droite pour la précédente, on touche la carte pour l'ouvrir (`stackPaint`).
 - Flashcards sur téléphone : les boutons de note et la consigne sont masqués ; toucher la carte la retourne, puis swipe → facile, ↑ correct, ↓ difficile, ← à revoir. La légende (texte coloré discret) apparaît dès qu'on commence à glisser. Les flèches du clavier suivent les mêmes sens (↑ Z correct, → D facile).
 
@@ -836,9 +848,9 @@ Dans **Placer → Frise**, une série de 10 dates est toujours tirée dans **un 
   2. Écran de consentement OAuth → ajouter la portée `.../auth/calendar.readonly`.
   3. Tant que l'application n'est pas validée par Google, ajouter les comptes qui s'en servent comme « utilisateurs de test ». Google affiche alors un avertissement « application non validée » : clique sur « Continuer ».
 
-## Ampoules 💡 (textes d'aide)
-Les explications, légendes et raccourcis clavier ne sont plus affichés en entier : une petite ampoule 💡 les ouvre dans une bulle.
-Dans un gabarit, il suffit d'ajouter `data-bulb=""` (ou `data-bulb="Libellé"`) à un élément ; `data-bulb-at="prev"` place l'ampoule dans le titre juste au-dessus.
+## Aides « ? » (textes d'explication repliés)
+Les explications, légendes et raccourcis clavier ne sont plus affichés en entier : un petit « ? » les ouvre dans une petite fenêtre.
+Dans un gabarit, il suffit d'ajouter `data-bulb=""` (ou `data-bulb="Libellé"`) à un élément ; `data-bulb-at="prev"` place le « ? » dans le titre juste au-dessus.
 
 ## Quiz : pièges « jumeaux »
 Les mauvaises réponses sont d'abord choisies parmi des éléments qui apparaissent dans un contexte proche (mêmes mots-clés : Bandung / Belgrade, Yalta / Potsdam). Pour les dates, on mélange les dates d'événements voisins et des dates décalées. Niveau 1 : un piège jumeau, niveaux 2 et 3 : jusqu'à trois.

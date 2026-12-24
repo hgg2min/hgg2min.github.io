@@ -1,0 +1,326 @@
+/* ============================================================================
+   STYLE PLAT « SANS BULLES » (24/12/2026)
+   Posé par-dessus le style de chaque page d'outil et des fiches en ligne
+   (tout sauf l'accueil) : voir outils/build.mjs. Demande : « les bulles, ça fait
+   trop IA ». Règles : pas de formes arrondies, pas de pastilles, pas de cartes
+   dans des cartes, pas d'ombres décoratives ; des filets fins, des titres en
+   serif, des choix marqués par un soulignement.
+   Ajouter ici les règles d'un nouveau composant, sous le nom de sa page.
+   ========================================================================== */
+
+/* ---------- 1. plus aucun arrondi (2 px sur les boutons et champs) ---------- */
+*,*::before,*::after{border-radius:var(--rd,0)!important}
+button,input,select,textarea,.btn,label.btn,a.btn{--rd:2px}
+/* ce qui reste rond : les vrais points (repères, voyants, boutons radio, roues d'attente) */
+.qc-busy i,.row .dot,.kd i,.tl .dot,.frise .done,.frise .cur::after,.frise .good::after,.frise .pl::after,
+.glegend span.pt::before,.glegend span.x::before,.grep li.eau::before,.grep li.combat::before,.garrows li::before,
+.chap .dots i,.hgg-offpill i,.hgg-account .live i,.turn::before,input[type=radio]{--rd:50%}
+
+/* ---------- 2. composants communs ---------- */
+body .btn{letter-spacing:.01em}
+/* bouton « ? » : un simple point d'interrogation, sans cercle */
+body .hgg-bulb{border:0;width:auto;min-width:20px;height:20px;background:none;color:var(--sub);font-weight:600}
+body .hgg-bulb:hover,body .hgg-bulb[aria-expanded=true]{background:none;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+body .hgg-tipb.lbl{padding:0;gap:6px;border:0}
+body .hgg-exit{border:0;background:none;padding:0 4px}
+body .hgg-exit:hover{text-decoration:underline;text-underline-offset:4px}
+body .badge{background:none;padding:0;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+body .badge.ok{background:none;color:var(--ok)}
+
+/* panneau de lancement : plus de carte flottante, un titre aligné à gauche entre deux filets */
+body .hgg-launch{max-width:640px;border:0;border-top:2px solid var(--ink);box-shadow:none;background:none;padding:26px 0 8px}
+body .hgg-launch::before{display:none}
+body .hgg-launch>h2{text-align:left;font-size:clamp(28px,4.2vw,40px);line-height:1.08}
+body .hgg-launch>h2+p{text-align:left;margin-top:-6px}
+body .hgg-launch .lf>.lt{font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+body .hgg-launch .note{text-align:left}
+body .hgg-launch .alt{align-self:flex-start;padding-inline:0}
+body .hgg-launch .go{letter-spacing:.02em}
+body .hgg-resume{background:none;border:0;border-block:1px solid var(--line);padding:12px 0}
+
+/* choix « texte souligné » (à la place des pastilles) */
+body :is(.seg,.chips,.ds-chs,.ds-kinds,.se-chs,.mixc,.ds-ex .ch,.gtabs,.rk-seg,.lod,.deck:not(a):not(button),.vtabs){background:none;border:0;padding:0;box-shadow:none;column-gap:20px;row-gap:2px}
+body :is(.seg button,.chips button,.chip,.ds-chs button,.ds-kinds button,.ds-ex .ch button,.se-chs button,.mixc button,.rk-seg button,.lod button,.deck button,.vtabs button,.gt){
+  background:none;border:0;border-bottom:2px solid transparent;box-shadow:none;padding:6px 0 5px;color:var(--sub);--rd:0}
+body :is(.seg button,.chips button,.chip,.ds-chs button,.ds-kinds button,.ds-ex .ch button,.se-chs button,.mixc button,.rk-seg button,.lod button,.deck button,.vtabs button,.gt):hover{color:var(--ink);background:none}
+body :is(.seg button,.chips button,.chip,.ds-chs button,.ds-kinds button,.ds-ex .ch button,.se-chs button,.mixc button,.rk-seg button,.lod button,.deck button,.vtabs button)[aria-pressed=true],
+body :is(.seg button,.rk-seg button,.lod button,.vtabs button)[aria-selected=true]{background:none;border-bottom-color:var(--ink);color:var(--ink);box-shadow:none}
+/* le numéro dans un choix : un chiffre en serif, sans rond */
+/* un choix parmi beaucoup (filtres) : un filet clair sous chaque mot montre qu'on peut le toucher */
+body :is(.chips button,.chip,.ds-chs button,.ds-kinds button,.ds-ex .ch button,.se-chs button,.mixc button){border-bottom-color:var(--line)}
+body :is(.chips button,.chip,.ds-chs button,.ds-kinds button,.ds-ex .ch button,.se-chs button,.mixc button):hover{border-bottom-color:var(--sub)}
+body :is(.chips button,.chip,.ds-chs button,.ds-kinds button,.ds-ex .ch button,.se-chs button,.mixc button)[aria-pressed=true]{border-bottom-color:var(--ink)}
+body :is(.ds-chs,.se-chs,.mixc) button b{display:inline;width:auto;height:auto;background:none!important;box-shadow:none;margin-right:6px;font:600 14px "Source Serif 4",Georgia,serif;color:var(--sub)}
+body :is(.ds-chs,.se-chs,.mixc) button[aria-pressed=true] b{color:var(--ink)}
+body .mixc .ord{background:none;color:var(--accent);padding:0;font-weight:700}
+body .seg button{flex:0 0 auto}
+body .hgg-launch .seg{display:flex;width:100%;gap:26px}
+body .hgg-launch .seg button{flex:0 0 auto;min-height:36px}
+
+/* ---------- 3. exercices (défi, page blanche, 2 minutes, séance, questions de cours) ---------- */
+body .qcard{border:0;border-top:2px solid var(--ink);box-shadow:none;background:none;padding:24px 0 8px;min-height:0}
+body .opts{gap:0}
+body .opt{background:none;border:0;border-bottom:1px solid var(--line);padding-inline:6px}
+body .opts .opt:first-child{border-top:1px solid var(--line)}
+body .opts.two .opt:nth-child(2),body .opts.vf .opt:nth-child(2){border-top:1px solid var(--line)}
+@media(min-width:761px){body :is(.opts.two,.opts.vf){column-gap:24px}}
+body .opt:hover:not(:disabled){background:var(--bg2);border-color:var(--line)}
+body .opt.ok{background:color-mix(in srgb,var(--ok) 11%,transparent);border-bottom-color:var(--ok)}
+body .opt.ko{background:color-mix(in srgb,var(--err) 10%,transparent);border-bottom-color:var(--err)}
+body .opt kbd{background:none;width:18px;height:auto;margin:0;display:block;text-align:left;font:600 17px/1.45 "Source Serif 4",Georgia,serif;color:var(--sub)}
+body .opt.ok kbd{color:var(--ok)}body .opt.ko kbd{color:var(--err)}
+
+[data-page=exercices] :is(.grade,.ds-corr,.qc-box){border:0;border-top:2px solid var(--ink);background:none;padding:18px 0}
+[data-page=exercices] :is(.og .res,.se-pl .res){background:none;border-top:1px solid var(--line);padding-inline:0}
+[data-page=exercices] .pb-pick{background:none;border:0;border-block:1px solid var(--line);padding:16px 0}
+[data-page=exercices] .pb-a{border:0;background:none;padding:4px 0;margin-right:14px;text-decoration:underline;text-underline-offset:4px;color:var(--ink)}
+[data-page=exercices] :is(.ds-parts button,.ds-it,.ds-ex .it,.se-plan li,.se-sum li,.qc-pts li,.se-det li){background:none;border:0;border-bottom:1px solid var(--line);padding-inline:2px}
+[data-page=exercices] .se-det li.okc{border-left:0;background:color-mix(in srgb,var(--ok) 8%,transparent);padding-inline:8px}
+[data-page=exercices] .se-det li.midc{background:color-mix(in srgb,#b45309 8%,transparent);padding-inline:8px}
+[data-page=exercices] .se-det li.koc{background:color-mix(in srgb,var(--err) 8%,transparent);padding-inline:8px}
+[data-page=exercices] .ds-parts button.ok{border-bottom-color:var(--ok)}
+[data-page=exercices] .ds-parts button.ko{border-bottom-color:var(--err)}
+[data-page=exercices] .ds-parts button i{border:0;background:none;width:24px;height:auto;font-size:20px;color:var(--sub)}
+[data-page=exercices] .ds-parts button.on i{background:none;color:var(--ink);font-weight:700}
+[data-page=exercices] .ds-parts{gap:0;border-top:1px solid var(--line)}
+[data-page=exercices] .ds-list{gap:0}
+[data-page=exercices] .ds-cn i{background:none;width:auto;height:auto;padding:0 2px;font-size:12px}
+[data-page=exercices] .se-rank{background:none;border:0;border-bottom:1px solid var(--line);padding:4px 0 16px}
+[data-page=exercices] .se-med{background:none}
+[data-page=exercices] .se-med svg{stroke:var(--ink);width:70%;height:70%}
+[data-page=exercices] .se-bar{height:3px}
+[data-page=exercices] .se-ladder ol{gap:0 24px}
+[data-page=exercices] .se-ladder li{background:none;border-bottom:1px solid var(--line);padding:9px 0}
+[data-page=exercices] .se-ladder li.here{outline:0;border-bottom:2px solid var(--ink)}
+[data-page=exercices] .se-resume{background:none;border:0;border-block:1px solid var(--line);padding:12px 0}
+[data-page=exercices] .se-durs{gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+[data-page=exercices] .se-durs button{background:none;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);--rd:0}
+[data-page=exercices] .se-durs button[aria-checked=true]{background:var(--ink);color:var(--bg)}
+[data-page=exercices] .se-plan ul{gap:0 24px}
+[data-page=exercices] :is(.se-fire,.se-gain,.se-again,.se-kw .rap-ok){background:none;padding:0}
+[data-page=exercices] .se-steps i{height:3px}
+[data-page=exercices] :is(.bar,.bar i,.prog,.prog i){height:3px}
+[data-page=exercices] .prog i,[data-page=exercices] .bar i{height:100%}
+[data-page=exercices] .days i{width:16px;height:16px}
+[data-page=exercices] .subject{padding:20px 22px}
+
+/* ---------- 4. quiz ---------- */
+[data-page=quiz] .qmode{column-gap:24px}
+[data-page=quiz] .qmode button{background:none;border:0;border-bottom:2px solid var(--line);padding:6px 0 12px;box-shadow:none}
+[data-page=quiz] .qmode button[aria-selected=true]{border-bottom-color:var(--ink);box-shadow:none}
+[data-page=quiz] .qmode .mi{border:0;background:none;width:auto;height:auto;min-width:22px;font-size:28px;font-weight:400;color:var(--sub)}
+[data-page=quiz] .qmode button[aria-selected=true] .mi{background:none;color:var(--ink)}
+[data-page=quiz] .cgrid{column-gap:28px;row-gap:0}
+[data-page=quiz] .chc{background:none;border:0;border-top:1px solid var(--line);padding:12px 0;box-shadow:none}
+[data-page=quiz] .chc:hover{border-top-color:var(--ink)}
+[data-page=quiz] .chc .cn{background:none;min-width:26px;padding:0;height:auto;justify-content:flex-start;font-size:22px;color:var(--sub)}
+[data-page=quiz] .chc .ck{width:15px;height:15px;border:1.5px solid var(--line);font-size:11px}
+[data-page=quiz] .chc[aria-pressed=true]{background:none;box-shadow:none;border-top:2px solid var(--ink);padding-top:11px}
+[data-page=quiz] .chc[aria-pressed=true] .cn{background:none;color:var(--ink);font-weight:700}
+[data-page=quiz] .chc[aria-pressed=true] .ck{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+[data-page=quiz] .part{background:none;border:0;border-top:2px solid var(--ink)}
+[data-page=quiz] .part-h{padding:16px 0}
+[data-page=quiz] .part-h .rom{background:none;color:var(--ink);width:auto;height:auto;min-width:28px;font-size:34px;font-weight:400}
+[data-page=quiz] .part-sub{padding-inline:0}
+[data-page=quiz] :is(.series,.mix){padding:4px 0 8px;column-gap:28px;row-gap:0}
+[data-page=quiz] .serie{border:0;border-top:1px solid var(--line);padding:12px 0}
+[data-page=quiz] .qz{background:none;border:0;border-bottom:1px solid var(--line);padding:13px 0;margin-top:0}
+[data-page=quiz] .qz:hover{transform:none;border-bottom-color:var(--ink)}
+[data-page=quiz] .qz .ic{background:none;width:auto;min-width:30px;height:auto;justify-content:flex-start;place-items:center start;color:var(--sub)}
+[data-page=quiz] .qz.done .ic{width:20px;height:20px;min-width:20px;background:var(--ink);color:transparent;place-items:center}
+[data-page=quiz] .plist{padding-inline:0}
+[data-page=quiz] .prow .rom{background:none;width:auto;min-width:26px;height:auto;justify-content:flex-start;font-size:20px;color:var(--sub)}
+[data-page=quiz] .lvs{column-gap:14px}
+[data-page=quiz] .lvb{background:none;border:0;border-bottom:2px solid var(--line);padding:6px 4px}
+[data-page=quiz] .lvb:hover{transform:none;border-bottom-color:var(--lc)}
+[data-page=quiz] .lvb.done{background:var(--lc);border-bottom-color:var(--lc)}
+[data-page=quiz] .mcs,[data-page=quiz] .mc-bar,[data-page=quiz] .mc-hint{padding-inline:0}
+[data-page=quiz] .mc-x{border:0;background:none;padding:4px 0;text-decoration:underline;text-underline-offset:4px}
+[data-page=quiz] .lv{background:none;color:var(--ink);padding:0;letter-spacing:.02em}
+[data-page=quiz] .resume .lv{color:var(--bg)}
+[data-page=quiz] .qt-r>span{background:none;border:0;border-left:1px solid var(--line);padding:2px 0 2px 12px}
+[data-page=quiz] .qtop .combo{color:var(--accent)}
+[data-page=quiz] .pbar{height:3px}
+[data-page=quiz] .qcard .q{margin-top:18px}
+[data-page=quiz] .fb{padding:16px 18px}
+[data-page=quiz] .hintb{border:0;background:none;padding:6px 0;text-decoration:underline;text-underline-offset:4px}
+[data-page=quiz] .hintb kbd{background:none;width:auto;height:auto;color:var(--sub);text-decoration:none;display:inline-block}
+[data-page=quiz] :is(.hbox,.fbc){background:none;border:0;border-top:1px solid var(--line);padding:14px 0}
+[data-page=quiz] .stats{column-gap:36px}
+[data-page=quiz] .stats>div{background:none;border-top:2px solid var(--ink);padding:10px 0}
+[data-page=quiz] .stats b{font-family:"Source Serif 4",Georgia,serif;font-size:30px}
+
+/* ---------- 5. flashcards ---------- */
+[data-page=revision] .decks{column-gap:28px;row-gap:0}
+[data-page=revision] .deck.ch{background:none;border:0;border-top:1px solid var(--line);padding-inline:0;box-shadow:none}
+[data-page=revision] .deck.ch:hover{border-top-color:var(--ink)}
+[data-page=revision] .flash{box-shadow:none}
+[data-page=revision] .ans button{background:none;border:0;border-top:3px solid var(--line);--rd:0}
+[data-page=revision] .ans .again{border-top-color:var(--err)}
+[data-page=revision] .ans .hard{border-top-color:light-dark(#b45309,#e0a35a)}
+[data-page=revision] .ans .good{border-top-color:var(--ok)}
+[data-page=revision] .ans .easy{border-top-color:var(--accent)}
+
+/* ---------- 6. tableau de bord ---------- */
+[data-page=progression] :is(.plan,.rank){border:0;border-top:2px solid var(--ink);background:none}
+[data-page=progression] :is(.plan .ph,.rank .rh){padding-inline:0}
+[data-page=progression] .plan{padding-inline:0}
+[data-page=progression] .plan .ph .ed{border:0;background:none;text-decoration:underline;text-underline-offset:4px;padding:0}
+[data-page=progression] .plan .todo li a{border:0;border-bottom:1px solid var(--line);padding-inline:0}
+[data-page=progression] .plan .todo i{width:18px;height:18px;border-width:1.5px}
+[data-page=progression] .plan .bar{height:3px}
+[data-page=progression] .plan .chs label{border:0;padding:4px 0;margin-right:14px}
+[data-page=progression] .rank{padding-inline:0}
+[data-page=progression] .rank .med{background:none}
+[data-page=progression] .rank .med svg{stroke:var(--ink)!important}
+[data-page=progression] .rank .med.here{box-shadow:none;outline:2px solid var(--accent);outline-offset:2px}
+[data-page=progression] .rank .gbar{height:3px}
+[data-page=progression] .rank li.you{background:var(--bg2)}
+[data-page=progression] .rk-now div{background:none;border-top:2px solid var(--line)}
+[data-page=progression] .chart{border:0;border-top:2px solid var(--ink);background:none;padding-inline:0}
+[data-page=progression] .dash{column-gap:28px;row-gap:28px}
+[data-page=progression] .tile{border:0;border-left:1px solid var(--line);background:none}
+[data-page=progression] .hero .tile{border:0;border-left:1px solid rgba(255,255,255,.22);background:none}
+[data-page=progression] .hero .tile.hl{background:none;border-left:3px solid #fff}
+[data-page=progression] .hero .tile.hl :is(b,span){color:#fff}
+[data-page=progression] .dash .tile.hl{background:none;border-left:3px solid var(--accent)}
+[data-page=progression] .items a{border:0;border-bottom:1px solid var(--line);background:none;padding-inline:0}
+[data-page=progression] .items a i{width:7px;height:7px}
+[data-page=progression] .agenda .ag-src span{border:0;border-bottom:1px solid var(--line);padding:2px 0}
+[data-page=progression] .agenda li{background:none;border-bottom:1px solid var(--line);padding-inline:0}
+[data-page=progression] .pbar{height:3px}
+[data-page=progression] .stack{height:8px}
+
+/* ---------- 7. encyclopédie ---------- */
+[data-page=lexique] .pane{border:0;background:none;border-top:2px solid var(--ink)}
+[data-page=lexique] .hist{border:0;border-bottom:1px solid var(--line);background:none;padding-inline:0}
+[data-page=lexique] .ph{background:var(--bg);padding-inline:0}
+[data-page=lexique] .row{border-bottom:1px solid var(--line)}
+[data-page=lexique] .row.on{background:var(--bg2);box-shadow:none}
+[data-page=lexique] .vtabs{gap:0 18px}
+[data-page=lexique] .vtabs button em{background:none!important;padding:0 0 0 5px;color:var(--sub)}
+[data-page=lexique] .vtabs button.ping:not([aria-selected=true]) em{color:var(--accent);font-weight:700}
+[data-page=lexique] .tag{background:none;padding:0;text-transform:uppercase;letter-spacing:.14em;font-size:11px;color:var(--sub)}
+[data-page=lexique] .tag.c-notion{color:var(--accent);background:none}
+[data-page=lexique] .tag.c-auteur{color:light-dark(#1E7A4C,#5CC58F);background:none}
+[data-page=lexique] .tag.c-echelle{color:light-dark(#7A4C9C,#C49BE6);background:none}
+[data-page=lexique] .tag.c-chiffre{color:light-dark(#8A6A14,#E0BE5A);background:none}
+[data-page=lexique] .see button{border:0;background:none;padding:2px 0;margin-right:16px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px}
+[data-page=lexique] .see button:hover{text-decoration-color:var(--ink)}
+[data-page=lexique] .fiche .fo a{border:0;border-bottom:1px solid var(--line);background:none;padding:6px 0}
+[data-page=lexique] .it .o a{border:0;background:none;border-bottom:1px solid var(--line);padding:0}
+[data-page=lexique] .htip{box-shadow:0 6px 18px -8px rgba(0,0,0,.35)}
+
+/* ---------- 8. méthode ---------- */
+[data-page=methode] .step{background:none;border:0;border-top:1px solid var(--line);padding-inline:0}
+[data-page=methode] .step.hl{box-shadow:none;border-top:2px solid var(--accent)}
+[data-page=methode] .step .sh>b{background:none;color:var(--ink);width:auto;min-width:26px;justify-content:flex-start;font:600 24px "Source Serif 4",Georgia,serif}
+[data-page=methode] .chips button[aria-pressed=true]{background:none;border-bottom-color:var(--c,var(--ink));color:var(--ink)}
+[data-page=methode] .chips button[aria-pressed=true] i{color:var(--sub);opacity:1}
+[data-page=methode] .ph:is(div.ph,[style*="--c"]){border:0;border-top:3px solid var(--c);background:none;padding-inline:0}
+[data-page=methode] .flash{box-shadow:none}
+[data-page=methode] :is(.done,.final,.gbox){background:none;border:0;border-top:2px solid var(--ink);padding-inline:0}
+[data-page=methode] .gi{background:none;border:0;border-top:1px solid var(--line);padding-inline:0}
+[data-page=methode] .cnt3 span{background:none!important;padding:0;color:var(--ok);font-weight:700}
+[data-page=methode] .cnt3 .m{color:light-dark(#b45309,#e0a35a)}
+[data-page=methode] .cnt3 .w{color:var(--err)}
+[data-page=methode] .seg3 button{--rd:0;margin-left:-1.5px}
+[data-page=methode] .rail{background:none;border:0;border-right:1px solid var(--line);padding-inline:0 16px}
+[data-page=methode] .ph-g button{background:none;--rd:0}
+[data-page=methode] .ph-g button[aria-current=true]{background:var(--bg2);box-shadow:none}
+[data-page=methode] .ph-g button i{border:0;background:none;width:20px;font-size:14px;color:var(--sub);justify-content:flex-start}
+[data-page=methode] .ph-g button.lu i{background:none;border:0;color:var(--ink)}
+[data-page=methode] .ph-g button[aria-current=true] i{background:none;border:0;color:var(--ink);font-weight:800}
+[data-page=methode] .rbar{height:2px}
+[data-page=methode] .stp .lead{background:none;border-block:1px solid var(--line);padding:18px 0;font:italic 600 20px/1.55 "Source Serif 4",Georgia,serif}
+[data-page=methode] .ret{border:0;border-top:2px solid var(--ink);background:none;padding-inline:0}
+[data-page=methode] .mode{column-gap:28px}
+[data-page=methode] .mode button{background:none;border:0;border-bottom:2px solid var(--line);padding:8px 0 14px;--rd:0}
+[data-page=methode] .mode button:hover{border-color:var(--ink)}
+[data-page=methode] .mode button[aria-pressed=true]{background:none;border-bottom-color:var(--ink)}
+[data-page=methode] .mode .ic{background:none;width:32px;height:32px}
+[data-page=methode] .mode button[aria-pressed=true] .ic{background:none;color:var(--ink)}
+[data-page=methode] .mode button[aria-pressed=true] b{color:var(--ink)}
+[data-page=methode] .mode button::after{display:none}
+[data-page=methode] .kf{background:none;border:0;border-block:1px solid var(--line)}
+[data-page=methode] .bkn a{border:0;border-bottom:2px solid transparent;padding:6px 0;background:none}
+[data-page=methode] .bkn a:hover,[data-page=methode] .bkn a.on{background:none;border-bottom-color:var(--ink)}
+[data-page=methode] .bkn a i,[data-page=methode] .bkc i{width:auto;height:auto;background:none;color:var(--c);font-weight:800;margin-right:4px}
+[data-page=methode] .pr{background:none;border:0;border-bottom:1px solid var(--line);padding-inline:0}
+[data-page=methode] .model{background:none;border:0;border-top:2px solid var(--ink);padding-inline:0}
+[data-page=methode] .an{background:none;border:0;border-top:3px solid var(--c);padding-inline:0}
+[data-page=methode] .an.cur{box-shadow:none;background:color-mix(in srgb,var(--c) 9%,transparent);padding-inline:12px}
+
+/* ---------- 9. khôlles ---------- */
+[data-page=kholles] .box{background:none;border:0;border-top:2px solid var(--ink);padding-inline:0}
+[data-page=kholles] .info{background:none;border-block:1px solid var(--line);padding:16px 0}
+[data-page=kholles] .list li{background:none;border:0;border-bottom:1px solid var(--line);padding-inline:0}
+[data-page=kholles] .bar{height:3px}
+
+/* ---------- 10. l'essentiel ---------- */
+[data-page=essentiel] .chaps{column-gap:28px;row-gap:0}
+[data-page=essentiel] .chap{background:none;border:0;border-top:2px solid var(--ink);padding:16px 0;box-shadow:none}
+[data-page=essentiel] .chap:hover{box-shadow:none;background:var(--bg2)}
+[data-page=essentiel] .tag{background:none;padding:0;font-weight:700;color:var(--g)}
+[data-page=essentiel] .gt{border-bottom-color:transparent}
+[data-page=essentiel] .gt:hover{border-bottom-color:var(--ink)}
+[data-page=essentiel] .gt i{width:8px;height:8px}
+
+/* ---------- 11. placer ---------- */
+[data-page=placer] :is(.end,.board){background:none;border:0;border-top:2px solid var(--ink);padding-inline:0}
+[data-page=placer] .mine{background:none;border-block:1px solid var(--line);padding-inline:0}
+[data-page=placer] .podium li{background:none;border-bottom:1px solid var(--line);padding-inline:0}
+[data-page=placer] .gpill{background:none;border:0;padding:0 8px 0 0}
+[data-page=placer] :is(.gjeux button,.gqcm button){--rd:0}
+[data-page=placer] .gqcm button kbd{background:none}
+
+/* ---------- 12. frises ---------- */
+[data-page=frises] .dsr .ex{column-gap:18px}
+[data-page=frises] .dsr .ex button{border:0;border-bottom:2px solid var(--line);background:none;padding:4px 0}
+[data-page=frises] .dsr .ex button:hover{border-bottom-color:var(--ink)}
+[data-page=frises] .gr-ch{gap:0}
+[data-page=frises] .gr-ch button{background:none;border:0;border-bottom:1px solid var(--line);--rd:0}
+[data-page=frises] .gr-ch button:hover{border-bottom-color:var(--ink)}
+[data-page=frises] .gr-ch button[aria-current=true]{background:var(--ink);color:var(--bg)}
+[data-page=frises] .gr-ch button b{border:0;font-size:18px}
+[data-page=frises] .ft{background:none}
+[data-page=frises] .ft .box{box-shadow:none}
+[data-page=frises] .ft .phl>:is(a,span:not(.slot)){box-shadow:inset 0 -1px 0 var(--line)}
+[data-page=frises] .ft .side{padding-inline:10px}
+[data-page=frises] .gb{border:0;background:none;width:40px;height:40px}
+[data-page=frises] .gr-mark{background:none;border:1px solid var(--ink)}
+[data-page=frises] .gr-main::after{box-shadow:none}
+[data-page=frises] .zm-box{box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
+[data-page=frises] .zm-top button{border:0}
+[data-page=frises] .tl{border:0;border-top:2px solid var(--ink)}
+
+/* ---------- 13. carte mentale ---------- */
+[data-page=carte-mentale] .tb{border:0;background:none}
+[data-page=carte-mentale] .tb:hover{background:var(--bg2)}
+[data-page=carte-mentale] .tb[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+[data-page=carte-mentale] .bar .chs select{border:0;border-bottom:1.5px solid var(--line)}
+[data-page=carte-mentale] .hint{background:none}
+
+/* ---------- 14. globe (seulement les boutons et panneaux) ---------- */
+[data-page=globe] .gper button{background:none;border-bottom:2px solid transparent;padding:4px 0 3px;margin-right:12px}
+[data-page=globe] .gper button[aria-pressed="true"]{background:none;color:#eef1f8;border-bottom-color:#eef1f8}
+[data-page=globe] .gepb button{border-color:rgba(255,255,255,.28)}
+[data-page=globe] .gpanel{box-shadow:none}
+
+/* ---------- 15. reprise (« revoir ce que j'ai raté », injecté par reprise.js) : des lignes, plus de boîtes dans des boîtes ---------- */
+body .rp .rp-card{border:0;border-top:1px solid var(--line);background:none;box-shadow:none;padding:18px 0;margin:0}
+body .rp :is(.rp-qa,.rp-short,.rp-why){background:none;border:0;padding:0}
+body .rp .rp-qa{margin:0 0 10px}
+body .rp .rp-qa + .rp-qa{margin-top:0}
+body .rp .rp-q .ty{background:none;padding:0;margin-right:8px;text-transform:uppercase;letter-spacing:.07em;font-size:11px}
+body .rp .rp-short{margin:8px 0 0}
+body .rp .rp-ch .n{min-width:0;height:auto;padding:0;background:none;color:var(--accent);font:700 22px/1 'Source Serif 4',Georgia,serif}
+body .rp .rp-ch{padding-top:8px;gap:12px}
+body .rp .rp-vs>div{background:none;border:0;border-top:2px solid var(--line);padding:10px 0 0}
+body details.rp-more{border:0;border-top:1px solid var(--line);background:none;margin-top:14px}
+body details.rp-more > summary{padding:12px 0 0;font-weight:600}
+body details.rp-more > summary::before{width:auto;height:auto;background:none;border:0;color:var(--accent)}
+body details.rp-more > .rp-in{padding:4px 0 0}
+body .rp .rp-frise{gap:6px 10px}
+body .rp .rp-frise span{background:none;border:0;padding:0}
+body .rp .rp-sum{background:none;border-top:2px solid var(--ink);padding:14px 0 0}

@@ -218,7 +218,7 @@ ${fs.readFileSync(path.join(ROOT, 'outils', 'modele', 'fiche.css'), 'utf8')}</st
 <body>
 
 <nav class="topbar">
-  <b>${esc(meta.court)} — sommaire</b>
+  <b>${esc(meta.court)}<span class="som"> — sommaire</span></b>
   ${nav.join('\n  ')}
 </nav>
 
