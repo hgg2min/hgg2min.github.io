@@ -1190,7 +1190,7 @@ const placeMarkers = (ids) => {
 };
 const writePages = (pages) => {
   const st = document.createElement('style');
-  st.textContent = '.hgg-pg{font-weight:500;color:#B8B1A3;font-size:7pt;white-space:nowrap}' +
+  st.textContent = '.hgg-pg{font-weight:500;color:#9aa3b5;font-size:7pt;white-space:nowrap}' +
     '.lexitem .hgg-pg::before{content:" · "}.idxgrid .hgg-pg{font-size:7.5pt;margin-left:4px}';
   document.head.appendChild(st);
   document.querySelectorAll('.lexitem').forEach((li) => {

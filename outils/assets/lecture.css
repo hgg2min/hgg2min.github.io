@@ -156,7 +156,7 @@ html.vt-back::view-transition-new(root){animation-name:hggVtInB;box-shadow:none}
 @media print{.hgg-net,.hgg-drawer,.hgg-veil,.hgg-credit{display:none!important}html.hgg-quiz .entry span,html.hgg-quiz .pts span.term{color:inherit!important;background:none!important}}
 
 /* contraste lisible (WCAG AA) pour les petites indications grises du lexique */
-html:not([data-theme=dark]) .lexitem .loc{color:#6F685C}
+html:not([data-theme=dark]) .lexitem .loc{color:#6b7386}
 
 /* ---- chevron sobre : déplie le complément (contexte + explication) de l'article ---- */
 .hgg-watch{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:28px;height:28px;margin-left:6px;padding:0;border:0;border-radius:50%;

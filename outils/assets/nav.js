@@ -69,8 +69,8 @@ window.addEventListener('pagereveal', function (e) {
     '.hgg-nav a.here{opacity:1;background:rgba(255,255,255,.12)}' +
     '.hgg-nav svg,.hgg-drawer svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}' +
     // barre du haut en verre
-    'html.hgg-verre{--vb:rgba(255,255,255,.58);--vi:#0F1B33;--vl:rgba(15,27,51,.09);--vh:rgba(15,27,51,.08);--vs:rgba(250,249,246,.95)}' +
-    'html.hgg-verre[data-theme=dark],html.hgg-verre body.gpage{--vb:rgba(18,21,30,.46);--vi:#F4F2EC;--vl:rgba(255,255,255,.14);--vh:rgba(255,255,255,.14);--vs:rgba(24,26,32,.94)}' +
+    'html.hgg-verre{--vb:rgba(255,255,255,.58);--vi:#0F1B33;--vl:rgba(15,27,51,.09);--vh:rgba(15,27,51,.08);--vs:#ffffff}' +
+    'html.hgg-verre[data-theme=dark],html.hgg-verre body.gpage{--vb:rgba(18,21,30,.46);--vi:#EEF1F8;--vl:rgba(255,255,255,.14);--vh:rgba(255,255,255,.14);--vs:#111829}' +
     'html.hgg-verre .top,html.hgg-verre .topbar{background:var(--vb)!important;color:var(--vi)!important;border-bottom:1px solid var(--vl);' +
       '-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 24px rgba(0,0,0,.08)}' +
     'html.hgg-verre .top .logo{display:none}' +
@@ -80,6 +80,7 @@ window.addEventListener('pagereveal', function (e) {
     'html.hgg-verre .hgg-nav a:hover,html.hgg-verre .hgg-nav button:hover,html.hgg-verre .hgg-nav a.here,html.hgg-verre .hgg-gear:hover,html.hgg-verre .hgg-gear[aria-expanded=true]{background:var(--vh)!important}' +
     'html.hgg-verre .hgg-gear svg{stroke:var(--vi)}' +
     'html.hgg-verre .topbar .hgg-nav,html.hgg-verre .topbar .hgg-set{background:var(--vs)!important;border-color:var(--vl);border-radius:9px}' +
+    'html.hgg-verre .topbar .hgg-set{border-radius:9px 0 0 9px;box-shadow:26px 0 0 var(--vs)}' +
     'html.hgg-verre .topbar a:hover{background:var(--vh)}' +
     'html.hgg-verre .hgg-crumb{border-left:0;padding-left:4px;color:var(--vi);overflow:hidden}' +
     'html.hgg-verre .hgg-crumb a{color:var(--vi);overflow:hidden;text-overflow:ellipsis;min-width:0}' +

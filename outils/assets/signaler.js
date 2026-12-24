@@ -9,7 +9,7 @@
 
   var st = document.createElement('style');
   st.textContent =
-    '.hgg-flag{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:24px;height:24px;margin-left:4px;padding:0;border:0;border-radius:50%;background:none;color:#A39C8F;cursor:pointer;opacity:0;transition:opacity .15s,color .15s,background-color .15s}' +
+    '.hgg-flag{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:24px;height:24px;margin-left:4px;padding:0;border:0;border-radius:50%;background:none;color:#7C869B;cursor:pointer;opacity:0;transition:opacity .15s,color .15s,background-color .15s}' +
     '.hgg-flag svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}' +
     '.entry:hover>.hgg-flag,.hgg-flag:focus-visible{opacity:.7}.hgg-flag:hover{opacity:1;color:#B3372C;background:rgba(179,55,44,.07)}' +
     '.hgg-flag:focus-visible{outline:2px solid #7C869B;outline-offset:2px}' +

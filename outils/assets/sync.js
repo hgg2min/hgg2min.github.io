@@ -436,7 +436,7 @@ function mount() {
     '.hgg-account .who li{display:flex;align-items:center;gap:8px;padding:4px 0}' +
     '.hgg-account .accl .ou,.hgg-account .who .ou{display:block;width:auto;height:auto;border-radius:0;background:none!important;font-style:normal;font-size:11.5px;color:#5A6478;overflow:hidden;text-overflow:ellipsis}' +
     '[data-theme=dark] .hgg-account .accl .ou,[data-theme=dark] .hgg-account .who .ou{color:#9EA7BD}' +
-    '.hgg-account .who li>i{width:7px;height:7px;border-radius:50%;background:#B8B2A6;flex:none}.hgg-account .who li.on i{background:#1E9A5C}' +
+    '.hgg-account .who li>i{width:7px;height:7px;border-radius:50%;background:#b3bccd;flex:none}.hgg-account .who li.on i{background:#1E9A5C}' +
     '.hgg-account .who li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
     '.hgg-account .who small,.hgg-account .who .anon{color:#5A6478;font-size:12px}.hgg-account .who .anon{margin:6px 0 0}' +
     '.hgg-account .live i{width:8px;height:8px;border-radius:50%;background:#1E9A5C;box-shadow:0 0 0 3px rgba(30,154,92,.22);flex:none}' +
