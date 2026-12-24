@@ -1,0 +1,212 @@
+# Précision affichée sous chaque flèche militaire de la page Globe : par quel moyen on avance, et avec combien.
+# Une ligne : année|libellé exact de la flèche (globe-evenements.txt)|précision
+# Les effectifs sont des ordres de grandeur courants ; sans chiffre sûr, on n'en met pas.
+1839|Flotte britannique venue des Indes|Par mer : navires de guerre et vapeurs, environ 4 000 soldats au départ
+1854|Débarquement franco-britannique en Crimée|Par mer, puis à pied : environ 60 000 soldats
+1857|Les Britanniques reprennent Delhi|À pied, à cheval et avec l'artillerie : moins de 10 000 soldats
+1857|Reconquête de Lucknow|À pied, à cheval et avec l'artillerie : environ 30 000 soldats
+1870|Armées allemandes vers Sedan|Par train jusqu'à la frontière, puis à pied et à cheval : environ 200 000 soldats
+1870|Siège de Paris|À pied et à cheval, artillerie lourde par train : plus de 200 000 soldats
+1877|Offensive russe vers Constantinople|À pied et à cheval : plus de 200 000 soldats
+1894|Le Japon traverse la Corée|Par mer, puis à pied : deux armées, plusieurs dizaines de milliers de soldats
+1896|Colonnes italiennes parties d'Érythrée|À pied, avec des mulets : environ 18 000 soldats
+1898|Mission Marchand, partie du Congo|En pirogue, en vapeur démonté et à pied : environ 150 hommes
+1898|Armée de Kitchener, remontant le Nil|Par bateau sur le Nil, train et à pied : environ 25 000 soldats
+1898|Débarquement américain à Cuba|Par mer, puis à pied : environ 17 000 soldats
+1898|Flotte de Dewey sur Manille|Par mer : une escadre de six navires de guerre
+1899|Offensive britannique vers Pretoria|À pied, à cheval et par train : environ 40 000 soldats pour la colonne principale
+1900|Corps expéditionnaire des huit puissances|Par train, fleuve et à pied : environ 20 000 soldats
+1904|Attaque japonaise sur Port-Arthur|Par mer : torpilleurs, de nuit
+1904|Renforts russes par le Transsibérien|Par train, sur une voie unique de plus de 9 000 km
+1905|La flotte russe fait presque le tour du monde|Par mer : environ 40 navires, 30 000 km
+1911|Débarquement italien à Tripoli|Par mer : un premier corps d'environ 35 000 soldats
+1911|Occupation de Rhodes|Par mer, puis à pied : environ 9 000 soldats
+1912|Offensive bulgare vers Constantinople|À pied, avec chevaux et chars à bœufs : plus de 200 000 soldats
+1912|Offensive serbe vers la Macédoine|À pied et à cheval : environ 130 000 soldats
+1912|Offensive grecque vers Salonique|À pied et à cheval : environ 100 000 soldats
+1914|Ailes allemandes vers Paris|À pied (30 à 40 km par jour), à cheval : près d'un million de soldats
+1914|Contre-attaque de Joffre et des « taxis »|À pied et par train ; les taxis n'emmènent qu'environ 5 000 hommes
+1914|Offensive russe en Prusse-Orientale|À pied et à cheval : environ 150 000 soldats (2e armée)
+1914|Contre-attaque allemande|Par train puis à pied : environ 150 000 soldats
+1915|Débarquement à Gallipoli|Par mer, en chaloupes : environ 75 000 soldats le premier jour et les suivants
+1915|Offensives italiennes|À pied, en montagne, après des bombardements d'artillerie : plus de 200 000 soldats
+1915|Percée de Caporetto|À pied, par petits groupes d'assaut et aux gaz : environ 350 000 Austro-Allemands
+1916|Offensive allemande sur la rive droite de la Meuse|Artillerie massive puis infanterie à pied : environ 140 000 soldats au premier assaut
+1916|Assaut franco-britannique|À pied sous les obus : plus de 200 000 soldats le premier jour
+1916|Offensive russe vers Loutsk|À pied et à cheval : environ 600 000 soldats sur tout le front
+1916|Au sud|À pied et à cheval : partie des mêmes armées de Broussilov
+1917|Depuis l'Égypte vers Jérusalem|À cheval, à dos de chameau et à pied : environ 80 000 soldats
+1917|Vers Damas|Surtout à cheval (1918) : environ 70 000 soldats
+1918|Armées blanches de Koltchak depuis la Sibérie|Par le Transsibérien, à pied et à cheval : environ 100 000 soldats
+1918|Denikine depuis le sud|Surtout à cheval et par train : environ 100 000 soldats
+1918|Offensive vers Amiens|À pied, avec très peu de chars : environ 70 divisions
+1918|Vers la Marne et Paris|À pied, artillerie et gaz : plusieurs dizaines de divisions
+1918|Contre-offensive alliée|Des centaines de chars, avions et infanterie, avec les Américains
+1919|Offensive grecque depuis Smyrne|À pied et en camions : jusqu'à environ 200 000 soldats
+1919|Reconquête turque|À pied et à cheval : environ 100 000 soldats en 1922
+1920|Offensive soviétique|À pied et surtout à cheval : plus de 100 000 soldats
+1920|Contre-attaque polonaise|À pied et à cheval : environ 50 000 soldats pour le coup de flanc
+1921|Débarquement espagnol à Al Hoceima|Par mer, avec chars légers et aviation : environ 13 000 soldats
+1921|Offensive française depuis le sud|À pied, avec aviation et artillerie : plus de 100 000 soldats
+1923|Troupes françaises et belges|Par train et à pied : environ 60 000 soldats au début
+1931|Armée japonaise du Kwantung|Par train et à pied : environ 10 000 soldats au début
+1935|Depuis l'Érythrée|Camions, chars légers, avions et gaz : la plus grande partie d'environ 400 000 soldats
+1935|Depuis la Somalie italienne|Camions et aviation : front secondaire
+1936|Troupes allemandes au-delà du Rhin|À pied et à vélo : environ 30 000 soldats
+1936|Armée de Franco transportée du Maroc par Allemands et Italiens|Par avions et bateaux : environ 14 000 soldats en deux mois
+1937|Offensive japonaise vers Nankin|À pied, en bateau sur le Yangzi, avec aviation : environ 200 000 soldats
+1937|Offensive au nord|Le long des voies ferrées, avec chars et aviation : plusieurs centaines de milliers de soldats
+1939|Offensive allemande par l'ouest|Chars, camions, chevaux et aviation : l'essentiel d'environ 1,5 million de soldats
+1939|Offensive par le nord depuis la Prusse|Chars et infanterie : une armée allemande
+1939|Invasion soviétique par l'est|Chars, cavalerie et infanterie : plus de 450 000 soldats
+1939|Incursion japonaise depuis la Mandchourie|À pied et en camions, peu de chars : environ 20 000 soldats
+1939|Contre-offensive de Joukov|Environ 500 chars et 50 000 soldats
+1939|Offensive soviétique en Carélie|Chars et infanterie : plus de 100 000 soldats
+1939|Au centre de la frontière|À pied et en colonnes motorisées, arrêtées dans la neige
+1940|Percée des blindés par les Ardennes|Sept divisions blindées, environ 1 500 chars, avec l'aviation
+1940|Course à la mer|Chars et camions : les divisions blindées foncent jusqu'à la Manche
+1940|Diversion par la Belgique et les Pays-Bas|Infanterie, parachutistes et aviation : une trentaine de divisions
+1940|Raids de la Luftwaffe sur le sud de l'Angleterre|Par air : environ 2 500 avions engagés
+1940|Raids depuis la Norvège|Par air : environ 150 à 200 avions
+1940|Entrée japonaise au Tonkin|Par train, à pied et par mer : quelques milliers de soldats
+1941|Groupe d'armées Nord vers Leningrad|Chars, camions, chevaux et à pied : environ 650 000 soldats
+1941|Groupe Centre vers Moscou|Chars, camions, chevaux et à pied : environ 1,3 million de soldats
+1941|Groupe Sud vers Kiev et le Don|Chars, camions, chevaux et à pied : environ 1 million de soldats avec les alliés
+1941|Porte-avions japonais de Nagumo|Par mer puis par air : 6 porte-avions et environ 350 avions
+1942|Armée de Yamashita par la Malaisie|À vélo, avec des chars légers : environ 35 000 soldats
+1942|Flotte japonaise|Par mer : 4 porte-avions engagés
+1942|Porte-avions américains|Par mer : 3 porte-avions
+1942|Débarquement des marines|Par mer : environ 11 000 marines le premier jour
+1942|Offensive de Montgomery vers l'ouest|Environ 1 000 chars et 200 000 soldats
+1942|Avancée de Rommel|Chars et camions : environ 100 000 soldats germano-italiens
+1942|Depuis les États-Unis vers le Maroc|Par mer, à travers l'Atlantique : environ 35 000 soldats
+1942|Depuis le Royaume-Uni vers Alger et Oran|Par mer : environ 70 000 soldats
+1943|Offensive allemande vers la Volga|Chars et infanterie : environ 270 000 soldats (6e armée au début)
+1943|Contre-offensive soviétique qui encercle la 6e armée|Chars et infanterie : environ 1 million de soldats sur l'ensemble
+1943|Seconde pince par le sud|Corps mécanisés, avec chars et camions
+1943|Alliés depuis la Tunisie|Par mer et parachutage : environ 150 000 soldats les premiers jours
+1944|Traversée de la Manche|Par mer et par air : environ 150 000 soldats le 6 juin
+1944|Flotte américaine vers les Philippines|Par mer : environ 700 navires
+1944|Flotte japonaise de Kurita|Par mer : cuirassés et croiseurs, presque sans avions
+1944|Contre-offensive allemande vers Anvers|Chars et infanterie : environ 200 000 soldats
+1944|Débarquement d'Anzio|Par mer : environ 36 000 soldats le premier jour
+1944|Percée de Cassino et prise de Rome|À pied, en montagne, puis avec les chars : plusieurs centaines de milliers d'Alliés
+1944|De la Biélorussie vers Varsovie|Des milliers de chars et plus d'1,5 million de soldats
+1945|Débarquement américain|Par mer : environ 180 000 soldats engagés dans la bataille
+1945|Assaut soviétique depuis l'Oder|Des milliers de chars et environ 2 millions de soldats
+1945|Avancée anglo-américaine jusqu'à l'Elbe|Chars et camions : plusieurs millions de soldats sur le front de l'Ouest
+1945|Bombardier parti des Mariannes|Par air : un seul bombardier B-29 porte la bombe
+1945|Offensive soviétique|Chars et infanterie : environ 1,5 million de soldats
+1945|Depuis l'Extrême-Orient|Partie de la même offensive, à travers fleuves et forêts
+1946|De la Mandchourie vers Pékin|Par train et à pied : environ 800 000 soldats communistes (fin 1948)
+1946|Passage du Yangzi vers Nankin et Shanghai|En jonques et à pied : environ 1 million de soldats
+1946|Soutien des voisins communistes aux insurgés|Armes et refuges par les montagnes, à pied et à dos de mulet
+1946|Opérations françaises vers la haute région|Parachutistes, camions et bateaux : environ 15 000 soldats (1947)
+1947|Combattants venus du Pakistan|En camions puis à pied : quelques milliers d'hommes des tribus
+1947|Troupes indiennes par avion|Pont aérien vers Srinagar, puis à pied
+1947|Répression française depuis Tananarive|Par train, route et à pied : environ 30 000 soldats avec les renforts
+1947|Vers la côte est|Le long de la voie ferrée et à pied
+1948|Armées arabes|À pied, en camions et blindés légers : environ 10 000 Égyptiens au départ
+1948|Jordanie et Irak|Blindés légers et infanterie : quelques milliers de soldats chacun
+1948|Syrie et Liban|Infanterie et quelques blindés : quelques milliers de soldats
+1948|Renforts britanniques par Singapour|Par mer, puis patrouilles à pied dans la jungle
+1949|Retraite des nationalistes|Par mer et par air : environ 1 à 2 millions de personnes, soldats et civils
+1950|Offensive du Nord|Chars T-34 et infanterie : environ 90 000 soldats
+1950|Débarquement d'Inchon|Par mer : environ 75 000 soldats
+1950|Contre-attaque chinoise|Surtout à pied, de nuit : environ 300 000 soldats
+1950|L'Armée populaire vers Lhassa|À pied et à cheval en montagne : environ 40 000 soldats (1950)
+1954|Artillerie du Viet Minh installée sur les hauteurs|Canons hissés à la main, ravitaillement à vélo : environ 50 000 combattants
+1954|Prise de Gabrielle, au nord|Infanterie à pied après bombardement
+1954|Bataille des collines à l'est|Infanterie à pied, par tranchées creusées vers les positions
+1954|Assaut final sur le poste de commandement|Infanterie à pied
+1954|Plan Challe vers l'Oranie|Hélicoptères, aviation et troupes à pied : des dizaines de milliers de soldats
+1954|Plan Challe vers la Kabylie et les Aurès|Hélicoptères et ratissage à pied : des dizaines de milliers de soldats
+1956|Retour des chars soviétiques|Plus de 1 000 chars
+1956|Attaque israélienne dans le Sinaï|Parachutistes, chars et camions
+1956|Débarquement franco-britannique à Port-Saïd|Par air et par mer : quelques dizaines de milliers de soldats
+1958|Bombardement de Quemoy depuis la côte|Artillerie : des centaines de milliers d'obus
+1958|Escorte de la 7e flotte américaine|Par mer : navires de guerre et porte-avions
+1958|Marines débarquant à Beyrouth|Par mer : environ 14 000 soldats au total
+1959|De la Sierra Maestra vers La Havane|En camions et à pied : quelques milliers de guérilleros
+1960|Troupes belges et sécession du Katanga|Par avion : environ 10 000 soldats belges
+1961|Insurrection dans le nord|À pied, avec des armes légères et des machettes
+1961|Renforts portugais par mer|Par bateau : des dizaines de milliers de soldats en quelques années
+1961|Exilés partis du Nicaragua|Par mer : environ 1 400 hommes
+1962|Missiles soviétiques envoyés à Cuba|Par cargos : missiles et environ 40 000 soldats
+1962|Blocus naval américain (« quarantaine »)|Par mer et par air : navires de guerre et avions de patrouille
+1962|Offensive chinoise à l'ouest|À pied en haute montagne
+1962|Offensive à l'est|À pied en haute montagne : la plus grande partie d'environ 80 000 soldats engagés
+1965|Débarquement à Da Nang|Par mer : environ 3 500 marines
+1965|Piste Hô Chi Minh ravitaillant le Sud|À pied, à vélo, puis en camions, sous la jungle
+1965|Infiltrations pakistanaises au Cachemire|À pied en montagne : quelques milliers d'hommes
+1965|Riposte indienne vers Lahore|Chars et infanterie
+1967|Vers le Sinaï et le canal|Aviation d'abord, puis chars : environ 70 000 soldats
+1967|Vers la Cisjordanie et Jérusalem|Blindés et parachutistes
+1967|Vers le Golan|Chars et infanterie, avec l'aviation
+1967|Offensive de l'armée fédérale|En camions et à pied
+1967|Reprise par la côte|Par mer et à pied
+1968|Depuis la Pologne et la RDA|Chars et avions : environ 200 000 soldats au premier jour, toutes directions
+1968|Depuis la Hongrie et l'URSS|Chars et avions : le reste des forces du pacte de Varsovie
+1968|Infiltration par la piste Hô Chi Minh|À pied et en camions : environ 80 000 combattants dans l'offensive
+1969|Accrochages autour de l'île Damanski|À pied, avec blindés, sur la glace : quelques centaines d'hommes
+1971|Offensive indienne vers Dacca|Chars, infanterie et hélicoptères
+1971|Depuis le nord-est|Infanterie, hélicoptères et combattants bengalis
+1973|Traversée égyptienne du canal|En bateaux puis sur des ponts : environ 100 000 soldats et 1 000 chars
+1973|Offensive syrienne sur le Golan|Environ 1 000 chars
+1973|Contre-offensive israélienne au-delà du canal|Chars et parachutistes, sur un pont de bateaux
+1974|Débarquement turc près de Kyrenia|Par mer et par air : environ 30 000 à 40 000 soldats au total
+1975|Offensive finale du Nord|Chars, camions et artillerie : plus de 200 000 soldats
+1975|Incursion sud-africaine|Colonnes de blindés légers : quelques milliers d'hommes
+1978|Offensive vietnamienne|Chars, aviation et infanterie : environ 150 000 soldats
+1979|Entrée des troupes soviétiques|Par avion à Kaboul et en blindés : environ 80 000 soldats
+1979|Colonne par l'ouest|En blindés et camions, par Hérat
+1979|Offensive chinoise|Infanterie et chars : environ 200 000 soldats
+1980|Offensive irakienne sur le Khouzistan|Chars et aviation : environ 100 000 soldats
+1982|Offensive israélienne|Chars, aviation et marine : environ 80 000 soldats
+1982|Débarquement argentin|Par mer : environ 10 000 soldats présents à la fin
+1982|La flotte britannique|Par mer : plus de 100 navires, environ 13 000 km
+1983|Débarquement américain|Par mer, hélicoptères et parachutes : environ 7 000 soldats
+1983|Troupes libyennes vers le sud|Blindés et aviation
+1983|Contre-offensive tchadienne|En pick-up rapides armés de missiles
+1989|Troupes américaines|Par air : environ 27 000 soldats
+1990|Armée irakienne|Chars et hélicoptères : environ 100 000 soldats
+1991|Offensive terrestre par l'ouest, le « crochet gauche »|Chars et hélicoptères à travers le désert : plus de 200 000 soldats
+1991|Attaque directe vers Koweït|Blindés et infanterie : marines et forces arabes
+1991|Armée yougoslave et milices serbes en Croatie|Chars, artillerie et miliciens
+1991|En Bosnie|Artillerie, blindés et miliciens
+1994|Offensive du FPR depuis l'Ouganda|À pied : environ 20 000 combattants
+1994|Armée russe|Chars, blindés et aviation : environ 40 000 soldats
+1998|Offensive soutenue par le Rwanda et l'Ouganda|À pied, en camions et par avion
+1999|Frappes depuis l'Italie vers le Kosovo|Par air : avions et missiles, sans troupes au sol
+1999|Vers Belgrade|Par air : avions et missiles de croisière
+2001|Frappes et forces spéciales depuis la mer|Bombardiers, missiles et quelques centaines de soldats au sol
+2001|L'Alliance du Nord vers Kaboul|En pick-up, blindés et à pied : environ 15 000 combattants
+2003|Offensive depuis le Koweït|Chars et blindés : environ 150 000 soldats
+2008|Offensive russe|Chars, aviation et infanterie : plusieurs dizaines de milliers de soldats
+2011|Frappes depuis l'Italie|Par air : avions et missiles, sans troupes au sol
+2011|Protection de Benghazi|Par air : avions de chasse
+2011|Offensive rebelle vers Damas|En pick-up et blindés pris à l'armée
+2014|Soldats sans insignes|En camions et hélicoptères : environ 20 000 soldats russes sur place
+2014|De la Syrie vers Mossoul|En pick-up armés : quelques milliers de combattants
+2014|La coalition internationale frappe|Par air : avions et drones
+2022|Offensive vers Kiev depuis la Biélorussie|Colonnes de chars et de camions ; environ 150 000 à 190 000 soldats russes sur tous les fronts
+2022|Depuis la Russie vers Kharkiv|Chars, artillerie et infanterie
+2022|Depuis la Crimée vers Kherson|Chars, infanterie et hélicoptères
+2022|Au nord|Navires et avions de chasse, sans débarquement
+2022|À l'ouest|Navires, avions et missiles, sans débarquement
+2022|Au sud et à l'est|Navires, avions et missiles, sans débarquement
+2023|Les paramilitaires du Darfour vers Khartoum|En pick-up armés : environ 100 000 combattants au total
+2023|L'armée depuis Port-Soudan|Blindés et aviation
+2023|Offensive azerbaïdjanaise|Artillerie, drones et infanterie
+2023|Attaque du Hamas en Israël|Roquettes, motos, pick-up et à pied : environ 3 000 hommes
+2023|Offensive israélienne|Aviation, chars et infanterie : environ 300 000 réservistes mobilisés
+2025|Frappes israéliennes|Par air : environ 200 avions la première nuit
+2025|Frappes américaines sur les sites enterrés|Par air : bombardiers B-2 et missiles de croisière
+1916|Zone d'influence française|Pas de troupes : un partage sur la carte, négocié en secret
+1916|Zone d'influence britannique|Pas de troupes : un partage sur la carte, négocié en secret
+1929|Retrait des capitaux américains d'Europe|Pas de troupes : de l'argent rapatrié par les banques
+1936|Aide soviétique aux républicains|Par bateau : chars, avions et conseillers
+1946|Le « rideau de fer », de Stettin à Trieste|Pas un mouvement : une ligne de séparation
+1973|Embargo des pays arabes contre les alliés d'Israël|Pas de troupes : des livraisons de pétrole coupées
+2026|Frappes américaines et israéliennes|Par air : avions et missiles
+2026|Opération depuis la mer des Caraïbes|Par mer et par air : hélicoptères et forces spéciales

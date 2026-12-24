@@ -663,6 +663,15 @@ const QUIZ_FICHIERS = [];   // les fiches qui ont un quiz, dans l'ordre de la pa
     }
     G.events.push(e);
   }
+  // par quel moyen et avec combien on avance (globe-mouvements.txt : année|libellé de la flèche|précision)
+  {
+    const m = new Map(fs.readFileSync(path.join(ROOT, 'globe-mouvements.txt'), 'utf8').split('\n').filter((l) => l.trim() && !l.startsWith('#')).map((l) => { const [y, a, p] = l.split('|'); return [`${y} ${a}`, p]; }));
+    const vus = new Set(), sans = [];
+    for (const e of G.events) for (const a of e.fl || []) { const k = `${e.y} ${a[0]}`; if (m.has(k)) { a[4] = m.get(k); vus.add(k); } else if (a[2] !== 'o') sans.push(k); }
+    const perdus = [...m.keys()].filter((k) => !vus.has(k));
+    if (perdus.length) console.warn(`⚠ globe-mouvements.txt : ligne(s) sans flèche : ${perdus.slice(0, 5).join(' ; ')}`);
+    if (sans.length) console.warn(`⚠ ${sans.length} flèche(s) militaire(s) sans précision (globe-mouvements.txt) : ${sans.slice(0, 5).join(' ; ')}`);
+  }
   // les liens d'analyse de chaque événement (globe-liens.txt) : « année|titre|Clé : explication~…|année titre → pourquoi~… »
   {
     const cle = (y, t) => `${y} ${t}`, rang = new Map(G.events.map((e, i) => [cle(e.y, e.t), i]));

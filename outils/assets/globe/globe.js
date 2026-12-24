@@ -97,7 +97,7 @@
       vec2 e = vec2(.5, -1.) / PI, uv = vec2((lon0 + dlon) * e.x + .5, .5 - (lat0 + dlat) / PI), ux = gx * e, uy = gy * e;
       float light = .62 + .55 * max(dot(vec3(q, z), normalize(vec3(-.45, .5, .75))), 0.); vec3 t = vec3(0.);
       vec3 ciel = vec3(.22, .45, .95) * pow(1. - z, 2.6) * .75;
-      if (baseA < 1.) t = lue(photo, uv, ux * 1.3, uy * 1.3).rgb * light + ciel;
+      if (baseA < 1.) { vec3 ph = lue(photo, uv, ux * .8, uy * .8).rgb; ph = clamp(ph + (ph - lue(photo, uv, ux * 2.6, uy * 2.6).rgb) * .55, 0., 1.); t = ph * light + ciel; }   // netteté : sans adoucissement, contours relevés
       if (baseA > 0.) {
         // 1. les feuilles, de la plus fine à celle du monde entier : on s'arrête dès que le point est couvert
         vec4 traits = vec4(0.); float sol = 0., reste = 1.;
@@ -232,12 +232,12 @@
   const INTRO = {
     axes: 'Les six grandes routes du commerce mondial. Choisis-en une, dans la liste ou sur le globe.',
     batailles: 'Six batailles, de 1905 à 1967, phase par phase.',
-    chrono: 'Les grands repères sont sur le globe. Zoome pour voir les autres, ou touche un pays pour avoir tous ses événements.',
+    chrono: ['Choisis une époque ou un chapitre.', 'Touche un événement : la carte s\'y rend et le raconte.', 'Avance avec la frise en bas. Tu peux aussi toucher un pays sur le globe.'],
   };
   const annee = (b) => (String(b.date).match(/\d{4}/) || [''])[0];
   function renderList() {
     const intro = $('.gintro');
-    intro.textContent = INTRO[tab]; intro.hidden = !INTRO[tab];
+    intro.innerHTML = Array.isArray(INTRO[tab]) ? `<b>Comment ça marche</b><ol>${INTRO[tab].map((t) => `<li>${esc(t)}</li>`).join('')}</ol>` : esc(INTRO[tab] || ''); intro.hidden = !INTRO[tab];
     $('.gfilters').hidden = tab !== 'chrono';
     listEl.className = `glist ${tab}`;
     if (tab === 'chrono') return filterList();
@@ -1132,7 +1132,7 @@
     }
     c.restore();
   }
-  const arrowList = (fl) => (fl?.length ? `<ol class="garrows">${fl.map(([t, d, k]) => `<li class="${k}"><div><b>${esc(d)}</b><span>${esc(t)}</span></div></li>`).join('')}</ol>` : '');
+  const arrowList = (fl) => (fl?.length ? `<ol class="garrows">${fl.map(([t, d, k, , m]) => `<li class="${k}"><div><b>${esc(d)}</b><span>${esc(t)}</span>${m ? `<em>${esc(m)}</em>` : ''}</div></li>`).join('')}</ol>` : '');
 
   /* ---------- la chronologie : tous les événements, filtres, fiche et frise ---------- */
   const panel = $('.gpanel'), card = $('.gcard'), listEl = $('.glist'), listBox = $('.gliste'), frise = $('.gfrise'), bar = $('.gbar'), ticks = $('.gticks'), cursor = $('.gcur'), play = $('.gplay');
