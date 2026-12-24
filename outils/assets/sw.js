@@ -117,7 +117,7 @@ self.addEventListener('fetch', (e) => {
     return;
   }
   // fichiers dont le nom contient l'empreinte du contenu (entrée du site, globes) : la copie gardée est toujours la bonne
-  if (/\/assets\/(entree|parcours)\/[^/]*\.[0-9a-f]{8}\.\w+$/.test(u.pathname)) {
+  if (/\/assets\/(entree|parcours|globe)\/[^/]*\.[0-9a-f]{8}\.\w+$/.test(u.pathname)) {
     e.respondWith(caches.match(r).then((m) => m || fetch(r).then((res) => { if (res.ok) { const cp = res.clone(); caches.open(CACHE).then((c) => c.put(r, cp)); } return res; })));
     return;
   }

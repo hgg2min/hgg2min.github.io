@@ -253,4 +253,5 @@ def main():
     print(len(genres), 'groupes de pays ;', *(f'{f} {os.path.getsize(os.path.join(SORTIE, f)) // 1024} Ko' for f in ('terre-relief.webp', 'terre-pays.png', 'terre-bords.webp')))
 
 
-main()
+if __name__ == '__main__':
+    main()
