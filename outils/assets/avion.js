@@ -1,5 +1,5 @@
-// L'avion de chasse d'un bandeau (outils de révision, tableau de bord) : il le traverse à l'arrivée et reste posé à droite ;
-// au clic il repart et la page s'ouvre. Il est déplacé image par image, ce qui marche sur tous les navigateurs.
+// L'avion de chasse d'un bandeau (outils de révision, tableau de bord) : il est posé à droite, immobile ;
+// au clic seulement il part et la page s'ouvre. Il est déplacé image par image, ce qui marche sur tous les navigateurs.
 window.HGG_AVION = function (el, o) {
   o = o || {};
   if (!el) return 0;
@@ -32,7 +32,7 @@ window.HGG_AVION = function (el, o) {
     av.style.transform = 'translate(' + (p.x - 22) + 'px,' + (p.y - 16) + 'px) rotate(' + Math.atan2(q.y - r.y, q.x - r.x) + 'rad)';
     path.style.strokeDashoffset = L - Math.max(0, s - 18);
   }
-  if (calme) { place(fin); svg.style.opacity = 0; return 0; }
+  if (calme || o.pose) { place(fin); svg.style.opacity = 0; return 0; } // posé : aucun mouvement sans clic
   (function image(t) {
     if (el.__vol !== jeton || !av.isConnected) return;
     var x = Math.max(0, Math.min(1, (t - t0) / duree)), e = x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; // doux au départ et à l'arrivée

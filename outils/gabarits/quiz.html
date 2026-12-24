@@ -441,10 +441,10 @@ html.hgg-exo{--exo-w:1220px}
   const MODE = () => { const m = load('hgg-quiz-mode', 'one'); return ['one', 'multi', 'all'].includes(m) ? m : 'one'; };
   const chN = (ci) => META[ci].parts.reduce((a, x) => a + x.n, 0);
   function drawCat() {
-    chs.innerHTML = grouped((ci) => chCard(ci, 'ch', ci === CH));
+    chs.innerHTML = '<p class="etape">1. Choisis le chapitre</p>' + grouped((ci) => chCard(ci, 'ch', ci === CH));
     const S = ST(), C = DATA.quiz[CH];
     // une ligne de 3 boutons (niveaux 1, 2, 3) pour un quiz qui mélange
-    const mixRow = (ci, pi = -1, qi = 0) => '<div class="mix">' + [1, 2, 3].map((L) => { const s = S[idOf(ci, pi, qi, L)]; return `<button class="qz big${s && s.best >= 0.8 * (s.of || NQ) ? ' done' : ''}" type="button" data-q="${ci},${pi},${qi},${L}" style="--lc:${LV[L].c}"><span class="ic">${LV[L].s}</span><span class="nm">${LV[L].n}<small>${['', 'découverte', 'maîtrise', 'expert'][L]} · ${s ? `${s.n} essai${s.n > 1 ? 's' : ''}` : 'jamais fait'}</small></span><span class="sc">${s ? `${s.best}/${s.of || NQ}` : ''}</span></button>`; }).join('') + '</div>';
+    const mixRow = (ci, pi = -1, qi = 0) => '<div class="mix">' + [1, 2, 3].map((L) => { const s = S[idOf(ci, pi, qi, L)]; return `<button class="qz big${s && s.best >= 0.8 * (s.of || NQ) ? ' done' : ''}" type="button" data-q="${ci},${pi},${qi},${L}" style="--lc:${LV[L].c}"><span class="ic">${LV[L].s}</span><span class="nm">${LV[L].n}<small>${['', 'découverte', 'maîtrise', 'expert'][L]} · ${s ? `${s.n} essai${s.n > 1 ? 's' : ''}` : 'jamais fait'}</small></span><span class="sc">${s ? `${s.best}/${s.of || NQ}` : ''}</span><span class="btn primary go">Faire ce quiz →</span></button>`; }).join('') + '</div>';
     document.getElementById('glob').innerHTML = `<div class="part gl"><div class="part-h"><span class="rom">★</span><div><h2>Grand quiz : tous les chapitres</h2><small>${SIZE(-1)} questions sur les <b>${DATA.quiz.reduce((a, _, ci) => a + chN(ci), 0)} notions</b> de tout le programme</small></div></div>${mixRow(-1)}</div>`;
     // quiz sur plusieurs chapitres : on touche les chapitres voulus (au moins 2), le choix est gardé
     const MC = load('hgg-quiz-multi', []).map((f) => DATA.quiz.findIndex((C) => C.f === f)).filter((c) => c >= 0).sort((a, b) => a - b);
@@ -453,7 +453,7 @@ html.hgg-exo{--exo-w:1220px}
       `<div class="mcs" role="group" aria-label="Chapitres du quiz">${grouped((ci) => chCard(ci, 'mc', MC.includes(ci)))}</div>` +
       (MC.length ? `<p class="mc-bar"><span><b>${MC.length}</b> chapitre${MC.length > 1 ? 's' : ''} choisi${MC.length > 1 ? 's' : ''} : ${MC.map(chLab).join(', ')}</span><button type="button" class="mc-x" data-mc="x">Tout décocher</button></p>` : '') +
       (mcode ? mixRow(mcode) : `<p class="mc-hint">${MC.length ? 'Coche encore au moins un chapitre.' : 'Coche au moins 2 chapitres.'}</p>`) + '</div>';
-    partsBox.innerHTML = `<div class="part chq"><div class="part-h"><span class="rom">${C.n}</span><div><h2>Quiz du chapitre : ${esc(C.t)}</h2><small>${SIZE(CH, -1)} questions sur les <b>${chN(CH)} notions</b> du chapitre : ${C.parts.map((P, pi) => `${P.r || ROM[pi]} ${META[CH].parts[pi].n}`).join(' · ')}</small></div></div>${mixRow(CH)}</div>` + `<div class="part"><p class="part-sub">Ou une seule partie du chapitre</p><div class="plist">` + C.parts.map((P, pi) => {
+    partsBox.innerHTML = `<div class="part chq"><div class="part-h"><span class="rom">${C.n}</span><div><p class="etape">2. Choisis ton niveau</p><h2>${esc(C.t)}</h2><small>${SIZE(CH, -1)} questions sur les <b>${chN(CH)} notions</b> du chapitre : ${C.parts.map((P, pi) => `${P.r || ROM[pi]} ${META[CH].parts[pi].n}`).join(' · ')}</small></div></div>${mixRow(CH)}</div>` + `<div class="part"><p class="part-sub">Ou une seule partie du chapitre</p><div class="plist">` + C.parts.map((P, pi) => {
       const lv = (qi) => '<div class="lvs">' + [1, 2, 3].map((L) => { const s = S[idOf(CH, pi, qi, L)], ok = s && s.best >= 0.8 * (s.of || NQ); return `<button class="lvb${ok ? ' done' : ''}" type="button" data-q="${CH},${pi},${qi},${L}" style="--lc:${LV[L].c}" title="${LV[L].n} : ${['', 'découverte', 'maîtrise', 'expert'][L]}"><i>${LV[L].s}</i><span>${s ? `${s.best}/${s.of || NQ}` : LV[L].n.replace('Niveau ', 'Niv. ')}</span></button>`; }).join('') + '</div>';
       const K = META[CH].parts[pi].k;
       return `<div class="prow"><span class="rom">${P.r || ROM[pi]}</span><span class="pt">${esc(P.t)}<small>${Math.min(SIZE(CH, pi), META[CH].parts[pi].n)} questions · ${P.e.length} articles</small></span>${Array.from({ length: K }, (_, qi) => lv(qi)).join('')}</div>`;
@@ -470,8 +470,8 @@ html.hgg-exo{--exo-w:1220px}
   }
   chs.addEventListener('click', (e) => {
     const b = e.target.closest('[data-ch]'); if (!b) return; CH = +b.dataset.ch; save('hgg-quiz-ch', CH); drawCat();
-    // au téléphone, la liste des chapitres est longue : on descend directement au quiz du chapitre choisi
-    if (matchMedia('(max-width:760px)').matches) partsBox.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    // la liste des chapitres est longue : on descend directement aux niveaux du chapitre choisi
+    partsBox.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   });
   document.getElementById('qmode').addEventListener('click', (e) => { const b = e.target.closest('[data-mode]'); if (!b) return; save('hgg-quiz-mode', b.dataset.mode); drawCat(); });
   document.getElementById('multi').addEventListener('click', (e) => {

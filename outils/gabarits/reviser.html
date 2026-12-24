@@ -234,7 +234,7 @@ a:hover > .gbtn svg,a:hover .fleche{transform:translateX(5px)}
   tout(); addEventListener('pageshow', tout); addEventListener('hgg-sync', tout); addEventListener('load', erreurs);
   // un seul volet de rédaction ouvert à la fois (pour les navigateurs sans l'attribut « name »)
   document.querySelectorAll('details.ec').forEach((d) => d.addEventListener('toggle', () => { if (d.open) document.querySelectorAll('details.ec').forEach((o) => { if (o !== d) o.open = false; }); }));
-  HGG_AVION($('tdb'), { delai: 500, y0: 38, y1: 13 });
+  HGG_AVION($('tdb'), { pose: true, y0: 38, y1: 13 });
   HGG_DECOLLE(document.body, $('tdb'), '#tdb', { y0: 38, y1: 13 });
 }
 </script>

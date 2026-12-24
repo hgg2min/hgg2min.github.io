@@ -564,7 +564,7 @@ main{padding-block:18px 48px}
     }
     const c = document.getElementById('h-plan');
     if (c) c.addEventListener('click', () => { planEdit = true; drawPlan(); planEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-    if (!atterri) { atterri = true; requestAnimationFrame(() => window.HGG_AVION && HGG_AVION(heroEl, { delai: 350, y0: 44, y1: 18, duree: 3400 })); }
+    if (!atterri) { atterri = true; requestAnimationFrame(() => window.HGG_AVION && HGG_AVION(heroEl, { pose: true, y0: 44, y1: 18 })); }
   }
   // ---------- l'échéance, l'agenda et le rappel ----------
   let cfgOpen = false;

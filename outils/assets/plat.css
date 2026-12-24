@@ -135,6 +135,24 @@ body .opt.ok kbd{color:var(--ok)}body .opt.ko kbd{color:var(--err)}
 [data-page=quiz] .lvb:hover{transform:none;border-bottom-color:var(--lc)}
 [data-page=quiz] .lvb.done{background:var(--lc);border-bottom-color:var(--lc)}
 [data-page=quiz] .mcs,[data-page=quiz] .mc-bar,[data-page=quiz] .mc-hint{padding-inline:0}
+/* traits bien droits, et un fond sur tout ce qui se choisit */
+[data-page=quiz] :is(.qmode button,.chc,.qz,.lvb){--rd:0}
+[data-page=quiz] .etape{margin:0 0 10px;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--sub)}
+[data-page=quiz] .part-h .etape{margin:0 0 4px}
+[data-page=quiz] .cgrid{gap:8px}
+[data-page=quiz] .chc{background:var(--bg2);border:2px solid transparent;padding:12px 14px}
+[data-page=quiz] .chc:hover{border-color:var(--ink)}
+[data-page=quiz] .chc[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);padding:12px 14px}
+[data-page=quiz] .chc[aria-pressed=true] :is(.cn,.cq,small){color:var(--bg)}
+[data-page=quiz] .chc[aria-pressed=true] .ck{background:var(--bg);border-color:var(--bg);color:var(--ink)}
+[data-page=quiz] .mix{gap:10px;padding:10px 0}
+[data-page=quiz] .qz.big{flex-wrap:wrap;background:var(--bg2);border:0;padding:16px}
+[data-page=quiz] .qz.big .go{flex:1 0 100%;justify-content:center;text-align:center;margin-top:6px}
+[data-page=quiz] .lvs{column-gap:8px}
+[data-page=quiz] .lvb{background:var(--bg2);border:2px solid transparent;padding:8px 4px}
+[data-page=quiz] .lvb:hover{border-color:var(--ink)}
+[data-page=quiz] .lvb.done{background:var(--lc);border-color:var(--lc)}
+@media(max-width:760px){[data-page=quiz] .mix{grid-template-columns:minmax(0,1fr)}[data-page=quiz] .qz.big{flex-direction:row;text-align:left;padding:14px}[data-page=quiz] .qz.big .nm{flex:1;font-size:15px}[data-page=quiz] .qz.big .nm small{display:block}}
 [data-page=quiz] .mc-x{border:0;background:none;padding:4px 0;text-decoration:underline;text-underline-offset:4px}
 [data-page=quiz] .lv{background:none;color:var(--ink);padding:0;letter-spacing:.02em}
 [data-page=quiz] .resume .lv{color:var(--bg)}
