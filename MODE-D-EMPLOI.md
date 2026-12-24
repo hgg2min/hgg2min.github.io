@@ -325,7 +325,8 @@ Page **Globe** (menu ☰, ou Outils de révision → « Se repérer » → « Le
 ### La carte, selon la distance
 
 - **De loin** (on voit l'espace autour) : la photo de la Terre.
-- **De près** : plus de photo, une carte en **aplats nets** avec le **relief** et les profondeurs de la mer. Le monde entier en relief est prêt d'avance : côtes, fleuves et grandes lignes du relief sont **nets tout de suite**, sans rien télécharger, puis le relief fin vient s'y ajouter une ou quelques secondes après. Côtes, lacs, fleuves, canaux, noms des pays, villes, mers, déserts et montagnes, et **échelle en kilomètres**.
+- **De près** : plus de photo, une carte en **aplats nets** avec le **relief** et les profondeurs de la mer. Le monde entier en relief est prêt d'avance : côtes, fleuves et grandes lignes du relief sont **nets tout de suite**, sans rien télécharger, puis le relief fin vient s'y fondre une ou quelques secondes après. Côtes, lacs, fleuves, canaux, noms des pays, villes, mers, déserts et montagnes, et **échelle en kilomètres**.
+- **Une carte qui ne scintille pas** : le détail suit le zoom (de loin, seulement les grandes chaînes de montagnes, les grands fleuves et les grandes îles ; le reste arrive en s'approchant). La carte est toujours dessinée sur la même grille : quand on la déplace, ses points ne sautent plus d'une image à l'autre. Points et noms apparaissent et disparaissent en fondu, et celui qui est déjà affiché garde sa place.
 - **Dès qu'il y a des zones ou des flèches** (axes, batailles, époque, événement avec mouvements, zoom sur un détroit) : la photo de la Terre disparaît, **même de loin**. Il reste la carte avec son relief, pour que les figurés se lisent bien.
 
 ### Plus on zoome, plus on voit
@@ -373,8 +374,8 @@ Les frontières des époques sont **approximatives** (elles servent à voir les 
 - les époques (dates, camps, couleurs, pays de chaque camp) sont dans **`globe-epoques.json`** ;
 - les axes, les batailles et la liste des noms de code (`codes`) sont dans **`globe.json`** ;
 - les zooms détaillés (boîte, ports, flèches datées, textes, `reperes` pour la légende du passage, `canal` et `fleuves` à mettre en avant) sont dans **`globe-zooms.json`** ; il n'y a plus d'image à fabriquer, le relief est peint sur place (seule la cuvette de Diên Biên Phu a une image, `outils/assets/globe/dbp.png`) ;
-- la Terre vue de loin est une photo de la NASA rehaussée par le relief, en 4096 pixels de large sur ordinateur (`terre-4k.webp`, faite par `outils/carte/generer-terre.py`) et en plus léger sur téléphone (`terre.jpg`) ;
-- le monde en relief vu de près (`relief-monde.webp`) est fabriqué par `outils/carte/generer-relief-monde.mjs`, à relancer seulement si les couleurs du relief changent ;
+- la Terre vue de loin est une photo de la NASA rehaussée par le relief et débarrassée de son grain, en 4096 pixels de large sur ordinateur (`terre-4k.webp`) et en plus léger sur téléphone (`terre-2k.webp`), faites par `outils/carte/generer-terre.py` ;
+- le relief vu de près est calculé par la carte graphique (`FRAGMENT` dans `globe.js`) à partir des altitudes : celles du monde entier sont dans `altitudes-monde.webp` (fabriqué par `outils/carte/generer-relief-monde.py`), les plus fines arrivent d'internet par petits carreaux. Les couleurs du relief se règlent dans `globe.js` (`mer`, `terre`, `pres`), sans rien refabriquer. `relief.js` dessine par-dessus les côtes, les lacs, les fleuves, les frontières et les camps, sur des feuilles transparentes à la finesse de l'écran ;
 - les côtes, fleuves, villes et noms viennent de `outils/carte/generer-detail.py` (données Natural Earth, domaine public), les frontières des époques de `outils/carte/generer-frontieres.py` (historical-basemaps, licence GPL-3.0, voir `outils/carte/LICENCE-frontieres.txt`) ; le relief vient des tuiles d'altitude AWS Open Data ; la photo de la Terre est celle de la NASA (Blue Marble).
 
 Règle : **toute nouvelle information du site (date, lieu, chiffre d'un passage) va aussi sur le globe**. La construction avertit quand une date de Placer n'y est pas.
