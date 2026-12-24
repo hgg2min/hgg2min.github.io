@@ -184,7 +184,7 @@ a:hover > .gbtn svg,a:hover .fleche{transform:translateX(5px)}
   function quiz() {
     const R = ld('hgg-quiz-cours'), S = ld('hgg-quiz') || {};
     const fiche = (f) => DATA.fiches.find((x) => x.f === f);
-    const image = (x) => { $('gq-img').src = `assets/parcours/${(x && x.img) || 'globe-p.webp'}`; };
+    const image = (x) => { $('gq-img').src = `assets/parcours/${(x && x.img) || DATA.globe}`; };
     const nom = (x) => x.eco ? `Éco ${x.n}` : `Chapitre ${x.n}${x.th > 1 ? ` · thème ${x.th}` : ''}`;
     if (R && R.i > 0 && R.i < R.of) {
       const c = R.ci >= 0 ? DATA.quiz[R.ci] : null, x = c && fiche(c);

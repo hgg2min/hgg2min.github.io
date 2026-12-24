@@ -754,6 +754,7 @@ fs.writeFileSync(path.join(OUT, 'reviser.html'), tpl('reviser.html', {
       return { f: f.file, n: f.ch, th: f.th, eco: !!f.eco, t: f.court.replace(/^Éco · /, ''), ...(img ? { img: path.basename(PARCOURS[`${img}-p.webp`] || `${img}-p.webp`) } : {}) };
     }),
     quiz: QUIZ_FICHIERS,
+    globe: PARCOURS['globe-p.webp'],
   }).replace(/</g, '\\u003c'),
 }));
 
