@@ -58,11 +58,16 @@
     ${paliers('terre', [[66, 63, 48], [100, [92, 82, 55]], [500, [122, 104, 68]], [1500, [158, 138, 94]], [3000, [182, 166, 126]]])}
     // de très près, des paliers plus serrés : une vallée se détache de ses collines
     ${paliers('pres', [[52, 56, 44], [150, [64, 63, 47]], [300, [79, 73, 51]], [500, [94, 84, 57]], [700, [109, 95, 62]], [900, [125, 107, 70]], [1200, [142, 122, 81]], [1600, [158, 138, 94]], [2200, [171, 153, 109]], [3000, [190, 176, 138]]])}
-    // une altitude lue entre les points de l'image, sans angles : courbe douce sur 4 × 4 points
-    float courbe(sampler2D s, vec2 p){
-      vec2 T = vec2(textureSize(s, 0)); p -= .5; vec2 f = fract(p), b = p - f, f2 = f * f, f3 = f2 * f, g = 1. - f;
+    // une altitude lue entre les points de l'image, sans angles : courbe douce sur 4 × 4 points (n : image réduite n fois de moitié)
+    float courbe(sampler2D s, vec2 p, float n){
+      vec2 T = vec2(textureSize(s, int(n))); p -= .5; vec2 f = fract(p), b = p - f, f2 = f * f, f3 = f2 * f, g = 1. - f;
       vec2 w0 = g * g * g / 6., w1 = (4. - 6. * f2 + 3. * f3) / 6., w3 = f3 / 6., w2 = 1. - w0 - w1 - w3, A = w0 + w1, B = w2 + w3, u = (b - .5 + w1 / A) / T, v = (b + 1.5 + w3 / B) / T;
-      return A.y * (A.x * textureLod(s, u, 0.).r + B.x * textureLod(s, vec2(v.x, u.y), 0.).r) + B.y * (A.x * textureLod(s, vec2(u.x, v.y), 0.).r + B.x * textureLod(s, v, 0.).r);
+      return A.y * (A.x * textureLod(s, u, n).r + B.x * textureLod(s, vec2(v.x, u.y), n).r) + B.y * (A.x * textureLod(s, vec2(u.x, v.y), n).r + B.x * textureLod(s, v, n).r);
+    }
+    // le monde entier, sans les formes plus petites que 2^n points de l'image
+    float monts(vec2 uv, float n){
+      n = clamp(n, 0., 6.); float b = floor(n), f = n - b, h = courbe(alt, uv * vec2(textureSize(alt, int(b))), b);
+      return f > .01 ? mix(h, courbe(alt, uv * vec2(textureSize(alt, int(b) + 1)), b + 1.), f) : h;
     }
     vec4 lue(sampler2D s, vec2 uv, vec2 dx, vec2 dy){ vec4 k = vec4(0.); for (int i = 0; i < 4; i++) k += textureGrad(s, uv + dx * M[i].x + dy * M[i].y, dx, dy); return k * .25; }
     float bord(vec2 v){ vec2 e = min(v, 1. - v); return smoothstep(0., .03, min(e.x, e.y)); }
@@ -76,7 +81,7 @@
     float fine(sampler2D s, vec4 cadre, vec2 place, vec2 d, float sinon, float a){ // les tuiles d'altitude, là où elles sont arrivées
       if (a <= 0.) return sinon;
       vec2 e = min(d - cadre.xy, cadre.zw - d); float k = a * smoothstep(3., 40., min(e.x, e.y));
-      return k > 0. ? mix(sinon, courbe(s, place + d), k) : sinon;
+      return k > 0. ? mix(sinon, courbe(s, place + d, 0.), k) : sinon;
     }
     void main(){
       vec2 p = (gl_FragCoord.xy - c) / r; float d = length(p), edge = clamp((1. - d) * r + .5, 0., 1.);
@@ -94,26 +99,27 @@
       vec3 ciel = vec3(.22, .45, .95) * pow(1. - z, 2.6) * .75;
       if (baseA < 1.) t = lue(photo, uv, ux * 1.3, uy * 1.3).rgb * light + ciel;
       if (baseA > 0.) {
-        // 1. l'altitude : le monde entier, puis les tuiles fines ; lue sur deux points d'écran, pour ne garder que les formes qui se voient
-        vec2 T = vec2(textureSize(alt, 0)); float pas = max(length(ux * T), length(uy * T)), k = smoothstep(.3, .7, pas), h = 0.;
-        if (k < 1.) h = courbe(alt, uv * T);
-        if (k > 0.) h = mix(h, textureGrad(alt, uv, ux * 2.4, uy * 2.4).r, k);
-        if (finA > 0. || finB > 0.) {
-          float s = sin(lat0 + dlat), dm = atanh(clamp(2. * cos(lat0 + dlat * .5) * sin(dlat * .5) / (1. - s * S), -.999999, .999999)); // écart en projection de Mercator
-          h = fine(fines, frect, fpos.xy, vec2(dlon, -dm) * fech.x, fine(finesA, prect, fpos.zw, vec2(dlon, -dm) * fech.y, h, finB), finA);
-        }
-        // 2. les feuilles, de la plus fine à celle du monde entier : on s'arrête dès que le point est couvert
+        // 1. les feuilles, de la plus fine à celle du monde entier : on s'arrête dès que le point est couvert
         vec4 traits = vec4(0.); float sol = 0., reste = 1.;
         pose(traits, sol, reste, zone, terresZ, dbox, l, gx, gy, detA); pose(traits, sol, reste, avant, terresA, pbox, l, gx, gy, avA);
         if (reste > .002) {
           vec4 k = loin < 1. ? lue(monde, uv, ux, uy) : vec4(0.); float s = textureGrad(terresM, uv, ux, uy).r;
           if (loin > 0.) { // grossie (pendant un vol) : la côte est retracée au bord des terres, avec un trait toujours aussi fin
-            vec2 Z = vec2(textureSize(terresM, 0)); float a = courbe(terresM, uv * Z), w = max(length(vec2(courbe(terresM, (uv + ux) * Z), courbe(terresM, (uv + uy) * Z)) - a), 1e-5);
+            vec2 Z = vec2(textureSize(terresM, 0)); float a = courbe(terresM, uv * Z, 0.), w = max(length(vec2(courbe(terresM, (uv + ux) * Z, 0.), courbe(terresM, (uv + uy) * Z, 0.)) - a), 1e-5);
             float d = (a - .5) / w, cote = clamp(trait + .5 - abs(d), 0., 1.) * .95;
             k = mix(k, vec4(vec3(.808, .761, .612) * cote, cote), loin); s = mix(s, clamp(d + .5, 0., 1.), loin);
           }
           if (eraA > 0.) k = mix(k, lue(camps, uv, ux, uy), eraA);
           traits += k * reste; sol += s * reste;
+        }
+        // 2. l'altitude : le monde entier, puis les tuiles fines, sans les formes trop petites pour se voir à cette distance.
+        // Sous la couleur d'un camp, seulement les grandes masses : un relief détaillé sous une couleur vive scintille
+        vec2 T = vec2(textureSize(alt, 0)); float pas = max(length(ux * T), length(uy * T)), teinte = smoothstep(.2, .5, traits.a) * eraA;
+        float h = monts(uv, log2(pas * mix(1.3, 4.5, teinte)));
+        float fa = finA * (1. - teinte), fb = finB * (1. - teinte);
+        if (fa > 0. || fb > 0.) {
+          float s = sin(lat0 + dlat), dm = atanh(clamp(2. * cos(lat0 + dlat * .5) * sin(dlat * .5) / (1. - s * S), -.999999, .999999)); // écart en projection de Mercator
+          h = fine(fines, frect, fpos.xy, vec2(dlon, -dm) * fech.x, fine(finesA, prect, fpos.zw, vec2(dlon, -dm) * fech.y, h, fb), fa);
         }
         // 3. la couleur de chaque palier, bord adouci sur un point d'écran : une limite nette, mais qui ne saute jamais
         float w = max(fwidth(h) * .75, .0005); vec3 n = terre(h, w); if (presA > 0.) n = mix(n, pres(h, w), presA);
