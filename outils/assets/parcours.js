@@ -76,7 +76,7 @@
     const i = new Image(); i.fetchPriority = 'low'; i.src = fichier(`terre-${f}`); await i.decode(); return i;
   })).catch((e) => { images = null; throw e; });
   /* Un détail plus fin qu'un point d'écran scintille dès que le globe bouge. Trois précautions :
-     une fois posé, le globe ne bouge plus du tout ; chaque point est la moyenne de plusieurs mesures (8 sur ordinateur, 4 sur
+     au repos, le globe ne bouge pas du tout ; chaque point est la moyenne de plusieurs mesures (8 sur ordinateur, 4 sur
      téléphone), placées pour qu'une ligne qui glisse d'un point à l'autre garde exactement la même lumière ; et pendant un
      mouvement (« vite », de 0 à 1) ces mesures s'écartent et les lignes s'adoucissent ; tout redevient très net en s'arrêtant.
      Les frontières sont comme peintes sur la sphère : leur épaisseur ne dépend que de la taille du globe à l'écran. */
@@ -262,7 +262,7 @@
     // un chapitre « courbe » garde le globe du voisin derrière lui, en transparence
     const carte = (i) => C[i].courbe ? (C[i - 1] && !C[i - 1].courbe ? C[i - 1].visuel : C[i + 1] && !C[i + 1].courbe ? C[i + 1].visuel : 'globe') : C[i].visuel;
     const rad = Math.PI / 180;
-    let actif = -1, raf = 0, vu = true, tour = 0.2, tire = null, dLat = 0, dLon = 0, lisse = null, avant = 0;
+    let actif = -1, raf = 0, vu = true, tire = null, dLat = 0, dLon = 0, lisse = null, avant = 0;
     // libre : l'élève tourne le globe lui-même ; il reste où on l'a mis jusqu'à ce que la page défile vers un autre chapitre
     let libre = false, vLat = 0, vLon = 0, latBase = 0, visee = null, vite = 0, ou0 = null;
 
@@ -307,12 +307,10 @@
         // l'élan continue un peu après le geste
         if (!tire) { dLat += vLat * dt; dLon += vLon * dt; const k = Math.exp(-dt / 260); vLat *= k; vLon *= k; }
       } else { const k = Math.exp(-dt / 270); dLat *= k; dLon *= k; vLat = vLon = 0; }
-      // à l'ouverture le globe finit de tourner, puis il se pose : immobile, il ne peut plus scintiller
-      tour = calm || !G?.pret ? tour : tour * Math.exp(-dt / 620); if (calm || tour < 0.0004) tour = 0;
       latBase = (la + (lb - la) * f) * rad;
       dLat = clamp(latBase + dLat, -1.3, 1.3) - latBase;
       const lat = latBase + dLat;
-      const lon = (lo + dl * f) * rad + dLon + tour;
+      const lon = (lo + dl * f) * rad + dLon;   // pas de balancement permanent : au repos rien ne bouge, donc rien ne scintille
       const vol = calm ? 1 : 1 - Math.sin(f * Math.PI) * 0.16;   // entre deux chapitres, le globe prend un peu de recul
       // vitesse à la surface, en points d'écran par image : l'image s'adoucit quand il tourne, et redevient nette en s'arrêtant
       const v = ou0 ? Math.hypot(lat - ou0[0], (lon - ou0[1]) * Math.cos(lat)) * canvas.clientWidth * 0.44 * (16 / dt) : 0; ou0 = [lat, lon];
@@ -329,7 +327,7 @@
         e.style.transform = `translate(${cale(S / 2 + x * R).toFixed(2)}px,${cale(S / 2 - y * R).toFixed(2)}px)`;
         e.style.opacity = stable && z > 0.3 ? 1 : 0;
       });
-      if (vu && !document.hidden && (tour || vite || Math.abs(vise - lisse) > 0.001 || Math.abs(vLat) + Math.abs(vLon) > 1e-6 || (!libre && Math.abs(dLat) + Math.abs(dLon) > 0.001))) raf = requestAnimationFrame(image);
+      if (vu && !document.hidden && (vite || Math.abs(vise - lisse) > 0.001 || Math.abs(vLat) + Math.abs(vLon) > 1e-6 || (!libre && Math.abs(dLat) + Math.abs(dLon) > 0.001))) raf = requestAnimationFrame(image);
     }
     const relance = () => { if (!raf) raf = requestAnimationFrame(image); };
     const oeil = new IntersectionObserver((e) => { vu = e[0].isIntersecting; if (vu) relance(); });
