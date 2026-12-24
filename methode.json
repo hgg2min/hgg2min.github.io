@@ -3,82 +3,82 @@
   {
    "k": "amorce",
    "t": "Amorce",
-   "c": "#B3372C"
+   "c": "#a04a42"
   },
   {
    "k": "definir",
    "t": "Définir le sujet",
-   "c": "#1C5FA8"
+   "c": "#2f5a9a"
   },
   {
    "k": "problematique",
    "t": "Problématique",
-   "c": "#5B2A86"
+   "c": "#574f86"
   },
   {
    "k": "annonce",
    "t": "Annonce du plan",
-   "c": "#2E5A57"
+   "c": "#3d6f5f"
   },
   {
    "k": "partie",
    "t": "Ouvrir une partie",
-   "c": "#24506B"
+   "c": "light-dark(#0f1b33,#4a5b86)"
   },
   {
    "k": "paragraphe",
    "t": "Bâtir un paragraphe",
-   "c": "#5A3A12"
+   "c": "light-dark(#0f1b33,#4a5b86)"
   },
   {
    "k": "argument",
    "t": "Prouver par l'exemple",
-   "c": "#1E7A4C"
+   "c": "light-dark(#0f1b33,#4a5b86)"
   },
   {
    "k": "nuance",
    "t": "Nuancer",
-   "c": "#7A4C9C"
+   "c": "light-dark(#0f1b33,#4a5b86)"
   },
   {
    "k": "acteurs",
    "t": "Acteurs et points de vue",
-   "c": "#8B4A1C"
+   "c": "light-dark(#0f1b33,#4a5b86)"
   },
   {
    "k": "auteurs",
    "t": "Citer un auteur",
-   "c": "#0E6E6A"
+   "c": "light-dark(#0f1b33,#4a5b86)"
   },
   {
    "k": "echelles",
    "t": "Jouer sur les échelles",
-   "c": "#4B5320"
+   "c": "light-dark(#0f1b33,#4a5b86)"
   },
   {
    "k": "chiffres",
    "t": "Manier un chiffre",
-   "c": "#9C6B12"
+   "c": "light-dark(#0f1b33,#4a5b86)"
   },
   {
    "k": "transition",
    "t": "Transitions",
-   "c": "#C2410C"
+   "c": "#a0603d"
   },
   {
    "k": "conclusion",
    "t": "Conclure",
-   "c": "#3E4A2F"
+   "c": "light-dark(#0f1b33,#4a5b86)"
   },
   {
    "k": "ouverture",
    "t": "Ouvrir",
-   "c": "#7A1F2B"
+   "c": "light-dark(#0f1b33,#4a5b86)"
   },
   {
    "k": "style",
    "t": "Style et forme",
-   "c": "#4A2E4F"
+   "c": "light-dark(#0f1b33,#4a5b86)"
   }
  ],
  "fiche": [
@@ -1535,7 +1535,7 @@
     0,
     1
    ],
-   "c": "#4A4A44"
+   "c": "light-dark(#0f1b33,#4a5b86)"
   },
   {
    "t": "Brouillon",
@@ -1546,7 +1546,7 @@
     4,
     5
    ],
-   "c": "#5B2A86"
+   "c": "light-dark(#0f1b33,#4a5b86)"
   },
   {
    "t": "Rédaction",
@@ -1556,7 +1556,7 @@
     7,
     8
    ],
-   "c": "#1F3A5F"
+   "c": "light-dark(#0f1b33,#4a5b86)"
   },
   {
    "t": "Relecture",
@@ -1565,7 +1565,7 @@
     9,
     10
    ],
-   "c": "#8A6A14"
+   "c": "light-dark(#0f1b33,#4a5b86)"
   }
  ],
  "chiffres": [
@@ -1594,7 +1594,7 @@
   {
    "t": "Avant d'écrire",
    "d": "brouillon · 1 h – 1 h 15",
-   "c": "#5B2A86",
+   "c": "light-dark(#0f1b33,#4a5b86)",
    "g": [
     [
      "Analyser",
@@ -1630,7 +1630,7 @@
   {
    "t": "En rédigeant",
    "d": "≈ 2 h 30",
-   "c": "#1F3A5F",
+   "c": "light-dark(#0f1b33,#4a5b86)",
    "g": [
     [
      "Introduction · 20 à 30 lignes",
@@ -1665,7 +1665,7 @@
   {
    "t": "Avant de rendre",
    "d": "relecture · 10 – 15 min",
-   "c": "#8A6A14",
+   "c": "light-dark(#0f1b33,#4a5b86)",
    "g": [
     [
      "Style",

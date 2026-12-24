@@ -6,7 +6,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Encyclopédie — {{TITRE}}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Stardos+Stencil:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <style>
 /* ===== Encyclopédie : une barre de recherche, la frise des dates, puis trois volets (termes | fiche | dates) =====
@@ -27,8 +27,8 @@
 .vtabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .vtabs button[aria-selected=true] em{background:rgba(255,255,255,.18);color:var(--bg)}
 html[data-theme=dark] .vtabs button[aria-selected=true] em{background:rgba(0,0,0,.18)}
-.vtabs button.ping:not([aria-selected=true]){border-color:#B3372C;color:var(--ink)}
-.vtabs button.ping:not([aria-selected=true]) em{background:#B3372C;color:#fff}
+.vtabs button.ping:not([aria-selected=true]){border-color:var(--accent);color:var(--ink)}
+.vtabs button.ping:not([aria-selected=true]) em{background:var(--accent);color:var(--bg)}
 
 /* volets */
 .pane{min-width:0}
@@ -55,19 +55,19 @@ html[data-theme=dark] .vtabs button[aria-selected=true] em{background:rgba(0,0,0
 .row .rt{font:600 15px/1.35 Inter,system-ui,sans-serif;overflow-wrap:anywhere}
 .row .rd{grid-column:2;font-size:12.5px;line-height:1.4;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row[aria-expanded=true]{background:var(--bg2)}
-.dot.c-notion{background:#1C5FA8}.dot.c-auteur{background:#1E7A4C}.dot.c-echelle{background:#7A4C9C}.dot.c-chiffre{background:#8A6A14}
+.dot.c-notion{background:var(--accent)}.dot.c-auteur{background:#1E7A4C}.dot.c-echelle{background:#7A4C9C}.dot.c-chiffre{background:#8A6A14}
 /* fiche du terme (centre sur ordinateur, dépliée sous la ligne sur téléphone) */
 .fiche{padding:18px 4px 8px}
 .fiche .fk{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .fiche .fk .tag{margin:0}
-.fiche .ess{font:700 12.5px Inter,system-ui,sans-serif;color:#B3372C}
+.fiche .ess{font:700 12.5px Inter,system-ui,sans-serif;color:var(--accent)}
 .fiche h2{font:700 clamp(26px,3vw,36px)/1.12 "Source Serif 4",Georgia,serif;margin:10px 0 8px;overflow-wrap:anywhere}
 .fiche .fd{font:400 18px/1.55 "Source Serif 4",Georgia,serif;margin:0 0 14px;color:var(--ink)}
 .fiche .fo{display:flex;flex-direction:column;gap:6px;margin:0 0 6px}
 .fiche .fo a{display:inline-flex;align-items:baseline;gap:6px;width:max-content;max-width:100%;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);text-decoration:none;font:600 14px/1.35 Inter,system-ui,sans-serif}
 .fiche .fo a:hover{border-color:var(--ink)}
 .fiche .fo a span{font-weight:500;color:var(--sub)}
-.fiche h3{font:800 11.5px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);margin:20px 0 10px}
+.fiche h3{font:700 16px "Source Serif 4",Georgia,serif;color:var(--ink);margin:22px 0 10px}
 .kd{list-style:none;margin:0;padding:0 0 6px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(72px,1fr);overflow-x:auto;position:relative;scrollbar-width:thin}
 .kd li{position:relative;text-align:center;padding:0 4px}
 .kd li::before{content:"";position:absolute;left:0;right:0;top:31px;height:2px;background:var(--line)}
@@ -86,7 +86,7 @@ html[data-theme=dark] .vtabs button[aria-selected=true] em{background:rgba(0,0,0
 :root{--ha:light-dark(#B3372C,#F0857A);--hp:light-dark(#8A6D1E,#E0BE5A);--hb:light-dark(#D9D3C7,#3A3732)}
 .hist{position:relative;margin:2px 0 14px;padding:10px 14px 6px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
 .hh{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;margin:0 0 4px}
-.hh b{font:800 11.5px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--sub)}
+.hh b{font:700 13.5px Inter,system-ui,sans-serif;color:var(--sub)}
 .hh span{font-size:12.5px;color:var(--sub)}
 .hh .hx{margin-left:auto}
 .hh button{font:700 12.5px Inter,system-ui,sans-serif;border:0;background:none;color:var(--ink);text-decoration:underline;cursor:pointer;padding:0}
@@ -110,7 +110,7 @@ html[data-theme=dark] .vtabs button[aria-selected=true] em{background:rgba(0,0,0
 .it .t{font-weight:700;font-size:16px}
 .st{color:#B3372C;margin-right:5px}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;margin-left:8px;vertical-align:2px;color:#fff;white-space:nowrap}
-.c-notion{background:#1C5FA8}.c-auteur{background:#1E7A4C}.c-echelle{background:#7A4C9C}.c-chiffre{background:#8A6A14}
+.c-notion{background:var(--accent)}.tag.c-notion{color:var(--bg)}.c-auteur{background:#1E7A4C}.c-echelle{background:#7A4C9C}.c-chiffre{background:#8A6A14}
 .it .d{margin:4px 0 0;font-size:14.5px;color:var(--sub)}
 .it .o{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px}
 .it .o a{font-size:13px;font-weight:600;text-decoration:none;padding:3px 9px;border-radius:6px;background:var(--bg2);border:1px solid var(--line);max-width:100%;overflow-wrap:anywhere}
@@ -121,7 +121,7 @@ html[data-theme=dark] .vtabs button[aria-selected=true] em{background:rgba(0,0,0
 .go-d{font:700 14px Inter,system-ui,sans-serif;padding:7px 12px;border-radius:999px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;margin-top:8px}
 
 /* dates */
-.dec{margin:16px 0 4px;font:800 11.5px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);scroll-margin-top:calc(var(--top-h,52px) + var(--qbar-h,64px) + 10px)}
+.dec{margin:18px 0 4px;font:700 16px "Source Serif 4",Georgia,serif;color:var(--ink);scroll-margin-top:calc(var(--top-h,52px) + var(--qbar-h,64px) + 10px)}
 .dli{display:grid;grid-template-columns:96px 1fr;gap:0 10px;padding:7px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);border-radius:6px}
 a.dli:hover{background:var(--bg2)}
 .dli b{font:800 12.5px/1.4 Inter,system-ui,sans-serif;color:#B3372C}
@@ -190,8 +190,8 @@ html[data-theme=dark] .dli mark{background:rgba(240,133,122,.2)}
   <input id="q" type="search" placeholder="Un mot ou une date (1956, mai 1968, années 60…)" autocomplete="off">
   <p class="qsum" id="qsum"></p>
   <div class="vtabs" role="tablist" aria-label="Partie de l'encyclopédie">
-    <button type="button" role="tab" id="tab-t" data-v="t" aria-controls="pt" aria-selected="true"><span>📖 Termes</span><em id="tc">{{NBTERMES}}</em></button>
-    <button type="button" role="tab" id="tab-d" data-v="d" aria-controls="pd" aria-selected="false"><span>📅 Dates</span><em id="dc">…</em></button>
+    <button type="button" role="tab" id="tab-t" data-v="t" aria-controls="pt" aria-selected="true"><span>Termes</span><em id="tc">{{NBTERMES}}</em></button>
+    <button type="button" role="tab" id="tab-d" data-v="d" aria-controls="pd" aria-selected="false"><span>Dates</span><em id="dc">…</em></button>
   </div>
 </div></div>
 
@@ -200,7 +200,7 @@ html[data-theme=dark] .dli mark{background:rgba(240,133,122,.2)}
   <div class="lxg" id="lxg">
     <section class="pane" id="pt" aria-label="Termes">
       <div class="ph">
-        <h2>📖 Termes <small id="tn"></small></h2>
+        <h2>Termes <small id="tn"></small></h2>
         <div class="chips" id="cats"></div>
         <div class="letters" id="letters"></div>
       </div>
@@ -209,7 +209,7 @@ html[data-theme=dark] .dli mark{background:rgba(240,133,122,.2)}
     <section class="pane" id="pf" aria-label="Fiche du terme" aria-live="polite"><div class="pb" id="fiche"></div></section>
     <section class="pane" id="pd" aria-label="Dates">
       <div class="ph">
-        <h2>📅 Dates <small id="dn"></small></h2>
+        <h2>Dates <small id="dn"></small></h2>
         <p class="hint" id="dsub">Toutes les dates des frises et des fiches, dans l'ordre. Tape une année, « mai 1968 », « années 60 » ou un mot.</p>
         <div class="chips" id="dcats"></div>
         <div class="decs" id="decs"></div>
@@ -320,7 +320,7 @@ html[data-theme=dark] .dli mark{background:rgba(240,133,122,.2)}
     const C = DATA.cats[e.c] || { label: '' }, kd = keyDates(e), see = related(e);
     return `<article class="fiche"><div class="fk"><span class="tag c-${e.c}">${esc(C.label)}</span>${e.s ? '<span class="ess">◎ L\'essentiel</span>' : ''}</div>` +
       `<h2>${esc(e.t)}</h2>` + (e.d ? `<p class="fd">${esc(cap(e.d))}</p>` : e.v ? `<p class="fd">Traité dans : ${esc(e.v)}</p>` : '') +
-      `<div class="fo">${e.o.map((o) => `<a href="cours/${encodeURIComponent(o.f)}#${encodeURIComponent(o.a)}">📖 ${esc(o.ti)} <span>· ${esc(o.l || o.n)}</span> →</a>`).join('')}</div>` +
+      `<div class="fo">${e.o.map((o) => `<a href="cours/${encodeURIComponent(o.f)}#${encodeURIComponent(o.a)}">${esc(o.ti)} <span>· ${esc(o.l || o.n)}</span> →</a>`).join('')}</div>` +
       (kd && kd.length ? `<h3>Ses dates clés</h3><ol class="kd">${kd.map(kdi).join('')}</ol>` : '') +
       (see.length ? `<h3>Voir aussi</h3><div class="see">${see.map((x) => `<button type="button" data-see="${x.i}">${esc(x.t)}</button>`).join('')}</div>` : '') + '</article>';
   }
@@ -380,7 +380,7 @@ html[data-theme=dark] .dli mark{background:rgba(240,133,122,.2)}
       $('letters').innerHTML = '';
       // une date : elle est dans l'autre volet
       if (isDate(q.value)) {
-        list.innerHTML = `<p class="empty">Aucun terme ne contient « ${esc(q.value.trim())} ».<br>Les dates sont dans le volet <b>Dates</b>${wide.matches ? ', à droite' : ''}.<br><button type="button" class="go-d" data-go="d">📅 Voir les dates →</button></p>`;
+        list.innerHTML = `<p class="empty">Aucun terme ne contient « ${esc(q.value.trim())} ».<br>Les dates sont dans le volet <b>Dates</b>${wide.matches ? ', à droite' : ''}.<br><button type="button" class="go-d" data-go="d">Voir les dates →</button></p>`;
         drawFiche(); return;
       }
       // faute de frappe ? on propose les termes les plus proches ; vraiment rien → Google

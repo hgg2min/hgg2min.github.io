@@ -408,7 +408,7 @@ function render() {
       `<button type="button" class="out" data-net="Se déconnecter demande une connexion internet.">Se déconnecter</button></div>` +
       (DIAG ? `<p class="diag">UID : <code>${user.uid}</code><br>Compteur : ${diag.replace(/[<>&]/g, '')}</p>` : '') +
       (admin ? '<div class="live" title="Navigateurs ayant le site ouvert dans les 2 dernières minutes (visible seulement par toi)"></div><div class="who" hidden></div>' +
-        `<button type="button" class="accbtn" data-net="La gestion des comptes demande une connexion internet." aria-expanded="${accOpen}">👥 Comptes et exclusions <em>${accOpen ? '▴' : '▾'}</em></button><div class="accl"${accOpen ? '' : ' hidden'}></div>` +
+        `<button type="button" class="accbtn" data-net="La gestion des comptes demande une connexion internet." aria-expanded="${accOpen}">Comptes et exclusions <em>${accOpen ? '▴' : '▾'}</em></button><div class="accl"${accOpen ? '' : ' hidden'}></div>` +
         `<button type="button" class="accbtn sigbtn" data-net="Les signalements demandent une connexion internet." aria-expanded="${sigOpen}">⚑ Signalements${sigs && sigs.list ? ' (' + sigs.list.length + ')' : ''} <em>${sigOpen ? '▴' : '▾'}</em></button><div class="sigl"${sigOpen ? '' : ' hidden'}></div>` : '') +
       '<details class="why"><summary style="cursor:pointer;text-decoration:underline">Confidentialité</summary>Quand tu es connecté, ton nom apparaît dans la liste des personnes en ligne, avec ton pays et ta région (estimés d\'après ta connexion, l\'adresse IP n\'est pas gardée). Seul l\'administrateur du site les voit.</details>'
     : '<p class="lab">Compte</p><button type="button" class="in" data-net="La connexion au compte demande internet.">Se connecter avec Google</button>' +
@@ -420,25 +420,25 @@ function mount() {
   if (!db_) { setTimeout(mount, 100); return; }
   const st = document.createElement('style');
   st.textContent =
-    '.hgg-account .in{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;font:600 14px Inter,system-ui,sans-serif;padding:10px;border-radius:9px;border:1.5px solid #1C1C1A;background:#1C1C1A;color:#fff;cursor:pointer}' +
+    '.hgg-account .in{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;font:600 14px Inter,system-ui,sans-serif;padding:10px;border-radius:9px;border:1.5px solid #0F1B33;background:#0F1B33;color:#fff;cursor:pointer}' +
     '.hgg-account .in:hover{opacity:.9}' +
-    '.hgg-account .why{margin:8px 2px 4px;font-size:12px;line-height:1.45;color:#6B6456}' +
+    '.hgg-account .why{margin:8px 2px 4px;font-size:12px;line-height:1.45;color:#5A6478}' +
     '.hgg-account .acc{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:4px 4px 6px}' +
     '.hgg-account .acc b{font-size:14px}' +
-    '.hgg-account .st{font-size:12.5px;color:#1E7A4C}' +
-    '.hgg-account .out{margin-left:auto;border:0;background:none;color:#6B6456;font-size:12.5px;text-decoration:underline;cursor:pointer}' +
-    '.hgg-account .diag{margin:4px;font-size:12px;line-height:1.5;word-break:break-all;color:#6B6456}.hgg-account .diag code{user-select:all;font-size:11.5px}' +
+    '.hgg-account .st{font-size:12.5px;color:var(--ok,#1b7350)}' +
+    '.hgg-account .out{margin-left:auto;border:0;background:none;color:#5A6478;font-size:12.5px;text-decoration:underline;cursor:pointer}' +
+    '.hgg-account .diag{margin:4px;font-size:12px;line-height:1.5;word-break:break-all;color:#5A6478}.hgg-account .diag code{user-select:all;font-size:11.5px}' +
     '.hgg-account .live{margin:4px 4px 6px;border-radius:9px;background:rgba(30,122,76,.09);font-size:13.5px}' +
     '.hgg-account .whobtn{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:7px;padding:8px 10px;cursor:pointer;border-radius:9px}' +
     '.hgg-account .whobtn:hover{background:rgba(30,122,76,.08)}.hgg-account .whobtn em{margin-left:auto;font-style:normal;opacity:.6}' +
     '.hgg-account .who{margin:0 4px 8px;padding:4px 10px 8px;border-left:2px solid rgba(30,122,76,.35);font-size:13px}' +
     '.hgg-account .who ul{list-style:none;margin:0;padding:0;max-height:260px;overflow:auto}' +
     '.hgg-account .who li{display:flex;align-items:center;gap:8px;padding:4px 0}' +
-    '.hgg-account .accl .ou,.hgg-account .who .ou{display:block;width:auto;height:auto;border-radius:0;background:none!important;font-style:normal;font-size:11.5px;color:#6B6456;overflow:hidden;text-overflow:ellipsis}' +
-    '[data-theme=dark] .hgg-account .accl .ou,[data-theme=dark] .hgg-account .who .ou{color:#A8A297}' +
+    '.hgg-account .accl .ou,.hgg-account .who .ou{display:block;width:auto;height:auto;border-radius:0;background:none!important;font-style:normal;font-size:11.5px;color:#5A6478;overflow:hidden;text-overflow:ellipsis}' +
+    '[data-theme=dark] .hgg-account .accl .ou,[data-theme=dark] .hgg-account .who .ou{color:#9EA7BD}' +
     '.hgg-account .who li>i{width:7px;height:7px;border-radius:50%;background:#B8B2A6;flex:none}.hgg-account .who li.on i{background:#1E9A5C}' +
     '.hgg-account .who li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
-    '.hgg-account .who small,.hgg-account .who .anon{color:#6B6456;font-size:12px}.hgg-account .who .anon{margin:6px 0 0}' +
+    '.hgg-account .who small,.hgg-account .who .anon{color:#5A6478;font-size:12px}.hgg-account .who .anon{margin:6px 0 0}' +
     '.hgg-account .live i{width:8px;height:8px;border-radius:50%;background:#1E9A5C;box-shadow:0 0 0 3px rgba(30,154,92,.22);flex:none}' +
     '.hgg-account .accbtn{all:unset;box-sizing:border-box;width:calc(100% - 8px);margin:0 4px 6px;display:flex;align-items:center;gap:7px;padding:8px 10px;cursor:pointer;border-radius:9px;background:rgba(179,55,44,.08);font-size:13.5px;font-weight:600}' +
     '.hgg-account .accbtn em{margin-left:auto;font-style:normal;opacity:.6}' +
@@ -447,24 +447,24 @@ function mount() {
     '.hgg-account .accl li{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid rgba(0,0,0,.06)}' +
     '.hgg-account .accl li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
     '.hgg-account .accl li.ban span{text-decoration:line-through;opacity:.6}' +
-    '.hgg-account .accl small{color:#6B6456;font-size:11.5px;white-space:nowrap}' +
-    '.hgg-account .accl button{flex:none;border:1.5px solid #B3372C;background:none;color:#B3372C;border-radius:999px;padding:3px 10px;font:600 12px Inter,system-ui,sans-serif;cursor:pointer}' +
-    '.hgg-account .accl li.ban button{border-color:#1E7A4C;color:#1E7A4C}' +
-    '[data-theme=dark] .hgg-account .accl small{color:#A8A297}[data-theme=dark] .hgg-account .accl li.ban button{border-color:#5CC58F;color:#5CC58F}[data-theme=dark] .hgg-account .accl button{border-color:#F0857A;color:#F0857A}' +
+    '.hgg-account .accl small{color:#5A6478;font-size:11.5px;white-space:nowrap}' +
+    '.hgg-account .accl button{flex:none;border:1px solid var(--err,#b3372c);background:none;color:var(--err,#b3372c);border-radius:999px;padding:3px 10px;font:600 12px Inter,system-ui,sans-serif;cursor:pointer}' +
+    '.hgg-account .accl li.ban button{border-color:var(--ok,#1b7350);color:var(--ok,#1b7350)}' +
+    '[data-theme=dark] .hgg-account .accl small{color:#9EA7BD}[data-theme=dark] .hgg-account .accl li.ban button{border-color:#5CC58F;color:#5CC58F}[data-theme=dark] .hgg-account .accl button{border-color:#F0857A;color:#F0857A}' +
     '.hgg-account .sigbtn{background:rgba(0,0,0,.045)}' +
     '.hgg-account .sigl{margin:0 4px 8px;padding:4px 10px 8px;border-left:2px solid rgba(0,0,0,.18);font-size:13px}' +
     '.hgg-account .sigl ul{list-style:none;margin:0;padding:0;max-height:360px;overflow:auto}' +
     '.hgg-account .sigl li{position:relative;padding:7px 64px 7px 0;border-bottom:1px solid rgba(0,0,0,.06)}' +
     '.hgg-account .sigl li a{display:block;font-weight:600;color:inherit;text-decoration:none}.hgg-account .sigl li a:hover{text-decoration:underline}' +
     '.hgg-account .sigl li p{margin:2px 0;white-space:pre-wrap;overflow-wrap:anywhere}' +
-    '.hgg-account .sigl small,.hgg-account .sigl .anon{color:#6B6456;font-size:11.5px}' +
-    '.hgg-account .sigl button{position:absolute;top:7px;right:0;border:1.5px solid #1E7A4C;background:none;color:#1E7A4C;border-radius:999px;padding:3px 10px;font:600 12px Inter,system-ui,sans-serif;cursor:pointer}' +
-    '[data-theme=dark] .hgg-account .sigl small,[data-theme=dark] .hgg-account .sigl .anon{color:#A8A297}[data-theme=dark] .hgg-account .sigl button{border-color:#5CC58F;color:#5CC58F}' +
+    '.hgg-account .sigl small,.hgg-account .sigl .anon{color:#5A6478;font-size:11.5px}' +
+    '.hgg-account .sigl button{position:absolute;top:7px;right:0;border:1px solid var(--ok,#1b7350);background:none;color:var(--ok,#1b7350);border-radius:999px;padding:3px 10px;font:600 12px Inter,system-ui,sans-serif;cursor:pointer}' +
+    '[data-theme=dark] .hgg-account .sigl small,[data-theme=dark] .hgg-account .sigl .anon{color:#9EA7BD}[data-theme=dark] .hgg-account .sigl button{border-color:#5CC58F;color:#5CC58F}' +
     '[data-theme=dark] .hgg-account .sigbtn{background:rgba(255,255,255,.06)}' +
-    '.hgg-account .live b{font-size:15px}.hgg-account .live span{color:#6B6456}' +
-    '[data-theme=dark] .hgg-account .live span{color:#A8A297}' +
-    '[data-theme=dark] .hgg-account .in{background:#EDEBE6;color:#141413;border-color:#EDEBE6}' +
-    '[data-theme=dark] .hgg-account .why,[data-theme=dark] .hgg-account .out{color:#A8A297}';
+    '.hgg-account .live b{font-size:15px}.hgg-account .live span{color:#5A6478}' +
+    '[data-theme=dark] .hgg-account .live span{color:#9EA7BD}' +
+    '[data-theme=dark] .hgg-account .in{background:#EEF1F8;color:#0A0F1C;border-color:#EEF1F8}' +
+    '[data-theme=dark] .hgg-account .why,[data-theme=dark] .hgg-account .out{color:#9EA7BD}';
   document.head.appendChild(st);
   box = document.createElement('div');
   box.className = 'sec hgg-account';

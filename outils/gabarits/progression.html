@@ -6,10 +6,10 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Tableau de bord — {{TITRE}}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Stardos+Stencil:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <style>
-:root{--l1:#D6E3F3;--l2:#5A8FD0;--l3:#1C5FA8}
+:root{--l1:#d5e0f2;--l2:#5a82c4;--l3:#1f56b3}
 [data-theme=dark]{--l1:#2F5A8C;--l2:#4C86CF;--l3:#8DB6E8}
 main{padding-block:18px 48px}
 .wrap{max-width:min(1800px,100%)}
@@ -23,7 +23,7 @@ main{padding-block:18px 48px}
 .dash .tile b{font-size:24px}
 .dash .tile span{font-size:12.5px;line-height:1.3;display:block}
 .dash .tile b{font-size:22px}
-.dash .tile.hl{border-color:#1C5FA8;background:color-mix(in srgb,#1C5FA8 7%,var(--card))}
+.dash .tile.hl{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--card))}
 .dash .chart{margin:0;padding:12px 14px}
 .dash .chart h3{font-size:15.5px;margin:0 0 6px}
 .dash .p-cards{grid-column:span 5}.dash .p-cal{grid-column:span 7}
@@ -75,7 +75,7 @@ main{padding-block:18px 48px}
 .states{display:flex;gap:2px;height:26px;border-radius:6px;overflow:hidden;background:var(--card)}
 .states span{display:block;min-width:2px}
 .chtab{width:100%;border-collapse:collapse;font-size:14.5px}
-.chtab th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--sub);padding:6px;border-bottom:1px solid var(--line)}
+.chtab th{text-align:left;font-size:12.5px;color:var(--sub);padding:6px;border-bottom:1px solid var(--line)}
 .chtab td{padding:8px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 .chtab td.r{text-align:right}
 .pbar{position:relative;height:10px;border-radius:5px;background:var(--empty);min-width:120px;overflow:hidden}
@@ -85,9 +85,8 @@ main{padding-block:18px 48px}
 .chart details td,.chart details th{padding:2px 10px 2px 0;text-align:left}
 
 /* bandeau « ciel » : un avion le traverse en laissant sa traînée, puis les compteurs défilent */
-.hero{position:relative;border-radius:20px;padding:16px 18px 16px;margin-bottom:14px;overflow:hidden;color:#fff;
-  background:radial-gradient(120% 140% at 85% -20%,#7FB5EE 0%,rgba(127,181,238,0) 55%),linear-gradient(105deg,#0B2443 0%,#14467F 45%,#1C5FA8 75%,#3F86D6 100%);box-shadow:0 14px 34px rgba(20,70,127,.28)}
-.hero .sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero{position:relative;border-radius:22px;padding:20px 22px;margin-bottom:14px;overflow:hidden;color:#fff;background:#0f1b33;border:1px solid light-dark(transparent,#232d45)}
+.hero .sky,.hero .plane{display:none!important}
 .hero .cloud{fill:rgba(255,255,255,.08)}
 .hero .trail{fill:none;stroke:rgba(255,255,255,.7);stroke-width:2.4;stroke-linecap:round}
 .hero .trail.done{stroke:rgba(255,255,255,.35);stroke-dasharray:5 8!important;stroke-dashoffset:0!important;transition:stroke .8s}
@@ -99,11 +98,11 @@ main{padding-block:18px 48px}
 .hero .hh h2{color:#fff;margin:0;font-size:24px}
 .hero .hh span{font-size:14px;opacity:.85}
 .hero .tiles{position:relative;margin:0;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-.hero .tile{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;padding:10px 12px;opacity:0;transform:translateY(10px)}
+.hero .tile{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;padding:10px 12px;opacity:0;transform:translateY(10px)}
 .hero .tile span{color:rgba(255,255,255,.82);font-size:12.5px;line-height:1.3;display:block}
 .hero .tile b{font-size:26px}
-.hero .tile.hl{background:#fff;color:#14467F;border-color:#fff}
-.hero .tile.hl span{color:#14467F}
+.hero .tile.hl{background:#fff;color:#0f1b33;border-color:#fff}
+.hero .tile.hl span{color:#0f1b33}
 .hero.in .tile{opacity:1;transform:none;transition:opacity .45s,transform .45s}
 .dash>.chart{animation:rise .5s both}
 .dash>.chart:nth-child(2){animation-delay:.05s}.dash>.chart:nth-child(3){animation-delay:.1s}.dash>.chart:nth-child(4){animation-delay:.15s}.dash>.chart:nth-child(5){animation-delay:.2s}
@@ -170,15 +169,15 @@ main{padding-block:18px 48px}
 <style>
 /* plan de révision par date */
 .plan{margin:18px 0 22px;border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}
-.plan .ph{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 20px;color:#fff;--c:#0E2A4D;background:var(--hgg-grad)}
-.plan .ph h2{margin:0;font:400 22px "Stardos Stencil",Georgia,serif;text-transform:uppercase;letter-spacing:.04em;color:#fff}
+.plan .ph{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:18px 22px;border-bottom:1px solid var(--line)}
+.plan .ph h2{margin:0;font:700 22px "Source Serif 4",Georgia,serif}
 .plan .ph .j{margin-left:auto;font:800 28px Inter,system-ui,sans-serif;line-height:1}
 .plan .ph .j small{display:block;font:600 11.5px Inter,system-ui,sans-serif;opacity:.8;text-align:right}
-.plan .ph .ed{border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:6px 12px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+.plan .ph .ed{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
 .plan .pb{padding:14px 20px 18px}
 .plan .rap{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:14.5px}
 .plan .rap .sw{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600}
-.plan .rap input[type=checkbox]{width:18px;height:18px;accent-color:#0E2A4D}
+.plan .rap input[type=checkbox]{width:18px;height:18px;accent-color:var(--ink)}
 .plan .rap input[type=time]{font:600 14px Inter,system-ui,sans-serif;padding:5px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
 .plan .rap small{flex-basis:100%;color:var(--sub);font-size:12.5px}
 .plan .rap small:empty{display:none}
@@ -186,19 +185,19 @@ main{padding-block:18px 48px}
 .plan .todo li a{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;text-decoration:none}
 .plan .todo li a:hover{border-color:var(--ink)}
 .plan .todo i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);font-style:normal;font-weight:800;font-size:14px}
-.plan .todo .done i{background:#1E7A4C;border-color:#1E7A4C;color:#fff}
+.plan .todo .done i{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .plan .todo .done b{text-decoration:line-through;opacity:.6}
 .plan .todo span{flex:1;min-width:0}.plan .todo b{display:block;font-size:15px}.plan .todo small{color:var(--sub);font-size:12.5px}
 .plan .todo em{font-style:normal;font-weight:700;font-size:13px;color:var(--sub);white-space:nowrap}
 .plan .bar{height:8px;border-radius:99px;background:var(--empty);overflow:hidden;margin:14px 0 4px}
-.plan .bar i{display:block;height:100%;border-radius:99px;--c:#1E7A4C;background:var(--hgg-grad)}
+.plan .bar i{display:block;height:100%;border-radius:99px;background:var(--ink)}
 .plan .note{margin:4px 0 0;font-size:12.5px;color:var(--sub)}
 .plan form{display:grid;gap:12px}
-.plan form label{font:700 12px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
+.plan form label{font:600 13px Inter,system-ui,sans-serif;color:var(--sub)}
 .plan form input[type=date],.plan form input[type=text]{font:600 15px Inter,system-ui,sans-serif;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 .plan .chs{display:flex;flex-wrap:wrap;gap:6px}
 .plan .chs label{display:flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;font:600 13.5px Inter,system-ui,sans-serif;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
-.plan .chs input{accent-color:#0E2A4D}
+.plan .chs input{accent-color:var(--ink)}
 .plan .row2{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
 .plan .row2>div{display:grid;gap:6px;flex:1 1 200px}
 </style>
@@ -212,28 +211,28 @@ main{padding-block:18px 48px}
 .ck-l{min-width:0;display:flex;flex-direction:column;gap:16px}
 /* classement aux points et grades */
 .rank{border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}
-.rank .rh{display:flex;align-items:center;gap:12px;padding:14px 18px;color:#fff;background:linear-gradient(110deg,#3A2A0B,#8A6410 55%,#D9A928)}
-.rank .rh h2{margin:0;font:400 20px "Stardos Stencil",Georgia,serif;text-transform:uppercase;letter-spacing:.04em;color:#fff}
+.rank .rh{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.rank .rh h2{margin:0;font:700 20px "Source Serif 4",Georgia,serif}
 .rank .rh .me{margin-left:auto;text-align:right;font:800 22px Inter,system-ui,sans-serif;line-height:1}.rank .rh .me small{display:block;font:600 11px Inter,system-ui,sans-serif;opacity:.85}
 .rank .rb{padding:14px 18px 16px}
 .rank .gr{display:flex;align-items:center;gap:12px}
 .rank .gr b{display:block;font-size:15.5px}.rank .gr small{color:var(--sub);font-size:12.5px}
-.rank .gbar{height:7px;border-radius:9px;background:var(--line);margin:10px 0 4px;overflow:hidden}.rank .gbar.m{margin-top:0}.rank .gbar.m i{background:linear-gradient(90deg,#1C5FA8,#5A8FD0)}.rank .gbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#B8860B,#F2C94C)}
+.rank .gbar{height:7px;border-radius:9px;background:var(--line);margin:10px 0 4px;overflow:hidden}.rank .gbar.m{margin-top:0}.rank .gbar.m i{background:var(--accent)}.rank .gbar i{display:block;height:100%;border-radius:9px;background:var(--ink)}
 .rank .lad{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:4px;margin:12px 0 2px;justify-items:center}
 .rank .lad .med{width:100%;height:auto;max-width:30px;aspect-ratio:1}
-.rank .med{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 32% 28%,color-mix(in srgb,var(--g) 55%,#fff),var(--g) 62%,color-mix(in srgb,var(--g) 70%,#000))}
+.rank .med{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--g)}
 .rank .med svg{width:54%;height:54%;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.rank .med.lock{filter:grayscale(1);opacity:.35}.rank .med.big{width:46px;height:46px}.rank .med.here{box-shadow:0 0 0 2px var(--card),0 0 0 4px #E0B21F}
+.rank .med.lock{filter:grayscale(1);opacity:.35}.rank .med.big{width:46px;height:46px}.rank .med.here{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--accent)}
 .rank ol{list-style:none;margin:12px 0 0;padding:0;border-top:1px dashed var(--line)}
 .rank li{display:flex;align-items:center;gap:10px;padding:7px 4px;border-bottom:1px solid var(--line);font-size:14px}
 .rank li .n{width:26px;text-align:center;font:800 14px Inter,system-ui,sans-serif;color:var(--sub)}
 .rank li:nth-child(1) .n{color:#C99A06}.rank li:nth-child(2) .n{color:#8C99A6}.rank li:nth-child(3) .n{color:#B0703A}
 .rank li .p{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
-.rank li.you{background:color-mix(in srgb,#E0B21F 14%,transparent);border-radius:8px}
+.rank li.you{background:var(--bg2);border-radius:8px}
 .rank li.gap{justify-content:center;color:var(--sub);border:0;padding:2px}
 .rk-now{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 0}
 .rk-now div{padding:8px 10px;border-radius:12px;background:var(--bg2);text-align:center}
-.rk-now b{display:block;font:800 17px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:light-dark(#8A6410,#E0B341)}
+.rk-now b{display:block;font:800 17px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)}
 .rk-now small{font-size:11.5px;color:var(--sub)}
 .rk-seg{display:flex;gap:4px;margin:14px 0 0;padding:3px;border-radius:999px;background:var(--bg2);width:max-content;max-width:100%}
 .rk-seg button{border:0;background:transparent;color:var(--sub);font:700 12.5px Inter,system-ui,sans-serif;padding:6px 12px;border-radius:999px;cursor:pointer}
@@ -245,7 +244,7 @@ main{padding-block:18px 48px}
 .rank .rk-src li{display:grid;grid-template-columns:minmax(0,11.5em) 1fr auto;align-items:center;gap:10px;padding:0;border:0;font-size:13px}
 .rk-src span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rk-src i{height:8px;border-radius:4px;background:var(--bg2);overflow:hidden}
-.rk-src u{display:block;height:100%;border-radius:0 4px 4px 0;background:light-dark(#B8860B,#D9A928)}
+.rk-src u{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--accent)}
 .rk-src b{font-variant-numeric:tabular-nums;font-size:13px;min-width:4.5em;text-align:right}
 .rk-bar{margin:10px 0 0;display:grid;grid-template-columns:minmax(0,10.5em) 1fr;gap:7px 12px;font-size:13px}
 .rk-bar dt{font-weight:700}.rk-bar dd{margin:0;color:var(--sub)}
@@ -278,10 +277,10 @@ main{padding-block:18px 48px}
 .gauge .tk.b{stroke-width:2.2;opacity:.9}
 .gauge .tl{font:600 8.5px Inter,system-ui,sans-serif;fill:var(--sub)}
 .gauge .ndl{transform-origin:100px 100px;transform:rotate(var(--a))}
-.gauge .ndl line{stroke:#C62828;stroke-width:3;stroke-linecap:round}
+.gauge .ndl line{stroke:var(--err);stroke-width:3;stroke-linecap:round}
 .gauge .hub{fill:var(--ink)}
 .gauge .big{font:700 30px "Source Serif 4",Georgia,serif;fill:var(--ink)}
-.gauge .lbl{font:600 9.5px Inter,system-ui,sans-serif;fill:var(--sub);text-transform:uppercase;letter-spacing:.06em}
+.gauge .lbl{font:600 9.5px Inter,system-ui,sans-serif;fill:var(--sub)}
 /* démarrage : chaque instrument s'allume comme dans un cockpit */
 .cockpit.go .chart,.cockpit.go .plan{animation:boot .7s cubic-bezier(.2,.8,.2,1) both}
 .cockpit.go .plan{animation-delay:.1s}
@@ -312,11 +311,11 @@ main{padding-block:18px 48px}
 .agenda .ag-src span{display:inline-flex;align-items:center;gap:6px;padding:3px 4px 3px 10px;border:1px solid var(--line);border-radius:99px;font-size:12.5px;color:var(--sub)}
 .agenda .ag-src button{border:0;background:none;color:var(--sub);cursor:pointer;font-size:12px;padding:2px 6px;border-radius:99px}.agenda .ag-src button:hover{background:var(--line);color:var(--ink)}
 .agenda button,.agenda label.btn{font:600 13px Inter,system-ui,sans-serif;padding:7px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.agenda button.g{background:#1C5FA8;border-color:#1C5FA8;color:#fff}
+.agenda button.g{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .agenda ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
 .agenda li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:var(--bg2,rgba(0,0,0,.03))}
-.agenda li .k{flex:none;font:800 11px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:#fff;background:#B3372C;border-radius:999px;padding:3px 8px}
-.agenda li .k.c{background:#4A2E4F}
+.agenda li .k{flex:none;font:600 12.5px Inter,system-ui,sans-serif;color:var(--accent)}
+.agenda li .k.c{color:var(--ink)}
 .agenda li span{flex:1;min-width:0}
 .agenda li small{display:block;color:var(--sub);font-size:12px}
 .agenda li button{padding:5px 10px;font-size:12px}
@@ -349,7 +348,7 @@ main{padding-block:18px 48px}
   function rappelHtml() {
     if (!window.HGG_RAPPEL || !HGG_RAPPEL.supported()) return '';
     const r = HGG_RAPPEL.get(), on = r.on && Notification.permission === 'granted';
-    return `<div class="rap"><label class="sw"><input type="checkbox" id="rp-on"${on ? ' checked' : ''}><span>🔔 Rappel chaque jour à</span></label><input type="time" id="rp-h" value="${esc(r.h || '18:00')}" aria-label="Heure du rappel"><small id="rp-msg">${Notification.permission === 'denied' ? 'Les notifications sont bloquées pour ce site : autorise-les dans les réglages du navigateur.' : on ? (HGG_RAPPEL.background() ? 'Rappel actif, même site fermé (si l\'appli est installée).' : 'Rappel actif quand le site est ouvert dans un onglet ; pour l\'avoir site fermé, installe l\'appli (menu ☰ → Réglages).') : ''}</small></div>`;
+    return `<div class="rap"><label class="sw"><input type="checkbox" id="rp-on"${on ? ' checked' : ''}><span>Rappel chaque jour à</span></label><input type="time" id="rp-h" value="${esc(r.h || '18:00')}" aria-label="Heure du rappel"><small id="rp-msg">${Notification.permission === 'denied' ? 'Les notifications sont bloquées pour ce site : autorise-les dans les réglages du navigateur.' : on ? (HGG_RAPPEL.background() ? 'Rappel actif, même site fermé (si l\'appli est installée).' : 'Rappel actif quand le site est ouvert dans un onglet ; pour l\'avoir site fermé, installe l\'appli (menu ☰ → Réglages).') : ''}</small></div>`;
   }
   function bindRappel() {
     const on = planEl.querySelector('#rp-on'), h = planEl.querySelector('#rp-h'), msg = planEl.querySelector('#rp-msg');
@@ -456,8 +455,8 @@ main{padding-block:18px 48px}
   function agendaHtml() {
     const E = echs(), list = E.list.filter((e) => e.d >= today());
     const fmtD = (d) => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
-    return `<div class="agenda"><div class="ag-h"><b>📅 Mon agenda <span data-bulb="">Le site repère dans ton agenda les DS et colles de géopolitique (titre avec « DS » ou « colle » et « géopo », « HGG » ou « GG ») et la prochaine devient automatiquement ton échéance.</span></b><button class="g" type="button" id="ag-g" data-net="Google Agenda demande une connexion internet (l'import d'un fichier .ics, lui, marche hors ligne).">${E.srcs['Google Agenda'] ? 'Actualiser' : 'Connecter'} Google Agenda</button><label class="btn" for="ag-f">${Object.keys(E.srcs).some((n) => n !== 'Google Agenda') ? 'Ajouter un autre .ics' : 'Importer des .ics (Pronote, Apple…)'}</label><input type="file" id="ag-f" accept=".ics,text/calendar" multiple hidden></div>` +
-      (Object.keys(E.srcs).length ? `<div class="ag-src">${Object.keys(E.srcs).map((n) => `<span>${esc(n.replace(/^fichier /, '📄 '))} · ${E.srcs[n].list.filter((e) => e.d >= today()).length}<button type="button" data-rm="${esc(n)}" aria-label="Retirer ${esc(n)}">✕</button></span>`).join('')}</div>` : '') +
+    return `<div class="agenda"><div class="ag-h"><b>Mon agenda <span data-bulb="">Le site repère dans ton agenda les DS et colles de géopolitique (titre avec « DS » ou « colle » et « géopo », « HGG » ou « GG ») et la prochaine devient automatiquement ton échéance.</span></b><button class="g" type="button" id="ag-g" data-net="Google Agenda demande une connexion internet (l'import d'un fichier .ics, lui, marche hors ligne).">${E.srcs['Google Agenda'] ? 'Actualiser' : 'Connecter'} Google Agenda</button><label class="btn" for="ag-f">${Object.keys(E.srcs).some((n) => n !== 'Google Agenda') ? 'Ajouter un autre .ics' : 'Importer des .ics (Pronote, Apple…)'}</label><input type="file" id="ag-f" accept=".ics,text/calendar" multiple hidden></div>` +
+      (Object.keys(E.srcs).length ? `<div class="ag-src">${Object.keys(E.srcs).map((n) => `<span>${esc(n)} · ${E.srcs[n].list.filter((e) => e.d >= today()).length}<button type="button" data-rm="${esc(n)}" aria-label="Retirer ${esc(n)}">✕</button></span>`).join('')}</div>` : '') +
       (list.length ? `<ul>${list.slice(0, 5).map((e, i) => `<li><span class="k${e.k === 'colle' ? ' c' : ''}">${e.k === 'colle' ? 'Colle' : 'DS'}</span><span>${esc(e.t || e.lab)}<small>${fmtD(e.d)} · J-${Math.max(0, Math.round((new Date(e.d + 'T12:00:00') - new Date(today() + 'T12:00:00')) / DAY))}</small></span>${i ? `<button type="button" data-use="${e.d}">Viser celle-ci</button>` : ''}</li>`).join('')}</ul>` : '') +
       `<p class="msg" id="ag-m">${E.at ? `Dernière lecture le ${new Date(E.at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}.` : ''}</p></div>`;
   }
@@ -526,7 +525,7 @@ main{padding-block:18px 48px}
       { b: 'Mode 2 minutes', s: 'un sprint de rappel, n\'importe quand', u: 'exercices.html#deux-minutes', d: !!doneLog['2min'], e: '', k: '2min' },
     ].filter(Boolean);
     const nd = tasks.filter((t) => t.d).length;
-    planEl.innerHTML = `<div class="ph"><div><h2>${esc(P.label)}</h2><span style="opacity:.85;font-size:13.5px">${new Date(P.date + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}${P.auto ? ' · 📅 repéré dans ton agenda' : ''}</span></div>` +
+    planEl.innerHTML = `<div class="ph"><div><h2>${esc(P.label)}</h2><span style="opacity:.85;font-size:13.5px">${new Date(P.date + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}${P.auto ? ' · repéré dans ton agenda' : ''}</span></div>` +
       `<div class="j">J-${left}<small>${left > 1 ? 'jours restants' : 'c\'est demain !'}</small></div><button class="ed" type="button" id="pl-e">Modifier</button></div>` +
       `<div class="pb"><ul class="todo">${tasks.map((t) => `<li class="${t.d ? 'done' : ''}"><a href="${t.u}"${t.k ? ` data-k="${t.k}"` : ''}><i>${t.d ? '✓' : ''}</i><span><b>${esc(t.b)}</b><small>${esc(t.s)}</small></span><em>${t.e}</em></a></li>`).join('')}</ul>` +
       `<div class="bar"><i style="width:${Math.round(nd / tasks.length * 100)}%"></i></div><p class="note">Aujourd'hui : ${nd}/${tasks.length} fait${nd > 1 ? 's' : ''}.<span data-bulb="">Chaque exercice se coche tout seul une fois terminé (pas en ouvrant la page).</span></p>${agendaHtml()}${rappelHtml()}</div>`;
@@ -882,7 +881,7 @@ main{padding-block:18px 48px}
       `<div class="box"><h2>À travailler en priorité</h2><p class="cap" data-bulb="" data-bulb-at="prev">Articles déjà travaillés mais pas encore maîtrisés.</p>` +
       (prio.length ? `<ol class="prio">${prio.map((x) => { const f = chs.find((c) => c.items.includes(x)).f; return `<li><a href="cours/${encodeURIComponent(f.file)}#${encodeURIComponent(x.a)}">${esc(x.t)}</a><span>${f.n}. ${esc(f.t)} · ${esc(x.why.join(', '))}</span></li>`; }).join('')}</ol>`
         : '<p>Rien pour l\'instant : lance un exercice pour que tes points faibles apparaissent ici.</p>') +
-      `<div class="tools"><a class="btn" href="revision.html">◎ Flashcards</a><a class="btn" href="exercices.html#page-blanche">✎ Page blanche</a><a class="btn" href="placer.html">🌍 Placer</a></div></div>`;
+      `<div class="tools"><a class="btn" href="revision.html">Flashcards</a><a class="btn" href="exercices.html#page-blanche">Page blanche</a><a class="btn" href="placer.html">Placer</a></div></div>`;
   }
   draw();
   addEventListener('hgg-sync', draw);

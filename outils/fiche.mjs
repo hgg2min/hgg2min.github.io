@@ -38,12 +38,13 @@ const md = (s) => esc(s)
   .replace(/\*([^*]+)\*/g, '<i>$1</i>')
   .replace(/ ([:;!?»])/g, '&nbsp;$1').replace(/« /g, '«&nbsp;');
 
+// Couleurs des parties : une seule famille de bleus, sobres (le code couleur du texte, lui, ne change pas)
 const PARTS = [
-  { c: '#1E7A4C', soft: '#D9EFE3' }, { c: '#1C5FA8', soft: '#DCE8F7' },
-  { c: '#B3372C', soft: '#FBE2DE' }, { c: '#7A4C9C', soft: '#EBDDF3' }, { c: '#0F7A82', soft: '#D5ECEE' },
-  { c: '#C2410C', soft: '#FBE6D9' }, { c: '#9C7A1E', soft: '#F3EBD3' },
+  { c: '#1f3a68', soft: '#e7ecf5' }, { c: '#2f5a9a', soft: '#e6eef9' },
+  { c: '#3c6f8c', soft: '#e5f0f4' }, { c: '#515a86', soft: '#ebecf5' }, { c: '#2c5a66', soft: '#e4eff1' },
+  { c: '#58708f', soft: '#ebf0f6' }, { c: '#3b4766', soft: '#e9ebf2' },
 ];
-const INTRO = { c: '#6B6456', soft: '#EFEDE7' };
+const INTRO = { c: '#3b4766', soft: '#eef1f6' };
 
 // ---------- lecture du source ----------
 const meta = {};
@@ -131,7 +132,7 @@ function renderNode(n, depth) {
 let body = '';
 let curPart = null;
 for (const s of sections) {
-  if (s.part.band && s.part !== curPart) body += `\n<div class="partband" style="background:${s.part.style.c}">${md(s.part.titre)}</div>\n`;
+  if (s.part.band && s.part !== curPart) body += `\n<div class="partband" style="--pc:${s.part.style.c}">${md(s.part.titre)}</div>\n`;
   curPart = s.part;
   const st = s.part.style;
   body += `\n  <section id="${s.id}" style="--accent:${st.c};--accent-soft:${st.soft}">\n  <div class="hdr">${md(s.hdr)}</div>\n  <div class="rule"></div>\n  <h1>${md(s.titre)}</h1>\n` +
@@ -210,7 +211,7 @@ const html = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(meta.titre)} — Fiches cartes</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <style>
 ${fs.readFileSync(path.join(ROOT, 'outils', 'modele', 'fiche.css'), 'utf8')}</style>
 </head>

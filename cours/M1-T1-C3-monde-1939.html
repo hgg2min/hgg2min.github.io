@@ -4,16 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Le monde en 1939 : vingt ans de crises, de revendications et de recomposition du monde — Fiches cartes</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#1C1C1A; --paper:#fff;
+  --ink:#0f1b33; --paper:#fff;
+  --serif:'Source Serif 4',Georgia,serif;
   --cyan:#A9E4DC; --tag:#B3372C; --person:#1E7A4C; --place:#C23B82; --gold:#9C7A1E;
-  --bullet:#B9B2A4;
+  --bullet:#B3BCCD;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:#FAF9F6}
+body{margin:0;font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:#FFFFFF}
 a{color:inherit}
 a.autolink{text-decoration:none;border-bottom:1px dotted currentColor;cursor:pointer}
 a.autolink:hover{border-bottom-style:solid}
@@ -21,50 +22,40 @@ a.autolink:hover{border-bottom-style:solid}
 @keyframes flash-highlight{from{background:#FFF1B8}to{background:transparent}}
 
 /* ---- top bar / sommaire ---- */
-.topbar{position:sticky;top:0;z-index:50;background:#1C1C1A;color:#fff;padding:10px 24px;
+.topbar{position:sticky;top:0;z-index:50;background:#0F1B33;color:#fff;padding:10px 24px;
   display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:13px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
 .topbar b{font-size:14px;margin-right:10px;white-space:nowrap}
 .topbar a{opacity:.82;text-decoration:none;padding:3px 7px;border-radius:5px;white-space:nowrap}
 .topbar a:hover{opacity:1;background:rgba(255,255,255,.12)}
-.topbar .grp-I a{border-bottom:2px solid #3FAE7A}
-.topbar .grp-II a{border-bottom:2px solid #3F84C8}
-.topbar .grp-III a{border-bottom:2px solid #D9594A}
-.topbar .grp-IV a{border-bottom:2px solid #A87BC9}
-.topbar .grp-V a{border-bottom:2px solid #3FA7B0}
-.topbar .grp-idx a{border-bottom:2px solid #9A9284}
+.topbar span[class^=grp-] a{border-bottom:2px solid color-mix(in srgb,currentColor 22%,transparent)}
 
 .page{max-width:min(1680px,94vw);margin:0 auto;padding:44px 48px 120px}
 
-.masthead{text-align:center;padding:10px 0 34px;border-bottom:3px solid #1C1C1A;margin-bottom:30px}
-.masthead h0{display:block;font-size:36px;font-weight:800;margin:0 0 6px}
-.masthead p{margin:0;color:#6b6456;font-size:14px}
-.masthead .tagline{font-style:italic}
-.introbox{max-width:680px;margin:18px auto 0;text-align:left;background:#F3F1EC;
-  border:1px solid #E4E0D8;border-left:4px solid #5B564C;border-radius:10px;
-  padding:16px 20px;font-size:13.3px;line-height:1.56;color:#3A362E}
-.introbox-title{margin:0 0 8px;font-size:11px;font-weight:800;text-transform:uppercase;
-  letter-spacing:.5px;color:#5B564C}
+.masthead{text-align:center;padding:18px 0 38px;border-bottom:1px solid #e6eaf1;margin-bottom:34px}
+.masthead h0{display:block;font:700 44px/1.12 var(--serif);letter-spacing:-.015em;margin:0 0 10px;text-wrap:balance}
+.masthead p{margin:0;color:#5a6478;font-size:15px}
+.introbox{max-width:680px;margin:22px auto 0;text-align:left;background:#f4f7fb;
+  border-radius:20px;padding:20px 24px;font-size:14px;line-height:1.62;color:#24304a}
+.introbox-title{margin:0 0 8px;font:700 17px/1.3 var(--serif);color:var(--ink)}
 .introbox p{margin:0 0 9px;color:inherit;font-size:inherit}
 .introbox p:last-child{margin-bottom:0}
 .legend{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;margin-top:16px;font-size:12.5px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:13px;height:13px;border-radius:3px;display:inline-block}
 
-/* ---- part banners (solid I=green II=blue III=red, index=neutral) ---- */
-.partband{color:#fff;font-weight:800;font-size:29px;padding:18px 26px;border-radius:12px;margin:50px 0 24px;letter-spacing:.2px}
-.partband .sub{display:block;font-size:14.5px;font-weight:500;opacity:.88;margin-top:5px;border:none;padding:0;margin-left:0}
-.idxband{background:#5B564C}
+/* ---- grandes parties : un aplat encre, le titre en serif ---- */
+.partband{color:#fff;background:#0f1b33;font:700 30px/1.22 var(--serif);letter-spacing:-.01em;padding:22px 28px;border-radius:18px;margin:64px 0 30px;border:1px solid #0f1b33;text-wrap:balance}
+.partband .sub{display:block;font:500 14.5px/1.45 Inter,system-ui,sans-serif;letter-spacing:0;opacity:.78;margin-top:8px;border:none;padding:0;margin-left:0}
 
-/* ---- subpart header (pastel tint of the part's color) ---- */
-.hdr{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:#9A9284;margin:0 0 4px}
-.rule{height:3px;background:var(--accent);margin-bottom:10px;border-radius:2px}
-h1{font-size:28px;margin:0 0 8px;color:var(--accent);background:var(--accent-soft);
-   padding:11px 19px;border-radius:11px;display:inline-block}
-.sub2{font-size:18px;color:#6b6456;margin:0 0 16px;max-width:1150px}
+/* ---- sous-parties : fil, filet fin, titre en serif ---- */
+.hdr{font-size:13px;font-weight:600;color:#7c869b;margin:36px 0 8px}
+.rule{height:1px;background:#e6eaf1;margin-bottom:18px}
+h1{font:700 32px/1.18 var(--serif);letter-spacing:-.01em;margin:0 0 10px;color:var(--ink);text-wrap:balance}
+.sub2{font-size:18px;color:#5a6478;margin:0 0 20px;max-width:1150px}
 
-/* ---- numbered sub-section wash (used inside Part I) ---- */
-.wash{background:var(--accent-soft);border-radius:8px;padding:2px 16px;margin-bottom:4px}
-h2{font-size:21px;margin:28px 0 4px;color:var(--accent);opacity:.85}
+/* ---- intertitres numérotés ---- */
+.wash{margin-bottom:4px}
+h2{font:700 23px/1.25 var(--serif);margin:34px 0 6px;color:var(--accent,var(--ink))}
 
 /* ---- notion entries ---- */
 .entry{font-size:21px;line-height:1.48;padding:12px 0;max-width:1150px}
@@ -75,8 +66,8 @@ h2{font-size:21px;margin:28px 0 4px;color:var(--accent);opacity:.85}
 .person{font-weight:600;color:var(--person)}
 .place{font-weight:600;color:var(--place)}
 .chiffre{font-weight:700;color:var(--gold)}
-.sub{margin:8px 0 0 28px;padding:7px 0 7px 20px;border-left:3px solid #D8D2C6}
-.divider{height:1px;background:#E4E0D8;margin:0}
+.sub{margin:8px 0 0 28px;padding:7px 0 7px 20px;border-left:2px solid #dfe5ef}
+.divider{height:1px;background:#E6EAF1;margin:0}
 
 /* ---- key-point bullet lists (muted, non-distracting) ---- */
 .pts{margin:2px 0 0 0;padding-left:17px}
@@ -85,47 +76,47 @@ h2{font-size:21px;margin:28px 0 4px;color:var(--accent);opacity:.85}
 
 /* ---- plan ultra détaillé : arbre façon "arborescence de code" ---- */
 .progtree{font-family:'SF Mono','Consolas','Menlo',monospace;font-size:12.3px;line-height:1.62;
-  background:#20201D;color:#E8E4DA;border-radius:12px;padding:20px 22px;overflow-x:auto;
-  white-space:pre;box-shadow:inset 0 0 0 1px #3A3832}
+  background:#111829;color:#E8ECF3;border-radius:12px;padding:20px 22px;overflow-x:auto;
+  white-space:pre;box-shadow:inset 0 0 0 1px #2C3854}
 .tnode{white-space:pre}
-.tconn{color:#6B6456;white-space:pre}
-.tlabel{color:#E8E4DA;white-space:normal}
-.tlabel a{color:inherit;text-decoration:none;border-bottom:1px dotted #8A8371}
+.tconn{color:#5A6478;white-space:pre}
+.tlabel{color:#E8ECF3;white-space:normal}
+.tlabel a{color:inherit;text-decoration:none;border-bottom:1px dotted #7C869B}
 .tlabel a:hover{border-bottom-style:solid;border-bottom-color:currentColor}
 .tnode.nd-part .tlabel{font-weight:800;font-size:13.5px;letter-spacing:.2px}
 .tnode.nd-part{margin-top:10px}
 .tnode.nd-sub .tlabel{font-weight:700}
 .tnode.nd-sec .tlabel{font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.4px;opacity:.85}
-.tnode.nd-entry .tlabel{font-weight:400;color:#C9C4B6}
+.tnode.nd-entry .tlabel{font-weight:400;color:#C3CBDC}
 @media (max-width:640px){.progtree{font-size:10.8px;padding:14px 10px}}
 
 /* ---- lexique alphabétique : style "index de concordance", dense et sobre ---- */
 .lexcompact{font-size:14.5px}
 .lexcols{column-width:300px;column-gap:38px;column-fill:auto}
-.lexletter{font-size:15px;font-weight:800;color:#1C1C1A;background:none;display:block;
+.lexletter{font-size:15px;font-weight:800;color:#0F1B33;background:none;display:block;
   padding:0;margin:16px 0 3px;break-inside:avoid;break-after:avoid-column}
 .lexletter:first-child{margin-top:0}
 .lexitem{break-inside:avoid;display:block;padding:1px 0 1px 15px;text-indent:-15px;
   line-height:1.5}
 .lexitem a{text-decoration:none}
 .lexitem a:hover .term-lex,.lexitem a:hover .person{text-decoration:underline}
-.lexitem::before{content:"–\00a0";color:#9A9284}
+.lexitem::before{content:"–\00a0";color:#8C95A8}
 .term-lex{font-weight:700;color:#0F7A82}
-.lexitem .loc{font-size:11.5px;color:#9A9284;white-space:nowrap}
+.lexitem .loc{font-size:11.5px;color:#8C95A8;white-space:nowrap}
 .lex-notion{font-weight:700;color:#1C5FA8}
 .lex-auteur{font-weight:600;color:#1E7A4C}
 .lex-echelle{font-weight:600;color:#7A4C9C}
 .lex-chiffre{font-weight:700;color:#B8911F}
 
 /* ---- grands titres de catégorie du lexique (et de l'index) ---- */
-.biglex,.idxh1biglex{font-size:34px;font-weight:800;margin:4px 0 14px;padding-bottom:8px;
-  border-bottom:4px solid currentColor;display:inline-block;letter-spacing:.2px;background:none}
+.biglex,.idxh1biglex{font:700 32px/1.2 var(--serif);margin:4px 0 14px;padding-bottom:8px;
+  border-bottom:1px solid currentColor;display:inline-block;letter-spacing:-.01em;background:none}
 #lex-notions,#lex-auteurs,#lex-echelles{margin-bottom:10px}
 
 /* ---- index / glossary sections ---- */
-.idxh1{background:none;color:#1C1C1A;padding:0;font-size:22px;margin:0 0 4px}
-.idxgrp{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:#8A8371;
-  margin:26px 0 8px;padding-bottom:4px;border-bottom:1px solid #E4E0D8}
+.idxh1{font-size:22px;margin:0 0 4px}
+.idxgrp{font-size:14px;font-weight:700;color:#5a6478;
+  margin:28px 0 10px;padding-bottom:6px;border-bottom:1px solid #e6eaf1}
 .idxgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px 28px;font-size:13.5px;line-height:1.4}
 @media (min-width:1050px){.idxgrid{grid-template-columns:1fr 1fr 1fr}}
 @media (min-width:1500px){.idxgrid{grid-template-columns:1fr 1fr 1fr 1fr}}
@@ -137,20 +128,20 @@ h2{font-size:21px;margin:28px 0 4px;color:var(--accent);opacity:.85}
   .topbar{display:none}
   .page{padding:0 8px;max-width:none}
   .entry{page-break-inside:avoid}
-  .partband{page-break-before:always;margin-top:0}
+  .partband{page-break-before:always;margin-top:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 @media (max-width:640px){
   .idxgrid{grid-template-columns:1fr}
 }
 
 /* ---- graphiques et schémas (cours d'économie) ---- */
-.fig{margin:14px 0 6px;max-width:620px;background:#fff;border:1px solid #E4E0D8;border-radius:12px;padding:12px 14px 10px;color:#1C1C1A;page-break-inside:avoid}
+.fig{margin:14px 0 6px;max-width:620px;background:#fff;border:1px solid #E6EAF1;border-radius:12px;padding:12px 14px 10px;color:#0F1B33;page-break-inside:avoid}
 .fig svg{display:block;width:100%;height:auto;font-family:'Inter',system-ui,sans-serif}
-.fig figcaption{margin-top:6px;font-size:13px;line-height:1.4;color:#6b6456;font-style:italic}
+.fig figcaption{margin-top:6px;font-size:13px;line-height:1.4;color:#5A6478;font-style:italic}
 .sub .fig{max-width:560px}
 
 /* ---- renvoi « Voir aussi » vers une autre fiche ---- */
-.renvoi{margin:6px 0 2px;font-size:13px;line-height:1.4;color:#6B6456}
+.renvoi{margin:6px 0 2px;font-size:13px;line-height:1.4;color:#5A6478}
 .renvoi a{color:inherit;font-weight:600}
 </style>
 </head>
@@ -365,7 +356,7 @@ h2{font-size:21px;margin:28px 0 4px;color:var(--accent);opacity:.85}
 </section>
 
 
-  <section id="intro" style="--accent:#6B6456;--accent-soft:#EFEDE7">
+  <section id="intro" style="--accent:#3b4766;--accent-soft:#eef1f6">
   <div class="hdr">Monde en 1939 · Introduction</div>
   <div class="rule"></div>
   <h1>Cadre général et grilles de lecture</h1>
@@ -401,9 +392,9 @@ h2{font-size:21px;margin:28px 0 4px;color:var(--accent);opacity:.85}
 
   </section>
 
-<div class="partband" style="background:#1E7A4C">I. Vingt ans après Versailles</div>
+<div class="partband" style="--pc:#1f3a68">I. Vingt ans après Versailles</div>
 
-  <section id="I-A" style="--accent:#1E7A4C;--accent-soft:#D9EFE3">
+  <section id="I-A" style="--accent:#1f3a68;--accent-soft:#e7ecf5">
   <div class="hdr">I. Vingt ans après Versailles · A</div>
   <div class="rule"></div>
   <h1>A. Un nouvel ordre mondial</h1>
@@ -536,7 +527,7 @@ h2{font-size:21px;margin:28px 0 4px;color:var(--accent);opacity:.85}
 
   </section>
 
-  <section id="I-B" style="--accent:#1E7A4C;--accent-soft:#D9EFE3">
+  <section id="I-B" style="--accent:#1f3a68;--accent-soft:#e7ecf5">
   <div class="hdr">I. Vingt ans après Versailles · B</div>
   <div class="rule"></div>
   <h1>B. Un nouveau désordre mondial</h1>
@@ -665,7 +656,7 @@ h2{font-size:21px;margin:28px 0 4px;color:var(--accent);opacity:.85}
 
   </section>
 
-  <section id="I-C" style="--accent:#1E7A4C;--accent-soft:#D9EFE3">
+  <section id="I-C" style="--accent:#1f3a68;--accent-soft:#e7ecf5">
   <div class="hdr">I. Vingt ans après Versailles · C</div>
   <div class="rule"></div>
   <h1>C. Mais des avancées malgré tout</h1>
@@ -701,9 +692,9 @@ h2{font-size:21px;margin:28px 0 4px;color:var(--accent);opacity:.85}
 
   </section>
 
-<div class="partband" style="background:#1C5FA8">II. Vingt ans de crises économiques&nbsp;?</div>
+<div class="partband" style="--pc:#2f5a9a">II. Vingt ans de crises économiques&nbsp;?</div>
 
-  <section id="II-A" style="--accent:#1C5FA8;--accent-soft:#DCE8F7">
+  <section id="II-A" style="--accent:#2f5a9a;--accent-soft:#e6eef9">
   <div class="hdr">II. Vingt ans de crises économiques&nbsp;? · A</div>
   <div class="rule"></div>
   <h1>A. Les conséquences économiques de la guerre</h1>
@@ -738,7 +729,7 @@ h2{font-size:21px;margin:28px 0 4px;color:var(--accent);opacity:.85}
 
   </section>
 
-  <section id="II-B" style="--accent:#1C5FA8;--accent-soft:#DCE8F7">
+  <section id="II-B" style="--accent:#2f5a9a;--accent-soft:#e6eef9">
   <div class="hdr">II. Vingt ans de crises économiques&nbsp;? · B</div>
   <div class="rule"></div>
   <h1>B. Un retour trompeur de la croissance</h1>
@@ -793,7 +784,7 @@ h2{font-size:21px;margin:28px 0 4px;color:var(--accent);opacity:.85}
 
   </section>
 
-  <section id="II-C" style="--accent:#1C5FA8;--accent-soft:#DCE8F7">
+  <section id="II-C" style="--accent:#2f5a9a;--accent-soft:#e6eef9">
   <div class="hdr">II. Vingt ans de crises économiques&nbsp;? · C</div>
   <div class="rule"></div>
   <h1>C. L'impossible retour à l'étalon-or</h1>
@@ -822,7 +813,7 @@ h2{font-size:21px;margin:28px 0 4px;color:var(--accent);opacity:.85}
 
   </section>
 
-  <section id="II-D" style="--accent:#1C5FA8;--accent-soft:#DCE8F7">
+  <section id="II-D" style="--accent:#2f5a9a;--accent-soft:#e6eef9">
   <div class="hdr">II. Vingt ans de crises économiques&nbsp;? · D</div>
   <div class="rule"></div>
   <h1>D. 1929-1939&nbsp;: ébranlement du monde capitaliste et politiques de lutte contre la crise</h1>
@@ -914,9 +905,9 @@ h2{font-size:21px;margin:28px 0 4px;color:var(--accent);opacity:.85}
 
   </section>
 
-<div class="partband" style="background:#B3372C">III. Démocratie(s) et totalitarisme(s)</div>
+<div class="partband" style="--pc:#3c6f8c">III. Démocratie(s) et totalitarisme(s)</div>
 
-  <section id="III-A" style="--accent:#B3372C;--accent-soft:#FBE2DE">
+  <section id="III-A" style="--accent:#3c6f8c;--accent-soft:#e5f0f4">
   <div class="hdr">III. Démocratie(s) et totalitarisme(s) · A</div>
   <div class="rule"></div>
   <h1>A. Révolution(s) 2 et réaction(s)&nbsp;: les fascismes et leurs épigones</h1>
@@ -1011,7 +1002,7 @@ h2{font-size:21px;margin:28px 0 4px;color:var(--accent);opacity:.85}
 
   </section>
 
-  <section id="III-B" style="--accent:#B3372C;--accent-soft:#FBE2DE">
+  <section id="III-B" style="--accent:#3c6f8c;--accent-soft:#e5f0f4">
   <div class="hdr">III. Démocratie(s) et totalitarisme(s) · B</div>
   <div class="rule"></div>
   <h1>B. La crise renforce le révisionnisme&nbsp;: la remise en cause effective des traités</h1>
@@ -1090,7 +1081,7 @@ h2{font-size:21px;margin:28px 0 4px;color:var(--accent);opacity:.85}
 
   </section>
 
-  <section id="III-C" style="--accent:#B3372C;--accent-soft:#FBE2DE">
+  <section id="III-C" style="--accent:#3c6f8c;--accent-soft:#e5f0f4">
   <div class="hdr">III. Démocratie(s) et totalitarisme(s) · C</div>
   <div class="rule"></div>
   <h1>C. 1935-1939&nbsp;: l'humiliation des démocraties&nbsp;?</h1>

@@ -47,7 +47,7 @@ La page **Encyclopédie** (ancien « Lexique général », icône livre en haut)
 - **En haut, la frise des dates** (« Où tombent les dates ») : une barre par année (par tranche de 5 ans sur téléphone, plus une barre « avant 1900 »). Les pics sont les **années charnières**, étiquetées (1919, 1945, 1989…). Survoler une barre montre ses dates ; **toucher une barre filtre** la recherche sur cette année (les mots tapés sont gardés : `guerre froide` + barre 1962 → `guerre froide 1962`) ; la retoucher, ou « Effacer la date ✕ », enlève la date. Avec un mot tapé, la frise ne montre que les dates de ta recherche.
 - **Les termes façon dictionnaire** : chaque ligne = pastille de couleur (catégorie), nom, définition en une ligne. Choisir un terme ouvre **sa fiche** : catégorie, ◎ L'essentiel, définition, liens vers ses articles, **ses dates clés** en mini-frise (repères des frises qui le concernent, sinon dates de son article ; chaque date ouvre l'article) et **Voir aussi** (termes du même article puis du même chapitre).
 - **Sur ordinateur** : la page prend **toute la largeur de l'écran**, coupée en **trois colonnes** : **📖 Termes** à gauche, **la fiche du terme choisi** au centre (le meilleur résultat est choisi d'office ; ↑ ↓ dans la barre de recherche parcourent la liste), **📅 Dates** à droite. Chaque volet défile pour lui-même et garde son en-tête (filtres, lettres ou décennies). À côté de la barre, le total : « 11 termes · 30 dates ».
-- **Sur téléphone** : toucher un terme déplie sa fiche juste dessous (un seul ouvert à la fois). La même barre, et juste dessous deux onglets **📖 Termes** et **📅 Dates** avec le nombre de résultats de chacun ; ils restent collés sous la barre du haut quand tu fais défiler. Taper une date (`1956`, `mai 1968`, `années 60`) ouvre tout seul l'onglet Dates ; revenir à un mot ramène aux Termes. Quand l'autre onglet a des résultats et pas celui-ci, son compteur passe en rouge.
+- **Sur téléphone** : toucher un terme déplie sa fiche juste dessous (un seul ouvert à la fois). La même barre, et juste dessous deux onglets **Termes** et **Dates** avec le nombre de résultats de chacun ; ils restent collés sous la barre du haut quand tu fais défiler. Taper une date (`1956`, `mai 1968`, `années 60`) ouvre tout seul l'onglet Dates ; revenir à un mot ramène aux Termes. Quand l'autre onglet a des résultats et pas celui-ci, son compteur passe en rouge.
 - **Ce qu'on peut taper** : un mot (`Suez`), une année (`1956`), une période (`1947-1950`), un mois (`mai 1968`), une décennie (`années 60`), un siècle (`XIXe`), ou une date et un mot (`1919 Versailles`).
 - **Les dates** (872) : les **repères des frises** (frises thématiques et frises du cours, avec leur explication) et **toutes les dates écrites dans les articles des fiches** (chaque date en rouge du cours, avec sa phrase, le chapitre et l'article). Filtres : **Toutes · ★ Repères des frises · Dans les articles**. L'année cherchée est surlignée dans la phrase. Touche une date pour lire son article ; « Voir sur les frises → » ouvre la même recherche sur la page Frises.
 - **Retour** : après avoir lu un article, « ← Revenir à l'encyclopédie » rouvre la même recherche, le même onglet, le même terme ouvert et la même position dans chaque volet.
@@ -80,7 +80,9 @@ On la retrouve sur la page **★ L'essentiel** (on choisit d'abord son chapitre,
 
 Les fiches n°1, 2, 3, 4 et 6 du thème 1 sont produites à partir d'un fichier texte simple, rangé dans le dossier **`sources`**. Le programme `outils/fiche.mjs` le transforme en fiche HTML dans la même présentation que la fiche Guerre froide : lexique et index sont créés automatiquement.
 
-**Boîte à outils (fiche 1, partie VII).** La fiche Géopolitique se termine par 43 définitions générales et grilles d'analyse, à réutiliser dans tous les chapitres : l'État, la nation et la souveraineté (État-nation, autodétermination, *uti possidetis*, responsabilité de protéger), les identités (nationalisme, irrédentisme, minorité, diaspora), la hiérarchie des puissances (superpuissance, puissance moyenne et émergente, hégémonie, empire, polarité, ordre international, équilibre des puissances, révisionnisme, piège de Thucydide), la sécurité (sécurité collective, alliance, dissuasion, dilemme de sécurité, neutralité, guerre asymétrique, terrorisme), les espaces (État tampon, État pivot, État failli, zone grise, interface, détroits, espaces maritimes, ressources) et la méthode (enjeu, rapport de force, temporalités, mondialisation, régionalisation, sanctions, puissance normative). Chaque article a son complément derrière le chevron ⌄ et apparaît dans l'encyclopédie, les quiz et les flashcards du chapitre 1.
+**Le plan de la fiche 1 (refait le 24/12/2026).** Introduction (géopolitique, relations internationales, les deux traditions) ; **I. Dominer ?** la naissance d'un savoir de puissance (A. les ancêtres, B. l'école allemande, C. la réplique française) ; **II. Expliquer** (A. terre contre mer, B. les trois écoles des relations internationales, C. lire le monde d'après la Guerre froide) ; **III. Représenter** (A. Lacoste et *Hérodote*, B. frontières et récits rivaux, C. l'Ukraine et la Russie) ; **IV. Boîte à outils**. Les articles et leurs identifiants n'ont pas changé : quiz, flashcards, frises et globe pointent toujours au bon endroit. Les records du quiz « partie par partie » de ce chapitre repartent de zéro (dans `build.mjs`, `pv` = version du plan).
+
+**Boîte à outils (fiche 1, partie IV).** La fiche Géopolitique se termine par les définitions générales et grilles d'analyse, à réutiliser dans tous les chapitres : l'État, la nation et la souveraineté (État-nation, autodétermination, *uti possidetis*, responsabilité de protéger), les identités (nationalisme, irrédentisme, minorité, diaspora), la hiérarchie des puissances (superpuissance, puissance moyenne et émergente, hégémonie, empire, polarité, ordre international, équilibre des puissances, révisionnisme, piège de Thucydide), la sécurité (sécurité collective, alliance, dissuasion, dilemme de sécurité, neutralité, guerre asymétrique, terrorisme), les espaces (État tampon, État pivot, État failli, zone grise, interface, détroits, espaces maritimes, ressources) et la méthode (enjeu, rapport de force, temporalités, mondialisation, régionalisation, sanctions, puissance normative). Chaque article a son complément derrière le chevron ⌄ et apparaît dans l'encyclopédie, les quiz et les flashcards du chapitre 1.
 Une ligne `-> M1-T1-C5#truman` sous les points d'une carte ajoute un renvoi « → Voir aussi » vers l'article d'une autre fiche (voir « Deux règles pour chaque nouveau contenu »).
 Pour corriger ou compléter l'une de ces fiches (par exemple avec tes notes manuscrites), le plus simple est de demander à Claude : « ajoute à la fiche 1939 telle notion dans telle partie ».
 
@@ -191,17 +193,17 @@ Page **Quiz** (Outils de révision → Chaque jour) :
   - le **quiz sur plusieurs chapitres**, juste en dessous : touche les chapitres à mélanger (au moins 2, par exemple ch. 5 + ch. 6 + Éco 2), puis un des 3 niveaux. **20 questions** pour 2 chapitres, **30** à partir de 3, prises dans tous les chapitres choisis (au plus une ou deux par notion, toutes les parties représentées). Le choix est gardé pour la fois suivante ; « Tout décocher » le vide. Chaque combinaison a son propre meilleur score ; le quiz en cours se reprend comme les autres. (Techniquement, un tel quiz porte le numéro de chapitre `-2 - masque`, un bit par chapitre choisi.)
   - un **quiz du chapitre**, qui mélange toutes les parties : **20 questions** ;
   - un **quiz par grande partie** : **15 questions** au plus. Une partie qui a peu de notions en a moins (5 ou 6), car il y a **une seule question par notion**.
-- **Pendant le quiz** : en haut, le niveau et le nom du quiz à gauche ; à droite « Question 3/20 » et le score (« ✓ 2/3 · 30 pts »), puis la barre de progression. Dans la carte : le type de question (Question, Définition, Citation…) et son sujet (📖), puis la question en grand. Les propositions passent sur 2 colonnes à l'ordinateur quand il y en a 4 courtes. L'indice (💡, touche I) reste sous les propositions.
+- **Pendant le quiz** : en haut, le niveau et le nom du quiz à gauche ; à droite « Question 3/20 » et le score (« ✓ 2/3 · 30 pts »), puis la barre de progression. Dans la carte : le type de question (Question, Définition, Citation…) et son sujet, puis la question en grand. Les propositions passent sur 2 colonnes à l'ordinateur quand il y en a 4 courtes. L'indice (touche I) reste sous les propositions.
 - **Après la réponse** : chaque proposition a sa ligne d'explication, puis le verdict et la phrase du cours ; le bouton « Question suivante » (touche Entrée) vient tout de suite après, avant la remise en contexte. Au téléphone, il reste collé en bas de l'écran.
-- **Écran de fin** : le niveau et le quiz, la médaille et le score en grand, puis des cases (note sur 20 si le quiz ne fait pas 20 questions, nombre d'erreurs, points, indices). Le conseil, puis les boutons principaux (Refaire mes erreurs, Réviser en flashcards, Passer au niveau suivant), et en dessous Recommencer / Tous les quiz. La reprise expliquée des erreurs suit.
+- **Écran de fin** : le niveau et le quiz, le score en grand avec une appréciation (Excellent, Très bien, Bien, Passable, À revoir), puis des cases (note sur 20 si le quiz ne fait pas 20 questions, nombre d'erreurs, points, indices). Le conseil, puis les boutons principaux (Refaire mes erreurs, Réviser en flashcards, Passer au niveau suivant), et en dessous Recommencer / Tous les quiz. La reprise expliquée des erreurs suit.
 - **La bonne réponse ne se devine pas à sa longueur** : réponse et pièges ont la même forme et le même niveau de détail. Revu en décembre sur les 495 questions rédigées (167 questions corrigées : réponse raccourcie ou pièges détaillés). La publication avertit si une question redevient repérable ; pour les pièges tirés automatiquement (définitions, flashcards), le quiz refait le tirage jusqu'à 8 fois pour éviter une réponse nettement plus longue, et au niveau 1 (2 pièges) il garde toujours le piège le plus long.
-- Les 3 niveaux, chacun avec sa couleur :
+- Les 3 niveaux :
 
-| Niveau | Couleur | Pièges |
-|---|---|---|
-| ★ Niveau 1 · découverte | vert | tirés d'autres chapitres, dates éloignées |
-| ★★ Niveau 2 · maîtrise | orange | tirés du même chapitre |
-| ★★★ Niveau 3 · expert | rouge | tirés de la même partie, dates à 1 ou 2 ans près |
+| Niveau | Pièges |
+|---|---|
+| ★ Niveau 1 · découverte | tirés d'autres chapitres, dates éloignées |
+| ★★ Niveau 2 · maîtrise | tirés du même chapitre |
+| ★★★ Niveau 3 · expert | tirés de la même partie, dates à 1 ou 2 ans près |
 
 - Les sortes de questions :
   - **« Qu'est-ce que… ? »** (Définition) : « Qu'est-ce qu'un régime de parti unique ? », « Qu'est-ce que le soft power ? »… Les mauvaises réponses sont les définitions de notions voisines (un régime militaire, une démocratie libérale…), donc il faut vraiment connaître la notion ;
@@ -213,7 +215,7 @@ Page **Quiz** (Outils de révision → Chaque jour) :
 - Les propositions sont alignées les unes sous les autres.
 - Les questions d'un quiz sont toujours les mêmes : on peut le refaire pour battre son record.
 - Inspiré des quiz de NotebookLM :
-  - **💡 Indice** (bouton sous les propositions, ou touche I) : il situe la question dans le cours (chapitre › partie › sous-partie) et donne des repères (dates, lieux, acteurs), sans jamais montrer la réponse ni un mot d'une proposition. Une bonne réponse avec indice rapporte deux fois moins de points ;
+  - **Indice** (bouton sous les propositions, ou touche I) : il situe la question dans le cours (chapitre › partie › sous-partie) et donne des repères (dates, lieux, acteurs), sans jamais montrer la réponse ni un mot d'une proposition. Une bonne réponse avec indice rapporte deux fois moins de points ;
   - **une explication sous chaque proposition** après ta réponse : ✓ pour la bonne ; pour les mauvaises, ce qu'elles sont vraiment (« C'est la définition d'une thalassocratie · même chapitre », « 3 ans trop tard · 1922, c'est plutôt « Traité de Rapallo » », « Trop élevé », « Citation déformée »…) ;
   - **la remise en contexte** juste en dessous : où on est dans le cours, le moment (« Nous sommes en février 1945 » ou « Le cadre : le monde en 1945 »), les repères en couleur, ce que dit le cours (la phrase utile surlignée) et un lien pour relire l'article. Quand le moment n'est pas clair (pas de date précise) ou que le cours tient en très peu de mots, une phrase de **contexte** rédigée (dossier `explications`) s'ajoute avant ce que dit le cours. (La réponse courte « Pourquoi c'est faux » et le texte repliable « Comprendre » sont réservés à la correction globale, à la fin.)
 - Le cadre de jeu est plus large et le texte plus grand qu'avant, pour lire facilement (sur ordinateur comme sur téléphone).
@@ -246,7 +248,7 @@ Les mauvaises réponses proposées sont les définitions des autres notions de l
 ## Reprise d'évaluation (après un quiz, le Mode 2 minutes ou des flashcards)
 À la fin d'un quiz et à la fin du chrono du **Mode 2 minutes** (sous le score), le site rédige : « Reprise : tes N erreurs remises en contexte ». Elle ne s'occupe pas des liens entre articles : elle **remet chaque erreur dans son contexte**, et l'article n'apparaît qu'en lien (« Relire l'article → »).
 - **Dans le temps** : si au moins trois erreurs sont datées, une petite frise les range dans l'ordre chronologique.
-- Les erreurs sont rangées par chapitre, dans l'ordre du cours. Chaque erreur a sa fiche, bordée de la couleur de sa partie :
+- Les erreurs sont rangées par chapitre, dans l'ordre du cours. Chaque erreur a sa fiche, au contour teinté de la couleur de sa partie :
   - **où on est** : partie › sous-partie (« II La paix inachevée › A. Les négociations ») et le titre de la notion ;
   - la question, ta réponse barrée et la bonne réponse ;
   - **Pourquoi c'est faux**, en une ou deux phrases : la définition d'une autre notion (laquelle, et dans quel chapitre), une date décalée (« 3 ans trop tard », et ce qui se passe plutôt cette année-là), un mauvais jour, un chiffre trop élevé ou trop bas, une citation déformée ou un autre auteur, ou ce que dit vraiment le cours pour un vrai ou faux. En flashcards (pas de mauvaise réponse), c'est **Pour t'en souvenir** : la phrase clé du cours ;
@@ -308,7 +310,7 @@ Page **Globe** (menu ☰, ou Outils de révision → « Se repérer » → « Le
 - Il contient les filtres (époque, chapitre, « Avec flèches », recherche) et la liste des événements. Toucher un événement ouvre sa fiche à la place de la liste, avec « ← Tous les événements », « Précédent » et « Suivant ».
 - **Le replier** : le bouton ‹ en haut du panneau ; il reste un bouton « Chronologie » pour le rouvrir. Le choix est retenu d'une visite à l'autre.
 - **En lien avec cet événement** : sous chaque événement, des clés d'analyse (acteurs, frontière, passage stratégique…) et les autres événements à rapprocher, chacun avec la raison en une ligne. Survoler un événement lié le montre sur la carte ; le toucher l'ouvre.
-- **Ce qui s'est passé** : chaque événement ouvert affiche d'abord sa phrase clé en doré, puis un **récit** de deux ou trois phrases en gros, et un lien « Voir le cours : … » (l'article précis quand il existe, sinon la fiche). Les récits sont dans `globe-recits.txt`, une ligne par événement (`année|titre|texte`) ; la publication signale un événement sans récit.
+- **Ce qui s'est passé** : chaque événement ouvert affiche d'abord sa phrase clé en bleu, puis un **récit** de deux ou trois phrases en gros, et un lien « Voir le cours : … » (l'article précis quand il existe, sinon la fiche). Les récits sont dans `globe-recits.txt`, une ligne par événement (`année|titre|texte`) ; la publication signale un événement sans récit.
 - Sur un événement d'avant 1992, la carte zoomée n'écrit pas les noms de pays (ce seraient ceux d'aujourd'hui).
 - **Taille du texte** (réglages) : elle agrandit le panneau, jamais la carte.
 - Les **batailles** s'ouvrent depuis leur événement (« Voir la bataille phase par phase »). Les **grands axes** ne sont plus dans le panneau : ils restent à l'adresse `globe.html#axes` (les batailles à `globe.html#batailles`).
@@ -387,7 +389,7 @@ Partout (frises, cartes mentales, frise et carte de Placer), la navigation est c
 Les **frises du cours** se font chapitre par chapitre, avec un **niveau de détail** : L'essentiel, puis + Repères importants, puis + Compléments (bouton « + Ajouter … éléments moins essentiels »).
 
 ## Titres des pages
-Les pages d'outils ont un titre compact ; l'ampoule 💡 à côté explique à quoi sert la page.
+Les pages d'outils ont un titre compact ; le petit « ? » à côté explique à quoi sert la page.
 
 ## Mode exercice
 Dès qu'un exercice commence (flashcards, page blanche, défi du jour, Placer après la première réponse, khôlle), la barre du haut, le fil d'Ariane, le titre, les onglets et les réglages disparaissent : l'exercice remonte dans le haut de l'écran, au centre, là où le regard se pose. Le petit bouton **✕ Quitter** en haut à gauche fait tout réapparaître. Tout revient aussi automatiquement à la fin de l'exercice.
@@ -571,14 +573,23 @@ Dans le menu ☰, un clic sur « N en ligne maintenant » déplie la liste des c
 Les utilisateurs en sont informés dans la section Compte.
 Il faut republier `firestore.rules` dans la console Firebase pour que les noms soient enregistrés.
 
-## Style « géopolitique »
+## Direction artistique (depuis le 24/12/2026)
 
-- Icônes communes (casque, char, avion, colombe, mur, chaîne brisée, médaille, boussole…) dans `outils/assets/icones.js`. Chaque frise thématique choisit la sienne avec le champ `ic` de `frises-themes.json`.
-- Frises thématiques (21) : papier d'état-major quadrillé, titre en lettres pochoir (police Stardos Stencil), icône en médaillon et en filigrane. L'onglet « Frises du cours » a été supprimé.
-- Page Outils de révision :
-  - courbes de niveau en fond, couleurs d'uniformes et d'atlas ;
-  - titres en pochoir et numéros « N° » façon tampon ;
-  - une icône militaire ou géopolitique par exercice.
+Le style de l'accueil et de l'intro, étendu à tout le site :
+
+- **Trois couleurs** : blanc (le fond), encre bleu nuit (le texte, les grands blocs, le bouton principal) et bleu (les liens, les repères). En mode sombre, les mêmes, inversées. Le vert et le rouge ne servent qu'à dire juste ou faux.
+- **Le code couleur du cours ne change pas** : notion surlignée en turquoise, date en rouge, acteur en vert, lieu en violet-rose, chiffre en or.
+- **Titres** en Source Serif 4, sans majuscules partout ; texte en Inter. La police pochoir n'est plus utilisée.
+- **Aplats**, filets fins, boutons en pilule, un seul bouton plein par écran.
+- **Ce qu'on évite**, pour que le site ne fasse pas « fait par une IA » : dégradés, halos, bandes de couleur sur le côté des cartes, emojis à la place des icônes, petits titres en MAJUSCULES, couleurs arc-en-ciel, animations en boucle.
+- **Les plans** (bandeaux de partie des fiches, cartes mentales, frise de progression) : une seule famille de bleus. Les grandes parties des fiches sont des aplats bleu nuit avec un titre en serif.
+- Les couleurs sont des variables dans `outils/assets/site.css` (et les ambiances dans `theme.js`) ; les fiches ont leur feuille dans `outils/modele/fiche.css` (la fiche Guerre froide, faite à la main, en garde une copie).
+
+## Style des pages d'outils
+
+- Icônes communes au trait (casque, char, avion, colombe, mur, chaîne brisée, boussole…) dans `outils/assets/icones.js`. Chaque frise thématique choisit la sienne avec le champ `ic` de `frises-themes.json`.
+- Frises thématiques (21) : icône en médaillon, titres en serif, couleurs adoucies. L'onglet « Frises du cours » a été supprimé.
+- Page Outils de révision : une liste claire, avec « Séance de cours » en bleu nuit et une icône au trait par exercice.
 
 ## Lancement des exercices (partout pareil)
 
@@ -653,7 +664,7 @@ Après chaque réponse, la fiche de l'événement s'affiche en grand, en haut de
 
 - Les frises se choisissent dans un carrousel vertical sobre : miniatures floues avec le nom par-dessus, et les voisines un peu plus petites et estompées. On fait défiler et on lâche : la frise du milieu s'ouvre. Un clic sur la frise du milieu, ou Entrée, l'ouvre tout de suite. La machine à sous a été retirée.
 - Sur écran tactile, les raccourcis clavier ne sont pas affichés (frises, flashcards).
-- Panneaux de lancement (page blanche, défi, khôlles, Placer) : style sobre, sans quadrillage. Ils portent l'icône de l'exercice en filigrane et sa couleur de la page Apprentissage, sur le bouton Commencer.
+- Panneaux de lancement (page blanche, défi, khôlles, Placer) : style sobre, sans quadrillage. Titre en serif et bouton Commencer bleu nuit, sans icône en fond.
 
 ## Carrousels de choix et cadre « verre liquide »
 
@@ -662,19 +673,18 @@ Après chaque réponse, la fiche de l'événement s'affiche en grand, en haut de
 
 ## Zoom sur place, pile de frises au téléphone, swipe des flashcards
 
-- Frises : quand une zone est trop chargée, on clique dessus (ou sur la pastille 🔍) et elle s'agrandit dans une fenêtre par-dessus la frise. On change de zone avec ‹ ›, on ferme avec × ou Échap. En entraînement, le bac de cartes reste visible sous le zoom pour y déposer les cartes. Code : `zoomOpen` / `zoomClose` dans `outils/gabarits/frises.html`.
+- Frises : quand une zone est trop chargée, on clique dessus (ou sur la pastille « … cases · zoom ») et elle s'agrandit dans une fenêtre par-dessus la frise. On change de zone avec ‹ ›, on ferme avec × ou Échap. En entraînement, le bac de cartes reste visible sous le zoom pour y déposer les cartes. Code : `zoomOpen` / `zoomClose` dans `outils/gabarits/frises.html`.
 - Choix des frises sur téléphone : pile de cartes. Swipe à gauche pour la frise suivante, à droite pour la précédente, on touche la carte pour l'ouvrir (`stackPaint`).
 - Flashcards sur téléphone : les boutons de note et la consigne sont masqués ; toucher la carte la retourne, puis swipe → facile, ↑ correct, ↓ difficile, ← à revoir. La légende (texte coloré discret) apparaît dès qu'on commence à glisser. Les flèches du clavier suivent les mêmes sens (↑ Z correct, → D facile).
 
-## Dégradé lisse commun
+## Aplats (plus de dégradés)
 
-- Plus de motif rayé : les cartes de « Outils de révision », les boutons « Commencer » des panneaux, le choix actif des carrousels, les boutons principaux et les phases des frises utilisent le même dégradé que le bouton « Tableau de bord » (foncé → couleur → clair).
-- Réglage unique dans `outils/assets/site.css` : variables `--hgg-grad` (calculée à partir de la couleur `--c` de l'élément) et `--hgg-grad-ink` (boutons noirs).
-- Frises : chaque phase a son dégradé (`gradStops` dans `outils/gabarits/frises.html`) ; les phases « secondaires » (anciennement à points) sont en version pâle avec un fin contour.
+- Depuis le 24/12/2026, les cartes, les boutons « Commencer », le choix actif des carrousels et les phases des frises sont en aplats.
+- `--hgg-grad` et `--hgg-grad-ink` (dans `outils/assets/site.css`) valent désormais simplement la couleur de l'élément.
 
 ## Ambiances, taille du texte, couleur d'outil
 - Roue crantée (ou menu ☰ → Réglages) : 6 ambiances de couleur (classique, papier, océan, forêt, crépuscule, sable), chacune en clair et en sombre, et 4 tailles de texte.
-- Chaque outil a sa couleur, rappelée par une fine bande sous le titre de la page.
+- Plus de couleur différente par outil (24/12/2026) : toutes les pages partagent les mêmes trois couleurs.
 
 ## Mes erreurs, Reprendre, Mon plan
 - **Mes erreurs** (Flashcards → « ⚠ Mes erreurs ») : un paquet commun qui reçoit automatiquement ce que tu rates partout (flashcards « à revoir », défi, mode 2 minutes, page blanche sous 14, Placer, Plan de dissertation, Ordre de grandeur, « Me tester » dans les fiches). Une erreur revient le lendemain ; réussie, elle disparaît.
@@ -683,7 +693,7 @@ Après chaque réponse, la fiche de l'événement s'affiche en grand, en haut de
 - **Arriver dans l'appli, pas dans le navigateur** (depuis le 17/12/2026) :
   - **Sur le Mac**, My Prépa ouvert dans Claude (avec l'autorisation) cherche l'appli L'HGG installée dans `~/Applications` (Safari « Ajouter au Dock » ou Chrome « Installer ») et y ouvre l'envoi (`open -a`) ; le lien est aussi copié dans le presse-papiers, au cas où. Sans appli installée, le lien s'ouvre dans le navigateur.
   - **Chrome** : le manifeste déclare `launch_handler` (`navigate-existing`) ; un lien vers le site ouvert depuis une autre appli arrive dans la fenêtre de l'appli L'HGG déjà ouverte (réglage « Ouvrir les liens compatibles » de l'appli, activé par défaut).
-  - **Ailleurs (iPhone, navigateur pas connecté)** : l'appli de l'écran d'accueil a sa propre mémoire, aucun lien ne peut l'ouvrir. La page affiche alors un encadré « N questions pour Mes erreurs » : **Copier les questions**, puis dans l'appli **Flashcards ▸ Mes erreurs ▸ 📋 Coller depuis My Prépa** (le bouton est toujours là, sous la carte « Mes erreurs », et sur l'écran « Carnet d'erreurs à jour »). Si l'appareil refuse de lire le presse-papiers, un cadre apparaît pour coller à la main. « Non, me connecter ici » garde les questions et les range après la connexion Google.
+  - **Ailleurs (iPhone, navigateur pas connecté)** : l'appli de l'écran d'accueil a sa propre mémoire, aucun lien ne peut l'ouvrir. La page affiche alors un encadré « N questions pour Mes erreurs » : **Copier les questions**, puis dans l'appli **Flashcards ▸ Coller depuis My Prépa** (le bouton est toujours là, sous la carte « Mes erreurs », et sur l'écran « Carnet d'erreurs à jour »). Si l'appareil refuse de lire le presse-papiers, un cadre apparaît pour coller à la main. « Non, me connecter ici » garde les questions et les range après la connexion Google.
   - Technique : `HGG_IMPORT.paste(texte?)` (nav.js) accepte le lien complet ou la seule valeur `import`.
 - **Reprendre où j'en étais** (accueil) : erreurs à revoir, J-n du plan, et les 3 dernières pages ouvertes (à l'article près dans les fiches).
 - **Mon plan** (Tableau de bord) : une échéance + des chapitres → une liste de tâches chaque jour, qui se cochent toutes seules.
@@ -695,7 +705,7 @@ Après chaque réponse, la fiche de l'événement s'affiche en grand, en haut de
 - **Page blanche** : la correction surligne ta réponse : en vert ce qui rapporte des points, en jaune ce qui est à moitié juste, en orange les dates à vérifier, en bleu le contexte « bien vu en plus ».
 
 ## Dans les fiches (téléphone)
-- **🧠 Me tester** (en bas) : dates, noms, lieux, chiffres et notions sont masqués ; touche pour révéler, puis « Je savais / À revoir ».
+- **Me tester** (en bas) : dates, noms, lieux, chiffres et notions sont masqués ; touche pour révéler, puis « Je savais / À revoir ».
 - Glisser à gauche / à droite pour passer à l'article suivant / précédent. Petite vibration aux validations (Android).
 
 ## Appli, hors ligne, rappels

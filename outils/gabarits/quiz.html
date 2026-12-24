@@ -6,73 +6,70 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Quiz — {{TITRE}}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Stardos+Stencil:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <style>
 main{padding-block:22px 56px}
 html.hgg-exo{--exo-w:1220px}
-:root{--l1:#1E7A4C;--l2:#C27C0E;--l3:#B3372C}
+:root{--l1:var(--ink);--l2:var(--ink);--l3:var(--ink)}
 /* catalogue */
 .chs{padding:2px 2px 10px;margin-bottom:8px}
 /* choix de la sorte de quiz */
 .qmode{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px}
-.qmode button{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
-.qmode .mi{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:color-mix(in srgb,var(--mc) 14%,var(--card));color:light-dark(var(--mc),color-mix(in srgb,var(--mc) 35%,#fff));font:700 18px "Stardos Stencil",Georgia,serif}
+.qmode button{display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
+.qmode .mi{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);font:600 18px "Source Serif 4",Georgia,serif}
 .qmode b{display:block;font:700 15.5px Inter,system-ui,sans-serif}
 .qmode small{display:block;font-size:12.5px;color:var(--sub);margin-top:1px}
-.qmode button[aria-selected=true]{border-color:var(--mc);background:color-mix(in srgb,var(--mc) 10%,var(--card));box-shadow:0 0 0 1px var(--mc) inset}
-.qmode button[aria-selected=true] .mi{background:var(--mc);color:#fff}
-.qmode button:hover{border-color:var(--mc)}
+.qmode button[aria-selected=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
+.qmode button[aria-selected=true] .mi{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.qmode button:hover{border-color:var(--ink)}
 @media(max-width:760px){.qmode{gap:6px}.qmode button{flex-direction:column;justify-content:flex-start;text-align:center;gap:6px;padding:10px 6px}.qmode b{font-size:13.5px;line-height:1.2}.qmode small{display:none}.qmode .mi{width:32px;height:32px;font-size:16px}}
-.chs .cg-h,.mcs .cg-h{margin:14px 2px 8px;font:700 11.5px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.7px;color:var(--sub)}
+.chs .cg-h,.mcs .cg-h{margin:22px 2px 10px;font:700 19px "Source Serif 4",Georgia,serif;color:var(--ink)}
 .chs .cg-h:first-child,.mcs .cg-h:first-child{margin-top:0}
 /* cartes de chapitre (un chapitre / chapitres au choix) */
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
-.chc{position:relative;display:flex;align-items:center;gap:11px;min-width:0;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:left;font:inherit;transition:border-color .12s,background .12s}
+.chc{position:relative;display:flex;align-items:center;gap:11px;min-width:0;padding:11px 13px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:left;font:inherit;transition:border-color .12s,background .12s}
 .chc:hover{border-color:var(--ac)}
-.chc .cn{flex:none;display:grid;place-items:center;min-width:34px;height:34px;padding:0 6px;border-radius:9px;background:color-mix(in srgb,var(--ac) 13%,var(--card));color:light-dark(var(--ac),color-mix(in srgb,var(--ac) 40%,#fff));font:700 15px "Stardos Stencil",Georgia,serif;white-space:nowrap}
+.chc .cn{flex:none;display:grid;place-items:center;min-width:34px;height:34px;padding:0 6px;border-radius:10px;background:var(--bg2);font:600 15px "Source Serif 4",Georgia,serif;white-space:nowrap}
 .chc .ct{flex:1;min-width:0;font:600 14px/1.3 Inter,system-ui,sans-serif}
 .chc .tt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .chc .ct small{font:500 12px Inter,system-ui,sans-serif;color:var(--sub)}
 .chc .ck{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);color:transparent;font:700 13px Inter,system-ui,sans-serif}
 .chc[aria-pressed=true]{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 9%,var(--card));box-shadow:0 0 0 1px var(--ac) inset}
-.chc[aria-pressed=true] .cn{background:var(--ac);color:#fff}
-.chc[aria-pressed=true] .ck{background:var(--ac);border-color:var(--ac);color:#fff}
+.chc[aria-pressed=true] .cn{background:var(--ac);color:var(--bg)}
+.chc[aria-pressed=true] .ck{background:var(--ac);border-color:var(--ac);color:var(--bg)}
 .chc .cq{display:block;font:500 12px Inter,system-ui,sans-serif;color:var(--sub);margin-top:1px}
 @media(max-width:760px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.chc{padding:8px 9px;gap:8px}.chc .cn{min-width:28px;height:28px;font-size:13px}.chc .ct{font-size:13px}.chc .ck{display:none}}
 .chs{margin-bottom:18px;padding-top:12px}
 .cq-s{display:none}
 @media(max-width:760px){.cq-l{display:none}.cq-s{display:inline}.chc .tt{font-size:13px}}
 .legend{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 18px;font-size:13.5px;color:var(--sub)}
-.lv{display:inline-flex;align-items:center;gap:5px;font:700 12px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.5px;color:#fff;background:var(--lc);padding:4px 9px;border-radius:999px;white-space:nowrap}
+.lv{display:inline-flex;align-items:center;gap:5px;font:600 12.5px Inter,system-ui,sans-serif;color:var(--bg);background:var(--lc);padding:4px 10px;border-radius:999px;white-space:nowrap}
 .lv i{font-style:normal;letter-spacing:0}
-.part{position:relative;border-radius:18px;background:var(--card);border:1px solid var(--line);margin-bottom:16px;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.05)}
-.part-h{display:flex;align-items:center;gap:14px;padding:16px 20px;color:#fff;background:linear-gradient(110deg,#3B1A5A,#5B2A86 60%,#8A55B8)}
-.part-h .rom{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;border:1.5px solid rgba(255,255,255,.5);font:700 20px "Stardos Stencil",Georgia,serif}
-.part-h h2{margin:0;color:#fff;font:700 clamp(17px,2vw,21px)/1.25 "Source Serif 4",Georgia,serif}
-.part-h small{display:block;font-size:12.5px;opacity:.8;margin-top:2px}
+.part{position:relative;border-radius:20px;background:var(--card);border:1px solid var(--line);margin-bottom:16px;overflow:hidden}
+.part-h{display:flex;align-items:center;gap:14px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.part-h .rom{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);font:600 18px "Source Serif 4",Georgia,serif}
+.part-h h2{margin:0;font:700 clamp(18px,2vw,22px)/1.25 "Source Serif 4",Georgia,serif}
+.part-h small{display:block;font-size:12.5px;color:var(--sub);margin-top:2px}
 .series{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:16px}
 @media(max-width:760px){.series{grid-template-columns:minmax(0,1fr)}}
-.serie{border-radius:14px;padding:12px;background:color-mix(in srgb,var(--lc) 8%,var(--card));border:1.5px solid color-mix(in srgb,var(--lc) 35%,transparent)}
+.serie{border-radius:14px;padding:12px;border:1px solid var(--line)}
 .serie .sh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .serie .sh>span:last-child{font-size:12.5px;color:var(--sub)}
-.qz{display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;padding:11px 12px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,system-ui,sans-serif;cursor:pointer;text-align:left;transition:transform .12s,border-color .12s}
+.qz{display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,system-ui,sans-serif;cursor:pointer;text-align:left;transition:transform .12s,border-color .12s}
 .qz:hover{transform:translateY(-1px);border-color:var(--lc)}
-.qz .ic{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--lc);color:#fff;font:700 15px "Stardos Stencil",Georgia,serif}
+.qz .ic{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--bg2);font:600 14px "Source Serif 4",Georgia,serif}
 .qz .nm{flex:1;min-width:0}
 .qz .nm small{display:block;font:500 12.5px Inter,system-ui,sans-serif;color:var(--sub)}
 .qz .sc{flex:none;font:700 13px Inter,system-ui,sans-serif;color:var(--lc)}
-.qz.done .ic::after{content:'✓';position:absolute}
-.qz.done .ic{position:relative;color:transparent}
-.qz.done .ic::after{color:#fff}
+.qz.done .ic{position:relative;color:transparent;background:var(--ink)}
+.qz.done .ic::after{content:'✓';position:absolute;color:var(--bg)}
 .mix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:16px}
 @media(max-width:760px){.mix{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:12px}.qz.big{flex-direction:column;justify-content:center;text-align:center;gap:5px;padding:10px 4px}.qz.big .nm{flex:none;font-size:14px}.qz.big .nm small{display:none}.qz.big .ic{width:42px;height:34px}.qz.big .sc:empty{display:none}}
 #parts{scroll-margin-top:110px}
-.qz.big{margin:0;padding:14px;border-color:color-mix(in srgb,var(--lc) 45%,transparent);background:color-mix(in srgb,var(--lc) 7%,var(--card))}
+.qz.big{margin:0;padding:14px}
 .qz.big .ic{width:46px;height:40px;font:700 13px Inter,system-ui,sans-serif;letter-spacing:-1px}
-.part.gl .part-h{background:linear-gradient(110deg,#5A4410,#B8860B 60%,#E0B64A)}
 /* quiz sur plusieurs chapitres */
-.part.mc .part-h{background:linear-gradient(110deg,#173A5E,#1C5FA8 60%,#4F8FD6)}
 .mcs{padding:16px 16px 0}
 .mc-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0;padding:14px 16px 0;font-size:13.5px;color:var(--sub)}
 .mc-bar b{color:var(--ink)}
@@ -82,20 +79,19 @@ html.hgg-exo{--exo-w:1220px}
 .plist{padding:6px 16px 10px}
 .prow{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
 .prow:first-child{border-top:0}
-.prow .rom{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:color-mix(in srgb,#5B2A86 12%,var(--card));color:light-dark(#5B2A86,#C9B3E6);font:700 16px "Stardos Stencil",Georgia,serif}
+.prow .rom{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--bg2);font:600 16px "Source Serif 4",Georgia,serif}
 .prow .pt{flex:1;min-width:0;font:600 15px/1.3 "Source Serif 4",Georgia,serif}
 .prow .pt small{display:block;font:500 12.5px Inter,system-ui,sans-serif;color:var(--sub);margin-top:2px}
 .lvs{flex:none;display:grid;grid-template-columns:repeat(3,92px);gap:6px}
-.lvb{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 4px;border-radius:10px;border:1.5px solid color-mix(in srgb,var(--lc) 45%,transparent);background:color-mix(in srgb,var(--lc) 7%,var(--card));color:var(--ink);cursor:pointer;font:inherit;transition:transform .12s}
+.lvb{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 4px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit;transition:transform .12s}
 .lvb:hover{transform:translateY(-1px);border-color:var(--lc)}
 .lvb i{font-style:normal;font:700 12px Inter,system-ui,sans-serif;color:var(--lc);letter-spacing:-.5px}
 .lvb span{font:600 12px Inter,system-ui,sans-serif;color:var(--sub)}
 .lvb.done{background:var(--lc);border-color:var(--lc)}
-.lvb.done i,.lvb.done span{color:#fff}
-.part-sub{margin:0;padding:14px 20px 0;font:700 11.5px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.7px;color:var(--sub)}
+.lvb.done i,.lvb.done span{color:var(--bg)}
+.part-sub{margin:0;padding:16px 22px 0;font:700 17px "Source Serif 4",Georgia,serif}
 @media(max-width:760px){.prow{flex-wrap:wrap;gap:8px 12px}.prow .rom{width:32px;height:32px;font-size:14px}.prow .pt{flex:1 1 calc(100% - 48px)}.lvs{width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}}
-.part.chq .part-h{background:linear-gradient(110deg,#1C1C1A,#3B1A5A 70%,#5B2A86)}
-.resume{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px;padding:14px 18px;border-radius:14px;background:#1C1C1A;color:#fff}
+.resume{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px;padding:14px 18px;border-radius:16px;background:var(--ink);color:var(--bg)}
 .resume b{flex:1;min-width:200px;font-weight:600}
 .resume button{font:700 14px Inter,system-ui,sans-serif;padding:9px 14px;border-radius:999px;border:0;cursor:pointer}
 /* jeu */
@@ -106,29 +102,28 @@ html.hgg-exo{--exo-w:1220px}
 .qt-r>span{font:600 13.5px Inter,system-ui,sans-serif;padding:5px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
 .qt-r .qn{color:var(--sub)}.qt-r .qn b{color:var(--ink)}
 .qtop .pts{font-weight:700}
-.qtop .combo{color:#C27C0E;border-color:color-mix(in srgb,#C27C0E 45%,transparent)}
+.qtop .combo{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
 @media(max-width:600px){.qt-l{flex-basis:100%}.qt-r{width:100%;justify-content:flex-start}}
-.pbar{height:7px;border-radius:4px;background:var(--empty,#e8e6df);overflow:hidden}
-.pbar i{display:block;height:100%;background:var(--lc);transition:width .25s}
-.qcard{margin:16px auto 0;max-width:1160px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:clamp(22px,4.5vw,44px);box-shadow:0 8px 24px rgba(0,0,0,.06)}
-.qcard .ty{display:inline-block;font:700 13px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.5px;color:#fff;background:var(--lc);padding:3px 9px;border-radius:999px}
+.pbar{height:6px;border-radius:99px;background:var(--empty);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--lc);transition:width .25s var(--ease)}
+.qcard{margin:16px auto 0;max-width:1160px;border:1px solid var(--line);border-radius:24px;background:var(--card);padding:clamp(22px,4.5vw,44px);box-shadow:var(--ombre)}
+.qcard .ty{display:inline-block;font:600 13px Inter,system-ui,sans-serif;color:var(--accent)}
 .qhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .qcard .ctx{min-width:0;font:600 15px/1.35 Inter,system-ui,sans-serif;color:var(--sub)}
-.qcard .ctx::before{content:'📖 '}
 .qcard .q{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(24px,3.1vw,36px);line-height:1.3;margin:16px 0 24px}
 .qcard .q .k{font-weight:700}
 .qcard .q .hole{display:inline-block;min-width:4.5em;border-bottom:3px solid var(--lc);color:var(--lc);text-align:center;font-weight:700}
 .opts{display:grid;grid-template-columns:minmax(0,1fr);gap:11px}
 @media(min-width:761px){.opts.two,.opts.vf{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;font:500 clamp(16.5px,1.6vw,19px)/1.45 Inter,system-ui,sans-serif;padding:16px 18px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.opt kbd{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:7px;margin-top:1px;background:var(--empty,#eee);font:700 12px Inter,system-ui,sans-serif;color:var(--sub)}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;font:500 clamp(16.5px,1.6vw,19px)/1.45 Inter,system-ui,sans-serif;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.opt kbd{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:7px;margin-top:1px;background:var(--empty,#EEF1F8);font:700 12px Inter,system-ui,sans-serif;color:var(--sub)}
 .opt:hover:not(:disabled){border-color:var(--ink)}
-.opt.ok{border-color:#1E7A4C;background:color-mix(in srgb,#1E7A4C 13%,var(--card))}
-.opt.ko{border-color:#C62828;background:color-mix(in srgb,#C62828 11%,var(--card))}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--card))}
+.opt.ko{border-color:var(--err);background:color-mix(in srgb,var(--err) 9%,var(--card))}
 .opt:disabled{cursor:default}
-.fb{margin-top:18px;padding:16px 18px;border-radius:12px;font-size:17px;line-height:1.55;background:color-mix(in srgb,var(--fc) 9%,var(--card));border-left:4px solid var(--fc)}
+.fb{margin-top:18px;padding:16px 18px;border-radius:14px;font-size:17px;line-height:1.55;background:color-mix(in srgb,var(--fc) 8%,var(--card))}
 .fb b.t{display:block;color:var(--fc);margin-bottom:4px}
-.fb mark{background:color-mix(in srgb,#F2C94C 55%,transparent);color:inherit;padding:0 2px;border-radius:3px}
+.fb mark{background:color-mix(in srgb,var(--accent) 18%,transparent);color:inherit;padding:0 2px;border-radius:3px}
 .fb .lk{display:inline-block;margin-top:6px;font-weight:600;font-size:14px}
 .next{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:14px}
 .next .nk{font:600 12.5px Inter,system-ui,sans-serif;color:var(--sub)}
@@ -136,13 +131,12 @@ html.hgg-exo{--exo-w:1220px}
 .btn.big{font-size:16px;padding:12px 20px}
 .end{text-align:center}
 .ehead{display:flex;align-items:center;justify-content:center;gap:18px;margin:18px 0 6px}
-.end .medal{font-size:64px;line-height:1}
-.end .score{font:700 clamp(50px,8vw,76px)/1 "Source Serif 4",Georgia,serif;text-align:left}
+.end .score{font:700 clamp(50px,8vw,76px)/1 "Source Serif 4",Georgia,serif}
 .end .score small{font-size:.45em;color:var(--sub);font-weight:600}
-.end .rec{margin:6px 0 0;font:700 14px Inter,system-ui,sans-serif;color:#C27C0E;text-align:left}
+.end .rec{margin:6px 0 0;font:600 14px Inter,system-ui,sans-serif;color:var(--accent)}
 .end .sub{color:var(--sub);margin:4px 0 0}
 .stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
-.stats>div{min-width:104px;padding:10px 14px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
+.stats>div{min-width:104px;padding:10px 14px;border-radius:14px;background:var(--bg2)}
 .stats b{display:block;font:700 22px Inter,system-ui,sans-serif}
 .stats span{font-size:12.5px;color:var(--sub)}
 .end .adv{max-width:620px;margin:14px auto 0;color:var(--sub);font-size:15.5px;line-height:1.5}
@@ -154,18 +148,18 @@ html.hgg-exo{--exo-w:1220px}
 @media(max-width:600px){.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.stats>div{min-width:0}.end .acts .btn{flex:1 1 100%;justify-content:center}.end .acts.sec .btn{flex:1 1 0}}
 .opt > span{min-width:0}
 .opt .why{display:block;margin-top:5px;font:500 14.5px/1.45 Inter,system-ui,sans-serif;color:var(--sub)}
-.opt.ok .why{color:light-dark(#1E7A4C,#5CC58F);font-weight:700}
-.opt.ko .why{color:light-dark(#C62828,#F0857A)}
+.opt.ok .why{color:var(--ok);font-weight:600}
+.opt.ko .why{color:var(--err)}
 .hrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
-.hintb{display:inline-flex;align-items:center;gap:8px;font:600 14px Inter,system-ui,sans-serif;padding:8px 14px;border-radius:999px;border:1.5px dashed color-mix(in srgb,#C27C0E 60%,var(--line));background:transparent;color:var(--ink);cursor:pointer}
+.hintb{display:inline-flex;align-items:center;gap:8px;font:600 14px Inter,system-ui,sans-serif;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 .hintb:disabled{opacity:.55;cursor:default}
-.hintb kbd{margin-left:2px;display:grid;place-items:center;width:20px;height:20px;border-radius:5px;background:var(--empty,#eee);font:700 11px Inter,system-ui,sans-serif;color:var(--sub)}
+.hintb kbd{margin-left:2px;display:grid;place-items:center;width:20px;height:20px;border-radius:5px;background:var(--empty,#EEF1F8);font:700 11px Inter,system-ui,sans-serif;color:var(--sub)}
 .hrow .hn{font-size:12.5px;color:var(--sub)}
 @media(max-width:760px){.hintb kbd{display:none}.hrow .hn{font-size:12px}}
-.hbox{margin-top:10px;padding:14px 16px;border-radius:12px;background:color-mix(in srgb,#F2C94C 13%,var(--card));border:1px solid color-mix(in srgb,#F2C94C 50%,transparent);font-size:16px}
+.hbox{margin-top:10px;padding:14px 16px;border-radius:14px;background:var(--bg2);font-size:16px}
 .hbox > b{display:block;margin-bottom:6px}
 .fbc{margin-top:12px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg2)}
-.fbc > h4{margin:0 0 6px;font:800 12px/1.3 Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
+.fbc > h4{margin:0 0 6px;font:700 13.5px/1.3 Inter,sans-serif;color:var(--sub)}
 .errs{text-align:left;margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
 .errs h3{font-size:17px;margin:0 0 8px}
 .errs li{margin:0 0 10px;font-size:14.5px;line-height:1.45}
@@ -189,9 +183,9 @@ html.hgg-exo{--exo-w:1220px}
   <section id="cat">
     <div id="res"></div>
     <div class="qmode" id="qmode" role="tablist" aria-label="Sorte de quiz">
-      <button type="button" role="tab" data-mode="one" style="--mc:#5B2A86"><span class="mi">1</span><span><b>Un chapitre</b><small>tout le chapitre ou une partie</small></span></button>
-      <button type="button" role="tab" data-mode="multi" style="--mc:#1C5FA8"><span class="mi">+</span><span><b>Chapitres au choix</b><small>tu mélanges ceux que tu veux</small></span></button>
-      <button type="button" role="tab" data-mode="all" style="--mc:#B8860B"><span class="mi">★</span><span><b>Tout le programme</b><small>le grand quiz, 30 questions</small></span></button>
+      <button type="button" role="tab" data-mode="one" style="--mc:var(--ink)"><span class="mi">1</span><span><b>Un chapitre</b><small>tout le chapitre ou une partie</small></span></button>
+      <button type="button" role="tab" data-mode="multi" style="--mc:var(--ink)"><span class="mi">+</span><span><b>Chapitres au choix</b><small>tu mélanges ceux que tu veux</small></span></button>
+      <button type="button" role="tab" data-mode="all" style="--mc:var(--ink)"><span class="mi">∑</span><span><b>Tout le programme</b><small>le grand quiz, 30 questions</small></span></button>
     </div>
     <div class="legend" data-bulb="Les 3 niveaux"><span class="lv" style="--lc:var(--l1)"><i>★</i> Niveau 1</span> découverte : pièges d'autres chapitres, dates éloignées
       <span class="lv" style="--lc:var(--l2)"><i>★★</i> Niveau 2</span> maîtrise : pièges du même chapitre
@@ -351,8 +345,8 @@ html.hgg-exo{--exo-w:1220px}
   // chapitres rangés par thème : Thème 1, Thème 2…, puis l'éco
   const grpOf = (c) => { const f = DATA.quiz[c].f; return /^M1-T3-/.test(f) ? 'Éco' : `Thème ${+f.slice(4, 5)}${f.slice(0, 2) !== 'M1' ? ` (module ${f.slice(1, 2)})` : ''}`; };
   const grouped = (pill, tail = '') => { const G = []; DATA.quiz.forEach((_, c) => { const g = grpOf(c); let x = G.find((y) => y.g === g); if (!x) G.push(x = { g, c: [] }); x.c.push(c); }); return G.map((x, k) => `<p class="cg-h">${esc(x.g)}</p><div class="cgrid">${x.c.map(pill).join('')}${k === G.length - 1 ? tail : ''}</div>`).join(''); };
-  const ACC = { 'Éco': '#1E7A4C', 'Thème 1': '#5B2A86', 'Thème 2': '#1C5FA8' };
-  const chCard = (ci, k, on) => { const C = DATA.quiz[ci], g = grpOf(ci); return `<button type="button" class="chc" data-${k}="${ci}" aria-pressed="${on}" style="--ac:${ACC[g] || '#7A4E12'}"><span class="cn">${/^Éco/.test(g) ? 'É' + C.n : C.n}</span><span class="ct"><span class="tt">${esc(C.t.replace(/^Éco · /, ''))}</span><span class="cq"><span class="cq-l">${chN(ci)} questions · ${C.parts.length} partie${C.parts.length > 1 ? 's' : ''}</span><span class="cq-s">${chN(ci)} q.</span></span></span>${k === 'mc' ? '<span class="ck" aria-hidden="true">✓</span>' : ''}</button>`; };
+  const ACC = {};
+  const chCard = (ci, k, on) => { const C = DATA.quiz[ci], g = grpOf(ci); return `<button type="button" class="chc" data-${k}="${ci}" aria-pressed="${on}" style="--ac:${ACC[g] || 'var(--ink)'}"><span class="cn">${/^Éco/.test(g) ? 'É' + C.n : C.n}</span><span class="ct"><span class="tt">${esc(C.t.replace(/^Éco · /, ''))}</span><span class="cq"><span class="cq-l">${chN(ci)} questions · ${C.parts.length} partie${C.parts.length > 1 ? 's' : ''}</span><span class="cq-s">${chN(ci)} q.</span></span></span>${k === 'mc' ? '<span class="ck" aria-hidden="true">✓</span>' : ''}</button>`; };
   const chLab = (c) => { const C = DATA.quiz[c]; return /^M1-T3-/.test(C.f) ? `Éco ${C.n}` : /^M1-T1-/.test(C.f) ? `ch. ${C.n}` : `${C.f.slice(3, 5)} ch. ${C.n}`; };
   const SIZE = (ci, pi) => (ci <= -2 ? Math.min(30, 10 * (multiOf(ci) || [0, 0]).length) : ci < 0 ? 30 : pi < 0 ? 20 : 15);
   const W = (x, L) => (x.ty === 'q' ? [0, 2.4, 2.2, 2][L] : x.ty === 'f' ? 1.8 : 2.2);
@@ -441,7 +435,7 @@ html.hgg-exo{--exo-w:1220px}
   if (/[?&]test-longueurs\b/.test(location.search)) window.HGG_QZ_TEST = { build, tell, n: DATA.quiz.length, size: (ci) => DATA.quiz[ci].parts.length };
   // ---------- catalogue ----------
   const ST = () => load('hgg-quiz', {});
-  const idOf = (ci, pi, qi, L) => `${ci <= -2 ? 'multi:' + (multiOf(ci) || []).map((c) => DATA.quiz[c].f).join('+') : ci < 0 ? 'tout' : DATA.quiz[ci].f}|${pi}|${qi}|${L}`;
+  const idOf = (ci, pi, qi, L) => `${ci <= -2 ? 'multi:' + (multiOf(ci) || []).map((c) => DATA.quiz[c].f).join('+') : ci < 0 ? 'tout' : DATA.quiz[ci].f + (pi >= 0 && DATA.quiz[ci].pv ? '@' + DATA.quiz[ci].pv : '')}|${pi}|${qi}|${L}`;
   const nameOf = (ci, pi, qi, L) => { if (ci <= -2) return `${(multiOf(ci) || []).length} chapitres (${(multiOf(ci) || []).map(chLab).join(', ')}) · ${LV[L].n}`; if (ci < 0) return `Grand quiz · tous les chapitres · ${LV[L].n}`; if (pi < 0) return `Ch. ${DATA.quiz[ci].n} · Quiz du chapitre · ${LV[L].n}`; const C = DATA.quiz[ci], P = C.parts[pi], K = META[ci].parts[pi].k; return `Ch. ${C.n} · ${P.r || ROM[pi]}. ${P.t}${K > 1 ? ` · Quiz ${qi + 1}` : ''} · ${LV[L].n}`; };
   let CH = load('hgg-quiz-ch', 0); if (!DATA.quiz[CH]) CH = 0;
   const chs = document.getElementById('chs'), partsBox = document.getElementById('parts'), cat = document.getElementById('cat'), play = document.getElementById('play');
@@ -472,8 +466,8 @@ html.hgg-exo{--exo-w:1220px}
     document.getElementById('multi').hidden = M !== 'multi';
     chs.hidden = partsBox.hidden = M !== 'one';
     const R = load('hgg-quiz-cours', null), res = document.getElementById('res'), F = load(FIN, null);
-    res.innerHTML = (R && okCi(R.ci) ? `<div class="resume"><b>Quiz en cours : ${esc(nameOf(R.ci, R.pi, R.qi, R.L))} (question ${R.i + 1}/${R.of})</b><button type="button" id="rgo" style="background:#F2C94C;color:#1C1C1A">Reprendre</button><button type="button" id="rno" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)">Abandonner</button></div>` : '') +
-      (finOk(F) && F.Q.length && Date.now() - F.d < 7 * 864e5 ? `<div class="resume"><b>Correction ${F.retry ? 'de « Mes erreurs » · ' : 'du quiz '}${esc(nameOf(F.ci, F.pi, F.qi, F.L))} : ${F.ok}/${F.n}, ${F.Q.length} erreur${F.Q.length > 1 ? 's' : ''} expliquée${F.Q.length > 1 ? 's' : ''}</b><button type="button" id="fgo" style="background:#F2C94C;color:#1C1C1A">Reprendre la correction</button><button type="button" id="fno" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)">Fermer</button></div>` : '');
+    res.innerHTML = (R && okCi(R.ci) ? `<div class="resume"><b>Quiz en cours : ${esc(nameOf(R.ci, R.pi, R.qi, R.L))} (question ${R.i + 1}/${R.of})</b><button type="button" id="rgo" style="background:var(--bg);color:var(--ink)">Reprendre</button><button type="button" id="rno" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)">Abandonner</button></div>` : '') +
+      (finOk(F) && F.Q.length && Date.now() - F.d < 7 * 864e5 ? `<div class="resume"><b>Correction ${F.retry ? 'de « Mes erreurs » · ' : 'du quiz '}${esc(nameOf(F.ci, F.pi, F.qi, F.L))} : ${F.ok}/${F.n}, ${F.Q.length} erreur${F.Q.length > 1 ? 's' : ''} expliquée${F.Q.length > 1 ? 's' : ''}</b><button type="button" id="fgo" style="background:var(--bg);color:var(--ink)">Reprendre la correction</button><button type="button" id="fno" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)">Fermer</button></div>` : '');
   }
   chs.addEventListener('click', (e) => {
     const b = e.target.closest('[data-ch]'); if (!b) return; CH = +b.dataset.ch; save('hgg-quiz-ch', CH); drawCat();
@@ -563,7 +557,7 @@ html.hgg-exo{--exo-w:1220px}
     // en-tête du jeu : à gauche le quiz et son niveau, à droite où on en est (question n / total) et le score
     const done = G.i + (G.answered ? 1 : 0);
     return `<div class="qtop" style="--lc:${LV[G.L].c}"><div class="qt-l"><span class="lv" style="--lc:${LV[G.L].c}"><i>${LV[G.L].s}</i> ${LV[G.L].n}</span><span class="nm">${G.retry ? 'Mes erreurs · ' : ''}${esc(nameOf(G.ci, G.pi, G.qi, G.L).replace(/ · Niveau \d$/, ''))}</span></div>` +
-      `<div class="qt-r">${G.combo >= 3 ? `<span class="combo">🔥 ×${G.combo >= 8 ? 2 : 1.5}</span>` : ''}<span class="qn">Question <b>${Math.min(G.i + 1, n)}</b>/${n}</span><span class="pts" title="bonnes réponses · points gagnés">✓ ${G.ok}${done ? `/${done}` : ''} · ${G.pts} pts</span></div></div>` +
+      `<div class="qt-r">${G.combo >= 3 ? `<span class="combo">série ×${G.combo >= 8 ? 2 : '1,5'}</span>` : ''}<span class="qn">Question <b>${Math.min(G.i + 1, n)}</b>/${n}</span><span class="pts" title="bonnes réponses · points gagnés">✓ ${G.ok}${done ? `/${done}` : ''} · ${G.pts} pts</span></div></div>` +
       `<div class="pbar" style="--lc:${LV[G.L].c}"><i style="width:${done / n * 100}%"></i></div>`;
   }
   function ask() {
@@ -574,7 +568,7 @@ html.hgg-exo{--exo-w:1220px}
     const short = q.opts.length === 4 && q.opts.every((o) => String(o).length <= 42);
     play.innerHTML = top() + `<div class="qcard" style="--lc:${LV[G.L].c}"><div class="qhead"><span class="ty">${esc(q.ty)}</span>${q.ctx ? `<span class="ctx" title="Le sujet de la question">${esc(q.ctx)}</span>` : ''}</div><div class="q">${q.q}</div>` +
       `<div class="opts${short ? ' two' : ''}${q.opts.length === 2 ? ' vf' : ''}">${q.opts.map((o, i) => `<button class="opt" type="button" data-i="${i}"><kbd>${i + 1}</kbd><span>${esc(o)}</span></button>`).join('')}</div>` +
-      (RP() ? `<div class="hrow"><button class="hintb" type="button" id="hb">💡 Indice <kbd>I</kbd></button><span class="hn">te situe dans le cours, sans donner la réponse · points ÷ 2</span></div><div id="hbx"></div>` : '') + `<div id="fbx"></div></div>`;
+      (RP() ? `<div class="hrow"><button class="hintb" type="button" id="hb">Indice <kbd>I</kbd></button><span class="hn">te situe dans le cours, sans donner la réponse · points ÷ 2</span></div><div id="hbx"></div>` : '') + `<div id="fbx"></div></div>`;
   }
   // indice : où et quand on est dans le cours, sans dévoiler la réponse ni les propositions
   function showHint() {
@@ -585,7 +579,7 @@ html.hgg-exo{--exo-w:1220px}
     R.data().then(() => {
       const bx = play.querySelector('#hbx'); if (!bx || !G || G.Q[G.i] !== q) return;
       const h = R.hint(q.f, q.a, q.opts.length === 2 ? [q.rv, q.fv] : q.opts);
-      bx.innerHTML = `<div class="hbox"><b>💡 Indice : situe-toi</b>${h || 'Pas de repère de plus pour cette question.'}</div>`;
+      bx.innerHTML = `<div class="hbox"><b>Indice : situe-toi</b>${h || 'Pas de repère de plus pour cette question.'}</div>`;
     });
   }
   function answer(i) {
@@ -612,9 +606,9 @@ html.hgg-exo{--exo-w:1220px}
     // chaque bonne réponse compte tout de suite au classement (même si on quitte le quiz avant la fin)
     if (won && window.HGG_PTS) { HGG_PTS.add('quiz', won, { quiet: true }); HGG_PTS.pop('+' + won, play.querySelector('.qtop .pts')); }
     play.querySelector('.pbar i').style.width = (G.i + 1) / G.Q.length * 100 + '%';
-    const combo = G.combo >= 3 ? ` · combo ${G.combo} 🔥` : '';
+    const combo = G.combo >= 3 ? ` · série de ${G.combo}` : '';
     const head = !mcq ? (good ? '✓ Bien vu : c\'était ' : '✗ Non : c\'était ') + (q.fake ? 'faux, ' + esc(q.fake) : 'vrai') + (good ? combo : '') : good ? '✓ Bonne réponse' + combo : '✗ Raté : la bonne réponse est en vert';
-    play.querySelector('#fbx').innerHTML = `<div class="fb" style="--fc:${good ? '#1E7A4C' : '#C62828'}"><b class="t">${head}</b>${li ? `Dans le cours : ${li}` : ''}</div>` +
+    play.querySelector('#fbx').innerHTML = `<div class="fb" style="--fc:var(--${good ? 'ok' : 'err'})"><b class="t">${head}</b>${li ? `Dans le cours : ${li}` : ''}</div>` +
       `<div class="next"><span class="nk">Entrée ↵</span><button class="btn primary big" type="button" id="nx">${G.i + 1 < G.Q.length ? 'Question suivante →' : 'Voir mon score'}</button></div>` +
       `<div class="fbc" id="fbc"><a class="lk" href="cours/${q.f}#${q.a}">Relire « ${esc(q.at)} » →</a></div>`;
     // remise en contexte : où on est dans le cours, le moment, les acteurs, ce que dit le cours
@@ -661,15 +655,15 @@ html.hgg-exo{--exo-w:1220px}
     const redo = G.bad.length ? `<button class="btn primary big" type="button" data-retry>↻ Refaire ${G.bad.length > 1 ? `mes ${G.bad.length} erreurs` : 'mon erreur'}</button><a class="btn big" href="revision.html#erreurs">Réviser en flashcards</a>` : '';
     if (G.retry) {
       play.innerHTML = `<div class="qcard end" style="--lc:${LV[G.L].c}"><span class="lv" style="--lc:${LV[G.L].c}"><i>${LV[G.L].s}</i> Mes erreurs · ${esc(nameOf(G.ci, G.pi, G.qi, G.L))}</span>` +
-        `<div class="ehead"><div class="medal">${G.bad.length ? '🔁' : '✅'}</div><div><div class="score">${G.ok}<small> / ${n}</small></div><p class="sub">${G.bad.length ? `encore ${G.bad.length} à revoir` : 'toutes tes erreurs sont corrigées'}</p></div></div>` +
+        `<div class="ehead"><div><div class="score">${G.ok}<small> / ${n}</small></div><p class="sub">${G.bad.length ? `encore ${G.bad.length} à revoir` : 'toutes tes erreurs sont corrigées'}</p></div></div>` +
         `<div class="stats"><div><b>${G.ok}/${n}</b><span>corrigées</span></div><div><b>+${G.pts}</b><span>points</span></div>${G.hn ? `<div><b>${G.hn}</b><span>indice${G.hn > 1 ? 's' : ''}</span></div>` : ''}</div>` +
         `<div class="acts">${redo}</div><div class="acts sec"><button class="btn" type="button" data-go="${G.ci},${G.pi},${G.qi},${G.L}">↻ Tout le quiz</button><button class="btn" type="button" id="back">← Tous les quiz</button></div>` +
         (G.bad.length ? `<p class="eh">Tes erreurs sont expliquées juste en dessous.</p><div id="rp-host"></div>` : '') + '</div>';
     } else {
-      const medal = pc >= 0.9 ? '🏆' : pc >= 0.8 ? '🥇' : pc >= 0.65 ? '🥈' : pc >= 0.5 ? '🥉' : '📚';
+      const mot = pc >= 0.9 ? 'Excellent' : pc >= 0.8 ? 'Très bien' : pc >= 0.65 ? 'Bien' : pc >= 0.5 ? 'Passable' : 'À revoir';
       const K = G.pi < 0 ? 1 : META[G.ci].parts[G.pi].k, nxt = G.L < 3 ? [G.pi, G.qi, G.L + 1] : G.qi + 1 < K ? [G.pi, G.qi + 1, 1] : null;
       play.innerHTML = `<div class="qcard end" style="--lc:${LV[G.L].c}"><span class="lv" style="--lc:${LV[G.L].c}"><i>${LV[G.L].s}</i> ${esc(nameOf(G.ci, G.pi, G.qi, G.L))}</span>` +
-        `<div class="ehead"><div class="medal">${medal}</div><div><div class="score">${G.ok}<small> / ${n}</small></div>${G.rec ? '<p class="rec">🎉 Nouveau record !</p>' : ''}</div></div>` +
+        `<div class="ehead"><div><div class="score">${G.ok}<small> / ${n}</small></div><p class="sub">${mot}</p>${G.rec ? '<p class="rec">Nouveau record !</p>' : ''}</div></div>` +
         `<div class="stats">${n !== 20 ? `<div><b>${String(note).replace('.', ',')}</b><span>sur 20</span></div>` : ''}<div><b>${n - G.ok}</b><span>erreur${n - G.ok > 1 ? 's' : ''}</span></div><div><b>+${G.pts}</b><span>points</span></div>${G.hn ? `<div><b>${G.hn}</b><span>indice${G.hn > 1 ? 's' : ''}</span></div>` : ''}</div>` +
         `<p class="adv">${pc >= 0.8 ? (G.L < 3 ? 'Très solide : passe au niveau supérieur, les pièges seront plus proches.' : 'Niveau expert maîtrisé, bravo !') : pc >= 0.5 ? 'Pas mal : lis la reprise de tes erreurs, puis refais-les.' : 'Lis la reprise de tes erreurs, refais-les, puis retente ce niveau : les questions restent les mêmes.'}</p>` +
         `<div class="acts">${redo}${nxt && pc >= 0.6 ? `<button class="btn${G.bad.length ? '' : ' primary'} big" type="button" data-go="${G.ci},${nxt.join(',')}">${nxt[2] > G.L ? `Passer au ${LV[nxt[2]].n} →` : `Quiz ${nxt[1] + 1} →`}</button>` : ''}</div>` +

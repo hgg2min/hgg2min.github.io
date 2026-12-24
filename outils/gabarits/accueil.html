@@ -7,7 +7,7 @@
 <title>{{TITRE}}</title>
 <meta name="description" content="{{SOUSTITRE}}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Stardos+Stencil:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <style>
 /* accueil « bento » (inspiré d'Apple, Linear, Duolingo) : en-tête centré + grande recherche,
@@ -37,7 +37,7 @@ body .hero>.wrap,body main.wrap,body footer.wrap{max-width:min(1880px,100%);padd
 .cours .cl .n{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--hgg-grad);--c:var(--c);color:#fff;font:700 13px Inter,system-ui,sans-serif}
 .cours .cl .t{font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cours .dl{flex:none;padding:5px 9px;border:1px solid var(--line);border-radius:8px;font:700 11.5px Inter,system-ui,sans-serif;color:var(--sub);text-decoration:none}
-.cours .dl::before{content:"⬇ "}.cours .dl:hover{color:var(--ink);border-color:var(--ink)}
+.cours .dl::before{content:"↓ "}.cours .dl:hover{color:var(--ink);border-color:var(--ink)}
 /* mon grade + rang */
 .me-card{display:flex;align-items:center;gap:14px;padding:14px 16px;text-decoration:none;background:linear-gradient(110deg,color-mix(in srgb,var(--g,#7A8A99) 22%,var(--card)),var(--card) 70%)}
 .me-card:hover{border-color:var(--g)}
@@ -371,7 +371,7 @@ body:is(.sp-arrive,.sp-attente) :is(.hero .scroll-hint,.points){animation:sp-pop
   function nextDs() {
     const n = window.HGG_DS && HGG_DS.next(); if (!n) return '';
     const k = days(now, ymd(n.d)), when = k === 0 ? "aujourd'hui" : k === 1 ? 'demain' : `dans ${k} jours`;
-    return `<p class="nds">📝 Prochain DS d'HGG : <b>${ymd(n.d).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).replace(/^./, (c) => c.toUpperCase())}</b> · ${when}</p>`;
+    return `<p class="nds">Prochain DS d'HGG : <b>${ymd(n.d).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).replace(/^./, (c) => c.toUpperCase())}</b> · ${when}</p>`;
   }
   const draw = () => box.innerHTML = `<h2>Ma prépa, semaine après semaine</h2>
     <div class="stats"><div><b>${year === 1 ? '1re' : '2e'}</b>année</div><div><b>${weeksDone}</b>semaine${weeksDone > 1 ? 's' : ''} faite${weeksDone > 1 ? 's' : ''}</div><div><b>${allWeeks - weeksDone}</b>semaines restantes</div><div><b>J-${left}</b>avant le concours (${end.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })})</div></div>

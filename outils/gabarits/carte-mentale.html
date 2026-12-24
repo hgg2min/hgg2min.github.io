@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cartes mentales — {{TITRE}}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Stardos+Stencil:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <style>
 html,body{height:100%}
@@ -16,55 +16,54 @@ body{display:flex;flex-direction:column;overflow:hidden}
 .bar h1{font-size:19px;margin:0 6px 0 0;white-space:nowrap}
 .bar .ttl{display:flex;align-items:center;gap:10px}
 .bar .chs{flex:1 1 260px;min-width:0;max-width:440px}
-.bar .chs select{width:100%}
+.bar .chs select{width:100%;font:600 14px Inter,system-ui,sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 .bar .sp{flex:1}
 .tb{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 13.5px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 .tb:hover{border-color:var(--ink)}
 .tb svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tb.ic{width:36px;padding:0;justify-content:center}
-.tb[aria-pressed=true]{border-color:transparent;color:#fff;--c:#3E4A2F;background:var(--hgg-grad)}
+.tb[aria-pressed=true]{border-color:var(--ink);color:var(--bg);background:var(--ink)}
 .tb .sc{font-variant-numeric:tabular-nums;opacity:.9}
 .grp{display:inline-flex;gap:6px}
 /* zone de la carte */
 .vp{flex:1;min-height:0;position:relative;overflow:hidden;cursor:grab;touch-action:none;outline:none;
-  background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 0) 0 0/22px 22px,var(--bg)}
+  background:var(--bg)}
 .vp.drag{cursor:grabbing}
 .vp:focus-visible{box-shadow:inset 0 0 0 2px var(--ink)}
 .st{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}
 .st svg{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
 .st path{fill:none;stroke-linecap:round}
-/* bulles */
+/* branches : une seule famille de bleus, en teintes légères */
+:root{--b1:light-dark(#1f3a68,#a9c1ee);--b2:light-dark(#2f66b8,#7fa8f5);--b3:light-dark(#3c6f8c,#86bcd4);--b4:light-dark(#515a86,#adb4e6);--b5:light-dark(#2c5a66,#7ec2c6);--b6:light-dark(#58708f,#a7bbd6)}
 .nd{position:absolute;left:0;top:0;box-sizing:border-box;border-radius:12px;cursor:pointer;user-select:none;-webkit-user-select:none;line-height:1.3;will-change:transform}
 .nd[hidden]{display:none}
 .nd .tx{display:block}
-.nd.d0{width:230px;padding:16px 18px;border-radius:18px;text-align:center;color:#fff;background:var(--hgg-grad-ink,#1C1C1A);font:700 18px/1.25 "Source Serif 4",Georgia,serif;box-shadow:0 18px 40px -18px rgba(0,0,0,.55)}
-.nd.d0 small{display:block;font:700 10.5px Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.75;margin-bottom:6px}
-.nd.d1{width:230px;padding:12px 14px;color:#fff;background:var(--hgg-grad);font:700 15px Inter,system-ui,sans-serif;box-shadow:0 12px 26px -16px color-mix(in srgb,var(--c) 80%,transparent)}
-.nd.d2{width:230px;padding:10px 12px;background:var(--card);color:var(--ink);border:2px solid var(--c);font:600 14px Inter,system-ui,sans-serif}
-.nd.d3{width:250px;padding:8px 11px 8px 12px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--c);font:500 13.5px Inter,system-ui,sans-serif}
-.nd.d3 .st8{color:#C2410C;margin-right:4px}
-.nd.d3.lu::after{content:"";position:absolute;right:7px;top:7px;width:7px;height:7px;border-radius:50%;background:#1E7A4C;opacity:.8}
-.nd:hover{filter:brightness(1.04)}
-.nd.d2:hover,.nd.d3:hover{border-color:var(--c)}
-.nd.sel{outline:3px solid var(--c);outline-offset:3px}
+.nd.d0{width:230px;padding:16px 18px;border-radius:20px;text-align:center;color:#fff;background:#0f1b33;border:1px solid light-dark(#0f1b33,#3a4665);font:700 19px/1.25 "Source Serif 4",Georgia,serif}
+.nd.d0 small{display:block;font:600 13px Inter,system-ui,sans-serif;opacity:.7;margin-bottom:4px}
+.nd.d1{width:230px;padding:12px 14px;border-radius:14px;color:var(--ink);background:color-mix(in srgb,var(--c) 12%,var(--card));border:1px solid color-mix(in srgb,var(--c) 40%,transparent);font:700 15px Inter,system-ui,sans-serif}
+.nd.d2{width:230px;padding:10px 12px;background:var(--card);color:var(--ink);border:1px solid color-mix(in srgb,var(--c) 55%,var(--line));font:600 14px Inter,system-ui,sans-serif}
+.nd.d3{width:250px;padding:8px 12px;background:var(--card);color:var(--ink);border:1px solid var(--line);font:500 13.5px Inter,system-ui,sans-serif}
+.nd.d3 .st8{color:var(--accent);margin-right:4px}
+.nd.d3.lu::after{content:"";position:absolute;right:7px;top:7px;width:7px;height:7px;border-radius:50%;background:var(--ok);opacity:.8}
+.nd:hover{border-color:var(--c)}
+.nd.sel{outline:2px solid var(--c);outline-offset:3px}
 .nd .tg{position:absolute;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;display:grid;place-items:center;font:700 11px Inter,system-ui,sans-serif;background:var(--card);color:var(--c);border:2px solid var(--c)}
 .nd.R .tg{right:-12px}.nd.L .tg{left:-12px}
-.nd.d1 .tg{color:var(--c)}
 /* mode « Me tester » : les articles sont masqués jusqu'à ce qu'on les touche */
 .quiz .nd.d3:not(.rv) .tx{color:transparent;text-shadow:0 0 9px color-mix(in srgb,var(--ink) 55%,transparent)}
 .quiz .nd.d3:not(.rv)::before{content:"?";position:absolute;inset:0;display:grid;place-items:center;font:700 18px Inter,system-ui,sans-serif;color:var(--c)}
-.quiz .nd.d3.ok{background:color-mix(in srgb,#1E7A4C 14%,var(--card))}
-.quiz .nd.d3.ko{background:color-mix(in srgb,#C62828 14%,var(--card))}
+.quiz .nd.d3.ok{background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.quiz .nd.d3.ko{background:color-mix(in srgb,var(--err) 14%,var(--card))}
 /* fiche de l'article */
 .det{position:absolute;right:16px;top:70px;width:min(360px,calc(100% - 32px));max-height:calc(100% - 90px);overflow:auto;z-index:6;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 26px 60px -24px rgba(0,0,0,.45);padding:18px 18px 16px}
 .det[hidden]{display:none}
 .det .x{position:absolute;right:10px;top:10px;width:32px;height:32px;border-radius:50%;border:0;background:var(--bg2);color:var(--ink);font-size:18px;cursor:pointer}
-.det .pa{display:inline-block;font:700 11px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;padding:3px 9px;border-radius:999px;--c:#3E4A2F;background:var(--hgg-grad);max-width:calc(100% - 40px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.det .pa{display:block;font:600 13px Inter,system-ui,sans-serif;color:var(--c);max-width:calc(100% - 40px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .det .su{margin:8px 0 0;color:var(--sub);font-size:13px}
 .det h2{margin:6px 0 10px;font:700 20px/1.25 "Source Serif 4",Georgia,serif}
 .det p.d{margin:0 0 14px;font-size:15px;line-height:1.55}
 .det .acts{display:flex;flex-wrap:wrap;gap:8px}
-.det .btn.ok{border-color:#1E7A4C;color:#1E7A4C}.det .btn.ko{border-color:#C62828;color:#C62828}
+.det .btn.ok{border-color:var(--ok);color:var(--ok)}.det .btn.ko{border-color:var(--err);color:var(--err)}
 .det .ask{margin:0 0 12px;color:var(--sub);font-size:14.5px}
 .hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:4;margin:0;padding:7px 14px;border-radius:999px;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);color:var(--sub);font-size:12.5px;white-space:nowrap;pointer-events:none;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis;transition:opacity .4s}
 @media(max-width:760px){
@@ -126,7 +125,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
 {
   const DATA = JSON.parse(document.getElementById('data').textContent);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const COLS = ['#1C5FA8', '#B3372C', '#1E7A4C', '#7A4C9C', '#C2410C', '#0E6E6A'];
+  const COLS = ['var(--b1)', 'var(--b2)', 'var(--b3)', 'var(--b4)', 'var(--b5)', 'var(--b6)'];
   const W = [230, 230, 230, 250];          // largeur des bulles par niveau
   const X = [0, 175, 465, 755];            // distance au centre (bord intérieur de la bulle)
   const GAP = [0, 26, 12, 7];              // écart vertical entre bulles sœurs
@@ -146,7 +145,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
     st.querySelectorAll('.nd').forEach((n) => n.remove());
     nodes = []; byId = {};
     const read = load('hgg-read', {});
-    const root = { id: 'r', d: 0, t: M.t, kids: [], c: '#1C1C1A' };
+    const root = { id: 'r', d: 0, t: M.t, kids: [], c: 'var(--ink)' };
     const half = Math.ceil(M.parts.length / 2);
     M.parts.forEach((p, pi) => {
       const side = pi < half ? 'R' : 'L', c = COLS[pi % COLS.length];
@@ -233,7 +232,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
       const p = n.parent, R = n.side === 'R';
       const x1 = p.d === 0 ? (R ? p.x + W[0] : p.x) : (R ? p.x + W[p.d] : p.x), y1 = p.y + p.h / 2;
       const x2 = R ? n.x : n.x + W[n.d], y2 = n.y + n.h / 2, mx = (x1 + x2) / 2;
-      h += `<path d="M${x1} ${y1}C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}" stroke="${n.c}" stroke-width="${[0, 4, 2.6, 1.6][n.d]}" opacity="${(n.d === 3 ? 0.55 : 0.85) * n.o}"/>`;
+      h += `<path d="M${x1} ${y1}C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}" style="stroke:${n.c}" stroke-width="${[0, 2.6, 1.8, 1.2][n.d]}" opacity="${(n.d === 3 ? 0.45 : 0.65) * n.o}"/>`;
     }
     ln.innerHTML = h;
   }

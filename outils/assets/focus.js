@@ -11,14 +11,14 @@
   var CSS =
     'html.hgg-focus .top,html.hgg-focus .topbar,html.hgg-focus #hgg-prog,html.hgg-focus #hgg-dock,html.hgg-focus .hgg-back,html.hgg-focus .hgg-credit,' +
     'html.hgg-focus .hgg-return,html.hgg-focus .lhead>.wrap>p,html.hgg-focus footer,html.hgg-focus .hgg-drawer,html.hgg-focus .hgg-veil{display:none!important}' +
-    'html.hgg-focus body{background:var(--bg,#FAF9F6)}' +
+    'html.hgg-focus body{background:var(--bg,#FFFFFF)}' +
     'html.hgg-focus main,html.hgg-focus .page{max-width:980px;margin-inline:auto}' +
     '.hgg-pomo{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:10050;display:none;align-items:center;gap:10px;' +
-      'padding:8px 10px 8px 14px;border-radius:999px;background:#1C1C1A;color:#fff;font:600 14px Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:.55;transition:opacity .2s}' +
+      'padding:8px 10px 8px 14px;border-radius:999px;background:#0F1B33;color:#fff;font:600 14px Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:.55;transition:opacity .2s}' +
     '.hgg-pomo:hover,.hgg-pomo.ring{opacity:1}' +
     'html.hgg-focus .hgg-pomo{display:flex}' +
     '.hgg-pomo b{font-variant-numeric:tabular-nums;font-size:16px}' +
-    '.hgg-pomo .ph{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#F2C94C}' +
+    '.hgg-pomo .ph{font-size:13px;font-weight:600;color:#8fb4ff}' +
     '.hgg-pomo.pause .ph{color:#8BD3A8}' +
     '.hgg-pomo button{border:0;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font:600 12.5px Inter,system-ui,sans-serif;padding:6px 10px;cursor:pointer}' +
     '.hgg-pomo button:hover{background:rgba(255,255,255,.26)}' +
@@ -68,7 +68,7 @@
     pill = document.createElement('div');
     pill.className = 'hgg-pomo';
     pill.setAttribute('role', 'status');
-    pill.innerHTML = '<span class="ph"></span><b></b><button type="button" class="skip" title="Passer à la phase suivante">⏭</button><button type="button" class="quit">Quitter</button>';
+    pill.innerHTML = '<span class="ph"></span><b></b><button type="button" class="skip" title="Passer à la phase suivante" aria-label="Passer à la phase suivante"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 5 9 7-9 7zM18 5v14"/></svg></button><button type="button" class="quit">Quitter</button>';
     document.body.appendChild(pill);
     pill.querySelector('.quit').addEventListener('click', stop);
     pill.querySelector('.skip').addEventListener('click', function () { var s = get(); if (s) { s.end = Date.now(); set(s); tick(); } });

@@ -6,56 +6,36 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Outils de révision — {{TITRE}}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Stardos+Stencil:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <style>
-main{padding-block:26px 48px}
-.kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-@media(max-width:1100px){.kinds{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.kinds{grid-template-columns:minmax(0,1fr)}}
-.kind{position:relative;display:flex;flex-direction:column;gap:8px;min-height:236px;padding:20px 20px 18px;border-radius:18px;background:var(--c);color:#fff;text-decoration:none;overflow:hidden;
-  box-shadow:0 10px 28px color-mix(in srgb,var(--c) 28%,transparent);transition:transform .18s,box-shadow .18s}
-.kind:hover{transform:translateY(-3px);box-shadow:0 16px 36px color-mix(in srgb,var(--c) 40%,transparent)}
-.kind svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.kind .big{position:absolute;right:-24px;bottom:-28px;width:150px;height:150px;opacity:.13}
-.kind .n{position:absolute;top:16px;right:18px;font:700 13px Inter,system-ui,sans-serif;opacity:.55}
-.kind small{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;opacity:.78}
-.kind h2{font-size:clamp(22px,2.2vw,27px);color:#fff;margin:0}
-.kind p{margin:0;font-size:14.5px;line-height:1.45;opacity:.92}
-/* tableau de bord : un avion traverse le bandeau */
-.dashlink{position:relative;display:flex;align-items:center;gap:16px;margin-bottom:16px;padding:18px 22px;border-radius:18px;overflow:hidden;color:#fff;text-decoration:none;
-  background:linear-gradient(100deg,#0E2A4D 0%,#1C5FA8 60%,#5A9BE0 100%);box-shadow:0 10px 28px rgba(28,95,168,.3)}
-.dashlink .sky{position:absolute;inset:0;width:100%;height:100%}
-.dashlink .trail{fill:none;stroke:rgba(255,255,255,.55);stroke-width:2;stroke-dasharray:6 7;vector-effect:non-scaling-stroke}
-.dashlink .plane{position:relative;flex:none;width:40px;height:40px;color:#fff;transform:rotate(90deg);animation:fly 2.8s ease-in-out infinite}
-.dashlink .dl-t{position:relative;flex:1;min-width:0}
-.dashlink .dl-t b{display:block;font:700 22px "Source Serif 4",Georgia,serif}
-.dashlink .dl-t span{font-size:14px;opacity:.88}
-@keyframes fly{50%{transform:rotate(90deg) translateX(-4px) translateY(-3px)}}
-@media (prefers-reduced-motion:reduce){.dashlink .plane{animation:none}}
-/* style « géopolitique » : courbes de niveau en fond, lettres pochoir, couleurs d'uniformes et d'atlas */
-body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='none' stroke='%238a7a50' stroke-opacity='.13' stroke-width='1.2'%3E%3Cpath d='M-20 80c60-40 120 20 180-10s110-60 170-10 80 40 110 20'/%3E%3Cpath d='M-20 110c70-40 120 25 190-8s110-55 160-8 80 40 110 18'/%3E%3Cpath d='M-20 140c70-35 130 25 200-5s100-50 150-5 80 40 110 15'/%3E%3Cpath d='M60 300c20-40 80-50 110-20s20 70-20 80-110-20-90-60z'/%3E%3Cpath d='M85 300c15-25 55-30 75-12s12 45-14 50-75-12-61-38z'/%3E%3Cpath d='M108 300c8-12 30-14 40-5s6 22-7 25-40-7-33-20z'/%3E%3Cpath d='M-20 380c80-30 140 10 220-10s120-40 240-5'/%3E%3Cpath d='M260 230c30-30 90-20 100 20s-40 60-80 40-50-35-20-60z'/%3E%3Cpath d='M285 240c18-16 52-10 58 12s-24 34-46 22-28-20-12-34z'/%3E%3C/g%3E%3C/svg%3E")}
-[data-theme=dark] body{background-image:none}
-.kind{background:var(--hgg-grad);box-shadow:0 10px 28px color-mix(in srgb,var(--c) 30%,transparent)}
-.kind h2{font-family:"Stardos Stencil","Source Serif 4",Georgia,serif;text-transform:uppercase;letter-spacing:.03em;font-size:clamp(20px,2vw,25px)}
-.kind .n{font-family:"Stardos Stencil",Inter,sans-serif;font-size:14px;letter-spacing:.06em;border:1.5px solid rgba(255,255,255,.55);border-radius:4px;padding:1px 6px;transform:rotate(-6deg);opacity:.8}
-.kind .big{opacity:.16;stroke-width:1.3}
-.dashlink .dl-t b{font-family:"Stardos Stencil","Source Serif 4",Georgia,serif;text-transform:uppercase;letter-spacing:.04em}
-
-/* réorganisation : sections, cartes sans bouton (toute la carte est cliquable), pastilles */
-.sec{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:30px 0 12px;font:400 clamp(20px,2.2vw,26px) "Stardos Stencil","Source Serif 4",Georgia,serif;text-transform:uppercase;letter-spacing:.04em}
-.sec small{font:500 14px Inter,system-ui,sans-serif;text-transform:none;letter-spacing:0;color:var(--muted,#6b6b66)}
-.kinds{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media(max-width:900px){.kinds{grid-template-columns:repeat(2,minmax(0,1fr))}.kinds:not(:has(.hero)) .kind:last-child:nth-child(odd){grid-column:1/-1}}
-@media(max-width:560px){.kinds{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.kind{min-height:150px;padding:14px}.kind p{display:none}.kind svg{width:32px;height:32px}.kind .big{width:110px;height:110px}.kind.hero{grid-column:1/-1;grid-row:auto}.kinds:not(:has(.hero)) .kind:last-child:nth-child(odd),.kinds:has(.hero) .kind:last-child:nth-child(even){grid-column:1/-1}.kind.hero p{display:block}.kind h2{font-size:18px;overflow-wrap:anywhere}}
-.kind{min-height:190px}
-.kind.hero{grid-row:span 2;min-height:0;justify-content:flex-end}
-.kind.hero svg:not(.big){width:56px;height:56px;margin-bottom:auto}
-.kind.hero h2{font-size:clamp(26px,3vw,36px)}
-.kind.hero .big{width:240px;height:240px;right:-40px;bottom:-40px}
-.kind .bd{position:absolute;top:14px;right:14px;padding:4px 10px;border-radius:999px;background:#fff;color:var(--c);font:700 12.5px Inter,system-ui,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.18)}
-.dashlink .arr{position:relative;font-size:26px;transition:transform .15s}.dashlink:hover .arr{transform:translateX(4px)}
-.sec:first-of-type{margin-top:8px}
+main.rev{padding-block:18px 72px;max-width:1120px}
+.tdb{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.tdb .tx b{display:block;font:700 clamp(20px,2.2vw,24px)/1.2 "Source Serif 4",Georgia,serif}
+.tdb .tx small{display:block;color:var(--sub);font-size:14.5px;margin-top:2px}
+.fleche{flex:none;width:44px;height:12px;fill:none;stroke:currentColor;stroke-width:1.2;transition:transform .25s var(--ease)}
+.tdb:hover .fleche{transform:translateX(6px)}
+.sec{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;margin:52px 0 18px;font:700 clamp(24px,2.6vw,32px)/1.15 "Source Serif 4",Georgia,serif;letter-spacing:-.02em}
+.sec small{font:400 14.5px Inter,system-ui,sans-serif;letter-spacing:0;color:var(--sub)}
+.liste{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px}
+.liste.duo{grid-template-columns:repeat(2,minmax(0,1fr))}
+.it{display:flex;align-items:flex-start;gap:14px;padding:18px 0 20px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);transition:border-color .25s var(--ease)}
+.it:hover{border-top-color:var(--ink)}
+.it .ic{flex:none;width:26px;height:26px;margin-top:1px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.it .tx{flex:1;min-width:0}
+.it b{display:block;font:600 19px/1.25 "Source Serif 4",Georgia,serif}
+.it small{display:block;margin-top:4px;color:var(--sub);font-size:14px;line-height:1.45}
+.it .bd{flex:none;font-style:normal;font-size:13px;font-weight:600;color:var(--accent);white-space:nowrap}
+.jour{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:28px;align-items:stretch}
+.it.fort{flex-direction:column;justify-content:flex-end;gap:12px;padding:26px 24px;border:0;border-radius:20px;background:var(--ink);color:var(--bg);min-height:240px;transition:opacity .2s,transform .12s var(--ease)}
+.it.fort .ic{width:40px;height:40px;margin-bottom:auto}
+.it.fort .tx{flex:none}
+.it.fort b{font-size:clamp(26px,3vw,34px)}
+.it.fort small{color:inherit;opacity:.75;font-size:14.5px}
+.it.fort .bd{color:inherit}
+.it.fort:hover{opacity:.93}
+@media(max-width:900px){.liste{grid-template-columns:repeat(2,minmax(0,1fr))}.jour{grid-template-columns:minmax(0,1fr)}.it.fort{min-height:190px;margin-bottom:8px}}
+@media(max-width:600px){main.rev{padding-bottom:40px}.liste,.liste.duo{grid-template-columns:minmax(0,1fr)}.sec{margin-top:36px}.it{padding:14px 0 15px}.it b{font-size:17.5px}.it small{font-size:13.5px}}
 </style>
 </head>
 <body>
@@ -71,93 +51,50 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
   <p>Choisis un exercice : le rituel du jour d'abord, puis la rédaction, les repères et la relecture.</p>
 </div></div>
 
-<main class="wrap">
-  <a class="dashlink" href="progression.html">
-    <svg class="sky" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true"><path class="trail" d="M-10 78 C 160 80, 300 72, 420 70 S 560 60, 610 44"/></svg>
-    <svg class="plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" fill="currentColor" stroke="none"/></svg>
-    <span class="dl-t"><b>Tableau de bord</b><span id="dl-s">Cartes du jour, plan de révision, progression par chapitre</span></span>
-    <span class="arr" aria-hidden="true">→</span>
+<main class="wrap rev">
+  <a class="tdb" href="progression.html">
+    <span class="tx"><b>Tableau de bord</b><small id="dl-s">Cartes du jour, plan de révision, progression par chapitre</small></span>
+    <svg class="fleche" viewBox="0 0 44 12" aria-hidden="true"><path d="M0 6h42M36 1l6 5-6 5"/></svg>
   </a>
-  <h2 class="sec">Chaque jour<small>Le rituel : 10 à 20 minutes suffisent.</small></h2>
-  <div class="kinds">
-    <a class="kind hero" href="exercices.html#seance" style="--c:#2F4858"><span class="bd" id="b-se" hidden></span>
-      <svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg><svg class="big" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg>
-      <small>Séance</small><h2>Séance de cours</h2><p>De 15 min à 3 h : exercices variés, contrôles écrits, points et grades.</p>
-    </a>
-    <a class="kind" href="exercices.html#deux-minutes" style="--c:#B8860B">
-      <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><svg class="big" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
-      <small>2 min</small><h2>Mode 2 minutes</h2><p>Un sprint de rappel chronométré, à faire n'importe où.</p>
-    </a>
-    <a class="kind" href="revision.html" style="--c:#7A1F2B">
-      <svg viewBox="0 0 24 24"><path d="M3.5 15.5h17M5.5 15.5C5.5 10.5 8.5 7 12 7s6.5 3.5 6.5 8.5M12 7V4.5M8.5 9.5 12 4.5l3.5 5M2 17.5c3 1.2 17 1.2 20 0"/></svg><svg class="big" viewBox="0 0 24 24"><path d="M3.5 15.5h17M5.5 15.5C5.5 10.5 8.5 7 12 7s6.5 3.5 6.5 8.5M12 7V4.5M8.5 9.5 12 4.5l3.5 5M2 17.5c3 1.2 17 1.2 20 0"/></svg>
-      <small>Anki</small><h2>Flashcards</h2><p>Dates, chiffres, citations, définitions : répétition espacée.</p>
-    </a>
-    <a class="kind" href="quiz.html" style="--c:#5B2A86"><span class="bd" id="b-qz" hidden></span>
-      <svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.2v.1"/></svg><svg class="big" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.2v.1"/></svg>
-      <small>50 questions</small><h2>Quiz</h2><p>Par chapitre et par grande partie, en niveaux 1, 2 et 3.</p>
-    </a>
-    <a class="kind" href="exercices.html#defi" style="--c:#8B4A1C">
-      <svg viewBox="0 0 24 24"><path d="M8 3l4 6 4-6M12 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM12 12.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z"/></svg><svg class="big" viewBox="0 0 24 24"><path d="M8 3l4 6 4-6M12 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM12 12.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z"/></svg>
-      <small>10 questions</small><h2>Défi du jour</h2><p>Une nouvelle série chaque jour.</p>
-    </a>
-  </div>
-  <h2 class="sec">Rédiger et passer l'oral<small>Comme le jour du concours.</small></h2>
-  <div class="kinds">
-    <a class="kind hero" href="methode.html" style="--c:#5B2A86">
-      <svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></svg><svg class="big" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></svg>
-      <small>Méthode</small><h2>Méthode de la dissertation</h2><p>La méthode vue en classe, étape par étape, des phrases types et ta grille d'autoévaluation après chaque devoir.</p>
-    </a>
-    <a class="kind" href="exercices.html#page-blanche" style="--c:#1F3A5F">
-      <svg viewBox="0 0 24 24"><path d="M20 4C12 4 7 9 5.5 16L4 20l4-1.5C15 17 20 12 20 4zM5.5 16 13 9"/></svg><svg class="big" viewBox="0 0 24 24"><path d="M20 4C12 4 7 9 5.5 16L4 20l4-1.5C15 17 20 12 20 4zM5.5 16 13 9"/></svg>
-      <small>Rédiger</small><h2>Page blanche</h2><p>Un sujet, un chrono : écris tout ce que tu sais, note sur 20.</p>
-    </a>
-    <a class="kind" href="exercices.html#questions-de-cours" style="--c:#24506B">
-      <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4zM10 9a2 2 0 1 1 2.8 1.8c-.5.2-.8.6-.8 1.2M12 13.6v.1"/></svg><svg class="big" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4zM10 9a2 2 0 1 1 2.8 1.8c-.5.2-.8.6-.8 1.2M12 13.6v.1"/></svg>
-      <small>Synthèse</small><h2>Questions de cours</h2><p>Réponds en quelques phrases, la correction te note sur 20.</p>
-    </a>
-    <a class="kind" href="exercices.html#plan-dissertation" style="--c:#5A3A12">
-      <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M2 10h20L12 3z"/></svg><svg class="big" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M2 10h20L12 3z"/></svg>
-      <small>Annales</small><h2>Dissertation</h2><p>Vrais sujets de concours et de colles, plan à construire.</p>
-    </a>
-    <a class="kind" href="kholles.html" style="--c:#4A2E4F">
-      <svg viewBox="0 0 24 24"><path d="M9 3h6v11H9zM5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg><svg class="big" viewBox="0 0 24 24"><path d="M9 3h6v11H9zM5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>
-      <small>Oral</small><h2>Khôlles</h2><p>Sujets de ta prépa, préparation chronométrée, puis l'oral.</p>
-    </a>
-  </div>
-  <h2 class="sec">Se repérer<small>Dates, lieux et chiffres.</small></h2>
-  <div class="kinds">
-    <a class="kind" href="globe.html" style="--c:#1F4E6B">
-      <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 2.5 3 15.5 0 18M12 3c-3 2.5-3 15.5 0 18"/></svg><svg class="big" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 2.5 3 15.5 0 18M12 3c-3 2.5-3 15.5 0 18"/></svg>
-      <small>Axes et batailles</small><h2>Le globe</h2><p>Les grandes routes du commerce et six batailles, vues depuis la Terre.</p>
-    </a>
-    <a class="kind" href="placer.html" style="--c:#2E5A57">
-      <svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM15.5 8.5l-2 5-5 2 2-5z"/></svg><svg class="big" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM15.5 8.5l-2 5-5 2 2-5z"/></svg>
-      <small>Frise et carte</small><h2>Placer</h2><p>10 dates d'un même thème sur la frise, conflits et organisations sur la carte.</p>
-    </a>
-    <a class="kind" href="frises.html" style="--c:#4B5320">
-      <svg viewBox="0 0 24 24"><path d="M4 17h15a2 2 0 0 1 0 4H5a2 2 0 0 1-1-4zM6 17v-3.5h10V17M8.5 13.5V11h5v2.5M13.5 12h8M7 19h.01M10.5 19h.01M14 19h.01M17.5 19h.01"/></svg><svg class="big" viewBox="0 0 24 24"><path d="M4 17h15a2 2 0 0 1 0 4H5a2 2 0 0 1-1-4zM6 17v-3.5h10V17M8.5 13.5V11h5v2.5M13.5 12h8M7 19h.01M10.5 19h.01M14 19h.01M17.5 19h.01"/></svg>
-      <small>Chronologie</small><h2>Frises</h2><p>Les grandes phases d'un sujet : apprends puis replace les cartes.</p>
-    </a>
-    <a class="kind" href="exercices.html#ordres-de-grandeur" style="--c:#0E6E6A">
-      <svg viewBox="0 0 24 24"><path d="M3 17 17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2"/></svg><svg class="big" viewBox="0 0 24 24"><path d="M3 17 17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2"/></svg>
-      <small>Chiffres</small><h2>Ordres de grandeur</h2><p>Estime les chiffres clés du cours.</p>
-    </a>
-  </div>
-  <h2 class="sec">Relire et organiser<small>Avant une khôlle ou un DS, et tes erreurs à reprendre.</small></h2>
-  <div class="kinds">
-    <a class="kind" href="carte-mentale.html" style="--c:#3E4A2F">
-      <svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><svg class="big" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>
-      <small>Organiser</small><h2>Cartes mentales</h2><p>Chaque chapitre en carte : déplie, ouvre, teste-toi.</p>
-    </a>
-    <a class="kind" href="essentiel.html" style="--c:#7A6420">
-      <svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg><svg class="big" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>
-      <small>Relire</small><h2>L'essentiel</h2><p>Les éléments clés de chaque chapitre, et tes ★.</p>
-    </a>
-    <a class="kind" href="revision.html#erreurs" style="--c:#B3372C"><span class="bd" id="b-er" hidden></span>
-      <svg viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17v.1"/></svg><svg class="big" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17v.1"/></svg>
-      <small>À revoir</small><h2>Mes erreurs</h2><p>Tout ce que tu as raté, dans un seul paquet.</p>
-    </a>
-  </div>
+  <section>
+    <h2 class="sec">Chaque jour<small>Le rituel : 10 à 20 minutes suffisent.</small></h2>
+    <div class="jour">
+      <a class="it fort" href="exercices.html#seance"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg><span class="tx"><b>Séance de cours</b><small>De 15 minutes à 3 heures : exercices variés, contrôles écrits, points et grades.</small></span><em class="bd" id="b-se" hidden></em></a>
+      <div class="liste duo">
+      <a class="it" href="exercices.html#deux-minutes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="tx"><b>Mode 2 minutes</b><small>Un sprint de rappel chronométré, à faire n'importe où.</small></span></a>
+      <a class="it" href="revision.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 15.5h17M5.5 15.5C5.5 10.5 8.5 7 12 7s6.5 3.5 6.5 8.5M12 7V4.5M8.5 9.5 12 4.5l3.5 5M2 17.5c3 1.2 17 1.2 20 0"/></svg><span class="tx"><b>Flashcards</b><small>Dates, chiffres, citations, définitions en répétition espacée.</small></span></a>
+      <a class="it" href="quiz.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.2v.1"/></svg><span class="tx"><b>Quiz</b><small>Par chapitre et par grande partie, en niveaux 1, 2 et 3.</small></span><em class="bd" id="b-qz" hidden></em></a>
+      <a class="it" href="exercices.html#defi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l4 6 4-6M12 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM12 12.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z"/></svg><span class="tx"><b>Défi du jour</b><small>Dix questions, une nouvelle série chaque jour.</small></span></a>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2 class="sec">Rédiger et passer l'oral<small>Comme le jour du concours.</small></h2>
+    <div class="liste">
+      <a class="it" href="methode.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></svg><span class="tx"><b>Méthode de la dissertation</b><small>La méthode vue en classe, étape par étape, des phrases types et ta grille après chaque devoir.</small></span></a>
+      <a class="it" href="exercices.html#page-blanche"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C12 4 7 9 5.5 16L4 20l4-1.5C15 17 20 12 20 4zM5.5 16 13 9"/></svg><span class="tx"><b>Page blanche</b><small>Un sujet, un chrono : écris tout ce que tu sais, note sur 20.</small></span></a>
+      <a class="it" href="exercices.html#questions-de-cours"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4zM10 9a2 2 0 1 1 2.8 1.8c-.5.2-.8.6-.8 1.2M12 13.6v.1"/></svg><span class="tx"><b>Questions de cours</b><small>Réponds en quelques phrases, la correction te note sur 20.</small></span></a>
+      <a class="it" href="exercices.html#plan-dissertation"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M2 10h20L12 3z"/></svg><span class="tx"><b>Dissertation</b><small>Vrais sujets de concours et de colles, plan à construire.</small></span></a>
+      <a class="it" href="kholles.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v11H9zM5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg><span class="tx"><b>Khôlles</b><small>Sujets de ta prépa, préparation chronométrée, puis l'oral.</small></span></a>
+    </div>
+  </section>
+  <section>
+    <h2 class="sec">Se repérer<small>Dates, lieux et chiffres.</small></h2>
+    <div class="liste">
+      <a class="it" href="globe.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 2.5 3 15.5 0 18M12 3c-3 2.5-3 15.5 0 18"/></svg><span class="tx"><b>Le globe</b><small>Les grandes routes du commerce et les batailles, vues depuis la Terre.</small></span></a>
+      <a class="it" href="placer.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM15.5 8.5l-2 5-5 2 2-5z"/></svg><span class="tx"><b>Placer</b><small>Dix dates d'un même thème sur la frise, conflits et organisations sur la carte.</small></span></a>
+      <a class="it" href="frises.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17h15a2 2 0 0 1 0 4H5a2 2 0 0 1-1-4zM6 17v-3.5h10V17M8.5 13.5V11h5v2.5M13.5 12h8M7 19h.01M10.5 19h.01M14 19h.01M17.5 19h.01"/></svg><span class="tx"><b>Frises</b><small>Les grandes phases d'un sujet : apprends puis replace les cartes.</small></span></a>
+      <a class="it" href="exercices.html#ordres-de-grandeur"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17 17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2"/></svg><span class="tx"><b>Ordres de grandeur</b><small>Estime les chiffres clés du cours.</small></span></a>
+    </div>
+  </section>
+  <section>
+    <h2 class="sec">Relire et organiser<small>Avant une khôlle ou un DS, et tes erreurs à reprendre.</small></h2>
+    <div class="liste">
+      <a class="it" href="carte-mentale.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span class="tx"><b>Cartes mentales</b><small>Chaque chapitre en carte : déplie, ouvre, teste-toi.</small></span></a>
+      <a class="it" href="essentiel.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg><span class="tx"><b>L'essentiel</b><small>Les éléments clés de chaque chapitre, et tes ★.</small></span></a>
+      <a class="it" href="revision.html#erreurs"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20zM12 10v4M12 17v.1"/></svg><span class="tx"><b>Mes erreurs</b><small>Tout ce que tu as raté, dans un seul paquet.</small></span><em class="bd" id="b-er" hidden></em></a>
+    </div>
+  </section>
 </main>
 <script>
 {
