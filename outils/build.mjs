@@ -185,23 +185,24 @@ const lexique = [...lexMap.values()].sort((a, b) => norm(a.t).localeCompare(norm
 // ---------- écriture ----------
 const ordered = [...fiches].sort((a, b) => a.mod - b.mod || a.th - b.th || a.ch - b.ch);
 fs.rmSync(OUT, { recursive: true, force: true });
-for (const d of ['cours', 'telechargements', 'assets', 'assets/parcours']) fs.mkdirSync(path.join(OUT, d), { recursive: true });
+for (const d of ['cours', 'telechargements', 'assets', 'assets/parcours', 'assets/entree']) fs.mkdirSync(path.join(OUT, d), { recursive: true });
 const ASSETS = path.join(ROOT, 'outils', 'assets');
 const asset = (name) => fs.readFileSync(path.join(ASSETS, name), 'utf8');
 fs.copyFileSync(path.join(ASSETS, 'site.css'), path.join(OUT, 'assets', 'site.css'));
 for (const n of ['icone-192.png', 'icone-512.png', 'icone-180.png', 'icone-32.png', 'icone-64.png', 'icone.svg', 'logo.svg', 'logo-inverse.svg', 'logo-cercle.svg']) fs.copyFileSync(path.join(ASSETS, n), path.join(OUT, 'assets', n));
 
-for (const n of fs.readdirSync(path.join(ASSETS, 'parcours'))) fs.copyFileSync(path.join(ASSETS, 'parcours', n), path.join(OUT, 'assets', 'parcours', n));
+// Copie un dossier d'images, de films ou de sons en ajoutant au nom de chaque fichier l'empreinte de son contenu : quand il
+// change, son adresse change, et aucun appareil ne peut montrer l'ancien, gardé en mémoire, dans la nouvelle page.
+// Renvoie { nom du dépôt: nom publié }.
+const copierAvecEmpreinte = (dossier) => Object.fromEntries(fs.readdirSync(path.join(ASSETS, dossier)).map((n) => {
+  const b = fs.readFileSync(path.join(ASSETS, dossier, n));
+  const publie = n.replace(/\.\w+$/, (x) => '.' + createHash('sha1').update(b).digest('hex').slice(0, 8) + x);
+  fs.writeFileSync(path.join(OUT, 'assets', dossier, publie), b);
+  return [n, publie];
+}));
+const PARCOURS = copierAvecEmpreinte('parcours');
 // l'écran d'entrée : images, positions du bouton, films et son calculés à l'avance (outils/entree/)
-// Chaque fichier porte l'empreinte de son contenu dans son nom : quand il change, son adresse change, et aucun appareil
-// ne peut jouer l'ancien film (ou l'ancien son) gardé en mémoire dans la nouvelle page
-fs.mkdirSync(path.join(OUT, 'assets', 'entree'), { recursive: true });
-const ENTREE = {};
-for (const n of fs.readdirSync(path.join(ASSETS, 'entree'))) {
-  const b = fs.readFileSync(path.join(ASSETS, 'entree', n));
-  ENTREE[n] = n.replace(/\.\w+$/, (x) => '.' + createHash('sha1').update(b).digest('hex').slice(0, 8) + x);
-  fs.writeFileSync(path.join(OUT, 'assets', 'entree', ENTREE[n]), b);
-}
+const ENTREE = copierAvecEmpreinte('entree');
 const nomsEntree = (t) => t.replace(/assets\/entree\/([\w-]+\.\w+)/g, (m, n) => (ENTREE[n] ? 'assets/entree/' + ENTREE[n] : m));
 
 const site = programme.site;
@@ -371,7 +372,7 @@ const accueilModules = `<section class="pc" id="parcours" data-vue="modules">
   <div class="pc-view"></div>
   <noscript><ul>${fiches.map((f) => `<li><a href="cours/${f.file}">${esc(f.titre)}</a></li>`).join('')}</ul></noscript>
 </section>
-<script id="parcours-data" type="application/json">${JSON.stringify({ modules: pcModules, terre }).replace(/</g, '\\u003c')}</script>`;
+<script id="parcours-data" type="application/json">${JSON.stringify({ modules: pcModules, terre, fichiers: PARCOURS }).replace(/</g, '\\u003c')}</script>`;
 fs.writeFileSync(path.join(OUT, 'index.html'), tpl('accueil.html', {
   TITRE: esc(site.titre), SOUSTITRE: esc(site.sousTitre), SOUSTITRE_COURT: 'Histoire, géographie et géopolitique du monde contemporain.',
   CREDITS: esc(pcModules.map((m) => m.credit).filter(Boolean).join(' · ')), MODULES: accueilModules, PARCOURS_CSS: nomsEntree(asset('parcours.css')), ENTREE_JS: asset('entree.js').replace('/* noms des fichiers : build.mjs */ {}', JSON.stringify(ENTREE)), PARCOURS_JS: asset('parcours.js'), PROGRESS: progress,

@@ -232,7 +232,7 @@ a.th:hover{transform:translateY(-4px);border-color:var(--ink)}
 .voy-stage{position:sticky;top:var(--haut);height:var(--h);overflow:hidden}
 .voy-scene{position:absolute;width:var(--d);height:var(--d);left:calc(66% - var(--d) / 2);top:calc(var(--c) - var(--d) / 2)}
 .voy-scene canvas,.voy-fixe{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
-.voy-scene canvas{transform:scale(var(--vol,1));transition:opacity .5s}
+.voy-scene canvas{transition:opacity .5s}
 .voy-scene canvas.dessus{cursor:grab}
 .voy-scene canvas.tenu{cursor:grabbing}
 .voy-fixe{display:none;object-fit:contain}
@@ -243,7 +243,7 @@ a.th:hover{transform:translateY(-4px);border-color:var(--ink)}
 .sans3d :is(.voy-globe,.voy-traits){display:none}
 .voy-scene .voy-traits{pointer-events:none}
 .voy-noms{position:absolute;inset:0;pointer-events:none}
-.voy-noms span{position:absolute;left:0;top:0;width:0;height:0;opacity:0;transition:opacity .35s}
+.voy-noms span{position:absolute;left:0;top:0;width:0;height:0;opacity:0;transition:opacity .35s;will-change:transform}
 .voy-noms span::before{content:"";position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #152243}
 .voy-noms b{position:absolute;left:8px;top:-9px;font:700 calc(12.5px * var(--ts,1))/18px Inter,system-ui,sans-serif;white-space:nowrap;color:#fff;text-shadow:0 0 3px #071126,0 0 6px #071126,0 1px 2px #071126}
 /* côté du nom : à gauche ou dessous, quand les villes sont serrées */

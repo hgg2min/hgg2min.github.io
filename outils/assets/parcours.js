@@ -12,7 +12,8 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  const img = (n, p) => `assets/parcours/${n}${p ? '-p' : ''}.webp`;
+  // chaque image porte l'empreinte de son contenu dans son nom (build.mjs) : une image refaite est tout de suite la bonne partout
+  const fichier = (nom) => 'assets/parcours/' + (D.fichiers[nom] || nom), img = (n, p) => fichier(`${n}${p ? '-p' : ''}.webp`);
   const pl = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
   let stop = () => {};
 
@@ -21,7 +22,7 @@
   function modules() {
     view.innerHTML = `<div class="mods">${D.modules.map((m) => `
       <a class="mod" href="#m${m.n}">
-        <span class="mod-img${m.photo ? '' : ' sans'}">${m.photo ? `<img src="assets/parcours/${m.photo}" alt="" loading="lazy" draggable="false">` : ''}<span class="mod-annee">${esc(m.annee)}</span>
+        <span class="mod-img${m.photo ? '' : ' sans'}">${m.photo ? `<img src="${fichier(m.photo)}" alt="" loading="lazy" draggable="false">` : ''}<span class="mod-annee">${esc(m.annee)}</span>
           <span class="mod-ev">${esc(m.evenement)}</span></span>
         <small>Module ${m.n}</small><b>${esc(m.titre)}</b><i>${m.nb ? pl(m.nb, 'fiche') : 'Bientôt'}</i>
       </a>`).join('')}</div>`;
@@ -72,37 +73,36 @@
   const TERRE = D.terre, CARTES = Object.keys(TERRE.cartes);
   let images = null;
   const chargerTerre = () => images ||= Promise.all(['relief.webp', 'pays.png', 'bords.webp'].map(async (f) => {
-    const i = new Image(); i.fetchPriority = 'low'; i.src = `assets/parcours/terre-${f}`; await i.decode(); return i;
+    const i = new Image(); i.fetchPriority = 'low'; i.src = fichier(`terre-${f}`); await i.decode(); return i;
   })).catch((e) => { images = null; throw e; });
   /* Un détail plus fin qu'un point d'écran scintille dès que le globe bouge. Trois précautions :
-     une fois posé, le globe ne bouge plus du tout ; chaque point est la moyenne de plusieurs mesures prises à l'intérieur
-     (8 sur ordinateur, 4 sur téléphone) ; et pendant un mouvement (« vite », de 0 à 1) ces mesures s'écartent, ce qui adoucit
-     l'image, qui redevient très nette en s'arrêtant. Les frontières gardent toujours la même épaisseur. */
-  const MESURES = matchMedia('(pointer: fine)').matches ? 8 : 4;
+     une fois posé, le globe ne bouge plus du tout ; chaque point est la moyenne de plusieurs mesures (8 sur ordinateur, 4 sur
+     téléphone), placées pour qu'une ligne qui glisse d'un point à l'autre garde exactement la même lumière ; et pendant un
+     mouvement (« vite », de 0 à 1) ces mesures s'écartent et les lignes s'adoucissent ; tout redevient très net en s'arrêtant.
+     Les frontières sont comme peintes sur la sphère : leur épaisseur ne dépend que de la taille du globe à l'écran. */
+  const MESURES = matchMedia('(pointer: fine)').matches
+    ? [[-0.753, -0.753], [-0.452, -0.075], [-0.243, 0.452], [-0.075, -0.452], [0.075, 0.075], [0.243, 0.753], [0.452, -0.243], [0.753, 0.243]]
+    : [[-0.394, -0.106], [-0.106, 0.394], [0.106, -0.394], [0.394, 0.106]];
   const FRAGMENT = `#extension GL_OES_standard_derivatives : enable
-    precision highp float;varying vec2 v;uniform sampler2D relief,pays,bords,teintes;uniform float mixe,lat0,lon0,px,la,lb,trait,vite;
+    precision highp float;varying vec2 v;uniform sampler2D relief,pays,bords,teintes;uniform float mixe,lat0,lon0,la,lb,vite,taille,pas,trait;
     const vec2 T=vec2(4096.,2048.),K=1./T;
     vec4 teinte(vec2 c){float n=(floor(texture2D(pays,c).r*255./${TERRE.pas}.+.5)+.5)/128.;return mix(texture2D(teintes,vec2(n,la)),texture2D(teintes,vec2(n,lb)),mixe);}
     vec4 douce(vec2 p){vec2 t=p-.5,f=fract(t),b=(floor(t)+.5)*K;return mix(mix(teinte(b),teinte(b+vec2(K.x,0.)),f.x),mix(teinte(b+vec2(0.,K.y)),teinte(b+K),f.x),f.y);}
-    float bord(vec2 p){return texture2D(bords,p*K).r*${TERRE.portee}.;}
-    void main(){vec2 q=v/.88;float d=dot(q,q);
+    float bord(vec2 p){return texture2D(bords,p*K,-1.).r*${TERRE.portee}.;}
+    void main(){vec2 q=v/taille;float d=dot(q,q);
       if(d>1.){float h=sqrt(d)-1.;float a=max(0.,1.-h/.135);a*=a*.55;gl_FragColor=vec4(vec3(.45,.66,1.)*a,a);return;}
       float z=sqrt(1.-d),c=cos(lat0),s=sin(lat0),y=q.y*c+z*s,z1=-q.y*s+z*c;
       vec2 uv=vec2(fract((lon0+atan(q.x,z1))/6.2831853+.5),.5-asin(clamp(y,-1.,1.))/3.14159265);
       float u2=fract(uv.x+.5)-.5;vec2 gu=vec2(dFdx(uv.x),dFdy(uv.x)),g2=vec2(dFdx(u2),dFdy(u2));if(dot(g2,g2)<dot(gu,gu)){uv.x=u2;gu=g2;}
       vec2 p=uv*T,dx=vec2(gu.x,dFdx(uv.y))*T,dy=vec2(gu.y,dFdy(uv.y))*T;
-      vec2 G=vec2(bord(p+vec2(1.5,0.))-bord(p-vec2(1.5,0.)),bord(p+vec2(0.,1.5))-bord(p-vec2(0.,1.5)))/3.;
-      float gg=min(1.,dot(G,G)),pas=sqrt(dot(G,dx)*dot(G,dx)+dot(G,dy)*dot(G,dy)+(1.-gg)*abs(dx.x*dy.y-dx.y*dy.x));
-      bool pres=bord(p)<3.;vec4 m=teinte((floor(p)+.5)*K);vec3 col=vec3(0.);
-      for(int i=0;i<${MESURES};i++){
-        float k=float(i);vec2 o=(vec2(k+.5,fract(k*.375+.0625)*${MESURES}.)/${MESURES}.-.5)*(1.4+.9*vite),w=p+dx*o.x+dy*o.y;
-        if(pres)m=douce(w);
-        float r=texture2D(relief,w*K,.3+.9*vite).r,l=smoothstep(1.,0.,clamp((bord(w)/pas-trait+.75)/1.5,0.,1.));
-        col+=mix(m.rgb*mix(2.05*r,.36+1.2*r,m.a),vec3(1.),l*mix(.2,.66,m.a));}
-      col/=${MESURES}.;
-      vec3 n=vec3(q,z);float l=.6+.7*max(0.,dot(n,vec3(-.45,.45,.77)));
-      col=col*l+vec3(.36,.6,1.)*pow(1.-z,2.4);
-      float a=clamp((1.-sqrt(d))/px,0.,1.);gl_FragColor=vec4(col*a,a);}`;
+      float large=max(length(dx),length(dy)),ecart=1.+vite,bout=.75+.6*vite,pole=smoothstep(.9945,.999,abs(y)),plat=y>0.?.35:.58,r,l;
+      bool pres=bord(p)<3.+large;vec4 m=teinte((floor(p)+.5)*K);vec3 col=vec3(0.);vec2 w;
+      ${MESURES.map(([x, y]) => `w=p+(dx*${x}+dy*${y})*ecart;if(pres)m=douce(w);
+        r=mix(texture2D(relief,w*K,.3+.9*vite).r,plat,pole);l=(1.-pole)*smoothstep(1.,0.,clamp((bord(w)/pas-trait+bout)/(2.*bout),0.,1.));
+        col+=mix(m.rgb*mix(2.05*r,.36+1.2*r,m.a),vec3(1.),l*mix(.2,.66,m.a)*(1.-.35*vite));`).join('')}
+      col/=${MESURES.length}.;
+      col=col*(.6+.7*max(0.,dot(vec3(q,z),vec3(-.45,.45,.77))))+vec3(.36,.6,1.)*pow(1.-z,2.4);
+      float a=clamp((1.-sqrt(d))*${2048 / Math.PI}/pas/1.4,0.,1.);gl_FragColor=vec4(col*a,a);}`;
   function globe(canvas, calque) {
     const gl = !window.HGG_SANS_3D && canvas.getContext('webgl', { premultipliedAlpha: true, antialias: false });
     if (!gl || !gl.getExtension('OES_standard_derivatives') || gl.getParameter(gl.MAX_TEXTURE_SIZE) < 4096) return null;
@@ -116,7 +116,7 @@
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const U = {}; for (const k of ['relief', 'pays', 'bords', 'teintes', 'mixe', 'lat0', 'lon0', 'px', 'la', 'lb', 'trait', 'vite']) U[k] = gl.getUniformLocation(prog, k);
+    const U = {}; for (const k of ['relief', 'pays', 'bords', 'teintes', 'mixe', 'lat0', 'lon0', 'la', 'lb', 'vite', 'taille', 'pas', 'trait']) U[k] = gl.getUniformLocation(prog, k);
     const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
     const texture = (unite, nom, lisse, source) => {
       gl.activeTexture(gl.TEXTURE0 + unite); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.uniform1i(U[nom], unite);
@@ -125,7 +125,7 @@
       else gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, gl.LUMINANCE, gl.UNSIGNED_BYTE, source);
       const filtre = lisse ? gl.LINEAR : gl.NEAREST;
       for (const [k, x] of [[gl.TEXTURE_WRAP_S, gl.REPEAT], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, lisse ? gl.LINEAR_MIPMAP_LINEAR : filtre], [gl.TEXTURE_MAG_FILTER, filtre]]) gl.texParameteri(gl.TEXTURE_2D, k, x);
-      if (lisse) { gl.generateMipmap(gl.TEXTURE_2D); if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT))); }
+      if (lisse) { gl.generateMipmap(gl.TEXTURE_2D); if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(4, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT))); }
     };
     // une ligne par carte : la couleur de chaque numéro ; la mer et les pays sans couleur gardent leur teinte naturelle, sombre
     const rvb = (h) => [0, 2, 4].map((k) => parseInt(h.slice(k, k + 2), 16)), couleurs = new Uint8Array(128 * 32 * 4);
@@ -133,41 +133,64 @@
     const G = {
       pret: false,
       attend: chargerTerre().then((I) => { if (gl.isContextLost()) return; texture(0, 'relief', true, I[0]); texture(1, 'pays', false, I[1]); texture(2, 'bords', true, I[2]); texture(3, 'teintes', false, couleurs); G.pret = true; }),
-      dessine(a, b, m, lat, lon, vite = 0) {
+      dessine(a, b, m, lat, lon, vite = 0, vol = 1) {
         const ppp = Math.min(devicePixelRatio || 1, 2), S = Math.round(canvas.clientWidth * ppp);
         if (!S || !G.pret) return;
         if (canvas.width !== S) { canvas.width = canvas.height = S; gl.viewport(0, 0, S, S); }
-        const u = { mixe: m, lat0: lat, lon0: lon, px: 3 / S, la: (CARTES.indexOf(a) + 0.5) / 32, lb: (CARTES.indexOf(b) + 0.5) / 32, trait: 0.45 * ppp, vite };
+        // pas : combien de points de la carte pour un point d'écran, au centre du globe
+        const u = { mixe: m, lat0: lat, lon0: lon, taille: 0.88 * vol, pas: 2048 / (Math.PI * 0.44 * S * vol), la: (CARTES.indexOf(a) + 0.5) / 32, lb: (CARTES.indexOf(b) + 0.5) / 32, trait: 0.45 * ppp, vite };
         for (const k in u) gl.uniform1f(U[k], u[k]);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
-        if (calque) tracer(calque, S, ppp, [[a, a === b ? 1 : 1 - m], ...(a === b ? [] : [[b, m]])], lat, lon);
+        if (calque) tracer(calque, S, ppp, [[a, a === b ? 1 : 1 - m], ...(a === b ? [] : [[b, m]])], lat, lon, vol);
       },
       fin() { gl.getExtension('WEBGL_lose_context')?.loseContext(); },
     };
     return G;
   }
+  /* un trait en pointillé, découpé une fois pour toutes en degrés : les tirets tournent avec le globe au lieu de courir le long du trait */
+  const TIRETS = new Map();
+  function tirets(pts, plein = 1.35, vide = 0.8) {
+    if (TIRETS.has(pts)) return TIRETS.get(pts);
+    const res = []; let reste = plein, trace = true, morceau = [pts[0]];
+    for (let i = 1; i < pts.length; i++) {
+      let [x, y] = pts[i - 1]; const [x1, y1] = pts[i];
+      for (;;) {
+        const d = Math.hypot((x1 - x) * Math.cos((y + y1) * Math.PI / 360), y1 - y);
+        if (d <= reste) { reste -= d; if (trace) morceau.push([x1, y1]); break; }
+        x += (x1 - x) * reste / d; y += (y1 - y) * reste / d;
+        if (trace) { morceau.push([x, y]); res.push(morceau); }
+        trace = !trace; reste = trace ? plein : vide; morceau = [[x, y]];
+      }
+    }
+    if (trace && morceau.length > 1) res.push(morceau);
+    TIRETS.set(pts, res);
+    return res;
+  }
   /* les traits d'une carte (rideau de fer, routes maritimes, contour du Heartland), posés sur la sphère et coupés à l'horizon */
-  function tracer(calque, S, ppp, cartes, lat, lon) {
+  function tracer(calque, S, ppp, cartes, lat, lon, vol) {
     const utiles = cartes.filter(([n, o]) => o > 0.01 && ['regions', 'traits', 'routes'].some((k) => TERRE.cartes[n]?.[k]));
     if (!utiles.length && !calque.plein) return;
-    const g = calque.getContext('2d'), R = S * 0.44, rad = Math.PI / 180, cs = Math.cos(lat), sn = Math.sin(lat);
+    const g = calque.getContext('2d'), R = S * 0.44 * vol, rad = Math.PI / 180, cs = Math.cos(lat), sn = Math.sin(lat);
     if (calque.width !== S) calque.width = calque.height = S; else g.clearRect(0, 0, S, S);
     calque.plein = utiles.length > 0;
     g.lineCap = g.lineJoin = 'round';
     const pt = ([a, b]) => { const c = Math.cos(b * rad), s = Math.sin(b * rad), d = a * rad - lon, z = c * Math.cos(d); return [S / 2 + R * c * Math.sin(d), S / 2 - R * (s * cs - z * sn), s * sn + z * cs]; };
-    const ligne = (pts) => {
-      g.beginPath(); let av = null;
-      for (const q of pts) {
-        const p = pt(q);
-        if (av && av[2] > 0 !== p[2] > 0) { const t = av[2] / (av[2] - p[2]), x = av[0] + (p[0] - av[0]) * t, y = av[1] + (p[1] - av[1]) * t; if (p[2] > 0) { g.moveTo(x, y); g.lineTo(p[0], p[1]); } else g.lineTo(x, y); } else if (p[2] > 0) g[av ? 'lineTo' : 'moveTo'](p[0], p[1]);
-        av = p;
+    const ligne = (...traits) => {
+      g.beginPath();
+      for (const pts of traits) {
+        let av = null;
+        for (const q of pts) {
+          const p = pt(q);
+          if (av && av[2] > 0 !== p[2] > 0) { const t = av[2] / (av[2] - p[2]), x = av[0] + (p[0] - av[0]) * t, y = av[1] + (p[1] - av[1]) * t; if (p[2] > 0) { g.moveTo(x, y); g.lineTo(p[0], p[1]); } else g.lineTo(x, y); } else if (p[2] > 0) g[av ? 'lineTo' : 'moveTo'](p[0], p[1]);
+          av = p;
+        }
       }
     };
-    const trait = (couleur, l, pointille) => { g.strokeStyle = couleur; g.lineWidth = l * ppp; g.setLineDash((pointille || []).map((x) => x * ppp)); g.stroke(); };
+    const trait = (couleur, l) => { g.strokeStyle = couleur; g.lineWidth = l * ppp; g.stroke(); };
     for (const [nom, o] of utiles) {
       const c = TERRE.cartes[nom]; g.globalAlpha = o;
       for (const t of c.regions || []) { ligne(t); trait('#ffe9a8', 2.2); }
-      for (const t of c.traits || []) { ligne(t); trait('rgba(10,18,40,.5)', 4); g.lineCap = 'butt'; trait('#fff', 2.2, [7, 4]); g.lineCap = 'round'; }
+      for (const t of c.traits || []) { ligne(t); trait('rgba(10,18,40,.5)', 4); g.lineCap = 'butt'; ligne(...tirets(t)); trait('#fff', 2.2); g.lineCap = 'round'; }
       for (const t of c.routes || []) {
         ligne(t); trait('rgba(255,201,74,.22)', 8); trait('rgba(255,201,74,.45)', 4); trait('#ffedb5', 1.7);
         for (const q of [t[0], t[t.length - 1]]) { const [x, y, z] = pt(q); if (z > 0.02) { g.beginPath(); g.arc(x, y, 4 * ppp, 0, 7); g.fillStyle = '#ffedb5'; g.fill(); } }
@@ -290,20 +313,20 @@
       dLat = clamp(latBase + dLat, -1.3, 1.3) - latBase;
       const lat = latBase + dLat;
       const lon = (lo + dl * f) * rad + dLon + tour;
-      if (!calm) scene.style.setProperty('--vol', `${1 - Math.sin(f * Math.PI) * 0.16}`);
+      const vol = calm ? 1 : 1 - Math.sin(f * Math.PI) * 0.16;   // entre deux chapitres, le globe prend un peu de recul
       // vitesse à la surface, en points d'écran par image : l'image s'adoucit quand il tourne, et redevient nette en s'arrêtant
       const v = ou0 ? Math.hypot(lat - ou0[0], (lon - ou0[1]) * Math.cos(lat)) * canvas.clientWidth * 0.44 * (16 / dt) : 0; ou0 = [lat, lon];
-      vite += (clamp((v - 0.02) / 0.6, 0, 1) - vite) * (1 - Math.exp(-dt / (v > 0.02 ? 60 : 160))); if (vite < 0.004) vite = 0;
-      if (G) G.dessine(carte(i), carte(j), f, lat, lon, vite);
+      vite += (clamp((v - 0.01) / 0.14, 0, 1) - vite) * (1 - Math.exp(-dt / (v > 0.01 ? 50 : 140))); if (vite < 0.004) vite = 0;
+      if (G) G.dessine(carte(i), carte(j), f, lat, lon, vite, vol);
       // les noms de lieux suivent la rotation
-      const S = canvas.clientWidth || scene.clientWidth, cs = Math.cos(lat), sn = Math.sin(lat), stable = f < 0.08 || f > 0.92;
+      const S = canvas.clientWidth || scene.clientWidth, R = 0.44 * vol * S, ppp = devicePixelRatio || 1, cale = (a) => (vite ? a : Math.round(a * ppp) / ppp), cs = Math.cos(lat), sn = Math.sin(lat), stable = f < 0.08 || f > 0.92;
       C[actif].lieux.forEach(([, a, b], k) => {
         const e = noms.children[k]; if (!e) return;
         const d = b * rad - (G ? lon : C[actif].vue[1] * rad);
         const x = Math.cos(a * rad) * Math.sin(d), y1 = Math.sin(a * rad), z1 = Math.cos(a * rad) * Math.cos(d);
         const c0 = G ? cs : Math.cos(C[actif].vue[0] * rad), s0 = G ? sn : Math.sin(C[actif].vue[0] * rad);
         const y = y1 * c0 - z1 * s0, z = y1 * s0 + z1 * c0;
-        e.style.transform = `translate(${(0.5 + x * 0.44) * S}px,${(0.5 - y * 0.44) * S}px)`;
+        e.style.transform = `translate(${cale(S / 2 + x * R).toFixed(2)}px,${cale(S / 2 - y * R).toFixed(2)}px)`;
         e.style.opacity = stable && z > 0.3 ? 1 : 0;
       });
       if (vu && !document.hidden && (tour || vite || Math.abs(vise - lisse) > 0.001 || Math.abs(vLat) + Math.abs(vLon) > 1e-6 || (!libre && Math.abs(dLat) + Math.abs(dLon) > 0.001))) raf = requestAnimationFrame(image);

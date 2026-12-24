@@ -118,6 +118,21 @@ def masque(pts):
     return np.asarray(m, bool)
 
 
+def distance(bord):
+    """Distance à la frontière la plus proche, mesurée sur la sphère (en pixels de latitude) : une ligne a ainsi la même largeur
+    partout et dans toutes les directions. Par bandes, parce qu'un pixel est de moins en moins large vers les pôles."""
+    dist = np.empty((H, L), np.float32)
+    haut, marge = 32, 2 * PORTEE + 4
+    for y in range(0, H, haut):
+        large = max(0.06, math.cos(math.radians(90 - (y + haut / 2) * 180 / H)))
+        cote = min(L // 2, math.ceil(marge / large))
+        a, b = max(0, y - marge), min(H, y + haut + marge)
+        bande = np.pad(bord[a:b], ((0, 0), (cote, cote)), 'wrap')
+        d = ndimage.distance_transform_edt(~bande, sampling=(1, large)) if bande.any() else np.full(bande.shape, 4 * PORTEE)
+        dist[y:y + haut] = d[y - a:y - a + haut, cote:cote + L] + 0.5 * large
+    return dist
+
+
 def sphere(lon, lat):
     a, b = math.radians(lon), math.radians(lat)
     return np.array([math.cos(b) * math.cos(a), math.cos(b) * math.sin(a), math.sin(b)])
@@ -164,15 +179,13 @@ def main():
                 crayon.polygon(pixels(a + [tour, 0]), fill=index[n])
     num = np.asarray(carte).copy()
 
-    # la distance à la frontière la plus proche, mesurée depuis le centre de chaque pixel
     bord = np.zeros((H, L), bool)
     d = num != np.roll(num, -1, 1)
     bord |= d | np.roll(d, 1, 1)
     d = num[1:] != num[:-1]
     bord[1:] |= d
     bord[:-1] |= d
-    dist = ndimage.distance_transform_edt(~bord).astype(np.float32) + 0.5
-    dist = dist.reshape(H // 2, 2, L // 2, 2).mean((1, 3)) / 2
+    dist = distance(bord).reshape(H // 2, 2, L // 2, 2).mean((1, 3)) / 2
     Image.fromarray((np.clip(dist / PORTEE, 0, 1) * 255 + 0.5).astype(np.uint8)).convert('RGB').save(os.path.join(SORTIE, 'terre-bords.webp'), quality=88, method=6)
 
     # couleur de chaque pays sur chaque carte ; les morceaux (Allemagne de l'Est…) et la région du Heartland découpent des pays
