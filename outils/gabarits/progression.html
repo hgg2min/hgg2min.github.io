@@ -520,11 +520,13 @@ main{padding-block:18px 48px}
     if (!P) {
       h = `<div class="hm"><p class="hk">Pour commencer</p><h2>Choisis ta prochaine échéance</h2><p class="hs">Le site découpe ensuite ce qu'il te reste à apprendre en petites doses, une par jour.</p><button class="hgo" type="button" id="h-plan">Créer mon plan ${FLECHE}</button></div>`;
     } else {
-      const { tasks, left } = todayTasks(P), next = tasks.find((t) => !t.d), nd = tasks.filter((t) => t.d).length;
+      const { tasks } = todayTasks(P), next = tasks.find((t) => !t.d), nd = tasks.filter((t) => t.d).length;
+      // J-n en jours du calendrier, comme dans la liste de l'agenda (la veille : J-1)
+      const jj = Math.max(0, Math.round((new Date(P.date + 'T12:00:00') - new Date(today() + 'T12:00:00')) / DAY));
       const lien = (t) => `href="${t.u}"${t.k ? ` data-k="${t.k}"` : ''}`;
       h = `<div class="hm"><p class="hk">${next ? 'À faire maintenant' : 'Aujourd\'hui'}</p><h2>${esc(next ? next.b : 'Tout est fait pour aujourd\'hui')}</h2>` +
         `<p class="hs">${esc(next ? next.s : 'Bravo. Un nouveau programme t\'attend demain.')}</p><a class="hgo" ${next ? lien(next) : 'href="revision.html"'}>${next ? 'Commencer' : 'Réviser quand même'} ${FLECHE}</a></div>` +
-        `<div class="hj"><b>J-${left}</b><span>${esc(P.label)}<br> ${esc(frLong(P.date))}</span></div>` +
+        `<div class="hj"><b>${jj ? 'J-' + jj : 'Jour J'}</b><span>${esc(P.label)}<br> ${esc(frLong(P.date))}</span></div>` +
         `<div class="hr"><ul>${tasks.map((t) => `<li class="${t.d ? 'done' : ''}"><a ${lien(t)}><i>${t.d ? COCHE : ''}</i><span>${esc(t.b)}</span>${t.e ? `<em>${t.e}</em>` : ''}</a></li>`).join('')}</ul>` +
         `<div class="barre"><i style="width:${Math.round(nd / tasks.length * 100)}%"></i></div><p class="compte">${nd} sur ${tasks.length} fait${nd > 1 ? 's' : ''} aujourd'hui.<span data-bulb="">Chaque exercice se coche tout seul une fois terminé (pas en ouvrant la page), et les quantités se recalculent chaque jour.</span></p></div>`;
     }

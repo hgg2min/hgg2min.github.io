@@ -212,9 +212,12 @@ a:hover > .gbtn svg,a:hover .fleche{transform:translateX(5px)}
   }
   function tableau() {
     const P = ld('hgg-plan'), today = new Date(); if (today.getHours() < 4) today.setDate(today.getDate() - 1);
-    if (P && P.date) {
-      const j = Math.ceil((new Date(P.date + 'T23:59:00') - Date.now()) / 86400000);
-      if (j > 0) { set('t-j', 'J-' + j); set('t-jl', P.label); }
+    const jour = today.toISOString().slice(0, 10);
+    // le plan, sinon la prochaine échéance repérée dans l'agenda
+    const E = ld('hgg-echeances'), e = P && P.date >= jour ? { d: P.date, lab: P.label } : E && E.list && E.list.find((x) => x.d >= jour);
+    if (e) {
+      const j = Math.max(0, Math.round((new Date(e.d + 'T12:00:00') - new Date(jour + 'T12:00:00')) / 86400000));
+      set('t-j', j ? 'J-' + j : 'Jour J'); set('t-jl', e.lab);
     }
     if (window.HGG_RANK) set('t-p', fmt(HGG_RANK.score()));
     if (window.HGG_PTS) set('t-d', fmt(HGG_PTS.onDay(HGG_PTS.day())));
