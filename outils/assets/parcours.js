@@ -78,8 +78,7 @@
   /* Un détail plus fin qu'un point d'écran scintille dès que le globe bouge. Quatre précautions :
      au repos, le globe ne bouge pas du tout ; chaque point est la moyenne de plusieurs mesures (8 sur ordinateur, 4 sur
      téléphone), placées pour qu'une ligne qui glisse d'un point à l'autre garde exactement la même lumière ; l'image est la même
-     en mouvement et à l'arrêt ; et le relief garde tous ses détails, mais ses éclats sont rabotés (« h ») : un versant très
-     éclairé sur une couleur vive faisait des points brillants qui « croustillent ».
+     en mouvement et à l'arrêt, avec le relief dans tous ses détails.
      Les frontières sont comme peintes sur la sphère : leur épaisseur ne dépend que de la taille du globe à l'écran. */
   const MESURES = matchMedia('(pointer: fine)').matches
     ? [[-0.753, -0.753], [-0.452, -0.075], [-0.243, 0.452], [-0.075, -0.452], [0.075, 0.075], [0.243, 0.753], [0.452, -0.243], [0.753, 0.243]]
@@ -94,14 +93,17 @@
       float halo=clamp(1.-(d-1.)/.135,0.,1.);halo*=halo*.55;vec4 lueur=vec4(vec3(.45,.66,1.)*halo,halo);
       if(plein==0.){gl_FragColor=lueur;return;}
       if(d>.9999)q*=.9999/d;float z=sqrt(1.-dot(q,q)),c=cos(lat0),s=sin(lat0),y=q.y*c+z*s,z1=-q.y*s+z*c;
-      vec2 uv=vec2(fract((lon0+atan(q.x,z1))/6.2831853+.5),.5-asin(clamp(y,-1.,1.))/3.14159265);
-      float u2=fract(uv.x+.5)-.5;vec2 gu=vec2(dFdx(uv.x),dFdy(uv.x)),g2=vec2(dFdx(u2),dFdy(u2));if(dot(g2,g2)<dot(gu,gu)){uv.x=u2;gu=g2;}
+      // la longitude est comptée depuis le centre de la vue, donc continue sur tout le disque. Le raccord ne sert que derrière
+      // le pôle : il faut un écart net pour le déclencher, sinon les arrondis le déclenchent au hasard sur une moitié du globe,
+      // qui se couvre d'une fine grille
+      float a=atan(q.x,z1)/6.2831853,a2=fract(a);vec2 gu=vec2(dFdx(a),dFdy(a)),g2=vec2(dFdx(a2),dFdy(a2));if(dot(g2,g2)<.25*dot(gu,gu)){a=a2;gu=g2;}
+      vec2 uv=vec2(fract(lon0/6.2831853+.5)+a,.5-asin(clamp(y,-1.,1.))/3.14159265);
       vec2 p=uv*T,dx=vec2(gu.x,dFdx(uv.y))*T,dy=vec2(gu.y,dFdy(uv.y))*T;
       float large=max(length(dx),length(dy)),bout=.8,pole=smoothstep(.9945,.999,abs(y)),plat=y>0.?.35:.58,r,l;
       bool pres=bord(p)<3.+large;vec4 m=teinte((floor(p)+.5)*K);vec3 col=vec3(0.);vec2 w,e;float h;
       ${MESURES.map(([x, y]) => `e=dx*${x}+dy*${y};w=p+e;if(pres)m=douce(w);
-        r=mix(texture2D(relief,w*K,0.55).r,plat,pole);h=r-.478;h=h>0.?h/(1.+5.*h):h;l=(1.-pole)*smoothstep(1.,0.,clamp((bord(w)/pas-trait+bout)/(2.*bout),0.,1.));
-        col+=mix(m.rgb*mix(.98+1.9*h,.93+1.2*h,m.a),vec3(1.),l*mix(.2,.66,m.a));`).join('')}
+        r=mix(texture2D(relief,w*K,.3).r,plat,pole);h=r-.478;l=(1.-pole)*smoothstep(1.,0.,clamp((bord(w)/pas-trait+bout)/(2.*bout),0.,1.));
+        col+=mix(m.rgb*mix(.98+2.05*h,.93+1.2*h,m.a),vec3(1.),l*mix(.2,.66,m.a));`).join('')}
       col/=${MESURES.length}.;
       col=col*(.6+.7*max(0.,dot(vec3(q,z),vec3(-.45,.45,.77))))+vec3(.36,.6,1.)*pow(1.-z,2.4);
       gl_FragColor=mix(lueur,vec4(col,1.),plein);}`;

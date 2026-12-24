@@ -92,7 +92,7 @@
       float A = z * C - q.y * S, X = length(vec2(q.x, A)), Y = z * S + q.y * C;
       float dlon = atan(q.x, A), dlat = A > 0. ? atan(q.y - S * q.x * q.x / (X + A), X * C + Y * S) : asin(clamp(Y, -1., 1.)) - lat0;
       vec2 l = vec2(dlon, dlat), gx = dFdx(l), gy = dFdy(l);
-      float m2 = mod(dlon, 2. * PI); vec2 g2 = vec2(dFdx(m2), dFdy(m2)); if (dot(g2, g2) < gx.x * gx.x + gy.x * gy.x) { gx.x = g2.x; gy.x = g2.y; } // derrière le pôle : pas de couture
+      float m2 = mod(dlon, 2. * PI); vec2 g2 = vec2(dFdx(m2), dFdy(m2)); if (dot(g2, g2) < .25 * (gx.x * gx.x + gy.x * gy.x)) { gx.x = g2.x; gy.x = g2.y; } // derrière le pôle : pas de couture
       if (edge <= 0.) { sortie = col * dim; return; }
       vec2 e = vec2(.5, -1.) / PI, uv = vec2((lon0 + dlon) * e.x + .5, .5 - (lat0 + dlat) / PI), ux = gx * e, uy = gy * e;
       float light = .62 + .55 * max(dot(vec3(q, z), normalize(vec3(-.45, .5, .75))), 0.); vec3 t = vec3(0.);
@@ -113,9 +113,9 @@
           traits += k * reste; sol += s * reste;
         }
         // 2. l'altitude : le monde entier, puis les tuiles fines, sans les formes trop petites pour se voir à cette distance.
-        // Sous la couleur d'un camp, à peine adouci
-        vec2 T = vec2(textureSize(alt, 0)); float pas = max(length(ux * T), length(uy * T)), teinte = smoothstep(.2, .5, traits.a) * eraA;
-        float h = monts(uv, log2(pas * mix(1.3, 1.8, teinte)));
+        // Le même sous la couleur d'un camp
+        vec2 T = vec2(textureSize(alt, 0)); float pas = max(length(ux * T), length(uy * T));
+        float h = monts(uv, log2(pas * 1.3));
         float fa = finA, fb = finB;
         if (fa > 0. || fb > 0.) {
           float s = sin(lat0 + dlat), dm = atanh(clamp(2. * cos(lat0 + dlat * .5) * sin(dlat * .5) / (1. - s * S), -.999999, .999999)); // écart en projection de Mercator
