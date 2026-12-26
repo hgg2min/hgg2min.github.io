@@ -352,9 +352,9 @@ a.th:hover{transform:translateY(-4px);border-color:var(--ink)}
    La recherche et « S'entraîner » gardent exprès leur forme ronde d'origine. ---------- */
 body.ciel .mod-img,body.ciel .mod-img img,body.ciel .voy-courbe,body.ciel .th{border-radius:0}
 body.ciel .voy-act a{border-radius:2px}
-body.ciel .points{border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-body.ciel .points:hover,body.ciel .points:focus-visible{background:rgba(255,255,255,.2)}
-body.ciel .points.sombre{background:color-mix(in srgb,var(--bg) 86%,transparent)}
+body.ciel .points{border-radius:50%;opacity:1;background:linear-gradient(165deg,rgba(255,255,255,.45),rgba(255,255,255,.14) 55%,rgba(255,255,255,.3));-webkit-backdrop-filter:blur(14px) saturate(190%);backdrop-filter:blur(14px) saturate(190%);box-shadow:inset 1px 1px 0 -.5px rgba(255,255,255,.95),inset -1px -1px 0 -.5px rgba(255,255,255,.7),0 4px 16px rgba(15,27,51,.18)}
+body.ciel .points:hover,body.ciel .points:focus-visible{background:rgba(255,255,255,.45)}
+body.ciel .points.sombre{background:color-mix(in srgb,var(--bg) 55%,transparent);border:1px solid var(--line)}
 body.ciel .suivi .map,body.ciel .suivi .bloc{background:none;border:0;border-top:2px solid var(--ink);border-radius:0;box-shadow:none;padding:18px 0}
 body.ciel .suivi .short .sc{gap:0}
 body.ciel .suivi .short .sc a{background:none;border:0;border-left:1px solid var(--line);border-radius:0}

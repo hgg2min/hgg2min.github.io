@@ -81,6 +81,10 @@ window.addEventListener('pagereveal', function (e) {
     'html.hgg-verre .hgg-nav a,html.hgg-verre .hgg-nav button{color:inherit!important}' +
     'html.hgg-verre .hgg-nav a:hover,html.hgg-verre .hgg-nav button:hover,html.hgg-verre .hgg-gear:hover,html.hgg-verre .hgg-gear[aria-expanded=true]{background:var(--vh)!important}' +
     'html.hgg-verre .hgg-gear svg{stroke:var(--vi)}' +
+    // boutons des réglages (roue dentée et « Réglages » du menu) : pastilles rondes en verre
+    'html.hgg-verre .hgg-gear,html.hgg-verre .hgg-drawer .set{--rd:999px;border-radius:999px!important;background:var(--vb)!important;'+
+      '-webkit-backdrop-filter:blur(14px) saturate(190%);backdrop-filter:blur(14px) saturate(190%);box-shadow:inset 1px 1px 0 -.5px var(--vr),inset -1px -1px 0 -.5px var(--vr2),0 0 0 1px var(--vl),0 3px 12px rgba(15,27,51,.14)}' +
+    'html.hgg-verre .hgg-gear{height:32px;opacity:1}html.hgg-verre .hgg-drawer .set{padding:8px 16px 8px 12px;margin-left:-6px;opacity:1}' +
     // le verre reste entier ; les deux bouts ne deviennent pleins que lorsque des liens défilent dessous (barre d'une fiche sur petit écran)
     'html.hgg-verre .topbar .hgg-nav,html.hgg-verre .topbar .hgg-set{background:transparent!important;border-color:var(--vl)}' +
     'html.hgg-verre .topbar.hgg-defile-g .hgg-nav,html.hgg-verre .topbar.hgg-defile-d .hgg-set{background:var(--vs)!important}' +
