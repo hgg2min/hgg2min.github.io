@@ -99,6 +99,11 @@ window.addEventListener('pagereveal', function (e) {
     '.hgg-drawer{position:fixed;top:0;bottom:0;left:0;z-index:10003;width:min(340px,88vw);display:flex;flex-direction:column;background:#FFFFFF;color:#0F1B33;' +
       'box-shadow:6px 0 32px rgba(0,0,0,.22);transform:translateX(-105%);transition:transform .25s ease;font:14px/1.45 Inter,system-ui,sans-serif}' +
     '.hgg-drawer.on{transform:none}' +
+    // appli sur l'écran d'accueil : la page monte derrière l'heure et l'encoche (texte blanc), une bande couleur ciel la garde lisible
+    '@media (display-mode:standalone){' +
+      'html::after{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:#4F8FD9;z-index:20000;pointer-events:none}' +
+      'html[data-theme=dark]::after{background:#0A1226}' +
+      'html .hgg-drawer{padding-top:env(safe-area-inset-top,0px)}}' +
     '.hgg-drawer .dh{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;padding:0 10px 0 18px;background:#0F1B33;color:#fff}' +
     '.hgg-drawer .set{display:inline-flex;align-items:center;gap:8px;border:0;background:none;color:#fff;font:600 14px Inter,system-ui,sans-serif;padding:7px 10px 7px 6px;margin-left:-8px;border-radius:8px;cursor:pointer;opacity:.9}' +
     '.hgg-drawer .set:hover,.hgg-drawer .set[aria-expanded=true]{opacity:1;background:rgba(255,255,255,.16)}' +
