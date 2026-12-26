@@ -997,7 +997,7 @@ On peut importer plusieurs fichiers .ics (Pronote, colloscope, Apple…) ; chacu
 - La page Progression se remet à jour quand on y revient avec « Précédent ».
 
 ## Icônes (Safari, écran d'accueil) et affichage téléphone
-- Appli de l'écran d'accueil (iPhone) : la page monte derrière l'heure et l'encoche (`apple-mobile-web-app-status-bar-style: black-translucent`) ; une bande couleur ciel, posée par nav.js en mode `standalone` seulement, garde l'heure lisible quand la page défile.
+- Appli de l'écran d'accueil (iPhone) : la page monte derrière l'heure et l'encoche (`apple-mobile-web-app-status-bar-style: black-translucent`) , sans bande de couleur par-dessus. L'iPhone écrit alors l'heure en blanc : elle se voit peu sur les zones claires.
 - Icônes déclarées avec `?v=ICON_V` (empreinte de `icone-180.png` + `logo.svg`, calculée par build.mjs) : quand le logo change, Safari, l'écran d'accueil et le manifeste reprennent la nouvelle image au lieu de l'ancienne en cache. Favicons PNG 32 et 64 px (`icone-32.png`, `icone-64.png`, faits depuis `logo.svg`) en plus du SVG.
 - Outils de révision sur téléphone : le quiz d'abord, puis « Choisir un autre quiz », les flashcards et la séance, l'un sous l'autre.
 - Crédit « site conçu par Matéo… » : sur téléphone, en bas de page au lieu d'être collé par-dessus le contenu.
